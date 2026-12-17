@@ -33,9 +33,9 @@ export default function WhyTableTrex() {
             Get manufacturer-level pricing without needing to place traditional bulk orders. Shop individual pieces or build a complete setup at prices designed to give players more value.
           </p>
           <div className="why-hero-cta">
-            <a href="/products" className="why-pill-btn" id="why-hero-cta">
+            <Link href="/products" className="why-pill-btn" id="why-hero-cta">
               Explore Wholesale <span>→</span>
-            </a>
+            </Link>
           </div>
 
           <div className="why-hero-meta">
@@ -82,6 +82,7 @@ export default function WhyTableTrex() {
               src="/images/why-rubber-macro-seamless.png"
               alt="Close-up macro of competition table tennis rubber and sponge"
               className="why-split-img"
+              loading="lazy"
             />
           </div>
         </div>
@@ -113,6 +114,7 @@ export default function WhyTableTrex() {
               src="/images/why-blade-macro-seamless.png"
               alt="Handcrafted wood grain handle with metallic emblem lens on limestone pedestal"
               className="why-split-img"
+              loading="lazy"
             />
           </div>
         </div>
@@ -145,6 +147,7 @@ export default function WhyTableTrex() {
                   src="/images/products/tt-but-065-butterfly-timoboll-alc-fl.png"
                   alt="Butterfly Timo Boll ALC"
                   className="why-lineup-img"
+                  loading="lazy"
                 />
               </div>
               <div className="why-lineup-info">
@@ -162,6 +165,7 @@ export default function WhyTableTrex() {
                   src="/images/products/tt-but-039-butterfly-tenergy-05.png"
                   alt="Butterfly Tenergy 05"
                   className="why-lineup-img"
+                  loading="lazy"
                 />
               </div>
               <div className="why-lineup-info">
@@ -179,6 +183,7 @@ export default function WhyTableTrex() {
                   src="/images/products/tt-nit-123-nittaku-fastarc-g1.jpg"
                   alt="Nittaku Fastarc G-1"
                   className="why-lineup-img"
+                  loading="lazy"
                 />
               </div>
               <div className="why-lineup-info">

@@ -17,7 +17,7 @@ const BRANDS = [
       { name: 'Tenergy 64', price: '₹5,610 (47% OFF)', type: 'High Catapult Attack' },
     ],
     accent: '#ff3b30',
-    link: '/products?brand=BUTTERFLY',
+    link: '/products?brand=Butterfly',
   },
   {
     id: 'donic',
@@ -32,7 +32,7 @@ const BRANDS = [
       { name: 'Bluestorm Z1', price: '₹3,265 (47% OFF)', type: 'Thin Topsheet Tensor' },
     ],
     accent: '#0090ff',
-    link: '/products?brand=DONIC',
+    link: '/products?brand=Donic',
   },
   {
     id: 'nittaku',
@@ -47,7 +47,7 @@ const BRANDS = [
       { name: 'Hurricane 8-80 Power', price: '₹3,243 (47% OFF)', type: 'Tacky Elastic Hybrid' },
     ],
     accent: '#ff9500',
-    link: '/products?brand=NITTAKU',
+    link: '/products?brand=Nittaku',
   },
   {
     id: 'tibhar',
@@ -62,7 +62,7 @@ const BRANDS = [
       { name: 'Evolution MX-P', price: '₹3,818 (47% OFF)', type: 'Red Power Sponge Tensor' },
     ],
     accent: '#e06830',
-    link: '/products?brand=TIBHAR',
+    link: '/products?brand=Tibhar',
   },
 ];
 

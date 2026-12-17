@@ -1,35 +1,42 @@
-import { ALL_PRODUCTS } from '@/data/allProducts';
-import {
-  absoluteUrl,
-  getCatalogItemListJsonLd,
-  serializeJsonLd,
-} from '@/utils/seo';
+import { SITE_NAME, DEFAULT_OG_IMAGE, absoluteUrl } from '@/utils/seo';
+
+const title = 'All Table Tennis Blades, Rubbers, Rackets & Balls';
+const description =
+  'Browse 290+ authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India at competitive wholesale-direct prices.';
+const ogTitle = 'Shop Authentic Table Tennis Gear Online India | TableTrex';
+const ogDescription =
+  'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, match bats & 3-star balls with Pan-India express delivery.';
 
 export const metadata = {
-  title: 'All Table Tennis Blades, Rubbers, Rackets & Balls',
-  description:
-    'Browse 290+ authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India at competitive wholesale-direct prices.',
+  title,
+  description,
   alternates: {
     canonical: '/products',
   },
   openGraph: {
-    title: 'Shop Authentic Table Tennis Gear Online India | TableTrex',
-    description:
-      'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, match bats & 3-star balls with Pan-India express delivery.',
+    type: 'website',
+    locale: 'en_IN',
+    siteName: SITE_NAME,
+    title: ogTitle,
+    description: ogDescription,
     url: absoluteUrl('/products'),
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: ogTitle,
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: ogTitle,
+    description: ogDescription,
+    images: [DEFAULT_OG_IMAGE],
   },
 };
 
 export default function ProductsLayout({ children }) {
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(getCatalogItemListJsonLd(ALL_PRODUCTS)),
-        }}
-      />
-      {children}
-    </>
-  );
+  return children;
 }

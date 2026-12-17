@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -7,12 +8,12 @@ export default function Hero() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-    tl.fromTo('.hero-line-1',       { opacity: 0, y: 120, skewY: 3 }, { opacity: 1, y: 0, skewY: 0, duration: 1.1 }, 0.4)
-      .fromTo('.hero-line-2',       { opacity: 0, y: 120, skewY: 3 }, { opacity: 1, y: 0, skewY: 0, duration: 1.1 }, 0.58)
-      .fromTo('.hero-text-badge',   { opacity: 0, scale: 0.9 },      { opacity: 1, scale: 1, duration: 0.6 }, 0.7)
-      .fromTo('.hero-tagline',      { opacity: 0, y: 30 },           { opacity: 1, y: 0, duration: 0.8 }, 0.95)
-      .fromTo('.hero-cta-group',    { opacity: 0, y: 30 },           { opacity: 1, y: 0, duration: 0.8 }, 1.05)
-      .fromTo('.hero-scroll-hint',  { opacity: 0 },                 { opacity: 1, duration: 0.6 }, 1.3);
+    tl.fromTo('.hero-line-1',       { opacity: 1, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0)
+      .fromTo('.hero-line-2',       { opacity: 1, y: 18 }, { opacity: 1, y: 0, duration: 0.7 }, 0.1)
+      .fromTo('.hero-text-badge',   { opacity: 0, scale: 0.9 },      { opacity: 1, scale: 1, duration: 0.6 }, 0.25)
+      .fromTo('.hero-tagline',      { opacity: 0, y: 30 },           { opacity: 1, y: 0, duration: 0.8 }, 0.35)
+      .fromTo('.hero-cta-group',    { opacity: 0, y: 30 },           { opacity: 1, y: 0, duration: 0.8 }, 0.45)
+      .fromTo('.hero-scroll-hint',  { opacity: 0 },                 { opacity: 1, duration: 0.6 }, 0.65);
     gsap.to('.hero-bg img', {
       yPercent: 22, ease: 'none',
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
@@ -46,8 +47,8 @@ export default function Hero() {
         </p>
 
         <div className="hero-cta-group">
-          <a href="#categories" className="btn-primary" id="hero-btn-rackets">SHOP RACKETS</a>
-          <a href="#categories" className="btn-outline" id="hero-btn-rubber">SHOP RUBBER</a>
+          <Link href="/products?category=Ready+Bats" className="btn-primary" id="hero-btn-rackets">SHOP RACKETS</Link>
+          <Link href="/products?category=Rubbers" className="btn-outline" id="hero-btn-rubber">SHOP RUBBER</Link>
         </div>
       </div>
 

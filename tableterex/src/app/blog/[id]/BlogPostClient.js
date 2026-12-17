@@ -47,7 +47,7 @@ export default function BlogPostClient({ postId }) {
             <span className="bp-sep">/</span>
             <span>{post.category}</span>
             <span className="bp-sep">/</span>
-            <span style={{ color: '#ffffff', opacity: 0.85 }}>{post.title.slice(0, 36)}...</span>
+            <span style={{ color: '#111110', opacity: 0.72 }}>{post.title.slice(0, 36)}...</span>
           </nav>
 
           {/* ── 2. Blog Header ── */}
@@ -251,11 +251,9 @@ export default function BlogPostClient({ postId }) {
                           +
                         </span>
                       </button>
-                      {isOpen && (
-                        <div className="bp-faq-answer">
-                          <p style={{ margin: 0 }}>{faq.answer}</p>
-                        </div>
-                      )}
+                      <div className="bp-faq-answer" hidden={!isOpen}>
+                        <p style={{ margin: 0 }}>{faq.answer}</p>
+                      </div>
                     </div>
                   );
                 })}

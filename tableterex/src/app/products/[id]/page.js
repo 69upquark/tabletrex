@@ -1,5 +1,6 @@
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import {
+  SITE_NAME,
   DEFAULT_OG_IMAGE,
   absoluteUrl,
   getProductJsonLd,
@@ -51,6 +52,8 @@ export async function generateMetadata({ params }) {
     },
     openGraph: {
       type: 'website',
+      locale: 'en_IN',
+      siteName: SITE_NAME,
       url: absoluteUrl(`/products/${product.id}`),
       title: `${product.name} — ${product.price} | TableTrex India`,
       description,

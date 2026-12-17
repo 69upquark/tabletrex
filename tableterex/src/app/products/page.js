@@ -1,7 +1,8 @@
 'use client';
 
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import WaterCanvas from '@/components/WaterCanvas';
@@ -429,10 +430,66 @@ function BrandPillButton({
   );
 }
 
+const CATEGORY_ALIASES = {
+  blade: 'Blades',
+  blades: 'Blades',
+  rubber: 'Rubbers',
+  rubbers: 'Rubbers',
+  'ready-made': 'Ready Bats',
+  'ready bats': 'Ready Bats',
+  'ready+bats': 'Ready Bats',
+  balls: 'Plastic Balls',
+  'plastic balls': 'Plastic Balls',
+  accessories: 'Care & Glue',
+  'care & glue': 'Care & Glue',
+};
+
+const BRAND_ALIASES = {
+  butterfly: 'Butterfly',
+  donic: 'Donic',
+  nittaku: 'Nittaku',
+  tibhar: 'Tibhar',
+  looop: 'Looop',
+};
+
+function normalizeCategoryParam(raw) {
+  if (!raw) return null;
+  return CATEGORY_ALIASES[raw.trim().toLowerCase()] || null;
+}
+
+function normalizeBrandParam(raw) {
+  if (!raw) return null;
+  return BRAND_ALIASES[raw.trim().toLowerCase()] || null;
+}
+
+function parseBudgetParam(raw) {
+  if (!raw) return null;
+  const num = Number(raw);
+  return Number.isFinite(num) && num > 0 ? num : null;
+}
+
+function SearchParamsSync({ onSync }) {
+  const searchParams = useSearchParams();
+  const catParam = searchParams.get('category');
+  const brandParam = searchParams.get('brand');
+  const budgetParam = searchParams.get('budget');
+
+  useEffect(() => {
+    onSync({
+      category: normalizeCategoryParam(catParam),
+      brand: normalizeBrandParam(brandParam),
+      budget: parseBudgetParam(budgetParam),
+    });
+  }, [catParam, brandParam, budgetParam, onSync]);
+
+  return null;
+}
+
 export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState(null);
   const [activeBrand, setActiveBrand] = useState(null);
   const [activeSubGroup, setActiveSubGroup] = useState(null);
+  const [maxBudget, setMaxBudget] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(24);
   const [wishlist, setWishlist] = usePersistentWishlist();
@@ -442,6 +499,14 @@ export default function ProductsPage() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [openBrandDropdown, setOpenBrandDropdown] = useState(null);
+
+  const handleSearchParamsSync = useCallback(({ category, brand, budget }) => {
+    setActiveCategory(category);
+    setActiveBrand(brand);
+    setMaxBudget(budget);
+    setActiveSubGroup(null);
+    setVisibleCount(24);
+  }, []);
 
   /* Auto-rotate testimonial card continuously every 4 seconds */
   useEffect(() => {
@@ -528,19 +593,24 @@ export default function ProductsPage() {
       }
     }
 
+    const matchBudget = maxBudget ? p.numericPrice <= maxBudget : true;
+
     const matchSearch = searchQuery
       ? p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.specs.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
         p.category.toLowerCase().includes(searchQuery.toLowerCase())
       : true;
-    return matchCat && matchBrand && matchSubGroup && matchSearch;
+    return matchCat && matchBrand && matchSubGroup && matchBudget && matchSearch;
   });
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
 
   return (
     <div className="nl-page-container">
+      <Suspense fallback={null}>
+        <SearchParamsSync onSync={handleSearchParamsSync} />
+      </Suspense>
       {/* ── 2. UNIFIED STORE NAVBAR ── */}
       <Navbar
         rightActions={
@@ -659,6 +729,7 @@ export default function ProductsPage() {
             onClick={() => {
               setActiveCategory(null);
               setActiveBrand(null);
+              setMaxBudget(null);
             }}
           >
             {activeCategory ? `Clear Filter (${activeCategory}) ✕` : 'View all →'}
@@ -725,6 +796,7 @@ export default function ProductsPage() {
                 Showing {displayedProducts.length} of {filteredProducts.length} products
                 {activeBrand ? ` in ${activeBrand}` : ' from Butterfly, Nittaku, Donic, Tibhar & Looop'}
                 {activeSubGroup ? ` (${activeSubGroup})` : ''}
+                {maxBudget ? ` · Under ₹${maxBudget.toLocaleString('en-IN')}` : ''}
               </p>
             </div>
 
@@ -865,13 +937,14 @@ export default function ProductsPage() {
               );
             })}
 
-            {(activeCategory || activeBrand || activeSubGroup || searchQuery) && (
+            {(activeCategory || activeBrand || activeSubGroup || maxBudget || searchQuery) && (
               <button
                 className="nl-reset-filters-btn"
                 onClick={() => {
                   setActiveCategory(null);
                   setActiveBrand(null);
                   setActiveSubGroup(null);
+                  setMaxBudget(null);
                   setOpenBrandDropdown(null);
                   setSearchQuery('');
                   setVisibleCount(24);
@@ -892,6 +965,8 @@ export default function ProductsPage() {
               onClick={() => {
                 setActiveCategory(null);
                 setActiveBrand(null);
+                setActiveSubGroup(null);
+                setMaxBudget(null);
                 setSearchQuery('');
                 setVisibleCount(24);
               }}
@@ -1009,6 +1084,7 @@ export default function ProductsPage() {
               src="/images/hero-athlete.jpg"
               alt="Professional Table Tennis Athlete"
               className="nl-story-img"
+              loading="lazy"
             />
           </div>
 
@@ -1137,6 +1213,7 @@ export default function ProductsPage() {
                     src={REVIEWS[reviewIdx].avatar}
                     alt={REVIEWS[reviewIdx].name}
                     className="nl-single-avatar-img"
+                    loading="lazy"
                   />
                   <span className="nl-single-avatar-check" title="Verified Customer">✓</span>
                 </div>

@@ -491,26 +491,38 @@ export default function ProductDetailClient({ productId }) {
       {/* ── 5. DETAILED SPECIFICATIONS & TECH TABS ── */}
       <section className="pd-details-section" id="details">
         <div className="pd-tabs-card">
-          <div className="pd-tabs-nav">
+          <div className="pd-tabs-nav" role="tablist">
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'overview'}
               className={`pd-tab-btn${activeTab === 'overview' ? ' active' : ''}`}
               onClick={() => setActiveTab('overview')}
             >
               Overview & Player Style
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'specs'}
               className={`pd-tab-btn${activeTab === 'specs' ? ' active' : ''}`}
               onClick={() => setActiveTab('specs')}
             >
               Technical Specifications
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'assembly'}
               className={`pd-tab-btn${activeTab === 'assembly' ? ' active' : ''}`}
               onClick={() => setActiveTab('assembly')}
             >
               Assembly & Care
             </button>
             <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'reviews'}
               className={`pd-tab-btn${activeTab === 'reviews' ? ' active' : ''}`}
               onClick={() => setActiveTab('reviews')}
             >
@@ -520,126 +532,135 @@ export default function ProductDetailClient({ productId }) {
 
           <div className="pd-tab-content">
             {/* 1. Overview */}
-            {activeTab === 'overview' && (
-              <div className="pd-overview-layout">
-                <div className="pd-overview-text">
-                  <h3>Engineered for Precision & Tournament Dominance</h3>
-                  <p>
-                    The <strong>{product.name}</strong> from <strong>{product.brand}</strong> is built for serious competitive players seeking explosive speed, high-trajectory spin, and pinpoint placement under championship pressure.
-                  </p>
-                  <p>
-                    Every unit distributed by TableTerex is sourced directly through official manufacturer channels in fresh weekly batches. Unlike stale warehouse inventory, our products are stored in temperature-controlled environments to preserve sponge elasticity and topsheet tackiness.
-                  </p>
+            <div
+              className="pd-overview-layout"
+              role="tabpanel"
+              hidden={activeTab !== 'overview'}
+              style={activeTab === 'overview' ? undefined : { display: 'none' }}
+            >
+              <div className="pd-overview-text">
+                <h3>Engineered for Precision & Tournament Dominance</h3>
+                <p>
+                  The <strong>{product.name}</strong> from <strong>{product.brand}</strong> is built for serious competitive players seeking explosive speed, high-trajectory spin, and pinpoint placement under championship pressure.
+                </p>
+                <p>
+                  Every unit distributed by TableTerex is sourced directly through official manufacturer channels in fresh weekly batches. Unlike stale warehouse inventory, our products are stored in temperature-controlled environments to preserve sponge elasticity and topsheet tackiness.
+                </p>
 
-                  <h4 style={{ fontSize: '1rem', marginTop: '24px', marginBottom: '12px' }}>
-                    Key Performance Highlights:
-                  </h4>
-                  <ul className="pd-features-list">
-                    <li className="pd-feature-item">
-                      <span className="pd-feature-check">✓</span>
-                      <span>Approved by the International Table Tennis Federation (ITTF) for all sanctioned tournaments.</span>
-                    </li>
-                    <li className="pd-feature-item">
-                      <span className="pd-feature-check">✓</span>
-                      <span>Advanced composite build ensures consistent bounce across the entire active sweet spot.</span>
-                    </li>
-                    <li className="pd-feature-item">
-                      <span className="pd-feature-check">✓</span>
-                      <span>Optimized dwell time enables aggressive heavy-spin loops and sharp counter-drives.</span>
-                    </li>
-                  </ul>
+                <h4 style={{ fontSize: '1rem', marginTop: '24px', marginBottom: '12px' }}>
+                  Key Performance Highlights:
+                </h4>
+                <ul className="pd-features-list">
+                  <li className="pd-feature-item">
+                    <span className="pd-feature-check">✓</span>
+                    <span>Approved by the International Table Tennis Federation (ITTF) for all sanctioned tournaments.</span>
+                  </li>
+                  <li className="pd-feature-item">
+                    <span className="pd-feature-check">✓</span>
+                    <span>Advanced composite build ensures consistent bounce across the entire active sweet spot.</span>
+                  </li>
+                  <li className="pd-feature-item">
+                    <span className="pd-feature-check">✓</span>
+                    <span>Optimized dwell time enables aggressive heavy-spin loops and sharp counter-drives.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="pd-performance-box">
+                <div className="pd-performance-title">Performance Metrics</div>
+                
+                <div className="pd-meter-row">
+                  <div className="pd-meter-header">
+                    <span>Speed</span>
+                    <span>9.6 / 10</span>
+                  </div>
+                  <div className="pd-meter-bar">
+                    <div className="pd-meter-fill" style={{ width: '96%' }} />
+                  </div>
                 </div>
 
-                <div className="pd-performance-box">
-                  <div className="pd-performance-title">Performance Metrics</div>
-                  
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Speed</span>
-                      <span>9.6 / 10</span>
-                    </div>
-                    <div className="pd-meter-bar">
-                      <div className="pd-meter-fill" style={{ width: '96%' }} />
-                    </div>
+                <div className="pd-meter-row">
+                  <div className="pd-meter-header">
+                    <span>Spin</span>
+                    <span>9.4 / 10</span>
                   </div>
-
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Spin</span>
-                      <span>9.4 / 10</span>
-                    </div>
-                    <div className="pd-meter-bar">
-                      <div className="pd-meter-fill" style={{ width: '94%' }} />
-                    </div>
+                  <div className="pd-meter-bar">
+                    <div className="pd-meter-fill" style={{ width: '94%' }} />
                   </div>
+                </div>
 
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Control</span>
-                      <span>8.8 / 10</span>
-                    </div>
-                    <div className="pd-meter-bar">
-                      <div className="pd-meter-fill" style={{ width: '88%' }} />
-                    </div>
+                <div className="pd-meter-row">
+                  <div className="pd-meter-header">
+                    <span>Control</span>
+                    <span>8.8 / 10</span>
                   </div>
+                  <div className="pd-meter-bar">
+                    <div className="pd-meter-fill" style={{ width: '88%' }} />
+                  </div>
+                </div>
 
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Durability</span>
-                      <span>9.5 / 10</span>
-                    </div>
-                    <div className="pd-meter-bar">
-                      <div className="pd-meter-fill" style={{ width: '95%' }} />
-                    </div>
+                <div className="pd-meter-row">
+                  <div className="pd-meter-header">
+                    <span>Durability</span>
+                    <span>9.5 / 10</span>
+                  </div>
+                  <div className="pd-meter-bar">
+                    <div className="pd-meter-fill" style={{ width: '95%' }} />
                   </div>
                 </div>
               </div>
-            )}
+            </div>
 
             {/* 2. Specs */}
-            {activeTab === 'specs' && (
-              <div>
-                <table className="pd-specs-table">
-                  <tbody>
-                    <tr>
-                      <td className="pd-specs-k">Product Name</td>
-                      <td className="pd-specs-v">{product.name}</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">Manufacturer / Brand</td>
-                      <td className="pd-specs-v">{product.brand}</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">Category</td>
-                      <td className="pd-specs-v">{product.category}</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">Catalog Specifications</td>
-                      <td className="pd-specs-v">{product.specs}</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">Materials / Build</td>
-                      <td className="pd-specs-v">{product.material || 'Tournament Grade Composites'}</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">Country of Origin</td>
-                      <td className="pd-specs-v">{product.origin || 'Imported (Japan / Germany)'}</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">ITTF Approval Status</td>
-                      <td className="pd-specs-v">Official ITTF Tournament Certified Stamp</td>
-                    </tr>
-                    <tr>
-                      <td className="pd-specs-k">Distributor Authorization</td>
-                      <td className="pd-specs-v">Official Indian Authorized Stockist (TableTerex)</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            )}
+            <div
+              role="tabpanel"
+              hidden={activeTab !== 'specs'}
+              style={activeTab === 'specs' ? undefined : { display: 'none' }}
+            >
+              <table className="pd-specs-table">
+                <tbody>
+                  <tr>
+                    <td className="pd-specs-k">Product Name</td>
+                    <td className="pd-specs-v">{product.name}</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">Manufacturer / Brand</td>
+                    <td className="pd-specs-v">{product.brand}</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">Category</td>
+                    <td className="pd-specs-v">{product.category}</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">Catalog Specifications</td>
+                    <td className="pd-specs-v">{product.specs}</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">Materials / Build</td>
+                    <td className="pd-specs-v">{product.material || 'Tournament Grade Composites'}</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">Country of Origin</td>
+                    <td className="pd-specs-v">{product.origin || 'Imported (Japan / Germany)'}</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">ITTF Approval Status</td>
+                    <td className="pd-specs-v">Official ITTF Tournament Certified Stamp</td>
+                  </tr>
+                  <tr>
+                    <td className="pd-specs-k">Distributor Authorization</td>
+                    <td className="pd-specs-v">Official Indian Authorized Stockist (TableTerex)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
 
             {/* 3. Assembly */}
-            {activeTab === 'assembly' && (
+            <div
+              role="tabpanel"
+              hidden={activeTab !== 'assembly'}
+              style={activeTab === 'assembly' ? undefined : { display: 'none' }}
+            >
               <div style={{ maxWidth: '820px', lineHeight: 1.7 }}>
                 <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.5rem', marginBottom: '14px' }}>
                   Professional Racket Assembly Standards
@@ -666,46 +687,48 @@ export default function ProductDetailClient({ productId }) {
                   </div>
                 </div>
               </div>
-            )}
+            </div>
 
             {/* 4. Reviews */}
-            {activeTab === 'reviews' && (
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '32px' }}>
-                  <div style={{ fontSize: '3rem', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
-                    4.9
-                  </div>
-                  <div>
-                    <div className="pd-stars" style={{ fontSize: '1.3rem' }}>★★★★★</div>
-                    <span style={{ fontSize: '0.8rem', color: 'var(--gray)' }}>
-                      Based on {product.reviews || 42} verified customer purchases
-                    </span>
-                  </div>
+            <div
+              role="tabpanel"
+              hidden={activeTab !== 'reviews'}
+              style={activeTab === 'reviews' ? undefined : { display: 'none' }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '32px' }}>
+                <div style={{ fontSize: '3rem', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
+                  4.9
                 </div>
-
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                  <div style={{ background: '#fcfaf6', padding: '20px', borderRadius: '14px', border: '1px solid rgba(17, 17, 16, 0.06)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <strong>Coach Amit Saxena · Pune TT Club</strong>
-                      <span style={{ color: 'var(--orange)' }}>★★★★★</span>
-                    </div>
-                    <p style={{ fontSize: '0.88rem', color: 'rgba(17, 17, 16, 0.85)', lineHeight: 1.6 }}>
-                      “The {product.name} delivered exactly as promised. Arrived in sealed packaging with official hologram. Exceptional touch on close-to-table attacks.”
-                    </p>
-                  </div>
-
-                  <div style={{ background: '#fcfaf6', padding: '20px', borderRadius: '14px', border: '1px solid rgba(17, 17, 16, 0.06)' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <strong>Rohan P. · State Cadet Competitor</strong>
-                      <span style={{ color: 'var(--orange)' }}>★★★★★</span>
-                    </div>
-                    <p style={{ fontSize: '0.88rem', color: 'rgba(17, 17, 16, 0.85)', lineHeight: 1.6 }}>
-                      “Ordered through WhatsApp, got instant confirmation, and it arrived in Mumbai within 48 hours. Genuine {product.brand} gear at the best price in India.”
-                    </p>
-                  </div>
+                <div>
+                  <div className="pd-stars" style={{ fontSize: '1.3rem' }}>★★★★★</div>
+                  <span style={{ fontSize: '0.8rem', color: 'var(--gray)' }}>
+                    Based on {product.reviews || 42} verified customer purchases
+                  </span>
                 </div>
               </div>
-            )}
+
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                <div style={{ background: '#fcfaf6', padding: '20px', borderRadius: '14px', border: '1px solid rgba(17, 17, 16, 0.06)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <strong>Coach Amit Saxena · Pune TT Club</strong>
+                    <span style={{ color: 'var(--orange)' }}>★★★★★</span>
+                  </div>
+                  <p style={{ fontSize: '0.88rem', color: 'rgba(17, 17, 16, 0.85)', lineHeight: 1.6 }}>
+                    “The {product.name} delivered exactly as promised. Arrived in sealed packaging with official hologram. Exceptional touch on close-to-table attacks.”
+                  </p>
+                </div>
+
+                <div style={{ background: '#fcfaf6', padding: '20px', borderRadius: '14px', border: '1px solid rgba(17, 17, 16, 0.06)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                    <strong>Rohan P. · State Cadet Competitor</strong>
+                    <span style={{ color: 'var(--orange)' }}>★★★★★</span>
+                  </div>
+                  <p style={{ fontSize: '0.88rem', color: 'rgba(17, 17, 16, 0.85)', lineHeight: 1.6 }}>
+                    “Ordered through WhatsApp, got instant confirmation, and it arrived in Mumbai within 48 hours. Genuine {product.brand} gear at the best price in India.”
+                  </p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -758,9 +781,9 @@ export default function ProductDetailClient({ productId }) {
                   <span style={{ fontSize: '0.65rem', fontWeight: 700, color: 'var(--orange)', textTransform: 'uppercase' }}>
                     {rel.brand} · {rel.category}
                   </span>
-                  <h4 style={{ fontSize: '1rem', fontWeight: 700, margin: '4px 0 8px', color: 'var(--black)' }}>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 700, margin: '4px 0 8px', color: 'var(--black)' }}>
                     {rel.name}
-                  </h4>
+                  </h3>
                   <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--black)' }}>
                     {rel.price}
                   </div>

@@ -6,10 +6,10 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 const CAT_PILLS = [
   { label: 'BLADES', href: '/products?category=Blades' },
-  { label: 'RUBBERS', href: '/products?category=Rubber' },
-  { label: 'READY-MADE BATS', href: '/products?category=ready-made' },
-  { label: 'BALLS', href: '/products?category=Balls' },
-  { label: 'ACCESSORIES', href: '/products?category=Accessories' },
+  { label: 'RUBBERS', href: '/products?category=Rubbers' },
+  { label: 'READY-MADE BATS', href: '/products?category=Ready+Bats' },
+  { label: 'BALLS', href: '/products?category=Plastic+Balls' },
+  { label: 'ACCESSORIES', href: '/products?category=Care+%26+Glue' },
 ];
 
 const CATS = [
@@ -30,7 +30,7 @@ const CATS = [
     title: 'TABLE TENNIS\nRUBBERS',
     count: '180+ OPTIONS',
     desc: 'Spin, speed, control, pips and offensive setups from leading brands.',
-    href: '/products?category=Rubber',
+    href: '/products?category=Rubbers',
     cta: 'EXPLORE RUBBERS',
     img: '/images/red-rubber.jpg',
     accent: true,
@@ -41,7 +41,7 @@ const CATS = [
     title: 'READY-MADE\nBATS',
     count: '9 MODELS',
     desc: 'Ready-to-play rackets from leading table tennis brands.',
-    href: '#ready-made-bats',
+    href: '/products?category=Ready+Bats',
     cta: 'VIEW BATS',
     img: '/images/custom-racket.jpg',
     accent: false,
@@ -52,7 +52,7 @@ const CATS = [
     title: 'TABLE TENNIS\nBALLS',
     count: 'ITTF POLY 40+',
     desc: 'Training and match balls in multiple grades and pack sizes.',
-    href: '/products?category=Balls',
+    href: '/products?category=Plastic+Balls',
     cta: 'VIEW BALLS',
     img: '/images/category-balls.jpg',
     accent: false,
@@ -63,7 +63,7 @@ const CATS = [
     title: 'TABLE TENNIS\nACCESSORIES',
     count: '50+ ITEMS',
     desc: 'Grips, edge tape, rubber care, cases, bags and essential table tennis gear.',
-    href: '/products?category=Accessories',
+    href: '/products?category=Care+%26+Glue',
     cta: 'VIEW ACCESSORIES',
     img: '/images/category-accessories.jpg',
     accent: false,
@@ -148,7 +148,7 @@ export default function ShopByCategory() {
             id={`cat-${c.id}`}
           >
             <div className="cat-img-wrap">
-              <img src={c.img} alt={c.title} className="cat-img" />
+              <img src={c.img} alt={c.title.replace('\n', ' ')} className="cat-img" loading="lazy" />
               <div className="cat-img-overlay" />
             </div>
             <div className="cat-content">
@@ -174,7 +174,7 @@ export default function ShopByCategory() {
             id={`cat-${c.id}`}
           >
             <div className="cat-img-wrap">
-              <img src={c.img} alt={c.title} className="cat-img" />
+              <img src={c.img} alt={c.title.replace('\n', ' ')} className="cat-img" loading="lazy" />
               <div className="cat-img-overlay" />
             </div>
             <div className="cat-content cat-content--compact">

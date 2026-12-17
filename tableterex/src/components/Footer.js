@@ -78,9 +78,9 @@ export default function Footer() {
         <div>
           <span className="footer-col-title">[ CONTACT ]</span>
           <ul className="footer-links">
-            <li><a href="mailto:hello@tableterex.in">hello@tableterex.in</a></li>
+            <li><a href="mailto:hello@tabletrex.in">hello@tabletrex.in</a></li>
             <li><a href={`https://wa.me/${WHATSAPP_PHONE}`}>+91 72498 21567</a></li>
-            <li><a href="#">Pune, Maharashtra</a></li>
+            <li><span>Pune, Maharashtra · Pan-India Dispatch</span></li>
           </ul>
         </div>
 
@@ -164,7 +164,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className="footer-bottom">
-        <span className="footer-copy">© TABLETEREX 2024 — ALL RIGHTS RESERVED</span>
+        <span className="footer-copy">© TABLETREX 2026 — ALL RIGHTS RESERVED</span>
         <span className="footer-copy">BUILT FOR CHAMPIONS</span>
       </div>
 

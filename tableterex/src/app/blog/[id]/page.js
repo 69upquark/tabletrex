@@ -1,5 +1,6 @@
 import { BLOG_POSTS } from '@/data/blogPosts';
 import {
+  SITE_NAME,
   DEFAULT_OG_IMAGE,
   absoluteUrl,
   getBlogPostJsonLd,
@@ -40,6 +41,8 @@ export async function generateMetadata({ params }) {
     },
     openGraph: {
       type: 'article',
+      locale: 'en_IN',
+      siteName: SITE_NAME,
       url: absoluteUrl(`/blog/${post.id}`),
       title: post.title,
       description: post.excerpt,
