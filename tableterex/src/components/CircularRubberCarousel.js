@@ -167,7 +167,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Baracuda",
       "brand": "DONIC",
       "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-don-170-donic-barracudda.png",
       "desc": "Noticeably higher ball flight curve and vicious top-spin trajectory giving exceptional safety over the net.",
       "summary": "High-arc trajectory specialist for safe topspin consistency.",
       "profile": {
@@ -324,7 +324,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Acuda S2",
       "brand": "DONIC",
       "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-don-168-donic-acuda-s2.png",
       "desc": "Fast, soft, and easy to control. Delivers explosive speed even during difficult passive match situations.",
       "summary": "Medium-soft tensor with outstanding forward energy transfer.",
       "profile": {
@@ -419,7 +419,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-don-184-donic-twingo-plus.png",
       "desc": "Maximum ball contact time and forgiving bounce for learning spins, active blocks, and steady pushes.",
       "summary": "Forgiving all-round sheet for absolute table control.",
       "profile": {
@@ -764,7 +764,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Spike P2",
       "brand": "DONIC",
       "price": "₹2,174 · 47% OFF (MRP ₹4,109)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-don-178-donic-spike-p2.png",
       "desc": "Soft-sponge long pimple rubber designed for modern defensive choppers demanding spin variation.",
       "summary": "Soft-sponge long pimple rubber for heavy backspin reversal.",
       "profile": {
@@ -857,7 +857,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-don-184-donic-twingo-plus.png",
       "desc": "Gentle catapult absorption helps defensive players neutralize aggressive attacks with safety.",
       "summary": "Low-rebound inverted rubber for safe table returns.",
       "profile": {
@@ -983,7 +983,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-don-184-donic-twingo-plus.png",
       "desc": "Forgiving response with steady dwell time for rally development and counter pushes.",
       "summary": "High-control all-round rubber for versatile play.",
       "profile": {
@@ -1045,7 +1045,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Acuda S2",
       "brand": "DONIC",
       "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-don-168-donic-acuda-s2.png",
       "desc": "Harmonious balance of speed, spin, and touch. Performs cleanly in both close-table and mid-court situations.",
       "summary": "Medium-soft German tensor with well-rounded match dynamics.",
       "profile": {

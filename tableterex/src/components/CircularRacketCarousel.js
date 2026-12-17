@@ -105,7 +105,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Appelgren Allplay",
       "brand": "DONIC",
       "price": "₹2,381 · 47% OFF (MRP ₹4,499)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-207-donic-appelgreen-exclusive.png",
       "desc": "Legendary Swedish all-wood blade renowned for supreme ball control and pinpoint placement.",
       "summary": "Swedish classic. Supreme control and forgiving sweet spot.",
       "profile": {
@@ -324,7 +324,7 @@ export const CATEGORY_RACKETS = {
       "name": "Waldner UltraSenso Carbon",
       "brand": "DONIC",
       "price": "₹3,968 · 47% OFF (MRP ₹7,499)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-194-donic-waldner-ultrasenso-carbon.png",
       "desc": "Carbon fleece composite with Senso handle technology for explosive drive acceleration.",
       "summary": "Carbon assist with deep sensory feedback for intermediate transition.",
       "profile": {
@@ -543,7 +543,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Original CarboSpeed",
       "brand": "DONIC",
       "price": "₹4,572 · 47% OFF (MRP ₹8,639)",
-      "image": "/images/custom-racket.jpg",
+      "image": "/images/products/tt-don-188-donic-original-carbospeed.png",
       "desc": "Very fast carbon blade designed for all-out attackers demanding uncompromising speed on loop kills.",
       "summary": "Maximum carbon speed for pure aggressive firepower.",
       "profile": {
@@ -607,7 +607,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Original CarboSpeed",
       "brand": "DONIC",
       "price": "₹4,572 · 47% OFF (MRP ₹8,639)",
-      "image": "/images/custom-racket.jpg",
+      "image": "/images/products/tt-don-188-donic-original-carbospeed.png",
       "desc": "Very fast carbon blade engineered for uncompromising forward attack and blisteringly fast kills.",
       "summary": "Pure attacking velocity for all-out front-foot players.",
       "profile": {
@@ -857,7 +857,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Defplay Senso",
       "brand": "DONIC",
       "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-204-donic-defplay-inner-carbon.png",
       "desc": "Specially constructed Senso V3 hollow handle slows down head rebound for supreme defensive touch.",
       "summary": "V3 Senso cavity engineered for the ultimate control defender.",
       "profile": {
@@ -1107,7 +1107,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Appelgren Allplay",
       "brand": "DONIC",
       "price": "₹2,381 · 47% OFF (MRP ₹4,499)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-207-donic-appelgreen-exclusive.png",
       "desc": "Mikael Appelgren signature classic offering absolute control on pushes, blocks, and placement.",
       "summary": "The ultimate control racket for thoughtful match tacticians.",
       "profile": {
