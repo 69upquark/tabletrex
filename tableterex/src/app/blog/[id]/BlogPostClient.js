@@ -6,10 +6,16 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import TornDivider from '@/components/TornDivider';
 import { BLOG_POSTS, getBlogPostById } from '@/data/blogPosts';
+import { ALL_PRODUCTS } from '@/data/allProducts';
 import './blog-post.css';
 
 export default function BlogPostClient({ postId }) {
   const post = getBlogPostById(postId) || BLOG_POSTS[0];
+  const featuredProducts = Array.isArray(post.relatedProductIds)
+    ? post.relatedProductIds
+        .map((id) => ALL_PRODUCTS.find((p) => p.id === id))
+        .filter(Boolean)
+    : [];
 
   const [openFaq, setOpenFaq] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -136,6 +142,64 @@ export default function BlogPostClient({ postId }) {
                 )}
               </section>
             ))}
+
+            {/* Featured Products Mentioned in This Guide */}
+            {featuredProducts.length > 0 && (
+              <section className="bp-section" aria-label="Gear Mentioned in This Guide">
+                <h2 className="bp-section-heading">Featured Gear in This Guide</h2>
+                <div
+                  style={{
+                    display: 'grid',
+                    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                    gap: '14px',
+                    marginTop: '14px',
+                  }}
+                >
+                  {featuredProducts.map((prod) => (
+                    <Link
+                      key={prod.id}
+                      href={`/products/${prod.id}`}
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '12px',
+                        padding: '12px',
+                        borderRadius: '10px',
+                        background: '#ffffff',
+                        border: '1px solid rgba(17, 17, 16, 0.12)',
+                        textDecoration: 'none',
+                        color: '#111110',
+                      }}
+                    >
+                      <img
+                        src={prod.image}
+                        alt={prod.name}
+                        loading="lazy"
+                        style={{
+                          width: '56px',
+                          height: '56px',
+                          objectFit: 'contain',
+                          borderRadius: '6px',
+                          background: '#f5f0e6',
+                          flexShrink: 0,
+                        }}
+                      />
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontSize: '0.72rem', opacity: 0.65, fontWeight: 600 }}>
+                          {prod.brand} · {prod.category}
+                        </div>
+                        <div style={{ fontSize: '0.92rem', fontWeight: 700, lineHeight: 1.25 }}>
+                          {prod.name}
+                        </div>
+                        <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#c85a32', marginTop: '2px' }}>
+                          {prod.price}
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
             {/* Related Gear Callout */}
             <div className="bp-gear-cta">

@@ -1,4 +1,9 @@
-import { absoluteUrl } from '@/utils/seo';
+import { ALL_PRODUCTS } from '@/data/allProducts';
+import {
+  absoluteUrl,
+  getCatalogItemListJsonLd,
+  serializeJsonLd,
+} from '@/utils/seo';
 
 export const metadata = {
   title: 'All Table Tennis Blades, Rubbers, Rackets & Balls',
@@ -16,5 +21,15 @@ export const metadata = {
 };
 
 export default function ProductsLayout({ children }) {
-  return children;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getCatalogItemListJsonLd(ALL_PRODUCTS)),
+        }}
+      />
+      {children}
+    </>
+  );
 }

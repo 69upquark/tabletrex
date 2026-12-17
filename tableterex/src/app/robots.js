@@ -3,13 +3,23 @@ import { SITE_URL } from '@/utils/seo';
 export const dynamic = 'force-static';
 
 export default function robots() {
+  const allowedCrawlers = [
+    '*',
+    'Googlebot',
+    'Bingbot',
+    'OAI-SearchBot',
+    'ChatGPT-User',
+    'GPTBot',
+    'PerplexityBot',
+    'ClaudeBot',
+    'Applebot',
+  ];
+
   return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-      },
-    ],
+    rules: allowedCrawlers.map((userAgent) => ({
+      userAgent,
+      allow: '/',
+    })),
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: SITE_URL,
   };

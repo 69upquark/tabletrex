@@ -99,10 +99,45 @@ export function getProductJsonLd(product) {
       url,
       priceCurrency: 'INR',
       price: price.toFixed(2),
+      priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: {
         '@id': `${SITE_URL}/#organization`,
+      },
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '0',
+          currency: 'INR',
+        },
+        shippingDestination: {
+          '@type': 'DefinedRegion',
+          addressCountry: 'IN',
+        },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 0,
+            maxValue: 1,
+            unitCode: 'DAY',
+          },
+          transitTime: {
+            '@type': 'QuantitativeValue',
+            minValue: 2,
+            maxValue: 5,
+            unitCode: 'DAY',
+          },
+        },
+      },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+        returnMethod: 'https://schema.org/ReturnByMail',
       },
     },
     aggregateRating: {
@@ -218,5 +253,43 @@ export function getBlogPostJsonLd(post) {
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
+  };
+}
+
+/**
+ * ItemList schema for the main catalog /products page so crawlers index top SKUs cleanly.
+ */
+export function getCatalogItemListJsonLd(products = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'TableTrex India Table Tennis Equipment Catalog',
+    url: absoluteUrl('/products'),
+    numberOfItems: products.length,
+    itemListElement: products.slice(0, 24).map((product, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: absoluteUrl(`/products/${product.id}`),
+      name: `${product.name} (${product.price})`,
+    })),
+  };
+}
+
+/**
+ * ItemList schema for the /blog newsroom page.
+ */
+export function getBlogItemListJsonLd(posts = []) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'TableTrex Table Tennis Equipment Guides & Blog',
+    url: absoluteUrl('/blog'),
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      url: absoluteUrl(`/blog/${post.id}`),
+      name: post.title,
+    })),
   };
 }

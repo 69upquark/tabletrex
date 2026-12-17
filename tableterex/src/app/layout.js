@@ -27,6 +27,8 @@ export const metadata = {
     'nittaku fastarc g1 india',
     'tibhar evolution mxp india',
     'TableTrex',
+    'Table Terex',
+    'TableTerex',
   ],
   alternates: {
     canonical: '/',
