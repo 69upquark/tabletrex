@@ -175,7 +175,7 @@ export default function WhyTableTrex() {
             <div className="why-lineup-card">
               <div className="why-lineup-img-box">
                 <img
-                  src="/images/black-rubber.jpg"
+                  src="/images/products/tt-nit-123-nittaku-fastarc-g1.jpg"
                   alt="Nittaku Fastarc G-1"
                   className="why-lineup-img"
                 />

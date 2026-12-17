@@ -72,7 +72,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluegrip S2",
       "brand": "DONIC",
       "price": "₹5,729 MRP",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-don-157-donic-bluegrip-s2.jpg",
       "desc": "Chinese-style tacky topsheet paired with medium-soft European tensor sponge for surgical control and heavy backspin chops.",
       "summary": "Tacky European hybrid with surgical spin touch.",
       "profile": {
@@ -103,7 +103,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc G-1",
       "brand": "NITTAKU",
       "price": "₹5,849 MRP",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.jpg",
       "desc": "Japan #1 best-selling tensor rubber. Grip sheet generates extreme mechanical friction on high-arc looping topspins.",
       "summary": "Japan #1 power tensor rubber for aggressive loop arcs.",
       "profile": {
@@ -134,7 +134,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Evolution MX-P",
       "brand": "TIBHAR",
       "price": "₹7,215 MRP",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
       "desc": "Dynamic Red Power Sponge delivering maximum catapult velocity and extreme rotation on heavy forward loop drives.",
       "summary": "Red Power Sponge tensor for relentless offensive topspins.",
       "profile": {
@@ -260,7 +260,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Evolution MX-P",
       "brand": "TIBHAR",
       "price": "₹7,215 MRP",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
       "desc": "Hard 47.5° sponge catapulting flat hits and forward drives with blistering speed.",
       "summary": "Maximum European catapult acceleration on forward strokes.",
       "profile": {
@@ -479,7 +479,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluegrip S2",
       "brand": "DONIC",
       "price": "₹5,729 MRP",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-don-157-donic-bluegrip-s2.jpg",
       "desc": "Tacky Chinese surface with soft European sponge enables surgical short-game touch and tight drop-shots.",
       "summary": "Sticky top sheet providing surgical short-table precision.",
       "profile": {
@@ -605,7 +605,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Evolution MX-P",
       "brand": "TIBHAR",
       "price": "₹7,215 MRP",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
       "desc": "Maximum catapult acceleration and heavy topspin bite for aggressive power loopers.",
       "summary": "High-performance tensor engineered for explosive loop attacks.",
       "profile": {
@@ -636,7 +636,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc G-1",
       "brand": "NITTAKU",
       "price": "₹5,849 MRP",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.jpg",
       "desc": "Japan #1 offensive rubber delivering high arc stability on aggressive counter-loop rallies.",
       "summary": "Maximum grip topsheet for dominant offensive loop drives.",
       "profile": {

@@ -1631,7 +1631,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 126,
     "specs": "The Fastarc G-1 has the most power of the series. It's a very direct and to the point rubber. All offensive strokes from fast drives at the table to long-distance counter looping are executed with high precision. The hardest and fastest of all the Fastarcs. MADE IN JAPAN",
-    "image": "/images/black-rubber.jpg",
+    "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.jpg",
     "desc": "The Fastarc G-1 has the most power of the series. It's a very direct and to the point rubber. All offensive strokes from fast drives at the table to long-distance counter looping are executed with high precision. The hardest and fastest of all the Fastarcs. MADE IN JAPAN",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Japan"
@@ -1751,7 +1751,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 182,
     "specs": "- Offensive 5 Ply Blade with exquisite Balance. - Thickness 5.7mm. '- MADE IN JAPAN",
-    "image": "/images/stiga-blade.jpg",
+    "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.jpg",
     "desc": "- Offensive 5 Ply Blade with exquisite Balance. - Thickness 5.7mm. '- MADE IN JAPAN",
     "material": "Selected Natural Wood Plies with Carbon Composite Layers",
     "origin": "Made in Japan"
@@ -2051,7 +2051,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 174,
     "specs": "· The best of two worlds in one rubber: A sticky Chinese-style top rubber combined with a dynamic and catapult- strong sponge.",
-    "image": "/images/black-rubber.jpg",
+    "image": "/images/products/tt-don-157-donic-bluegrip-s2.jpg",
     "desc": "Official Donic BLUEGRIP S2 engineered for high-level competitive play and precision table tennis performance.",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Germany"
@@ -2591,7 +2591,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 46,
     "specs": "· Combination of Carbon & Balsa",
-    "image": "/images/donic-blade.jpg",
+    "image": "/images/products/tt-don-193-donic-waldner-black-devil.jpg",
     "desc": "Official Donic Waldner Black Devil engineered for high-level competitive play and precision table tennis performance.",
     "material": "Selected Natural Wood Plies with Carbon Composite Layers",
     "origin": "Made in Germany"
@@ -3446,7 +3446,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 72,
     "specs": "Red Power Sponge · Pro Tour Topsheet",
-    "image": "/images/tibhar-rubber.jpg",
+    "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
     "desc": "Official Tibhar EVOLUTION MX-P engineered for high-level competitive play and precision table tennis performance.",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Germany"
@@ -3596,7 +3596,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 142,
     "specs": "Pro Offensive Structure · Precision Balanced Ply",
-    "image": "/images/pro-blade.jpg",
+    "image": "/images/products/tt-tib-261-tibhar-gravity-all.jpg",
     "desc": "Official Tibhar GRAVITY ALL (NEW) engineered for high-level competitive play and precision table tennis performance.",
     "material": "Selected Natural Wood Plies with Carbon Composite Layers",
     "origin": "Made in Germany"

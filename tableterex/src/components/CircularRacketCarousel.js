@@ -41,7 +41,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity All",
       "brand": "TIBHAR",
       "price": "₹3,850 MRP",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/products/tt-tib-261-tibhar-gravity-all.jpg",
       "desc": "Balanced European all-round frame with generous sweet spot for rally consistency and touch.",
       "summary": "Balanced frame. Smooth rally progression.",
       "profile": {
@@ -417,7 +417,7 @@ export const CATEGORY_RACKETS = {
       "name": "Waldner Black Devil",
       "brand": "DONIC",
       "price": "₹10,639 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-193-donic-waldner-black-devil.jpg",
       "desc": "Balsa core enveloped in stiff carbon plies for lightning-fast counters and explosive flat kills.",
       "summary": "Ultra-fast carbon + balsa with unmatched smash velocity.",
       "profile": {
@@ -479,7 +479,7 @@ export const CATEGORY_RACKETS = {
       "name": "Nittaku Acoustic FL",
       "brand": "NITTAKU",
       "price": "₹16,979 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.jpg",
       "desc": "String-instrument acoustic lutherie technology delivering pure tactile resonance and crisp ball feedback.",
       "summary": "Japanese acoustic wood lutherie with pure touch resonance.",
       "profile": {
@@ -698,7 +698,7 @@ export const CATEGORY_RACKETS = {
       "name": "Waldner Black Devil",
       "brand": "DONIC",
       "price": "₹10,639 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-193-donic-waldner-black-devil.jpg",
       "desc": "Balsa core carbon blade delivering unmatched smash speed and stiff blocks against loopers.",
       "summary": "Explosive balsa carbon combination for aggressive counters.",
       "profile": {
@@ -729,7 +729,7 @@ export const CATEGORY_RACKETS = {
       "name": "Nittaku Acoustic FL",
       "brand": "NITTAKU",
       "price": "₹16,979 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.jpg",
       "desc": "Handmade musical instrument construction producing heavy spin arcs and deep dwell time.",
       "summary": "Japanese acoustic craftsmanship for high-spin attack.",
       "profile": {
@@ -981,7 +981,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity All",
       "brand": "TIBHAR",
       "price": "₹3,850 MRP",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/products/tt-tib-261-tibhar-gravity-all.jpg",
       "desc": "Balanced European all-round frame providing solid feedback and wide sweet spot on all strokes.",
       "summary": "Confidence builder with harmonious speed and control.",
       "profile": {

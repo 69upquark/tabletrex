@@ -39,7 +39,7 @@ const BEST_SELLERS = [
     specs: { spin: 99, speed: 86, control: 78 },
     tags: ['POWER SPONGE', 'GRIP SHEET', 'TOKYO CRAFT'],
     accent: '#ff9500',
-    img: '/images/red-rubber.jpg',
+    img: '/images/products/tt-nit-123-nittaku-fastarc-g1.jpg',
     desc: 'The #1 best-selling tensor rubber in Japan. Combines an ultra-grippy top sheet with elastic power sponge for high-arc looping consistency.',
   },
   {
@@ -58,7 +58,7 @@ const BEST_SELLERS = [
     specs: { spin: 96, speed: 94, control: 70 },
     tags: ['RED POWER SPONGE', 'MAX CATAPULT', 'GERMAN TENSOR'],
     accent: '#e06830',
-    img: '/images/tibhar-rubber.jpg',
+    img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg',
     desc: 'Dynamic offensive rubber engineered for maximum catapult and explosive velocity on heavy forward top-spin drives.',
   },
   {
@@ -96,7 +96,7 @@ const BEST_SELLERS = [
     specs: { spin: 97, speed: 82, control: 88 },
     tags: ['CHINESE TACKY SURFACE', 'DYNAMIC SPONGE', 'PINPOINT CONTROL'],
     accent: '#2ed573',
-    img: '/images/black-rubber.jpg',
+    img: '/images/products/tt-don-157-donic-bluegrip-s2.jpg',
     desc: 'The best of both worlds: Chinese-style grippy top sheet paired with a medium-soft European tensor sponge for surgical ball control and heavy spin.',
   },
   {
