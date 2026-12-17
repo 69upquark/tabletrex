@@ -26,6 +26,12 @@ const COLLECTION_LINKS = [
   { label: 'Nittaku India', href: '/collections/nittaku-table-tennis-india' },
   { label: 'Tibhar India', href: '/collections/tibhar-table-tennis-india' },
 ];
+const POLICY_LINKS = [
+  { label: 'Return Policy', href: '/return-policy' },
+  { label: 'Shipping Policy', href: '/shipping-policy' },
+  { label: 'Privacy Policy', href: '/privacy-policy' },
+  { label: 'Terms of Service', href: '/terms' },
+];
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -158,6 +164,37 @@ export default function Footer() {
             }}
           >
             {col.label}
+          </Link>
+        ))}
+      </div>
+
+      {/* Store Policies Strip */}
+      <div
+        style={{
+          maxWidth: '1320px',
+          margin: '18px auto 0',
+          padding: '16px 24px 0',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '10px 18px',
+        }}
+      >
+        <span className="footer-col-title" style={{ marginBottom: 0 }}>[ POLICIES ]</span>
+        {POLICY_LINKS.map((policy) => (
+          <Link
+            key={policy.href}
+            href={policy.href}
+            style={{
+              fontSize: '0.72rem',
+              letterSpacing: '0.06em',
+              color: 'rgba(245,240,232,0.72)',
+              textDecoration: 'none',
+              textTransform: 'uppercase',
+            }}
+          >
+            {policy.label}
           </Link>
         ))}
       </div>
