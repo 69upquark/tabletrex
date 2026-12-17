@@ -150,7 +150,7 @@ export default function WhyTableTrex() {
               <div className="why-lineup-info">
                 <span className="why-lineup-brand text-label" style={{ color: 'var(--orange)', fontSize: '0.65rem' }}>BUTTERFLY</span>
                 <span className="why-lineup-title">TIMO BOLL ALC</span>
-                <span className="why-lineup-sub text-label">₹24,200 MRP · Arylate-Carbon Attack</span>
+                <span className="why-lineup-sub text-label">₹12,807 (47% OFF MRP ₹24,200) · Arylate-Carbon Attack</span>
                 <span className="why-lineup-dash">—</span>
               </div>
             </Link>
@@ -167,7 +167,7 @@ export default function WhyTableTrex() {
               <div className="why-lineup-info">
                 <span className="why-lineup-brand text-label" style={{ color: 'var(--orange)', fontSize: '0.65rem' }}>BUTTERFLY</span>
                 <span className="why-lineup-title">TENERGY 05</span>
-                <span className="why-lineup-sub text-label">₹10,600 MRP · Spring Sponge Spin</span>
+                <span className="why-lineup-sub text-label">₹5,610 (47% OFF MRP ₹10,600) · Spring Sponge Spin</span>
                 <span className="why-lineup-dash">—</span>
               </div>
             </Link>
@@ -184,7 +184,7 @@ export default function WhyTableTrex() {
               <div className="why-lineup-info">
                 <span className="why-lineup-brand text-label" style={{ color: 'var(--orange)', fontSize: '0.65rem' }}>NITTAKU</span>
                 <span className="why-lineup-title">FASTARC G-1</span>
-                <span className="why-lineup-sub text-label">₹5,849 MRP · Japan #1 High Arc Loop</span>
+                <span className="why-lineup-sub text-label">₹3,095 (47% OFF MRP ₹5,849) · Japan #1 High Arc Loop</span>
                 <span className="why-lineup-dash">—</span>
               </div>
             </Link>

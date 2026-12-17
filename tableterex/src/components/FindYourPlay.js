@@ -110,21 +110,21 @@ const RUBBER_CARDS = [
 ];
 
 const RACKET_PICKS = {
-  BEGINNER: { name: 'Donic Waldner Allplay', brand: 'DONIC', price: '₹5,089 MRP', desc: 'PERFECT FIRST BLADE. ALL-ROUND SWEDISH TOUCH.' },
-  INTERMEDIATE: { name: 'Tibhar Gravity All', brand: 'TIBHAR', price: '₹3,850 MRP', desc: 'UPGRADE READY. PROGRESSIVE SWEET SPOT FOR PACE.' },
-  ADVANCED: { name: 'Nittaku Acoustic FL', brand: 'NITTAKU', price: '₹16,979 MRP', desc: 'ACOUSTIC LUTHERIE. PURE TACTILE RESONANCE.' },
-  OFFENSIVE: { name: 'Butterfly Timo Boll ALC', brand: 'BUTTERFLY', price: '₹24,200 MRP', desc: 'ARYLATE-CARBON. WORLD-CLASS TOURNAMENT STANDARD.' },
-  DEFENSIVE: { name: 'Nittaku Flyatt Carbon', brand: 'NITTAKU', price: '₹6,129 MRP', desc: 'DEFENSIVE CARBON. SUPREME DAMPENING FOR CHOPPERS.' },
-  'ALL-ROUND': { name: 'Donic Waldner Off 2016', brand: 'DONIC', price: '₹6,819 MRP', desc: 'JAN-OVE WALDNER EDITION. BALANCED FOR EVERY ZONE.' },
+  BEGINNER: { name: 'Donic Waldner Allplay', brand: 'DONIC', price: '₹2,693 · 47% OFF (MRP ₹5,089)', desc: 'PERFECT FIRST BLADE. ALL-ROUND SWEDISH TOUCH.' },
+  INTERMEDIATE: { name: 'Tibhar Gravity All', brand: 'TIBHAR', price: '₹2,037 · 47% OFF (MRP ₹3,850)', desc: 'UPGRADE READY. PROGRESSIVE SWEET SPOT FOR PACE.' },
+  ADVANCED: { name: 'Nittaku Acoustic FL', brand: 'NITTAKU', price: '₹8,985 · 47% OFF (MRP ₹16,979)', desc: 'ACOUSTIC LUTHERIE. PURE TACTILE RESONANCE.' },
+  OFFENSIVE: { name: 'Butterfly Timo Boll ALC', brand: 'BUTTERFLY', price: '₹12,807 · 47% OFF (MRP ₹24,200)', desc: 'ARYLATE-CARBON. WORLD-CLASS TOURNAMENT STANDARD.' },
+  DEFENSIVE: { name: 'Nittaku Flyatt Carbon', brand: 'NITTAKU', price: '₹3,243 · 47% OFF (MRP ₹6,129)', desc: 'DEFENSIVE CARBON. SUPREME DAMPENING FOR CHOPPERS.' },
+  'ALL-ROUND': { name: 'Donic Waldner Off 2016', brand: 'DONIC', price: '₹3,609 · 47% OFF (MRP ₹6,819)', desc: 'JAN-OVE WALDNER EDITION. BALANCED FOR EVERY ZONE.' },
 };
 
 const RUBBER_PICKS = {
-  SPIN: { name: 'Nittaku Hurricane 8-80 Power', brand: 'NITTAKU', price: '₹6,129 MRP', desc: 'STICKY-ELASTIC TACKY TENSOR. DEADLY TOPSPIN ARC.' },
-  SPEED: { name: 'Tibhar Evolution MX-P', brand: 'TIBHAR', price: '₹7,215 MRP', desc: 'RED POWER SPONGE. MAXIMUM CATAPULT ACCELERATION.' },
-  CONTROL: { name: 'Donic Liga', brand: 'DONIC', price: '₹2,275 MRP', desc: 'HIGH-GRIP ELASTIC SHEET FOR PINPOINT TOUCH.' },
-  OFFENSIVE: { name: 'Butterfly Tenergy 05', brand: 'BUTTERFLY', price: '₹10,600 MRP', desc: 'SPRING SPONGE TENSOR. #1 ON THE WORLD PRO TOUR.' },
-  DEFENSIVE: { name: 'Donic Spike P2', brand: 'DONIC', price: '₹4,109 MRP', desc: 'LONG-PIPS WITH SOFT SPONGE FOR HEAVY BACKSPIN.' },
-  'ALL-ROUND': { name: 'Nittaku Fastarc S1', brand: 'NITTAKU', price: '₹4,629 MRP', desc: 'SOFT-FEEL JAPANESE TENSOR FOR CONSISTENT RALLIES.' },
+  SPIN: { name: 'Nittaku Hurricane 8-80 Power', brand: 'NITTAKU', price: '₹3,243 · 47% OFF (MRP ₹6,129)', desc: 'STICKY-ELASTIC TACKY TENSOR. DEADLY TOPSPIN ARC.' },
+  SPEED: { name: 'Tibhar Evolution MX-P', brand: 'TIBHAR', price: '₹3,818 · 47% OFF (MRP ₹7,215)', desc: 'RED POWER SPONGE. MAXIMUM CATAPULT ACCELERATION.' },
+  CONTROL: { name: 'Donic Liga', brand: 'DONIC', price: '₹1,204 · 47% OFF (MRP ₹2,275)', desc: 'HIGH-GRIP ELASTIC SHEET FOR PINPOINT TOUCH.' },
+  OFFENSIVE: { name: 'Butterfly Tenergy 05', brand: 'BUTTERFLY', price: '₹5,610 · 47% OFF (MRP ₹10,600)', desc: 'SPRING SPONGE TENSOR. #1 ON THE WORLD PRO TOUR.' },
+  DEFENSIVE: { name: 'Donic Spike P2', brand: 'DONIC', price: '₹2,174 · 47% OFF (MRP ₹4,109)', desc: 'LONG-PIPS WITH SOFT SPONGE FOR HEAVY BACKSPIN.' },
+  'ALL-ROUND': { name: 'Nittaku Fastarc S1', brand: 'NITTAKU', price: '₹2,450 · 47% OFF (MRP ₹4,629)', desc: 'SOFT-FEEL JAPANESE TENSOR FOR CONSISTENT RALLIES.' },
 };
 
 export default function FindYourPlay() {

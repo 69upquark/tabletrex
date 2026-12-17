@@ -52,8 +52,9 @@ export default function ProductDetailClient({ productId }) {
 
   // Calculate pricing numbers
   const numericPrice = product?.numericPrice || 1500;
-  const mrpPrice = Math.round(numericPrice * 1.18);
-  const savings = mrpPrice - numericPrice;
+  const mrpPrice = product?.mrpPrice || Math.round(numericPrice / 0.5292);
+  const savings = Math.max(0, mrpPrice - numericPrice);
+  const discountPct = product?.discountPercent || Math.round((savings / mrpPrice) * 100);
 
   // Cart total calculations
   const cartCount = cart.reduce((total, item) => total + item.qty, 0);
@@ -255,8 +256,8 @@ export default function ProductDetailClient({ productId }) {
             <div className="pd-price-box">
               <div className="pd-price-row">
                 <span className="pd-current-price">{product.price}</span>
-                <span className="pd-mrp-price">₹{mrpPrice.toLocaleString('en-IN')}.00</span>
-                <span className="pd-save-pill">Save ₹{savings.toLocaleString('en-IN')} (15% OFF)</span>
+                <span className="pd-mrp-price">₹{mrpPrice.toLocaleString('en-IN')}.00 MRP</span>
+                <span className="pd-save-pill">Save ₹{savings.toLocaleString('en-IN')} ({discountPct}% OFF)</span>
               </div>
               <span className="pd-tax-note">
                 Inclusive of GST · Free Express Insured Pan-India Shipping

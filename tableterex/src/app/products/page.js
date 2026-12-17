@@ -910,6 +910,8 @@ export default function ProductsPage() {
                 const isFav = wishlist.includes(prod.id);
                 const inCart = cart.find((item) => item.id === prod.id);
                 const displayPrice = typeof prod.price === 'string' ? prod.price.replace(/\.00$/, '') : prod.price;
+                const displayMrp = typeof prod.mrp === 'string' ? prod.mrp.replace(/\.00$/, '') : '';
+                const discountPct = prod.discountPercent || 47;
 
                 return (
                   <Link
@@ -959,7 +961,11 @@ export default function ProductsPage() {
                       <div className="nl-card-text">
                         <h3 className="nl-card-title">{prod.name}</h3>
                         <div className="nl-card-subtitle">{prod.brand}</div>
-                        <div className="nl-card-price">{displayPrice}</div>
+                        <div className="nl-card-price-row">
+                          <div className="nl-card-price">{displayPrice}</div>
+                          {displayMrp && <span className="nl-card-mrp">{displayMrp}</span>}
+                          <span className="nl-card-off-badge">{discountPct}% OFF</span>
+                        </div>
                       </div>
 
                       {/* White Squircle Animated Add-To-Cart Button (Bottom Right) */}

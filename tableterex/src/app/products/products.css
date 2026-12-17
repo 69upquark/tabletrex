@@ -1182,15 +1182,40 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
+.nl-card-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .nl-card-price {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Outfit', 'Inter', sans-serif;
-  font-size: 1.6rem;
-  font-weight: 600;
+  font-size: 1.5rem;
+  font-weight: 700;
   color: #ffffff;
   line-height: 1;
   letter-spacing: -0.02em;
   margin: 0;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.nl-card-mrp {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.58);
+  text-decoration: line-through;
+}
+
+.nl-card-off-badge {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  background: #e06830;
+  padding: 2px 7px;
+  border-radius: 999px;
 }
 
 /* ==========================================================================
