@@ -16,19 +16,10 @@ export default function ProductDetailClient({ productId }) {
     return ALL_PRODUCTS.find((p) => p.id === productId);
   }, [productId]);
 
-  // Gallery perspectives
+  // Gallery perspectives — show only the product's actual image (no filler thumbnails)
   const galleryImages = useMemo(() => {
     if (!product) return [];
-    const primary = [{ id: 'front', label: 'Primary View', src: product.image }];
-    if (product.brand?.toLowerCase() === 'butterfly') {
-      return primary;
-    }
-    return [
-      ...primary,
-      { id: 'profile', label: 'Edge Profile', src: '/images/pro-blade.jpg' },
-      { id: 'texture', label: 'Build Texture', src: '/images/tibhar-rubber.jpg' },
-      { id: 'action', label: 'Tournament Action', src: '/images/hero-athlete.jpg' },
-    ];
+    return [{ id: 'front', label: 'Primary View', src: product.image }];
   }, [product]);
 
   const [activeImgIndex, setActiveImgIndex] = useState(0);
