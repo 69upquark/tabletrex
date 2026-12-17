@@ -43,7 +43,7 @@ const CATS = [
     desc: 'Ready-to-play rackets from leading table tennis brands.',
     href: '#ready-made-bats',
     cta: 'VIEW BATS',
-    img: '/images/donic-blade.jpg',
+    img: '/images/custom-racket.jpg',
     accent: false,
   },
   {
@@ -54,7 +54,7 @@ const CATS = [
     desc: 'Training and match balls in multiple grades and pack sizes.',
     href: '/products?category=Balls',
     cta: 'VIEW BALLS',
-    img: '/images/why-lineup-bottle-feathered.jpg',
+    img: '/images/category-balls.jpg',
     accent: false,
   },
   {
@@ -65,7 +65,7 @@ const CATS = [
     desc: 'Grips, edge tape, rubber care, cases, bags and essential table tennis gear.',
     href: '/products?category=Accessories',
     cta: 'VIEW ACCESSORIES',
-    img: '/images/why-hero-racket.jpg',
+    img: '/images/category-accessories.jpg',
     accent: false,
   },
 ];
