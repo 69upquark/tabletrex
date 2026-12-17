@@ -1,6 +1,5 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { IsometricCartIcon } from '@/components/icons';
 
 /**
  * AnimatedCartButton
@@ -75,12 +74,32 @@ export default function AnimatedCartButton({
       disabled={animState !== 'idle'}
     >
       <div className={`nl-cart-lap-wrap ${isRunning ? 'is-running' : isSuccess ? 'is-landed' : ''}`}>
-        <IsometricCartIcon
-          size={30}
-          showArrow={animState === 'idle'}
-          isSuccess={isSuccess}
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
           className="nl-cart-icon-svg"
-        />
+        >
+          <circle cx="9" cy="20" r="1.5" fill="#111110" />
+          <circle cx="19" cy="20" r="1.5" fill="#111110" />
+          <path
+            d="M2.5 3.5H5.5L7.9 15.1C8.05 15.8 8.67 16.3 9.4 16.3H18.8C19.5 16.3 20.1 15.83 20.28 15.15L21.8 8.5H6.5"
+            stroke="#111110"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M11 11.8L13.2 14L17.6 9.6"
+            stroke="#111110"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className={`nl-cart-checkmark ${isSuccess ? 'is-visible' : ''}`}
+          />
+        </svg>
       </div>
     </button>
   );

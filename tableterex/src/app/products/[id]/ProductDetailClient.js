@@ -7,7 +7,6 @@ import { ALL_PRODUCTS } from '@/data/allProducts';
 import Footer from '@/components/Footer';
 import { getWhatsAppProductUrl, getWhatsAppCartUrl } from '@/utils/whatsapp';
 import { getRubberThicknessOptions, getRubberColorOptions, getBladeGripOptions } from '@/utils/productOptions';
-import { IsometricHeartIcon } from '@/components/icons';
 import './product-detail.css';
 
 export default function ProductDetailClient({ productId }) {
@@ -190,7 +189,18 @@ export default function ProductDetailClient({ productId }) {
                 onClick={() => setIsWishlisted((prev) => !prev)}
                 aria-label={isWishlisted ? 'Remove from wishlist' : 'Save to wishlist'}
               >
-                <IsometricHeartIcon size={22} active={isWishlisted} />
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill={isWishlisted ? '#ff3b30' : 'none'}
+                  stroke={isWishlisted ? '#ff3b30' : '#111110'}
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
               </button>
 
               <img
