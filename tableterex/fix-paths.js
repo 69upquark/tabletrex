@@ -9,9 +9,14 @@ if (!fs.existsSync(outDir)) {
 }
 
 const isGithubActions = process.env.GITHUB_ACTIONS === 'true';
+const hasCustomDomain = fs.existsSync(path.join(__dirname, 'public', 'CNAME'));
 
-if (!isGithubActions) {
-  console.log('Not running in GitHub Actions, skipping path fix.');
+if (!isGithubActions || hasCustomDomain) {
+  console.log(
+    hasCustomDomain
+      ? 'Custom domain (CNAME) detected, skipping /tabletrex/ path fix.'
+      : 'Not running in GitHub Actions, skipping path fix.'
+  );
   process.exit(0);
 }
 
