@@ -6,8 +6,12 @@ import Navbar from '@/components/Navbar';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import WaterCanvas from '@/components/WaterCanvas';
 import Footer from '@/components/Footer';
-import { getWhatsAppCartUrl } from '@/utils/whatsapp';
 import AnimatedCartButton from '@/components/AnimatedCartButton';
+import StoreDrawer from '@/components/StoreDrawer';
+import {
+  usePersistentCart,
+  usePersistentWishlist,
+} from '@/utils/storeStorage';
 import './products.css';
 
 /* ─── 4 Value Props for the Continuous Right-to-Left Marquee ─── */
@@ -431,9 +435,10 @@ export default function ProductsPage() {
   const [activeSubGroup, setActiveSubGroup] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
   const [visibleCount, setVisibleCount] = useState(24);
-  const [wishlist, setWishlist] = useState([]);
-  const [cart, setCart] = useState([]);
+  const [wishlist, setWishlist] = usePersistentWishlist();
+  const [cart, setCart] = usePersistentCart();
   const [cartOpen, setCartOpen] = useState(false);
+  const [drawerTab, setDrawerTab] = useState('bag');
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [openBrandDropdown, setOpenBrandDropdown] = useState(null);
@@ -475,9 +480,11 @@ export default function ProductsPage() {
       return [...prev, { ...product, qty: 1 }];
     });
     if (immediateDrawer) {
+      setDrawerTab('bag');
       setCartOpen(true);
     } else {
       setTimeout(() => {
+        setDrawerTab('bag');
         setCartOpen(true);
       }, 1750);
     }
@@ -543,21 +550,25 @@ export default function ProductsPage() {
               className="nav-action-btn"
               aria-label="Wishlist"
               onClick={() => {
-                const el = document.getElementById('bestsellers');
-                if (el) el.scrollIntoView({ behavior: 'smooth' });
+                setDrawerTab('wishlist');
+                setCartOpen(true);
               }}
               title="Saved Wishlist"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
+              <span>WISHLIST</span>
               {wishlist.length > 0 && <span className="nav-action-badge">{wishlist.length}</span>}
             </button>
 
             {/* Cart Trigger with Count */}
             <button
               className="nav-action-btn"
-              onClick={() => setCartOpen(true)}
+              onClick={() => {
+                setDrawerTab('bag');
+                setCartOpen(true);
+              }}
               aria-label="Shopping Cart"
               title="View Shopping Bag"
             >
@@ -1226,104 +1237,20 @@ export default function ProductsPage() {
         </div>
       )}
 
-      {/* ── 15. SLIDE-OUT MINI CART DRAWER ── */}
-      {cartOpen && (
-        <div className="nl-drawer-backdrop" onClick={() => setCartOpen(false)}>
-          <div className="nl-drawer" onClick={(e) => e.stopPropagation()}>
-            <div className="nl-drawer-header">
-              <h3 className="nl-drawer-title nl-serif">
-                Your Bag ({cartCount})
-              </h3>
-              <button
-                className="nl-drawer-close"
-                onClick={() => setCartOpen(false)}
-                aria-label="Close cart"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="nl-drawer-items">
-              {cart.length === 0 ? (
-                <div className="nl-drawer-empty">
-                  <p>Your shopping bag is empty.</p>
-                  <button
-                    className="nl-btn-primary"
-                    onClick={() => setCartOpen(false)}
-                  >
-                    CONTINUE SHOPPING
-                  </button>
-                </div>
-              ) : (
-                cart.map((item) => (
-                  <div key={item.id} className="nl-drawer-item">
-                    <img
-                      src={item.image}
-                      alt={item.name}
-                      className="nl-drawer-item-img"
-                    />
-                    <div className="nl-drawer-item-info">
-                      <h4 className="nl-drawer-item-name">{item.name}</h4>
-                      <div className="nl-drawer-item-price">{item.price}</div>
-                      <div className="nl-qty-ctrl">
-                        <button
-                          className="nl-qty-btn"
-                          onClick={() => updateCartQty(item.id, -1)}
-                        >
-                          −
-                        </button>
-                        <span className="nl-qty-num">{item.qty}</span>
-                        <button
-                          className="nl-qty-btn"
-                          onClick={() => updateCartQty(item.id, 1)}
-                        >
-                          +
-                        </button>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-
-            {cart.length > 0 && (
-              <div className="nl-drawer-footer">
-                <div className="nl-drawer-total">
-                  <span>Subtotal:</span>
-                  <span className="nl-total-num">
-                    ₹{cartTotal.toLocaleString('en-IN')}.00
-                  </span>
-                </div>
-                <a
-                  href={getWhatsAppCartUrl(cart, cartTotal)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nl-btn-primary"
-                  style={{
-                    width: '100%',
-                    marginBottom: '10px',
-                    background: '#25D366',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    gap: '10px',
-                    textDecoration: 'none',
-                    fontWeight: 700,
-                  }}
-                >
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.12c-.24.68-1.39 1.31-1.92 1.39-.5.08-1.14.12-3.69-.93-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.32-1.76-1.32-3.36s.84-2.39 1.14-2.72c.3-.33.66-.41.88-.41.22 0 .44 0 .63.01.2.01.47-.08.74.56.27.66.93 2.27 1.01 2.44.08.16.14.36.03.58-.11.22-.16.36-.33.56-.16.2-.35.45-.5.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.96 1.04-1.29.22-.33.44-.27.74-.16.3.11 1.92.9 2.25 1.06.33.16.55.25.63.39.08.14.08.82-.16 1.5z" />
-                  </svg>
-                  <span>ORDER VIA WHATSAPP →</span>
-                </a>
-                <div style={{ textAlign: 'center', fontSize: '0.65rem', color: 'var(--gray)' }}>
-                  100% Guaranteed Genuine Equipment with Free Assembly
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      {/* ── 15. PREMIUM SLIDE-OUT BAG & WISHLIST DRAWER ── */}
+      <StoreDrawer
+        open={cartOpen}
+        activeTab={drawerTab}
+        onTabChange={setDrawerTab}
+        onClose={() => setCartOpen(false)}
+        cart={cart}
+        wishlistIds={wishlist}
+        onUpdateQty={updateCartQty}
+        onRemoveFromCart={(id) => setCart((prev) => prev.filter((item) => item.id !== id))}
+        onClearCart={() => setCart([])}
+        onAddToCart={addToCart}
+        onToggleWishlist={toggleWishlist}
+      />
     </div>
   );
 }
