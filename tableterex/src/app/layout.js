@@ -1,10 +1,71 @@
 import './globals.css';
 import ExtensionCleaner from '@/components/ExtensionCleaner';
+import {
+  SITE_URL,
+  SITE_NAME,
+  DEFAULT_OG_IMAGE,
+  getSiteJsonLd,
+  serializeJsonLd,
+} from '@/utils/seo';
 
 export const metadata = {
-  title: 'TableTerex — Premium Table Tennis Equipment',
-  description: 'Shop the finest table tennis rackets, rubbers & accessories. Precision-engineered for champions. Free shipping above ₹999.',
-  keywords: 'table tennis, rackets, rubbers, ping pong, butterfly, stiga, donic, tabletennis equipment india',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'TableTrex India — Buy Table Tennis Blades, Rubbers & Rackets Online',
+    template: '%s | TableTrex India',
+  },
+  description:
+    'Shop 100% authentic Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and 3-star balls in India at competitive wholesale-direct prices with free VOC-free assembly and shipping above ₹999.',
+  keywords: [
+    'table tennis equipment india',
+    'buy table tennis racket india',
+    'table tennis blades india',
+    'table tennis rubbers online',
+    'butterfly tenergy india',
+    'butterfly dignics 09c price india',
+    'donic bluestorm india',
+    'nittaku fastarc g1 india',
+    'tibhar evolution mxp india',
+    'TableTrex',
+  ],
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    url: SITE_URL,
+    siteName: SITE_NAME,
+    title: 'TableTrex India — Pro Table Tennis Blades, Rubbers & Custom Rackets',
+    description:
+      'Authentic Butterfly, Nittaku, Donic & Tibhar table tennis equipment at competitive Indian prices. Free custom racket assembly & Pan-India insured shipping.',
+    images: [
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 630,
+        alt: 'TableTrex India — Pro Table Tennis Equipment Store',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'TableTrex India — Pro Table Tennis Equipment Store',
+    description:
+      'Authentic Butterfly, Nittaku, Donic & Tibhar blades, rubbers & rackets in India with custom VOC-free assembly.',
+    images: [DEFAULT_OG_IMAGE],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+      'max-video-preview': -1,
+    },
+  },
 };
 
 const extensionCleanScript = `
@@ -71,6 +132,10 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body suppressHydrationWarning>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(getSiteJsonLd()) }}
+        />
         <ExtensionCleaner />
         {children}
       </body>

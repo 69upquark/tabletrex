@@ -1,0 +1,52 @@
+import { ALL_PRODUCTS } from '@/data/allProducts';
+import { BLOG_POSTS } from '@/data/blogPosts';
+import { SITE_URL } from '@/utils/seo';
+
+export const dynamic = 'force-static';
+
+export default function sitemap() {
+  const lastModified = new Date('2026-12-17T00:00:00.000Z');
+
+  const staticRoutes = [
+    {
+      url: SITE_URL,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 1.0,
+    },
+    {
+      url: `${SITE_URL}/products`,
+      lastModified,
+      changeFrequency: 'daily',
+      priority: 0.95,
+    },
+    {
+      url: `${SITE_URL}/blog`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
+      url: `${SITE_URL}/about`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+  ];
+
+  const productRoutes = ALL_PRODUCTS.map((product) => ({
+    url: `${SITE_URL}/products/${product.id}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const blogRoutes = BLOG_POSTS.map((post) => ({
+    url: `${SITE_URL}/blog/${post.id}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.75,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...blogRoutes];
+}

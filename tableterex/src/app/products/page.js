@@ -595,6 +595,7 @@ export default function ProductsPage() {
           <img
             src="/images/hero-action.jpg"
             alt="Table tennis pro player in action"
+            fetchPriority="high"
           />
           <div className="hero-bg-overlay" />
         </div>
@@ -604,10 +605,10 @@ export default function ProductsPage() {
             OFFICIAL STORE &nbsp;•&nbsp; INDIA&apos;S PREMIUM TABLE TENNIS CATALOG
           </span>
 
-          <div className="hero-headline-wrap">
+          <h1 className="hero-headline-wrap" style={{ marginTop: 0, fontWeight: 'inherit' }}>
             <span className="hero-line-1 text-display">PLAY BEYOND</span>
             <span className="hero-line-2 text-display hero-accent">LIMITS</span>
-          </div>
+          </h1>
 
           <div className="hero-text-badge">
             WHOLESALE PRICES · RETAIL QUANTITIES

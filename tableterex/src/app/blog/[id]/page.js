@@ -1,4 +1,10 @@
 import { BLOG_POSTS } from '@/data/blogPosts';
+import {
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  getBlogPostJsonLd,
+  serializeJsonLd,
+} from '@/utils/seo';
 import BlogPostClient from './BlogPostClient';
 
 /**
@@ -10,7 +16,64 @@ export function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }) {
+  const resolvedParams = await params;
+  const post = BLOG_POSTS.find((p) => p.id === resolvedParams?.id);
+
+  if (!post) {
+    return {
+      title: 'Article Not Found',
+      robots: { index: false, follow: false },
+    };
+  }
+
+  const imagePath = post.image || DEFAULT_OG_IMAGE;
+
+  return {
+    title: post.title,
+    description: post.excerpt,
+    keywords: Array.isArray(post.tags)
+      ? [...post.tags, 'table tennis guide india', 'TableTrex']
+      : ['table tennis equipment guide', 'TableTrex'],
+    alternates: {
+      canonical: `/blog/${post.id}`,
+    },
+    openGraph: {
+      type: 'article',
+      url: absoluteUrl(`/blog/${post.id}`),
+      title: post.title,
+      description: post.excerpt,
+      images: [
+        {
+          url: imagePath,
+          alt: post.title,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: post.title,
+      description: post.excerpt,
+      images: [imagePath],
+    },
+  };
+}
+
 export default async function Page({ params }) {
   const resolvedParams = await params;
-  return <BlogPostClient postId={resolvedParams?.id} />;
+  const post = BLOG_POSTS.find((p) => p.id === resolvedParams?.id);
+
+  return (
+    <>
+      {post && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getBlogPostJsonLd(post)),
+          }}
+        />
+      )}
+      <BlogPostClient postId={resolvedParams?.id} />
+    </>
+  );
 }
