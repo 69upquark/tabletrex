@@ -6,6 +6,7 @@ import Navbar from '@/components/Navbar';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import Footer from '@/components/Footer';
 import { getWhatsAppProductUrl, getWhatsAppCartUrl } from '@/utils/whatsapp';
+import { getRubberThicknessOptions, getRubberColorOptions, getBladeGripOptions } from '@/utils/productOptions';
 import { IsometricHeartIcon } from '@/components/icons';
 import './product-detail.css';
 
@@ -33,14 +34,13 @@ export default function ProductDetailClient({ productId }) {
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
   // Configuration options
-  const isRubber = product?.category?.toLowerCase().includes('rubber');
-  const isBladeOrBat =
-    product?.category?.toLowerCase().includes('blade') ||
-    product?.category?.toLowerCase().includes('bat');
+  const thicknessOptions = useMemo(() => getRubberThicknessOptions(product), [product]);
+  const colorOptions = useMemo(() => getRubberColorOptions(product), [product]);
+  const gripOptions = useMemo(() => getBladeGripOptions(product), [product]);
 
-  const [selectedThickness, setSelectedThickness] = useState(isRubber ? '2.1mm (Max)' : '');
-  const [selectedColor, setSelectedColor] = useState(isRubber ? 'Black' : '');
-  const [selectedGrip, setSelectedGrip] = useState(isBladeOrBat ? 'Flared (FL)' : '');
+  const [selectedThickness, setSelectedThickness] = useState(thicknessOptions[0] || '');
+  const [selectedColor, setSelectedColor] = useState(colorOptions[0] || '');
+  const [selectedGrip, setSelectedGrip] = useState(gripOptions[0] || '');
 
   // Quantity & Cart State
   const [qty, setQty] = useState(1);
@@ -276,72 +276,75 @@ export default function ProductDetailClient({ productId }) {
             {/* ── Option Selectors ── */}
 
             {/* Sponge Thickness for Rubbers */}
-            {isRubber && (
+            {thicknessOptions.length > 0 && (
               <div className="pd-option-block">
                 <div className="pd-option-label">
                   <span>Sponge Thickness</span>
                   <span className="pd-option-chosen">{selectedThickness}</span>
                 </div>
-                <div className="pd-pills-row">
-                  {['2.1mm (Max)', '1.9mm', '2.0mm'].map((th) => (
-                    <button
-                      key={th}
-                      type="button"
-                      className={`pd-pill-btn${selectedThickness === th ? ' active' : ''}`}
-                      onClick={() => setSelectedThickness(th)}
-                    >
-                      {th}
-                    </button>
-                  ))}
-                </div>
+                {thicknessOptions.length > 1 && (
+                  <div className="pd-pills-row">
+                    {thicknessOptions.map((th) => (
+                      <button
+                        key={th}
+                        type="button"
+                        className={`pd-pill-btn${selectedThickness === th ? ' active' : ''}`}
+                        onClick={() => setSelectedThickness(th)}
+                      >
+                        {th}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
             {/* Color for Rubbers */}
-            {isRubber && (
+            {colorOptions.length > 0 && (
               <div className="pd-option-block">
                 <div className="pd-option-label">
                   <span>Rubber Sheet Color</span>
                   <span className="pd-option-chosen">{selectedColor}</span>
                 </div>
-                <div className="pd-pills-row">
-                  {[
-                    { name: 'Black', class: 'black' },
-                    { name: 'Red', class: 'red' },
-                  ].map((c) => (
-                    <button
-                      key={c.name}
-                      type="button"
-                      className={`pd-color-pill${selectedColor === c.name ? ' active' : ''}`}
-                      onClick={() => setSelectedColor(c.name)}
-                    >
-                      <span className={`pd-color-dot ${c.class}`} />
-                      <span>{c.name}</span>
-                    </button>
-                  ))}
-                </div>
+                {colorOptions.length > 1 && (
+                  <div className="pd-pills-row">
+                    {colorOptions.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        className={`pd-color-pill${selectedColor === c ? ' active' : ''}`}
+                        onClick={() => setSelectedColor(c)}
+                      >
+                        <span className={`pd-color-dot ${c.toLowerCase()}`} />
+                        <span>{c}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
-            {/* Handle Grip for Blades / Bats */}
-            {isBladeOrBat && (
+            {/* Handle Grip for Blades */}
+            {gripOptions.length > 0 && (
               <div className="pd-option-block">
                 <div className="pd-option-label">
                   <span>Handle / Grip Type</span>
                   <span className="pd-option-chosen">{selectedGrip}</span>
                 </div>
-                <div className="pd-pills-row">
-                  {['Flared (FL)', 'Straight (ST)', 'Anatomic (AN)', 'Penhold (CS)'].map((grip) => (
-                    <button
-                      key={grip}
-                      type="button"
-                      className={`pd-pill-btn${selectedGrip === grip ? ' active' : ''}`}
-                      onClick={() => setSelectedGrip(grip)}
-                    >
-                      {grip}
-                    </button>
-                  ))}
-                </div>
+                {gripOptions.length > 1 && (
+                  <div className="pd-pills-row">
+                    {gripOptions.map((grip) => (
+                      <button
+                        key={grip}
+                        type="button"
+                        className={`pd-pill-btn${selectedGrip === grip ? ' active' : ''}`}
+                        onClick={() => setSelectedGrip(grip)}
+                      >
+                        {grip}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
