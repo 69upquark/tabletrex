@@ -3431,7 +3431,7 @@ export const ALL_PRODUCTS = [
     "rating": 4,
     "reviews": 65,
     "specs": "Red Power Sponge · Pro Tour Topsheet",
-    "image": "/images/tibhar-rubber.jpg",
+    "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
     "desc": "Official Tibhar EVOLUTION MX-P 50° engineered for high-level competitive play and precision table tennis performance.",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Germany"
