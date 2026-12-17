@@ -64,17 +64,41 @@ export function getRubberThicknessOptions(product) {
 
 export function getRubberColorOptions(product) {
   if (!product || !product.category?.toLowerCase().includes('rubber')) return [];
+  const name = product.name.toLowerCase().replace(/\s+/g, ' ').trim();
+  const brand = (product.brand || '').toLowerCase();
+
+  if (brand === 'tibhar') {
+    if (name.includes('quantum x pro')) return ['Black', 'Red', 'Blue', 'Pink', 'Violet'];
+    if (name.includes('grass d.techs')) return ['Black', 'Red', 'Green'];
+    if (name.includes('tibhar game')) return ['Black', 'Red', 'Blue', 'Green', 'Pink', 'Violet'];
+    return ['Black', 'Red'];
+  }
+
+  if (brand === 'donic') {
+    if (name.includes('barracudda') && !name.includes('big slam')) {
+      return ['Black', 'Red', 'Blue', 'Pink', 'Violet'];
+    }
+    if (name.includes('acuda s1') && !name.includes('turbo')) {
+      return ['Black', 'Red', 'Blue', 'Pink'];
+    }
+    if (name.includes('acuda s2')) {
+      return ['Black', 'Red', 'Blue', 'Pink', 'Violet'];
+    }
+    if (
+      name.includes('bluestorm z1') ||
+      name.includes('bluestorm z2') ||
+      name.includes('bluestorm z3') ||
+      name.includes('bluestar a1')
+    ) {
+      return ['Black', 'Red', 'Blue'];
+    }
+    return ['Black', 'Red'];
+  }
+
+  // Butterfly and Nittaku rubbers in this catalog ship strictly in Black & Red
   return ['Black', 'Red'];
 }
 
-export function getBladeGripOptions(product) {
-  if (!product || !product.category?.toLowerCase().includes('blade')) return [];
-  const trimmed = product.name.trim();
-
-  if (/FL\s*\/\s*ST$/i.test(trimmed)) return ['Flared (FL)', 'Straight (ST)'];
-  if (/\bFL$/i.test(trimmed)) return ['Flared (FL)'];
-  if (/\bST$/i.test(trimmed)) return ['Straight (ST)'];
-  if (/\bAN$/i.test(trimmed)) return ['Anatomic (AN)'];
-
-  return ['Flared (FL)', 'Straight (ST)'];
+export function getBladeGripOptions() {
+  return [];
 }

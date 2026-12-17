@@ -590,6 +590,22 @@
   background: #d62828;
 }
 
+.pd-color-dot.blue {
+  background: #0077b6;
+}
+
+.pd-color-dot.green {
+  background: #2a9d4f;
+}
+
+.pd-color-dot.pink {
+  background: #e64980;
+}
+
+.pd-color-dot.violet {
+  background: #7b2cbf;
+}
+
 /* Quantity & Buttons Row */
 .pd-cta-wrapper {
   display: flex;

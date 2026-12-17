@@ -11,7 +11,7 @@ import {
   usePersistentWishlist,
 } from '@/utils/storeStorage';
 import { getWhatsAppProductUrl } from '@/utils/whatsapp';
-import { getRubberThicknessOptions, getRubberColorOptions, getBladeGripOptions } from '@/utils/productOptions';
+import { getRubberThicknessOptions, getRubberColorOptions } from '@/utils/productOptions';
 import './product-detail.css';
 
 export default function ProductDetailClient({ productId }) {
@@ -31,11 +31,9 @@ export default function ProductDetailClient({ productId }) {
   // Configuration options
   const thicknessOptions = useMemo(() => getRubberThicknessOptions(product), [product]);
   const colorOptions = useMemo(() => getRubberColorOptions(product), [product]);
-  const gripOptions = useMemo(() => getBladeGripOptions(product), [product]);
 
   const [selectedThickness, setSelectedThickness] = useState(thicknessOptions[0] || '');
   const [selectedColor, setSelectedColor] = useState(colorOptions[0] || '');
-  const [selectedGrip, setSelectedGrip] = useState(gripOptions[0] || '');
 
   // Quantity, Cart & Wishlist State (persisted across pages)
   const [qty, setQty] = useState(1);
@@ -116,10 +114,9 @@ export default function ProductDetailClient({ productId }) {
     const opts = {};
     if (selectedThickness) opts['Sponge Thickness'] = selectedThickness;
     if (selectedColor) opts['Rubber Color'] = selectedColor;
-    if (selectedGrip) opts['Handle Grip'] = selectedGrip;
     opts['Quantity'] = `${qty} unit(s)`;
     return getWhatsAppProductUrl(product, opts);
-  }, [product, selectedThickness, selectedColor, selectedGrip, qty]);
+  }, [product, selectedThickness, selectedColor, qty]);
 
   // 404 / Product Not Found fallback
   if (!product) {
@@ -362,30 +359,6 @@ export default function ProductDetailClient({ productId }) {
                       >
                         <span className={`pd-color-dot ${c.toLowerCase()}`} />
                         <span>{c}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {/* Handle Grip for Blades */}
-            {gripOptions.length > 0 && (
-              <div className="pd-option-block">
-                <div className="pd-option-label">
-                  <span>Handle / Grip Type</span>
-                  <span className="pd-option-chosen">{selectedGrip}</span>
-                </div>
-                {gripOptions.length > 1 && (
-                  <div className="pd-pills-row">
-                    {gripOptions.map((grip) => (
-                      <button
-                        key={grip}
-                        type="button"
-                        className={`pd-pill-btn${selectedGrip === grip ? ' active' : ''}`}
-                        onClick={() => setSelectedGrip(grip)}
-                      >
-                        {grip}
                       </button>
                     ))}
                   </div>
