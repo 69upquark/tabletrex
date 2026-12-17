@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
@@ -86,19 +87,19 @@ export default function CustomizeSetup() {
             BUILD IT<br />
             <span className="cust-accent">YOUR WAY</span>
           </h2>
-          <p className="cust-desc">
-            DON&apos;T SETTLE FOR AN OFF-THE-SHELF SETUP.<br />
-            CHOOSE YOUR BLADE, COMBINE YOUR RUBBER, AND CONFIGURE YOUR GRIP.<br />
-            WE PROFESSIONALLY ASSEMBLE IT TO YOUR EXACT COMPETITION SPECIFICATION.
+          <p className="cust-desc" style={{ maxWidth: '540px' }}>
+            DON&apos;T SETTLE FOR AN OFF-THE-SHELF SETUP. CHOOSE YOUR BLADE, COMBINE YOUR RUBBER,
+            AND CONFIGURE YOUR GRIP. WE PROFESSIONALLY ASSEMBLE IT TO YOUR EXACT COMPETITION
+            SPECIFICATION.
           </p>
           <div className="cust-badges">
             <span className="cust-badge">100% GENUINE EQUIPMENT</span>
             <span className="cust-badge">HAND-ASSEMBLED WITH PRO GLUE</span>
             <span className="cust-badge">DISPATCHED IN 48 HOURS</span>
           </div>
-          <a href="/customize" className="btn-primary cust-main-cta" id="customize-main-cta">
+          <Link href="/builder" className="btn-primary cust-main-cta" id="customize-main-cta">
             START CUSTOMIZING →
-          </a>
+          </Link>
         </div>
 
         {/* Directional Process Banner */}

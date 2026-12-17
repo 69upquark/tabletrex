@@ -10,8 +10,6 @@ const EXPLICIT_ALIASES = {
   'nittaku moristo sp ax': 'tt-nit-125',
   'donic appelgren allplay': 'tt-don-207',
   'donic baracuda': 'tt-don-170',
-  'donic defplay senso': 'tt-don-204',
-  'tibhar hybrid k1': 'tt-tib-245',
   'samsonov stratus powerwood': 'tt-tib-265',
   'waldner ultrasenso carbon': 'tt-don-194',
   'waldner black devil': 'tt-don-193',
@@ -25,12 +23,23 @@ const EXPLICIT_ALIASES = {
   'waldner 3000': 'tt-don-215',
   'waldner 5000': 'tt-don-214',
   'top team 300': 'tt-don-223',
-  'tibhar iv-l light contact': 'tt-tib-261',
-  'tibhar stratus power defense': 'tt-tib-265',
-  'donic ovtcharov true carbon': 'tt-don-188',
 };
 
 const norm = (s) => (s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+function pickClosestMatch(candidates, target) {
+  if (!candidates.length) return null;
+  let best = candidates[0];
+  let bestDelta = Math.abs(norm(best.name).length - target.length);
+  for (let i = 1; i < candidates.length; i += 1) {
+    const delta = Math.abs(norm(candidates[i].name).length - target.length);
+    if (delta < bestDelta) {
+      best = candidates[i];
+      bestDelta = delta;
+    }
+  }
+  return best;
+}
 
 export function getProductIdByName(name) {
   if (!name) return null;
@@ -38,16 +47,22 @@ export function getProductIdByName(name) {
   if (EXPLICIT_ALIASES[lower]) return EXPLICIT_ALIASES[lower];
 
   const target = norm(name);
+  if (!target) return null;
+
   const exact = ALL_PRODUCTS.find((p) => norm(p.name) === target);
   if (exact) return exact.id;
 
-  const partial = ALL_PRODUCTS.find((p) => norm(p.name).includes(target));
-  if (partial) return partial.id;
+  const partialMatches = ALL_PRODUCTS.filter((p) => norm(p.name).includes(target));
+  if (partialMatches.length > 0) {
+    return pickClosestMatch(partialMatches, target).id;
+  }
 
-  const stripped = target.replace(/^(donic|nittaku|butterfly|tibhar)/, '');
+  const stripped = target.replace(/^(donic|nittaku|butterfly|tibhar|looop)/, '');
   if (stripped) {
-    const byStripped = ALL_PRODUCTS.find((p) => norm(p.name).includes(stripped));
-    if (byStripped) return byStripped.id;
+    const strippedMatches = ALL_PRODUCTS.filter((p) => norm(p.name).includes(stripped));
+    if (strippedMatches.length > 0) {
+      return pickClosestMatch(strippedMatches, stripped).id;
+    }
   }
   return null;
 }

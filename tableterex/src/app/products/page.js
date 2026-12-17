@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
+import { useState, useEffect, useRef, useCallback, useMemo, Suspense } from 'react';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
@@ -9,9 +9,15 @@ import WaterCanvas from '@/components/WaterCanvas';
 import Footer from '@/components/Footer';
 import AnimatedCartButton from '@/components/AnimatedCartButton';
 import StoreDrawer from '@/components/StoreDrawer';
+import { searchProducts } from '@/utils/productSearch';
+import { inferMrpFromSale } from '@/utils/pricing';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 import {
   usePersistentCart,
   usePersistentWishlist,
+  addProductToCart,
+  openStoreDrawer,
+  getCartItemKey,
 } from '@/utils/storeStorage';
 import './products.css';
 
@@ -35,8 +41,8 @@ const VALUE_PROPS = [
         <circle cx="18.5" cy="18.5" r="2.5" />
       </svg>
     ),
-    title: 'Pan-India Dispatch',
-    desc: 'Fast insured express shipping',
+    title: 'Free Pan-India Dispatch',
+    desc: '₹0 insured express shipping',
   },
   {
     icon: (
@@ -61,7 +67,7 @@ const VALUE_PROPS = [
   },
 ];
 
-/* ─── 4 Secondary Guarantees for Continuous Marquee (Matches Section 4) ─── */
+/* ─── 4 Secondary Guarantees for Continuous Marquee ─── */
 const SECONDARY_TRUST = [
   {
     icon: (
@@ -143,162 +149,68 @@ const CATEGORIES = [
   },
 ];
 
-/* ─── Dynamic Promo Collections Map (Adapts according to activeCategory) ─── */
-const PROMO_DATA = {
-  All: {
-    card1: {
-      tag: 'FEATURED BLADE COLLECTION',
-      title: 'Pro Carbon & ALC Series',
-      desc: 'Butterfly Viscaria, Nittaku Acoustic & Tibhar Lebrun — engineered for explosive offensive counter-looping.',
-      cta: 'EXPLORE BLADES →',
-      bg: '/images/pro-blade.jpg',
-      target: 'Blades',
-    },
-    card2: {
-      tag: 'COMPETITION RUBBERS',
-      title: 'High-Tension Spin Series',
-      desc: 'Dignics 09C, Tenergy 05, Fastarc G-1 & Hybrid K3 with state-of-the-art sponge dynamics.',
-      cta: 'EXPLORE RUBBERS →',
-      bg: '/images/tibhar-rubber.jpg',
-      target: 'Rubbers',
-    },
-  },
-  Rubbers: {
-    card1: {
-      tag: 'HYBRID MICRO-ADHESIVE',
-      title: 'Explosive Arc & Tacky Grip',
-      desc: 'Featuring Butterfly Dignics 09C, Nittaku Hurricane Pro 3 Turbo & Tibhar Hybrid K3 for maximum spin.',
-      cta: 'SHOP HIGH-TENSION →',
-      bg: '/images/black-rubber.jpg',
-      target: 'Rubbers',
-    },
-    card2: {
-      tag: 'TACTICAL PIPS & ANTI',
-      title: 'Maximum Reversal & Control',
-      desc: 'Featuring Nittaku Moristo SP short pips, Feint Long III & Donic Spike P1 for disruptive tactical defense.',
-      cta: 'SHOP TACTICAL PIPS →',
-      bg: '/images/red-rubber.jpg',
-      target: 'Rubbers',
-    },
-  },
-  Blades: {
-    card1: {
-      tag: 'ARYLATE CARBON & SUPER ZLC',
-      title: 'Elite Tournament Blades',
-      desc: 'Featuring Butterfly Viscaria Super ALC, Timo Boll ALC & Felix Lebrun Hyper Carbon for surgical precision.',
-      cta: 'SHOP CARBON BLADES →',
-      bg: '/images/donic-blade.jpg',
-      target: 'Blades',
-    },
-    card2: {
-      tag: 'CLASSIC ALL-WOOD & BALSA',
-      title: 'Natural Touch & Resonance',
-      desc: 'Featuring Nittaku Acoustic FL, Violin FL, Donic Waldner Allplay & Balsa Carbon for acoustic feedback.',
-      cta: 'SHOP ALL-WOOD →',
-      bg: '/images/stiga-blade.jpg',
-      target: 'Blades',
-    },
-  },
-  'Ready Bats': {
-    card1: {
-      tag: 'CARBOTEC CARBON SERIES',
-      title: '100% Graphite Attack Rackets',
-      desc: 'Donic Carbotec 7000 and 3000 — lightweight carbon frame with zero warping and championship power.',
-      cta: 'SHOP CARBOTECH →',
-      bg: '/images/custom-racket.jpg',
-      target: 'Ready Bats',
-    },
-    card2: {
-      tag: 'CLUB & COACHING SERIES',
-      title: 'Player Sets & Tournament Bats',
-      desc: 'Butterfly Timo Boll CF 2000, Wakaba 3000 & Tibhar Samsonov Powergrip for club training.',
-      cta: 'SHOP READY BATS →',
-      bg: '/images/hero-athlete.jpg',
-      target: 'Ready Bats',
-    },
-  },
-  'Plastic Balls': {
-    card1: {
-      tag: 'ITTF APPROVED 3-STAR BALLS',
-      title: 'Nittaku Premium 40+ Match',
-      desc: 'Made in Japan seamless precision for official international championship play.',
-      cta: 'VIEW MATCH BALLS →',
-      bg: 'https://images.unsplash.com/photo-1534158914592-062992fbe900?w=1000&q=80',
-      target: 'Plastic Balls',
-    },
-    card2: {
-      tag: 'CLUB TRAINING MULTI-PACKS',
-      title: '72 & 144 Ball Bulk Packs',
-      desc: 'Tibhar 40+ SL and Looop 3-Star H40+ bulk packs for daily coaching multi-ball drills.',
-      cta: 'VIEW TRAINING BALLS →',
-      bg: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1000&q=80',
-      target: 'Plastic Balls',
-    },
-  },
-  'Care & Glue': {
-    card1: {
-      tag: 'WATER-BASED VOC-FREE GLUES',
-      title: 'Free Chack II & Clean Fix',
-      desc: 'ITTF-compliant water-based adhesive formulas for clean, bubble-free rubber mounting.',
-      cta: 'VIEW GLUES →',
-      bg: 'https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=1000&q=80',
-      target: 'Care & Glue',
-    },
-    card2: {
-      tag: 'RUBBER CLEANERS & TAPES',
-      title: 'Vario Clean & Edge Protection',
-      desc: 'Preserve topsheet tackiness and protect blade perimeter edges from table strikes.',
-      cta: 'VIEW ACCESSORIES →',
-      bg: '/images/black-rubber.jpg',
-      target: 'Care & Glue',
-    },
-  },
-};
+/* ─── Price Tier Filter Options (Matches ShopByBudget Links) ─── */
+const BUDGET_TIERS = [
+  { key: 'under-2000', label: 'Under ₹2k', fullLabel: 'Under ₹2,000', min: 0, max: 1999 },
+  { key: '2000-5000', label: '₹2k–₹5k', fullLabel: '₹2,000 – ₹5,000', min: 2000, max: 4999 },
+  { key: '5000-10000', label: '₹5k–₹10k', fullLabel: '₹5,000 – ₹10,000', min: 5000, max: 9999 },
+  { key: '10000-20000', label: '₹10k–₹20k', fullLabel: '₹10,000 – ₹20,000', min: 10000, max: 19999 },
+  { key: '20000-plus', label: '₹20k+', fullLabel: '₹20,000+', min: 20000, max: null },
+];
+
+/* ─── Sort Options ─── */
+const SORT_OPTIONS = [
+  { value: 'featured', label: 'Featured' },
+  { value: 'bestsellers', label: 'Bestsellers (Most Reviewed)' },
+  { value: 'price-asc', label: 'Price: Low to High' },
+  { value: 'price-desc', label: 'Price: High to Low' },
+  { value: 'savings', label: 'Biggest Savings (₹)' },
+];
+
+/* ─── Play-Style Filter Options ─── */
+const PLAY_STYLES = [
+  { value: 'all', label: 'All Styles' },
+  { value: 'offensive', label: 'Offensive / Loop' },
+  { value: 'all-round', label: 'All-Round' },
+  { value: 'defensive', label: 'Defensive / Pips' },
+  { value: 'carbon', label: 'Carbon / ALC / ZLC' },
+  { value: 'all-wood', label: 'All-Wood' },
+];
 
 /* ─── 4 Verified Customer Testimonials (Auto-Rotates in 1 Clean Card) ─── */
 const REVIEWS = [
   {
     name: 'Coach Rajesh M.',
+    initials: 'RM',
     badge: 'National Level Coach · Pune TT Academy',
     setup: 'Butterfly Dignics 09C + Timo Boll ALC',
     rating: 5,
     quote: '“Every rubber and blade arrived factory-sealed in mint condition. The Butterfly Dignics 09C and Timo Boll ALC pairing gave my state academy players extraordinary arc, explosive spin, and counter-drive control.”',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300&q=80',
   },
   {
     name: 'Vikram S.',
+    initials: 'VS',
     badge: 'Verified Tournament Player · Maharashtra State Ranking',
     setup: 'Nittaku Fastarc G-1 + Donic Waldner 909',
     rating: 5,
     quote: '“Authentic products directly from authorized importers. Nittaku Fastarc G-1 and Donic Waldner 909 are the real deal. Super fast dispatch, prompt WhatsApp tracking updates, and impeccable customer care.”',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80',
   },
   {
     name: 'Ananya P.',
+    initials: 'AP',
     badge: 'State Cadet Champion · All-India Junior Circuit',
     setup: 'Tibhar Evolution MX-P + Free Chack II Assembly',
     rating: 5,
-    quote: '“The custom assembly was flawless — zero air bubbles, perfect edge-tape alignment, and genuine Free Chack II used. TableTerex is our entire team’s official go-to equipment store for tournament season.”',
-    avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&q=80',
+    quote: '“The custom assembly was flawless — zero air bubbles, perfect edge-tape alignment, and genuine Free Chack II used. TableTrex is our entire team’s official go-to equipment store for tournament season.”',
   },
   {
     name: 'Devendra K.',
+    initials: 'DK',
     badge: 'Club Captain · Mumbai Suburban TT League',
     setup: 'Stiga Pro Carbon Blade + Butterfly Rozena',
     rating: 5,
     quote: '“Getting genuine ITTF tournament-grade gear delivered in 48 hours with batch codes matching official distributor imports gives complete peace of mind. Hands down India’s finest table tennis catalog.”',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&q=80',
   },
-];
-
-/* ─── Instagram Lifestyle Images ─── */
-const INSTA_POSTS = [
-  '/images/hero-action.jpg',
-  '/images/pro-blade.jpg',
-  '/images/donic-blade.jpg',
-  '/images/tibhar-rubber.jpg',
-  '/images/custom-racket.jpg',
-  '/images/hero-athlete.jpg',
 ];
 
 /* ─── Iconic Brand Sub-Groups by Product Name / Series ─── */
@@ -340,7 +252,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Coppa & Desto', keywords: ['coppa', 'desto', 'spike', 'piranja', 'sonex', 'vario', 'liga', 'twingo'] },
     { label: 'Original Carbon Blades', keywords: ['zhang jike', 'original', 'balsa', 'testra', 'anders lind', 'defplay', 'whiper'] },
     { label: 'Legend & Sensation Bats', keywords: ['legend', 'top team', 'sensation', 'young champ'] },
-    { label: 'Balls, Cleaners & Care', keywords: ['schildkrot', '40+', 'elite', 'clean', 'formula', 'tape'] },
+    { label: 'Balls, Cleaners & Care', keywords: ['schildkrot', '40+', '40 +', 'elite', 'clean', 'formula', 'tape'] },
   ],
   Tibhar: [
     { label: 'Hybrid Series', keywords: ['hybrid'] },
@@ -357,9 +269,9 @@ const BRAND_SUBGROUPS = {
     { label: '3-Star H40+ Balls', keywords: ['3 star', '3-star'] },
     { label: '1-Star 40+ Balls', keywords: ['1 star', '1-star'] },
     { label: 'Ripple 9C Blade', keywords: ['ripple'] },
-  ]
+  ],
 };
- 
+
 function BrandPillButton({
   brand,
   isSelected,
@@ -452,6 +364,23 @@ const BRAND_ALIASES = {
   looop: 'Looop',
 };
 
+const STYLE_ALIASES = {
+  all: 'all',
+  offensive: 'offensive',
+  loop: 'offensive',
+  'all-round': 'all-round',
+  allround: 'all-round',
+  defensive: 'defensive',
+  pips: 'defensive',
+  carbon: 'carbon',
+  alc: 'carbon',
+  zlc: 'carbon',
+  'all-wood': 'all-wood',
+  allwood: 'all-wood',
+};
+
+const VALID_SORTS = new Set(['featured', 'bestsellers', 'price-asc', 'price-desc', 'savings']);
+
 function normalizeCategoryParam(raw) {
   if (!raw) return null;
   return CATEGORY_ALIASES[raw.trim().toLowerCase()] || null;
@@ -462,25 +391,94 @@ function normalizeBrandParam(raw) {
   return BRAND_ALIASES[raw.trim().toLowerCase()] || null;
 }
 
+function normalizeSortParam(raw) {
+  if (!raw) return 'featured';
+  const normalized = raw.trim().toLowerCase();
+  return VALID_SORTS.has(normalized) ? normalized : 'featured';
+}
+
+function normalizeStyleParam(raw) {
+  if (!raw) return 'all';
+  return STYLE_ALIASES[raw.trim().toLowerCase()] || 'all';
+}
+
 function parseBudgetParam(raw) {
   if (!raw) return null;
-  const num = Number(raw);
-  return Number.isFinite(num) && num > 0 ? num : null;
+  const normalized = String(raw).trim().toLowerCase();
+  const preset = BUDGET_TIERS.find((t) => t.key === normalized);
+  if (preset) {
+    return {
+      key: preset.key,
+      label: preset.fullLabel,
+      min: preset.min,
+      max: preset.max,
+    };
+  }
+  const num = Number(normalized);
+  if (Number.isFinite(num) && num > 0) {
+    return {
+      key: String(num),
+      label: `Under ₹${num.toLocaleString('en-IN')}`,
+      min: 0,
+      max: num,
+    };
+  }
+  return null;
+}
+
+function isCarbonProduct(product) {
+  const name = product?.name || '';
+  const specs = product?.specs || '';
+  return (
+    /\b(carbon|alc|zlc|szlc|super zlc|arylate|innerforce|innerforace|outerforce|outerfforce|cnf|kevlar|hyper|carbotec|carbospeed|salc|super alc|caf|viscaria|mizutani|zhang jike|lin yun-ju|freitas|tiago|franziska|sardius|t5000|tamca|ultrasenso|black devil|carbonado|powercarbon|spirit)\b/i.test(
+      name
+    ) || /\b(carbon|alc|zlc)\b/i.test(specs)
+  );
+}
+
+function matchesPlayStyle(product, style) {
+  if (!style || style === 'all') return true;
+  if (style === 'carbon') return isCarbonProduct(product);
+  if (style === 'all-wood') return product?.category === 'Blades' && !isCarbonProduct(product);
+
+  const text = `${product?.name || ''} ${product?.specs || ''} ${product?.desc || ''}`;
+  if (style === 'offensive') {
+    return /\b(off|off\+|off-|offensive|attack|fast|power|speed|loop|spin|tenergy|dignics|evolution|bluestorm|fastarc|hybrid|viscaria|timo|fan zhendong|harimoto|mizutani|rozena|glayzer|bluegrip|acuda|baracuda|barracudda)\b/i.test(
+      text
+    );
+  }
+  if (style === 'all-round') {
+    return /\b(all|all\+|all-|allround|all-round|control|balanced|versatile|classic|korbel|primorac|allplay|appelgreen|appelgren|waldner|persson|person|sriver|flextra|coppa|desto|acoustic|violin)\b/i.test(
+      text
+    );
+  }
+  if (style === 'defensive') {
+    return /\b(def|def\+|def-|defensive|defense|defence|chop|pips|pimples|long|anti|feint|fient|grass|moristo|spike|piranja|defplay|tackiness|tackness|diode|divode|chopper|impartial)\b/i.test(
+      text
+    );
+  }
+  return true;
 }
 
 function SearchParamsSync({ onSync }) {
   const searchParams = useSearchParams();
+  const qParam = searchParams.get('q') || '';
   const catParam = searchParams.get('category');
   const brandParam = searchParams.get('brand');
   const budgetParam = searchParams.get('budget');
+  const sortParam = searchParams.get('sort');
+  const styleParam = searchParams.get('style');
 
   useEffect(() => {
     onSync({
+      q: qParam,
       category: normalizeCategoryParam(catParam),
       brand: normalizeBrandParam(brandParam),
       budget: parseBudgetParam(budgetParam),
+      sort: normalizeSortParam(sortParam),
+      style: normalizeStyleParam(styleParam),
     });
-  }, [catParam, brandParam, budgetParam, onSync]);
+  }, [qParam, catParam, brandParam, budgetParam, sortParam, styleParam, onSync]);
 
   return null;
 }
@@ -489,8 +487,10 @@ export default function ProductsPage() {
   const [activeCategory, setActiveCategory] = useState(null);
   const [activeBrand, setActiveBrand] = useState(null);
   const [activeSubGroup, setActiveSubGroup] = useState(null);
-  const [maxBudget, setMaxBudget] = useState(null);
+  const [budgetFilter, setBudgetFilter] = useState(null);
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortBy, setSortBy] = useState('featured');
+  const [playStyle, setPlayStyle] = useState('all');
   const [visibleCount, setVisibleCount] = useState(24);
   const [wishlist, setWishlist] = usePersistentWishlist();
   const [cart, setCart] = usePersistentCart();
@@ -499,13 +499,51 @@ export default function ProductsPage() {
   const [selectedProduct, setSelectedProduct] = useState(null);
   const [reviewIdx, setReviewIdx] = useState(0);
   const [openBrandDropdown, setOpenBrandDropdown] = useState(null);
+  const hasSyncedUrlRef = useRef(false);
 
-  const handleSearchParamsSync = useCallback(({ category, brand, budget }) => {
-    setActiveCategory(category);
-    setActiveBrand(brand);
-    setMaxBudget(budget);
-    setActiveSubGroup(null);
-    setVisibleCount(24);
+  const handleSearchParamsSync = useCallback(({ q, category, brand, budget, sort, style }) => {
+    setSearchQuery((prev) => (prev === q ? prev : q));
+    setActiveCategory((prev) => (prev === category ? prev : category));
+    setActiveBrand((prev) => {
+      if (prev !== brand) {
+        setActiveSubGroup(null);
+      }
+      return prev === brand ? prev : brand;
+    });
+    setBudgetFilter((prev) => (prev?.key === budget?.key ? prev : budget));
+    setSortBy((prev) => (prev === sort ? prev : sort));
+    setPlayStyle((prev) => (prev === style ? prev : style));
+    hasSyncedUrlRef.current = true;
+  }, []);
+
+  /* Sync active filter/search state back into URL cleanly via replaceState */
+  useEffect(() => {
+    if (!hasSyncedUrlRef.current || typeof window === 'undefined') return;
+    const params = new URLSearchParams();
+    if (searchQuery.trim()) params.set('q', searchQuery.trim());
+    if (activeCategory) params.set('category', activeCategory);
+    if (activeBrand) params.set('brand', activeBrand);
+    if (budgetFilter?.key) params.set('budget', budgetFilter.key);
+    if (sortBy && sortBy !== 'featured') params.set('sort', sortBy);
+    if (playStyle && playStyle !== 'all') params.set('style', playStyle);
+
+    const nextQuery = params.toString();
+    const nextUrl = `${window.location.pathname}${nextQuery ? `?${nextQuery}` : ''}${window.location.hash || ''}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash || ''}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, '', nextUrl);
+    }
+  }, [searchQuery, activeCategory, activeBrand, budgetFilter, sortBy, playStyle]);
+
+  /* Global StoreDrawer event listener (supports openStoreDrawer('cart' | 'bag' | 'wishlist')) */
+  useEffect(() => {
+    const handleOpenDrawer = (e) => {
+      const requestedTab = e?.detail?.tab;
+      setDrawerTab(requestedTab === 'wishlist' ? 'wishlist' : 'bag');
+      setCartOpen(true);
+    };
+    window.addEventListener('tabletrex:open-drawer', handleOpenDrawer);
+    return () => window.removeEventListener('tabletrex:open-drawer', handleOpenDrawer);
   }, []);
 
   /* Auto-rotate testimonial card continuously every 4 seconds */
@@ -526,8 +564,20 @@ export default function ProductsPage() {
     return () => document.removeEventListener('click', handleOutsideClick);
   }, []);
 
+  const resetAllFilters = useCallback(() => {
+    setActiveCategory(null);
+    setActiveBrand(null);
+    setActiveSubGroup(null);
+    setBudgetFilter(null);
+    setOpenBrandDropdown(null);
+    setSearchQuery('');
+    setSortBy('featured');
+    setPlayStyle('all');
+    setVisibleCount(24);
+  }, []);
+
   const toggleWishlist = (id, e) => {
-    e.stopPropagation();
+    if (e) e.stopPropagation();
     setWishlist((prev) =>
       prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
     );
@@ -535,32 +585,22 @@ export default function ProductsPage() {
 
   const addToCart = (product, e, immediateDrawer = false) => {
     if (e) e.stopPropagation();
-    setCart((prev) => {
-      const existing = prev.find((item) => item.id === product.id);
-      if (existing) {
-        return prev.map((item) =>
-          item.id === product.id ? { ...item, qty: item.qty + 1 } : item
-        );
-      }
-      return [...prev, { ...product, qty: 1 }];
-    });
+    setCart((prev) => addProductToCart(prev, product, 1));
     if (immediateDrawer) {
-      setDrawerTab('bag');
-      setCartOpen(true);
+      openStoreDrawer('bag');
     } else {
       setTimeout(() => {
-        setDrawerTab('bag');
-        setCartOpen(true);
-      }, 1750);
+        openStoreDrawer('bag');
+      }, 1550);
     }
   };
 
-  const updateCartQty = (id, delta) => {
+  const updateCartQty = (itemKey, delta) => {
     setCart((prev) =>
       prev
         .map((item) => {
-          if (item.id === id) {
-            const newQty = item.qty + delta;
+          if (getCartItemKey(item) === itemKey || item.id === itemKey) {
+            const newQty = (Number(item.qty) || 1) + delta;
             return newQty > 0 ? { ...item, qty: newQty } : null;
           }
           return item;
@@ -569,60 +609,95 @@ export default function ProductsPage() {
     );
   };
 
-  const cartTotal = cart.reduce(
-    (sum, item) => sum + item.numericPrice * item.qty,
-    0
-  );
+  const cartCount = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
 
-  const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
+  const filteredProducts = useMemo(() => {
+    const baseList = searchQuery.trim()
+      ? searchProducts(ALL_PRODUCTS, searchQuery)
+      : ALL_PRODUCTS;
 
-  // Dynamic filter across complete catalog of all 343 products
-  const filteredProducts = ALL_PRODUCTS.filter((p) => {
-    const matchCat = activeCategory ? p.category === activeCategory : true;
-    const matchBrand = activeBrand ? p.brand === activeBrand : true;
+    const matched = baseList.filter((p) => {
+      const matchCat = activeCategory ? p.category === activeCategory : true;
+      const matchBrand = activeBrand ? p.brand === activeBrand : true;
 
-    // Sub-group filter by name / series keywords
-    let matchSubGroup = true;
-    if (activeBrand && activeSubGroup) {
-      const groups = BRAND_SUBGROUPS[activeBrand] || [];
-      const current = groups.find((g) => g.label === activeSubGroup);
-      if (current) {
-        matchSubGroup = current.keywords.some((k) =>
-          p.name.toLowerCase().includes(k.toLowerCase())
-        );
+      let matchSubGroup = true;
+      if (activeBrand && activeSubGroup) {
+        const groups = BRAND_SUBGROUPS[activeBrand] || [];
+        const current = groups.find((g) => g.label === activeSubGroup);
+        if (current) {
+          matchSubGroup = current.keywords.some((k) =>
+            p.name.toLowerCase().includes(k.toLowerCase())
+          );
+        }
       }
+
+      const price = Number(p.numericPrice) || 0;
+      const matchBudget = budgetFilter
+        ? (budgetFilter.min != null ? price >= budgetFilter.min : true) &&
+          (budgetFilter.max != null ? price <= budgetFilter.max : true)
+        : true;
+
+      const matchStyle = matchesPlayStyle(p, playStyle);
+
+      return matchCat && matchBrand && matchSubGroup && matchBudget && matchStyle;
+    });
+
+    if (sortBy === 'featured') {
+      return matched;
     }
 
-    const matchBudget = maxBudget ? p.numericPrice <= maxBudget : true;
-
-    const matchSearch = searchQuery
-      ? p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.specs.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.brand.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        p.category.toLowerCase().includes(searchQuery.toLowerCase())
-      : true;
-    return matchCat && matchBrand && matchSubGroup && matchBudget && matchSearch;
-  });
+    const sorted = [...matched];
+    if (sortBy === 'bestsellers') {
+      sorted.sort((a, b) => (Number(b.reviews) || 0) - (Number(a.reviews) || 0));
+    } else if (sortBy === 'price-asc') {
+      sorted.sort((a, b) => (Number(a.numericPrice) || 0) - (Number(b.numericPrice) || 0));
+    } else if (sortBy === 'price-desc') {
+      sorted.sort((a, b) => (Number(b.numericPrice) || 0) - (Number(a.numericPrice) || 0));
+    } else if (sortBy === 'savings') {
+      sorted.sort((a, b) => {
+        const savA = inferMrpFromSale(a.numericPrice, a.mrpPrice) - (Number(a.numericPrice) || 0);
+        const savB = inferMrpFromSale(b.numericPrice, b.mrpPrice) - (Number(b.numericPrice) || 0);
+        return savB - savA;
+      });
+    }
+    return sorted;
+  }, [activeCategory, activeBrand, activeSubGroup, budgetFilter, searchQuery, playStyle, sortBy]);
 
   const displayedProducts = filteredProducts.slice(0, visibleCount);
+
+  const hasAnyFilter = Boolean(
+    activeCategory ||
+      activeBrand ||
+      activeSubGroup ||
+      budgetFilter ||
+      searchQuery.trim() ||
+      playStyle !== 'all' ||
+      sortBy !== 'featured'
+  );
+
+  const activeStyleLabel = PLAY_STYLES.find((s) => s.value === playStyle)?.label;
+  const activeSortLabel = SORT_OPTIONS.find((s) => s.value === sortBy)?.label;
+
+  const emptyQueryLabel =
+    searchQuery.trim() || activeSubGroup || activeBrand || activeCategory || 'table tennis gear';
+  const emptyWhatsAppUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    `Hi TableTrex! I'm looking for "${emptyQueryLabel}" on tabletrex.in. Can you help me check stock or recommend an alternative?`
+  )}`;
 
   return (
     <div className="nl-page-container">
       <Suspense fallback={null}>
         <SearchParamsSync onSync={handleSearchParamsSync} />
       </Suspense>
+
       {/* ── 2. UNIFIED STORE NAVBAR ── */}
       <Navbar
         rightActions={
           <>
-            {/* Wishlist Button */}
             <button
               className="nav-action-btn"
               aria-label="Wishlist"
-              onClick={() => {
-                setDrawerTab('wishlist');
-                setCartOpen(true);
-              }}
+              onClick={() => openStoreDrawer('wishlist')}
               title="Saved Wishlist"
             >
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
@@ -632,13 +707,9 @@ export default function ProductsPage() {
               {wishlist.length > 0 && <span className="nav-action-badge">{wishlist.length}</span>}
             </button>
 
-            {/* Cart Trigger with Count */}
             <button
               className="nav-action-btn"
-              onClick={() => {
-                setDrawerTab('bag');
-                setCartOpen(true);
-              }}
+              onClick={() => openStoreDrawer('bag')}
               aria-label="Shopping Cart"
               title="View Shopping Bag"
             >
@@ -654,7 +725,7 @@ export default function ProductsPage() {
         }
       />
 
-      {/* ── 3. HERO SHOWCASE SECTION (Exact same code, spacing, length & breadth as Home Page Banner) ── */}
+      {/* ── 3. HERO SHOWCASE SECTION ── */}
       <section className="hero" id="hero">
         <div className="hero-bg">
           <img
@@ -695,7 +766,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* ── 4. VALUE PROPS / TRUST BAR (Moving Right to Left) ── */}
+      {/* ── 4. VALUE PROPS / TRUST BAR ── */}
       <section className="nl-value-props" aria-label="Store Guarantees">
         <div className="nl-vp-marquee">
           <div className="nl-vp-track">
@@ -716,24 +787,27 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* ── 5. SHOP BY CATEGORY (8 CIRCULAR TILES DERIVED FROM PRODUCTS) ── */}
+      {/* ── 5. SHOP BY CATEGORY ── */}
       <section className="nl-categories-section" id="categories">
         <div className="nl-section-header">
           <div>
             <span className="nl-mono-label">EQUIPMENT CATEGORIES</span>
             <h2 className="nl-section-title nl-serif">Find Equipment for Every Style</h2>
           </div>
-          <button
-            className="nl-view-all-link"
-            style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-            onClick={() => {
-              setActiveCategory(null);
-              setActiveBrand(null);
-              setMaxBudget(null);
-            }}
-          >
-            {activeCategory ? `Clear Filter (${activeCategory}) ✕` : 'View all →'}
-          </button>
+          {hasAnyFilter ? (
+            <button
+              type="button"
+              className="nl-view-all-link"
+              style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+              onClick={resetAllFilters}
+            >
+              Clear Filter {activeCategory ? `(${activeCategory})` : ''} ✕
+            </button>
+          ) : (
+            <a href="#bestsellers" className="nl-view-all-link">
+              View all →
+            </a>
+          )}
         </div>
 
         <div className="nl-categories-grid">
@@ -747,11 +821,11 @@ export default function ProductsPage() {
                 onClick={() => {
                   const nextCat = isSelected ? null : cat.name;
                   setActiveCategory(nextCat);
+                  setVisibleCount(24);
                   const el = document.getElementById('bestsellers');
                   if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }}
               >
-                {/* Left Content Area */}
                 <div className="nl-cat-content">
                   <div className="nl-cat-titles">
                     <span className="nl-cat-title-bold">{cat.titleBold}</span>
@@ -759,7 +833,6 @@ export default function ProductsPage() {
                   </div>
                 </div>
 
-                {/* Right 3D Cutout Image (Transparent Background) */}
                 <div className="nl-cat-img-wrapper">
                   <img src={cat.img} alt={cat.name} className="nl-cat-hero-img" loading="lazy" />
                 </div>
@@ -769,9 +842,9 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* ── 7. BESTSELLERS / PRODUCT CATALOG GRID (Moves & Filters dynamically with Categories) ── */}
+      {/* ── 7. BESTSELLERS / PRODUCT CATALOG GRID ── */}
       <section className="nl-bestsellers-section" id="bestsellers">
-        <div className="nl-section-header" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '20px' }}>
+        <div className="nl-section-header" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '18px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
             <div>
               <span className="nl-mono-label">
@@ -796,68 +869,76 @@ export default function ProductsPage() {
                 Showing {displayedProducts.length} of {filteredProducts.length} products
                 {activeBrand ? ` in ${activeBrand}` : ' from Butterfly, Nittaku, Donic, Tibhar & Looop'}
                 {activeSubGroup ? ` (${activeSubGroup})` : ''}
-                {maxBudget ? ` · Under ₹${maxBudget.toLocaleString('en-IN')}` : ''}
+                {budgetFilter ? ` · ${budgetFilter.label}` : ''}
+                {playStyle !== 'all' && activeStyleLabel ? ` · ${activeStyleLabel}` : ''}
               </p>
             </div>
 
-            {/* Quick Search Bar */}
-            <div style={{ position: 'relative', width: '100%', maxWidth: '340px' }}>
-              <input
-                type="text"
-                placeholder="Search by name, spec or brand..."
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  setVisibleCount(24);
-                }}
-                autoComplete="off"
-                suppressHydrationWarning
-                style={{
-                  width: '100%',
-                  padding: '10px 36px 10px 36px',
-                  borderRadius: '24px',
-                  border: '1px solid rgba(17, 17, 16, 0.2)',
-                  background: 'var(--white)',
-                  fontSize: '0.78rem',
-                  fontFamily: 'var(--font-mono)',
-                  outline: 'none',
-                  color: 'var(--black)',
-                }}
-              />
-              <svg
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}
-              >
-                <circle cx="11" cy="11" r="8" />
-                <line x1="21" y1="21" x2="16.65" y2="16.65" />
-              </svg>
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery('')}
-                  style={{
-                    position: 'absolute',
-                    right: '12px',
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    background: 'none',
-                    border: 'none',
-                    cursor: 'pointer',
-                    fontSize: '13px',
-                    color: '#888',
+            {/* Search + Sort Toolbar */}
+            <div className="nl-search-sort-bar">
+              <div className="nl-catalog-search-wrap">
+                <input
+                  type="text"
+                  placeholder="Search by name, spec or brand..."
+                  value={searchQuery}
+                  onChange={(e) => {
+                    setSearchQuery(e.target.value);
+                    setVisibleCount(24);
                   }}
+                  autoComplete="off"
+                  suppressHydrationWarning
+                  aria-label="Search catalog"
+                  className="nl-catalog-search-input"
+                />
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}
                 >
-                  ✕
-                </button>
-              )}
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                {searchQuery && (
+                  <button
+                    type="button"
+                    aria-label="Clear search text"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setVisibleCount(24);
+                    }}
+                    className="nl-catalog-search-clear"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              <label className="nl-sort-wrap">
+                <span className="nl-sort-label">SORT</span>
+                <select
+                  aria-label="Sort products"
+                  value={sortBy}
+                  onChange={(e) => {
+                    setSortBy(e.target.value);
+                    setVisibleCount(24);
+                  }}
+                  className="nl-sort-select"
+                >
+                  {SORT_OPTIONS.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
           </div>
 
-          {/* Brand Filter Buttons with Name-based Sub-Groups (No Products in Dropdown) */}
+          {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
             {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
@@ -876,18 +957,20 @@ export default function ProductsPage() {
                     activeSubGroup={activeSubGroup}
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (isOpen) {
+                      if (isSelected) {
+                        setActiveBrand(null);
+                        setActiveSubGroup(null);
                         setOpenBrandDropdown(null);
+                        setVisibleCount(24);
                       } else {
-                        setOpenBrandDropdown(b);
                         setActiveBrand(b);
                         setActiveSubGroup(null);
+                        setOpenBrandDropdown(b);
                         setVisibleCount(24);
                       }
                     }}
                   />
 
-                  {/* Dropdown Menu for this Brand (Only Name-based Sub-groups) */}
                   {isOpen && (
                     <div
                       className={`nl-brand-dropdown-menu ${b === 'Tibhar' || b === 'Looop' ? 'align-right' : ''}`}
@@ -936,53 +1019,213 @@ export default function ProductsPage() {
                 </div>
               );
             })}
+          </div>
 
-            {(activeCategory || activeBrand || activeSubGroup || maxBudget || searchQuery) && (
+          {/* Price Tier & Play-Style Filter Rows */}
+          <div className="nl-secondary-filters-stack">
+            <div className="nl-filter-pills-row" role="group" aria-label="Filter by price tier">
+              <span className="nl-filter-row-label">PRICE TIER:</span>
               <button
-                className="nl-reset-filters-btn"
+                type="button"
+                className={`nl-filter-chip ${!budgetFilter ? 'active' : ''}`}
                 onClick={() => {
-                  setActiveCategory(null);
-                  setActiveBrand(null);
-                  setActiveSubGroup(null);
-                  setMaxBudget(null);
-                  setOpenBrandDropdown(null);
-                  setSearchQuery('');
+                  setBudgetFilter(null);
                   setVisibleCount(24);
                 }}
               >
+                All Prices
+              </button>
+              {BUDGET_TIERS.map((tier) => {
+                const isActive = budgetFilter?.key === tier.key;
+                return (
+                  <button
+                    key={tier.key}
+                    type="button"
+                    className={`nl-filter-chip ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      setBudgetFilter(
+                        isActive
+                          ? null
+                          : { key: tier.key, label: tier.fullLabel, min: tier.min, max: tier.max }
+                      );
+                      setVisibleCount(24);
+                    }}
+                  >
+                    {tier.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="nl-filter-pills-row" role="group" aria-label="Filter by play style">
+              <span className="nl-filter-row-label">PLAY STYLE:</span>
+              {PLAY_STYLES.map((style) => {
+                const isActive = playStyle === style.value;
+                return (
+                  <button
+                    key={style.value}
+                    type="button"
+                    className={`nl-filter-chip ${isActive ? 'active' : ''}`}
+                    onClick={() => {
+                      setPlayStyle(isActive && style.value !== 'all' ? 'all' : style.value);
+                      setVisibleCount(24);
+                    }}
+                  >
+                    {style.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Removable Active Filter Chips */}
+          {hasAnyFilter && (
+            <div className="nl-active-chips-row" aria-label="Active filters">
+              {searchQuery.trim() && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setSearchQuery('');
+                    setVisibleCount(24);
+                  }}
+                >
+                  Clear Search &ldquo;{searchQuery.trim()}&rdquo; ✕
+                </button>
+              )}
+              {activeCategory && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setActiveCategory(null);
+                    setVisibleCount(24);
+                  }}
+                >
+                  Category: {activeCategory} ✕
+                </button>
+              )}
+              {activeBrand && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setActiveBrand(null);
+                    setActiveSubGroup(null);
+                    setVisibleCount(24);
+                  }}
+                >
+                  Brand: {activeBrand} ✕
+                </button>
+              )}
+              {activeSubGroup && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setActiveSubGroup(null);
+                    setVisibleCount(24);
+                  }}
+                >
+                  Series: {activeSubGroup} ✕
+                </button>
+              )}
+              {budgetFilter && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setBudgetFilter(null);
+                    setVisibleCount(24);
+                  }}
+                >
+                  Clear Budget ({budgetFilter.label}) ✕
+                </button>
+              )}
+              {playStyle !== 'all' && activeStyleLabel && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setPlayStyle('all');
+                    setVisibleCount(24);
+                  }}
+                >
+                  Style: {activeStyleLabel} ✕
+                </button>
+              )}
+              {sortBy !== 'featured' && activeSortLabel && (
+                <button
+                  type="button"
+                  className="nl-active-chip"
+                  onClick={() => {
+                    setSortBy('featured');
+                    setVisibleCount(24);
+                  }}
+                >
+                  Sort: {activeSortLabel} ✕
+                </button>
+              )}
+              <button
+                type="button"
+                className="nl-reset-filters-btn"
+                onClick={resetAllFilters}
+              >
                 Reset All Filters ✕
               </button>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
         {displayedProducts.length === 0 ? (
-          <div style={{ textAlign: 'center', padding: '60px 20px', background: 'rgba(17, 17, 16, 0.03)', borderRadius: '12px', margin: '30px 0' }}>
-            <h3 style={{ fontSize: '1.2rem', fontFamily: 'var(--font-serif)', marginBottom: '8px' }}>No products match your criteria</h3>
-            <p style={{ fontSize: '0.85rem', color: 'rgba(17, 17, 16, 0.6)', marginBottom: '16px' }}>Try adjusting your search terms or clearing selected brand/category filters.</p>
-            <button
-              className="nl-btn-secondary"
-              onClick={() => {
-                setActiveCategory(null);
-                setActiveBrand(null);
-                setActiveSubGroup(null);
-                setMaxBudget(null);
-                setSearchQuery('');
-                setVisibleCount(24);
-              }}
-            >
-              Clear All Filters
-            </button>
+          <div className="nl-empty-catalog-state">
+            <h3 style={{ fontSize: '1.25rem', fontFamily: 'var(--font-serif)', marginBottom: '8px' }}>
+              No products match your criteria
+            </h3>
+            <p style={{ fontSize: '0.86rem', color: 'rgba(17, 17, 16, 0.68)', marginBottom: '20px', maxWidth: '520px', marginInline: 'auto' }}>
+              Try adjusting your search terms, price tier, or clearing selected brand and category filters — or message our pro desk directly on WhatsApp.
+            </p>
+            <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
+              <a
+                href={emptyWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nl-empty-wa-btn"
+              >
+                Ask on WhatsApp for &ldquo;{searchQuery.trim() || emptyQueryLabel}&rdquo; →
+              </a>
+              <button
+                type="button"
+                className="nl-btn-secondary"
+                onClick={resetAllFilters}
+              >
+                Clear All Filters
+              </button>
+            </div>
           </div>
         ) : (
           <>
             <div className="nl-products-grid">
               {displayedProducts.map((prod) => {
                 const isFav = wishlist.includes(prod.id);
-                const inCart = cart.find((item) => item.id === prod.id);
-                const displayPrice = typeof prod.price === 'string' ? prod.price.replace(/\.00$/, '') : prod.price;
-                const displayMrp = typeof prod.mrp === 'string' ? prod.mrp.replace(/\.00$/, '') : '';
+                const inCart = cart.some((item) => item.id === prod.id);
+                const unitPrice = Number(prod.numericPrice) || 0;
+                const unitMrp = inferMrpFromSale(unitPrice, prod.mrpPrice);
+                const savingsAmount = Math.max(0, unitMrp - unitPrice);
+                const displayPrice =
+                  typeof prod.price === 'string'
+                    ? prod.price.replace(/\.00$/, '')
+                    : `₹${unitPrice.toLocaleString('en-IN')}`;
+                const displayMrp =
+                  typeof prod.mrp === 'string'
+                    ? prod.mrp.replace(/\.00$/, '')
+                    : unitMrp > unitPrice
+                    ? `₹${unitMrp.toLocaleString('en-IN')}`
+                    : '';
                 const discountPct = prod.discountPercent || 47;
+                const ratingVal = Number(prod.rating) || 5;
+                const reviewsCount = Number(prod.reviews) || 0;
+                const isBestseller = reviewsCount >= 120;
 
                 return (
                   <Link
@@ -991,7 +1234,6 @@ export default function ProductsPage() {
                     className="nl-product-card"
                     style={{ textDecoration: 'none', color: 'inherit' }}
                   >
-                    {/* Full-bleed product image background */}
                     <img
                       src={prod.image}
                       alt={prod.name}
@@ -999,47 +1241,86 @@ export default function ProductsPage() {
                       loading="lazy"
                     />
 
-                    {/* Gradient overlay for contrast */}
                     <div className="nl-product-card-overlay" />
 
-                    {/* Circular Black Wishlist Button (Top Right) */}
-                    <button
-                      type="button"
-                      className={`nl-card-heart-btn${isFav ? ' active' : ''}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        toggleWishlist(prod.id, e);
-                      }}
-                      aria-label={isFav ? "Remove from Wishlist" : "Save to Wishlist"}
-                    >
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill={isFav ? '#ff3b30' : 'none'}
-                        stroke={isFav ? '#ff3b30' : '#ffffff'}
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
+                    {/* Top-Left Fulfillment / Bestseller Badge */}
+                    <span className={`nl-card-top-badge ${isBestseller ? 'is-bestseller' : ''}`}>
+                      {isBestseller ? 'Bestseller' : 'Ships 24h'}
+                    </span>
+
+                    {/* Top-Right Quick View + Wishlist */}
+                    <div className="nl-card-top-actions">
+                      <button
+                        type="button"
+                        className="nl-card-quickview-btn"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setSelectedProduct(prod);
+                        }}
+                        aria-label={`Quick view ${prod.name}`}
+                        title="Quick View"
                       >
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                      </svg>
-                    </button>
+                        <svg
+                          width="17"
+                          height="17"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="#ffffff"
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        className={`nl-card-heart-btn${isFav ? ' active' : ''}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          toggleWishlist(prod.id, e);
+                        }}
+                        aria-label={isFav ? 'Remove from Wishlist' : 'Save to Wishlist'}
+                      >
+                        <svg
+                          width="18"
+                          height="18"
+                          viewBox="0 0 24 24"
+                          fill={isFav ? '#ff3b30' : 'none'}
+                          stroke={isFav ? '#ff3b30' : '#ffffff'}
+                          strokeWidth="1.9"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                      </button>
+                    </div>
 
                     {/* Bottom Info & Cart Action */}
                     <div className="nl-card-bottom">
                       <div className="nl-card-text">
+                        <div className="nl-card-rating">
+                          ★ {ratingVal}.0 <span>({reviewsCount})</span>
+                        </div>
                         <h3 className="nl-card-title">{prod.name}</h3>
                         <div className="nl-card-subtitle">{prod.brand}</div>
                         <div className="nl-card-price-row">
                           <div className="nl-card-price">{displayPrice}</div>
                           {displayMrp && <span className="nl-card-mrp">{displayMrp}</span>}
                           <span className="nl-card-off-badge">{discountPct}% OFF</span>
+                          {savingsAmount > 0 && (
+                            <span className="nl-card-save-badge">
+                              Save ₹{savingsAmount.toLocaleString('en-IN')}
+                            </span>
+                          )}
                         </div>
                       </div>
 
-                      {/* White Squircle Animated Add-To-Cart Button (Bottom Right) */}
                       <AnimatedCartButton
                         onAddToCart={(e) => addToCart(prod, e)}
                         inCart={inCart}
@@ -1052,10 +1333,10 @@ export default function ProductsPage() {
               })}
             </div>
 
-            {/* Load More Products Button */}
             {visibleCount < filteredProducts.length && (
               <div style={{ textAlign: 'center', marginTop: '48px' }}>
                 <button
+                  type="button"
                   className="nl-btn-secondary"
                   onClick={() => setVisibleCount((prev) => prev + 24)}
                   style={{
@@ -1078,7 +1359,6 @@ export default function ProductsPage() {
       {/* ── 8. BRAND HERITAGE & QUALITY GUARANTEE ── */}
       <section className="nl-story-section" id="story">
         <div className="nl-story-grid">
-          {/* Left Lifestyle Photo */}
           <div className="nl-story-img-card">
             <img
               src="/images/hero-athlete.jpg"
@@ -1088,7 +1368,6 @@ export default function ProductsPage() {
             />
           </div>
 
-          {/* Center Brand Philosophy */}
           <div className="nl-story-center-card">
             <span className="nl-mono-label">AUTHENTIC TOURNAMENT EQUIPMENT</span>
             <h2 className="nl-story-title nl-serif">
@@ -1106,12 +1385,11 @@ export default function ProductsPage() {
             </div>
           </div>
 
-          {/* Right Dark Card */}
           <div className="nl-story-dark-card">
             <div className="nl-story-dark-overlay" />
             <div className="nl-story-dark-content">
               <h3 className="nl-story-dark-title">
-                TableTerex
+                TableTrex
                 <br />
                 Pro Quality Guarantee
               </h3>
@@ -1151,7 +1429,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-      {/* ── 9. SECONDARY TRUST MARQUEE (Continuous Ticker Bar like Section 4) ── */}
+      {/* ── 9. SECONDARY TRUST MARQUEE ── */}
       <section className="nl-secondary-trust" aria-label="Secondary Guarantees">
         <div className="nl-vp-marquee">
           <div className="nl-vp-track">
@@ -1180,9 +1458,7 @@ export default function ProductsPage() {
         </div>
 
         <div className="nl-single-review-card">
-          {/* Animated Review Body */}
           <div key={reviewIdx} className="nl-single-review-body">
-            {/* Top Row: Rating, Verified Badge & Quote Mark */}
             <div className="nl-single-review-top">
               <div className="nl-single-rating-wrap">
                 <div className="nl-single-stars" aria-label="5 out of 5 stars">
@@ -1200,21 +1476,16 @@ export default function ProductsPage() {
               </div>
             </div>
 
-            {/* Testimonial Quote */}
             <p className="nl-single-quote-text">
               {REVIEWS[reviewIdx].quote}
             </p>
 
-            {/* Author Profile */}
             <div className="nl-single-author-row">
               <div className="nl-single-author-profile">
                 <div className="nl-single-avatar-box">
-                  <img
-                    src={REVIEWS[reviewIdx].avatar}
-                    alt={REVIEWS[reviewIdx].name}
-                    className="nl-single-avatar-img"
-                    loading="lazy"
-                  />
+                  <div className="nl-single-avatar-initials" aria-hidden="true">
+                    {REVIEWS[reviewIdx].initials}
+                  </div>
                   <span className="nl-single-avatar-check" title="Verified Customer">✓</span>
                 </div>
                 <div>
@@ -1225,12 +1496,12 @@ export default function ProductsPage() {
             </div>
           </div>
 
-          {/* Footer: Centered Progress Dots */}
           <div className="nl-single-card-footer">
             <div className="nl-single-dots">
               {REVIEWS.map((_, i) => (
                 <button
                   key={i}
+                  type="button"
                   className={`nl-single-dot${i === reviewIdx ? ' active' : ''}`}
                   onClick={() => setReviewIdx(i)}
                   aria-label={`Show testimonial ${i + 1}`}
@@ -1241,9 +1512,7 @@ export default function ProductsPage() {
         </div>
       </section>
 
-
-
-      {/* ── 13. GLOBAL DARK FOOTER (Matches Home Page & Reference Design) ── */}
+      {/* ── 13. GLOBAL DARK FOOTER ── */}
       <Footer />
 
       {/* ── 14. QUICK VIEW MODAL ── */}
@@ -1251,6 +1520,7 @@ export default function ProductsPage() {
         <div className="nl-modal-backdrop" onClick={() => setSelectedProduct(null)}>
           <div className="nl-modal-card" onClick={(e) => e.stopPropagation()}>
             <button
+              type="button"
               className="nl-modal-close"
               onClick={() => setSelectedProduct(null)}
               aria-label="Close modal"
@@ -1258,56 +1528,88 @@ export default function ProductsPage() {
               ✕
             </button>
 
-            <div className="nl-modal-grid">
-              <div className="nl-modal-img-wrap">
-                <img
-                  src={selectedProduct.image}
-                  alt={selectedProduct.name}
-                  className="nl-modal-img"
-                />
+            <div className="nl-modal-img-wrap">
+              <img
+                src={selectedProduct.image}
+                alt={selectedProduct.name}
+                className="nl-modal-img"
+              />
+            </div>
+
+            <div className="nl-modal-body">
+              <span className="nl-mono-label" style={{ color: 'var(--orange)' }}>
+                {selectedProduct.brand} · {selectedProduct.category}
+              </span>
+              <h2 className="nl-modal-title nl-serif">{selectedProduct.name}</h2>
+              <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
+                <div className="nl-modal-price" style={{ fontSize: '1.35rem', fontWeight: 800 }}>
+                  {selectedProduct.price}
+                </div>
+                {(() => {
+                  const unitPrice = Number(selectedProduct.numericPrice) || 0;
+                  const mrpPrice = inferMrpFromSale(unitPrice, selectedProduct.mrpPrice);
+                  const savings = Math.max(0, mrpPrice - unitPrice);
+                  return savings > 0 ? (
+                    <>
+                      <span style={{ fontSize: '0.85rem', textDecoration: 'line-through', opacity: 0.5 }}>
+                        ₹{mrpPrice.toLocaleString('en-IN')}
+                      </span>
+                      <span className="nl-card-save-badge">
+                        Save ₹{savings.toLocaleString('en-IN')}
+                      </span>
+                    </>
+                  ) : null;
+                })()}
               </div>
 
-              <div className="nl-modal-body">
-                <span className="nl-mono-label" style={{ color: 'var(--orange)' }}>
-                  {selectedProduct.brand} · {selectedProduct.category}
+              <div className="nl-product-rating" style={{ marginBottom: '4px' }}>
+                <span className="nl-stars" style={{ color: 'var(--orange)' }}>
+                  {'★'.repeat(Number(selectedProduct.rating) || 5)}
+                </span>{' '}
+                <span className="nl-reviews-count" style={{ fontSize: '0.8rem', opacity: 0.75 }}>
+                  {Number(selectedProduct.rating) || 5}.0 ({selectedProduct.reviews} verified reviews)
                 </span>
-                <h2 className="nl-modal-title nl-serif">{selectedProduct.name}</h2>
-                <div className="nl-modal-price">{selectedProduct.price}</div>
+              </div>
 
-                <div className="nl-product-rating" style={{ marginBottom: '14px' }}>
-                  <span className="nl-stars">★★★★★</span>
-                  <span className="nl-reviews-count">
-                    ({selectedProduct.reviews} verified reviews)
-                  </span>
+              <p className="nl-modal-desc" style={{ fontSize: '0.85rem', lineHeight: 1.55, opacity: 0.8 }}>
+                {selectedProduct.desc}
+              </p>
+
+              <div className="nl-modal-specs" style={{ display: 'grid', gap: '6px', fontSize: '0.78rem' }}>
+                <div className="nl-spec-row">
+                  <span className="nl-spec-k" style={{ fontWeight: 700 }}>Specifications: </span>
+                  <span className="nl-spec-v">{selectedProduct.specs}</span>
                 </div>
-
-                <p className="nl-modal-desc">{selectedProduct.desc}</p>
-
-                <div className="nl-modal-specs">
-                  <div className="nl-spec-row">
-                    <span className="nl-spec-k">Specifications:</span>
-                    <span className="nl-spec-v">{selectedProduct.specs}</span>
-                  </div>
-                  <div className="nl-spec-row">
-                    <span className="nl-spec-k">Material / Build:</span>
-                    <span className="nl-spec-v">{selectedProduct.material}</span>
-                  </div>
-                  <div className="nl-spec-row">
-                    <span className="nl-spec-k">Origin:</span>
-                    <span className="nl-spec-v">{selectedProduct.origin}</span>
-                  </div>
+                <div className="nl-spec-row">
+                  <span className="nl-spec-k" style={{ fontWeight: 700 }}>Material / Build: </span>
+                  <span className="nl-spec-v">{selectedProduct.material}</span>
                 </div>
+                <div className="nl-spec-row">
+                  <span className="nl-spec-k" style={{ fontWeight: 700 }}>Origin: </span>
+                  <span className="nl-spec-v">{selectedProduct.origin}</span>
+                </div>
+              </div>
 
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '8px' }}>
                 <button
+                  type="button"
                   className="nl-btn-primary"
-                  style={{ width: '100%', marginTop: '16px' }}
+                  style={{ width: '100%' }}
                   onClick={() => {
-                    addToCart(selectedProduct);
+                    addToCart(selectedProduct, null, true);
                     setSelectedProduct(null);
                   }}
                 >
-                  ADD TO CART ({selectedProduct.price})
+                  ADD TO BAG ({selectedProduct.price})
                 </button>
+                <Link
+                  href={`/products/${selectedProduct.id}`}
+                  className="nl-btn-secondary"
+                  style={{ width: '100%', textAlign: 'center' }}
+                  onClick={() => setSelectedProduct(null)}
+                >
+                  VIEW FULL SPECS & OPTIONS →
+                </Link>
               </div>
             </div>
           </div>
@@ -1323,7 +1625,11 @@ export default function ProductsPage() {
         cart={cart}
         wishlistIds={wishlist}
         onUpdateQty={updateCartQty}
-        onRemoveFromCart={(id) => setCart((prev) => prev.filter((item) => item.id !== id))}
+        onRemoveFromCart={(itemKey) =>
+          setCart((prev) =>
+            prev.filter((item) => getCartItemKey(item) !== itemKey && item.id !== itemKey)
+          )
+        }
         onClearCart={() => setCart([])}
         onAddToCart={addToCart}
         onToggleWishlist={toggleWishlist}

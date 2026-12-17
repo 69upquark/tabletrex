@@ -1,5 +1,6 @@
 import './globals.css';
 import ExtensionCleaner from '@/components/ExtensionCleaner';
+import Analytics from '@/components/Analytics';
 import {
   SITE_URL,
   SITE_NAME,
@@ -15,7 +16,7 @@ export const metadata = {
     template: '%s | TableTrex India',
   },
   description:
-    'Shop 100% authentic Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and 3-star balls in India at competitive wholesale-direct prices with free VOC-free assembly and shipping above ₹999.',
+    'Shop 100% authentic Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and 3-star balls in India at competitive wholesale-direct prices with free VOC-free assembly and free insured Pan-India express shipping (₹0).',
   keywords: [
     'table tennis equipment india',
     'buy table tennis racket india',
@@ -28,11 +29,13 @@ export const metadata = {
     'tibhar evolution mxp india',
     'TableTrex',
     'Table Terex',
-    'TableTerex',
   ],
   alternates: {
     canonical: '/',
   },
+  verification: process.env.NEXT_PUBLIC_GSC_VERIFICATION
+    ? { google: process.env.NEXT_PUBLIC_GSC_VERIFICATION }
+    : undefined,
   openGraph: {
     type: 'website',
     locale: 'en_IN',
@@ -139,6 +142,7 @@ export default function RootLayout({ children }) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(getSiteJsonLd()) }}
         />
         <ExtensionCleaner />
+        <Analytics />
         {children}
       </body>
     </html>

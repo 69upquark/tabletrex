@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useEffect, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 // ── Authentic 3D Table Tennis Rubber Sheet ────────────────────────────────────
@@ -25,18 +25,31 @@ function easeOutExpo(t) {
 
 export default function RubberMesh({ config }) {
   const groupRef = useRef();
-  const startTime = useRef(performance.now());
+  const startTime = useRef(0);
+  const animDone = useRef(false);
   const prevConfigId = useRef(config.label);
+  const { invalidate } = useThree();
+
+  useEffect(() => {
+    startTime.current = performance.now();
+    animDone.current = false;
+    invalidate();
+  }, [invalidate]);
 
   useEffect(() => {
     if (config.label !== prevConfigId.current) {
       prevConfigId.current = config.label;
       startTime.current = performance.now();
+      animDone.current = false;
+      invalidate();
     }
-  }, [config.label]);
+  }, [config.label, invalidate]);
 
-  useFrame(() => {
-    if (!groupRef.current) return;
+  useFrame((state) => {
+    if (!groupRef.current || animDone.current) return;
+    if (!startTime.current) {
+      startTime.current = performance.now();
+    }
     const elapsed = performance.now() - startTime.current;
     const p = Math.min(Math.max(elapsed / DURATION, 0), 1);
     const ease = easeOutExpo(p);
@@ -60,6 +73,12 @@ export default function RubberMesh({ config }) {
 
     const s = startScale + (baseScale - startScale) * ease;
     groupRef.current.scale.set(s, s, s);
+
+    if (p < 1) {
+      state.invalidate();
+    } else {
+      animDone.current = true;
+    }
   });
 
   // ── Procedural Geometries ──────────────────────────────────────────────────
@@ -159,23 +178,24 @@ export default function RubberMesh({ config }) {
   useEffect(() => {
     // Topsheet material
     mats.topsheet.color.set(config.topsheetColor);
-    mats.topsheet.roughness = config.topsheetRoughness;
-    mats.topsheet.metalness = config.topsheetMetalness;
-    mats.topsheet.needsUpdate = true;
+    mats.topsheet.setValues({ roughness: config.topsheetRoughness });
+    mats.topsheet.setValues({ metalness: config.topsheetMetalness });
+    mats.topsheet.setValues({ needsUpdate: true });
 
     // Sponge material
     mats.sponge.color.set(config.spongeColor);
-    mats.sponge.roughness = config.spongeRoughness;
-    mats.sponge.needsUpdate = true;
+    mats.sponge.setValues({ roughness: config.spongeRoughness });
+    mats.sponge.setValues({ needsUpdate: true });
 
     // Pips material matches topsheet compound
     mats.pips.color.set(config.pipsColor);
-    mats.pips.needsUpdate = true;
+    mats.pips.setValues({ needsUpdate: true });
 
     // ITTF tab matches topsheet body
     mats.ittfTab.color.set(config.topsheetColor);
-    mats.ittfTab.needsUpdate = true;
-  }, [config, mats]);
+    mats.ittfTab.setValues({ needsUpdate: true });
+    invalidate();
+  }, [config, mats, invalidate]);
 
   // Generate 14 microscopic cylindrical pips along the exposed neck cut
   const pips = useMemo(() => {

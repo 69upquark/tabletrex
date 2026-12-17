@@ -1,3 +1,4 @@
+import { notFound } from 'next/navigation';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import {
   SITE_NAME,
@@ -66,17 +67,19 @@ export default async function Page({ params }) {
   const resolvedParams = await params;
   const post = BLOG_POSTS.find((p) => p.id === resolvedParams?.id);
 
+  if (!post) {
+    notFound();
+  }
+
   return (
     <>
-      {post && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: serializeJsonLd(getBlogPostJsonLd(post)),
-          }}
-        />
-      )}
-      <BlogPostClient postId={resolvedParams?.id} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getBlogPostJsonLd(post)),
+        }}
+      />
+      <BlogPostClient postId={post.id} />
     </>
   );
 }

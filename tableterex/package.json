@@ -4,14 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node fix-paths.js",
+    "build": "next build && node fix-paths.js && node optimize-export.mjs",
     "start": "next start",
     "lint": "eslint"
   },
   "dependencies": {
-    "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.1",
-    "framer-motion": "^13.4.4",
     "gsap": "^3.15.0",
     "next": "16.3.6",
     "react": "19.2.8",
@@ -22,6 +20,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "eslint": "^9",
-    "eslint-config-next": "16.3.6"
+    "eslint-config-next": "16.3.6",
+    "sharp": "^0.35.4"
   }
 }

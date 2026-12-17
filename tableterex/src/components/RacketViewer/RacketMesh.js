@@ -1,6 +1,6 @@
 'use client';
 import { useRef, useEffect, useMemo } from 'react';
-import { useFrame } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 // ── Realistic Stationary Table Tennis Racket ──────────────────────────────────
@@ -104,18 +104,31 @@ function easeOutExpo(t) {
 
 export default function RacketMesh({ config }) {
   const groupRef = useRef();
-  const startTime = useRef(performance.now());
+  const startTime = useRef(0);
+  const animDone = useRef(false);
   const prevConfigId = useRef(config.label);
+  const { invalidate } = useThree();
+
+  useEffect(() => {
+    startTime.current = performance.now();
+    animDone.current = false;
+    invalidate();
+  }, [invalidate]);
 
   useEffect(() => {
     if (config.label !== prevConfigId.current) {
       prevConfigId.current = config.label;
       startTime.current = performance.now();
+      animDone.current = false;
+      invalidate();
     }
-  }, [config.label]);
+  }, [config.label, invalidate]);
 
-  useFrame(() => {
-    if (!groupRef.current) return;
+  useFrame((state) => {
+    if (!groupRef.current || animDone.current) return;
+    if (!startTime.current) {
+      startTime.current = performance.now();
+    }
     const elapsed = performance.now() - startTime.current;
     const p = Math.min(Math.max(elapsed / DURATION, 0), 1);
     const ease = easeOutExpo(p);
@@ -139,6 +152,12 @@ export default function RacketMesh({ config }) {
 
     const s = startScale + (baseScale - startScale) * ease;
     groupRef.current.scale.set(s, s, s);
+
+    if (p < 1) {
+      state.invalidate();
+    } else {
+      animDone.current = true;
+    }
   });
 
   // ── Procedural Geometries (built once and memoised) ─────────────────────────
@@ -276,9 +295,9 @@ export default function RacketMesh({ config }) {
   useEffect(() => {
     // Wood blade
     mats.blade.color.set(config.bladeMaterial.color);
-    mats.blade.roughness = config.bladeMaterial.roughness;
-    mats.blade.metalness = config.bladeMaterial.metalness;
-    mats.blade.needsUpdate = true;
+    mats.blade.setValues({ roughness: config.bladeMaterial.roughness });
+    mats.blade.setValues({ metalness: config.bladeMaterial.metalness });
+    mats.blade.setValues({ needsUpdate: true });
 
     // Sponges
     mats.spongeFront.color.set(config.spongeColor);
@@ -286,7 +305,7 @@ export default function RacketMesh({ config }) {
 
     // Rubbers (front custom/black, back tournament red)
     mats.rubberFront.color.set(config.rubberColor);
-    mats.rubberFront.opacity = config.rubberOpacity;
+    mats.rubberFront.setValues({ opacity: config.rubberOpacity });
     mats.rubberBack.color.set(config.rubberBackColor || '#B81B1B');
 
     // Handle & Stripe
@@ -300,7 +319,8 @@ export default function RacketMesh({ config }) {
     // Edge tape
     mats.edgeTape.color.set(config.edgeColor);
     mats.edgeStripe.color.set(config.edgeStripeColor || config.accent);
-  }, [config, mats]);
+    invalidate();
+  }, [config, mats, invalidate]);
 
   return (
     /* Stationary, beautifully tilted table tennis racket (no animation/movement) */

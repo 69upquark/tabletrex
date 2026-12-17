@@ -324,9 +324,9 @@ export const SEO_COLLECTIONS = [
           'Yes. Pairing a sub-₹1,700 wood blade such as Donic Persson Exclusive or Tibhar Champ with control rubbers like Butterfly Flextra (₹1,233) or Nittaku Flyatt Soft (₹1,799) keeps your total custom bat affordable while allowing future rubber upgrades.',
       },
       {
-        question: 'Do orders above ₹999 qualify for free shipping across India?',
+        question: 'Do orders in this collection qualify for free shipping across India?',
         answer:
-          'Yes—orders above ₹999 receive free insured Pan-India delivery from TableTrex, making most items in this under-₹2,000 collection ship free.',
+          'Yes—every order on TableTrex receives unconditional free insured Pan-India express shipping (₹0), regardless of order value.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>

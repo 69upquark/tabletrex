@@ -1195,7 +1195,11 @@ export const CIRCULAR_POSITIONS = {
   },
 };
 
-export default function CircularRacketCarousel({
+export default function CircularRacketCarousel(props) {
+  return <Carousel key={props.category} {...props} />;
+}
+
+function Carousel({
   category = 'BEGINNER',
   selectedStyle,
   onSelect,
@@ -1221,7 +1225,6 @@ export default function CircularRacketCarousel({
 
   // Reset activeIndex when category changes and broadcast first racket
   useEffect(() => {
-    setActiveIndex(0);
     const firstRacket = rackets[0];
     if (firstRacket) {
       if (onSelectRacket) onSelectRacket(firstRacket);

@@ -2,6 +2,9 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+import { getAttribution, trackEvent } from '@/utils/analytics';
+
+const NEWSLETTER_STORAGE_KEY = 'tabletrex_newsletter_v1';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -10,10 +13,18 @@ const NAV_LINKS = [
   { label: 'Store', href: '/products' },
   { label: 'Brands', href: '/#shop-by-brand' },
 ];
-const SOCIAL_LINKS = [
-  { label: 'INSTAGRAM', href: 'https://instagram.com' },
-  { label: 'WHATSAPP', href: `https://wa.me/${WHATSAPP_PHONE}` },
-  { label: 'YOUTUBE', href: 'https://youtube.com' },
+const QUICK_ACTION_LINKS = [
+  {
+    id: 'whatsapp-concierge',
+    label: 'WhatsApp Concierge',
+    href: `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+      'Hi TableTrex! 👋 I need help choosing table tennis equipment.'
+    )}`,
+    external: true,
+  },
+  { id: 'custom-bat-builder', label: 'Custom Bat Builder', href: '/builder', external: false },
+  { id: 'all-products', label: 'All 291+ Products', href: '/products', external: false },
+  { id: 'free-return-policy', label: 'Free Return Policy', href: '/return-policy', external: false },
 ];
 const COLLECTION_LINKS = [
   { label: 'TT Rackets Best Price', href: '/collections/table-tennis-rackets-best-price-india' },
@@ -33,13 +44,71 @@ const POLICY_LINKS = [
   { label: 'Terms of Service', href: '/terms' },
 ];
 
+const contactMetaStyle = {
+  fontFamily: 'var(--font-mono)',
+  fontSize: '0.7rem',
+  letterSpacing: '0.08em',
+  color: 'rgba(232, 224, 208, 0.6)',
+  textTransform: 'uppercase',
+  lineHeight: 1.5,
+  display: 'inline-block',
+};
+
+const VIP_WHATSAPP_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+  'Hi TableTrex! 👋 Please add me to TableTrex VIP Deals & New Arrivals on WhatsApp.'
+)}`;
+
 export default function Footer() {
   const [email, setEmail] = useState('');
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
 
   const handleSubscribe = (e) => {
     e.preventDefault();
-    if (email) { setSent(true); setEmail(''); }
+    const trimmedEmail = email.trim().toLowerCase();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+
+    if (!isValidEmail) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    setError('');
+    const attribution = typeof window !== 'undefined' ? getAttribution() : null;
+    const payload = {
+      type: 'newsletter',
+      email: trimmedEmail,
+      attribution,
+      pageUrl: typeof window !== 'undefined' ? window.location.href : 'https://tabletrex.in',
+      subscribedAt: new Date().toISOString(),
+    };
+
+    if (typeof window !== 'undefined') {
+      try {
+        const raw = window.localStorage.getItem(NEWSLETTER_STORAGE_KEY);
+        const existing = raw ? JSON.parse(raw) : [];
+        const list = Array.isArray(existing) ? existing : [];
+        const filtered = list.filter((entry) => entry?.email !== trimmedEmail);
+        const updated = [payload, ...filtered].slice(0, 50);
+        window.localStorage.setItem(NEWSLETTER_STORAGE_KEY, JSON.stringify(updated));
+      } catch {
+        // Ignore storage quota or privacy mode errors
+      }
+    }
+
+    const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
+    if (endpoint) {
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(() => {});
+    }
+
+    trackEvent('generate_lead', { method: 'newsletter' });
+    setSent(true);
+    setEmail('');
   };
 
   return (
@@ -47,24 +116,35 @@ export default function Footer() {
       <div className="footer-inner">
         {/* Brand */}
         <div className="footer-brand">
-          <span className="footer-logo">TABLE<span>TEREX</span></span>
+          <span className="footer-logo">TABLE<span>TREX</span></span>
           <p className="footer-tagline">
             INDIA&apos;S PREMIUM TABLE TENNIS EQUIPMENT STORE.<br />
             PRECISION. SPEED. CONTROL.
           </p>
-          <div className="footer-socials">
-            {SOCIAL_LINKS.map((s) => (
-              <a
-                key={s.label}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-social-link"
-                id={`footer-social-${s.label.toLowerCase()}`}
-              >
-                {s.label}
-              </a>
-            ))}
+          <div className="footer-socials" style={{ flexWrap: 'wrap', gap: '10px' }}>
+            {QUICK_ACTION_LINKS.map((item) =>
+              item.external ? (
+                <a
+                  key={item.id}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="footer-social-link"
+                  id={`footer-link-${item.id}`}
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  className="footer-social-link"
+                  id={`footer-link-${item.id}`}
+                >
+                  {item.label}
+                </Link>
+              )
+            )}
           </div>
         </div>
 
@@ -85,8 +165,14 @@ export default function Footer() {
           <span className="footer-col-title">[ CONTACT ]</span>
           <ul className="footer-links">
             <li><a href="mailto:hello@tabletrex.in">hello@tabletrex.in</a></li>
-            <li><a href={`https://wa.me/${WHATSAPP_PHONE}`}>+91 72498 21567</a></li>
-            <li><span>Pune, Maharashtra · Pan-India Dispatch</span></li>
+            <li>
+              <a href={`https://wa.me/${WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer">
+                +91 72498 21567
+              </a>
+            </li>
+            <li><span style={contactMetaStyle}>Pune, Maharashtra · Pan-India Dispatch</span></li>
+            <li><span style={contactMetaStyle}>WhatsApp &lt;20 min · Mon–Sat 10 AM–8 PM IST</span></li>
+            <li><span style={contactMetaStyle}>GST Tax Invoice Available (B2B GSTIN)</span></li>
           </ul>
         </div>
 
@@ -98,17 +184,50 @@ export default function Footer() {
             EXCLUSIVE DEALS &amp; PRO TIPS.
           </p>
           {sent ? (
-            <p style={{
-              fontFamily: 'var(--font-mono)', fontSize: '0.65rem',
-              letterSpacing: '0.1em', color: 'var(--orange)', textTransform: 'uppercase'
-            }}>
-              ✓ YOU&apos;RE SUBSCRIBED!
-            </p>
+            <div role="status" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <p
+                style={{
+                  margin: 0,
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  letterSpacing: '0.08em',
+                  color: 'var(--orange)',
+                  textTransform: 'uppercase',
+                  lineHeight: 1.5,
+                }}
+              >
+                ✓ YOU&apos;RE SUBSCRIBED! CHECK YOUR INBOX FOR DROPS &amp; PRO TIPS.
+              </p>
+              <a
+                href={VIP_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  background: '#25D366',
+                  color: '#111110',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.68rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  padding: '10px 14px',
+                  textDecoration: 'none',
+                  width: 'fit-content',
+                }}
+              >
+                Join VIP Deals on WhatsApp →
+              </a>
+            </div>
           ) : (
             <form
               className="footer-newsletter-form"
               onSubmit={handleSubscribe}
               id="newsletter-form"
+              noValidate
               suppressHydrationWarning
             >
               <input
@@ -116,10 +235,13 @@ export default function Footer() {
                 className="footer-newsletter-input"
                 placeholder="YOUR EMAIL"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (error) setError('');
+                }}
                 required
                 id="newsletter-email-input"
-                autoComplete="off"
+                autoComplete="email"
                 data-lpignore="true"
                 suppressHydrationWarning
               />
@@ -133,6 +255,20 @@ export default function Footer() {
                 →
               </button>
             </form>
+          )}
+          {error && !sent && (
+            <p
+              role="alert"
+              style={{
+                margin: '8px 0 0',
+                fontFamily: 'var(--font-mono)',
+                fontSize: '0.65rem',
+                letterSpacing: '0.06em',
+                color: '#ff6b4a',
+              }}
+            >
+              {error}
+            </p>
           )}
         </div>
       </div>
@@ -206,7 +342,7 @@ export default function Footer() {
       </div>
 
       {/* Watermark */}
-      <div className="footer-watermark" aria-hidden="true">TABLETEREX</div>
+      <div className="footer-watermark" aria-hidden="true">TABLETREX</div>
     </footer>
   );
 }

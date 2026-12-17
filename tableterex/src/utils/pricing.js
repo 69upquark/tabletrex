@@ -1,24 +1,40 @@
 /**
- * Pricing Formula:
- * - Buy Cost = MRP - 58% (0.42 * MRP)
- * - Landed Cost (+5% GST) = 0.42 * 1.05 * MRP = 0.441 * MRP
- * - Selling Price (+20% markup on landed cost) = 0.441 * 1.20 * MRP = 0.5292 * MRP (~47% OFF MRP)
+ * Catalog Pricing & INR Formatting Utilities
  */
 
-export const SALE_MULTIPLIER = 0.42 * 1.05 * 1.2; // 0.5292
+export const SALE_MULTIPLIER = 0.5292;
+
+export function inferMrpFromSale(salePrice, explicitMrp) {
+  const mrpNum = Number(explicitMrp);
+  if (Number.isFinite(mrpNum) && mrpNum > 0) {
+    return Math.round(mrpNum);
+  }
+  const saleNum = Number(salePrice);
+  if (!Number.isFinite(saleNum) || saleNum <= 0) {
+    return 0;
+  }
+  return Math.round(saleNum / SALE_MULTIPLIER);
+}
 
 export function calcSalePrice(mrp) {
-  return Math.round(mrp * SALE_MULTIPLIER);
+  const mrpNum = Number(mrp);
+  if (!Number.isFinite(mrpNum) || mrpNum <= 0) return 0;
+  return Math.round(mrpNum * SALE_MULTIPLIER);
 }
 
 export function calcDiscountPercent(mrp, salePrice) {
-  if (!mrp || mrp <= 0) return 0;
-  return Math.round(((mrp - salePrice) / mrp) * 100);
+  const mrpNum = Number(mrp);
+  const saleNum = Number(salePrice);
+  if (!Number.isFinite(mrpNum) || mrpNum <= 0 || !Number.isFinite(saleNum) || saleNum >= mrpNum) {
+    return 0;
+  }
+  return Math.max(0, Math.round(((mrpNum - saleNum) / mrpNum) * 100));
 }
 
 export function formatINR(amount, withDecimals = false) {
-  const num = Number(amount) || 0;
-  return `₹${num.toLocaleString('en-IN')}${withDecimals ? '.00' : ''}`;
+  const num = Number(amount);
+  const safeNum = Number.isFinite(num) ? num : 0;
+  return `₹${safeNum.toLocaleString('en-IN')}${withDecimals ? '.00' : ''}`;
 }
 
 export function formatMrpSaleTag(mrp) {

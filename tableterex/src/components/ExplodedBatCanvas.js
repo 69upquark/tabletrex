@@ -12,11 +12,14 @@ export default function ExplodedBatCanvas({
   isCombined,
   focusLayer,
   onSettle,
+  isVisible = true,
 }) {
   return (
     <Canvas
+      dpr={[1, 1.5]}
+      frameloop={isVisible ? 'always' : 'demand'}
       camera={{ position: [0, 0.05, 4.6], fov: 38 }}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+      gl={{ antialias: true, alpha: true }}
       style={{
         background: 'transparent',
         width: '100%',
@@ -71,6 +74,7 @@ export default function ExplodedBatCanvas({
         isCombined={isCombined}
         focusLayer={focusLayer}
         onSettle={onSettle}
+        isVisible={isVisible}
       />
     </Canvas>
   );

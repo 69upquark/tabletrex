@@ -69,7 +69,7 @@ export default function GearSection({ onProductClick }) {
       {/* Main gear panel */}
       <div className="gear-panel">
         <div className="gear-panel-header">
-          <span className="gear-panel-brand">TABLETEREX</span>
+          <span className="gear-panel-brand">TABLETREX</span>
           <a href="/store" className="gear-panel-close">[VIEW ALL]</a>
         </div>
 
@@ -81,7 +81,7 @@ export default function GearSection({ onProductClick }) {
             <div
               key={item.id}
               className="gear-item"
-              onClick={() => onProductClick && onProductClick({ ...item, brand: 'TABLETEREX', category: 'GEAR', desc: 'PREMIUM BRANDED GEAR.\nMADE FOR THE TABLE.\nWORN EVERYWHERE.' })}
+              onClick={() => onProductClick && onProductClick({ ...item, brand: 'TABLETREX', category: 'GEAR', desc: 'PREMIUM BRANDED GEAR.\nMADE FOR THE TABLE.\nWORN EVERYWHERE.' })}
               id={`gear-item-${item.id}`}
               role="button"
               tabIndex={0}

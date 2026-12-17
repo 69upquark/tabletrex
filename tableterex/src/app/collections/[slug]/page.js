@@ -297,6 +297,16 @@ export default async function CollectionPage({ params }) {
             border-color: #111110;
             color: #ffffff;
           }
+          .col-pill-builder {
+            background: #111110;
+            color: #e7dfcf;
+            border-color: #111110;
+          }
+          .col-pill-builder:hover {
+            background: #c85a32;
+            border-color: #c85a32;
+            color: #ffffff;
+          }
           .col-grid {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -458,7 +468,7 @@ export default async function CollectionPage({ params }) {
           <nav className="col-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/products">Store</Link>
+            <Link href="/products">Products</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{collection.h1}</span>
           </nav>
@@ -489,6 +499,9 @@ export default async function CollectionPage({ params }) {
                 </Link>
               );
             })}
+            <Link href="/builder" className="col-pill col-pill-builder">
+              Custom Bat Builder →
+            </Link>
             <Link href="/products" className="col-pill col-pill-all">
               Full Catalog ({ALL_PRODUCTS.length}) →
             </Link>

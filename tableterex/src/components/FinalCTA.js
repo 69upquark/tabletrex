@@ -1,13 +1,14 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 
-// Exact photos and items matching reference (Significa Office Album)
+// TableTrex Pune studio & community album
 const ALBUM_ITEMS = [
   {
     id: 'office-3',
     type: 'image',
     src: '/images/office/office3.png',
-    alt: 'Office Studio Space with Plants',
+    alt: 'TableTrex Workshop & Gear Lab',
     restX: '0%',
     restY: '55%',
     restRot: '4deg',
@@ -17,7 +18,7 @@ const ALBUM_ITEMS = [
     id: 'office-5',
     type: 'image',
     src: '/images/office/office5.png',
-    alt: 'Rooftop Antenna and Blue Sky',
+    alt: 'TableTrex Pune Dispatch Hub',
     restX: '0%',
     restY: '75%',
     restRot: '-14deg',
@@ -27,9 +28,9 @@ const ALBUM_ITEMS = [
     id: 'office-card',
     type: 'address',
     address: [
-      'Rua da Torrinha 154',
-      '4050–609 Porto, Portugal',
-      '(+351) 225 000 781',
+      'TableTrex Workshop, Pune',
+      'Maharashtra, India',
+      '+91 72498 21567 · hello@tabletrex.in',
     ],
     restX: '-10%',
     restY: '50%',
@@ -40,7 +41,7 @@ const ALBUM_ITEMS = [
     id: 'office-4',
     type: 'image',
     src: '/images/office/office4.png',
-    alt: 'Ideation Chalkboard Sketches',
+    alt: 'Blade & Rubber Setup Testing Notes',
     restX: '0%',
     restY: '65%',
     restRot: '-5deg',
@@ -50,7 +51,7 @@ const ALBUM_ITEMS = [
     id: 'office-1',
     type: 'image',
     src: '/images/office/office1.png',
-    alt: 'Studio Portrait with Dog',
+    alt: 'TableTrex Studio Community',
     restX: '-5%',
     restY: '35%',
     restRot: '-5deg',
@@ -60,7 +61,7 @@ const ALBUM_ITEMS = [
     id: 'office-2',
     type: 'image',
     src: '/images/office/office2.png',
-    alt: 'Team Smiles at Office',
+    alt: 'TableTrex Assembly Team',
     restX: '0%',
     restY: '55%',
     restRot: '10deg',
@@ -178,12 +179,16 @@ function PostalBirdSticker() {
 export default function FinalCTA() {
   const [hoveredId, setHoveredId] = useState(null);
 
+  const toggleCard = (id) => {
+    setHoveredId((prev) => (prev === id ? null : id));
+  };
+
   return (
     <section className="final-cta-section" id="final-cta">
       {/* ── Headline & Section Tag ── */}
       <div className="final-cta-inner">
-        <span className="text-label" style={{ color: 'rgba(245,240,232,0.7)' }}>
-          GET STARTED
+        <span className="text-label" style={{ color: 'rgba(245,240,232,0.85)' }}>
+          GET STARTED · FREE ₹0 PAN-INDIA INSURED SHIPPING
         </span>
         <h2 className="final-cta-headline text-display">
           <span className="final-cta-line">BUILD YOUR</span>
@@ -191,6 +196,73 @@ export default function FinalCTA() {
           <span className="final-cta-line final-cta-accent">PLAY YOUR</span>
           <span className="final-cta-line final-cta-accent">GAME.</span>
         </h2>
+
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: '12px',
+            marginTop: '12px',
+          }}
+        >
+          <Link
+            href="/products"
+            id="final-cta-shop-btn"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              padding: '14px 26px',
+              background: '#111110',
+              color: '#F5F0E8',
+              textDecoration: 'none',
+              border: '1.5px solid #111110',
+            }}
+          >
+            SHOP ALL GEAR →
+          </Link>
+          <Link
+            href="/builder"
+            id="final-cta-builder-btn"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              padding: '14px 26px',
+              background: '#F5F0E8',
+              color: '#111110',
+              textDecoration: 'none',
+              border: '1.5px solid #111110',
+            }}
+          >
+            BUILD CUSTOM BAT →
+          </Link>
+          <a
+            href="https://wa.me/917249821567"
+            target="_blank"
+            rel="noopener noreferrer"
+            id="final-cta-whatsapp-btn"
+            style={{
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.72rem',
+              fontWeight: 700,
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              padding: '14px 26px',
+              background: 'rgba(17, 17, 16, 0.14)',
+              color: '#111110',
+              textDecoration: 'none',
+              border: '1.5px solid #111110',
+            }}
+          >
+            CHAT ON WHATSAPP →
+          </a>
+        </div>
       </div>
 
       {/* ── Album Photos Row (Half-revealing at bottom, fully revealed on hover) ── */}
@@ -203,6 +275,10 @@ export default function FinalCTA() {
                 key={item.id}
                 className={`final-album-item${isHovered ? ' active' : ''}`}
                 id={`album-card-${item.id}`}
+                role="button"
+                tabIndex={0}
+                aria-pressed={isHovered}
+                aria-label={item.type === 'image' ? item.alt : 'TableTrex Workshop Pune address card'}
                 style={{
                   '--rest-x': item.restX,
                   '--rest-y': item.restY,
@@ -211,11 +287,23 @@ export default function FinalCTA() {
                 }}
                 onMouseEnter={() => setHoveredId(item.id)}
                 onMouseLeave={() => setHoveredId(null)}
-                onClick={() => setHoveredId(prev => (prev === item.id ? null : item.id))}
+                onClick={() => toggleCard(item.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleCard(item.id);
+                  }
+                }}
               >
                 {item.type === 'image' ? (
                   <div className="final-album-frame">
-                    <img src={item.src} alt={item.alt} className="final-album-img" />
+                    <img
+                      src={item.src}
+                      alt={item.alt}
+                      className="final-album-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                 ) : (
                   <div className="final-album-card-address">
@@ -236,7 +324,7 @@ export default function FinalCTA() {
       </div>
 
       {/* Oversized background watermark */}
-      <div className="final-cta-watermark" aria-hidden="true">TABLETEREX</div>
+      <div className="final-cta-watermark" aria-hidden="true">TABLETREX</div>
     </section>
   );
 }

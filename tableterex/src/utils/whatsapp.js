@@ -2,32 +2,84 @@
 
 export const WHATSAPP_PHONE = '917249821567';
 
+function getAttributionTag() {
+  if (typeof window === 'undefined') return '';
+  try {
+    const raw = window.localStorage.getItem('tabletrex_attrib_v1');
+    if (!raw) return '';
+    const trimmed = raw.trim();
+    if (!trimmed) return '';
+    if (trimmed.startsWith('{')) {
+      const data = JSON.parse(trimmed);
+      const src = data.src || data.source || data.utm_source || '';
+      const camp = data.camp || data.campaign || data.utm_campaign || '';
+      const ref = data.ref || data.referrer || data.medium || data.utm_medium || '';
+      if (!src && !camp && !ref) return '';
+      return `[Ref: ${src || 'direct'}/${camp || '-'}/${ref || '-'}]`;
+    }
+    return `[Ref: ${trimmed}]`;
+  } catch {
+    return '';
+  }
+}
+
 /**
  * Builds a direct WhatsApp click-to-chat URL with pre-filled inquiry / order text
  */
-export function getWhatsAppProductUrl(product, selectedOptions = {}) {
-  const optionsEntries = Object.entries(selectedOptions).filter(([_, val]) => Boolean(val));
-  const optionsText = optionsEntries.length > 0 
-    ? optionsEntries.map(([key, val]) => `• *${key}:* ${val}`).join('\n')
-    : '';
+export function getWhatsAppProductUrl(product, selectedOptions = {}, qty = 1) {
+  if (!product) {
+    return `https://wa.me/${WHATSAPP_PHONE}`;
+  }
 
-  const message = 
-`Hi TableTerex! 👋
+  const parsedQtyFromOpts = parseInt(String(selectedOptions?.Quantity || ''), 10);
+  const safeQty = Math.max(
+    1,
+    Number(qty) > 1
+      ? Number(qty)
+      : Number.isFinite(parsedQtyFromOpts) && parsedQtyFromOpts > 0
+        ? parsedQtyFromOpts
+        : Number(qty) || 1
+  );
 
-I would like to order / inquire about this product from your official store:
+  const unitPrice = Number(product.numericPrice) || 0;
+  const lineTotalText =
+    unitPrice > 0
+      ? `₹${(unitPrice * safeQty).toLocaleString('en-IN')}.00`
+      : product.price || 'Price on request';
 
-🏓 *Product:* ${product.name}
-💰 *Price:* ${product.price}
-🏷️ *Brand:* ${product.brand}
-📁 *Category:* ${product.category}
-${product.specs ? `📦 *Specs:* ${product.specs}\n` : ''}${optionsText ? `\n*Selected Options:*\n${optionsText}\n` : ''}
------------------------------------
-*Please help me with:*
-[1] Confirm availability for Pan-India express dispatch
-[2] Payment details (UPI / Netbanking / Cards)
-[3] Free professional rubber assembly & gluing
+  const optionsEntries = Object.entries(selectedOptions || {}).filter(([, val]) => Boolean(val));
+  const optionsText =
+    optionsEntries.length > 0
+      ? optionsEntries.map(([key, val]) => `• *${key}:* ${val}`).join('\n')
+      : '';
 
-Thank you!`;
+  const attribTag = getAttributionTag();
+
+  const message = [
+    'Hi TableTrex! 👋',
+    '',
+    'I would like to order / inquire about this product from your official store:',
+    '',
+    `🏓 *Product:* ${product.name}`,
+    `🔢 *Quantity:* ${safeQty}`,
+    `💰 *Line Total:* ${lineTotalText}`,
+    `🏷️ *Brand:* ${product.brand}`,
+    `📁 *Category:* ${product.category}`,
+    product.specs ? `📦 *Specs:* ${product.specs}` : null,
+    optionsText ? `\n*Selected Options:*\n${optionsText}` : null,
+    '',
+    '-----------------------------------',
+    '🚚 *Shipping:* Free Insured Pan-India Express Delivery (₹0)',
+    '*Please help me with:*',
+    '[1] Confirm availability for Pan-India express dispatch',
+    '[2] Payment details (UPI / Netbanking / Cards / COD)',
+    '[3] Free professional VOC-free rubber assembly & gluing',
+    '',
+    'Thank you!',
+    attribTag || null,
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
 
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 }
@@ -35,30 +87,78 @@ Thank you!`;
 /**
  * Builds a WhatsApp URL for the complete cart order
  */
-export function getWhatsAppCartUrl(cartItems, subtotal) {
-  const itemList = cartItems.map((item, index) => 
-    `${index + 1}. *${item.name}* (${item.brand}) × ${item.qty} — ${item.price}`
-  ).join('\n');
+export function getWhatsAppCartUrl(cartItems = [], subtotal = 0, meta = {}) {
+  const items = Array.isArray(cartItems) ? cartItems : [];
 
-  const message = 
-`Hi TableTerex! 👋
+  const itemList = items
+    .map((item, index) => {
+      const itemQty = Math.max(1, Number(item?.qty) || 1);
+      const unitPrice = Number(item?.numericPrice) || 0;
+      const lineTotal =
+        unitPrice > 0
+          ? `₹${(unitPrice * itemQty).toLocaleString('en-IN')}`
+          : item?.price || '₹0';
+      const optParts = Object.entries(item?.selectedOptions || {})
+        .filter(([, val]) => Boolean(val))
+        .map(([key, val]) => `${key}: ${val}`);
+      const optText = optParts.length > 0 ? ` [${optParts.join(', ')}]` : '';
 
-I would like to place an order for the items in my shopping bag:
+      return `${index + 1}. *${item?.name || 'Product'}* (${item?.brand || 'TableTrex'})${optText} × ${itemQty} — ${lineTotal}`;
+    })
+    .join('\n');
 
-${itemList}
+  const computedSubtotal =
+    Number(subtotal) > 0
+      ? Number(subtotal)
+      : items.reduce(
+          (sum, item) => sum + (Number(item?.numericPrice) || 0) * Math.max(1, Number(item?.qty) || 1),
+          0
+        );
+  const discountAmount = Math.max(0, Number(meta?.discountAmount) || 0);
+  const finalTotal = Math.max(0, computedSubtotal - discountAmount);
 
------------------------------------
-💵 *Order Subtotal:* ₹${subtotal.toLocaleString('en-IN')}.00
-🚚 *Shipping:* Free Insured Pan-India Express Delivery
+  const customer = meta?.customer || {};
+  const hasPromo = Boolean(meta?.promoCode) || discountAmount > 0;
+  const attribTag = getAttributionTag();
 
-*Customer Delivery Info:*
-• Full Name: 
-• Contact Number: 
-• Delivery Address: 
-• City & Pincode: 
-• Preferred Payment: UPI / Netbanking / Card
-
-Please verify stock and send the payment QR / account details. Thank you!`;
+  const message = [
+    'Hi TableTrex! 👋',
+    '',
+    'I would like to place an order for the items in my shopping bag:',
+    '',
+    itemList || '(Bag is empty)',
+    '',
+    '-----------------------------------',
+    `💵 *Order Subtotal:* ₹${computedSubtotal.toLocaleString('en-IN')}.00`,
+    hasPromo
+      ? `🏷️ *Promo (${meta?.promoCode || 'APPLIED'}):* ${
+          discountAmount > 0
+            ? `− ₹${discountAmount.toLocaleString('en-IN')}.00`
+            : 'Academy / Combo Perk Noted'
+        }`
+      : null,
+    discountAmount > 0 ? `💳 *Net Payable:* ₹${finalTotal.toLocaleString('en-IN')}.00` : null,
+    '🚚 *Shipping:* Free Insured Pan-India Express Delivery (₹0)',
+    meta?.freeAssembly
+      ? '🔧 *Workshop Assembly:* FREE VOC-Free Gluing, Flush Cut & Edge Tape'
+      : null,
+    meta?.freeAssembly && meta?.assemblyNote?.trim()
+      ? `📝 *Assembly Note:* ${meta.assemblyNote.trim()}`
+      : null,
+    '',
+    '*Customer Delivery Info:*',
+    `• Full Name: ${customer.name?.trim() || ''}`,
+    `• Contact / WhatsApp: ${customer.phone?.trim() || ''}`,
+    `• City & Pincode: ${customer.cityPincode?.trim() || ''}`,
+    `• Delivery Address: ${customer.address?.trim() || ''}`,
+    `• Preferred Payment: ${customer.paymentMethod || 'UPI / Card / Netbanking / COD'}`,
+    customer.gstin?.trim() ? `• GSTIN (Tax Invoice): ${customer.gstin.trim()}` : null,
+    '',
+    'Please verify stock and share payment QR / order confirmation. Thank you!',
+    attribTag || null,
+  ]
+    .filter((line) => line !== null)
+    .join('\n');
 
   return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 }

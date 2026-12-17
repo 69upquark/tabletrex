@@ -1,25 +1,66 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { getWhatsAppCartUrl } from '@/utils/whatsapp';
+import { inferMrpFromSale, calcDiscountPercent } from '@/utils/pricing';
+import {
+  getCartItemKey,
+  addProductToCart,
+  usePersistentCart,
+  usePersistentWishlist,
+  usePersistentCustomerDetails,
+} from '@/utils/storeStorage';
 
-const FREE_SHIPPING_THRESHOLD = 999;
+const PERK_TIER_1 = 3500;
+const PERK_TIER_2 = 8000;
+
+const PAYMENT_OPTIONS = [
+  { value: 'UPI', label: 'UPI (GPay / PhonePe)' },
+  { value: 'Card / Netbanking', label: 'Card / Netbanking' },
+  { value: 'COD', label: 'COD' },
+];
 
 export default function StoreDrawer({
   open,
   activeTab = 'bag',
   onTabChange,
   onClose,
-  cart = [],
-  wishlistIds = [],
+  cart: cartProp,
+  wishlistIds: wishlistProp,
   onUpdateQty,
   onRemoveFromCart,
   onClearCart,
   onAddToCart,
   onToggleWishlist,
 }) {
+  const [fallbackCart, setFallbackCart] = usePersistentCart();
+  const [fallbackWishlist, setFallbackWishlist] = usePersistentWishlist();
+  const [customer, setCustomer] = usePersistentCustomerDetails();
+
+  const [assemblyDismissed, setAssemblyDismissed] = useState(false);
+  const [promoInput, setPromoInput] = useState('');
+  const [appliedPromo, setAppliedPromo] = useState('');
+  const [promoFeedback, setPromoFeedback] = useState('');
+
+  const cart = Array.isArray(cartProp) ? cartProp : fallbackCart;
+  const wishlistIds = Array.isArray(wishlistProp) ? wishlistProp : fallbackWishlist;
+
+  const hasBladeAndRubber = useMemo(
+    () =>
+      cart.some((item) => item.category === 'Blades') &&
+      cart.some((item) => item.category === 'Rubbers'),
+    [cart]
+  );
+
+  // Auto-enable Free VOC-Free Assembly when cart has both a Blade and a Rubber
+  useEffect(() => {
+    if (hasBladeAndRubber && !customer.freeAssembly && !assemblyDismissed) {
+      setCustomer({ freeAssembly: true });
+    }
+  }, [hasBladeAndRubber, customer.freeAssembly, assemblyDismissed, setCustomer]);
+
   useEffect(() => {
     if (!open) return;
     const onKey = (e) => {
@@ -33,25 +74,177 @@ export default function StoreDrawer({
     };
   }, [open, onClose]);
 
+  const crossSellItems = useMemo(() => {
+    const inCartIds = new Set(cart.map((item) => item.id));
+    const eligible = ALL_PRODUCTS.filter(
+      (p) =>
+        !inCartIds.has(p.id) &&
+        (p.category === 'Care & Glue' || p.category === 'Plastic Balls') &&
+        (Number(p.numericPrice) || 0) <= 900
+    );
+
+    const picks = [];
+    const pickFirst = (predicate) => {
+      const found = eligible.find((p) => !picks.some((x) => x.id === p.id) && predicate(p));
+      if (found) picks.push(found);
+    };
+
+    pickFirst((p) => /edge tape/i.test(p.name));
+    pickFirst((p) => /protect|clean/i.test(p.name));
+    pickFirst((p) => p.category === 'Plastic Balls' && /3\*|3-star|3 star/i.test(p.name));
+
+    for (const item of eligible) {
+      if (picks.length >= 3) break;
+      if (!picks.some((x) => x.id === item.id)) {
+        picks.push(item);
+      }
+    }
+
+    return picks.slice(0, 3);
+  }, [cart]);
+
   if (!open) return null;
 
-  const cartCount = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
+  const cartCount = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
   const cartTotal = cart.reduce(
-    (sum, item) => sum + (Number(item.numericPrice) || 0) * (item.qty || 1),
+    (sum, item) => sum + (Number(item.numericPrice) || 0) * (Number(item.qty) || 1),
     0
   );
   const totalMrp = cart.reduce((sum, item) => {
-    const unitMrp = Number(item.mrpPrice) || Math.round((Number(item.numericPrice) || 0) / 0.5292);
-    return sum + unitMrp * (item.qty || 1);
+    const unitPrice = Number(item.numericPrice) || 0;
+    const unitMrp = inferMrpFromSale(unitPrice, item.mrpPrice);
+    return sum + unitMrp * (Number(item.qty) || 1);
   }, 0);
   const totalSavings = Math.max(0, totalMrp - cartTotal);
+
+  const discountAmount =
+    appliedPromo === 'TTXCLUB5' && cartTotal >= 10000 ? Math.round(cartTotal * 0.05) : 0;
+  const finalPayable = Math.max(0, cartTotal - discountAmount);
 
   const wishlistProducts = wishlistIds
     .map((id) => ALL_PRODUCTS.find((p) => p.id === id))
     .filter(Boolean);
 
-  const freeShippingRemaining = Math.max(0, FREE_SHIPPING_THRESHOLD - cartTotal);
-  const freeShippingPct = Math.min(100, Math.round((cartTotal / FREE_SHIPPING_THRESHOLD) * 100));
+  // Tiered Pro Perks Progress
+  let perkText = '';
+  let perkPct = 100;
+  let allPerksUnlocked = false;
+  if (cartTotal < PERK_TIER_1) {
+    const rem = PERK_TIER_1 - cartTotal;
+    perkPct = Math.min(100, Math.round((cartTotal / PERK_TIER_1) * 100));
+    perkText = `Add ₹${rem.toLocaleString('en-IN')} more for Priority Free VOC-Free Workshop Assembly & Protective Edge Tape`;
+  } else if (cartTotal < PERK_TIER_2) {
+    const rem = PERK_TIER_2 - cartTotal;
+    perkPct = Math.min(100, Math.round((cartTotal / PERK_TIER_2) * 100));
+    perkText = `✓ Priority Assembly & Edge Tape unlocked! Add ₹${rem.toLocaleString('en-IN')} more for a Free 3-Star ITTF Match Ball Pack`;
+  } else {
+    perkPct = 100;
+    allPerksUnlocked = true;
+    perkText =
+      '✓ All Pro Perks Unlocked: Priority VOC-Free Assembly, Protective Edge Tape & Free 3-Star ITTF Match Ball Pack!';
+  }
+
+  const handleQtyDelta = (itemKey, delta) => {
+    if (onUpdateQty) {
+      onUpdateQty(itemKey, delta);
+      return;
+    }
+    setFallbackCart((prev) =>
+      prev
+        .map((item) => {
+          if (getCartItemKey(item) === itemKey) {
+            const nextQty = (Number(item.qty) || 1) + delta;
+            return nextQty > 0 ? { ...item, qty: nextQty } : null;
+          }
+          return item;
+        })
+        .filter(Boolean)
+    );
+  };
+
+  const handleRemoveItem = (itemKey, itemQty) => {
+    if (onRemoveFromCart) {
+      onRemoveFromCart(itemKey);
+      return;
+    }
+    if (onUpdateQty) {
+      onUpdateQty(itemKey, -itemQty);
+      return;
+    }
+    setFallbackCart((prev) => prev.filter((item) => getCartItemKey(item) !== itemKey));
+  };
+
+  const handleClear = () => {
+    if (onClearCart) {
+      onClearCart();
+    } else {
+      setFallbackCart([]);
+    }
+  };
+
+  const handleAddCrossSell = (prod, e) => {
+    if (e) e.stopPropagation();
+    if (onAddToCart) {
+      onAddToCart(prod, e, true);
+    } else {
+      setFallbackCart((prev) => addProductToCart(prev, prod, 1));
+    }
+  };
+
+  const handleToggleSave = (id, e) => {
+    if (onToggleWishlist) {
+      onToggleWishlist(id, e);
+      return;
+    }
+    if (e) e.stopPropagation();
+    setFallbackWishlist((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleApplyPromo = (e) => {
+    e.preventDefault();
+    const code = promoInput.trim().toUpperCase();
+    if (!code) {
+      setAppliedPromo('');
+      setPromoFeedback('');
+      return;
+    }
+    if (code === 'TTXCLUB5') {
+      setAppliedPromo('TTXCLUB5');
+      setPromoFeedback(
+        cartTotal >= 10000
+          ? '✓ TTXCLUB5 applied — 5% Club & Combo discount active!'
+          : '✓ TTXCLUB5 noted for Academy / Combo Perk (5% off unlocks at ₹10,000+).'
+      );
+    } else {
+      setAppliedPromo('');
+      setPromoFeedback('Invalid code. Use TTXCLUB5 for academy/combo perks (5% off ≥ ₹10,000).');
+    }
+  };
+
+  const phoneDigits = (customer.phone || '').replace(/\D/g, '');
+  const showPhoneHint = Boolean(customer.phone?.trim()) && phoneDigits.length < 10;
+
+  const whatsAppUrl = getWhatsAppCartUrl(cart, cartTotal, {
+    customer,
+    freeAssembly: Boolean(customer.freeAssembly),
+    assemblyNote: customer.assemblyNote,
+    promoCode: appliedPromo,
+    discountAmount,
+  });
+
+  const inputStyle = {
+    width: '100%',
+    padding: '8px 10px',
+    borderRadius: '8px',
+    border: '1px solid rgba(17,17,16,0.16)',
+    background: '#faf7f2',
+    color: '#111110',
+    fontSize: '0.78rem',
+    fontWeight: 600,
+    boxSizing: 'border-box',
+  };
 
   return (
     <div
@@ -72,7 +265,7 @@ export default function StoreDrawer({
       <aside
         onClick={(e) => e.stopPropagation()}
         style={{
-          width: '440px',
+          width: '450px',
           maxWidth: '94vw',
           height: '100%',
           background: '#f6f1e7',
@@ -200,20 +393,21 @@ export default function StoreDrawer({
           </div>
         </div>
 
-        {/* ── Free Shipping Bar (Bag Tab Only) ── */}
+        {/* ── Free Shipping + Tiered Pro Perks Progress Bar (Bag Tab Only) ── */}
         {activeTab === 'bag' && cart.length > 0 && (
           <div
             style={{
-              padding: '12px 20px',
+              padding: '11px 20px',
               background: '#ebe3d3',
               borderBottom: '1px solid rgba(17,17,16,0.08)',
               flexShrink: 0,
             }}
           >
-            <div style={{ fontSize: '0.78rem', fontWeight: 600, marginBottom: '6px', color: '#111110' }}>
-              {freeShippingRemaining === 0
-                ? '✓ Unlocked Free Insured Pan-India Express Shipping + Assembly'
-                : `Add ₹${freeShippingRemaining.toLocaleString('en-IN')} more for Free Express Shipping`}
+            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1b8a4b', marginBottom: '3px' }}>
+              ✓ FREE Insured Pan-India Express Delivery unlocked on every order!
+            </div>
+            <div style={{ fontSize: '0.74rem', fontWeight: 600, marginBottom: '6px', color: '#111110', lineHeight: 1.35 }}>
+              {perkText}
             </div>
             <div
               style={{
@@ -225,9 +419,9 @@ export default function StoreDrawer({
             >
               <div
                 style={{
-                  width: `${freeShippingPct}%`,
+                  width: `${perkPct}%`,
                   height: '100%',
-                  background: freeShippingRemaining === 0 ? '#1b8a4b' : '#c85a32',
+                  background: allPerksUnlocked || cartTotal >= PERK_TIER_1 ? '#1b8a4b' : '#c85a32',
                   transition: 'width 0.3s ease',
                 }}
               />
@@ -241,7 +435,7 @@ export default function StoreDrawer({
             flex: 1,
             overflowY: 'auto',
             overflowX: 'hidden',
-            padding: '18px 20px',
+            padding: '16px 20px',
             display: 'flex',
             flexDirection: 'column',
             gap: '12px',
@@ -264,7 +458,7 @@ export default function StoreDrawer({
                   Your Bag Is Empty
                 </h4>
                 <p style={{ margin: '0 0 18px', fontSize: '0.85rem', opacity: 0.7, lineHeight: 1.5 }}>
-                  Add blades, rubbers, or ready bats to get wholesale-direct pricing and free VOC-free assembly.
+                  Add blades, rubbers, or ready bats to get wholesale-direct pricing, free Pan-India delivery, and free VOC-free assembly.
                 </p>
                 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <button
@@ -308,204 +502,531 @@ export default function StoreDrawer({
                 </div>
               </div>
             ) : (
-              cart.map((item) => {
-                const itemQty = item.qty || 1;
-                const unitPrice = Number(item.numericPrice) || 0;
-                const unitMrp = Number(item.mrpPrice) || Math.round(unitPrice / 0.5292);
-                const discPct = item.discountPercent || Math.round(((unitMrp - unitPrice) / unitMrp) * 100);
-                const isSaved = wishlistIds.includes(item.id);
+              <>
+                {cart.map((item) => {
+                  const itemKey = getCartItemKey(item);
+                  const itemQty = Number(item.qty) || 1;
+                  const unitPrice = Number(item.numericPrice) || 0;
+                  const unitMrp = inferMrpFromSale(unitPrice, item.mrpPrice);
+                  const discPct =
+                    Number(item.discountPercent) || calcDiscountPercent(unitMrp, unitPrice);
+                  const isSaved = wishlistIds.includes(item.id);
+                  const optionBadges = Object.entries(item.selectedOptions || {})
+                    .filter(([k, v]) => Boolean(v) && k.toLowerCase() !== 'quantity')
+                    .map(([k, v]) => ({ key: k, value: String(v) }));
 
-                return (
-                  <div
-                    key={item.id}
-                    style={{
-                      display: 'flex',
-                      gap: '14px',
-                      padding: '12px',
-                      borderRadius: '14px',
-                      background: '#ffffff',
-                      border: '1px solid rgba(17,17,16,0.08)',
-                      boxShadow: '0 4px 14px rgba(0,0,0,0.04)',
-                      alignItems: 'center',
-                    }}
-                  >
-                    <Link
-                      href={`/products/${item.id}`}
-                      onClick={onClose}
+                  return (
+                    <div
+                      key={itemKey}
                       style={{
-                        width: '78px',
-                        height: '78px',
-                        borderRadius: '10px',
-                        background: '#f6f1e7',
-                        border: '1px solid rgba(17,17,16,0.06)',
-                        overflow: 'hidden',
-                        flexShrink: 0,
                         display: 'flex',
+                        gap: '14px',
+                        padding: '12px',
+                        borderRadius: '14px',
+                        background: '#ffffff',
+                        border: '1px solid rgba(17,17,16,0.08)',
+                        boxShadow: '0 4px 14px rgba(0,0,0,0.04)',
                         alignItems: 'center',
-                        justifyContent: 'center',
-                        padding: '6px',
                       }}
                     >
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        style={{
-                          width: '100%',
-                          height: '100%',
-                          objectFit: 'contain',
-                          display: 'block',
-                        }}
-                      />
-                    </Link>
-
-                    <div style={{ flex: 1, minWidth: 0 }}>
-                      <div
-                        style={{
-                          fontSize: '0.66rem',
-                          fontWeight: 700,
-                          letterSpacing: '0.07em',
-                          textTransform: 'uppercase',
-                          color: '#c85a32',
-                          marginBottom: '2px',
-                        }}
-                      >
-                        {item.brand} · {item.category}
-                      </div>
-
                       <Link
                         href={`/products/${item.id}`}
                         onClick={onClose}
                         style={{
-                          display: 'block',
-                          fontSize: '0.92rem',
-                          fontWeight: 700,
-                          color: '#111110',
-                          textDecoration: 'none',
-                          lineHeight: 1.25,
-                          marginBottom: '4px',
+                          width: '74px',
+                          height: '74px',
+                          borderRadius: '10px',
+                          background: '#f6f1e7',
+                          border: '1px solid rgba(17,17,16,0.06)',
+                          overflow: 'hidden',
+                          flexShrink: 0,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          padding: '6px',
                         }}
                       >
-                        {item.name}
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          style={{
+                            width: '100%',
+                            height: '100%',
+                            objectFit: 'contain',
+                            display: 'block',
+                          }}
+                        />
                       </Link>
 
-                      <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
-                        <span style={{ fontSize: '0.96rem', fontWeight: 800, color: '#111110' }}>
-                          ₹{(unitPrice * itemQty).toLocaleString('en-IN')}.00
-                        </span>
-                        {unitMrp > unitPrice && (
-                          <span style={{ fontSize: '0.75rem', textDecoration: 'line-through', opacity: 0.48 }}>
-                            ₹{(unitMrp * itemQty).toLocaleString('en-IN')}
-                          </span>
-                        )}
-                        {discPct > 0 && (
-                          <span
-                            style={{
-                              fontSize: '0.65rem',
-                              fontWeight: 700,
-                              padding: '2px 6px',
-                              borderRadius: '999px',
-                              background: 'rgba(200, 90, 50, 0.14)',
-                              color: '#b8471f',
-                            }}
-                          >
-                            {discPct}% OFF
-                          </span>
-                        )}
-                      </div>
-
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                        {/* Quantity Stepper */}
+                      <div style={{ flex: 1, minWidth: 0 }}>
                         <div
                           style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            border: '1px solid rgba(17,17,16,0.16)',
-                            borderRadius: '999px',
-                            overflow: 'hidden',
-                            background: '#faf7f2',
+                            fontSize: '0.65rem',
+                            fontWeight: 700,
+                            letterSpacing: '0.07em',
+                            textTransform: 'uppercase',
+                            color: '#c85a32',
+                            marginBottom: '2px',
                           }}
                         >
-                          <button
-                            type="button"
-                            onClick={() => onUpdateQty?.(item.id, -1)}
-                            aria-label="Decrease quantity"
-                            style={{
-                              width: '28px',
-                              height: '28px',
-                              border: 'none',
-                              background: 'transparent',
-                              color: '#111110',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            −
-                          </button>
-                          <span style={{ minWidth: '24px', textAlign: 'center', fontSize: '0.82rem', fontWeight: 700 }}>
-                            {itemQty}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => onUpdateQty?.(item.id, 1)}
-                            aria-label="Increase quantity"
-                            style={{
-                              width: '28px',
-                              height: '28px',
-                              border: 'none',
-                              background: 'transparent',
-                              color: '#111110',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                            }}
-                          >
-                            +
-                          </button>
+                          {item.brand} · {item.category}
                         </div>
 
-                        {/* Actions */}
-                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
-                          {!isSaved && onToggleWishlist && (
+                        <Link
+                          href={`/products/${item.id}`}
+                          onClick={onClose}
+                          style={{
+                            display: 'block',
+                            fontSize: '0.9rem',
+                            fontWeight: 700,
+                            color: '#111110',
+                            textDecoration: 'none',
+                            lineHeight: 1.25,
+                            marginBottom: optionBadges.length > 0 ? '5px' : '4px',
+                          }}
+                        >
+                          {item.name}
+                        </Link>
+
+                        {optionBadges.length > 0 && (
+                          <div
+                            style={{
+                              display: 'flex',
+                              flexWrap: 'wrap',
+                              gap: '4px',
+                              marginBottom: '6px',
+                            }}
+                          >
+                            {optionBadges.map((opt) => (
+                              <span
+                                key={`${itemKey}-${opt.key}`}
+                                style={{
+                                  fontSize: '0.66rem',
+                                  fontWeight: 700,
+                                  padding: '2px 7px',
+                                  borderRadius: '999px',
+                                  background: '#f2ece0',
+                                  border: '1px solid rgba(17,17,16,0.12)',
+                                  color: '#2c2925',
+                                }}
+                              >
+                                {opt.value}
+                              </span>
+                            ))}
+                          </div>
+                        )}
+
+                        <div
+                          style={{
+                            display: 'flex',
+                            alignItems: 'baseline',
+                            gap: '8px',
+                            flexWrap: 'wrap',
+                            marginBottom: '9px',
+                          }}
+                        >
+                          <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#111110' }}>
+                            ₹{(unitPrice * itemQty).toLocaleString('en-IN')}.00
+                          </span>
+                          {unitMrp > unitPrice && (
+                            <span style={{ fontSize: '0.74rem', textDecoration: 'line-through', opacity: 0.48 }}>
+                              ₹{(unitMrp * itemQty).toLocaleString('en-IN')}
+                            </span>
+                          )}
+                          {discPct > 0 && (
+                            <span
+                              style={{
+                                fontSize: '0.64rem',
+                                fontWeight: 700,
+                                padding: '2px 6px',
+                                borderRadius: '999px',
+                                background: 'rgba(200, 90, 50, 0.14)',
+                                color: '#b8471f',
+                              }}
+                            >
+                              {discPct}% OFF
+                            </span>
+                          )}
+                        </div>
+
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                          {/* Quantity Stepper */}
+                          <div
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              border: '1px solid rgba(17,17,16,0.16)',
+                              borderRadius: '999px',
+                              overflow: 'hidden',
+                              background: '#faf7f2',
+                            }}
+                          >
                             <button
                               type="button"
-                              onClick={(e) => onToggleWishlist(item.id, e)}
+                              onClick={() => handleQtyDelta(itemKey, -1)}
+                              aria-label="Decrease quantity"
+                              style={{
+                                width: '28px',
+                                height: '28px',
+                                border: 'none',
+                                background: 'transparent',
+                                color: '#111110',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              −
+                            </button>
+                            <span style={{ minWidth: '24px', textAlign: 'center', fontSize: '0.82rem', fontWeight: 700 }}>
+                              {itemQty}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => handleQtyDelta(itemKey, 1)}
+                              aria-label="Increase quantity"
+                              style={{
+                                width: '28px',
+                                height: '28px',
+                                border: 'none',
+                                background: 'transparent',
+                                color: '#111110',
+                                fontWeight: 700,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              +
+                            </button>
+                          </div>
+
+                          {/* Actions */}
+                          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px' }}>
+                            {!isSaved && (
+                              <button
+                                type="button"
+                                onClick={(e) => handleToggleSave(item.id, e)}
+                                style={{
+                                  border: 'none',
+                                  background: 'transparent',
+                                  fontSize: '0.72rem',
+                                  fontWeight: 600,
+                                  color: '#55524d',
+                                  cursor: 'pointer',
+                                  textDecoration: 'underline',
+                                }}
+                              >
+                                Save
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveItem(itemKey, itemQty)}
+                              aria-label={`Remove ${item.name}`}
                               style={{
                                 border: 'none',
                                 background: 'transparent',
                                 fontSize: '0.72rem',
                                 fontWeight: 600,
-                                color: '#55524d',
+                                color: '#b42318',
                                 cursor: 'pointer',
-                                textDecoration: 'underline',
                               }}
                             >
-                              Save
+                              Remove
                             </button>
-                          )}
-                          <button
-                            type="button"
-                            onClick={() =>
-                              onRemoveFromCart
-                                ? onRemoveFromCart(item.id)
-                                : onUpdateQty?.(item.id, -itemQty)
-                            }
-                            aria-label={`Remove ${item.name}`}
-                            style={{
-                              border: 'none',
-                              background: 'transparent',
-                              fontSize: '0.72rem',
-                              fontWeight: 600,
-                              color: '#b42318',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            Remove
-                          </button>
+                          </div>
                         </div>
                       </div>
                     </div>
+                  );
+                })}
+
+                {/* ── Complete Your Kit (1-Click Cross-Sell Strip) ── */}
+                {crossSellItems.length > 0 && (
+                  <div
+                    style={{
+                      padding: '12px',
+                      borderRadius: '14px',
+                      background: '#efe7d8',
+                      border: '1px solid rgba(17,17,16,0.09)',
+                    }}
+                  >
+                    <div
+                      style={{
+                        fontSize: '0.7rem',
+                        fontWeight: 800,
+                        letterSpacing: '0.09em',
+                        textTransform: 'uppercase',
+                        color: '#55524d',
+                        marginBottom: '8px',
+                      }}
+                    >
+                      Complete Your Kit
+                    </div>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                      {crossSellItems.map((addon) => (
+                        <div
+                          key={addon.id}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            background: '#ffffff',
+                            padding: '8px 10px',
+                            borderRadius: '10px',
+                            border: '1px solid rgba(17,17,16,0.07)',
+                          }}
+                        >
+                          <img
+                            src={addon.image}
+                            alt={addon.name}
+                            style={{
+                              width: '36px',
+                              height: '36px',
+                              objectFit: 'contain',
+                              borderRadius: '6px',
+                              background: '#f6f1e7',
+                              flexShrink: 0,
+                            }}
+                          />
+                          <div style={{ flex: 1, minWidth: 0 }}>
+                            <div
+                              style={{
+                                fontSize: '0.76rem',
+                                fontWeight: 700,
+                                color: '#111110',
+                                whiteSpace: 'nowrap',
+                                overflow: 'hidden',
+                                textOverflow: 'ellipsis',
+                              }}
+                            >
+                              {addon.name}
+                            </div>
+                            <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#c85a32' }}>
+                              {addon.price}
+                            </div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={(e) => handleAddCrossSell(addon, e)}
+                            style={{
+                              padding: '6px 11px',
+                              borderRadius: '999px',
+                              border: 'none',
+                              background: '#111110',
+                              color: '#ffffff',
+                              fontSize: '0.7rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                              flexShrink: 0,
+                            }}
+                          >
+                            + Add
+                          </button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                );
-              })
+                )}
+
+                {/* ── Quick Delivery & Payment Details + Promo Code ── */}
+                <div
+                  style={{
+                    padding: '14px',
+                    borderRadius: '14px',
+                    background: '#ffffff',
+                    border: '1px solid rgba(17,17,16,0.08)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '10px',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '0.7rem',
+                      fontWeight: 800,
+                      letterSpacing: '0.09em',
+                      textTransform: 'uppercase',
+                      color: '#c85a32',
+                    }}
+                  >
+                    Quick Delivery &amp; Payment Details
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                    <input
+                      type="text"
+                      value={customer.name || ''}
+                      onChange={(e) => setCustomer({ name: e.target.value })}
+                      placeholder="Full Name"
+                      aria-label="Full Name"
+                      style={inputStyle}
+                    />
+                    <input
+                      type="tel"
+                      value={customer.phone || ''}
+                      onChange={(e) => setCustomer({ phone: e.target.value })}
+                      placeholder="10-digit WhatsApp"
+                      aria-label="10-digit Mobile or WhatsApp Number"
+                      style={inputStyle}
+                    />
+                  </div>
+                  {showPhoneHint && (
+                    <div style={{ fontSize: '0.68rem', color: '#b42318', fontWeight: 600 }}>
+                      Please enter a 10-digit mobile / WhatsApp number for delivery updates.
+                    </div>
+                  )}
+
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '8px' }}>
+                    <input
+                      type="text"
+                      value={customer.cityPincode || ''}
+                      onChange={(e) => setCustomer({ cityPincode: e.target.value })}
+                      placeholder="City & Pincode"
+                      aria-label="City and Pincode"
+                      style={inputStyle}
+                    />
+                    <input
+                      type="text"
+                      value={customer.address || ''}
+                      onChange={(e) => setCustomer({ address: e.target.value })}
+                      placeholder="Address / Landmark"
+                      aria-label="Delivery Address"
+                      style={inputStyle}
+                    />
+                  </div>
+
+                  {/* Payment Mode Pills */}
+                  <div>
+                    <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#55524d', marginBottom: '5px' }}>
+                      Payment Preference
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                      {PAYMENT_OPTIONS.map((opt) => {
+                        const active = (customer.paymentMethod || 'UPI') === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            type="button"
+                            onClick={() => setCustomer({ paymentMethod: opt.value })}
+                            style={{
+                              padding: '6px 10px',
+                              borderRadius: '999px',
+                              border: active
+                                ? '1px solid #c85a32'
+                                : '1px solid rgba(17,17,16,0.16)',
+                              background: active ? 'rgba(200, 90, 50, 0.14)' : '#faf7f2',
+                              color: active ? '#b8471f' : '#111110',
+                              fontSize: '0.7rem',
+                              fontWeight: 700,
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Free VOC-Free Assembly Toggle */}
+                  <div
+                    style={{
+                      padding: '9px 10px',
+                      borderRadius: '10px',
+                      background: '#f6f1e7',
+                      border: '1px solid rgba(17,17,16,0.08)',
+                    }}
+                  >
+                    <label
+                      style={{
+                        display: 'flex',
+                        alignItems: 'flex-start',
+                        gap: '8px',
+                        cursor: 'pointer',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        color: '#111110',
+                      }}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={Boolean(customer.freeAssembly)}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setAssemblyDismissed(!checked);
+                          setCustomer({ freeAssembly: checked });
+                        }}
+                        style={{ marginTop: '2px', accentColor: '#c85a32' }}
+                      />
+                      <span>
+                        Free VOC-Free Assembly (Flush Cut + Edge Tape)
+                        {hasBladeAndRubber && (
+                          <span style={{ display: 'block', fontSize: '0.67rem', color: '#1b8a4b', fontWeight: 700 }}>
+                            Auto-selected for your Blade + Rubber setup
+                          </span>
+                        )}
+                      </span>
+                    </label>
+                    {customer.freeAssembly && (
+                      <input
+                        type="text"
+                        value={customer.assemblyNote || ''}
+                        onChange={(e) => setCustomer({ assemblyNote: e.target.value })}
+                        placeholder="FH / BH note (e.g., FH: Black 2.1mm, BH: Red 1.9mm)"
+                        aria-label="Forehand and Backhand assembly note"
+                        style={{ ...inputStyle, marginTop: '8px', background: '#ffffff' }}
+                      />
+                    )}
+                  </div>
+
+                  {/* Optional GSTIN + Promo Code */}
+                  <input
+                    type="text"
+                    value={customer.gstin || ''}
+                    onChange={(e) => setCustomer({ gstin: e.target.value.toUpperCase() })}
+                    placeholder="Optional GSTIN (for Club / B2B Tax Invoice)"
+                    aria-label="Optional GSTIN"
+                    style={inputStyle}
+                  />
+
+                  <form onSubmit={handleApplyPromo} style={{ display: 'flex', gap: '6px' }}>
+                    <input
+                      type="text"
+                      value={promoInput}
+                      onChange={(e) => setPromoInput(e.target.value)}
+                      placeholder="Promo code (try TTXCLUB5)"
+                      aria-label="Promo code"
+                      style={{ ...inputStyle, flex: 1, textTransform: 'uppercase' }}
+                    />
+                    <button
+                      type="submit"
+                      style={{
+                        padding: '8px 12px',
+                        borderRadius: '8px',
+                        border: 'none',
+                        background: '#111110',
+                        color: '#ffffff',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                        flexShrink: 0,
+                      }}
+                    >
+                      Apply
+                    </button>
+                  </form>
+                  {promoFeedback && (
+                    <div
+                      style={{
+                        fontSize: '0.69rem',
+                        fontWeight: 600,
+                        color: appliedPromo ? '#1b8a4b' : '#b42318',
+                      }}
+                    >
+                      {promoFeedback}
+                    </div>
+                  )}
+                </div>
+              </>
             )
           ) : wishlistProducts.length === 0 ? (
             <div
@@ -642,7 +1163,7 @@ export default function StoreDrawer({
                     <button
                       type="button"
                       onClick={(e) => {
-                        onAddToCart?.(prod, e, true);
+                        handleAddCrossSell(prod, e);
                         onTabChange?.('bag');
                       }}
                       style={{
@@ -663,7 +1184,7 @@ export default function StoreDrawer({
                     </button>
                     <button
                       type="button"
-                      onClick={(e) => onToggleWishlist?.(prod.id, e)}
+                      onClick={(e) => handleToggleSave(prod.id, e)}
                       aria-label={`Remove ${prod.name} from wishlist`}
                       style={{
                         padding: '8px 11px',
@@ -689,7 +1210,7 @@ export default function StoreDrawer({
         {activeTab === 'bag' && cart.length > 0 && (
           <div
             style={{
-              padding: '16px 20px 20px',
+              padding: '14px 20px 18px',
               background: '#ffffff',
               borderTop: '1px solid rgba(17,17,16,0.1)',
               flexShrink: 0,
@@ -700,14 +1221,30 @@ export default function StoreDrawer({
                 style={{
                   display: 'flex',
                   justifyContent: 'space-between',
-                  fontSize: '0.78rem',
+                  fontSize: '0.75rem',
                   color: '#1b8a4b',
                   fontWeight: 700,
-                  marginBottom: '6px',
+                  marginBottom: '4px',
                 }}
               >
                 <span>Wholesale Savings vs MRP</span>
                 <span>− ₹{totalSavings.toLocaleString('en-IN')}.00</span>
+              </div>
+            )}
+
+            {discountAmount > 0 && (
+              <div
+                style={{
+                  display: 'flex',
+                  justifyContent: 'space-between',
+                  fontSize: '0.75rem',
+                  color: '#1b8a4b',
+                  fontWeight: 700,
+                  marginBottom: '4px',
+                }}
+              >
+                <span>Promo ({appliedPromo})</span>
+                <span>− ₹{discountAmount.toLocaleString('en-IN')}.00</span>
               </div>
             )}
 
@@ -716,31 +1253,31 @@ export default function StoreDrawer({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'baseline',
-                marginBottom: '14px',
+                marginBottom: '12px',
               }}
             >
-              <span style={{ fontSize: '0.92rem', fontWeight: 600, color: '#55524d' }}>
-                Subtotal ({cartCount} {cartCount === 1 ? 'item' : 'items'})
+              <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#55524d' }}>
+                Total ({cartCount} {cartCount === 1 ? 'item' : 'items'}) · Free Shipping
               </span>
               <span
                 style={{
                   fontFamily: 'Playfair Display, serif',
-                  fontSize: '1.38rem',
+                  fontSize: '1.35rem',
                   fontWeight: 700,
                   color: '#111110',
                 }}
               >
-                ₹{cartTotal.toLocaleString('en-IN')}.00
+                ₹{finalPayable.toLocaleString('en-IN')}.00
               </span>
             </div>
 
             <a
-              href={getWhatsAppCartUrl(cart, cartTotal)}
+              href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
               style={{
                 width: '100%',
-                padding: '14px 18px',
+                padding: '13px 18px',
                 borderRadius: '12px',
                 background: '#25D366',
                 color: '#ffffff',
@@ -767,28 +1304,26 @@ export default function StoreDrawer({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
-                marginTop: '10px',
+                marginTop: '9px',
                 fontSize: '0.7rem',
                 color: '#6b655c',
               }}
             >
-              <span>100% Genuine Gear · Free VOC-Free Assembly</span>
-              {onClearCart && (
-                <button
-                  type="button"
-                  onClick={onClearCart}
-                  style={{
-                    border: 'none',
-                    background: 'transparent',
-                    color: '#6b655c',
-                    textDecoration: 'underline',
-                    fontSize: '0.7rem',
-                    cursor: 'pointer',
-                  }}
-                >
-                  Clear Bag
-                </button>
-              )}
+              <span>100% Genuine Gear · GST Tax Invoice Available</span>
+              <button
+                type="button"
+                onClick={handleClear}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  color: '#6b655c',
+                  textDecoration: 'underline',
+                  fontSize: '0.7rem',
+                  cursor: 'pointer',
+                }}
+              >
+                Clear Bag
+              </button>
             </div>
           </div>
         )}

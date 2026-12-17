@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 import {
   BladeConstructionIsometricIcon,
   WeightBalanceIsometricIcon,
@@ -182,9 +183,9 @@ export default function TechPerformance() {
       </div>
 
       <div className="tech-cta-row">
-        <a href="/products" className="btn-outline-cream" id="tech-guide-btn">
+        <Link href="/products" className="btn-outline-cream" id="tech-guide-btn">
           EXPLORE THE COMPLETE TECHNICAL GUIDE →
-        </a>
+        </Link>
       </div>
     </section>
   );

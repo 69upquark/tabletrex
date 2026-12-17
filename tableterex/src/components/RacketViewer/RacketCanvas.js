@@ -10,6 +10,8 @@ import RacketMesh from './RacketMesh';
 export default function RacketCanvas({ config }) {
   return (
     <Canvas
+      dpr={[1, 1.5]}
+      frameloop="demand"
       camera={{ position: [0, 0, 3.8], fov: 42 }}
       shadows
       gl={{ antialias: true, alpha: true }}

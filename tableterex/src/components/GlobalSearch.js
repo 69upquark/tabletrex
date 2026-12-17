@@ -5,6 +5,16 @@ import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { SEO_COLLECTIONS } from '@/data/collections';
+import { searchProducts } from '@/utils/productSearch';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+
+const QUICK_PICKS = [
+  'Timo Boll ALC',
+  'Dignics 09C',
+  'Fastarc G-1',
+  'Evolution MX-P',
+  '3-Star Balls',
+];
 
 export default function GlobalSearch() {
   const [open, setOpen] = useState(false);
@@ -42,6 +52,7 @@ export default function GlobalSearch() {
     if (!trimmed) {
       return {
         products: ALL_PRODUCTS.slice(0, 8),
+        totalProducts: ALL_PRODUCTS.length,
         collections: SEO_COLLECTIONS.slice(0, 4),
         blogs: BLOG_POSTS.slice(0, 3),
       };
@@ -54,9 +65,8 @@ export default function GlobalSearch() {
       return words.every((w) => lower.includes(w));
     };
 
-    const products = ALL_PRODUCTS.filter((p) =>
-      matchText(`${p.name} ${p.brand} ${p.category} ${p.specs || ''} ${p.price}`)
-    ).slice(0, 12);
+    const matchedProducts = searchProducts(ALL_PRODUCTS, query);
+    const products = matchedProducts.slice(0, 12);
 
     const collections = SEO_COLLECTIONS.filter((c) =>
       matchText(`${c.title} ${c.h1} ${(c.keywords || []).join(' ')}`)
@@ -66,8 +76,18 @@ export default function GlobalSearch() {
       matchText(`${b.title} ${b.category} ${(b.tags || []).join(' ')}`)
     ).slice(0, 4);
 
-    return { products, collections, blogs };
-  }, [trimmed]);
+    return {
+      products,
+      totalProducts: matchedProducts.length,
+      collections,
+      blogs,
+    };
+  }, [trimmed, query]);
+
+  const cleanQuery = query.trim();
+  const whatsappConciergeUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    `Hi TableTrex! I'm searching for "${cleanQuery}" on tabletrex.in. Can you help me find it or recommend an alternative?`
+  )}`;
 
   return (
     <>
@@ -199,68 +219,170 @@ export default function GlobalSearch() {
               )}
 
               <div style={{ marginBottom: '18px' }}>
-                <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', opacity: 0.65, marginBottom: '10px' }}>
-                  {trimmed ? `PRODUCTS (${results.products.length})` : 'FEATURED PRODUCTS'}
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '10px',
+                    flexWrap: 'wrap',
+                    marginBottom: '10px',
+                  }}
+                >
+                  <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', opacity: 0.65 }}>
+                    {trimmed ? `PRODUCTS (${results.totalProducts})` : 'FEATURED PRODUCTS'}
+                  </div>
+                  {trimmed && results.totalProducts > 0 && (
+                    <Link
+                      href={`/products?q=${encodeURIComponent(cleanQuery)}`}
+                      onClick={() => setOpen(false)}
+                      style={{
+                        fontSize: '0.78rem',
+                        fontWeight: 800,
+                        color: '#c85a32',
+                        textDecoration: 'none',
+                      }}
+                    >
+                      View all {results.totalProducts} results in catalog →
+                    </Link>
+                  )}
                 </div>
 
                 {results.products.length === 0 ? (
-                  <p style={{ fontSize: '0.9rem', opacity: 0.75, margin: '8px 0' }}>
-                    No exact match for &ldquo;{query}&rdquo;. Try searching by brand (Butterfly, Donic, Nittaku, Tibhar) or browse{' '}
-                    <Link href="/products" onClick={() => setOpen(false)} style={{ color: '#c85a32', fontWeight: 700 }}>
-                      all 291 products →
-                    </Link>
-                  </p>
-                ) : (
                   <div
                     style={{
-                      display: 'grid',
-                      gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
-                      gap: '10px',
+                      padding: '16px',
+                      borderRadius: '12px',
+                      background: '#ffffff',
+                      border: '1px solid rgba(17,17,16,0.1)',
                     }}
                   >
-                    {results.products.map((p) => (
-                      <Link
-                        key={p.id}
-                        href={`/products/${p.id}`}
-                        onClick={() => setOpen(false)}
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '10px',
-                          padding: '10px',
-                          borderRadius: '10px',
-                          background: '#ffffff',
-                          border: '1px solid rgba(17,17,16,0.1)',
-                          textDecoration: 'none',
-                          color: '#111110',
-                        }}
-                      >
-                        <img
-                          src={p.image}
-                          alt={p.name}
-                          style={{
-                            width: '50px',
-                            height: '50px',
-                            objectFit: 'contain',
-                            borderRadius: '6px',
-                            background: '#f5f0e6',
-                            flexShrink: 0,
-                          }}
-                        />
-                        <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: '0.68rem', opacity: 0.6, fontWeight: 700 }}>
-                            {p.brand} · {p.category}
-                          </div>
-                          <div style={{ fontSize: '0.86rem', fontWeight: 700, lineHeight: 1.25 }}>
-                            {p.name}
-                          </div>
-                          <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#c85a32', marginTop: '2px' }}>
-                            {p.price}
-                          </div>
-                        </div>
+                    <p style={{ fontSize: '0.9rem', opacity: 0.85, margin: '0 0 12px' }}>
+                      No exact match for &ldquo;{query}&rdquo;. Try a popular search or browse{' '}
+                      <Link href="/products" onClick={() => setOpen(false)} style={{ color: '#c85a32', fontWeight: 700 }}>
+                        all {ALL_PRODUCTS.length} products →
                       </Link>
-                    ))}
+                    </p>
+
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '14px' }}>
+                      {QUICK_PICKS.map((chip) => (
+                        <button
+                          key={chip}
+                          type="button"
+                          onClick={() => {
+                            setQuery(chip);
+                            inputRef.current?.focus();
+                          }}
+                          style={{
+                            padding: '6px 12px',
+                            borderRadius: '999px',
+                            background: '#f5f0e6',
+                            border: '1px solid rgba(17,17,16,0.16)',
+                            color: '#111110',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {chip}
+                        </button>
+                      ))}
+                    </div>
+
+                    <a
+                      href={whatsappConciergeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        padding: '10px 16px',
+                        borderRadius: '999px',
+                        background: '#1b8a4b',
+                        color: '#ffffff',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      <span>Ask on WhatsApp for &ldquo;{cleanQuery}&rdquo; →</span>
+                    </a>
                   </div>
+                ) : (
+                  <>
+                    <div
+                      style={{
+                        display: 'grid',
+                        gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                        gap: '10px',
+                      }}
+                    >
+                      {results.products.map((p) => (
+                        <Link
+                          key={p.id}
+                          href={`/products/${p.id}`}
+                          onClick={() => setOpen(false)}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '10px',
+                            padding: '10px',
+                            borderRadius: '10px',
+                            background: '#ffffff',
+                            border: '1px solid rgba(17,17,16,0.1)',
+                            textDecoration: 'none',
+                            color: '#111110',
+                          }}
+                        >
+                          <img
+                            src={p.image}
+                            alt={p.name}
+                            style={{
+                              width: '50px',
+                              height: '50px',
+                              objectFit: 'contain',
+                              borderRadius: '6px',
+                              background: '#f5f0e6',
+                              flexShrink: 0,
+                            }}
+                          />
+                          <div style={{ minWidth: 0 }}>
+                            <div style={{ fontSize: '0.68rem', opacity: 0.6, fontWeight: 700 }}>
+                              {p.brand} · {p.category}
+                            </div>
+                            <div style={{ fontSize: '0.86rem', fontWeight: 700, lineHeight: 1.25 }}>
+                              {p.name}
+                            </div>
+                            <div style={{ fontSize: '0.84rem', fontWeight: 800, color: '#c85a32', marginTop: '2px' }}>
+                              {p.price}
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+
+                    {trimmed && (
+                      <div style={{ marginTop: '12px', textAlign: 'right' }}>
+                        <Link
+                          href={`/products?q=${encodeURIComponent(cleanQuery)}`}
+                          onClick={() => setOpen(false)}
+                          style={{
+                            display: 'inline-block',
+                            padding: '8px 14px',
+                            borderRadius: '999px',
+                            background: '#111110',
+                            color: '#ffffff',
+                            fontSize: '0.78rem',
+                            fontWeight: 700,
+                            textDecoration: 'none',
+                          }}
+                        >
+                          View all {results.totalProducts} results in catalog →
+                        </Link>
+                      </div>
+                    )}
+                  </>
                 )}
               </div>
 

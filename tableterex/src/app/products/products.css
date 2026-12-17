@@ -6,7 +6,8 @@
    Cream (#E8E0D0), Black (#111110), Orange (#C9561E), Off-White (#F5F0E8)
    ============================================= */
 
-.nl-page {
+.nl-page,
+.nl-page-container {
   background-color: var(--cream);
   color: var(--black);
   min-height: 100vh;
@@ -575,11 +576,11 @@
   transform: translateX(4px);
 }
 
-/* ─── 5. CATEGORIES FEATURE GRID (Image 1 Style) ─── */
+/* ─── 5. CATEGORIES FEATURE GRID (5-Column Desktop Parity) ─── */
 .nl-categories-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
 }
 
 .nl-cat-feature-card {
@@ -587,10 +588,10 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  min-height: 180px;
-  height: 180px;
-  padding: 24px 26px;
-  border-radius: 24px;
+  min-height: 168px;
+  height: 168px;
+  padding: 20px 20px;
+  border-radius: 22px;
   overflow: hidden;
   text-align: left;
   border: none;
@@ -688,7 +689,7 @@
 
 .nl-cat-title-bold {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
-  font-size: 1.45rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -696,7 +697,7 @@
 
 .nl-cat-title-light {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif;
-  font-size: 1.45rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.32rem);
   font-weight: 400;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -1025,11 +1026,219 @@
   text-decoration: underline;
 }
 
+/* ─── Search + Sort Toolbar, Secondary Filters & Active Filter Chips ─── */
+.nl-search-sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 610px;
+  justify-content: flex-end;
+}
+
+.nl-catalog-search-wrap {
+  position: relative;
+  flex: 1 1 260px;
+  min-width: 220px;
+}
+
+.nl-catalog-search-input {
+  width: 100%;
+  padding: 10px 36px 10px 36px;
+  border-radius: 24px;
+  border: 1px solid rgba(17, 17, 16, 0.2);
+  background: var(--white);
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  outline: none;
+  color: var(--black);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nl-catalog-search-input:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(201, 86, 30, 0.14);
+}
+
+.nl-catalog-search-clear {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 13px;
+  color: #666;
+}
+
+.nl-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1px solid rgba(17, 17, 16, 0.2);
+  border-radius: 24px;
+  padding: 6px 14px;
+}
+
+.nl-sort-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gray);
+}
+
+.nl-sort-select {
+  border: none;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--black);
+  cursor: pointer;
+  outline: none;
+}
+
+.nl-secondary-filters-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nl-filter-pills-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nl-filter-row-label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--gray);
+  margin-right: 4px;
+}
+
+.nl-filter-chip {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 16, 0.16);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--black);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nl-filter-chip:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+  background: #ffffff;
+}
+
+.nl-filter-chip.active {
+  background: var(--black);
+  border-color: var(--black);
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.nl-active-chips-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.nl-active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 86, 30, 0.35);
+  background: rgba(201, 86, 30, 0.1);
+  color: #a13d10;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.nl-active-chip:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: #ffffff;
+}
+
+.nl-empty-catalog-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: rgba(17, 17, 16, 0.03);
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  border-radius: 16px;
+  margin: 30px 0;
+}
+
+.nl-empty-wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: 4px;
+  background: #1b8a4b;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.nl-empty-wa-btn:hover {
+  background: #15723d;
+  transform: translateY(-2px);
+}
+
 @media (max-width: 768px) {
-  .nl-brand-dropdown-menu {
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    width: min(340px, calc(100vw - 32px));
+  .nl-search-sort-bar {
+    max-width: 100%;
+    justify-content: stretch;
+  }
+
+  .nl-sort-wrap {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nl-brand-pills-bar {
+    position: relative;
+  }
+
+  .nl-brand-dropdown-wrapper {
+    position: static;
+  }
+
+  .nl-brand-dropdown-menu,
+  .nl-brand-dropdown-menu.align-right {
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 100%;
+    max-width: 100%;
+    transform: none;
   }
 }
 
@@ -1102,36 +1311,85 @@
   pointer-events: none;
 }
 
-/* Floating Heart Button (Top Right) - Black Circle with Thin White Outline Heart */
-.nl-card-heart-btn {
+/* Top-left Bestseller / Ships 24h Badge */
+.nl-card-top-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(17, 17, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(6px);
+  color: #f5f0e8;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nl-card-top-badge.is-bestseller {
+  background: #e06830;
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Top-Right Action Stack (Quick View + Heart) */
+.nl-card-top-actions {
   position: absolute;
   top: 16px;
   right: 16px;
-  width: 40px;
-  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 5;
+}
+
+.nl-card-quickview-btn,
+.nl-card-heart-btn {
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
-  background: #000000;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 5;
   transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
+.nl-card-quickview-btn:hover,
 .nl-card-heart-btn:hover {
   transform: scale(1.12);
   background: #141414;
 }
 
+.nl-card-quickview-btn:active,
 .nl-card-heart-btn:active {
   transform: scale(0.92);
 }
 
 .nl-card-heart-btn.active {
   background: #000000;
+}
+
+.nl-card-rating {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ffb84d;
+  margin-bottom: 5px;
+  letter-spacing: 0.03em;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+.nl-card-rating span {
+  color: rgba(255, 255, 255, 0.75);
+  font-weight: 600;
 }
 
 /* Bottom Content Container */
@@ -1214,6 +1472,18 @@
   letter-spacing: 0.05em;
   color: #ffffff;
   background: #e06830;
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.nl-card-save-badge {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #9ff0ba;
+  background: rgba(27, 138, 75, 0.32);
+  border: 1px solid rgba(159, 240, 186, 0.35);
   padding: 2px 7px;
   border-radius: 999px;
 }
@@ -1401,7 +1671,7 @@
 }
 
 .nl-story-dark-card {
-  background: #192019 url('https://images.unsplash.com/photo-1511497584788-87676104235f?w=600&q=80') center/cover no-repeat;
+  background: #192019 url('/images/why-hero-panoramic-clean.jpg') center/cover no-repeat;
   position: relative;
   border-radius: 16px;
   overflow: hidden;
@@ -1702,6 +1972,23 @@
   object-fit: cover;
   border: 2px solid #ffffff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.nl-single-avatar-initials {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #111110 0%, #c9561e 100%);
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
 .nl-single-avatar-check {
@@ -2284,8 +2571,36 @@
   }
 
   .nl-categories-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .nl-cat-feature-card {
+    min-height: 112px;
+    height: 112px;
+    padding: 14px 14px;
+    border-radius: 16px;
+  }
+
+  .nl-cat-feature-card:nth-child(5) {
+    grid-column: span 2;
+    min-height: 98px;
+    height: 98px;
+  }
+
+  .nl-cat-content {
+    width: 60%;
+  }
+
+  .nl-cat-title-bold,
+  .nl-cat-title-light {
+    font-size: 0.96rem;
+    line-height: 1.15;
+  }
+
+  .nl-cat-img-wrapper {
+    width: 40%;
+    right: 6px;
   }
 
   .nl-products-grid {

@@ -15,12 +15,14 @@ export const BLOG_POSTS = [
     readTime: '6 MIN READ',
     publishDate: 'March 17, 2026',
     author: 'Vikram Rathore',
-    authorRole: 'Chief Equipment Technician · TableTerex Lab',
+    authorRole: 'Chief Equipment Technician · TableTrex Lab',
     image: '/images/why-rubber-macro-seamless.png',
-    featured: true,
+    featured: false,
     excerpt:
       'Understanding how micro-cellular sponge pore structures and mechanical surface friction interact at 40mm+ ball speeds to generate optimal trajectory and arc.',
     tags: ['Tension Rubbers', 'Spring Sponge', 'Ball Arc', 'Topsheet Friction'],
+    relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-but-032', 'tt-nit-123', 'tt-don-152', 'tt-tib-251'],
+    relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'nittaku-table-tennis-india'],
     takeaways: [
       'Harder sponges (48°–52°) require higher swing velocity to engage the internal catapult effect.',
       'Softer sponges (38°–44°) maximize dwell time and control during passive counter-punching and blocking.',
@@ -83,6 +85,8 @@ export const BLOG_POSTS = [
     excerpt:
       'Why outer carbon blades feel crisp but punish mistimed strokes, while limba-layered all-wood frames cultivate supreme ball feel and rotational mastery.',
     tags: ['Blades', 'Outer ALC', 'Innerforce', 'Pure Wood', 'Vibration Feedback'],
+    relatedProductIds: ['tt-but-049', 'tt-but-053', 'tt-but-063', 'tt-but-064', 'tt-nit-131', 'tt-tib-265'],
+    relatedCollections: ['table-tennis-blades-india', 'butterfly-table-tennis-india', 'nittaku-table-tennis-india'],
     takeaways: [
       'Outer carbon blades place composite fibers immediately beneath the surface veneer for instant rebound speed.',
       'Inner carbon blades wrap fibers around the central core for wood-like dwell time on soft touches.',
@@ -137,6 +141,8 @@ export const BLOG_POSTS = [
     excerpt:
       'Step-by-step preservation routines using de-ionized foam cleaners and non-adhesive protective films to keep your topsheet tack fresh through monsoon seasons.',
     tags: ['Rubber Care', 'Cleaning Foam', 'Protection Film', 'Monsoon Care'],
+    relatedProductIds: ['tt-but-099', 'tt-tib-291', 'tt-don-241', 'tt-nit-140', 'tt-nit-141', 'tt-don-242'],
+    relatedCollections: ['table-tennis-rubbers-india', 'tibhar-table-tennis-india', 'donic-table-tennis-india'],
     takeaways: [
       'Never use tap water with high mineral deposits to wipe rubber sheets.',
       'Apply non-adhesive electrostatic film sheets immediately after drying.',
@@ -180,6 +186,8 @@ export const BLOG_POSTS = [
     excerpt:
       'Transform passive short returns into offensive kill shots. Master the elbow pivot, high wrist drop, and side-spin brush that redefined modern backhand play.',
     tags: ['Chiquita', 'Banana Flick', 'Short Game', 'Backhand Attack'],
+    relatedProductIds: ['tt-but-039', 'tt-but-119', 'tt-but-045', 'tt-tib-251', 'tt-tib-245', 'tt-don-156'],
+    relatedCollections: ['table-tennis-rubbers-india', 'table-tennis-blades-india', 'tibhar-table-tennis-india'],
     takeaways: [
       'Step deeply with your dominant leg under the table to stabilize head position.',
       'Cock the racket tip toward your own chest before accelerating outward.',
@@ -217,12 +225,14 @@ export const BLOG_POSTS = [
     readTime: '5 MIN READ',
     publishDate: 'March 17, 2026',
     author: 'Vikram Rathore',
-    authorRole: 'Chief Equipment Technician · TableTerex Lab',
+    authorRole: 'Chief Equipment Technician · TableTrex Lab',
     image: '/images/custom-racket.jpg',
     featured: false,
     excerpt:
       'Why recreational blister-pack bats hold back your game, and how an 85g all-wood foundation paired with 2.0mm tensor sheets builds lifelong technical stroke habits.',
     tags: ['First Custom Bat', 'Beginner to Intermediate', 'Blade Weight', 'Pre-Made vs Custom'],
+    relatedProductIds: ['tt-don-191', 'tt-but-047', 'tt-but-049', 'tt-but-022', 'tt-but-028', 'tt-but-032'],
+    relatedCollections: ['table-tennis-blades-india', 'table-tennis-rubbers-india', 'table-tennis-rackets-under-2000-india'],
     takeaways: [
       'Pre-assembled supermarket bats use non-reactive dead sponges with brittle rubber topsheets.',
       'A custom blade can last 5+ years; you only need to refresh rubbers as your rating climbs.',
@@ -240,7 +250,7 @@ export const BLOG_POSTS = [
     ],
     faqs: [
       {
-        question: 'Will TableTerex assemble the blade and rubbers for me before shipping?',
+        question: 'Will TableTrex assemble the blade and rubbers for me before shipping?',
         answer: 'Yes! We offer complimentary professional assembly for all custom racket orders. We use tournament-approved water-based glue, precision edge trimming, and include protective edge tape at no extra cost.',
       },
       {
@@ -266,6 +276,8 @@ export const BLOG_POSTS = [
     excerpt:
       'Can you master the physical full-body brush loop of DHS Hurricane 3, or does your game thrive on the instantaneous spring recoil of Butterfly Tenergy?',
     tags: ['Hurricane 3', 'Tenergy 05', 'Tacky vs Tensor', 'Forehand Loop'],
+    relatedProductIds: ['tt-but-045', 'tt-nit-120', 'tt-nit-127', 'tt-tib-245', 'tt-but-039', 'tt-nit-123'],
+    relatedCollections: ['table-tennis-rubbers-india', 'nittaku-table-tennis-india', 'butterfly-table-tennis-india'],
     takeaways: [
       'Tacky rubbers require full body weight transfer and forward waist acceleration.',
       'European tensors deliver high speed on compact strokes with effortless ball clearance.',
@@ -316,6 +328,7 @@ export const BLOG_POSTS = [
       'TableTrex India',
     ],
     relatedProductIds: ['tt-but-063', 'tt-nit-131', 'tt-but-039', 'tt-nit-123', 'tt-tib-251', 'tt-don-152'],
+    relatedCollections: ['table-tennis-blades-india', 'table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'nittaku-table-tennis-india'],
     takeaways: [
       'Wholesale-direct sourcing at TableTrex saves players ~47% below printed Indian retail MRP on genuine Butterfly, Nittaku, Donic, and Tibhar gear.',
       'Beginners and recreational players can start with pre-assembled ITTF bats like Butterfly RDJ S1 (₹810) before upgrading to custom blades.',
@@ -380,6 +393,7 @@ export const BLOG_POSTS = [
       'Best TT Rubber India',
     ],
     relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-tib-251', 'tt-nit-123', 'tt-but-119', 'tt-don-152'],
+    relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'tibhar-table-tennis-india'],
     takeaways: [
       'Butterfly Tenergy 05 (₹5,610) gives the easiest automatic arc over the net for compact looping swings.',
       'Butterfly Dignics 09C (₹6,880) leads in short-game spin and tacky grip against heavy backspin serves.',
@@ -438,6 +452,7 @@ export const BLOG_POSTS = [
       'Custom TT Racket India',
     ],
     relatedProductIds: ['tt-but-001', 'tt-but-003', 'tt-but-012', 'tt-but-020', 'tt-don-208', 'tt-but-049'],
+    relatedCollections: ['table-tennis-rackets-best-price-india', 'table-tennis-rackets-under-2000-india', 'butterfly-table-tennis-india'],
     takeaways: [
       'Under ₹1,000, Butterfly RDJ S1 (₹810) and Butterfly RDJ S3 (₹921) give genuine ITTF-approved topsheets instead of slippery toy-grade rubber.',
       'Between ₹1,000 and ₹3,000, Butterfly WAKABA 1000 (₹1,730) and carbon-reinforced Butterfly TIMO BOLL CF 1000 (₹2,614) bridge casual play and club topspin.',
@@ -507,6 +522,7 @@ export const BLOG_POSTS = [
       'Butterfly Blades India',
     ],
     relatedProductIds: ['tt-but-063', 'tt-but-065', 'tt-but-039', 'tt-but-045', 'tt-but-032', 'tt-but-049'],
+    relatedCollections: ['butterfly-table-tennis-india', 'table-tennis-blades-india', 'table-tennis-rubbers-india'],
     takeaways: [
       'Butterfly Viscaria FL sells at ₹12,489 (47% below its ₹23,600 Indian MRP), making flagship ALC engineering accessible for serious competitors.',
       'Butterfly Tenergy 05 and Tenergy 05 FX are priced at ₹5,610 each (MRP ₹10,600), while Dignics 05 and Dignics 09 C are ₹6,880 (MRP ₹13,000).',
@@ -588,6 +604,7 @@ export const BLOG_POSTS = [
       'Club Bulk Gear India',
     ],
     relatedProductIds: ['tt-loo-340', 'tt-loo-342', 'tt-tib-280', 'tt-but-001', 'tt-don-238', 'tt-don-243'],
+    relatedCollections: ['table-tennis-balls-3-star-india', 'table-tennis-rackets-best-price-india', 'tibhar-table-tennis-india'],
     takeaways: [
       'Multiball baskets run cheapest per ball with Looop 1 STAR 40+ ABS (144ER) at ₹3,440 (₹23.89/ball) and Tibhar 40+ *** SL PACK OF 72 at ₹1,053.',
       'For match simulation, Looop 3 STAR H40+ ABS (144ER) at ₹6,774 and Butterfly 3 STAR BALL R40+ (12 Pcs Pack) at ₹2,752 give true tournament bounce.',
@@ -638,6 +655,336 @@ export const BLOG_POSTS = [
       },
     ],
   },
+  {
+    id: 'best-table-tennis-racket-under-2000-india',
+    title: 'Best Table Tennis Racket Under ₹2,000 in India (2026 Buying Guide)',
+    category: 'BUYING GUIDES',
+    readTime: '7 MIN READ',
+    publishDate: '2026-12-17',
+    author: 'Vikram Rathore',
+    authorRole: 'Chief Equipment Technician · TableTrex Lab',
+    image: '/images/products/tt-but-012-butterfly-wakaba-1000.png',
+    featured: true,
+    excerpt:
+      'Discover the best genuine Butterfly, Donic, and Tibhar table tennis rackets under ₹2,000 in India—plus sub-₹2,000 wood blades and Free Insured Pan-India Express Shipping on every order.',
+    tags: [
+      'Best Table Tennis Racket Under 2000 India',
+      'Table Tennis Bat Under 1000 India',
+      'Butterfly RDJ S1',
+      'Butterfly Wakaba 1000',
+      'Donic Waldner Bat',
+    ],
+    relatedProductIds: [
+      'tt-but-001',
+      'tt-but-003',
+      'tt-don-219',
+      'tt-but-009',
+      'tt-tib-283',
+      'tt-but-012',
+      'tt-don-217',
+      'tt-but-018',
+    ],
+    relatedCollections: [
+      'table-tennis-rackets-under-2000-india',
+      'table-tennis-rackets-best-price-india',
+      'butterfly-table-tennis-india',
+    ],
+    takeaways: [
+      'Under ₹1,000, Butterfly RDJ S1 (₹810) and Butterfly RDJ S3 (₹921) ship with ITTF-approved rubber topsheets—far superior to toy-grade supermarket bats.',
+      'In the ₹1,200–₹2,000 sweet spot, Butterfly WAKABA 1000 (₹1,730), Donic Waldner 900 Bat (₹1,852), and Butterfly TIMO BOLL 3000 (₹1,921) unlock reliable topspin and serve spin.',
+      'Every order at TableTrex includes Free Insured Pan-India Express Shipping (₹0 shipping fee) and wholesale-direct ~47% off Indian MRP pricing.',
+    ],
+    content: [
+      {
+        heading: 'Why Most Sub-₹2,000 Table Tennis Bats Disappoint Indian Beginners',
+        text: 'Most rackets sold under ₹2,000 on general marketplaces rely on stiff, non-elastic rubber sheets bonded over brittle plywood. When a 40+ ABS plastic ball hits a dead sponge, it slips rather than gripping—making it nearly impossible to learn a proper topspin loop or spin serve.\n\nBecause TableTrex operates on wholesale-direct pricing (~47% below printed Indian MRP), genuine ITTF-brand rackets from Butterfly, Donic, and Tibhar that normally retail between ₹1,530 and ₹3,630 fall squarely under ₹2,000—with Free Insured Pan-India Express Shipping on every order.',
+      },
+      {
+        heading: 'Best Table Tennis Rackets Under ₹2,000 in India (Verified 2026 Price List)',
+        table: {
+          headers: ['Model (ID)', 'Brand & Type', 'MRP (India)', 'TableTrex Price', 'Best Playing Profile'],
+          rows: [
+            ['Butterfly RDJ S1 (tt-but-001)', 'Butterfly · Ready Bat', '₹1,530.00', '₹810.00', 'Best entry ITTF bat under ₹1,000'],
+            ['Butterfly RDJ S3 (tt-but-003)', 'Butterfly · Ready Bat', '₹1,740.00', '₹921.00', 'School & academy beginner upgrade'],
+            ['Donic Waldner 700 Bat (tt-don-219)', 'Donic · Ready Bat', '₹1,999.00', '₹1,058.00', 'All-round control & steady rallies'],
+            ['Butterfly ADDOY 1000 (tt-but-009)', 'Butterfly · Ready Bat', '₹2,310.00', '₹1,222.00', 'Balanced drives & backhand blocks'],
+            ['Tibhar SAMSONOV POWERGRIP (tt-tib-283)', 'Tibhar · Ready Bat', '₹2,775.00', '₹1,469.00', 'Ergonomic grip & crisp office play'],
+            ['Butterfly WAKABA 1000 (tt-but-012)', 'Butterfly · Ready Bat', '₹3,270.00', '₹1,730.00', 'Topspin development & spin serves'],
+            ['Donic Waldner 900 Bat (tt-don-217)', 'Donic · Ready Bat', '₹3,499.00', '₹1,852.00', 'Faster club-level offensive rallies'],
+            ['Butterfly TIMO BOLL 3000 (tt-but-018)', 'Butterfly · Ready Bat', '₹3,630.00', '₹1,921.00', 'Best all-round offensive bat under ₹2,000'],
+          ],
+        },
+      },
+      {
+        heading: 'Which Sub-₹2,000 Bat Should You Pick for Your Level?',
+        text: 'If you are buying for school coaching, hostel recreation, or your first club sessions on a strict ₹1,000 budget, Butterfly RDJ S1 (₹810) and Donic Waldner 700 Bat (₹1,058) give clean ball placement without wild bounce.\n\nIf you already play 2–3 times a week and want heavier spin on forehand loops and side-spin serves, step up to Butterfly WAKABA 1000 (₹1,730), Donic Waldner 900 Bat (₹1,852), or Butterfly TIMO BOLL 3000 (₹1,921). Planning to build a modular custom bat instead? Standalone 5-ply wood blades like Donic Persson Exclusive (₹1,682) and Tibhar CHAMP (₹1,217) paired with Butterfly FLEXTRA (₹1,233) rubber sheets let you replace rubbers later without replacing the blade.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which is the best table tennis racket under ₹2,000 in India right now?',
+        answer: 'For developing topspin and offensive club rallies, Butterfly TIMO BOLL 3000 (₹1,921), Donic Waldner 900 Bat (₹1,852), and Butterfly WAKABA 1000 (₹1,730) are the highest-performing genuine bats under ₹2,000. Under ₹1,000, Butterfly RDJ S1 (₹810) and Butterfly RDJ S3 (₹921) lead on control and ITTF topsheet grip.',
+      },
+      {
+        question: 'Are rackets under ₹2,000 at TableTrex eligible for free shipping across India?',
+        answer: 'Yes. TableTrex provides Free Insured Pan-India Express Shipping (₹0 shipping cost) on all catalog orders across India—whether you order an ₹810 entry bat or a pro custom blade.',
+      },
+      {
+        question: 'Should I buy a ₹1,800 ready bat or a separate blade under ₹2,000?',
+        answer: 'Choose a ready bat like Butterfly WAKABA 1000 (₹1,730) if your total all-in budget is strictly under ₹2,000. If you can stretch slightly to assemble a custom setup, starting with Donic Persson Exclusive blade (₹1,682) plus two sheets of Butterfly FLEXTRA (₹1,233 each) gives replaceable rubbers for future upgrades.',
+      },
+      {
+        question: 'Are Butterfly RDJ and Wakaba rackets genuine at TableTrex?',
+        answer: 'Yes, every Butterfly, Donic, and Tibhar racket at TableTrex is 100% genuine, sourced through authorized distribution channels in original factory packaging.',
+      },
+    ],
+  },
+  {
+    id: 'best-table-tennis-bat-intermediate-players-india',
+    title: 'Best Table Tennis Bat for Intermediate Players in India: Ready vs Custom Upgrade',
+    category: 'BUYING GUIDES',
+    readTime: '7 MIN READ',
+    publishDate: '2026-12-17',
+    author: 'Arjun Sen',
+    authorRole: 'National Circuit Coach & Blade Consultant',
+    image: '/images/products/tt-but-049-butterfly-primorac-fl.png',
+    featured: false,
+    excerpt:
+      'Outgrown your beginner bat? Compare carbon ready bats (Timo Boll CF 1000, Donic Carbotec 7000) against custom intermediate setups built on Primorac FL and Stratus Powerwood.',
+    tags: [
+      'Best Table Tennis Bat for Intermediate Players India',
+      'Ready vs Custom TT Racket',
+      'Butterfly Primorac FL',
+      'Donic Carbotec 7000',
+      'Intermediate TT Setup India',
+    ],
+    relatedProductIds: [
+      'tt-but-020',
+      'tt-don-212',
+      'tt-don-208',
+      'tt-but-049',
+      'tt-tib-265',
+      'tt-but-032',
+      'tt-nit-123',
+      'tt-don-152',
+    ],
+    relatedCollections: [
+      'table-tennis-rackets-best-price-india',
+      'table-tennis-blades-india',
+      'table-tennis-rubbers-india',
+    ],
+    takeaways: [
+      'If you play corporate/club leagues twice a week and want zero gluing maintenance, Donic Carbotec 7000 Bat (₹3,699) and Butterfly TIMO BOLL CF 1000 (₹2,614) offer crisp ready-to-play speed.',
+      'If you train with a coach or target district/state rankings, a custom all-wood blade like Butterfly PRIMORAC FL (₹3,879) or Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) unlocks 2x more spin.',
+      'Pair intermediate wood blades with forgiving modern tensors such as Butterfly ROZENA (₹3,702), Nittaku Fastarc G1 (₹3,095), or Donic BLUESTORM Z2 (₹3,265).',
+    ],
+    content: [
+      {
+        heading: 'Signs You Have Outgrown Your Beginner Table Tennis Bat',
+        text: 'Once you can rally 20+ forehand topspins in a row, push heavy backspin consistently, and step around to attack third balls, an entry-level ready bat becomes a ceiling. Its thin sponge bottoms out against fast loops, and worn topsheets lose friction on humid Indian evenings.\n\nAt the intermediate stage, Indian players face one key decision: buy a high-spec carbon ready bat or graduate to a true custom blade-and-rubber assembly.',
+      },
+      {
+        heading: 'Ready Carbon Bat vs. Custom Intermediate Assembly (India Comparison)',
+        table: {
+          headers: ['Setup Type', 'Verified Models (ID)', 'TableTrex Price', 'Spin & Control', 'Replaceable Rubbers'],
+          rows: [
+            ['Ready · Power Carbon', 'Butterfly TIMO BOLL CF 1000 (tt-but-020)', '₹2,614.00', 'Medium spin, crisp punch', 'No (Factory glued)'],
+            ['Ready · Attacking Wood', 'Donic Legend Gold Bat (tt-don-212)', '₹2,434.00', 'Good spin, balanced dwell', 'No (Factory glued)'],
+            ['Ready · 100% Carbon', 'Donic Carbotec 7000 Bat (tt-don-208)', '₹3,699.00', 'High rebound speed & flat hit', 'No (Factory glued)'],
+            ['Custom · Classic Control', 'Butterfly PRIMORAC FL (tt-but-049) + 2× Butterfly ROZENA (tt-but-032)', '₹11,283.00', 'High spin + forgiving Spring Sponge', 'Yes (Free assembly)'],
+            ['Custom · Spin-Value Pro', 'Tibhar SAMSONOV STRATUS POWERWOOD (tt-tib-265) + 2× Nittaku Fastarc G1 (tt-nit-123)', '₹9,815.00', 'Elite Japanese spin & durability', 'Yes (Free assembly)'],
+            ['Custom · German Loop', 'Butterfly PRIMORAC FL (tt-but-049) + 2× Donic BLUESTORM Z2 (tt-don-152)', '₹10,409.00', 'Dynamic European catapult arc', 'Yes (Free assembly)'],
+          ],
+        },
+      },
+      {
+        heading: 'Why Custom Blades Save Money Over Two Seasons',
+        text: 'A ready bat must be discarded completely once its rubber oxidizes after 8–12 months of heavy club play. By contrast, a 5-ply wood blade such as Butterfly PRIMORAC FL (₹3,879) or Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) lasts 5 to 10 years.\n\nWhen your topsheet wears down, you simply refresh the rubber sheets—and TableTrex seals, glues with VOC-free water-based adhesive, rolls, and edge-tapes your initial custom setup free before insured Pan-India dispatch.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which is better for an intermediate club player: Donic Carbotec 7000 or a custom Butterfly Primorac setup?',
+        answer: 'Donic Carbotec 7000 Bat (₹3,699) is ideal if you play casual office or club matches and want a durable, maintenance-free carbon bat under ₹4,000. If you train seriously for tournaments and want real heavy topspin, a custom Butterfly PRIMORAC FL (₹3,879) paired with Butterfly ROZENA (₹3,702) or Nittaku Fastarc G1 (₹3,095) performs in a completely higher league.',
+      },
+      {
+        question: 'Why do coaches recommend 5-ply wood blades instead of carbon for intermediate upgrades?',
+        answer: '5-ply all-wood blades like Butterfly Primorac FL and Tibhar Samsonov Stratus Powerwood hold the ball on the blade slightly longer (higher dwell time), letting intermediate players brush heavy spin safely over the net while receiving clear palm feedback.',
+      },
+      {
+        question: 'Is Butterfly Rozena or Nittaku Fastarc G1 better for intermediate rubbers?',
+        answer: 'Butterfly ROZENA (₹3,702) feels slightly softer and more forgiving on passive blocks and off-center hits, while Nittaku Fastarc G1 (₹3,095) has a firmer 47.5° sponge that rewards full forehand swings with higher spin ceiling and longer topsheet life.',
+      },
+      {
+        question: 'Does TableTrex assemble custom intermediate bats before shipping?',
+        answer: 'Yes. Ordering your blade and two rubbers together from TableTrex includes complimentary workshop assembly using VOC-free water-based glue, precision trimming, edge tape, and Free Insured Pan-India Express Shipping.',
+      },
+    ],
+  },
+  {
+    id: 'butterfly-vs-donic-vs-nittaku-vs-tibhar-india',
+    title: 'Butterfly vs Donic vs Nittaku vs Tibhar: Which Brand Should You Buy in India?',
+    category: 'BUYING GUIDES',
+    readTime: '8 MIN READ',
+    publishDate: '2026-12-17',
+    author: 'Vikram Rathore',
+    authorRole: 'Chief Equipment Technician · TableTrex Lab',
+    image: '/images/products/tt-nit-131-nittaku-acoustic-fl.jpg',
+    featured: false,
+    excerpt:
+      'An unbiased Indian buyer’s comparison of Butterfly, Donic, Nittaku, and Tibhar across blade craftsmanship, rubber longevity in Indian humidity, and rupee-for-rupee value.',
+    tags: [
+      'Butterfly vs Donic vs Nittaku vs Tibhar',
+      'Best Table Tennis Brand India',
+      'Butterfly Viscaria vs Donic',
+      'Nittaku Fastarc vs Tenergy',
+      'Tibhar Evolution India',
+    ],
+    relatedProductIds: [
+      'tt-but-063',
+      'tt-but-039',
+      'tt-don-187',
+      'tt-don-152',
+      'tt-nit-131',
+      'tt-nit-123',
+      'tt-tib-265',
+      'tt-tib-251',
+    ],
+    relatedCollections: [
+      'butterfly-table-tennis-india',
+      'donic-table-tennis-india',
+      'nittaku-table-tennis-india',
+      'tibhar-table-tennis-india',
+    ],
+    takeaways: [
+      'Butterfly leads tournament adoption with Viscaria FL (₹12,489), Tenergy 05 (₹5,610), and Dignics 09 C (₹6,880)—plus top entry bats like RDJ S1 (₹810).',
+      'Nittaku offers supreme Japanese wood resonance (Acoustic FL at ₹8,985) and the best humidity-resistant rubber value in India (Fastarc G1 at ₹3,095).',
+      'Donic and Tibhar deliver German FD3/RED Power tensor speed—such as Donic BLUESTORM Z2 (₹3,265) and Tibhar EVOLUTION MX-P (₹3,818)—at roughly 30–40% lower cost than flagship Japanese sheets.',
+    ],
+    content: [
+      {
+        heading: 'How the Big Four Table Tennis Brands Differ in India',
+        text: 'Indian players shopping for genuine ITTF gear frequently ask whether Butterfly is worth the price premium over Donic, Nittaku, and Tibhar. The truth is that all four brands supply World Tour champions—and mixing brands on a single racket (for example, a Butterfly blade with Nittaku or Tibhar rubbers) is completely legal and common among national players.\n\nChoosing well comes down to understanding each brand’s engineering DNA and how its rubbers behave in India’s warm, humid playing halls.',
+      },
+      {
+        heading: 'Butterfly vs. Donic vs. Nittaku vs. Tibhar — India Buyer’s Matrix',
+        table: {
+          headers: ['Brand', 'Engineering Strength', 'Flagship Blade (Price)', 'Top Rubber (Price)', 'Best Value Pick'],
+          rows: [
+            ['Butterfly (Japan)', 'ALC/ZLC composites & Spring Sponge X', 'Butterfly VISCARIA FL (₹12,489)', 'Butterfly TENERGY 05 (₹5,610)', 'Butterfly RDJ S1 (₹810) / ROZENA (₹3,702)'],
+            ['Nittaku (Japan)', 'Acoustic wood lamination & durable grip', 'Nittaku Acoustic FL (₹8,985)', 'Nittaku Fastarc G1 (₹3,095)', 'Nittaku Fastarc G1 (₹3,095) / 3-Star Balls'],
+            ['Donic (Germany)', 'Classic European touch & FD3 tensors', 'Donic Original True Carbon (₹7,890)', 'Donic BLUESTORM Z2 (₹3,265)', 'Donic Persson Exclusive (₹1,682) / Waldner Bats'],
+            ['Tibhar (Germany)', 'Explosive Evolution spin & value powerwood', 'Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625)', 'Tibhar EVOLUTION MX-P (₹3,818)', 'Tibhar STRATUS POWERWOOD (₹3,625) / 72-Pack Balls'],
+          ],
+        },
+      },
+      {
+        heading: 'Can You Mix Brands on One Custom Racket?',
+        text: 'Yes—and many top coaches recommend it. One of the smartest mid-to-pro setups in India pairs a Butterfly blade like PRIMORAC FL (₹3,879) or VISCARIA FL (₹12,489) with Nittaku Fastarc G1 (₹3,095) on the forehand and Donic BLUESTORM Z2 (₹3,265) or Butterfly TENERGY 05 FX (₹5,610) on the backhand.\n\nIf you prioritize maximum durability during monsoon humidity, Japanese topsheets from Nittaku and Butterfly hold grip slightly longer; if you want loud, effortless catapult speed at a sharp price, German sheets from Donic and Tibhar stand out.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'Is Butterfly worth the extra price over Donic, Nittaku, and Tibhar in India?',
+        answer: 'Butterfly Viscaria FL (₹12,489) and Tenergy 05 / Dignics 09C set the global tournament standard for automatic arc and topsheet consistency. However, Nittaku Fastarc G1 (₹3,095), Donic Bluestorm Z2 (₹3,265), and Tibhar Evolution MX-P (₹3,818) give 90–95% of flagship performance at nearly half the rubber replacement cost.',
+      },
+      {
+        question: 'Which brand makes the best all-wood blade for feel and topspin?',
+        answer: 'Nittaku Acoustic FL (₹8,985) is widely regarded as the pinnacle of 5-ply all-wood craftsmanship, while Butterfly Primorac FL (₹3,879) and Tibhar Samsonov Stratus Powerwood (₹3,625) offer tremendous feel under ₹4,000.',
+      },
+      {
+        question: 'Can I order a Butterfly blade with Nittaku or Tibhar rubbers assembled by TableTrex?',
+        answer: 'Yes! Our technicians assemble any combination of Butterfly, Nittaku, Donic, and Tibhar blades and rubbers free of charge using VOC-free water-based glue before shipping across India.',
+      },
+      {
+        question: 'Which brand lasts longest in humid Indian table tennis halls?',
+        answer: 'Nittaku Fastarc G1 and Butterfly Tenergy/Dignics rubbers hold surface tension reliably in humid climates when wiped with foam cleaner and sealed under protective films after play.',
+      },
+    ],
+  },
+  {
+    id: 'how-to-choose-blade-rubber-combo-india',
+    title: 'How to Choose a Blade & Rubber Combo in India (₹5,000 to ₹25,000 Tier Guide)',
+    category: 'BUYING GUIDES',
+    readTime: '8 MIN READ',
+    publishDate: '2026-12-17',
+    author: 'Arjun Sen',
+    authorRole: 'National Circuit Coach & Blade Consultant',
+    image: '/images/products/tt-but-045-butterfly-dignics-09-c.png',
+    featured: false,
+    excerpt:
+      'Stop guessing blade-and-rubber pairings. Use this 4-tier Indian combo blueprint (₹4.1k to ₹25k) with verified SKU pricing, sponge thickness rules, and free workshop assembly.',
+    tags: [
+      'Blade and Rubber Combo India',
+      'Custom Table Tennis Racket Price India',
+      'Best TT Blade Rubber Combination',
+      'Viscaria Dignics 09C Combo',
+      'Primorac Rozena Combo',
+    ],
+    relatedProductIds: [
+      'tt-don-191',
+      'tt-but-022',
+      'tt-but-049',
+      'tt-but-032',
+      'tt-nit-123',
+      'tt-tib-265',
+      'tt-tib-251',
+      'tt-but-063',
+      'tt-but-045',
+      'tt-but-119',
+    ],
+    relatedCollections: [
+      'table-tennis-blades-india',
+      'table-tennis-rubbers-india',
+      'butterfly-table-tennis-india',
+      'nittaku-table-tennis-india',
+    ],
+    takeaways: [
+      'Match blade stiffness to rubber sponge hardness: pair stiff ALC carbon blades with medium or hybrid sponges, and pair flexible 5-ply wood blades with crisp 47.5° tensors.',
+      'Use a softer sponge (or 1.9–2.0mm thickness) on your backhand than your forehand so compact blocks and flicks stay safe.',
+      'Across ₹4,148 to ₹24,979, every TableTrex custom combo includes free VOC-free workshop assembly, edge tape, and Free Insured Pan-India Express Shipping.',
+    ],
+    content: [
+      {
+        heading: 'The Golden Rule of Blade & Rubber Pairing',
+        text: 'The most expensive mistake Indian players make is putting two ultra-hard, bouncy rubbers on an ultra-stiff carbon blade before their footwork and wrist acceleration are ready. When both the blade and rubber lack dwell time, short pushes pop up high and counter-loops sail long.\n\nInstead, balance stiffness with dwell: flexible 5-ply wood frames pair brilliantly with lively 45°–47.5° European/Japanese tensors, while stiff Outer ALC carbon blades reward medium-soft backhand sponges or grippy hybrid forehands.',
+      },
+      {
+        heading: '4 Proven Blade + Rubber Combos in India (₹5,000 to ₹25,000 Tiers)',
+        table: {
+          headers: ['Budget Tier', 'Blade (Price)', 'Forehand + Backhand Rubbers', 'Total Combo Price', 'Target Player'],
+          rows: [
+            ['~₹4.1k – ₹5k Starter', 'Donic Persson Exclusive (₹1,682)', '2× Butterfly FLEXTRA (₹1,233 each)', '₹4,148.00', 'Academy beginners & school athletes'],
+            ['~₹10k – ₹11k Club Control', 'Butterfly PRIMORAC FL (₹3,879)', '2× Butterfly ROZENA (₹3,702 each)', '₹11,283.00', 'Intermediate two-wing loopers'],
+            ['~₹10k – ₹12k Spin Attack', 'Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625)', 'Tibhar EVOLUTION MX-P (₹3,818) + Nittaku Fastarc G1 (₹3,095)', '₹10,538.00', 'District & state offensive attackers'],
+            ['~₹23k – ₹25k Pro ALC', 'Butterfly VISCARIA FL (₹12,489)', 'Butterfly DIGNICS 09 C (₹6,880) + Butterfly TENERGY 05 FX (₹5,610)', '₹24,979.00', 'National & tournament competitors'],
+          ],
+        },
+      },
+      {
+        heading: 'Handle Shape & Sponge Thickness Checklist Before Ordering',
+        text: '1. Select FL (Flared) handle if you favour shakehand topspin looping—roughly 85% of Indian club and academy players prefer FL for wrist lock. Pick ST (Straight) only if you frequently rotate your grip for defensive chops or twiddling.\n\n2. Choose 1.9mm or 2.0mm sponge thickness for developing control and crisp blocking, or Max (2.1–2.2mm) once you play mid-distance counter-topspin rallies.\n\n3. Add your chosen blade and two rubbers to your TableTrex bag (or message our WhatsApp concierge) and mention "Assemble Racket" so our workshop bonds, rolls, and finishes it free before dispatch.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What is the best custom blade and rubber combo around ₹10,000 in India?',
+        answer: 'Pairing Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) with Tibhar EVOLUTION MX-P (₹3,818) on forehand and Nittaku Fastarc G1 (₹3,095) on backhand totals ₹10,538.00 and gives state-tournament spin, speed, and longevity. For maximum Butterfly control, Butterfly PRIMORAC FL (₹3,879) with two sheets of Nittaku Fastarc G1 (₹3,095 each) comes to ₹10,069.00.',
+      },
+      {
+        question: 'What is the best pro setup under ₹25,000 in India?',
+        answer: 'Butterfly VISCARIA FL (₹12,489) paired with Butterfly DIGNICS 09 C (₹6,880) on forehand and Butterfly TENERGY 05 FX (₹5,610) on backhand totals ₹24,979.00—matching World Tour specifications with massive savings off Indian MRP.',
+      },
+      {
+        question: 'Can I put the same rubber on both forehand and backhand?',
+        answer: 'Yes. Using the same sheet on both wings—such as two sheets of Butterfly FLEXTRA (₹1,233) for beginners or two sheets of Butterfly ROZENA (₹3,702) for intermediates—keeps bounce consistent while building muscle memory. Advanced players often go slightly softer on backhand (e.g., Tenergy 05 FX).',
+      },
+      {
+        question: 'Does TableTrex charge extra for cutting and gluing custom combos?',
+        answer: 'No. Workshop assembly with VOC-free water-based glue, precision roller bonding, edge tape, and Insured Pan-India Express Shipping are 100% free.',
+      },
+    ],
+  },
 ];
 
 export function getBlogPostById(id) {
@@ -645,5 +992,22 @@ export function getBlogPostById(id) {
 }
 
 export function getRelatedBlogPosts(currentId, limit = 3) {
-  return BLOG_POSTS.filter((p) => p.id !== currentId).slice(0, limit);
+  const current = getBlogPostById(currentId);
+  const candidates = BLOG_POSTS.filter((p) => p.id !== currentId);
+  if (!current) return candidates.slice(0, limit);
+
+  const currentCols = new Set(current.relatedCollections || []);
+  const scored = candidates.map((post, idx) => {
+    let score = 0;
+    if (post.category === current.category) score += 3;
+    if (Array.isArray(post.relatedCollections)) {
+      for (const slug of post.relatedCollections) {
+        if (currentCols.has(slug)) score += 2;
+      }
+    }
+    return { post, score, idx };
+  });
+
+  scored.sort((a, b) => b.score - a.score || a.idx - b.idx);
+  return scored.slice(0, limit).map((item) => item.post);
 }

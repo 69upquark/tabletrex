@@ -28,7 +28,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const title = `Buy ${product.name} (${product.brand}) Online India — ${product.price}`;
+  const title = `Buy ${product.name} Online India — ${product.price}`;
   const discountNote =
     product.mrp && product.discountPercent
       ? ` (MRP ${product.mrp}, Save ${product.discountPercent}%)`
@@ -87,7 +87,7 @@ export default async function Page({ params }) {
           }}
         />
       )}
-      <ProductDetailClient productId={resolvedParams?.id} />
+      <ProductDetailClient key={resolvedParams.id} productId={resolvedParams?.id} />
     </>
   );
 }

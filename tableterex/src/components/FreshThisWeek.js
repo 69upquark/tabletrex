@@ -1,101 +1,76 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
-import { getProductHref } from '@/utils/productLinks';
+import { ALL_PRODUCTS } from '@/data/allProducts';
+import { usePersistentCart } from '@/utils/storeStorage';
 
 const WEEK_DROPS = [
   {
     id: 'w1',
+    catalogId: 'tt-don-193',
     name: 'Waldner Black Devil',
     brand: 'DONIC',
-    type: 'Carbon + Balsa',
-    price: '₹5,630 (47% OFF)',
-    originalPrice: '₹10,639 MRP',
     badge: 'FRESH STOCK',
     img: '/images/products/tt-don-193-donic-waldner-black-devil.jpg',
-    origin: 'Germany',
-    speed: 9.8,
-    spin: 9.4,
-    control: 8.8,
-    weight: '82g',
-    features: ['7-Ply Balsa Carbon', 'Soft Touch Core', 'ITTF Tournament Approved'],
-    desc: 'High-speed carbon offensive blade with balsa core for lightning-fast counters, sharp flick returns, and explosive smashes.',
   },
   {
     id: 'w2',
+    catalogId: 'tt-nit-123',
     name: 'Fastarc G-1',
     brand: 'NITTAKU',
-    type: 'Made in Japan · Offensive',
-    price: '₹3,095 (47% OFF)',
-    originalPrice: '₹5,849 MRP',
     badge: 'NEW BATCH',
     img: '/images/products/tt-nit-123-nittaku-fastarc-g1.jpg',
-    origin: 'Japan',
-    speed: 9.6,
-    spin: 9.9,
-    control: 8.9,
-    weight: '68g',
-    features: ['Grip Top Sheet', 'Strong Sponge Elasticity', 'Top Japanese Pro Choice'],
-    desc: 'The #1 best-selling tensor rubber. Unmatched spin on looping drives with exceptional high-arc trajectory and gripping power.',
   },
   {
     id: 'w3',
+    catalogId: 'tt-tib-251',
     name: 'Evolution MX-P',
     brand: 'TIBHAR',
-    type: 'High-performance tensor',
-    price: '₹3,818 (47% OFF)',
-    originalPrice: '₹7,215 MRP',
     badge: 'RESTOCK',
     img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg',
-    origin: 'Germany',
-    speed: 9.9,
-    spin: 9.8,
-    control: 8.4,
-    weight: '72g',
-    features: ['Red Power Sponge (47.5°)', 'Maximum Catapult', 'European Pro Standard'],
-    desc: 'Dynamic offensive rubber engineered for players demanding maximum power, explosive catapult, and heavy top-spin attack.',
   },
   {
     id: 'w4',
+    catalogId: 'tt-but-065',
     name: 'Timo Boll ALC',
     brand: 'BUTTERFLY',
-    type: 'Arylates / carbon',
-    price: '₹12,807 (47% OFF)',
-    originalPrice: '₹24,200 MRP',
     badge: 'PRO SERIES',
     img: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.png',
-    origin: 'Japan',
-    speed: 9.7,
-    spin: 9.7,
-    control: 8.9,
-    weight: '86g',
-    features: ['Arylate-Carbon Weave', 'High Reaction Property', 'Legendary World Pro Choice'],
-    desc: 'The gold standard in tournament blades. Arylate-carbon dampens excessive vibration while unlocking extreme explosive looping drive power.',
   },
   {
     id: 'w5',
+    catalogId: 'tt-but-045',
     name: 'Dignics 09C',
     brand: 'BUTTERFLY',
-    type: 'High-Friction Hybrid · Spring Sponge X',
-    price: '₹6,880 (47% OFF)',
-    originalPrice: '₹13,000 MRP',
     badge: 'POPULAR',
     img: '/images/products/tt-but-045-butterfly-dignics-09-c.png',
-    origin: 'Japan',
-    speed: 9.8,
-    spin: 10.0,
-    control: 8.7,
-    weight: '70g',
-    features: ['High-Friction Tacky Topsheet', 'Spring Sponge X', 'Maximum Spin & Arc'],
-    desc: 'Combines a sticky high-friction topsheet with Spring Sponge X for heavy spin loops, sharp counter-drives, and crisp short-game touch.',
   },
 ];
 
 export default function FreshThisWeek() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [touchStart, setTouchStart] = useState(0);
+  const [addedId, setAddedId] = useState(null);
+  const [, setCart] = usePersistentCart();
 
-  const len = WEEK_DROPS.length;
+  const drops = useMemo(() => {
+    return WEEK_DROPS.map((item) => {
+      const sku = ALL_PRODUCTS.find((p) => p.id === item.catalogId);
+      const displayPrice = sku
+        ? `${sku.price.replace(/\.00$/, '')}${sku.discountPercent ? ` (${sku.discountPercent}% OFF)` : ''}`
+        : 'View Price';
+      return {
+        ...item,
+        sku,
+        href: sku ? `/products/${sku.id}` : `/products`,
+        img: sku?.image || item.img,
+        displayPrice,
+        mrp: sku?.mrp ? sku.mrp.replace(/\.00$/, '') : null,
+      };
+    });
+  }, []);
+
+  const len = drops.length;
 
   const handlePrev = () => {
     setActiveIndex((prev) => (prev - 1 + len) % len);
@@ -114,6 +89,48 @@ export default function FreshThisWeek() {
     if (Math.abs(diff) > 40) {
       if (diff > 0) handleNext();
       else handlePrev();
+    }
+  };
+
+  const handleAddToBag = (drop, e) => {
+    e.stopPropagation();
+    const sku = drop.sku;
+    if (!sku) return;
+
+    setCart((prev) => {
+      const existing = prev.find((item) => item.id === sku.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === sku.id ? { ...item, qty: (item.qty || 1) + 1 } : item
+        );
+      }
+      return [...prev, { ...sku, qty: 1 }];
+    });
+
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'add_to_cart', {
+        currency: 'INR',
+        value: Number(sku.numericPrice) || 0,
+        items: [
+          {
+            item_id: sku.id,
+            item_name: sku.name,
+            item_brand: sku.brand,
+            item_category: sku.category,
+            price: Number(sku.numericPrice) || 0,
+            quantity: 1,
+          },
+        ],
+      });
+    }
+
+    setAddedId(drop.id);
+    setTimeout(() => setAddedId(null), 1600);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('tabletrex:open-drawer', { detail: { tab: 'cart' } })
+      );
     }
   };
 
@@ -144,15 +161,14 @@ export default function FreshThisWeek() {
       </div>
 
       {/* ── 3D Arc Curved Carousel Container ── */}
-      <div 
+      <div
         className="fresh-arc-viewport"
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
-
-        {/* Left Navigation Arrow */}
-        <button 
-          className="fresh-arc-arrow fresh-arc-prev" 
+        <button
+          type="button"
+          className="fresh-arc-arrow fresh-arc-prev"
           onClick={handlePrev}
           aria-label="Previous product"
           id="fresh-arc-prev-btn"
@@ -162,9 +178,9 @@ export default function FreshThisWeek() {
           </svg>
         </button>
 
-        {/* Right Navigation Arrow */}
-        <button 
-          className="fresh-arc-arrow fresh-arc-next" 
+        <button
+          type="button"
+          className="fresh-arc-arrow fresh-arc-next"
           onClick={handleNext}
           aria-label="Next product"
           id="fresh-arc-next-btn"
@@ -176,8 +192,7 @@ export default function FreshThisWeek() {
 
         {/* The 3D Arc Cards Track */}
         <div className="fresh-arc-stage">
-          {WEEK_DROPS.map((p, i) => {
-            // Calculate shortest circular difference
+          {drops.map((p, i) => {
             let diff = i - activeIndex;
             while (diff > len / 2) diff -= len;
             while (diff < -len / 2) diff += len;
@@ -191,6 +206,12 @@ export default function FreshThisWeek() {
                 className={`fresh-arc-card${isCenter ? ' is-active' : ''}`}
                 data-diff={diff}
                 onClick={() => !isCenter && setActiveIndex(i)}
+                onKeyDown={(e) => {
+                  if (!isCenter && (e.key === 'Enter' || e.key === ' ')) {
+                    e.preventDefault();
+                    setActiveIndex(i);
+                  }
+                }}
                 style={{
                   '--diff': diff,
                   visibility: isVisible ? 'visible' : 'hidden',
@@ -199,36 +220,104 @@ export default function FreshThisWeek() {
                 id={`fresh-arc-card-${p.id}`}
                 role={isCenter ? undefined : 'button'}
                 tabIndex={isCenter ? undefined : 0}
-                aria-label={`View ${p.name}`}
+                aria-label={isCenter ? undefined : `Select ${p.name}`}
               >
                 {isCenter ? (
-                  <Link
-                    href={getProductHref(p.name, p.brand)}
-                    className="fresh-arc-card-inner"
-                    style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
-                  >
-                    <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
-                      {p.badge}
-                    </span>
-                    <img src={p.img} alt={p.name} className="fresh-arc-card-img" />
-                    <div className="fresh-arc-card-overlay" />
+                  <div className="fresh-arc-card-inner">
+                    <Link
+                      href={p.href}
+                      style={{
+                        display: 'block',
+                        width: '100%',
+                        height: '100%',
+                        textDecoration: 'none',
+                        color: 'inherit',
+                      }}
+                      aria-label={`View ${p.name}`}
+                    >
+                      <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
+                        {p.badge}
+                      </span>
+                      <img
+                        src={p.img}
+                        alt={p.name}
+                        className="fresh-arc-card-img"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <div className="fresh-arc-card-overlay" />
+                    </Link>
+
                     <div className="fresh-arc-card-caption">
-                      <span className="fresh-arc-card-brand">{p.brand}</span>
-                      <span className="fresh-arc-card-title">{p.name}</span>
-                      <span className="fresh-arc-card-price">{p.price}</span>
+                      <Link
+                        href={p.href}
+                        style={{
+                          textDecoration: 'none',
+                          color: 'inherit',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          gap: '3px',
+                        }}
+                      >
+                        <span className="fresh-arc-card-brand">{p.brand}</span>
+                        <span className="fresh-arc-card-title">{p.name}</span>
+                        <span className="fresh-arc-card-price">
+                          {p.displayPrice}
+                          {p.mrp ? (
+                            <span
+                              style={{
+                                marginLeft: '6px',
+                                textDecoration: 'line-through',
+                                opacity: 0.65,
+                                fontSize: '0.7em',
+                              }}
+                            >
+                              {p.mrp}
+                            </span>
+                          ) : null}
+                        </span>
+                      </Link>
+                      <button
+                        type="button"
+                        id={`fresh-add-bag-${p.id}`}
+                        onClick={(e) => handleAddToBag(p, e)}
+                        style={{
+                          marginTop: '8px',
+                          alignSelf: 'flex-start',
+                          background: addedId === p.id ? '#25D366' : 'var(--orange)',
+                          color: '#ffffff',
+                          border: 'none',
+                          padding: '7px 14px',
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.62rem',
+                          fontWeight: 700,
+                          letterSpacing: '0.12em',
+                          textTransform: 'uppercase',
+                          borderRadius: '4px',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {addedId === p.id ? '✓ Added' : 'Add to Bag'}
+                      </button>
                     </div>
-                  </Link>
+                  </div>
                 ) : (
                   <div className="fresh-arc-card-inner">
                     <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
                       {p.badge}
                     </span>
-                    <img src={p.img} alt={p.name} className="fresh-arc-card-img" />
+                    <img
+                      src={p.img}
+                      alt={p.name}
+                      className="fresh-arc-card-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
                     <div className="fresh-arc-card-overlay" />
                     <div className="fresh-arc-card-caption">
                       <span className="fresh-arc-card-brand">{p.brand}</span>
                       <span className="fresh-arc-card-title">{p.name}</span>
-                      <span className="fresh-arc-card-price">{p.price}</span>
+                      <span className="fresh-arc-card-price">{p.displayPrice}</span>
                     </div>
                   </div>
                 )}
@@ -239,9 +328,10 @@ export default function FreshThisWeek() {
 
         {/* Slide Dots / Counter Indicator */}
         <div className="fresh-arc-dots">
-          {WEEK_DROPS.map((_, idx) => (
+          {drops.map((_, idx) => (
             <button
               key={idx}
+              type="button"
               className={`fresh-arc-dot${idx === activeIndex ? ' is-active' : ''}`}
               onClick={() => setActiveIndex(idx)}
               aria-label={`Go to item ${idx + 1}`}
@@ -252,7 +342,9 @@ export default function FreshThisWeek() {
 
       {/* ── Bottom Section CTA ── */}
       <div className="fresh-cta-row">
-        <Link href="/products" className="btn-primary" id="fresh-shop-drop-btn">VIEW NEW ARRIVALS →</Link>
+        <Link href="/products?sort=bestsellers" className="btn-primary" id="fresh-shop-drop-btn">
+          VIEW NEW ARRIVALS →
+        </Link>
       </div>
     </section>
   );

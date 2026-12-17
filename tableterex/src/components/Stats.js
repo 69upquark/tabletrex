@@ -1,10 +1,10 @@
 'use client';
 
 const STATS = [
-  { num: '500',  unit: '+', label: 'Products in Stock'  },
-  { num: '15',   unit: '+', label: 'Premium Brands'     },
-  { num: '24',   unit: 'HR',label: 'Same-Day Dispatch'  },
-  { num: '999',  unit: '↑', label: 'Free Shipping Above ₹' },
+  { num: '₹',    unit: '0',     label: 'Free Insured Pan-India Shipping'       },
+  { num: 'SAME', unit: '-DAY',  label: 'Dispatch (Orders Before 2 PM IST)'     },
+  { num: '100',  unit: '%',     label: 'Authentic Hologram Verified'           },
+  { num: 'VOC',  unit: '-FREE', label: 'Free Custom Bat Assembly'              },
 ];
 
 export default function Stats() {

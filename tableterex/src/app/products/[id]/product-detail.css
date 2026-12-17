@@ -1,5 +1,5 @@
 /* =============================================
-   TABLETEREX — PRODUCT INFORMATION PAGE STYLES
+   TABLETREX — PRODUCT INFORMATION PAGE STYLES
    Harmonized with Design System:
    Cream (#E8E0D0), Black (#111110), Orange (#C9561E), Off-White (#F5F0E8)
    ============================================= */
@@ -9,7 +9,7 @@
   color: var(--black);
   min-height: 100vh;
   font-family: var(--font-mono);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   padding-top: var(--nav-h, 72px);
 }
@@ -411,10 +411,19 @@
 }
 
 .pd-reviews-link {
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-family: inherit;
   font-size: 0.74rem;
   color: var(--gray);
   text-decoration: underline;
   cursor: pointer;
+  transition: color 0.2s;
+}
+
+.pd-reviews-link:hover {
+  color: var(--black);
 }
 
 /* Price Box */
@@ -606,6 +615,14 @@
   background: #7b2cbf;
 }
 
+.pd-color-dot.neon-yellow {
+  background: #d9f900;
+}
+
+.pd-color-dot.yellow {
+  background: #f2c94c;
+}
+
 /* Quantity & Buttons Row */
 .pd-cta-wrapper {
   display: flex;
@@ -723,6 +740,95 @@
   font-weight: 500;
   letter-spacing: 0.02em;
   text-transform: none;
+}
+
+/* High-Contrast Buy Now CTA */
+.pd-buy-now-btn {
+  width: 100%;
+  background: var(--orange);
+  color: #ffffff;
+  border: none;
+  border-radius: 14px;
+  padding: 15px 24px;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 22px rgba(201, 86, 30, 0.28);
+}
+
+.pd-buy-now-btn:hover {
+  background: #b54914;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(201, 86, 30, 0.36);
+}
+
+/* Delivery, Payment & Trust Bar */
+.pd-trust-bar {
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 16, 0.1);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+}
+
+.pd-trust-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: rgba(17, 17, 16, 0.85);
+}
+
+.pd-trust-icon {
+  font-size: 0.95rem;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.pd-trust-label {
+  font-weight: 800;
+  color: var(--black);
+  margin-right: 4px;
+}
+
+.pd-trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(17, 17, 16, 0.12);
+}
+
+.pd-trust-chip {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--black);
+  background: #f8f5ee;
+  border: 1px solid rgba(17, 17, 16, 0.1);
+  padding: 5px 10px;
+  border-radius: 999px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+a.pd-trust-chip:hover {
+  border-color: var(--orange);
+  color: var(--orange);
 }
 
 /* Trust Perks Strip */
@@ -938,7 +1044,198 @@
   color: var(--black);
 }
 
-/* 6. RELATED PRODUCTS SECTION */
+/* 6. RELATED PRODUCTS & CROSS-SELL BUNDLE SECTION */
+.pd-assembly-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 24px 0;
+}
+
+.pd-bundle-section {
+  max-width: 1440px;
+  margin: 0 auto 56px auto;
+  padding: 0 40px;
+}
+
+.pd-bundle-card {
+  background: #ffffff;
+  border-radius: 24px;
+  border: 1px solid rgba(17, 17, 16, 0.1);
+  padding: 28px 32px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.05);
+}
+
+.pd-bundle-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid rgba(17, 17, 16, 0.08);
+}
+
+.pd-bundle-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 6px;
+}
+
+.pd-bundle-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  margin: 0;
+  color: var(--black);
+}
+
+.pd-bundle-perk-pill {
+  background: rgba(37, 211, 102, 0.12);
+  color: #157347;
+  border: 1px solid rgba(37, 211, 102, 0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.pd-bundle-items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.pd-bundle-item {
+  background: #faf7f1;
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pd-bundle-thumb {
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pd-bundle-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-bundle-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.pd-bundle-slot {
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 3px;
+}
+
+.pd-bundle-item-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--black);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 3px;
+  line-height: 1.25;
+}
+
+.pd-bundle-item-name:hover {
+  color: var(--orange);
+}
+
+.pd-bundle-item-meta {
+  font-size: 0.72rem;
+  color: var(--gray);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pd-bundle-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(17, 17, 16, 0.14);
+}
+
+.pd-bundle-total-label {
+  font-size: 0.74rem;
+  color: var(--gray);
+  display: block;
+}
+
+.pd-bundle-total-price {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--black);
+}
+
+.pd-bundle-cta-btn {
+  background: var(--black);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 26px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pd-bundle-cta-btn:hover {
+  background: var(--orange);
+  transform: translateY(-2px);
+}
+
+.pd-bundle-add-btn {
+  margin-top: 8px;
+  background: var(--black);
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pd-bundle-add-btn:hover {
+  background: var(--orange);
+}
+
 .pd-related-section {
   max-width: 1440px;
   margin: 0 auto 90px auto;
@@ -953,6 +1250,72 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
+}
+
+.pd-related-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 16px;
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.pd-related-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.08);
+}
+
+.pd-related-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.pd-related-img-wrap {
+  aspect-ratio: 1;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: #F9F7F4;
+}
+
+.pd-related-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pd-related-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(17, 17, 16, 0.06);
+}
+
+.pd-related-add-btn {
+  background: var(--black);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.pd-related-add-btn:hover {
+  background: var(--orange);
+  transform: translateY(-1px);
 }
 
 /* Floating WhatsApp Badge (Bottom Right) */
@@ -1001,16 +1364,29 @@
   .pd-related-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
+  .pd-bundle-items {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
   .pd-header,
   .pd-main-section,
   .pd-details-section,
+  .pd-bundle-section,
   .pd-related-section,
   .pd-breadcrumbs-wrap {
     padding-left: 20px;
     padding-right: 20px;
+  }
+
+  .pd-assembly-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pd-bundle-card {
+    padding: 20px;
   }
 
   .pd-nav-links {

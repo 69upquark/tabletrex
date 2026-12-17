@@ -6,32 +6,107 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import BlogHero from '@/components/BlogHero';
 import TornDivider from '@/components/TornDivider';
-import { BLOG_POSTS } from '@/data/blogPosts';
+import { BLOG_POSTS, BLOG_CATEGORIES } from '@/data/blogPosts';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+import { trackEvent } from '@/utils/analytics';
 import './blog.css';
 
+const NEWSLETTER_KEY = 'tabletrex_newsletter_v1';
+
 export default function BlogPage() {
+  const [activeCategory, setActiveCategory] = useState('ALL ARTICLES');
   const [email, setEmail] = useState('');
+  const [emailError, setEmailError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [subscribed, setSubscribed] = useState(false);
 
-  // First post is featured lead card
   const featuredPost = BLOG_POSTS.find((p) => p.featured) || BLOG_POSTS[0];
-  // All posts for the 3-column cards grid
-  const gridPosts = BLOG_POSTS;
+  const gridPosts =
+    activeCategory === 'ALL ARTICLES'
+      ? BLOG_POSTS
+      : BLOG_POSTS.filter((p) => p.category === activeCategory);
 
-  const handleSubscribe = (e) => {
+  const vipWhatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    'Hi TableTrex! Please add me to your VIP WhatsApp list for weekly equipment drops, lab reviews, and India deals.'
+  )}`;
+
+  const conciergeWhatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    'Hi TableTrex! I was reading your Equipment Lab guides and would like help choosing the right table tennis setup.'
+  )}`;
+
+  const getCategoryCount = (category) =>
+    category === 'ALL ARTICLES'
+      ? BLOG_POSTS.length
+      : BLOG_POSTS.filter((p) => p.category === category).length;
+
+  const handleSubscribe = async (e) => {
     e.preventDefault();
-    if (email) {
-      setSubscribed(true);
-      setEmail('');
+    const trimmed = email.trim();
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmed);
+
+    if (!isValidEmail) {
+      setEmailError('Please enter a valid email address.');
+      return;
     }
+
+    setEmailError('');
+    setSubmitting(true);
+
+    if (typeof window !== 'undefined') {
+      try {
+        const raw = window.localStorage.getItem(NEWSLETTER_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const list = Array.isArray(parsed) ? parsed : [];
+        const normalized = trimmed.toLowerCase();
+        if (!list.some((item) => String(item?.email || '').toLowerCase() === normalized)) {
+          list.push({
+            email: trimmed,
+            source: 'blog_newsletter',
+            subscribedAt: new Date().toISOString(),
+          });
+          window.localStorage.setItem(NEWSLETTER_KEY, JSON.stringify(list));
+        }
+      } catch {
+        // Ignore storage quota / private-mode errors
+      }
+    }
+
+    const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
+    if (endpoint) {
+      try {
+        await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: trimmed,
+            source: 'blog_newsletter',
+            page:
+              typeof window !== 'undefined'
+                ? window.location.href
+                : 'https://tabletrex.in/blog',
+            timestamp: new Date().toISOString(),
+          }),
+        });
+      } catch {
+        // Non-blocking fallback so local save & WhatsApp CTA stay available
+      }
+    }
+
+    trackEvent('generate_lead', { method: 'blog_newsletter' });
+    setSubscribed(true);
+    setEmail('');
+    setSubmitting(false);
   };
 
   return (
     <>
       <Navbar />
 
-      {/* ── 1. Full Cover Hero Banner matching attached reference image with parallax & animations ── */}
-      <BlogHero featuredPostId={featuredPost?.id} />
+      {/* ── 1. Full Cover Hero Banner ── */}
+      <BlogHero
+        featuredPostId={featuredPost?.id}
+        onSelectCategory={(cat) => setActiveCategory(cat || 'ALL ARTICLES')}
+      />
 
       {/* ── Seamless Organic Hand-Torn Paper Transition: Dark Banner → Cream #e7dfcf Page ── */}
       <div
@@ -57,97 +132,242 @@ export default function BlogPage() {
 
       {/* ── 2. Whole Blog Page in Cream #e7dfcf Theme ── */}
       <main className="nr-page">
-        {/* Ambient subtle glow */}
         <div className="nr-ambient-glow" aria-hidden="true" />
 
         <div className="nr-container">
-
-
-          {/* Middle Section: Newsletter + Follow Us on Cream */}
-          <section className="nr-mid-section" aria-label="Newsletter and Social Channels">
+          {/* Middle Section: Newsletter + Actionable Store Channels on Cream */}
+          <section className="nr-mid-section" aria-label="Newsletter and Store Concierge">
             <div className="nr-newsletter-box">
-              <h3 className="nr-newsletter-title">
+              <h2 className="nr-newsletter-title">
                 Subscribe to our dispatch for weekly equipment insights
-              </h3>
+              </h2>
               {subscribed ? (
-                <div style={{ color: 'var(--orange, #c9561e)', fontSize: '0.9rem', fontWeight: 700 }}>
-                  ✓ You are subscribed to technical field reports!
+                <div
+                  role="status"
+                  style={{
+                    color: '#111110',
+                    background: 'rgba(201, 86, 30, 0.1)',
+                    border: '1px solid rgba(201, 86, 30, 0.35)',
+                    padding: '12px 16px',
+                    fontSize: '0.9rem',
+                    fontWeight: 700,
+                    maxWidth: '480px',
+                  }}
+                >
+                  <span style={{ color: 'var(--orange, #c9561e)' }}>
+                    ✓ You are subscribed to TableTrex technical field reports!
+                  </span>
                 </div>
               ) : (
-                <form className="nr-newsletter-form" onSubmit={handleSubscribe}>
+                <form className="nr-newsletter-form" onSubmit={handleSubscribe} noValidate>
                   <input
                     type="email"
                     className="nr-newsletter-input"
                     placeholder="Enter your email address"
+                    aria-label="Email address for TableTrex equipment dispatch"
                     value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      if (emailError) setEmailError('');
+                    }}
                     required
                   />
-                  <button type="submit" className="nr-newsletter-btn">
-                    Subscribe Free
+                  <button
+                    type="submit"
+                    className="nr-newsletter-btn"
+                    disabled={submitting}
+                  >
+                    {submitting ? 'Saving...' : 'Subscribe Free'}
                   </button>
                 </form>
               )}
+
+              {emailError && (
+                <p
+                  role="alert"
+                  style={{
+                    margin: 0,
+                    color: '#b42318',
+                    fontSize: '0.84rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  {emailError}
+                </p>
+              )}
+
+              <div>
+                <a
+                  href={vipWhatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackEvent('contact', { method: 'blog_vip_whatsapp' })
+                  }
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    fontSize: '0.86rem',
+                    fontWeight: 700,
+                    color: '#146c38',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Get VIP Deals on WhatsApp →
+                </a>
+              </div>
             </div>
 
             <div className="nr-social-box">
-              <h3 className="nr-social-title">Follow the Lab</h3>
+              <h2 className="nr-social-title">Shop &amp; Expert Concierge</h2>
               <p className="nr-social-sub">
-                Get behind-the-scenes laboratory tests, match footage, and equipment breakdowns.
+                Get instant setup advice, build a custom bat with free VOC-free gluing, or browse wholesale-direct gear.
               </p>
-              <div className="nr-social-icons">
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  gap: '10px',
+                }}
+              >
                 <a
-                  href="https://twitter.com"
+                  href={conciergeWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nr-social-link"
-                  aria-label="Follow us on Twitter"
+                  onClick={() =>
+                    trackEvent('contact', { method: 'blog_whatsapp_concierge' })
+                  }
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '6px',
+                    padding: '9px 14px',
+                    background: '#111110',
+                    color: '#ffffff',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    border: '1.5px solid #111110',
+                  }}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                  </svg>
+                  WhatsApp Expert Concierge ↗
                 </a>
-                <a
-                  href="https://facebook.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nr-social-link"
-                  aria-label="Follow us on Facebook"
+                <Link
+                  href="/builder"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    padding: '9px 14px',
+                    background: 'var(--orange, #c9561e)',
+                    color: '#ffffff',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    border: '1.5px solid var(--orange, #c9561e)',
+                  }}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M9.19795 21.5H13.198V13.4901H16.8021L17.198 9.50985H13.198V7.5C13.198 6.94772 13.6457 6.5 14.198 6.5H17.198V2.5H14.198C11.4365 2.5 9.19795 4.73858 9.19795 7.5V9.50985H7.19795V13.4901H9.19795V21.5Z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nr-social-link"
-                  aria-label="Follow us on YouTube"
+                  Custom Bat Builder →
+                </Link>
+                <Link
+                  href="/products"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    padding: '9px 14px',
+                    background: '#ffffff',
+                    color: '#111110',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    border: '1.5px solid rgba(17, 17, 16, 0.22)',
+                  }}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
-                  </svg>
-                </a>
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="nr-social-link"
-                  aria-label="Follow us on Instagram"
+                  All 291+ Products
+                </Link>
+                <Link
+                  href="/collections/table-tennis-rackets-under-2000-india"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    padding: '9px 14px',
+                    background: '#ffffff',
+                    color: '#111110',
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    border: '1.5px solid rgba(17, 17, 16, 0.22)',
+                  }}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                  </svg>
-                </a>
+                  Under ₹2,000 Collection
+                </Link>
               </div>
             </div>
           </section>
 
+          {/* Interactive Category Filter Tabs */}
+          <div
+            id="blog-filters"
+            role="tablist"
+            aria-label="Filter articles by category"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '14px',
+              marginBottom: '36px',
+              scrollMarginTop: '96px',
+            }}
+          >
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+              {BLOG_CATEGORIES.map((category) => {
+                const isActive = activeCategory === category;
+                const count = getCategoryCount(category);
+                return (
+                  <button
+                    key={category}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveCategory(category)}
+                    style={{
+                      padding: '9px 16px',
+                      fontFamily: 'var(--font-mono, monospace)',
+                      fontSize: '0.76rem',
+                      fontWeight: 700,
+                      letterSpacing: '0.08em',
+                      textTransform: 'uppercase',
+                      cursor: 'pointer',
+                      border: isActive
+                        ? '1.5px solid var(--orange, #c9561e)'
+                        : '1.5px solid rgba(17, 17, 16, 0.2)',
+                      background: isActive ? 'var(--orange, #c9561e)' : '#ffffff',
+                      color: isActive ? '#ffffff' : '#111110',
+                      transition: 'all 0.2s ease',
+                    }}
+                  >
+                    {category === 'ALL ARTICLES' ? `ALL (${count})` : `${category} (${count})`}
+                  </button>
+                );
+              })}
+            </div>
+
+            <span
+              style={{
+                fontFamily: 'var(--font-mono, monospace)',
+                fontSize: '0.76rem',
+                fontWeight: 700,
+                color: '#555044',
+                letterSpacing: '0.06em',
+              }}
+            >
+              SHOWING {gridPosts.length} OF {BLOG_POSTS.length} GUIDES
+            </span>
+          </div>
+
           {/* 3-Column Cards Grid */}
-          <section className="nr-cards-grid" id="articles-grid" aria-label="Recent Articles">
+          <section className="nr-cards-grid" id="articles-grid" aria-label="Equipment Articles">
             {gridPosts.map((post) => (
               <Link
                 key={post.id}
@@ -169,7 +389,7 @@ export default function BlogPage() {
                     <span className="nr-card-meta-dot">•</span>
                     <span>{post.publishDate}</span>
                   </div>
-                  <h3 className="nr-card-title">{post.title}</h3>
+                  <h2 className="nr-card-title">{post.title}</h2>
                   <p className="nr-card-excerpt">{post.excerpt}</p>
                 </div>
               </Link>

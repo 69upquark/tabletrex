@@ -1,24 +1,29 @@
 # TableTrex India (tabletrex.in)
 
-> Official Indian online store for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free custom assembly — offered at wholesale-direct pricing (~47% below MRP) with free insured Pan-India express shipping.
+> Official Indian online store for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free custom assembly — offered at wholesale-direct pricing (~47% below MRP) with unconditional free insured Pan-India express shipping (₹0).
 
 ## Store Overview
 - **Brand Name:** TableTrex (also searched as Table Terex / TableTerex)
 - **Official Website:** https://tabletrex.in
-- **Full Product Catalog (291 products):** https://tabletrex.in/products
+- **Full Product Catalog (291+ products):** https://tabletrex.in/products
+- **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **Technical Buying Guides & Blog:** https://tabletrex.in/blog
-- **About & Assembly Workshop:** https://tabletrex.in/about
-- **Country & Currency:** India (INR ₹), inclusive of GST
+- **About & Pune Assembly Workshop:** https://tabletrex.in/about
+- **Workshop Location:** Pune, Maharashtra, India
+- **Official Email:** hello@tabletrex.in
+- **Country, Currency & GST:** India (INR ₹), inclusive of GST with GST tax invoice provided
+- **Shipping Policy:** Free insured Pan-India express shipping (₹0) on all catalog orders (0–1 day dispatch, 2–5 day transit)
 - **Direct WhatsApp Order & Coach Support:** +91-7249821567
 
 ## Why TableTrex Stands Out for Indian Table Tennis Players
 - **Wholesale-Direct Pricing:** Genuine Butterfly, Nittaku, Donic, and Tibhar gear priced competitively (typically ~47% below Indian retail MRP).
 - **100% Authentic Stock:** Fresh weekly batches with zero oxidation on high-tension rubbers.
-- **Free Workshop Assembly:** Precision VOC-free water-based latex gluing, pressure rolling, and flush contour trimming included on custom blade + rubber orders.
-- **Pan-India Express Delivery:** Free insured express shipping across India.
+- **Free Workshop Assembly in Pune:** Precision VOC-free water-based latex gluing, pressure rolling, edge sealing, and flush contour trimming included free on custom blade + rubber orders via `/builder` or WhatsApp.
+- **Unconditional ₹0 Pan-India Express Delivery:** Free insured express shipping across India on every catalog order, with no minimum cart threshold.
 
 ## Category & Brand Collections (India Best Price)
+- [3D Custom Bat Builder (Blade + FH + BH + Free Assembly)](https://tabletrex.in/builder)
 - [Table Tennis Rackets Best Price in India](https://tabletrex.in/collections/table-tennis-rackets-best-price-india)
 - [Best Table Tennis Rackets & Gear Under ₹2,000 India](https://tabletrex.in/collections/table-tennis-rackets-under-2000-india)
 - [Buy Table Tennis Rubbers Online India](https://tabletrex.in/collections/table-tennis-rubbers-india)

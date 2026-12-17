@@ -31,12 +31,8 @@ function useTypewriter(text, active, speed = 24) {
 
   useEffect(() => {
     clearInterval(timer.current);
-    if (!active) {
-      setOut('');
-      return;
-    }
+    if (!active) return;
     let i = 0;
-    setOut('');
     timer.current = setInterval(() => {
       i++;
       setOut(text.slice(0, i));
@@ -56,7 +52,6 @@ function useBarFill(targetPct, active) {
   const timerRef = useRef(null);
 
   useEffect(() => {
-    setWidth(0);
     cancelAnimationFrame(rafRef.current);
     clearTimeout(timerRef.current);
     if (!active) return;
@@ -88,9 +83,6 @@ function CalloutRow({ c, idx, visible, isDimmed }) {
   const rafRef = useRef(null);
 
   useEffect(() => {
-    setDotOn(false);
-    setLineProg(0);
-    setLabelOn(false);
     cancelAnimationFrame(rafRef.current);
     if (!visible) return;
 
@@ -386,7 +378,7 @@ export default function BatCalloutOverlay({
 
           return (
             <CalloutRow
-              key={`${activeSetup?.id || 's'}-${c.id}-${i}`}
+              key={`${activeSetup?.id || 's'}-${c.id}-${i}-${isCombined}`}
               c={c}
               idx={i}
               visible={!isCombined}

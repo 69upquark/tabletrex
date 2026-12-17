@@ -32,7 +32,40 @@ export default function ExplodedBat3D({ selectedSetup }) {
   const [isCombined, setIsCombined] = useState(false);
   const [focusLayer, setFocusLayer] = useState('all'); // 'all' | 'rubber-fh' | 'blade' | 'rubber-bh'
   const [animKey, setAnimKey] = useState(0);
+  const [hasEntered, setHasEntered] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
+  const containerRef = useRef(null);
   const prevSetupId = useRef(selectedSetup?.id);
+
+  // ── Viewport-Gated WebGL Lazy Mounting & Off-Screen Levitation Pause ─────
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      const t = setTimeout(() => {
+        setHasEntered(true);
+        setIsVisible(true);
+      }, 0);
+      return () => clearTimeout(t);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const intersecting = entry.isIntersecting;
+          setIsVisible(intersecting);
+          if (intersecting) {
+            setHasEntered(true);
+          }
+        }
+      },
+      { rootMargin: '280px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   // ── Combine & Explode Animation on Card Click ─────────────────────────────
   // When a card is clicked:
@@ -62,16 +95,24 @@ export default function ExplodedBat3D({ selectedSetup }) {
   const stats = getSetupStats(activeSetup);
 
   return (
-    <div className="diag-3d-standalone" id="exploded-bat-showcase">
+    <div className="diag-3d-standalone" id="exploded-bat-showcase" ref={containerRef}>
       <div className="diag-center-stage">
-        {/* Real 3D WebGL Canvas */}
-        <div className="diag-canvas-container">
-          <CanvasErrorBoundary>
-            <ExplodedBatCanvas
-              isCombined={isCombined}
-              focusLayer={focusLayer}
-            />
-          </CanvasErrorBoundary>
+        {/* Real 3D WebGL Canvas (viewport-gated) */}
+        <div className="diag-canvas-container" style={{ minHeight: '460px' }}>
+          {hasEntered ? (
+            <CanvasErrorBoundary>
+              <ExplodedBatCanvas
+                isCombined={isCombined}
+                focusLayer={focusLayer}
+                isVisible={isVisible}
+              />
+            </CanvasErrorBoundary>
+          ) : (
+            <div className="diag-3d-loading" aria-hidden="true">
+              <div className="diag-loading-pip" />
+              <span className="diag-loading-text">INITIALIZING 3D ARCHITECTURAL MODEL...</span>
+            </div>
+          )}
         </div>
 
         {/* Interactive Vector Callouts Anchored Directly to 3D Model Layers */}

@@ -9449,3 +9449,6 @@ body::before {
   transform: translateY(-2px);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
 }
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  body::before { content: none; background-image: none; }
+}

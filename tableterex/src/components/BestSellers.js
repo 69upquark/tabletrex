@@ -1,13 +1,15 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { getProductHref } from '@/utils/productLinks';
+import { ALL_PRODUCTS } from '@/data/allProducts';
+import { usePersistentCart } from '@/utils/storeStorage';
 
 const STYLE_TABS = ['SPIN', 'SPEED', 'CONTROL', 'OFFENSIVE', 'ALL-ROUND', 'DEFENSIVE'];
 
 const BEST_SELLERS = [
   {
     id: 'bs1',
+    catalogId: 'tt-but-039',
     num: '01',
     name: 'Butterfly Tenergy 05',
     brand: 'BUTTERFLY',
@@ -27,6 +29,7 @@ const BEST_SELLERS = [
   },
   {
     id: 'bs2',
+    catalogId: 'tt-nit-123',
     num: '02',
     name: 'Nittaku Fastarc G-1',
     brand: 'NITTAKU',
@@ -46,6 +49,7 @@ const BEST_SELLERS = [
   },
   {
     id: 'bs3',
+    catalogId: 'tt-tib-251',
     num: '03',
     name: 'Tibhar Evolution MX-P',
     brand: 'TIBHAR',
@@ -65,26 +69,8 @@ const BEST_SELLERS = [
   },
   {
     id: 'bs4',
+    catalogId: 'tt-don-157',
     num: '04',
-    name: 'Donic Bluestorm Z1',
-    brand: 'DONIC',
-    type: 'ATTACKING TENSOR',
-    season: 'BLUESTORM LINE',
-    year: '2026',
-    badge: 'EXPLOSIVE',
-    price: '₹3,265 · 47% OFF (MRP ₹6,169)',
-    style: 'SPEED',
-    rating: 5,
-    reviews: 165,
-    specs: { spin: 95, speed: 96, control: 68 },
-    tags: ['THIN TOPSHEET', 'MAX SPONGE', 'DYNAMIC ATTACK'],
-    accent: '#0090ff',
-    img: '/images/products/tt-don-151-donic-bluestorm-z1.jpg',
-    desc: 'Noticeably thinner top sheet under high tension creates room for thicker sponge and unprecedented explosive power on contact.',
-  },
-  {
-    id: 'bs5',
-    num: '05',
     name: 'Donic Bluegrip S2',
     brand: 'DONIC',
     type: 'STICKY-ELASTIC HYBRID',
@@ -102,23 +88,44 @@ const BEST_SELLERS = [
     desc: 'The best of both worlds: Chinese-style grippy top sheet paired with a medium-soft European tensor sponge for surgical ball control and heavy spin.',
   },
   {
-    id: 'bs6',
-    num: '06',
-    name: 'Nittaku Hurricane 8-80 Power',
-    brand: 'NITTAKU',
-    type: 'STICKY HIGH-ELASTIC TENSOR',
-    season: 'COLLAB EDITION',
+    id: 'bs5',
+    catalogId: 'tt-don-197',
+    num: '05',
+    name: 'Donic Waldner Allplay',
+    brand: 'DONIC',
+    type: '5-PLY ALL-ROUND WOOD',
+    season: 'CLASSIC SERIES',
     year: '2026',
-    badge: 'SPIN SPECIALIST',
-    price: '₹3,243 · 47% OFF (MRP ₹6,129)',
-    style: 'SPIN',
+    badge: 'ALL-ROUND ICON',
+    price: '₹2,693 · 47% OFF (MRP ₹5,089)',
+    style: 'ALL-ROUND',
     rating: 5,
-    reviews: 210,
-    specs: { spin: 100, speed: 84, control: 84 },
-    tags: ['HIGH-TACK TOPSHEET', '#80 HIGH-ELASTIC SPONGE', 'MADE FOR 40+ BALL'],
+    reviews: 189,
+    specs: { spin: 86, speed: 78, control: 94 },
+    tags: ['5-PLY CLASSIC WOOD', 'SUPREME DWELL', 'WALDNER SIGNATURE'],
+    accent: '#0090ff',
+    img: '/images/products/tt-don-197-donic-waldner-allplay.jpg',
+    desc: 'One of the world’s most trusted all-round blades. Balanced flex and pure wood feedback give effortless placement, blocks, and controlled topspin.',
+  },
+  {
+    id: 'bs6',
+    catalogId: 'tt-don-204',
+    num: '06',
+    name: 'Donic Defplay Inner Carbon',
+    brand: 'DONIC',
+    type: 'DEFENSIVE / CONTROL BLADE',
+    season: 'DEFENSE LINE',
+    year: '2026',
+    badge: 'CHOP & CONTROL',
+    price: '₹4,328 · 47% OFF (MRP ₹8,179)',
+    style: 'DEFENSIVE',
+    rating: 5,
+    reviews: 123,
+    specs: { spin: 89, speed: 72, control: 98 },
+    tags: ['INNER CARBON', 'SENSITIVE TOUCH', 'MODERN DEFENDER'],
     accent: '#a55eea',
-    img: '/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg',
-    desc: 'Engineered specifically for the 40+ poly ball. The high-elastic #80 sponge gives fast speed recovery while the sticky topsheet generates lethal arc rotation.',
+    img: '/images/products/tt-don-204-donic-defplay-inner-carbon.png',
+    desc: 'Engineered for modern defenders and high-control all-rounders. Soft vibration-damped carbon layers absorb incoming pace while unlocking sharp counter-attacks.',
   },
 ];
 
@@ -150,31 +157,87 @@ function SpecBar({ label, value }) {
 
 export default function BestSellers({ onProductClick }) {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [selectedStyle, setSelectedStyle] = useState(null);
+  const [selectedStyle, setSelectedStyle] = useState(BEST_SELLERS[0].style);
   const [added, setAdded] = useState([]);
+  const [, setCart] = usePersistentCart();
 
   const activeProduct = BEST_SELLERS[activeIndex];
+  const matchedCatalog = ALL_PRODUCTS.find((p) => p.id === activeProduct.catalogId);
+  const matchedId = matchedCatalog?.id || activeProduct.catalogId;
+  const productHref = `/products/${matchedId}`;
 
-  const handleAdd = (id) => {
-    setAdded((p) => [...p, id]);
-    setTimeout(() => setAdded((p) => p.filter((x) => x !== id)), 1800);
+  const handleAdd = (bsItem) => {
+    const sku = ALL_PRODUCTS.find((p) => p.id === bsItem.catalogId) || {
+      id: bsItem.catalogId,
+      name: bsItem.name,
+      brand: bsItem.brand,
+      category: 'Rubbers',
+      price: bsItem.price.split(' · ')[0],
+      numericPrice: Number(bsItem.price.split(' · ')[0].replace(/[^0-9]/g, '')) || 0,
+      image: bsItem.img,
+      desc: bsItem.desc,
+    };
+
+    setCart((prev) => {
+      const existing = prev.find((item) => item.id === sku.id);
+      if (existing) {
+        return prev.map((item) =>
+          item.id === sku.id ? { ...item, qty: (item.qty || 1) + 1 } : item
+        );
+      }
+      return [...prev, { ...sku, qty: 1 }];
+    });
+
+    if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+      window.gtag('event', 'add_to_cart', {
+        currency: 'INR',
+        value: Number(sku.numericPrice) || 0,
+        items: [
+          {
+            item_id: sku.id,
+            item_name: sku.name,
+            item_brand: sku.brand,
+            item_category: sku.category,
+            price: Number(sku.numericPrice) || 0,
+            quantity: 1,
+          },
+        ],
+      });
+    }
+
+    setAdded((p) => (p.includes(bsItem.id) ? p : [...p, bsItem.id]));
+    setTimeout(() => setAdded((p) => p.filter((x) => x !== bsItem.id)), 1800);
+
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('tabletrex:open-drawer', { detail: { tab: 'cart' } })
+      );
+    }
   };
 
   const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? BEST_SELLERS.length - 1 : prev - 1));
+    const nextIdx = activeIndex === 0 ? BEST_SELLERS.length - 1 : activeIndex - 1;
+    setActiveIndex(nextIdx);
+    setSelectedStyle(BEST_SELLERS[nextIdx].style);
   };
 
   const handleNext = () => {
-    setActiveIndex((prev) => (prev === BEST_SELLERS.length - 1 ? 0 : prev + 1));
+    const nextIdx = activeIndex === BEST_SELLERS.length - 1 ? 0 : activeIndex + 1;
+    setActiveIndex(nextIdx);
+    setSelectedStyle(BEST_SELLERS[nextIdx].style);
   };
 
   const handleSelectStyle = (style) => {
     setSelectedStyle(style);
-    // Find matching product
     const matchIdx = BEST_SELLERS.findIndex((p) => p.style === style);
     if (matchIdx !== -1) {
       setActiveIndex(matchIdx);
     }
+  };
+
+  const handleThumbSelect = (idx) => {
+    setActiveIndex(idx);
+    setSelectedStyle(BEST_SELLERS[idx].style);
   };
 
   return (
@@ -190,7 +253,7 @@ export default function BestSellers({ onProductClick }) {
         <div className="bs-header-right">
           <div className="bs-style-selector">
             {STYLE_TABS.map((tab) => {
-              const isActive = selectedStyle === tab || (!selectedStyle && activeProduct.style === tab);
+              const isActive = selectedStyle === tab || activeProduct.style === tab;
               return (
                 <button
                   key={tab}
@@ -239,11 +302,10 @@ export default function BestSellers({ onProductClick }) {
         </defs>
       </svg>
 
-      {/* Cinematic Showcase Frame (Netflix / Stranger Things inspired) */}
-
+      {/* Cinematic Showcase Frame */}
       <div className="bs-showcase-container">
-        {/* Prev / Next Navigation Arrows (Half inside, half outside container border) */}
         <button
+          type="button"
           className="bs-nav-arrow bs-nav-prev"
           onClick={handlePrev}
           aria-label="Previous product"
@@ -252,6 +314,7 @@ export default function BestSellers({ onProductClick }) {
           ‹
         </button>
         <button
+          type="button"
           className="bs-nav-arrow bs-nav-next"
           onClick={handleNext}
           aria-label="Next product"
@@ -261,7 +324,6 @@ export default function BestSellers({ onProductClick }) {
         </button>
 
         <div className="bs-showcase-frame">
-          {/* Luminous dynamic ambient orb glow */}
           <div
             key={`orb-${activeProduct.id}`}
             className="bs-ambient-orb"
@@ -270,36 +332,52 @@ export default function BestSellers({ onProductClick }) {
             }}
           />
 
-          {/* Animated Background Product Imagery (Flies in smoothly from screen perspective) */}
           <div key={`bg-${activeProduct.id}`} className="bs-bg-media-wrap">
             <img
-              src={activeProduct.img}
+              src={matchedCatalog?.image || activeProduct.img}
               alt={activeProduct.name}
               className="bs-bg-media-img"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
-          {/* Cinematic lighting gradient overlays for contrast & legibility */}
           <div className="bs-vignette-overlay" />
 
-          {/* Main Showcase Information Block */}
           <div key={`content-${activeProduct.id}`} className="bs-content-wrap">
-            {/* Giant Bold Product Title */}
             <h3 className="bs-showcase-title">
-              <Link href={getProductHref(activeProduct.name, activeProduct.brand)} style={{ color: 'inherit', textDecoration: 'none' }}>
+              <Link href={productHref} style={{ color: 'inherit', textDecoration: 'none' }}>
                 {activeProduct.name}
               </Link>
             </h3>
 
-            {/* Metadata Line (Rating | Price) */}
-            <div className="bs-meta-line">
+            {/* Metadata Line (Rating | Price | Authentic Micro-Badge) */}
+            <div className="bs-meta-line" style={{ flexWrap: 'wrap', gap: '10px' }}>
               <div className="bs-meta-rating">
                 <Stars rating={activeProduct.rating} />
                 <span className="bs-reviews-count">({activeProduct.reviews})</span>
               </div>
               <span className="bs-meta-sep">•</span>
               <span className="bs-meta-price">{activeProduct.price}</span>
+              <span
+                style={{
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.6rem',
+                  letterSpacing: '0.1em',
+                  textTransform: 'uppercase',
+                  padding: '4px 10px',
+                  borderRadius: '999px',
+                  background: 'rgba(46, 213, 115, 0.16)',
+                  border: '1px solid rgba(46, 213, 115, 0.45)',
+                  color: '#7bed9f',
+                  fontWeight: 700,
+                }}
+              >
+                100% Authentic · Sealed Original
+              </span>
             </div>
+
+            <p className="bs-desc">{activeProduct.desc}</p>
 
             {/* Tags Pills */}
             <div className="bs-tags-row">
@@ -310,27 +388,55 @@ export default function BestSellers({ onProductClick }) {
               ))}
             </div>
 
-            {/* Actions: Add To Cart & Quick View */}
+            {/* Actions: Add To Cart & View Specs */}
             <div className="bs-actions-row">
               <button
+                type="button"
                 className={`bs-cta-btn${added.includes(activeProduct.id) ? ' added' : ''}`}
                 id={`bs-add-${activeProduct.id}`}
-                onClick={() => handleAdd(activeProduct.id)}
+                onClick={() => handleAdd(activeProduct)}
               >
-                {added.includes(activeProduct.id) ? '✓ ADDED TO CART' : 'ADD TO CART'}
+                {added.includes(activeProduct.id) ? '✓ ADDED TO BAG' : 'ADD TO BAG'}
               </button>
               <Link
-                href={getProductHref(activeProduct.name, activeProduct.brand)}
+                href={productHref}
                 className="bs-quick-btn"
                 id={`bs-quick-${activeProduct.id}`}
-                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
+                style={{
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
               >
-                VIEW PRODUCT →
+                View Specs →
               </Link>
+              {onProductClick && (
+                <button
+                  type="button"
+                  className="bs-quick-btn"
+                  onClick={() =>
+                    onProductClick(
+                      matchedCatalog
+                        ? { ...matchedCatalog, desc: activeProduct.desc }
+                        : {
+                            id: activeProduct.catalogId,
+                            name: activeProduct.name,
+                            brand: activeProduct.brand,
+                            category: 'Rubbers',
+                            price: activeProduct.price.split(' · ')[0],
+                            image: activeProduct.img,
+                            desc: activeProduct.desc,
+                          }
+                    )
+                  }
+                >
+                  QUICK VIEW
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Performance Specs Bars (Moved to Bottom Right Side of Card) */}
           <div key={`specs-${activeProduct.id}`} className="bs-specs-bottom-right">
             <SpecBar label="SPIN" value={activeProduct.specs.spin} />
             <SpecBar label="SPEED" value={activeProduct.specs.speed} />
@@ -338,20 +444,27 @@ export default function BestSellers({ onProductClick }) {
           </div>
         </div>
 
-        {/* Bottom Thumbnail Gallery (Half on showcase card, half hanging outside) */}
+        {/* Bottom Thumbnail Gallery */}
         <div className="bs-thumbs-bar">
           {BEST_SELLERS.map((p, idx) => {
             const isSelected = idx === activeIndex;
             return (
               <button
                 key={p.id}
+                type="button"
                 className={`bs-thumb-card ${isSelected ? 'active' : ''}`}
-                onClick={() => setActiveIndex(idx)}
+                onClick={() => handleThumbSelect(idx)}
                 id={`bs-thumb-${p.id}`}
                 aria-label={`Select ${p.name}`}
               >
                 <div className="bs-thumb-img-box">
-                  <img src={p.img} alt={p.name} className="bs-thumb-img" />
+                  <img
+                    src={p.img}
+                    alt={p.name}
+                    className="bs-thumb-img"
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <div className="bs-thumb-overlay" />
                 </div>
               </button>

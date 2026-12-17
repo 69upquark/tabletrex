@@ -57,6 +57,7 @@ export default function ExplodedBatMesh({
   isCombined,
   focusLayer = 'all',
   onSettle,
+  isVisible = true,
 }) {
   const wholeGroupRef = useRef();
 
@@ -286,6 +287,7 @@ export default function ExplodedBatMesh({
 
   // ── 3D Physics Simulation Frame Loop (Stationary, Non-Interactive) ─────────
   useFrame((state, delta) => {
+    if (!isVisible) return;
     const dt = Math.min(delta, 0.033);
 
     const springK = isCombined ? 150 : 90;

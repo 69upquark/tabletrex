@@ -1145,7 +1145,11 @@ export const CIRCULAR_POSITIONS = {
   3:    { x: 0,    y: -42, z: -125, rotateY: 0,   scale: 0.72, opacity: 0.62, zIndex: 15 },
 };
 
-export default function CircularRubberCarousel({
+export default function CircularRubberCarousel(props) {
+  return <Carousel key={props.category} {...props} />;
+}
+
+function Carousel({
   category = 'SPIN',
   onSelectRubber,
 }) {
@@ -1167,7 +1171,6 @@ export default function CircularRubberCarousel({
 
   // Reset when category changes, broadcast first rubber
   useEffect(() => {
-    setActiveIndex(0);
     const first = rubbers[0];
     if (first && onSelectRubber) onSelectRubber(first);
   }, [category]); // eslint-disable-line react-hooks/exhaustive-deps

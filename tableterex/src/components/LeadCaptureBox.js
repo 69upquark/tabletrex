@@ -2,6 +2,10 @@
 
 import { useId, useState } from 'react';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+import { getAttribution, trackEvent } from '@/utils/analytics';
+
+const LEADS_STORAGE_KEY = 'tabletrex_leads_v1';
+const ATTRIB_STORAGE_KEY = 'tabletrex_attrib_v1';
 
 const PLAYING_LEVELS = [
   'Beginner / Recreational',
@@ -17,6 +21,48 @@ const BUDGET_RANGES = [
   '₹10,000+',
 ];
 
+function readAttribution() {
+  if (typeof window === 'undefined') return null;
+  const parsed = getAttribution();
+  if (parsed) return parsed;
+  try {
+    const raw = window.localStorage.getItem(ATTRIB_STORAGE_KEY);
+    if (!raw) return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    return trimmed.startsWith('{') ? JSON.parse(trimmed) : { raw: trimmed };
+  } catch {
+    return null;
+  }
+}
+
+function formatCompactAttribution(attrib) {
+  if (!attrib) return '';
+  if (typeof attrib === 'string') return `[Ref: ${attrib}]`;
+  const touch = attrib.lastTouch || attrib.firstTouch || attrib;
+  const src = touch.utm_source || touch.src || touch.source || '';
+  const camp = touch.utm_campaign || touch.camp || touch.campaign || '';
+  const ref = touch.utm_medium || touch.medium || touch.ref || touch.referrer || '';
+  const clickId = touch.gclid ? 'gclid' : touch.fbclid ? 'fbclid' : '';
+  if (!src && !camp && !ref && !clickId) {
+    return touch.raw ? `[Ref: ${touch.raw}]` : '';
+  }
+  return `[Ref: ${src || clickId || 'direct'}/${camp || '-'}/${ref || '-'}]`;
+}
+
+function saveLeadToStorage(payload) {
+  if (typeof window === 'undefined') return;
+  try {
+    const raw = window.localStorage.getItem(LEADS_STORAGE_KEY);
+    const existing = raw ? JSON.parse(raw) : [];
+    const list = Array.isArray(existing) ? existing : [];
+    const updated = [payload, ...list].slice(0, 50);
+    window.localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(updated));
+  } catch {
+    // Ignore storage quota or private browsing errors
+  }
+}
+
 export default function LeadCaptureBox({
   variant = 'light',
   contextTitle = '',
@@ -25,6 +71,7 @@ export default function LeadCaptureBox({
   const isDark = variant === 'dark';
 
   const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [cityPincode, setCityPincode] = useState('');
   const [playingLevel, setPlayingLevel] = useState(PLAYING_LEVELS[1]);
   const [budget, setBudget] = useState(BUDGET_RANGES[1]);
@@ -90,7 +137,7 @@ export default function LeadCaptureBox({
     boxSizing: 'border-box',
   };
 
-  const buildWhatsAppLeadUrl = () => {
+  const buildWhatsAppLeadUrl = (attribRef = '') => {
     const pageTitle =
       contextTitle ||
       (typeof document !== 'undefined' && document.title) ||
@@ -102,6 +149,7 @@ export default function LeadCaptureBox({
       'Hi TableTrex! 👋 I would like a custom gear recommendation / quote:',
       '',
       `👤 *Name:* ${name.trim()}`,
+      `📱 *Mobile / WhatsApp:* ${phone.trim()}`,
       `📍 *City / Pincode:* ${cityPincode.trim() || 'Not specified'}`,
       `🏓 *Playing Level:* ${playingLevel}`,
       `💰 *Budget (INR):* ${budget}`,
@@ -109,20 +157,76 @@ export default function LeadCaptureBox({
       '',
       `📄 *Page:* ${pageTitle}`,
       `🔗 *URL:* ${pageUrl}`,
-    ].join('\n');
+      attribRef || null,
+    ]
+      .filter((line) => line !== null)
+      .join('\n');
 
     return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!name.trim()) {
+    const trimmedName = name.trim();
+    const trimmedPhone = phone.trim();
+    const phoneDigits = trimmedPhone.replace(/\D/g, '');
+
+    if (!trimmedName) {
       setError('Please enter your name so our gear specialist can reply.');
       return;
     }
 
+    if (phoneDigits.length < 10) {
+      setError('Please enter a valid 10-digit Mobile / WhatsApp number so we can reach you.');
+      return;
+    }
+
     setError('');
-    const waUrl = buildWhatsAppLeadUrl();
+
+    const pageTitle =
+      contextTitle ||
+      (typeof document !== 'undefined' && document.title) ||
+      'TableTrex Equipment Inquiry';
+    const pageUrl =
+      typeof window !== 'undefined' ? window.location.href : 'https://tabletrex.in';
+    const attribution = readAttribution();
+    const attribRef = formatCompactAttribution(attribution);
+
+    const payload = {
+      id: `lead_${Date.now()}`,
+      type: 'gear_consultation',
+      name: trimmedName,
+      phone: trimmedPhone,
+      cityPincode: cityPincode.trim(),
+      playingLevel,
+      budget,
+      lookingFor: lookingFor.trim() || 'Expert setup recommendation',
+      contextTitle: pageTitle,
+      pageUrl,
+      attribution,
+      createdAt: new Date().toISOString(),
+    };
+
+    saveLeadToStorage(payload);
+
+    const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
+    if (endpoint) {
+      fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch(() => {});
+    }
+
+    trackEvent('generate_lead', {
+      method: 'whatsapp_consultation',
+      playing_level: playingLevel,
+      budget_range: budget,
+      lead_source: 'lead_capture_box',
+    });
+
+    const waUrl = buildWhatsAppLeadUrl(attribRef);
     setSubmittedUrl(waUrl);
 
     if (typeof window !== 'undefined') {
@@ -199,7 +303,7 @@ export default function LeadCaptureBox({
               color: palette.title,
             }}
           >
-            ✓ Your inquiry is ready! WhatsApp has been opened with your equipment brief.
+            ✓ Your inquiry is saved! WhatsApp has been opened with your equipment brief.
           </p>
           <p
             style={{
@@ -209,8 +313,8 @@ export default function LeadCaptureBox({
               lineHeight: 1.5,
             }}
           >
-            If your browser blocked the popup tab, click the direct button below to send your
-            details on WhatsApp:
+            If your browser blocked the popup tab, click below to send on WhatsApp — our specialist
+            also has your callback number ({phone.trim()}).
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
             <a
@@ -265,15 +369,33 @@ export default function LeadCaptureBox({
           >
             <div>
               <label htmlFor={`${uid}-name`} style={labelStyle}>
-                Name *
+                Full Name *
               </label>
               <input
                 id={`${uid}-name`}
                 type="text"
                 required
+                autoComplete="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your full name"
+                style={fieldStyle}
+              />
+            </div>
+
+            <div>
+              <label htmlFor={`${uid}-phone`} style={labelStyle}>
+                Mobile / WhatsApp Number *
+              </label>
+              <input
+                id={`${uid}-phone`}
+                type="tel"
+                required
+                autoComplete="tel"
+                inputMode="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="e.g., +91 98765 43210"
                 style={fieldStyle}
               />
             </div>

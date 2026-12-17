@@ -5,7 +5,7 @@
 
 export function getRubberThicknessOptions(product) {
   if (!product || !product.category?.toLowerCase().includes('rubber')) return [];
-  const name = product.name.toLowerCase();
+  const name = product.name.toLowerCase().replace(/\s+/g, ' ').trim();
 
   // Explicit single-thickness models
   if (name.includes('piranja')) return ['1.2mm'];
@@ -45,7 +45,8 @@ export function getRubberThicknessOptions(product) {
   if (product.brand?.toLowerCase() === 'donic') {
     if (name.includes('spike p1') || name.includes('spike p2')) return ['0.5mm', '1.0mm'];
     if (name.includes('twingo')) return ['1.8mm', '2.0mm'];
-    if (name.includes('bluestorm')) return ['1.9mm', '2.1mm', 'Max+'];
+    if (name.includes('bluestorm') || name.includes('bluestrorm')) return ['1.9mm', '2.1mm', 'Max+'];
+    if (name.includes('baracuda') || name.includes('barracudda')) return ['1.8mm', '2.0mm', 'Max'];
     if (
       name.includes('bluestar') ||
       name.includes('bluegrip c') ||
@@ -75,7 +76,7 @@ export function getRubberColorOptions(product) {
   }
 
   if (brand === 'donic') {
-    if (name.includes('barracudda') && !name.includes('big slam')) {
+    if ((name.includes('baracuda') || name.includes('barracudda')) && !name.includes('big slam')) {
       return ['Black', 'Red', 'Blue', 'Pink', 'Violet'];
     }
     if (name.includes('acuda s1') && !name.includes('turbo')) {
@@ -86,8 +87,11 @@ export function getRubberColorOptions(product) {
     }
     if (
       name.includes('bluestorm z1') ||
+      name.includes('bluestrorm z1') ||
       name.includes('bluestorm z2') ||
+      name.includes('bluestrorm z2') ||
       name.includes('bluestorm z3') ||
+      name.includes('bluestrorm z3') ||
       name.includes('bluestar a1')
     ) {
       return ['Black', 'Red', 'Blue'];
@@ -99,6 +103,66 @@ export function getRubberColorOptions(product) {
   return ['Black', 'Red'];
 }
 
-export function getBladeGripOptions() {
+export function getBladeGripOptions(product) {
+  if (!product || product.category !== 'Blades') return [];
+  const name = (product.name || '').replace(/\s+/g, ' ').trim();
+
+  if (/\bFL\s*\/\s*ST\b/i.test(name)) {
+    return ['FL (Flared)', 'ST (Straight)'];
+  }
+
+  if (/\b(FL|ST|AN|CS|PEN|CPEN)\b/i.test(name)) {
+    return [];
+  }
+
+  return ['FL (Flared)', 'ST (Straight)', 'AN (Anatomic)'];
+}
+
+const CARE_COLOR_KEYWORDS = new Set([
+  'blue',
+  'red',
+  'black',
+  'white',
+  'yellow',
+  'neon',
+  'green',
+  'pink',
+  'orange',
+  'violet',
+  'purple',
+  'grey',
+  'gray',
+  'navy',
+  'gold',
+  'silver',
+]);
+
+function looksLikeColorOption(token) {
+  const words = token.toLowerCase().split(/[\s/]+/).filter(Boolean);
+  return words.length > 0 && words.every((w) => CARE_COLOR_KEYWORDS.has(w));
+}
+
+export function getCareColorOptions(product) {
+  if (!product || product.category !== 'Care & Glue') return [];
+  const name = (product.name || '').replace(/\s+/g, ' ').trim();
+
+  const parenMatches = name.match(/\(([^)]+)\)/g) || [];
+  for (const group of parenMatches) {
+    const inner = group.slice(1, -1);
+    if (!inner.includes(',')) continue;
+    const parts = inner.split(',').map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1 && parts.every(looksLikeColorOption)) {
+      return parts;
+    }
+  }
+
+  const slashColorMatch = name.match(/\b([A-Za-z]+\/[A-Za-z]+)$/);
+  if (slashColorMatch) {
+    const parts = slashColorMatch[1].split('/').map((p) => p.trim()).filter(Boolean);
+    if (parts.length > 1 && parts.every(looksLikeColorOption)) {
+      return parts;
+    }
+  }
+
   return [];
 }

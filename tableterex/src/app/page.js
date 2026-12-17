@@ -15,6 +15,7 @@ import ReadyMadeBats from '@/components/ReadyMadeBats';
 import WhyTableTrex from '@/components/WhyTableTrex';
 import TechPerformance from '@/components/TechPerformance';
 import Reviews from '@/components/Testimonials';
+import WhatsAppBanner from '@/components/WhatsAppBanner';
 import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
 import ProductModal from '@/components/ProductModal';
@@ -125,16 +126,25 @@ export default function HomePage() {
           <Reviews />
         </div>
 
-        {/* 13 ── FINAL CTA ── high-energy orange */}
+        {/* 13 ── WHATSAPP ORDER & LEAD CAPTURE ── orange + dark lead box */}
+        <div style={{ background: 'var(--black)' }}>
+          <WhatsAppBanner />
+        </div>
+
+        {/* 14 ── FINAL CTA ── high-energy orange */}
         <FinalCTA />
       </main>
 
-      {/* 14 ── FOOTER & CONTACT ── dark with TABLETEREX giant watermark */}
+      {/* 15 ── FOOTER & CONTACT ── dark with TABLETREX giant watermark */}
       <div style={{ background: 'var(--black)' }}>
         <Footer />
       </div>
 
-      <ProductModal product={product} onClose={() => setProduct(null)} />
+      <ProductModal
+        key={product ? product.id || product.name : 'closed'}
+        product={product}
+        onClose={() => setProduct(null)}
+      />
     </>
   );
 }

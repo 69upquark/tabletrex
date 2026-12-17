@@ -32,8 +32,37 @@ export default function RacketViewer({ selectedLevel, selectedRacket }) {
   const [displayLevel,  setDisplayLevel]  = useState(selectedLevel);
   const [displayRacket, setDisplayRacket] = useState(selectedRacket);
   const [phase,         setPhase]         = useState('enter');
+  const [hasEntered,    setHasEntered]    = useState(false);
+  const containerRef = useRef(null);
   const prevLevel  = useRef(selectedLevel);
   const prevRacket = useRef(selectedRacket?.id);
+
+  // ── Viewport-Gated WebGL Lazy Mounting (triggerOnce: true) ───────────────
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || hasEntered) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      const t = setTimeout(() => setHasEntered(true), 0);
+      return () => clearTimeout(t);
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setHasEntered(true);
+            observer.disconnect();
+            break;
+          }
+        }
+      },
+      { rootMargin: '280px' }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hasEntered]);
 
   // ── Animate transition when level OR racket changes ──────────────────────
   useEffect(() => {
@@ -67,15 +96,23 @@ export default function RacketViewer({ selectedLevel, selectedRacket }) {
   const overlayKey = `${displayLevel}-${displayRacket?.id || 'default'}`;
 
   return (
-    <div className="rv-wrapper">
+    <div className="rv-wrapper" ref={containerRef}>
       <div className="rv-canvas-wrap">
-        <CanvasErrorBoundary fallback={<div className="rv-placeholder" />}>
-          <RacketCanvas config={cfg} />
-        </CanvasErrorBoundary>
+        {hasEntered ? (
+          <CanvasErrorBoundary fallback={<div className="rv-placeholder" />}>
+            <RacketCanvas config={cfg} />
+          </CanvasErrorBoundary>
+        ) : (
+          <div
+            className="rv-placeholder"
+            style={{ margin: 0, height: '100%', minHeight: '240px' }}
+            aria-hidden="true"
+          />
+        )}
         <CalloutOverlay
           callouts={callouts}
           activeKey={overlayKey}
-          visible={phase === 'enter'}
+          visible={hasEntered && phase === 'enter'}
           canvasW={CANVAS_W}
           canvasH={CANVAS_H}
         />

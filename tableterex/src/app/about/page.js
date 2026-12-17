@@ -3,41 +3,42 @@
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 import './about.css';
 
 const PILLARS = [
   {
     num: '01',
-    title: '100% GENUINE GUARANTEE',
-    desc: 'Every blade, rubber sheet, and accessory in our catalog is sourced directly through official manufacturer channels. Certified ITTF tournament compliance with anti-counterfeit holographic verification.',
+    title: 'PRE-DISPATCH HOLOGRAM PHOTO PROOF',
+    desc: 'Every blade, rubber sheet, and accessory is sourced through official manufacturer channels. Before your parcel leaves Pune, we send live WhatsApp photos of the security hologram and official importer MRP sticker.',
   },
   {
     num: '02',
-    title: 'WORKSHOP ASSEMBLY',
-    desc: 'Each custom setup is hand-assembled in our workshop using tournament-grade VOC-free water glue, calibrated blade weight matching, and razor-sharp edge trimming to maximize sweet-spot stability.',
+    title: 'FREE VOC-FREE GLUING & EDGE TAPING',
+    desc: 'Each custom setup is hand-assembled in our Pune workshop using tournament-grade VOC-free water glue, calibrated gram-scale matching, 0.2 mm flush contour trimming, and branded protective edge tape at ₹0.',
   },
   {
     num: '03',
-    title: 'WHOLESALE AT RETAIL',
-    desc: 'We eliminated traditional multi-tier importer margins. Individual players, academies, and clubs get authentic pro equipment at transparent pricing designed to support athletic growth.',
+    title: 'FREE INSURED PAN-INDIA EXPRESS SHIPPING',
+    desc: 'Every catalog order ships free (₹0) across India in crush-proof boxes via Bluedart, Delhivery, or DTDC Insured Air—with same-day dispatch on orders confirmed before 2 PM IST (Mon–Sat).',
   },
   {
     num: '04',
-    title: 'COACH & PLAYER ADVICE',
-    desc: 'Unsure between 2.0mm vs. Max sponge thickness, or Koto vs. Limba outer plies? Our team consists of competitive players and gear technicians ready to assist your game development.',
+    title: 'GST TAX INVOICES & PLAYER ADVICE',
+    desc: 'Unsure between 2.0 mm vs. Max sponge, or Koto vs. Limba plies? Message our Pune workshop (+91 72498 21567) for <20 min WhatsApp SLA guidance, and receive full GST tax invoices on retail & B2B orders.',
   },
 ];
 
 const WORKSHOP_STEPS = [
   {
     num: 'STEP 01',
-    title: 'Frame Inspection',
-    desc: 'Digital gram scale calibration, grain inspection, and face seal check to prevent splintering.',
+    title: 'Frame Inspection & Weight Check',
+    desc: 'Digital gram scale calibration, grain inspection, and pre-dispatch hologram + importer MRP photo proof sent via WhatsApp.',
   },
   {
     num: 'STEP 02',
     title: 'Latex VOC-Free Bonding',
-    desc: 'Two micro-layers of water-based adhesive dried uniformly under controlled humidity.',
+    desc: 'Two micro-layers of water-based adhesive dried uniformly under controlled humidity—zero speed-glue distortion.',
   },
   {
     num: 'STEP 03',
@@ -46,10 +47,36 @@ const WORKSHOP_STEPS = [
   },
   {
     num: 'STEP 04',
-    title: 'Contour Edge Trimming',
-    desc: 'Surgical blade cut flush to 0.2mm edge boundary, finished with heavy-duty protective side tape.',
+    title: 'Flush Cut & Branded Edge Tape',
+    desc: 'Surgical blade cut flush to 0.2 mm edge boundary, finished with heavy-duty branded protective side tape.',
   },
 ];
+
+const BULK_PERKS = [
+  {
+    tag: 'MOQ 5+ BATS OR 20+ RUBBERS',
+    title: 'Academy & School Slab Pricing',
+    desc: 'Dedicated institutional discounts on beginner-to-tournament bat bundles, training rubbers, and 3-star ball cartons.',
+  },
+  {
+    tag: 'B2B GSTIN BILLING',
+    title: 'GST Tax Invoices & Proforma Quotes',
+    desc: 'Official GST-compliant tax invoices with HSN codes, formal proforma estimates, and purchase order documentation.',
+  },
+  {
+    tag: 'FREE TEAM ASSEMBLY',
+    title: 'Pre-Glued & Weight-Sorted Squad Kits',
+    desc: 'Every club racket assembled with VOC-free latex glue, flush cut, and branded edge tape—ready for training on arrival.',
+  },
+];
+
+const CONSULT_WA_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+  "Hi TableTrex! I'd like guidance on choosing the best table tennis setup."
+)}`;
+
+const BULK_WA_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+  'Hi TableTrex! We are inquiring for an Academy / School / Club Bulk Order (with GST Tax Invoice). Please share MOQ pricing and stock availability.'
+)}`;
 
 export default function AboutPage() {
   return (
@@ -61,34 +88,34 @@ export default function AboutPage() {
           {/* ── 1. Hero Section ── */}
           <header className="about-hero">
             <span className="about-eyebrow">
-              [ WHO WE ARE // EST. 2024 ]
+              [ WHO WE ARE // PUNE, MAHARASHTRA WORKSHOP ]
             </span>
             <h1 className="about-hero-title">
               PRECISION IN CRAFT. <br />
               POWER IN <span>PERFORMANCE.</span>
             </h1>
             <p className="about-hero-sub">
-              TableTerex was founded on an uncompromising principle: every player—from aspiring junior
-              talents to seasoned tournament veterans—deserves genuine, elite table tennis equipment without
-              inflated distributor markups.
+              TableTrex was founded on an uncompromising principle: every player—from aspiring junior
+              talents to seasoned tournament veterans—deserves genuine, elite table tennis equipment with
+              verified provenance, transparent pricing, and workshop-grade assembly.
             </p>
 
             <div className="about-hero-badges">
               <div className="about-hero-stat">
-                <span className="about-hero-stat-num">500+</span>
-                <span className="about-hero-stat-label">In-Stock Pro Products</span>
+                <span className="about-hero-stat-num">291+</span>
+                <span className="about-hero-stat-label">Pro SKUs Across 5 Global Brands</span>
               </div>
               <div className="about-hero-stat">
-                <span className="about-hero-stat-num">15+</span>
-                <span className="about-hero-stat-label">Global Partner Brands</span>
+                <span className="about-hero-stat-num">₹0</span>
+                <span className="about-hero-stat-label">Insured Pan-India Express Shipping</span>
               </div>
               <div className="about-hero-stat">
-                <span className="about-hero-stat-num">12,000+</span>
-                <span className="about-hero-stat-label">Custom Setups Assembled</span>
+                <span className="about-hero-stat-num">2 PM IST</span>
+                <span className="about-hero-stat-label">Same-Day Dispatch Cutoff (Mon–Sat)</span>
               </div>
               <div className="about-hero-stat">
-                <span className="about-hero-stat-num">48 HRS</span>
-                <span className="about-hero-stat-label">Fast Nationwide Dispatch</span>
+                <span className="about-hero-stat-num">&lt;20 MIN</span>
+                <span className="about-hero-stat-label">WhatsApp Workshop SLA</span>
               </div>
             </div>
           </header>
@@ -96,19 +123,20 @@ export default function AboutPage() {
           {/* ── 2. The Story / Origin Section ── */}
           <section className="about-story-section">
             <div className="about-story-text">
-              <span className="about-section-tag">[ THE TABLETEREX HERITAGE ]</span>
+              <span className="about-section-tag">[ THE TABLETREX HERITAGE ]</span>
               <h2 className="about-story-heading">
                 BORN FROM THE LOVE OF THE GAME
               </h2>
               <p className="about-story-para">
-                For years, Indian table tennis players faced a frustrating dilemma: either settle for cheap,
-                dead-sponge recreational bats from local sports stores, or pay exorbitant prices through
-                convoluted import channels with weeks of delay and constant fears of counterfeit rubbers.
+                For years, Indian table tennis players faced a frustrating dilemma: either settle for
+                dead-sponge recreational bats from local sports shops, or risk grey-market counterfeits and
+                weeks of import delay when ordering tournament blades and rubbers.
               </p>
               <p className="about-story-para">
-                We launched TableTerex to eliminate those roadblocks forever. By establishing direct distributor
-                alliances with top tier manufacturers like Butterfly, DHS, Nittaku, Stiga, Xiom, and Tibhar,
-                we stock fresh weekly batches in India and ship them same-day to your doorstep.
+                From our workshop in Pune, Maharashtra, TableTrex brings together 291+ pro SKUs across 5
+                authorized global brands—Butterfly, Nittaku, Donic, Tibhar, and Looop. Every order includes
+                pre-dispatch hologram photo verification, free VOC-free gluing &amp; edge taping, GST tax
+                invoices, and free insured pan-India express delivery.
               </p>
               <blockquote className="about-story-quote">
                 &ldquo;A player’s racket is an extension of their nervous system. When the equipment is genuine and balanced to the millimeter, confidence transforms into champions.&rdquo;
@@ -125,7 +153,7 @@ export default function AboutPage() {
               </div>
               <div className="about-story-badge">
                 <span className="about-story-badge-val">100%</span>
-                <span className="about-story-badge-txt">ITTF AUTHENTIC GEAR</span>
+                <span className="about-story-badge-txt">HOLOGRAM VERIFIED GEAR</span>
               </div>
             </div>
           </section>
@@ -134,16 +162,16 @@ export default function AboutPage() {
           <section className="about-pillars-section">
             <div className="about-pillars-header">
               <span className="about-section-tag">[ OUR FOUNDATION ]</span>
-              <h2 className="about-pillars-title">FOUR PILLARS OF TABLETEREX</h2>
+              <h2 className="about-pillars-title">FOUR PILLARS OF TABLETREX</h2>
               <p style={{ color: 'rgba(232, 224, 208, 0.65)', fontSize: '0.95rem' }}>
-                Every racket we build and every rubber sheet we dispatch adheres to strict performance standards.
+                Every racket we build and every rubber sheet we dispatch from Pune adheres to strict performance standards.
               </p>
             </div>
 
             <div className="about-pillars-grid">
               {PILLARS.map((p) => (
                 <div key={p.num} className="about-pillar-card">
-                  <span className="about-pillar-num">{p.num} // PILLAR</span>
+                  <span className="about-pillar-num">{`${p.num} // PILLAR`}</span>
                   <h3 className="about-pillar-title">{p.title}</h3>
                   <p className="about-pillar-desc">{p.desc}</p>
                 </div>
@@ -153,21 +181,59 @@ export default function AboutPage() {
 
           {/* ── 4. Workshop Assembly Process ── */}
           <section className="about-workshop-section">
-            <span className="about-section-tag">[ WORKSHOP PROTOCOL ]</span>
+            <span className="about-section-tag">[ PUNE WORKSHOP PROTOCOL // MON–SAT 10 AM – 8 PM IST ]</span>
             <h2 className="about-workshop-title">HOW WE ASSEMBLE YOUR SETUP</h2>
             <p className="about-workshop-sub">
-              Our workshop is staffed by competitive club players who understand the difference a clean glue
-              bond and zero-stretch rubber application makes on your topspin arc.
+              Our Pune, Maharashtra workshop is staffed by competitive club players (+91 72498 21567 · &lt;20 min
+              WhatsApp SLA) who share live hologram &amp; assembly photo proof before dispatch.
             </p>
 
             <div className="about-workshop-steps">
               {WORKSHOP_STEPS.map((s) => (
                 <div key={s.num} className="about-step-item">
                   <span className="about-step-num">{s.num}</span>
-                  <h4 className="about-step-title">{s.title}</h4>
+                  <h3 className="about-step-title">{s.title}</h3>
                   <p className="about-step-desc">{s.desc}</p>
                 </div>
               ))}
+            </div>
+          </section>
+
+          {/* ── 4B. Academies, Schools & Club Bulk Inquiry ── */}
+          <section className="about-workshop-section" id="academy-bulk-inquiry">
+            <span className="about-section-tag">[ INSTITUTIONAL &amp; TEAM SUPPLY ]</span>
+            <h2 className="about-workshop-title">ACADEMIES, SCHOOLS &amp; CLUB BULK INQUIRY</h2>
+            <p className="about-workshop-sub">
+              Running a coaching center, school sports program, or district club? Unlock institutional MOQ slabs,
+              GSTIN tax invoicing, and complimentary workshop assembly across Butterfly, Nittaku, Donic, Tibhar, and Looop.
+            </p>
+
+            <div className="about-workshop-steps" style={{ marginBottom: '32px' }}>
+              {BULK_PERKS.map((perk) => (
+                <div key={perk.tag} className="about-step-item">
+                  <span className="about-step-num">{perk.tag}</span>
+                  <h3 className="about-step-title">{perk.title}</h3>
+                  <p className="about-step-desc">{perk.desc}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="about-cta-btns" style={{ justifyContent: 'flex-start' }}>
+              <a
+                href={BULK_WA_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="about-btn-primary"
+                id="about-bulk-quote-btn"
+              >
+                REQUEST BULK QUOTE ON WHATSAPP →
+              </a>
+              <a
+                href="tel:+917249821567"
+                className="about-btn-outline"
+              >
+                CALL WORKSHOP: +91 72498 21567
+              </a>
             </div>
           </section>
 
@@ -178,8 +244,8 @@ export default function AboutPage() {
               READY TO UPGRADE YOUR <span>GAME?</span>
             </h2>
             <p className="about-cta-sub">
-              Browse our complete catalog of tournament blades, rubbers, and accessories, or read our latest technical
-              papers on rubber hardness and blade dwell time.
+              Browse our 291+ pro SKUs across Butterfly, Nittaku, Donic, Tibhar, and Looop, or message our Pune
+              workshop directly for setup advice.
             </p>
             <div className="about-cta-btns">
               <Link href="/products" className="about-btn-primary">
@@ -189,7 +255,7 @@ export default function AboutPage() {
                 READ PRO JOURNAL &amp; GUIDES
               </Link>
               <a
-                href="https://wa.me/917249821567?text=Hi%20TableTerex!%20I'd%20like%20guidance%20on%20choosing%20the%20best%20table%20tennis%20setup."
+                href={CONSULT_WA_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="about-btn-outline"

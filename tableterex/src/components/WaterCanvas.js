@@ -71,7 +71,7 @@ export default function WaterCanvas({
   }, []);
 
   // Main physics + render loop
-  const runLoop = useCallback(() => {
+  const runLoop = useCallback(function runLoop() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -223,24 +223,22 @@ export default function WaterCanvas({
     }
     ctx.lineTo(w, lastCol.height);
 
+    // Lightweight double-stroke meniscus glow (avoids expensive software shadowBlur)
+    ctx.strokeStyle = 'rgba(255, 175, 110, 0.34)';
+    ctx.lineWidth = 3.2;
+    ctx.stroke();
+
     ctx.strokeStyle = 'rgba(255, 238, 222, 0.9)';
     ctx.lineWidth = 1.6;
-    ctx.shadowColor = 'rgba(255, 175, 110, 0.95)';
-    ctx.shadowBlur = 5;
     ctx.stroke();
-    ctx.shadowBlur = 0;
 
     // ── Layer 4: Concentric Interactive Surface Ripples ──
+    ctx.lineWidth = 1.5;
     for (const r of sim.ripples) {
-      ctx.save();
       ctx.beginPath();
       ctx.ellipse(r.x, r.y, r.radius, r.radius * 0.45, 0, 0, Math.PI * 2);
       ctx.strokeStyle = `rgba(255, 240, 225, ${Math.max(0, r.alpha * 0.85)})`;
-      ctx.lineWidth = 1.5;
-      ctx.shadowColor = 'rgba(255, 190, 130, 0.7)';
-      ctx.shadowBlur = 4;
       ctx.stroke();
-      ctx.restore();
     }
 
     // ── Layer 5: Dynamic Splash Droplets ──
@@ -272,7 +270,7 @@ export default function WaterCanvas({
 
     const updateSize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = typeof window !== 'undefined' ? window.devicePixelRatio || 1 : 1;
+      const dpr = typeof window !== 'undefined' ? Math.min(window.devicePixelRatio || 1, 1.5) : 1;
       const w = Math.round(rect.width);
       const h = Math.round(rect.height);
 

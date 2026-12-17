@@ -3,6 +3,15 @@ import { SITE_URL } from '@/utils/seo';
 
 export const dynamic = 'force-static';
 
+// Google taxonomy: Sporting Goods > Indoor Games > Ping Pong
+const GOOGLE_PRODUCT_CATEGORY_MAP = {
+  'Ready Bats': '3375',
+  Blades: '3900',
+  Rubbers: '3900',
+  'Plastic Balls': '3964',
+  'Care & Glue': '3900',
+};
+
 function escapeXml(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -22,16 +31,23 @@ function buildAbsoluteAssetUrl(path) {
 export async function GET() {
   const itemsXml = ALL_PRODUCTS.map((p) => {
     const id = escapeXml(p.id);
-    const title = escapeXml(p.name);
+    const title = escapeXml(String(p.name || '').replace(/\s+/g, ' ').trim());
     const description = escapeXml(
       p.desc || `${p.name} by ${p.brand} — ${p.specs || p.category}`
     );
     const link = escapeXml(`${SITE_URL}/products/${p.id}`);
     const imageLink = escapeXml(buildAbsoluteAssetUrl(p.image));
-    const price = `${Number(p.numericPrice || 0).toFixed(2)} INR`;
+    const numericPrice = Number(p.numericPrice) || 0;
+    const mrpPrice = Number(p.mrpPrice) || 0;
+    const hasSale = mrpPrice > numericPrice;
+    const basePrice = `${(hasSale ? mrpPrice : numericPrice).toFixed(2)} INR`;
+    const salePriceTag = hasSale
+      ? `\n      <g:sale_price>${numericPrice.toFixed(2)} INR</g:sale_price>`
+      : '';
     const brand = escapeXml(p.brand);
-    const mpn = escapeXml(String(p.id || '').toUpperCase());
+    const mpn = escapeXml(p.mpn);
     const productType = escapeXml(p.category);
+    const googleCategory = GOOGLE_PRODUCT_CATEGORY_MAP[p.category] || '1008';
 
     return `    <item>
       <g:id>${id}</g:id>
@@ -41,14 +57,18 @@ export async function GET() {
       <g:image_link>${imageLink}</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
-      <g:price>${price}</g:price>
+      <g:price>${basePrice}</g:price>${salePriceTag}
       <g:brand>${brand}</g:brand>
-      <g:mpn>${mpn}</g:mpn>
+      ${mpn ? `<g:mpn>${mpn}</g:mpn>` : ''}
+      <g:google_product_category>${googleCategory}</g:google_product_category>
       <g:product_type>${productType}</g:product_type>
-      <g:identifier_exists>false</g:identifier_exists>
       <g:shipping>
         <g:country>IN</g:country>
         <g:price>0.00 INR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
     </item>`;
   }).join('\n');

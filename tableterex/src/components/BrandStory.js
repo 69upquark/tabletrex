@@ -40,24 +40,26 @@ export default function BrandStory() {
             CONTROL.
           </h2>
           <p className="brand-story-body">
-            TABLETEREX WAS BORN FROM A SIMPLE BELIEF —<br />
+            TABLETREX WAS BORN FROM A SIMPLE BELIEF —<br />
             EVERY PLAYER DESERVES WORLD-CLASS EQUIPMENT.<br /><br />
             WE STOCK ONLY THE FINEST BLADES, RUBBERS &amp; ACCESSORIES<br />
-            FROM BUTTERFLY, DHS, XIOM, TIBHAR &amp; MORE.<br /><br />
-            SHIPPED SAME-DAY. DELIVERED IN 2–3 DAYS. NATIONWIDE.
+            FROM BUTTERFLY, NITTAKU, DONIC, TIBHAR &amp; LOOOP.<br /><br />
+            SAME-DAY DISPATCH ON IN-STOCK GEAR; 24H FOR CUSTOM-GLUED BATS ACROSS INDIA.
           </p>
         </div>
 
         <div className="brand-story-right">
           <div className="brand-story-img-wrap">
             <img
-              src="https://images.unsplash.com/photo-1584464491033-06628f3a6b7b?w=700&q=85"
-              alt="Table tennis player in action"
+              src="/images/why-hero-racket.jpg"
+              alt="Custom TableTrex tournament table tennis racket in studio"
+              loading="lazy"
+              decoding="async"
             />
           </div>
           <div className="brand-story-badge">
-            <span className="brand-story-badge-num">500+</span>
-            <span className="brand-story-badge-text">PRODUCTS<br />IN STOCK</span>
+            <span className="brand-story-badge-num">291+</span>
+            <span className="brand-story-badge-text">PRO SKUS<br />IN STOCK</span>
           </div>
         </div>
       </div>

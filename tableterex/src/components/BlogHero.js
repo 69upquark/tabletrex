@@ -1,9 +1,20 @@
 'use client';
 import { useEffect } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-export default function BlogHero({ featuredPostId = 'definitive-guide-tension-rubbers' }) {
+const HERO_TAGS = [
+  { label: '+ Buying Guides', category: 'BUYING GUIDES' },
+  { label: '+ Rubber Lab', category: 'RUBBER LAB' },
+  { label: '+ Blade Craft', category: 'BLADE CRAFT' },
+  { label: '+ Match Tactics', category: 'PRO TACTICS' },
+];
+
+export default function BlogHero({
+  featuredPostId = 'best-table-tennis-racket-under-2000-india',
+  onSelectCategory,
+}) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
@@ -71,13 +82,23 @@ export default function BlogHero({ featuredPostId = 'definitive-guide-tension-ru
       );
   }, []);
 
+  const handleTagClick = (category) => {
+    onSelectCategory?.(category);
+    if (typeof document !== 'undefined') {
+      const target =
+        document.getElementById('blog-filters') ||
+        document.getElementById('articles-grid');
+      target?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <section className="blog-hero" id="blog-hero">
       {/* ── Immersive Background Image with Parallax & Gradient Overlays ── */}
       <div className="blog-hero-bg">
         <img
           src="/images/hero-athlete.jpg"
-          alt="Table tennis athlete and laboratory testing"
+          alt="TableTrex table tennis equipment reviews and India buying guides"
           className="blog-hero-img"
         />
         <div className="blog-hero-overlay" />
@@ -85,52 +106,74 @@ export default function BlogHero({ featuredPostId = 'definitive-guide-tension-ru
 
       {/* ── Hero Foreground Content Layout ── */}
       <div className="blog-hero-content">
-        {/* Top Eyebrow: ■ Next-Gen Tag */}
+        {/* Top Eyebrow: ■ TableTrex Journal Tag */}
         <div className="blog-hero-eyebrow">
           <span className="blog-hero-dot" aria-hidden="true">■</span>
-          <span>Next-Gen Equipment Lab</span>
+          <span>TableTrex Equipment Lab · India</span>
         </div>
 
         {/* Main Grid: Multi-line Display Title on Left, Floating Context & CTAs on Right */}
         <div className="blog-hero-main">
-          <h1 className="blog-hero-title">
-            <span className="blog-hero-title-line line-1">Next-Gen</span>
-            <span className="blog-hero-title-line line-2">Science & Stories for</span>
-            <span className="blog-hero-title-line line-3">Modern Players.</span>
+          <h1
+            className="blog-hero-title"
+            style={{ fontSize: 'clamp(2.55rem, 4.7vw, 4.85rem)' }}
+          >
+            <span className="blog-hero-title-line line-1">Table Tennis</span>
+            <span className="blog-hero-title-line line-2">Equipment, Reviews &amp;</span>
+            <span className="blog-hero-title-line line-3">India Buying Guides.</span>
           </h1>
 
           <div className="blog-hero-right">
             <div className="blog-hero-statement">
-              <span className="blog-hero-stmt-line">Technical Intelligence</span>
-              <span className="blog-hero-stmt-line">Blade Acoustics & Rubber Chemistry</span>
-              <span className="blog-hero-stmt-line">for Modern Competitors</span>
+              <span className="blog-hero-stmt-line">
+                Table Tennis Equipment, Reviews &amp; India Buying Guides
+              </span>
+              <span className="blog-hero-stmt-line">
+                Verified Butterfly, Donic, Nittaku &amp; Tibhar Pricing
+              </span>
+              <span className="blog-hero-stmt-line">
+                Free Assembly &amp; Insured Pan-India Express Shipping
+              </span>
             </div>
 
             <div className="blog-hero-actions">
               <a
-                href="#articles-grid"
+                href="#blog-filters"
                 className="blog-hero-btn-primary"
                 id="blog-hero-explore-btn"
               >
-                Explore Articles ↗
+                Explore Guides ↗
               </a>
-              <a
+              <Link
                 href={`/blog/${featuredPostId}`}
                 className="blog-hero-btn-secondary"
                 id="blog-hero-featured-btn"
               >
-                Featured Story ↗
-              </a>
+                Top 2026 Buying Guide ↗
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* Footer Meta Row: + Categories Left | Animated Scroll Indicator Right */}
+        {/* Footer Meta Row: Clickable Category Filters Left | Animated Scroll Indicator Right */}
         <div className="blog-hero-footer">
-          <div className="blog-hero-tags">
-            <span className="blog-hero-tag">+ Rubber Science</span>
-            <span className="blog-hero-tag">+ Blade Engineering</span>
-            <span className="blog-hero-tag">+ Match Intelligence</span>
+          <div className="blog-hero-tags" role="group" aria-label="Jump to blog category">
+            {HERO_TAGS.map((tag) => (
+              <button
+                key={tag.category}
+                type="button"
+                className="blog-hero-tag"
+                onClick={() => handleTagClick(tag.category)}
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                }}
+              >
+                {tag.label}
+              </button>
+            ))}
           </div>
 
           <div className="blog-hero-scroll-hint" aria-hidden="true">

@@ -32,8 +32,8 @@ function useTypewriter(text, active, speed = 30) {
   const timer = useRef(null);
   useEffect(() => {
     clearInterval(timer.current);
-    if (!active) { setOut(''); return; }
-    let i = 0; setOut('');
+    if (!active) return;
+    let i = 0;
     timer.current = setInterval(() => {
       i++;
       setOut(text.slice(0, i));
@@ -50,7 +50,6 @@ function useBarFill(targetPct, active) {
   const timerRef = useRef(null);
 
   useEffect(() => {
-    setWidth(0);
     cancelAnimationFrame(rafRef.current);
     clearTimeout(timerRef.current);
     if (!active) return;
@@ -82,9 +81,6 @@ function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
   const rafRef = useRef(null);
 
   useEffect(() => {
-    setDotOn(false);
-    setLineProg(0);
-    setLabelOn(false);
     cancelAnimationFrame(rafRef.current);
     if (!visible) return;
 
@@ -256,7 +252,7 @@ export default function CalloutOverlay({ callouts, activeKey = 'default', visibl
       >
         {callouts.map((c, i) => (
           <CalloutItem
-            key={`${activeKey}-${c.id}-${i}`}
+            key={`${activeKey}-${c.id}-${i}-${visible}`}
             c={c} canvasW={canvasW} canvasH={canvasH} idx={i} visible={visible}
           />
         ))}

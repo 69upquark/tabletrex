@@ -1,9 +1,32 @@
 'use client';
 import Link from 'next/link';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+
+const TRUST_PILLARS = [
+  {
+    code: 'VERIFIED PROOF',
+    title: 'Pre-Dispatch Authenticity Photo Proof',
+    desc: 'Receive live WhatsApp photos of your blade/rubber security hologram and official importer MRP sticker before your parcel leaves Pune.',
+  },
+  {
+    code: 'WORKSHOP INCLUDED',
+    title: 'Free VOC-Free Workshop Assembly',
+    desc: 'Zero-charge tournament water-based latex gluing, flush 0.2 mm surgical contour cut, and branded protective edge tape on every custom bat.',
+  },
+  {
+    code: 'B2B & INSTITUTIONAL',
+    title: 'GST Tax Invoice for Clubs & Academies',
+    desc: 'Proper GST-compliant retail and B2B GSTIN tax invoices for table tennis academies, schools, colleges, and tournament clubs across India.',
+  },
+];
+
+const BULK_QUOTE_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+  'Hi TableTrex! We would like to request an Academy / Club Bulk Quote with GST Tax Invoice for rackets, rubbers, or tournament balls.'
+)}`;
 
 export default function WhyTableTrex() {
   return (
-    <section className="why-editorial-section" id="why-tableterex">
+    <section className="why-editorial-section" id="why-tabletrex">
       {/* ── Section Title Header ── */}
       <div className="why-header">
         <span className="text-label">WHY TABLETREX</span>
@@ -65,9 +88,9 @@ export default function WhyTableTrex() {
                 FRESH BATCHES EVERY WEEK
               </span>
             </div>
-            <h4 className="why-card-heading">
+            <h3 className="why-card-heading">
               New gear.<br />Every week.
-            </h4>
+            </h3>
             <p className="why-card-desc">
               Fresh product batches keep the selection moving. New rackets, blades, rubbers, balls, footwear, apparel, and accessories arrive regularly, so there is always something new to explore.
             </p>
@@ -97,9 +120,9 @@ export default function WhyTableTrex() {
                 SOMETHING NEW TO DISCOVER
               </span>
             </div>
-            <h4 className="why-card-heading">
+            <h3 className="why-card-heading">
               A selection that<br />keeps changing.
-            </h4>
+            </h3>
             <p className="why-card-desc">
               From entry-level equipment to competition-grade gear, TableTrex brings together products across different playing levels, technologies, brands, and price points.
             </p>
@@ -131,9 +154,9 @@ export default function WhyTableTrex() {
                 COMPLETE TABLE TENNIS EQUIPMENT
               </span>
             </div>
-            <h4 className="why-lineup-heading">
+            <h3 className="why-lineup-heading">
               Everything around your game.
-            </h4>
+            </h3>
             <p className="why-lineup-desc">
               Build your setup from the ground up or find the equipment that fits where you play. Explore ready-made bats, blades, rubbers, balls, footwear, apparel, accessories, and more from established table-tennis brands.
             </p>
@@ -219,6 +242,133 @@ export default function WhyTableTrex() {
           </div>
           <a href="#find-your-play" className="why-pill-btn why-pill-btn--accent" id="why-lineup-cta-btn">
             Build Your Setup <span>→</span>
+          </a>
+        </div>
+      </div>
+
+      {/* ── 3B. INDIAN BUYER TRUST & ACADEMY BULK PILLARS ── */}
+      <div
+        style={{
+          padding: '64px clamp(24px, 5vw, 96px)',
+          borderBottom: '1px solid rgba(17, 17, 16, 0.2)',
+          background: 'rgba(17, 17, 16, 0.03)',
+        }}
+      >
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
+            gap: '24px',
+            marginBottom: '36px',
+          }}
+        >
+          {TRUST_PILLARS.map((item) => (
+            <div
+              key={item.code}
+              style={{
+                background: 'rgba(255, 255, 255, 0.72)',
+                border: '1px solid rgba(17, 17, 16, 0.14)',
+                borderRadius: '10px',
+                padding: '28px 24px',
+              }}
+            >
+              <span
+                className="text-label"
+                style={{
+                  color: 'var(--orange)',
+                  display: 'block',
+                  marginBottom: '10px',
+                  fontSize: '0.65rem',
+                  letterSpacing: '0.18em',
+                  fontWeight: 700,
+                }}
+              >
+                {item.code}
+              </span>
+              <h3
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '1.2rem',
+                  fontWeight: 600,
+                  lineHeight: 1.25,
+                  color: 'var(--black)',
+                  margin: '0 0 10px 0',
+                }}
+              >
+                {item.title}
+              </h3>
+              <p
+                style={{
+                  fontFamily: 'var(--font-sans)',
+                  fontSize: '0.9rem',
+                  lineHeight: 1.6,
+                  color: 'rgba(17, 17, 16, 0.74)',
+                  margin: 0,
+                }}
+              >
+                {item.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '20px',
+            background: '#111110',
+            color: '#E8E0D0',
+            padding: '28px 32px',
+            borderRadius: '12px',
+          }}
+        >
+          <div style={{ maxWidth: '620px' }}>
+            <span
+              className="text-label"
+              style={{
+                color: 'var(--orange)',
+                display: 'block',
+                marginBottom: '6px',
+                fontSize: '0.66rem',
+                letterSpacing: '0.18em',
+              }}
+            >
+              ACADEMIES, SCHOOLS &amp; CLUBS
+            </span>
+            <h3
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '1.35rem',
+                fontWeight: 600,
+                margin: '0 0 6px 0',
+                color: '#E8E0D0',
+              }}
+            >
+              Equipping a training center or tournament squad?
+            </h3>
+            <p
+              style={{
+                fontFamily: 'var(--font-sans)',
+                fontSize: '0.9rem',
+                lineHeight: 1.55,
+                color: 'rgba(232, 224, 208, 0.75)',
+                margin: 0,
+              }}
+            >
+              Get institutional volume pricing, Free Insured Pan-India Express Shipping, VOC-free team gluing, and full GST Tax Invoices.
+            </p>
+          </div>
+          <a
+            href={BULK_QUOTE_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="why-pill-btn why-pill-btn--accent"
+            id="why-bulk-quote-cta"
+          >
+            Request Academy / Club Bulk Quote on WhatsApp <span>→</span>
           </a>
         </div>
       </div>

@@ -1,12 +1,12 @@
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { SEO_COLLECTIONS } from '@/data/collections';
-import { SITE_URL } from '@/utils/seo';
+import { SITE_URL, parseDateAtUtcNoon } from '@/utils/seo';
 
 export const dynamic = 'force-static';
 
 export default function sitemap() {
-  const lastModified = new Date('2026-12-17T00:00:00.000Z');
+  const lastModified = new Date('2026-12-17T12:00:00.000Z');
 
   const staticRoutes = [
     {
@@ -20,6 +20,12 @@ export default function sitemap() {
       lastModified,
       changeFrequency: 'daily',
       priority: 0.95,
+    },
+    {
+      url: `${SITE_URL}/builder`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
     },
     {
       url: `${SITE_URL}/blog`,
@@ -75,7 +81,7 @@ export default function sitemap() {
 
   const blogRoutes = BLOG_POSTS.map((post) => ({
     url: `${SITE_URL}/blog/${post.id}`,
-    lastModified,
+    lastModified: parseDateAtUtcNoon(post.publishDate),
     changeFrequency: 'monthly',
     priority: 0.8,
   }));

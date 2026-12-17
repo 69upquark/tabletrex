@@ -2,7 +2,16 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { getProductHref } from '@/utils/productLinks';
+import { getProductHref, getProductIdByName } from '@/utils/productLinks';
+import { getProductById } from '@/data/combos';
+import { getRubberThicknessOptions, getRubberColorOptions } from '@/utils/productOptions';
+import { formatINR } from '@/utils/pricing';
+import {
+  addProductToCart,
+  openStoreDrawer,
+  usePersistentCart,
+} from '@/utils/storeStorage';
+import { trackEvent } from '@/utils/analytics';
 import {
   BeginnerSetupIsometricIcon,
   IntermediateSetupIsometricIcon,
@@ -132,9 +141,82 @@ export default function FindYourPlay() {
   const [rubberStyle, setRubberStyle] = useState('CONTROL');
   const [selectedRacket, setSelectedRacket] = useState(RACKET_PICKS.BEGINNER);
   const [selectedRubber, setSelectedRubber] = useState(RUBBER_PICKS.CONTROL);
+  const [pairAdded, setPairAdded] = useState(false);
+  const [, setCart] = usePersistentCart();
 
   const activeRacket = selectedRacket || RACKET_PICKS[racketStyle];
   const activeRubber = selectedRubber || RUBBER_PICKS[rubberStyle];
+
+  const bladeId = getProductIdByName(activeRacket?.name);
+  const rubberId = getProductIdByName(activeRubber?.name);
+  const bladeProduct = getProductById(bladeId);
+  const rubberProduct = getProductById(rubberId);
+
+  const builderHref =
+    bladeId && rubberId
+      ? `/builder?b=${encodeURIComponent(bladeId)}&fh=${encodeURIComponent(rubberId)}`
+      : '/builder';
+
+  const pairTotal =
+    (Number(bladeProduct?.numericPrice) || 0) + (Number(rubberProduct?.numericPrice) || 0);
+
+  const handleAddPairedToBag = () => {
+    if (!bladeProduct && !rubberProduct) return;
+
+    const itemsToAdd = [];
+    if (bladeProduct) {
+      itemsToAdd.push({
+        ...bladeProduct,
+        qty: 1,
+        variantKey: `${bladeProduct.id}::blade::FL (Flared)`,
+        variantLabel: 'Blade · FL (Flared)',
+        selectedOptions: {
+          Role: 'Blade Core',
+          Grip: 'FL (Flared)',
+        },
+      });
+    }
+
+    if (rubberProduct) {
+      const thicknessOpts = getRubberThicknessOptions(rubberProduct);
+      const colorOpts = getRubberColorOptions(rubberProduct);
+      const fhThickness = thicknessOpts[thicknessOpts.length - 1] || '2.0mm';
+      const fhColor = colorOpts[0] || 'Black';
+
+      itemsToAdd.push({
+        ...rubberProduct,
+        qty: 1,
+        variantKey: `${rubberProduct.id}::FH::${fhColor}::${fhThickness}`,
+        variantLabel: `Forehand · ${fhColor} · ${fhThickness}`,
+        selectedOptions: {
+          Side: 'Forehand (FH)',
+          Color: fhColor,
+          Thickness: fhThickness,
+        },
+      });
+    }
+
+    setCart((prev) =>
+      itemsToAdd.reduce((acc, item) => addProductToCart(acc, item, 1), prev)
+    );
+
+    trackEvent('add_to_cart', {
+      currency: 'INR',
+      value: pairTotal,
+      items: itemsToAdd.map((item) => ({
+        item_id: item.id,
+        item_name: item.name,
+        item_brand: item.brand,
+        item_category: item.category,
+        price: Number(item.numericPrice) || 0,
+        quantity: 1,
+      })),
+    });
+
+    setPairAdded(true);
+    setTimeout(() => setPairAdded(false), 2200);
+    openStoreDrawer('cart');
+  };
 
   const handleCategoryChange = (newCategory) => {
     setRacketStyle(newCategory);
@@ -227,7 +309,7 @@ export default function FindYourPlay() {
         </div>
 
         <div className="finder-divider" aria-hidden="true">
-          <span>VS</span>
+          <span style={{ writingMode: 'horizontal-tb', fontSize: '2.1rem', color: 'var(--orange)' }}>+</span>
         </div>
 
         {/* ── 06: FIND YOUR RUBBER ── */}
@@ -290,6 +372,56 @@ export default function FindYourPlay() {
               );
             })}
           </div>
+        </div>
+      </div>
+
+      {/* ── Live Paired Blade + Rubber Builder & Cart Bar ── */}
+      <div
+        style={{
+          maxWidth: '1600px',
+          margin: '36px auto 0',
+          padding: '22px 26px',
+          background: 'rgba(255, 255, 255, 0.03)',
+          border: '1px solid rgba(255, 90, 39, 0.35)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '18px',
+          position: 'relative',
+          zIndex: 1,
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: '240px' }}>
+          <span className="text-label" style={{ color: 'var(--orange)', letterSpacing: '0.16em' }}>
+            ACTIVE PAIRING · FREE VOC-FREE WORKSHOP GLUING WHEN PAIRED WITH BH RUBBER
+          </span>
+          <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)', color: 'var(--cream)', letterSpacing: '0.04em' }}>
+            {activeRacket.name} + {activeRubber.name}
+            {pairTotal > 0 ? ` · ${formatINR(pairTotal)}` : ''}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+          <button
+            type="button"
+            onClick={handleAddPairedToBag}
+            disabled={!bladeProduct && !rubberProduct}
+            className="btn-primary"
+            id="finder-add-pair-btn"
+            style={{ cursor: 'pointer' }}
+          >
+            {pairAdded ? 'PAIRED SETUP ADDED TO BAG ✓' : 'ADD PAIRED BLADE + RUBBER TO BAG'}
+          </button>
+
+          <Link
+            href={builderHref}
+            className="ready-view-all-link"
+            id="finder-combine-builder-link"
+            style={{ borderColor: 'var(--orange)', color: 'var(--cream)' }}
+          >
+            COMBINE &amp; CUSTOMIZE IN BUILDER →
+          </Link>
         </div>
       </div>
     </section>

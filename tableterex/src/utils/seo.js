@@ -2,9 +2,46 @@
 
 export const SITE_URL = 'https://tabletrex.in';
 export const SITE_NAME = 'TableTrex';
-export const SITE_ALT_NAME = 'TableTerex';
+export const SITE_ALT_NAME = 'TableTrex India';
 export const DEFAULT_OG_IMAGE = '/images/hero-action.jpg';
 export const STORE_PHONE = '+91-7249821567';
+export const STORE_EMAIL = 'hello@tabletrex.in';
+
+const STORE_ADDRESS = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Pune',
+  addressRegion: 'Maharashtra',
+  addressCountry: 'IN',
+};
+
+const MERCHANT_RETURN_POLICY = {
+  '@type': 'MerchantReturnPolicy',
+  applicableCountry: 'IN',
+  returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+  merchantReturnDays: 7,
+  returnMethod: 'https://schema.org/ReturnByMail',
+  returnFees: 'https://schema.org/FreeReturn',
+  merchantReturnLink: `${SITE_URL}/return-policy`,
+};
+
+const CATEGORY_COLLECTION_MAP = {
+  'Ready Bats': {
+    name: 'Ready Bats',
+    path: '/collections/table-tennis-rackets-best-price-india',
+  },
+  Rubbers: {
+    name: 'Rubbers',
+    path: '/collections/table-tennis-rubbers-india',
+  },
+  Blades: {
+    name: 'Blades',
+    path: '/collections/table-tennis-blades-india',
+  },
+  'Plastic Balls': {
+    name: 'Plastic Balls',
+    path: '/collections/table-tennis-balls-3-star-india',
+  },
+};
 
 /**
  * Convert a relative public path into an absolute canonical URL.
@@ -24,6 +61,65 @@ export function serializeJsonLd(data) {
 }
 
 /**
+ * Parse a human or ISO date string safely at noon UTC (12:00:00Z) so IST/other
+ * local timezones never shift the calendar date backward.
+ */
+export function parseDateAtUtcNoon(dateValue, fallbackIso = '2026-03-17T12:00:00.000Z') {
+  if (!dateValue) return new Date(fallbackIso);
+
+  const raw = String(dateValue).trim();
+  const isoDateOnlyMatch = raw.match(/^(\d{4}-\d{2}-\d{2})$/);
+  if (isoDateOnlyMatch) {
+    const parsed = new Date(`${isoDateOnlyMatch[1]}T12:00:00.000Z`);
+    if (!Number.isNaN(parsed.getTime())) return parsed;
+  }
+
+  const parsedWithNoon = new Date(`${raw} 12:00:00 UTC`);
+  if (!Number.isNaN(parsedWithNoon.getTime())) return parsedWithNoon;
+
+  const fallbackParsed = new Date(raw);
+  if (!Number.isNaN(fallbackParsed.getTime())) {
+    return new Date(
+      Date.UTC(
+        fallbackParsed.getUTCFullYear(),
+        fallbackParsed.getUTCMonth(),
+        fallbackParsed.getUTCDate(),
+        12,
+        0,
+        0
+      )
+    );
+  }
+
+  return new Date(fallbackIso);
+}
+
+/**
+ * Build a Schema.org BreadcrumbList node (without @context) for @graph embedding.
+ */
+export function buildBreadcrumbListNode(items = []) {
+  return {
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: absoluteUrl(item.url),
+    })),
+  };
+}
+
+/**
+ * Standalone BreadcrumbList JSON-LD document.
+ */
+export function getBreadcrumbJsonLd(items = []) {
+  return {
+    '@context': 'https://schema.org',
+    ...buildBreadcrumbListNode(items),
+  };
+}
+
+/**
  * Site-wide SportingGoodsStore + WebSite schema graph for root layout.
  */
 export function getSiteJsonLd() {
@@ -34,22 +130,26 @@ export function getSiteJsonLd() {
         '@type': 'SportingGoodsStore',
         '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: SITE_ALT_NAME,
+        alternateName: [SITE_ALT_NAME],
         url: SITE_URL,
         logo: absoluteUrl('/logo.png'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
           'Official TableTrex India store for Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free assembly.',
         telephone: STORE_PHONE,
+        email: STORE_EMAIL,
+        address: STORE_ADDRESS,
         priceRange: '₹₹',
         currenciesAccepted: 'INR',
         areaServed: {
           '@type': 'Country',
           name: 'India',
         },
+        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: STORE_PHONE,
+          email: STORE_EMAIL,
           contactType: 'sales',
           areaServed: 'IN',
           availableLanguage: ['English', 'Hindi'],
@@ -64,20 +164,34 @@ export function getSiteJsonLd() {
           '@id': `${SITE_URL}/#organization`,
         },
         inLanguage: 'en-IN',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: {
+            '@type': 'EntryPoint',
+            urlTemplate: `${SITE_URL}/products?q={search_term_string}`,
+          },
+          'query-input': 'required name=search_term_string',
+        },
       },
     ],
   };
 }
 
 /**
- * Product + Offer + AggregateRating + BreadcrumbList schema for product detail pages.
+ * Product + Offer + optional AggregateRating + BreadcrumbList schema for product detail pages.
  */
 export function getProductJsonLd(product) {
   const url = absoluteUrl(`/products/${product.id}`);
   const imageUrl = absoluteUrl(product.image || DEFAULT_OG_IMAGE);
   const price = Number(product.numericPrice) || 0;
-  const ratingValue = Number(product.rating) || 4.8;
-  const reviewCount = Number(product.reviews) || 12;
+  const mrpPrice = Number(product.mrpPrice) || 0;
+  const ratingValue = Number(product.rating);
+  const reviewCount = Number(product.reviews);
+  const hasVerifiedRating =
+    Number.isFinite(ratingValue) &&
+    ratingValue > 0 &&
+    Number.isFinite(reviewCount) &&
+    reviewCount > 0;
 
   const productNode = {
     '@type': 'Product',
@@ -88,7 +202,7 @@ export function getProductJsonLd(product) {
       product.desc ||
       `${product.name} by ${product.brand} — ${product.specs || product.category}`,
     sku: product.id,
-    mpn: product.id.toUpperCase(),
+    ...(product.mpn ? { mpn: product.mpn } : {}),
     category: product.category,
     brand: {
       '@type': 'Brand',
@@ -99,6 +213,16 @@ export function getProductJsonLd(product) {
       url,
       priceCurrency: 'INR',
       price: price.toFixed(2),
+      ...(mrpPrice > price
+        ? {
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              priceType: 'https://schema.org/StrikethroughPrice',
+              price: mrpPrice.toFixed(2),
+              priceCurrency: 'INR',
+            },
+          }
+        : {}),
       priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
@@ -132,50 +256,34 @@ export function getProductJsonLd(product) {
           },
         },
       },
-      hasMerchantReturnPolicy: {
-        '@type': 'MerchantReturnPolicy',
-        applicableCountry: 'IN',
-        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-        merchantReturnDays: 7,
-        returnMethod: 'https://schema.org/ReturnByMail',
-      },
+      hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
     },
-    aggregateRating: {
-      '@type': 'AggregateRating',
-      ratingValue: String(ratingValue),
-      bestRating: '5',
-      worstRating: '1',
-      reviewCount: String(reviewCount),
-    },
+    ...(hasVerifiedRating
+      ? {
+          aggregateRating: {
+            '@type': 'AggregateRating',
+            ratingValue: String(ratingValue),
+            bestRating: '5',
+            worstRating: '1',
+            reviewCount: String(reviewCount),
+          },
+        }
+      : {}),
   };
 
-  const breadcrumbNode = {
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      {
-        '@type': 'ListItem',
-        position: 1,
-        name: 'Home',
-        item: SITE_URL,
-      },
-      {
-        '@type': 'ListItem',
-        position: 2,
-        name: 'Products',
-        item: absoluteUrl('/products'),
-      },
-      {
-        '@type': 'ListItem',
-        position: 3,
-        name: product.name,
-        item: url,
-      },
-    ],
-  };
+  const categoryCollection = CATEGORY_COLLECTION_MAP[product.category];
+  const breadcrumbItems = [
+    { name: 'Home', url: '/' },
+    { name: 'Products', url: '/products' },
+    ...(categoryCollection
+      ? [{ name: categoryCollection.name, url: categoryCollection.path }]
+      : []),
+    { name: product.name, url: `/products/${product.id}` },
+  ];
 
   return {
     '@context': 'https://schema.org',
-    '@graph': [productNode, breadcrumbNode],
+    '@graph': [productNode, buildBreadcrumbListNode(breadcrumbItems)],
   };
 }
 
@@ -185,11 +293,7 @@ export function getProductJsonLd(product) {
 export function getBlogPostJsonLd(post) {
   const url = absoluteUrl(`/blog/${post.id}`);
   const imageUrl = absoluteUrl(post.image || DEFAULT_OG_IMAGE);
-  const parsedDate = post.publishDate ? new Date(post.publishDate) : null;
-  const isoDate =
-    parsedDate && !Number.isNaN(parsedDate.getTime())
-      ? parsedDate.toISOString()
-      : '2026-03-17T00:00:00.000Z';
+  const isoDate = parseDateAtUtcNoon(post.publishDate).toISOString();
 
   const graph = [
     {
@@ -211,29 +315,11 @@ export function getBlogPostJsonLd(post) {
         '@id': `${SITE_URL}/#organization`,
       },
     },
-    {
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        {
-          '@type': 'ListItem',
-          position: 1,
-          name: 'Home',
-          item: SITE_URL,
-        },
-        {
-          '@type': 'ListItem',
-          position: 2,
-          name: 'Journal',
-          item: absoluteUrl('/blog'),
-        },
-        {
-          '@type': 'ListItem',
-          position: 3,
-          name: post.title,
-          item: url,
-        },
-      ],
-    },
+    buildBreadcrumbListNode([
+      { name: 'Home', url: '/' },
+      { name: 'Journal', url: '/blog' },
+      { name: post.title, url: `/blog/${post.id}` },
+    ]),
   ];
 
   if (Array.isArray(post.faqs) && post.faqs.length > 0) {
@@ -257,20 +343,21 @@ export function getBlogPostJsonLd(post) {
 }
 
 /**
- * ItemList schema for the main catalog /products page so crawlers index top SKUs cleanly.
+ * ItemList schema for the main catalog /products page so crawlers index all SKUs cleanly.
  */
 export function getCatalogItemListJsonLd(products = []) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': `${SITE_URL}/products#itemlist`,
     name: 'TableTrex India Table Tennis Equipment Catalog',
     url: absoluteUrl('/products'),
     numberOfItems: products.length,
-    itemListElement: products.slice(0, 24).map((product, idx) => ({
+    itemListElement: products.map((product, idx) => ({
       '@type': 'ListItem',
       position: idx + 1,
       url: absoluteUrl(`/products/${product.id}`),
-      name: `${product.name} (${product.price})`,
+      name: `${String(product.name || '').replace(/\s+/g, ' ').trim()} (${product.price})`,
     })),
   };
 }
@@ -282,6 +369,7 @@ export function getBlogItemListJsonLd(posts = []) {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
+    '@id': `${SITE_URL}/blog#itemlist`,
     name: 'TableTrex Table Tennis Equipment Guides & Blog',
     url: absoluteUrl('/blog'),
     numberOfItems: posts.length,

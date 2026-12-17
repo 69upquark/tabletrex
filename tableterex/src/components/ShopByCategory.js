@@ -3,6 +3,13 @@ import { useEffect } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ALL_PRODUCTS } from '@/data/allProducts';
+
+const CATEGORY_COUNTS = ALL_PRODUCTS.reduce((acc, product) => {
+  const cat = product?.category;
+  if (cat) acc[cat] = (acc[cat] || 0) + 1;
+  return acc;
+}, {});
 
 const CAT_PILLS = [
   { label: 'BLADES', href: '/products?category=Blades' },
@@ -17,7 +24,7 @@ const CATS = [
     id: 'blades',
     num: '01',
     title: 'TABLE TENNIS\nBLADES',
-    count: '250+ MODELS',
+    count: `${CATEGORY_COUNTS['Blades'] || 0} MODELS`,
     desc: 'Performance blades across offensive, defensive and all-round play.',
     href: '/products?category=Blades',
     cta: 'EXPLORE BLADES',
@@ -28,7 +35,7 @@ const CATS = [
     id: 'rubber',
     num: '02',
     title: 'TABLE TENNIS\nRUBBERS',
-    count: '180+ OPTIONS',
+    count: `${CATEGORY_COUNTS['Rubbers'] || 0} OPTIONS`,
     desc: 'Spin, speed, control, pips and offensive setups from leading brands.',
     href: '/products?category=Rubbers',
     cta: 'EXPLORE RUBBERS',
@@ -39,7 +46,7 @@ const CATS = [
     id: 'ready-made',
     num: '03',
     title: 'READY-MADE\nBATS',
-    count: '9 MODELS',
+    count: `${CATEGORY_COUNTS['Ready Bats'] || 0} MODELS`,
     desc: 'Ready-to-play rackets from leading table tennis brands.',
     href: '/products?category=Ready+Bats',
     cta: 'VIEW BATS',
@@ -50,7 +57,7 @@ const CATS = [
     id: 'balls',
     num: '04',
     title: 'TABLE TENNIS\nBALLS',
-    count: 'ITTF POLY 40+',
+    count: `${CATEGORY_COUNTS['Plastic Balls'] || 0} PACKS · ITTF 40+`,
     desc: 'Training and match balls in multiple grades and pack sizes.',
     href: '/products?category=Plastic+Balls',
     cta: 'VIEW BALLS',
@@ -61,7 +68,7 @@ const CATS = [
     id: 'accessories',
     num: '05',
     title: 'TABLE TENNIS\nACCESSORIES',
-    count: '50+ ITEMS',
+    count: `${CATEGORY_COUNTS['Care & Glue'] || 0} ITEMS`,
     desc: 'Grips, edge tape, rubber care, cases, bags and essential table tennis gear.',
     href: '/products?category=Care+%26+Glue',
     cta: 'VIEW ACCESSORIES',
@@ -105,7 +112,7 @@ export default function ShopByCategory() {
             <Link key={idx} href={p.href} className="cat-pill-link blob-btn" id={`cat-pill-${idx}`}>
               <span className="blob-btn__text">{p.label}</span>
               <span className="blob-btn__inner" aria-hidden="true">
-                <span className="blob-btn__blobs">
+                <span className="blob-btn__blobs" style={{ filter: "url('#goo-cat')" }}>
                   <span className="blob-btn__blob" />
                   <span className="blob-btn__blob" />
                   <span className="blob-btn__blob" />
@@ -124,15 +131,15 @@ export default function ShopByCategory() {
           aria-hidden="true"
         >
           <defs>
-            <filter id="goo">
+            <filter id="goo-cat">
               <feGaussianBlur in="SourceGraphic" result="blur" stdDeviation="8" />
               <feColorMatrix
                 in="blur"
                 mode="matrix"
                 values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 21 -7"
-                result="goo"
+                result="goo-cat"
               />
-              <feBlend in2="goo" in="SourceGraphic" result="mix" />
+              <feBlend in2="goo-cat" in="SourceGraphic" result="mix" />
             </filter>
           </defs>
         </svg>
