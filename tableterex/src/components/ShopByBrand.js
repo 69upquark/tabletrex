@@ -1,5 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { getProductHref } from '@/utils/productLinks';
 
 const BRANDS = [
   {
@@ -158,22 +160,27 @@ export default function ShopByBrand() {
                       </div>
                       <h3 className="brand-name-display text-display">{b.name}</h3>
                       <p className="brand-spotlight-desc">{b.desc}</p>
-                      <a href={b.link} className="brand-explore-btn" id={`brand-explore-${b.id}`}>
+                      <Link href={b.link} className="brand-explore-btn" id={`brand-explore-${b.id}`}>
                         EXPLORE {b.name} INVENTORY →
-                      </a>
+                      </Link>
                     </div>
 
                     <div className="brand-spotlight-right">
                       <span className="brand-flagship-label text-label">FEATURED PRODUCTS</span>
                       <div className="brand-flagship-list">
                         {b.flagship.map((item, idx) => (
-                          <div key={idx} className="brand-flagship-row">
+                          <Link
+                            key={idx}
+                            href={getProductHref(item.name, b.name)}
+                            className="brand-flagship-row"
+                            style={{ textDecoration: 'none', color: 'inherit' }}
+                          >
                             <div className="brand-flagship-info">
                               <span className="brand-flagship-name">{item.name}</span>
                               <span className="brand-flagship-type">{item.type}</span>
                             </div>
                             <span className="brand-flagship-price">{item.price}</span>
-                          </div>
+                          </Link>
                         ))}
                       </div>
                     </div>

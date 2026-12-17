@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { getProductHref } from '@/utils/productLinks';
 import './CircularRacketCarousel.css';
 
 export const CATEGORY_RACKETS = {
@@ -1199,6 +1201,7 @@ export default function CircularRacketCarousel({
   onSelect,
   onSelectRacket,
 }) {
+  const router = useRouter();
   const currentCategory = category || selectedStyle || 'BEGINNER';
   const rackets = CATEGORY_RACKETS[currentCategory] || CATEGORY_RACKETS.BEGINNER;
 
@@ -1330,12 +1333,22 @@ export default function CircularRacketCarousel({
                   opacity: pos.opacity,
                   zIndex: pos.zIndex,
                 }}
-                onClick={() => handleSelectIndex(i)}
+                onClick={() => {
+                  if (isActive) {
+                    router.push(getProductHref(card.name, card.brand));
+                  } else {
+                    handleSelectIndex(i);
+                  }
+                }}
                 role="button"
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
-                    handleSelectIndex(i);
+                    if (isActive) {
+                      router.push(getProductHref(card.name, card.brand));
+                    } else {
+                      handleSelectIndex(i);
+                    }
                   }
                 }}
                 aria-label={`${card.name} - ${card.brand}`}

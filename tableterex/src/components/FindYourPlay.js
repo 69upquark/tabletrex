@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
+import { getProductHref } from '@/utils/productLinks';
 import {
   BeginnerSetupIsometricIcon,
   IntermediateSetupIsometricIcon,
@@ -180,9 +182,9 @@ export default function FindYourPlay() {
               <span className="finder-result-price">{activeRacket.price}</span>
             </div>
             <p className="finder-result-desc">{activeRacket.desc}</p>
-            <a href="/products" className="finder-cta" id="finder-racket-cta">
+            <Link href={getProductHref(activeRacket.name, activeRacket.brand)} className="finder-cta" id="finder-racket-cta">
               EXPLORE THIS BLADE →
-            </a>
+            </Link>
           </div>
 
           {/* ── 3D Circular Racket Cards Carousel (Rackets within current category) ── */}
@@ -246,9 +248,9 @@ export default function FindYourPlay() {
               <span className="finder-result-price">{activeRubber.price}</span>
             </div>
             <p className="finder-result-desc">{activeRubber.desc}</p>
-            <a href="/rubber" className="finder-cta" id="finder-rubber-cta">
+            <Link href={getProductHref(activeRubber.name, activeRubber.brand)} className="finder-cta" id="finder-rubber-cta">
               EXPLORE THIS RUBBER →
-            </a>
+            </Link>
           </div>
 
           {/* ── 3D Circular Rubber Cards Carousel ── */}

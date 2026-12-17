@@ -1,4 +1,5 @@
 'use client';
+import Link from 'next/link';
 
 export default function WhyTableTrex() {
   return (
@@ -138,7 +139,7 @@ export default function WhyTableTrex() {
 
           <div className="why-lineup-items">
             {/* Item 1: Pro Blade */}
-            <div className="why-lineup-card">
+            <Link href="/products/tt-but-065" className="why-lineup-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="why-lineup-img-box">
                 <img
                   src="/images/products/tt-but-065-butterfly-timoboll-alc-fl.png"
@@ -152,10 +153,10 @@ export default function WhyTableTrex() {
                 <span className="why-lineup-sub text-label">₹24,200 MRP · Arylate-Carbon Attack</span>
                 <span className="why-lineup-dash">—</span>
               </div>
-            </div>
+            </Link>
 
             {/* Item 2: Pro Rubber */}
-            <div className="why-lineup-card">
+            <Link href="/products/tt-but-039" className="why-lineup-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="why-lineup-img-box">
                 <img
                   src="/images/products/tt-but-039-butterfly-tenergy-05.png"
@@ -169,10 +170,10 @@ export default function WhyTableTrex() {
                 <span className="why-lineup-sub text-label">₹10,600 MRP · Spring Sponge Spin</span>
                 <span className="why-lineup-dash">—</span>
               </div>
-            </div>
+            </Link>
 
             {/* Item 3: Japanese Power Tensor Rubber */}
-            <div className="why-lineup-card">
+            <Link href="/products/tt-nit-123" className="why-lineup-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="why-lineup-img-box">
                 <img
                   src="/images/products/tt-nit-123-nittaku-fastarc-g1.jpg"
@@ -186,7 +187,7 @@ export default function WhyTableTrex() {
                 <span className="why-lineup-sub text-label">₹5,849 MRP · Japan #1 High Arc Loop</span>
                 <span className="why-lineup-dash">—</span>
               </div>
-            </div>
+            </Link>
           </div>
         </div>
 

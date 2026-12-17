@@ -8,6 +8,7 @@ import WaterCanvas from '@/components/WaterCanvas';
 import Footer from '@/components/Footer';
 import { getWhatsAppCartUrl } from '@/utils/whatsapp';
 import AnimatedCartButton from '@/components/AnimatedCartButton';
+import { IsometricHeartIcon } from '@/components/icons';
 import './products.css';
 
 /* ─── 4 Value Props for the Continuous Right-to-Left Marquee ─── */
@@ -940,18 +941,7 @@ export default function ProductsPage() {
                       }}
                       aria-label={isFav ? "Remove from Wishlist" : "Save to Wishlist"}
                     >
-                      <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill={isFav ? '#ff3b30' : 'none'}
-                        stroke={isFav ? '#ff3b30' : '#ffffff'}
-                        strokeWidth="1.9"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                      </svg>
+                      <IsometricHeartIcon size={22} active={isFav} />
                     </button>
 
                     {/* Bottom Info & Cart Action */}

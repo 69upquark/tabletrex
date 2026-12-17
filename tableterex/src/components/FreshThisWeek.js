@@ -1,5 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { getProductHref } from '@/utils/productLinks';
 
 const WEEK_DROPS = [
   {
@@ -188,29 +190,48 @@ export default function FreshThisWeek() {
                 key={p.id}
                 className={`fresh-arc-card${isCenter ? ' is-active' : ''}`}
                 data-diff={diff}
-                onClick={() => setActiveIndex(i)}
+                onClick={() => !isCenter && setActiveIndex(i)}
                 style={{
                   '--diff': diff,
                   visibility: isVisible ? 'visible' : 'hidden',
                   pointerEvents: isVisible ? 'auto' : 'none',
                 }}
                 id={`fresh-arc-card-${p.id}`}
-                role="button"
-                tabIndex={0}
+                role={isCenter ? undefined : 'button'}
+                tabIndex={isCenter ? undefined : 0}
                 aria-label={`View ${p.name}`}
               >
-                <div className="fresh-arc-card-inner">
-                  <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
-                    {p.badge}
-                  </span>
-                  <img src={p.img} alt={p.name} className="fresh-arc-card-img" />
-                  <div className="fresh-arc-card-overlay" />
-                  <div className="fresh-arc-card-caption">
-                    <span className="fresh-arc-card-brand">{p.brand}</span>
-                    <span className="fresh-arc-card-title">{p.name}</span>
-                    <span className="fresh-arc-card-price">{p.price}</span>
+                {isCenter ? (
+                  <Link
+                    href={getProductHref(p.name, p.brand)}
+                    className="fresh-arc-card-inner"
+                    style={{ textDecoration: 'none', color: 'inherit', display: 'block' }}
+                  >
+                    <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
+                      {p.badge}
+                    </span>
+                    <img src={p.img} alt={p.name} className="fresh-arc-card-img" />
+                    <div className="fresh-arc-card-overlay" />
+                    <div className="fresh-arc-card-caption">
+                      <span className="fresh-arc-card-brand">{p.brand}</span>
+                      <span className="fresh-arc-card-title">{p.name}</span>
+                      <span className="fresh-arc-card-price">{p.price}</span>
+                    </div>
+                  </Link>
+                ) : (
+                  <div className="fresh-arc-card-inner">
+                    <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
+                      {p.badge}
+                    </span>
+                    <img src={p.img} alt={p.name} className="fresh-arc-card-img" />
+                    <div className="fresh-arc-card-overlay" />
+                    <div className="fresh-arc-card-caption">
+                      <span className="fresh-arc-card-brand">{p.brand}</span>
+                      <span className="fresh-arc-card-title">{p.name}</span>
+                      <span className="fresh-arc-card-price">{p.price}</span>
+                    </div>
                   </div>
-                </div>
+                )}
               </div>
             );
           })}
@@ -231,7 +252,7 @@ export default function FreshThisWeek() {
 
       {/* ── Bottom Section CTA ── */}
       <div className="fresh-cta-row">
-        <a href="/products" className="btn-primary" id="fresh-shop-drop-btn">VIEW NEW ARRIVALS →</a>
+        <Link href="/products" className="btn-primary" id="fresh-shop-drop-btn">VIEW NEW ARRIVALS →</Link>
       </div>
     </section>
   );

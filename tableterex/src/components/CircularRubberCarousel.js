@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
+import { useRouter } from 'next/navigation';
+import { getProductHref } from '@/utils/productLinks';
 import './CircularRacketCarousel.css'; // Re-use same CSS — same layout
 
 export const CATEGORY_RUBBERS = {
@@ -1147,6 +1149,7 @@ export default function CircularRubberCarousel({
   category = 'SPIN',
   onSelectRubber,
 }) {
+  const router = useRouter();
   const rubbers = CATEGORY_RUBBERS[category] || CATEGORY_RUBBERS.SPIN;
 
   const [activeIndex, setActiveIndex] = useState(0);
@@ -1238,10 +1241,24 @@ export default function CircularRubberCarousel({
                   opacity: pos.opacity,
                   zIndex: pos.zIndex,
                 }}
-                onClick={() => handleSelectIndex(i)}
+                onClick={() => {
+                  if (isActive) {
+                    router.push(getProductHref(card.name, card.brand));
+                  } else {
+                    handleSelectIndex(i);
+                  }
+                }}
                 role="button"
                 tabIndex={0}
-                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') handleSelectIndex(i); }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    if (isActive) {
+                      router.push(getProductHref(card.name, card.brand));
+                    } else {
+                      handleSelectIndex(i);
+                    }
+                  }
+                }}
                 aria-label={`${card.name} - ${card.brand}`}
               >
                 <img src={card.image} alt={card.name} className="crc-card-img" loading="lazy" />

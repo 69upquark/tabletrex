@@ -1,5 +1,7 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
+import { getProductHref } from '@/utils/productLinks';
 
 const STYLE_TABS = ['SPIN', 'SPEED', 'CONTROL', 'OFFENSIVE', 'ALL-ROUND', 'DEFENSIVE'];
 
@@ -210,9 +212,9 @@ export default function BestSellers({ onProductClick }) {
               );
             })}
           </div>
-          <a href="/products" className="bs-view-all" id="bs-view-all-btn">
+          <Link href="/products" className="bs-view-all" id="bs-view-all-btn">
             VIEW ALL PRODUCTS →
-          </a>
+          </Link>
         </div>
       </div>
 
@@ -283,7 +285,11 @@ export default function BestSellers({ onProductClick }) {
           {/* Main Showcase Information Block */}
           <div key={`content-${activeProduct.id}`} className="bs-content-wrap">
             {/* Giant Bold Product Title */}
-            <h3 className="bs-showcase-title">{activeProduct.name}</h3>
+            <h3 className="bs-showcase-title">
+              <Link href={getProductHref(activeProduct.name, activeProduct.brand)} style={{ color: 'inherit', textDecoration: 'none' }}>
+                {activeProduct.name}
+              </Link>
+            </h3>
 
             {/* Metadata Line (Rating | Price) */}
             <div className="bs-meta-line">
@@ -313,13 +319,14 @@ export default function BestSellers({ onProductClick }) {
               >
                 {added.includes(activeProduct.id) ? '✓ ADDED TO CART' : 'ADD TO CART'}
               </button>
-              <button
+              <Link
+                href={getProductHref(activeProduct.name, activeProduct.brand)}
                 className="bs-quick-btn"
                 id={`bs-quick-${activeProduct.id}`}
-                onClick={() => onProductClick && onProductClick(activeProduct)}
+                style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }}
               >
-                QUICK VIEW
-              </button>
+                VIEW PRODUCT →
+              </Link>
             </div>
           </div>
 

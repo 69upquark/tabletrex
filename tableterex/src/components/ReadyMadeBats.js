@@ -1,5 +1,7 @@
 'use client';
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
+import { getProductHref } from '@/utils/productLinks';
 
 const WALDNER_LADDER = [
   {
@@ -280,9 +282,9 @@ export default function ReadyMadeBats() {
 
               <div key={`act-${activeBat.id}`} className="ready-hl-action">
                 <span className="ready-hl-price">{activeBat.price}</span>
-                <a href="/products?category=ready-made-bats" className="ready-hl-btn" id={`ready-buy-${activeBat.id}`}>
+                <Link href={getProductHref(activeBat.model, 'Donic')} className="ready-hl-btn" id={`ready-buy-${activeBat.id}`}>
                   SELECT THIS BAT →
-                </a>
+                </Link>
               </div>
             </div>
 
@@ -297,9 +299,9 @@ export default function ReadyMadeBats() {
 
         {/* Footer Link */}
         <div className="ready-bats-footer">
-          <a href="/products?category=ready-made-bats" className="ready-view-all-link" id="ready-view-all-btn">
+          <Link href="/products?category=Ready+Bats" className="ready-view-all-link" id="ready-view-all-btn">
             VIEW ALL READY-MADE BATS →
-          </a>
+          </Link>
         </div>
       </div>
     </section>

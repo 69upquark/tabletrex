@@ -1,5 +1,6 @@
 'use client';
 import { useEffect } from 'react';
+import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -101,7 +102,7 @@ export default function ShopByCategory() {
         {/* Quick Category Nav Pills */}
         <div className="cat-pill-bar">
           {CAT_PILLS.map((p, idx) => (
-            <a key={idx} href={p.href} className="cat-pill-link blob-btn" id={`cat-pill-${idx}`}>
+            <Link key={idx} href={p.href} className="cat-pill-link blob-btn" id={`cat-pill-${idx}`}>
               <span className="blob-btn__text">{p.label}</span>
               <span className="blob-btn__inner" aria-hidden="true">
                 <span className="blob-btn__blobs">
@@ -111,7 +112,7 @@ export default function ShopByCategory() {
                   <span className="blob-btn__blob" />
                 </span>
               </span>
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -140,7 +141,7 @@ export default function ShopByCategory() {
       {/* Top 2 Primary Cards: Blades & Rubbers */}
       <div className="cat-grid cat-grid-primary">
         {CATS.slice(0, 2).map((c) => (
-          <a
+          <Link
             key={c.id}
             href={c.href}
             className={`cat-card${c.accent ? ' cat-card--accent' : ''}`}
@@ -159,14 +160,14 @@ export default function ShopByCategory() {
                 <span className="cat-cta">{c.cta} →</span>
               </div>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
 
       {/* Bottom 3 Secondary Cards: Ready-Made Bats, Balls, Accessories */}
       <div className="cat-grid cat-grid-secondary">
         {CATS.slice(2).map((c) => (
-          <a
+          <Link
             key={c.id}
             href={c.href}
             className="cat-card cat-card--secondary"
@@ -185,7 +186,7 @@ export default function ShopByCategory() {
                 <span className="cat-cta">{c.cta} →</span>
               </div>
             </div>
-          </a>
+          </Link>
         ))}
       </div>
     </section>
