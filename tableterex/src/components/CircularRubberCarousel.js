@@ -10,7 +10,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Hurricane 8-80 Power",
       "brand": "NITTAKU",
       "price": "₹6,129 MRP",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg",
       "desc": "Engineered specifically for the 40+ poly ball. The high-elastic #80 sponge gives fast speed recovery while the sticky topsheet generates lethal arc rotation.",
       "summary": "Sticky high-elastic #80 sponge generating lethal arc rotation.",
       "profile": {
@@ -229,7 +229,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluestorm Z1",
       "brand": "DONIC",
       "price": "₹6,169 MRP",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/products/tt-don-151-donic-bluestorm-z1.jpg",
       "desc": "Noticeably thinner top sheet under high tension creates room for thicker sponge and unprecedented explosive power on contact.",
       "summary": "Explosive thin topsheet tensor for maximum velocity.",
       "profile": {
@@ -386,7 +386,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹2,275 MRP",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-don-183-donic-liga.jpg",
       "desc": "High-grip elastic surface engineered for spin development, steady rally control, and pinpoint placement.",
       "summary": "All-round high-grip rubber for fundamental precision and touch.",
       "profile": {
@@ -667,7 +667,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluestorm Z1",
       "brand": "DONIC",
       "price": "₹6,169 MRP",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/products/tt-don-151-donic-bluestorm-z1.jpg",
       "desc": "Thinner topsheet under high tension accommodates max+ sponge for blistering flat power.",
       "summary": "Noticeably explosive catapult on direct forward attacks.",
       "profile": {
@@ -729,7 +729,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Hurricane 8-80 Power",
       "brand": "NITTAKU",
       "price": "₹6,129 MRP",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg",
       "desc": "Tacky surface grips the 40+ ball with heavy arc rotation on loop-drives and decisive kills.",
       "summary": "Sticky offensive power with rapid rebound response.",
       "profile": {
@@ -793,7 +793,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹2,275 MRP",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-don-183-donic-liga.jpg",
       "desc": "High-grip classic surface allows clean baseline chops with controlled backspin rotation.",
       "summary": "Controlled inverted sheet for reliable baseline chopping.",
       "profile": {
@@ -950,7 +950,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹2,275 MRP",
-      "image": "/images/red-rubber.jpg",
+      "image": "/images/products/tt-don-183-donic-liga.jpg",
       "desc": "The classic all-round training rubber. Grippy topsheet provides consistent touch on every stroke.",
       "summary": "High-grip elastic surface giving great touch and spin development.",
       "profile": {

@@ -77,7 +77,7 @@ const BEST_SELLERS = [
     specs: { spin: 95, speed: 96, control: 68 },
     tags: ['THIN TOPSHEET', 'MAX SPONGE', 'DYNAMIC ATTACK'],
     accent: '#0090ff',
-    img: '/images/tibhar-rubber.jpg',
+    img: '/images/products/tt-don-151-donic-bluestorm-z1.jpg',
     desc: 'Noticeably thinner top sheet under high tension creates room for thicker sponge and unprecedented explosive power on contact.',
   },
   {
@@ -115,7 +115,7 @@ const BEST_SELLERS = [
     specs: { spin: 100, speed: 84, control: 84 },
     tags: ['HIGH-TACK TOPSHEET', '#80 HIGH-ELASTIC SPONGE', 'MADE FOR 40+ BALL'],
     accent: '#a55eea',
-    img: '/images/black-rubber.jpg',
+    img: '/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg',
     desc: 'Engineered specifically for the 40+ poly ball. The high-elastic #80 sponge gives fast speed recovery while the sticky topsheet generates lethal arc rotation.',
   },
 ];

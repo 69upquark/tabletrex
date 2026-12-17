@@ -44,7 +44,7 @@ const PRODUCTS = [
     category: 'BLADE',
     price: '₹5,089',
     priceNum: 5089,
-    image: '/images/donic-blade.jpg',
+    image: '/images/products/tt-don-197-donic-waldner-allplay.jpg',
     desc: 'ALL-ROUND CLASSIC WOOD.\nSUPREME TOUCH & DWELL.\nJAN-OVE WALDNER EDITION.',
     featured: true,
   },

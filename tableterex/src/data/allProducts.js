@@ -1586,7 +1586,7 @@ export const ALL_PRODUCTS = [
     "rating": 4,
     "reviews": 105,
     "specs": "The Nittaku Hurricane 8-80 combines the grippy, sticky top rubber of classic Chinese rubbers with an elastic, softer sponge - for dynamic, spin-oriented play with precise control.",
-    "image": "/images/black-rubber.jpg",
+    "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg",
     "desc": "The Nittaku Hurricane 8-80 combines the grippy, sticky top rubber of classic Chinese rubbers with an elastic, softer sponge - for dynamic, spin-oriented play with precise control.",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Japan"
@@ -1961,7 +1961,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 132,
     "specs": "· Medium Pored Sponge, Hardest & fastest version",
-    "image": "/images/red-rubber.jpg",
+    "image": "/images/products/tt-don-151-donic-bluestorm-z1.jpg",
     "desc": "Official Donic BLUESTORM Z1 engineered for high-level competitive play and precision table tennis performance.",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Germany"
@@ -2441,7 +2441,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 166,
     "specs": "· Newly Designed with a long lasting top · More Grip & spin",
-    "image": "/images/black-rubber.jpg",
+    "image": "/images/products/tt-don-183-donic-liga.jpg",
     "desc": "Official Donic Liga engineered for high-level competitive play and precision table tennis performance.",
     "material": "High-Tension Natural & Synthetic Rubber Composite",
     "origin": "Made in Germany"
@@ -2636,7 +2636,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 67,
     "specs": "· Great feel and Playability.",
-    "image": "/images/donic-blade.jpg",
+    "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
     "desc": "Official Donic Waldner Off 2016 engineered for high-level competitive play and precision table tennis performance.",
     "material": "Selected Natural Wood Plies with Carbon Composite Layers",
     "origin": "Made in Germany"
@@ -2651,7 +2651,7 @@ export const ALL_PRODUCTS = [
     "rating": 5,
     "reviews": 74,
     "specs": "· Legendry All round Blade. · Dark natural wood handle",
-    "image": "/images/donic-blade.jpg",
+    "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
     "desc": "Official Donic Waldner Allplay engineered for high-level competitive play and precision table tennis performance.",
     "material": "Selected Natural Wood Plies with Carbon Composite Layers",
     "origin": "Made in Germany"
@@ -3731,7 +3731,7 @@ export const ALL_PRODUCTS = [
     "rating": 4,
     "reviews": 205,
     "specs": "Pro Offensive Structure · Precision Balanced Ply",
-    "image": "/images/pro-blade.jpg",
+    "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.jpg",
     "desc": "Official Tibhar GRAVITY DYNEEMA CARBON (NEW) engineered for high-level competitive play and precision table tennis performance.",
     "material": "Selected Natural Wood Plies with Carbon Composite Layers",
     "origin": "Made in Germany"

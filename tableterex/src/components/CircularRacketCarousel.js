@@ -10,7 +10,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
       "price": "₹5,089 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
       "desc": "All-round classic wood blade with supreme touch and forgiving flex for learning fundamental stroke mechanics.",
       "summary": "Perfect first blade. Full wood, great tactile feel.",
       "profile": {
@@ -165,7 +165,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
       "price": "₹6,819 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
       "desc": "Progressive Swedish offensive blade with wide sweet spot helping beginners graduate to match-play.",
       "summary": "Sensory feedback Swedish blade for accelerating touch calibration.",
       "profile": {
@@ -229,7 +229,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
       "price": "₹6,819 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
       "desc": "Jan-Ove Waldner competition offensive frame balancing speed with surgical rally control.",
       "summary": "Balanced offensive wood with expanded sweet spot.",
       "profile": {
@@ -448,7 +448,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity Dyneema Carbon",
       "brand": "TIBHAR",
       "price": "₹9,750 MRP",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.jpg",
       "desc": "Dyneema composite carbon fibers providing massive sweet spot expansion and heavy loop catapult.",
       "summary": "High-tech Dyneema composite for modern power looping.",
       "profile": {
@@ -636,7 +636,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity Dyneema Carbon",
       "brand": "TIBHAR",
       "price": "₹9,750 MRP",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.jpg",
       "desc": "Dyneema fiber dampening combined with high-rebound carbon for lethal topspin trajectory.",
       "summary": "Catapult looping powerhouse with expanded hitting zone.",
       "profile": {
@@ -917,7 +917,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
       "price": "₹5,089 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
       "desc": "All-round Swedish touch allowing defensive players to push, chop, and counter-hit with precision.",
       "summary": "Versatile all-wood blade adaptable for close-table defense.",
       "profile": {
@@ -950,7 +950,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
       "price": "₹5,089 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
       "desc": "The global benchmark all-round frame. Combines Swedish craftsmanship with peerless ball placement.",
       "summary": "Legendary Jan-Ove Waldner touch for every rally situation.",
       "profile": {
@@ -1012,7 +1012,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
       "price": "₹6,819 MRP",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
       "desc": "Versatile offensive-allround wood frame built for all-zone play from close blocks to mid-court loops.",
       "summary": "Versatile attacker blade for every table zone.",
       "profile": {
