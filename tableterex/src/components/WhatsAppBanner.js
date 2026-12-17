@@ -1,5 +1,6 @@
 'use client';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+import LeadCaptureBox from '@/components/LeadCaptureBox';
 
 export default function WhatsAppBanner() {
   const waMsg = encodeURIComponent(
@@ -8,7 +9,11 @@ export default function WhatsAppBanner() {
   const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
 
   return (
-    <section className="wa-banner" id="whatsapp-cta">
+    <section
+      className="wa-banner"
+      id="whatsapp-cta"
+      style={{ flexWrap: 'wrap' }}
+    >
       <div className="wa-banner-text">
         <span className="wa-banner-label">— INSTANT SUPPORT</span>
         <h2 className="wa-banner-title text-display">
@@ -24,6 +29,20 @@ export default function WhatsAppBanner() {
       >
         CHAT NOW →
       </a>
+
+      <div
+        style={{
+          flexBasis: '100%',
+          width: '100%',
+          position: 'relative',
+          zIndex: 1,
+        }}
+      >
+        <LeadCaptureBox
+          variant="dark"
+          contextTitle="TableTrex Homepage Lead Inquiry"
+        />
+      </div>
     </section>
   );
 }

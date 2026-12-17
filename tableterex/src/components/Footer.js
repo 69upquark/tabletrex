@@ -15,6 +15,17 @@ const SOCIAL_LINKS = [
   { label: 'WHATSAPP', href: `https://wa.me/${WHATSAPP_PHONE}` },
   { label: 'YOUTUBE', href: 'https://youtube.com' },
 ];
+const COLLECTION_LINKS = [
+  { label: 'TT Rackets Best Price', href: '/collections/table-tennis-rackets-best-price-india' },
+  { label: 'Rackets Under ₹2,000', href: '/collections/table-tennis-rackets-under-2000-india' },
+  { label: 'Pro Rubbers India', href: '/collections/table-tennis-rubbers-india' },
+  { label: 'Carbon & Wood Blades', href: '/collections/table-tennis-blades-india' },
+  { label: '3-Star ITTF Balls', href: '/collections/table-tennis-balls-3-star-india' },
+  { label: 'Butterfly India', href: '/collections/butterfly-table-tennis-india' },
+  { label: 'Donic India', href: '/collections/donic-table-tennis-india' },
+  { label: 'Nittaku India', href: '/collections/nittaku-table-tennis-india' },
+  { label: 'Tibhar India', href: '/collections/tibhar-table-tennis-india' },
+];
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -118,6 +129,37 @@ export default function Footer() {
             </form>
           )}
         </div>
+      </div>
+
+      {/* SEO Category & Brand Collections Strip */}
+      <div
+        style={{
+          maxWidth: '1320px',
+          margin: '28px auto 0',
+          padding: '18px 24px 0',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '10px 18px',
+        }}
+      >
+        <span className="footer-col-title" style={{ marginBottom: 0 }}>[ COLLECTIONS ]</span>
+        {COLLECTION_LINKS.map((col) => (
+          <Link
+            key={col.href}
+            href={col.href}
+            style={{
+              fontSize: '0.72rem',
+              letterSpacing: '0.06em',
+              color: 'rgba(245,240,232,0.72)',
+              textDecoration: 'none',
+              textTransform: 'uppercase',
+            }}
+          >
+            {col.label}
+          </Link>
+        ))}
       </div>
 
       {/* Bottom */}

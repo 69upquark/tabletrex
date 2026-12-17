@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import TornDivider from '@/components/TornDivider';
+import LeadCaptureBox from '@/components/LeadCaptureBox';
 import { BLOG_POSTS, getBlogPostById } from '@/data/blogPosts';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import './blog-post.css';
@@ -213,6 +214,10 @@ export default function BlogPostClient({ postId }) {
               <Link href="/products" className="bp-gear-btn">
                 Browse Equipment Catalog →
               </Link>
+            </div>
+
+            <div style={{ marginTop: '32px' }}>
+              <LeadCaptureBox variant="light" contextTitle={post.title} />
             </div>
           </article>
 

@@ -1,5 +1,6 @@
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { BLOG_POSTS } from '@/data/blogPosts';
+import { SEO_COLLECTIONS } from '@/data/collections';
 import { SITE_URL } from '@/utils/seo';
 
 export const dynamic = 'force-static';
@@ -24,7 +25,7 @@ export default function sitemap() {
       url: `${SITE_URL}/blog`,
       lastModified,
       changeFrequency: 'weekly',
-      priority: 0.8,
+      priority: 0.85,
     },
     {
       url: `${SITE_URL}/about`,
@@ -33,6 +34,13 @@ export default function sitemap() {
       priority: 0.7,
     },
   ];
+
+  const collectionRoutes = SEO_COLLECTIONS.map((col) => ({
+    url: `${SITE_URL}/collections/${col.slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.9,
+  }));
 
   const productRoutes = ALL_PRODUCTS.map((product) => ({
     url: `${SITE_URL}/products/${product.id}`,
@@ -45,8 +53,13 @@ export default function sitemap() {
     url: `${SITE_URL}/blog/${post.id}`,
     lastModified,
     changeFrequency: 'monthly',
-    priority: 0.75,
+    priority: 0.8,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...blogRoutes];
+  return [
+    ...staticRoutes,
+    ...collectionRoutes,
+    ...productRoutes,
+    ...blogRoutes,
+  ];
 }
