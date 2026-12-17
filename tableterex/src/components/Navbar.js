@@ -1,6 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import GlobalSearch from '@/components/GlobalSearch';
 
 const CENTER_MENU_LINKS = [
   { label: 'HOME', href: '/' },
@@ -95,6 +96,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
 
         {/* Right side actions (e.g. cart badge/drawer trigger) + mobile burger */}
         <div className={`nav-right-actions ${menuHidden ? 'nav-actions-hidden' : ''}`}>
+          <GlobalSearch />
           {rightActions}
 
           {/* Mobile menu button (< 860px) */}
