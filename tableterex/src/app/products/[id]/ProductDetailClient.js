@@ -17,8 +17,12 @@ export default function ProductDetailClient({ productId }) {
   // Gallery perspectives
   const galleryImages = useMemo(() => {
     if (!product) return [];
+    const primary = [{ id: 'front', label: 'Primary View', src: product.image }];
+    if (product.brand?.toLowerCase() === 'butterfly') {
+      return primary;
+    }
     return [
-      { id: 'front', label: 'Primary View', src: product.image },
+      ...primary,
       { id: 'profile', label: 'Edge Profile', src: '/images/pro-blade.jpg' },
       { id: 'texture', label: 'Build Texture', src: '/images/tibhar-rubber.jpg' },
       { id: 'action', label: 'Tournament Action', src: '/images/hero-athlete.jpg' },
@@ -216,19 +220,21 @@ export default function ProductDetailClient({ productId }) {
             </div>
 
             {/* Thumbnail Selector Strip */}
-            <div className="pd-thumbnails-strip">
-              {galleryImages.map((img, idx) => (
-                <button
-                  key={img.id}
-                  type="button"
-                  className={`pd-thumbnail-item${idx === activeImgIndex ? ' active' : ''}`}
-                  onClick={() => setActiveImgIndex(idx)}
-                >
-                  <img src={img.src} alt={img.label} className="pd-thumb-img" />
-                  <span className="pd-thumb-label">{img.label}</span>
-                </button>
-              ))}
-            </div>
+            {galleryImages.length > 1 && (
+              <div className="pd-thumbnails-strip">
+                {galleryImages.map((img, idx) => (
+                  <button
+                    key={img.id}
+                    type="button"
+                    className={`pd-thumbnail-item${idx === activeImgIndex ? ' active' : ''}`}
+                    onClick={() => setActiveImgIndex(idx)}
+                  >
+                    <img src={img.src} alt={img.label} className="pd-thumb-img" />
+                    <span className="pd-thumb-label">{img.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* ── Right Column: Product Purchase Panel ── */}
