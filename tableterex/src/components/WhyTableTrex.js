@@ -158,7 +158,7 @@ export default function WhyTableTrex() {
             <div className="why-lineup-card">
               <div className="why-lineup-img-box">
                 <img
-                  src="/images/products/tt-but-039-butterfly-tenergy-05-05-fx.png"
+                  src="/images/products/tt-but-039-butterfly-tenergy-05.png"
                   alt="Butterfly Tenergy 05"
                   className="why-lineup-img"
                 />

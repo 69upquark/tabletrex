@@ -41,7 +41,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 05",
       "brand": "BUTTERFLY",
       "price": "₹10,600 MRP",
-      "image": "/images/products/tt-but-039-butterfly-tenergy-05-05-fx.png",
+      "image": "/images/products/tt-but-039-butterfly-tenergy-05.png",
       "desc": "Spring Sponge technology combined with high-tension rubber produces heavy rotation on looping drives and serve returns.",
       "summary": "The global benchmark for heavy rotation topspin loops.",
       "profile": {
@@ -198,7 +198,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 64",
       "brand": "BUTTERFLY",
       "price": "₹10,600 MRP",
-      "image": "/images/products/tt-but-040-butterfly-tenergy-64-64-fx.png",
+      "image": "/images/products/tt-but-040-butterfly-tenergy-64.png",
       "desc": "Code 64 pimples produce the fastest catapult and flat drive speed within the Tenergy series from mid-distance.",
       "summary": "Fastest catapult Tenergy sheet for aggressive drives.",
       "profile": {
@@ -574,7 +574,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 05",
       "brand": "BUTTERFLY",
       "price": "₹10,600 MRP",
-      "image": "/images/products/tt-but-039-butterfly-tenergy-05-05-fx.png",
+      "image": "/images/products/tt-but-039-butterfly-tenergy-05.png",
       "desc": "Spring Sponge technology powers high-impact loop drives with tremendous rotational energy.",
       "summary": "The world tournament standard attacking tensor rubber.",
       "profile": {
@@ -698,7 +698,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 64",
       "brand": "BUTTERFLY",
       "price": "₹10,600 MRP",
-      "image": "/images/products/tt-but-040-butterfly-tenergy-64-64-fx.png",
+      "image": "/images/products/tt-but-040-butterfly-tenergy-64.png",
       "desc": "Dynamic Spring Sponge creates blistering mid-distance velocity on forward counter attacks.",
       "summary": "Extreme catapult velocity from all attacking zones.",
       "profile": {

@@ -22,7 +22,7 @@ const PRODUCTS = [
     category: 'RUBBER',
     price: '₹10,600',
     priceNum: 10600,
-    image: '/images/products/tt-but-039-butterfly-tenergy-05-05-fx.png',
+    image: '/images/products/tt-but-039-butterfly-tenergy-05.png',
     desc: 'SPRING SPONGE TECHNOLOGY.\nMAXIMUM SPEED & ROTATION.\nTHE GLOBAL BENCHMARK.',
     featured: false,
   },

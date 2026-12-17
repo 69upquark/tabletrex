@@ -802,7 +802,7 @@ export default function ProductsPage() {
                   ? `${activeBrand} Collection`
                   : activeCategory
                   ? `${activeCategory} Collection`
-                  : 'All 343 Competition Equipment Items'}
+                  : `All ${ALL_PRODUCTS.length} Competition Equipment Items`}
               </h2>
               <p style={{ margin: '6px 0 0', fontSize: '0.82rem', color: 'rgba(17, 17, 16, 0.65)', fontFamily: 'var(--font-mono)' }}>
                 Showing {displayedProducts.length} of {filteredProducts.length} products
