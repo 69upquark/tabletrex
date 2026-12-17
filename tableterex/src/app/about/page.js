@@ -189,7 +189,7 @@ export default function AboutPage() {
                 READ PRO JOURNAL &amp; GUIDES
               </Link>
               <a
-                href="https://wa.me/919999899999?text=Hi%20TableTerex!%20I'd%20like%20guidance%20on%20choosing%20the%20best%20table%20tennis%20setup."
+                href="https://wa.me/917249821567?text=Hi%20TableTerex!%20I'd%20like%20guidance%20on%20choosing%20the%20best%20table%20tennis%20setup."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="about-btn-outline"

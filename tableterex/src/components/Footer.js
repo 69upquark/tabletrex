@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
@@ -11,7 +12,7 @@ const NAV_LINKS = [
 ];
 const SOCIAL_LINKS = [
   { label: 'INSTAGRAM', href: 'https://instagram.com' },
-  { label: 'WHATSAPP', href: 'https://wa.me/919999999999' },
+  { label: 'WHATSAPP', href: `https://wa.me/${WHATSAPP_PHONE}` },
   { label: 'YOUTUBE', href: 'https://youtube.com' },
 ];
 
@@ -67,7 +68,7 @@ export default function Footer() {
           <span className="footer-col-title">[ CONTACT ]</span>
           <ul className="footer-links">
             <li><a href="mailto:hello@tableterex.in">hello@tableterex.in</a></li>
-            <li><a href="https://wa.me/919999899999">+91 99998 99999</a></li>
+            <li><a href={`https://wa.me/${WHATSAPP_PHONE}`}>+91 72498 21567</a></li>
             <li><a href="#">Pune, Maharashtra</a></li>
           </ul>
         </div>

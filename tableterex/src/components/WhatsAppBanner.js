@@ -1,10 +1,11 @@
 'use client';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 
 export default function WhatsAppBanner() {
   const waMsg = encodeURIComponent(
     'Hi! I want to place an order. Please help me with product details and availability.'
   );
-  const waLink = `https://wa.me/919999999999?text=${waMsg}`;
+  const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${waMsg}`;
 
   return (
     <section className="wa-banner" id="whatsapp-cta">

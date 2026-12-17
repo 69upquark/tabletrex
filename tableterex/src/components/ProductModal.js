@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 
 export default function ProductModal({ product, onClose }) {
   const [qty, setQty] = useState(1);
@@ -23,7 +24,7 @@ export default function ProductModal({ product, onClose }) {
   const waMessage = encodeURIComponent(
     `Hi! I want to order:\n*${product.name}* by ${product.brand}\nQty: ${qty}\nPrice: ${product.price}\n\nPlease confirm availability.`
   );
-  const waLink = `https://wa.me/919999999999?text=${waMessage}`;
+  const waLink = `https://wa.me/${WHATSAPP_PHONE}?text=${waMessage}`;
 
   return (
     <>

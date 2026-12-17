@@ -1,6 +1,6 @@
 /* ─── Official WhatsApp Click-to-Chat Helper (100% Free wa.me API) ─── */
 
-export const WHATSAPP_PHONE = '919999899999'; // Testing phone number - replace with your official business number anytime
+export const WHATSAPP_PHONE = '917249821567';
 
 /**
  * Builds a direct WhatsApp click-to-chat URL with pre-filled inquiry / order text
