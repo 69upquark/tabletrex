@@ -99,7 +99,7 @@ const SECONDARY_TRUST = [
   },
 ];
 
-/* ─── 8 Equipment Category Cards (Matches 1st Reference Image Design) ─── */
+/* ─── 5 Equipment Category Cards ─── */
 const CATEGORIES = [
   {
     name: 'Rubbers',
@@ -130,32 +130,11 @@ const CATEGORIES = [
     img: '/images/categories/balls.png',
   },
   {
-    name: 'Tables',
-    titleBold: 'Arena 25mm',
-    titleLight: 'Tables',
-    theme: 'black',
-    img: '/images/categories/table.png',
-  },
-  {
     name: 'Care & Glue',
     titleBold: 'VOC-Free Glue',
     titleLight: '& Care',
-    theme: 'white',
-    img: '/images/categories/glue.png',
-  },
-  {
-    name: 'Footwear',
-    titleBold: 'Court Grip',
-    titleLight: 'Footwear',
     theme: 'black',
-    img: '/images/categories/shoes.png',
-  },
-  {
-    name: 'Cases & Robots',
-    titleBold: 'Digital Robots',
-    titleLight: '& Hard Cases',
-    theme: 'white',
-    img: '/images/categories/robot.png',
+    img: '/images/categories/glue.png',
   },
 ];
 
@@ -233,24 +212,6 @@ const PROMO_DATA = {
       target: 'Ready Bats',
     },
   },
-  Tables: {
-    card1: {
-      tag: '25MM ARENA TOURNAMENT TABLES',
-      title: 'Donic Waldner 909 Arena',
-      desc: '25mm tournament top, 100mm industrial heavy-duty wheels, reinforced 20x50mm steel apron.',
-      cta: 'VIEW 25MM ARENA →',
-      bg: 'https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?w=1000&q=80',
-      target: 'Tables',
-    },
-    card2: {
-      tag: 'CLUB & RECREATION TABLES',
-      title: 'Donic Team 707 & Champ Series',
-      desc: '19mm and 18mm competition tables with compact safety-lock rollaway chassis.',
-      cta: 'VIEW CLUB TABLES →',
-      bg: 'https://images.unsplash.com/photo-1534158914592-062992fbe900?w=1000&q=80',
-      target: 'Tables',
-    },
-  },
   'Plastic Balls': {
     card1: {
       tag: 'ITTF APPROVED 3-STAR BALLS',
@@ -285,42 +246,6 @@ const PROMO_DATA = {
       cta: 'VIEW ACCESSORIES →',
       bg: '/images/black-rubber.jpg',
       target: 'Care & Glue',
-    },
-  },
-  Footwear: {
-    card1: {
-      tag: 'BUTTERFLY LEZOLINE RIFONES',
-      title: 'Flagship Tournament Footwear',
-      desc: 'Engineered for lightning-fast lateral footwork with torsion-resistant B-Armor technology.',
-      cta: 'VIEW LEZOLINE →',
-      bg: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1000&q=80',
-      target: 'Footwear',
-    },
-    card2: {
-      tag: 'LIGHTWEIGHT COURT TRACTION',
-      title: 'Lezoline Vilight & Unizes',
-      desc: 'Featherlight breathable mesh construction with non-marking high-friction rubber soles.',
-      cta: 'VIEW ALL FOOTWEAR →',
-      bg: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=1000&q=80',
-      target: 'Footwear',
-    },
-  },
-  'Cases & Robots': {
-    card1: {
-      tag: 'ROBOTIC TRAINING SYSTEMS',
-      title: 'Butterfly Amicus Prime Robot',
-      desc: 'Made in Germany. Programmable frequency, spin, and trajectory via wireless tablet app.',
-      cta: 'VIEW AMICUS ROBOT →',
-      bg: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1000&q=80',
-      target: 'Cases & Robots',
-    },
-    card2: {
-      tag: 'TOURNAMENT BAT CASES & BAGS',
-      title: 'Donic Full Aluminum Bat Cases',
-      desc: 'Reinforced metal corners, shock-absorbing high-density foam, and moisture seal.',
-      cta: 'VIEW BAT CASES →',
-      bg: 'https://images.unsplash.com/photo-1544816155-12df9643f363?w=1000&q=80',
-      target: 'Cases & Robots',
     },
   },
 };
@@ -385,9 +310,8 @@ const BRAND_SUBGROUPS = {
     { label: 'RDJ & Addoy Bats', keywords: ['rdj', 'addoy', 'wakaba', 'stayer', 'logo racket', 'outdoor racket'] },
     { label: 'Sriver & Flextra', keywords: ['sriver', 'flextra', 'tackiness', 'tackness', 'fient', 'super anti'] },
     { label: 'Rozena & Glayzer', keywords: ['rozena', 'glayzer', 'bryce', 'impartial', 'bugler', 'challenger', 'zyre'] },
-    { label: 'Lezoline Footwear', keywords: ['lezoline', 'sneaker', 'shoe'] },
     { label: 'Pro Carbon Blades', keywords: ['outerforce', 'outerfforce', 'sardius', 'hadraw', 'diode', 'divode', 'ovtcharov', 'tiago apolonia', 'zhang jike', 'lin yun-ju', 'revolida', 'freitas'] },
-    { label: 'Apparel & Care Gear', keywords: ['ball', 'chack', 'cleaner', 'protector', 'case', 'sheet', 'bag', 'robot', 'shirt', 'short', 'suit', 'cure water', 'glue free'] },
+    { label: 'Balls & Care Gear', keywords: ['ball', 'chack', 'cleaner', 'protector', 'sheet', 'cure water', 'glue free'] },
   ],
   Nittaku: [
     { label: 'Acoustic Series', keywords: ['acoustic'] },
@@ -411,8 +335,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Coppa & Desto', keywords: ['coppa', 'desto', 'spike', 'piranja', 'sonex', 'vario', 'liga', 'twingo'] },
     { label: 'Original Carbon Blades', keywords: ['zhang jike', 'original', 'balsa', 'testra', 'anders lind', 'defplay', 'whiper'] },
     { label: 'Legend & Sensation Bats', keywords: ['legend', 'top team', 'sensation', 'young champ'] },
-    { label: 'Tables (909 / Team / Champ)', keywords: ['table', '909', '707', '505', '303', '202', '101'] },
-    { label: 'Balls, Cleaners & Care', keywords: ['schildkrot', '40+', 'elite', 'clean', 'formula', 'tape', 'case'] },
+    { label: 'Balls, Cleaners & Care', keywords: ['schildkrot', '40+', 'elite', 'clean', 'formula', 'tape'] },
   ],
   Tibhar: [
     { label: 'Hybrid Series', keywords: ['hybrid'] },
@@ -423,9 +346,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Quantum & Aurus', keywords: ['quantum', 'aurus', 'genius'] },
     { label: 'Gravity & Carbon Blades', keywords: ['gravity', 'carbon shot', 'velociti', 'kratos', 'cca', 'krypto', 'libra', 'champ', 'game'] },
     { label: 'Ready Match Bats', keywords: ['samsonov powergrip', 'xxx'] },
-    { label: 'Apparel & Footwear', keywords: ['socks', 'shirt', 'short', 'tracksuit', 't-shirt', 'towel'] },
-    { label: 'Covers & Bat Cases', keywords: ['cover', 'bat case', 'backpack', 'bag', 'box'] },
-    { label: 'Balls & Table Tennis Care', keywords: ['pack of', 'clean', 'glue', 'cleaner', 'tape', 'spin', 'blade', 'ball', 'net', 'surrounds', 'rolling pin'] },
+    { label: 'Balls & Table Tennis Care', keywords: ['pack of', 'clean', 'glue', 'cleaner', 'tape', 'spin', 'blade', 'ball', 'rolling pin'] },
   ],
   Looop: [
     { label: '3-Star H40+ Balls', keywords: ['3 star', '3-star'] },
