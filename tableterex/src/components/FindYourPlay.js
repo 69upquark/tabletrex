@@ -4,7 +4,7 @@ import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { getProductHref, getProductIdByName } from '@/utils/productLinks';
 import { getProductById } from '@/data/combos';
-import { getRubberThicknessOptions, getRubberColorOptions } from '@/utils/productOptions';
+import { getRubberColorOptions } from '@/utils/productOptions';
 import { formatINR } from '@/utils/pricing';
 import {
   addProductToCart,
@@ -178,20 +178,17 @@ export default function FindYourPlay() {
     }
 
     if (rubberProduct) {
-      const thicknessOpts = getRubberThicknessOptions(rubberProduct);
       const colorOpts = getRubberColorOptions(rubberProduct);
-      const fhThickness = thicknessOpts[thicknessOpts.length - 1] || '2.0mm';
       const fhColor = colorOpts[0] || 'Black';
 
       itemsToAdd.push({
         ...rubberProduct,
         qty: 1,
-        variantKey: `${rubberProduct.id}::FH::${fhColor}::${fhThickness}`,
-        variantLabel: `Forehand · ${fhColor} · ${fhThickness}`,
+        variantKey: `${rubberProduct.id}::FH::${fhColor}`,
+        variantLabel: `Forehand · ${fhColor}`,
         selectedOptions: {
           Side: 'Forehand (FH)',
           Color: fhColor,
-          Thickness: fhThickness,
         },
       });
     }

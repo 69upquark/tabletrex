@@ -14,7 +14,6 @@ import {
 } from '@/utils/storeStorage';
 import { getWhatsAppProductUrl } from '@/utils/whatsapp';
 import {
-  getRubberThicknessOptions,
   getRubberColorOptions,
   getBladeGripOptions,
 } from '@/utils/productOptions';
@@ -153,11 +152,9 @@ export default function ProductDetailClient({ productId }) {
   const [activeImgIndex, setActiveImgIndex] = useState(0);
 
   // Configuration options
-  const thicknessOptions = useMemo(() => getRubberThicknessOptions(product), [product]);
   const colorOptions = useMemo(() => getRubberColorOptions(product), [product]);
   const gripOptions = useMemo(() => getBladeGripOptions(product), [product]);
 
-  const [selectedThickness, setSelectedThickness] = useState(thicknessOptions[0] || '');
   const [selectedColor, setSelectedColor] = useState(colorOptions[0] || '');
   const [selectedGrip, setSelectedGrip] = useState(gripOptions[0] || '');
 
@@ -235,11 +232,10 @@ export default function ProductDetailClient({ productId }) {
   // Build configured options object for the active PDP item
   const currentSelectedOptions = useMemo(() => {
     const opts = {};
-    if (selectedThickness) opts.thickness = selectedThickness;
     if (selectedColor) opts.color = selectedColor;
     if (selectedGrip) opts.grip = selectedGrip;
     return opts;
-  }, [selectedThickness, selectedColor, selectedGrip]);
+  }, [selectedColor, selectedGrip]);
 
   const openBagDrawer = useCallback((tab = 'bag') => {
     setDrawerTab(tab);
@@ -295,8 +291,6 @@ export default function ProductDetailClient({ productId }) {
   const handleAddFullBladeSetup = () => {
     if (!product || bladeBundleRubbers.length < 2) return;
     const [fhRubber, bhRubber] = bladeBundleRubbers;
-    const fhThickness = getRubberThicknessOptions(fhRubber)[0] || '2.0mm';
-    const bhThickness = getRubberThicknessOptions(bhRubber)[0] || '2.0mm';
 
     const itemsToInsert = [
       {
@@ -306,12 +300,12 @@ export default function ProductDetailClient({ productId }) {
       },
       {
         product: fhRubber,
-        options: { color: 'Red', thickness: fhThickness },
+        options: { color: 'Red' },
         qty: 1,
       },
       {
         product: bhRubber,
-        options: { color: 'Black', thickness: bhThickness },
+        options: { color: 'Black' },
         qty: 1,
       },
     ];
@@ -338,11 +332,10 @@ export default function ProductDetailClient({ productId }) {
   const currentWhatsAppUrl = useMemo(() => {
     if (!product) return '#';
     const displayOptions = {};
-    if (selectedThickness) displayOptions['Sponge Thickness'] = selectedThickness;
     if (selectedColor) displayOptions['Rubber Color'] = selectedColor;
     if (selectedGrip) displayOptions['Handle Grip'] = selectedGrip;
     return getWhatsAppProductUrl(product, displayOptions, qty);
-  }, [product, selectedThickness, selectedColor, selectedGrip, qty]);
+  }, [product, selectedColor, selectedGrip, qty]);
 
   const handleOpenReviews = () => {
     setActiveTab('reviews');
@@ -595,30 +588,6 @@ export default function ProductDetailClient({ productId }) {
                     </button>
                   ))}
                 </div>
-              </div>
-            )}
-
-            {/* Sponge Thickness for Rubbers */}
-            {thicknessOptions.length > 0 && (
-              <div className="pd-option-block">
-                <div className="pd-option-label">
-                  <span>Sponge Thickness</span>
-                  <span className="pd-option-chosen">{selectedThickness}</span>
-                </div>
-                {thicknessOptions.length > 1 && (
-                  <div className="pd-pills-row">
-                    {thicknessOptions.map((th) => (
-                      <button
-                        key={th}
-                        type="button"
-                        className={`pd-pill-btn${selectedThickness === th ? ' active' : ''}`}
-                        onClick={() => setSelectedThickness(th)}
-                      >
-                        {th}
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             )}
 
@@ -1114,7 +1083,6 @@ export default function ProductDetailClient({ productId }) {
               {bladeBundleRubbers.slice(0, 2).map((rub, index) => {
                 const sideLabel = index === 0 ? '2. Forehand (Red)' : '3. Backhand (Black)';
                 const rubColor = index === 0 ? 'Red' : 'Black';
-                const rubThickness = getRubberThicknessOptions(rub)[0] || '2.0mm';
                 return (
                   <div className="pd-bundle-item" key={rub.id}>
                     <div className="pd-bundle-thumb">
@@ -1126,7 +1094,7 @@ export default function ProductDetailClient({ productId }) {
                         {rub.name}
                       </Link>
                       <div className="pd-bundle-item-meta">
-                        <span>{rubColor} · {rubThickness}</span>
+                        <span>{rubColor}</span>
                         <strong>{rub.price}</strong>
                       </div>
                     </div>
@@ -1196,7 +1164,7 @@ export default function ProductDetailClient({ productId }) {
                   <div className="pd-bundle-slot">Opposite Side ({rubberOppositeSetup.altColor})</div>
                   <span className="pd-bundle-item-name">{product.name}</span>
                   <div className="pd-bundle-item-meta">
-                    <span>{rubberOppositeSetup.altColor} · {selectedThickness || '2.0mm'}</span>
+                    <span>{rubberOppositeSetup.altColor}</span>
                     <strong>{product.price}</strong>
                   </div>
                   <button
@@ -1205,7 +1173,6 @@ export default function ProductDetailClient({ productId }) {
                     onClick={(e) =>
                       addItemToCart(product, e, true, {
                         color: rubberOppositeSetup.altColor,
-                        ...(selectedThickness ? { thickness: selectedThickness } : {}),
                       })
                     }
                   >

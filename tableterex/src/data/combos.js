@@ -477,12 +477,11 @@ export function buildCartItemsFromSetup({
     items.push({
       ...fhRubber,
       qty: 1,
-      variantKey: `${fhRubber.id}::FH::${fhColor}::${fhThickness}`,
-      variantLabel: `Forehand · ${fhColor} · ${fhThickness}`,
+      variantKey: `${fhRubber.id}::FH::${fhColor}`,
+      variantLabel: `Forehand · ${fhColor}`,
       selectedOptions: {
         Side: 'Forehand (FH)',
         Color: fhColor,
-        Thickness: fhThickness,
       },
     });
   }
@@ -491,12 +490,11 @@ export function buildCartItemsFromSetup({
     items.push({
       ...bhRubber,
       qty: 1,
-      variantKey: `${bhRubber.id}::BH::${bhColor}::${bhThickness}`,
-      variantLabel: `Backhand · ${bhColor} · ${bhThickness}`,
+      variantKey: `${bhRubber.id}::BH::${bhColor}`,
+      variantLabel: `Backhand · ${bhColor}`,
       selectedOptions: {
         Side: 'Backhand (BH)',
         Color: bhColor,
-        Thickness: bhThickness,
       },
     });
   }
@@ -560,9 +558,9 @@ I built a custom 3-piece racket setup on TableTrex Builder and would like to ord
 🪵 *Blade:* ${blade?.name || 'Custom Blade'} (${formatINR(blade?.numericPrice)})
    • Handle Grip: ${grip}
 🔴 *Forehand Rubber:* ${fhRubber?.name || 'Custom FH'} (${formatINR(fhRubber?.numericPrice)})
-   • Color & Sponge: ${fhColor} · ${fhThickness}
+   • Color: ${fhColor}
 ⚫ *Backhand Rubber:* ${bhRubber?.name || 'Custom BH'} (${formatINR(bhRubber?.numericPrice)})
-   • Color & Sponge: ${bhColor} · ${bhThickness}${addonLines}
+   • Color: ${bhColor}${addonLines}
 
 -----------------------------------
 💰 *Combined Price:* ${formatINR(totalPrice)} (MRP ${formatINR(totalMrp)} · Save ${formatINR(savings)})

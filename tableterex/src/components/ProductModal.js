@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { usePersistentCart } from '@/utils/storeStorage';
 import { getProductHref, getProductIdByName } from '@/utils/productLinks';
-import { getRubberThicknessOptions, getRubberColorOptions } from '@/utils/productOptions';
+import { getRubberColorOptions } from '@/utils/productOptions';
 import { getWhatsAppProductUrl } from '@/utils/whatsapp';
 
 function resolveMatchedProduct(product) {
@@ -54,20 +54,12 @@ function ProductModalContent({ product, onClose }) {
     matchedProduct?.category === 'Rubbers' ||
     String(matchedProduct?.category || '').toLowerCase().includes('rubber');
 
-  const thicknessOptions = useMemo(
-    () => (isRubber ? getRubberThicknessOptions(matchedProduct) : []),
-    [isRubber, matchedProduct]
-  );
-
   const colorOptions = useMemo(
     () => (isRubber ? getRubberColorOptions(matchedProduct) : []),
     [isRubber, matchedProduct]
   );
 
   const [qty, setQty] = useState(1);
-  const [selectedThickness, setSelectedThickness] = useState(
-    () => thicknessOptions[0] || ''
-  );
   const [selectedColor, setSelectedColor] = useState(() => colorOptions[0] || '');
   const [added, setAdded] = useState(false);
 
@@ -93,10 +85,9 @@ function ProductModalContent({ product, onClose }) {
 
   const selectedOptions = useMemo(() => {
     const opts = {};
-    if (isRubber && selectedThickness) opts['Sponge Thickness'] = selectedThickness;
     if (isRubber && selectedColor) opts['Rubber Color'] = selectedColor;
     return opts;
-  }, [isRubber, selectedThickness, selectedColor]);
+  }, [isRubber, selectedColor]);
 
   if (!matchedProduct) return null;
 
@@ -237,97 +228,50 @@ function ProductModalContent({ product, onClose }) {
 
             <p className="modal-desc">{matchedProduct.desc}</p>
 
-            {/* Rubber Options (Color & Sponge Thickness) */}
-            {isRubber && (colorOptions.length > 0 || thicknessOptions.length > 0) && (
+            {/* Rubber Options (Color) */}
+            {isRubber && colorOptions.length > 0 && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', marginTop: '2px' }}>
-                {colorOptions.length > 0 && (
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.62rem',
-                        letterSpacing: '0.14em',
-                        textTransform: 'uppercase',
-                        color: 'var(--gray)',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      Rubber Color: <strong style={{ color: 'var(--black)' }}>{selectedColor}</strong>
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                      {colorOptions.map((color) => {
-                        const active = selectedColor === color;
-                        return (
-                          <button
-                            key={color}
-                            type="button"
-                            onClick={() => setSelectedColor(color)}
-                            style={{
-                              fontFamily: 'var(--font-mono)',
-                              fontSize: '0.66rem',
-                              letterSpacing: '0.08em',
-                              textTransform: 'uppercase',
-                              padding: '6px 12px',
-                              border: active
-                                ? '1.5px solid var(--orange)'
-                                : '1px solid rgba(0, 0, 0, 0.18)',
-                              background: active ? 'var(--black)' : 'transparent',
-                              color: active ? 'var(--cream)' : 'var(--black)',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {color}
-                          </button>
-                        );
-                      })}
-                    </div>
+                <div>
+                  <div
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.62rem',
+                      letterSpacing: '0.14em',
+                      textTransform: 'uppercase',
+                      color: 'var(--gray)',
+                      marginBottom: '6px',
+                    }}
+                  >
+                    Rubber Color: <strong style={{ color: 'var(--black)' }}>{selectedColor}</strong>
                   </div>
-                )}
-
-                {thicknessOptions.length > 0 && (
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: '0.62rem',
-                        letterSpacing: '0.14em',
-                        textTransform: 'uppercase',
-                        color: 'var(--gray)',
-                        marginBottom: '6px',
-                      }}
-                    >
-                      Sponge Thickness:{' '}
-                      <strong style={{ color: 'var(--black)' }}>{selectedThickness}</strong>
-                    </div>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-                      {thicknessOptions.map((thickness) => {
-                        const active = selectedThickness === thickness;
-                        return (
-                          <button
-                            key={thickness}
-                            type="button"
-                            onClick={() => setSelectedThickness(thickness)}
-                            style={{
-                              fontFamily: 'var(--font-mono)',
-                              fontSize: '0.66rem',
-                              letterSpacing: '0.08em',
-                              textTransform: 'uppercase',
-                              padding: '6px 12px',
-                              border: active
-                                ? '1.5px solid var(--orange)'
-                                : '1px solid rgba(0, 0, 0, 0.18)',
-                              background: active ? 'var(--black)' : 'transparent',
-                              color: active ? 'var(--cream)' : 'var(--black)',
-                              cursor: 'pointer',
-                            }}
-                          >
-                            {thickness}
-                          </button>
-                        );
-                      })}
-                    </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                    {colorOptions.map((color) => {
+                      const active = selectedColor === color;
+                      return (
+                        <button
+                          key={color}
+                          type="button"
+                          onClick={() => setSelectedColor(color)}
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.66rem',
+                            letterSpacing: '0.08em',
+                            textTransform: 'uppercase',
+                            padding: '6px 12px',
+                            border: active
+                              ? '1.5px solid var(--orange)'
+                              : '1px solid rgba(0, 0, 0, 0.18)',
+                            background: active ? 'var(--black)' : 'transparent',
+                            color: active ? 'var(--cream)' : 'var(--black)',
+                            cursor: 'pointer',
+                          }}
+                        >
+                          {color}
+                        </button>
+                      );
+                    })}
                   </div>
-                )}
+                </div>
               </div>
             )}
 

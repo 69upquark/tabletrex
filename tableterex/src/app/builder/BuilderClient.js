@@ -20,7 +20,6 @@ import {
   getBuilderWhatsAppUrl,
 } from '@/data/combos';
 import {
-  getRubberThicknessOptions,
   getRubberColorOptions,
   getBladeGripOptions,
 } from '@/utils/productOptions';
@@ -52,12 +51,6 @@ const QUIZ_STYLES = [
   { id: 'fast-attack', label: 'Fast Carbon Attack', sub: 'Explosive third-ball kills & flat drives' },
   { id: 'all-round', label: 'All-Round Control', sub: 'Balanced placement, blocking & rally touch' },
   { id: 'defensive-pips', label: 'Defensive / Long Pips', sub: 'Chopping control, reversal & spin variation' },
-];
-
-const QUIZ_THICKNESSES = [
-  { id: '1.9mm', label: '1.9mm', sub: 'Extra dwell time & placement control' },
-  { id: '2.1mm', label: '2.1mm', sub: 'Balanced tournament speed & spin arc' },
-  { id: 'Max', label: 'Max', sub: 'Maximum catapult & sponge depth' },
 ];
 
 function normalizeGripParam(raw) {
@@ -95,8 +88,6 @@ function resolveInitialConfig(searchParams) {
   const bParam = searchParams?.get('b');
   const fhParam = searchParams?.get('fh');
   const bhParam = searchParams?.get('bh');
-  const fhtParam = searchParams?.get('fht');
-  const bhtParam = searchParams?.get('bht');
   const fhcParam = searchParams?.get('fhc');
   const bhcParam = searchParams?.get('bhc');
   const gripParam = searchParams?.get('grip');
@@ -113,8 +104,6 @@ function resolveInitialConfig(searchParams) {
       fhRubber: presetCombo.fhObj,
       bhRubber: presetCombo.bhObj,
       grip: gripParam ? normalizeGripParam(gripParam) : presetCombo.grip,
-      fhThickness: fhtParam || presetCombo.fhThickness,
-      bhThickness: bhtParam || presetCombo.bhThickness,
       fhColor: fhcParam || presetCombo.fhColor,
       bhColor: bhcParam || presetCombo.bhColor,
       activePresetName: presetCombo.name,
@@ -128,16 +117,6 @@ function resolveInitialConfig(searchParams) {
     const bhRubber = getProductById(bhParam) || getProductById(fhParam) || defaultCombo.bhObj;
     const gripOptions = getGripOptionsForBlade(blade);
     const grip = resolveOption(gripOptions, normalizeGripParam(gripParam), 'FL (Flared)');
-    const fhThickness = resolveOption(
-      getRubberThicknessOptions(fhRubber),
-      fhtParam,
-      '2.1mm'
-    );
-    const bhThickness = resolveOption(
-      getRubberThicknessOptions(bhRubber),
-      bhtParam || fhtParam,
-      '2.0mm'
-    );
     const fhColor = resolveOption(getRubberColorOptions(fhRubber), fhcParam || 'Black', 'Black');
     const bhColor = resolveOption(getRubberColorOptions(bhRubber), bhcParam || 'Red', 'Red');
 
@@ -147,8 +126,6 @@ function resolveInitialConfig(searchParams) {
       fhRubber,
       bhRubber,
       grip,
-      fhThickness,
-      bhThickness,
       fhColor,
       bhColor,
       activePresetName: 'Shared Custom Setup',
@@ -161,8 +138,6 @@ function resolveInitialConfig(searchParams) {
     fhRubber: defaultCombo.fhObj,
     bhRubber: defaultCombo.bhObj,
     grip: defaultCombo.grip,
-    fhThickness: defaultCombo.fhThickness,
-    bhThickness: defaultCombo.bhThickness,
     fhColor: defaultCombo.fhColor,
     bhColor: defaultCombo.bhColor,
     activePresetName: null,
@@ -192,15 +167,12 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
   const [quizLevel, setQuizLevel] = useState('intermediate');
   const [quizStyle, setQuizStyle] = useState('spin-loop');
   const [quizGrip, setQuizGrip] = useState('FL (Flared)');
-  const [quizThickness, setQuizThickness] = useState('2.1mm');
 
   // Mode B — Manual Customizer state
   const [selectedBlade, setSelectedBlade] = useState(initialConfig.blade || blades[0]);
   const [selectedFh, setSelectedFh] = useState(initialConfig.fhRubber || rubbers[0]);
   const [selectedBh, setSelectedBh] = useState(initialConfig.bhRubber || rubbers[0]);
   const [grip, setGrip] = useState(initialConfig.grip || 'FL (Flared)');
-  const [fhThickness, setFhThickness] = useState(initialConfig.fhThickness || '2.1mm');
-  const [bhThickness, setBhThickness] = useState(initialConfig.bhThickness || '2.0mm');
   const [fhColor, setFhColor] = useState(initialConfig.fhColor || 'Black');
   const [bhColor, setBhColor] = useState(initialConfig.bhColor || 'Red');
 
@@ -268,9 +240,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         level: quizLevel,
         style: quizStyle,
         grip: quizGrip,
-        thickness: quizThickness,
       }),
-    [quizBudget, quizLevel, quizStyle, quizGrip, quizThickness]
+    [quizBudget, quizLevel, quizStyle, quizGrip]
   );
 
   const selectedAddons = useMemo(
@@ -287,8 +258,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
             fhRubber: quizRecommendation.fhRubber,
             bhRubber: quizRecommendation.bhRubber,
             grip: quizRecommendation.grip,
-            fhThickness: quizRecommendation.fhThickness,
-            bhThickness: quizRecommendation.bhThickness,
             fhColor: quizRecommendation.fhColor,
             bhColor: quizRecommendation.bhColor,
             reason: quizRecommendation.reason,
@@ -299,12 +268,10 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
             fhRubber: selectedFh,
             bhRubber: selectedBh,
             grip,
-            fhThickness,
-            bhThickness,
             fhColor,
             bhColor,
             reason: presetBadge
-              ? `Loaded from ${presetBadge} — tweak any layer, sponge thickness, or add-on below.`
+              ? `Loaded from ${presetBadge} — tweak any layer, rubber color, or add-on below.`
               : 'Custom 3-piece tournament configuration assembled with VOC-free latex glue and flush contour trim.',
             stats: estimateSetupStats({
               blade: selectedBlade,
@@ -350,8 +317,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     selectedFh,
     selectedBh,
     grip,
-    fhThickness,
-    bhThickness,
     fhColor,
     bhColor,
     presetBadge,
@@ -370,18 +335,14 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
   const handleSelectFh = (rubber) => {
     setSelectedFh(rubber);
     setPresetBadge(null);
-    const thicknesses = getRubberThicknessOptions(rubber);
     const colors = getRubberColorOptions(rubber);
-    setFhThickness((prev) => resolveOption(thicknesses, prev, thicknesses[0] || '2.1mm'));
     setFhColor((prev) => resolveOption(colors, prev, colors[0] || 'Black'));
   };
 
   const handleSelectBh = (rubber) => {
     setSelectedBh(rubber);
     setPresetBadge(null);
-    const thicknesses = getRubberThicknessOptions(rubber);
     const colors = getRubberColorOptions(rubber);
-    setBhThickness((prev) => resolveOption(thicknesses, prev, thicknesses[0] || '2.0mm'));
     setBhColor((prev) => resolveOption(colors, prev, colors[0] || 'Red'));
   };
 
@@ -391,8 +352,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     setSelectedFh(combo.fhObj);
     setSelectedBh(combo.bhObj);
     setGrip(combo.grip);
-    setFhThickness(combo.fhThickness);
-    setBhThickness(combo.bhThickness);
     setFhColor(combo.fhColor);
     setBhColor(combo.bhColor);
     setPresetBadge(combo.name);
@@ -404,8 +363,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     setSelectedFh(quizRecommendation.fhRubber);
     setSelectedBh(quizRecommendation.bhRubber);
     setGrip(quizRecommendation.grip);
-    setFhThickness(quizRecommendation.fhThickness);
-    setBhThickness(quizRecommendation.bhThickness);
     setFhColor(quizRecommendation.fhColor);
     setBhColor(quizRecommendation.bhColor);
     setPresetBadge('Quiz Match');
@@ -423,8 +380,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     if (activeSetup.blade?.id) params.set('b', activeSetup.blade.id);
     if (activeSetup.fhRubber?.id) params.set('fh', activeSetup.fhRubber.id);
     if (activeSetup.bhRubber?.id) params.set('bh', activeSetup.bhRubber.id);
-    if (activeSetup.fhThickness) params.set('fht', activeSetup.fhThickness);
-    if (activeSetup.bhThickness) params.set('bht', activeSetup.bhThickness);
     if (activeSetup.fhColor) params.set('fhc', activeSetup.fhColor);
     if (activeSetup.bhColor) params.set('bhc', activeSetup.bhColor);
     if (activeSetup.grip) params.set('grip', shortGripCode(activeSetup.grip));
@@ -471,9 +426,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
       bhRubber: activeSetup.bhRubber,
       grip: activeSetup.grip,
       fhColor: activeSetup.fhColor,
-      fhThickness: activeSetup.fhThickness,
+      fhThickness: '',
       bhColor: activeSetup.bhColor,
-      bhThickness: activeSetup.bhThickness,
+      bhThickness: '',
       addons: activeSetup.addons,
       assemblyLabel: 'Free VOC-Free Assembly + Edge Tape',
     });
@@ -506,9 +461,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     bhRubber: activeSetup.bhRubber,
     grip: activeSetup.grip,
     fhColor: activeSetup.fhColor,
-    fhThickness: activeSetup.fhThickness,
+    fhThickness: '',
     bhColor: activeSetup.bhColor,
-    bhThickness: activeSetup.bhThickness,
+    bhThickness: '',
     addons: activeSetup.addons,
     totalPrice: activeSetup.totalPrice,
     totalMrp: activeSetup.totalMrp,
@@ -526,9 +481,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
   const bladeGripChoices = getGripOptionsForBlade(selectedBlade);
   const fhColorChoices = getRubberColorOptions(selectedFh);
-  const fhThicknessChoices = getRubberThicknessOptions(selectedFh);
   const bhColorChoices = getRubberColorOptions(selectedBh);
-  const bhThicknessChoices = getRubberThicknessOptions(selectedBh);
   const sameSideColors =
     activeSetup.fhColor &&
     activeSetup.bhColor &&
@@ -549,7 +502,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
               </h1>
               <p className="tt-builder-subtitle">
                 Take our 4-step playing style quiz or hand-pick any ITTF-approved blade,
-                forehand rubber, backhand rubber, sponge thickness &amp; handle grip. Every
+                forehand rubber, backhand rubber, sheet color &amp; handle grip. Every
                 3-piece setup ships free across India with complimentary VOC-free workshop gluing.
               </p>
             </div>
@@ -721,10 +674,10 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   </div>
                 )}
 
-                {/* Step 4: Grip & Sponge */}
+                {/* Step 4: Grip */}
                 {quizStep === 4 && (
                   <div className="tt-quiz-stage">
-                    <h3 className="tt-quiz-question">4. Choose your handle grip &amp; preferred sponge thickness</h3>
+                    <h3 className="tt-quiz-question">4. Choose your handle grip</h3>
 
                     <div className="tt-quiz-subblock">
                       <span className="tt-subblock-label">HANDLE GRIP SHAPE</span>
@@ -738,23 +691,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                           >
                             <span className="tt-quiz-card-title">{g.id}</span>
                             <span className="tt-quiz-card-sub">{g.short} Handle</span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="tt-quiz-subblock">
-                      <span className="tt-subblock-label">SPONGE THICKNESS</span>
-                      <div className="tt-quiz-options tt-quiz-options--3">
-                        {QUIZ_THICKNESSES.map((t) => (
-                          <button
-                            key={t.id}
-                            type="button"
-                            onClick={() => setQuizThickness(t.id)}
-                            className={`tt-quiz-card${quizThickness === t.id ? ' active' : ''}`}
-                          >
-                            <span className="tt-quiz-card-title">{t.label}</span>
-                            <span className="tt-quiz-card-sub">{t.sub}</span>
                           </button>
                         ))}
                       </div>
@@ -979,22 +915,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                         ))}
                       </div>
                     </div>
-
-                    <div className="tt-variant-group">
-                      <span className="tt-variant-label">FH SPONGE:</span>
-                      <div className="tt-variant-pills">
-                        {fhThicknessChoices.map((t) => (
-                          <button
-                            key={t}
-                            type="button"
-                            onClick={() => setFhThickness(t)}
-                            className={`tt-variant-pill${fhThickness === t ? ' active' : ''}`}
-                          >
-                            {t}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -1076,22 +996,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                             className={`tt-variant-pill${bhColor === c ? ' active' : ''}`}
                           >
                             {c}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="tt-variant-group">
-                      <span className="tt-variant-label">BH SPONGE:</span>
-                      <div className="tt-variant-pills">
-                        {bhThicknessChoices.map((t) => (
-                          <button
-                            key={t}
-                            type="button"
-                            onClick={() => setBhThickness(t)}
-                            className={`tt-variant-pill${bhThickness === t ? ' active' : ''}`}
-                          >
-                            {t}
                           </button>
                         ))}
                       </div>
@@ -1198,7 +1102,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   />
                   <div className="tt-sum-info">
                     <span className="tt-sum-role">
-                      FOREHAND · {activeSetup.fhColor} · {activeSetup.fhThickness}
+                      FOREHAND · {activeSetup.fhColor}
                     </span>
                     <Link
                       href={`/products/${activeSetup.fhRubber?.id}`}
@@ -1224,7 +1128,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   />
                   <div className="tt-sum-info">
                     <span className="tt-sum-role">
-                      BACKHAND · {activeSetup.bhColor} · {activeSetup.bhThickness}
+                      BACKHAND · {activeSetup.bhColor}
                     </span>
                     <Link
                       href={`/products/${activeSetup.bhRubber?.id}`}
