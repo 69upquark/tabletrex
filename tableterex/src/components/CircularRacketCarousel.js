@@ -12,7 +12,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
       "price": "₹2,693 · 47% OFF (MRP ₹5,089)",
-      "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
+      "image": "/images/products/tt-don-197-donic-waldner-allplay.webp",
       "desc": "All-round classic wood blade with supreme touch and forgiving flex for learning fundamental stroke mechanics.",
       "summary": "Perfect first blade. Full wood, great tactile feel.",
       "profile": {
@@ -43,7 +43,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity All",
       "brand": "TIBHAR",
       "price": "₹2,037 · 47% OFF (MRP ₹3,850)",
-      "image": "/images/products/tt-tib-261-tibhar-gravity-all.jpg",
+      "image": "/images/products/tt-tib-261-tibhar-gravity-all.webp",
       "desc": "Balanced European all-round frame with generous sweet spot for rally consistency and touch.",
       "summary": "Balanced frame. Smooth rally progression.",
       "profile": {
@@ -74,7 +74,7 @@ export const CATEGORY_RACKETS = {
       "name": "Butterfly Primorac Classic",
       "brand": "BUTTERFLY",
       "price": "₹3,329 · 47% OFF (MRP ₹6,290)",
-      "image": "/images/products/tt-but-049-butterfly-primorac-fl.png",
+      "image": "/images/products/tt-but-049-butterfly-primorac-fl.webp",
       "desc": "Proven 5-ply African wood design engineered for balanced progression and clean ball feedback.",
       "summary": "Time-tested African wood feel. Smooth rally transition.",
       "profile": {
@@ -105,7 +105,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Appelgren Allplay",
       "brand": "DONIC",
       "price": "₹2,381 · 47% OFF (MRP ₹4,499)",
-      "image": "/images/products/tt-don-207-donic-appelgreen-exclusive.png",
+      "image": "/images/products/tt-don-207-donic-appelgreen-exclusive.webp",
       "desc": "Legendary Swedish all-wood blade renowned for supreme ball control and pinpoint placement.",
       "summary": "Swedish classic. Supreme control and forgiving sweet spot.",
       "profile": {
@@ -136,7 +136,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar IV-L Light Contact",
       "brand": "TIBHAR",
       "price": "₹1,932 · 47% OFF (MRP ₹3,650)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Soft Ayous inner core dampening impact shock on defensive resets and learning strokes.",
       "summary": "Vibration absorbing core for effortless baseline control.",
       "profile": {
@@ -167,7 +167,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
       "price": "₹3,609 · 47% OFF (MRP ₹6,819)",
-      "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
+      "image": "/images/products/tt-don-196-donic-waldner-off-2016.webp",
       "desc": "Progressive Swedish offensive blade with wide sweet spot helping beginners graduate to match-play.",
       "summary": "Sensory feedback Swedish blade for accelerating touch calibration.",
       "profile": {
@@ -200,7 +200,7 @@ export const CATEGORY_RACKETS = {
       "name": "Samsonov Stratus Powerwood",
       "brand": "TIBHAR",
       "price": "₹3,281 · 47% OFF (MRP ₹6,200)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Hard wood plies engineered with Vladimir Samsonov for progressive offensive pace and loop power.",
       "summary": "Top-tier 5-ply attacking wood with crisp catapult response.",
       "profile": {
@@ -231,7 +231,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
       "price": "₹3,609 · 47% OFF (MRP ₹6,819)",
-      "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
+      "image": "/images/products/tt-don-196-donic-waldner-off-2016.webp",
       "desc": "Jan-Ove Waldner competition offensive frame balancing speed with surgical rally control.",
       "summary": "Balanced offensive wood with expanded sweet spot.",
       "profile": {
@@ -262,7 +262,7 @@ export const CATEGORY_RACKETS = {
       "name": "Butterfly Petr Korbel",
       "brand": "BUTTERFLY",
       "price": "₹3,964 · 47% OFF (MRP ₹7,490)",
-      "image": "/images/products/tt-but-053-butterfly-korbel.png",
+      "image": "/images/products/tt-but-053-butterfly-korbel.webp",
       "desc": "Classic Limba outer plies for high-dwell looping and counter topspins from mid-distance.",
       "summary": "Benchmark looping blade for developing technical attackers.",
       "profile": {
@@ -293,7 +293,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity Offensive",
       "brand": "TIBHAR",
       "price": "₹2,717 · 47% OFF (MRP ₹5,135)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Direct strike velocity and high-elastic wood plies for active close-to-table attacks.",
       "summary": "Direct pace assist for aggressive looping combinations.",
       "profile": {
@@ -324,7 +324,7 @@ export const CATEGORY_RACKETS = {
       "name": "Waldner UltraSenso Carbon",
       "brand": "DONIC",
       "price": "₹3,968 · 47% OFF (MRP ₹7,499)",
-      "image": "/images/products/tt-don-194-donic-waldner-ultrasenso-carbon.png",
+      "image": "/images/products/tt-don-194-donic-waldner-ultrasenso-carbon.webp",
       "desc": "Carbon fleece composite with Senso handle technology for explosive drive acceleration.",
       "summary": "Carbon assist with deep sensory feedback for intermediate transition.",
       "profile": {
@@ -355,7 +355,7 @@ export const CATEGORY_RACKETS = {
       "name": "Nittaku Flyatt Carbon",
       "brand": "NITTAKU",
       "price": "₹3,243 · 47% OFF (MRP ₹6,129)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/donic-blade.webp",
       "desc": "Thin carbon reinforcement combined with selected Japanese wood plies for high sweet spot stability.",
       "summary": "Consistent loop-drive stability across all match phases.",
       "profile": {
@@ -388,7 +388,7 @@ export const CATEGORY_RACKETS = {
       "name": "Butterfly Timo Boll ALC",
       "brand": "BUTTERFLY",
       "price": "₹12,807 · 47% OFF (MRP ₹24,200)",
-      "image": "/images/products/tt-but-065-butterfly-timoboll-alc-fl.png",
+      "image": "/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp",
       "desc": "Arylate-Carbon composite offering world-class stiffness, vibration dampening, and lethal spin precision.",
       "summary": "Arylate-Carbon. World-class tournament standard.",
       "profile": {
@@ -419,7 +419,7 @@ export const CATEGORY_RACKETS = {
       "name": "Waldner Black Devil",
       "brand": "DONIC",
       "price": "₹5,630 · 47% OFF (MRP ₹10,639)",
-      "image": "/images/products/tt-don-193-donic-waldner-black-devil.jpg",
+      "image": "/images/products/tt-don-193-donic-waldner-black-devil.webp",
       "desc": "Balsa core enveloped in stiff carbon plies for lightning-fast counters and explosive flat kills.",
       "summary": "Ultra-fast carbon + balsa with unmatched smash velocity.",
       "profile": {
@@ -450,7 +450,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity Dyneema Carbon",
       "brand": "TIBHAR",
       "price": "₹5,160 · 47% OFF (MRP ₹9,750)",
-      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.jpg",
+      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.webp",
       "desc": "Dyneema composite carbon fibers providing massive sweet spot expansion and heavy loop catapult.",
       "summary": "High-tech Dyneema composite for modern power looping.",
       "profile": {
@@ -481,7 +481,7 @@ export const CATEGORY_RACKETS = {
       "name": "Nittaku Acoustic FL",
       "brand": "NITTAKU",
       "price": "₹8,985 · 47% OFF (MRP ₹16,979)",
-      "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.jpg",
+      "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.webp",
       "desc": "String-instrument acoustic lutherie technology delivering pure tactile resonance and crisp ball feedback.",
       "summary": "Japanese acoustic wood lutherie with pure touch resonance.",
       "profile": {
@@ -512,7 +512,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Ovtcharov True Carbon",
       "brand": "DONIC",
       "price": "₹6,350 · 47% OFF (MRP ₹11,999)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/donic-blade.webp",
       "desc": "High-grade Aramid Carbon inner core offering maximum speed reserve for relentless attacking play.",
       "summary": "Dimitrij Ovtcharov signature weapon for aggressive attacking.",
       "profile": {
@@ -543,7 +543,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Original CarboSpeed",
       "brand": "DONIC",
       "price": "₹4,572 · 47% OFF (MRP ₹8,639)",
-      "image": "/images/products/tt-don-188-donic-original-carbospeed.png",
+      "image": "/images/products/tt-don-188-donic-original-carbospeed.webp",
       "desc": "Very fast carbon blade designed for all-out attackers demanding uncompromising speed on loop kills.",
       "summary": "Maximum carbon speed for pure aggressive firepower.",
       "profile": {
@@ -576,7 +576,7 @@ export const CATEGORY_RACKETS = {
       "name": "Butterfly Timo Boll ALC",
       "brand": "BUTTERFLY",
       "price": "₹12,807 · 47% OFF (MRP ₹24,200)",
-      "image": "/images/products/tt-but-065-butterfly-timoboll-alc-fl.png",
+      "image": "/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp",
       "desc": "Arylate-Carbon weave dampens vibration while unlocking extreme explosive looping drive power.",
       "summary": "Gold standard tournament offensive weapon.",
       "profile": {
@@ -607,7 +607,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Original CarboSpeed",
       "brand": "DONIC",
       "price": "₹4,572 · 47% OFF (MRP ₹8,639)",
-      "image": "/images/products/tt-don-188-donic-original-carbospeed.png",
+      "image": "/images/products/tt-don-188-donic-original-carbospeed.webp",
       "desc": "Very fast carbon blade engineered for uncompromising forward attack and blisteringly fast kills.",
       "summary": "Pure attacking velocity for all-out front-foot players.",
       "profile": {
@@ -638,7 +638,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity Dyneema Carbon",
       "brand": "TIBHAR",
       "price": "₹5,160 · 47% OFF (MRP ₹9,750)",
-      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.jpg",
+      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.webp",
       "desc": "Dyneema fiber dampening combined with high-rebound carbon for lethal topspin trajectory.",
       "summary": "Catapult looping powerhouse with expanded hitting zone.",
       "profile": {
@@ -669,7 +669,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity Offensive",
       "brand": "TIBHAR",
       "price": "₹2,717 · 47% OFF (MRP ₹5,135)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Direct offensive wood plies offering high forward kinetic energy on loop-drives.",
       "summary": "Balanced offensive wood with sharp feedback.",
       "profile": {
@@ -700,7 +700,7 @@ export const CATEGORY_RACKETS = {
       "name": "Waldner Black Devil",
       "brand": "DONIC",
       "price": "₹5,630 · 47% OFF (MRP ₹10,639)",
-      "image": "/images/products/tt-don-193-donic-waldner-black-devil.jpg",
+      "image": "/images/products/tt-don-193-donic-waldner-black-devil.webp",
       "desc": "Balsa core carbon blade delivering unmatched smash speed and stiff blocks against loopers.",
       "summary": "Explosive balsa carbon combination for aggressive counters.",
       "profile": {
@@ -731,7 +731,7 @@ export const CATEGORY_RACKETS = {
       "name": "Nittaku Acoustic FL",
       "brand": "NITTAKU",
       "price": "₹8,985 · 47% OFF (MRP ₹16,979)",
-      "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.jpg",
+      "image": "/images/products/tt-nit-131-nittaku-acoustic-fl.webp",
       "desc": "Handmade musical instrument construction producing heavy spin arcs and deep dwell time.",
       "summary": "Japanese acoustic craftsmanship for high-spin attack.",
       "profile": {
@@ -764,7 +764,7 @@ export const CATEGORY_RACKETS = {
       "name": "Nittaku Flyatt Carbon",
       "brand": "NITTAKU",
       "price": "₹3,243 · 47% OFF (MRP ₹6,129)",
-      "image": "/images/donic-blade.jpg",
+      "image": "/images/donic-blade.webp",
       "desc": "Defensive-capable carbon blade offering huge sweet spot and dampening on heavy incoming loops.",
       "summary": "Carbon stability with absorbent dwell for modern chopping.",
       "profile": {
@@ -795,7 +795,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Stratus Power Defense",
       "brand": "TIBHAR",
       "price": "₹2,717 · 47% OFF (MRP ₹5,135)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Enlarged defensive head shape and dampening wood plies to absorb high-impact smash energy.",
       "summary": "Supreme absorption for long-distance baseline chopping.",
       "profile": {
@@ -826,7 +826,7 @@ export const CATEGORY_RACKETS = {
       "name": "Butterfly Diode V",
       "brand": "BUTTERFLY",
       "price": "₹5,927 · 47% OFF (MRP ₹11,200)",
-      "image": "/images/products/tt-but-052-butterfly-diode-v.png",
+      "image": "/images/products/tt-but-052-butterfly-diode-v.webp",
       "desc": "Hard 5-ply defensive construction engineered for heavy backspin chops with aggressive counter capabilities.",
       "summary": "Tour standard modern defensive blade with sharp backspin bite.",
       "profile": {
@@ -857,7 +857,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Defplay Senso",
       "brand": "DONIC",
       "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
-      "image": "/images/products/tt-don-204-donic-defplay-inner-carbon.png",
+      "image": "/images/products/tt-don-204-donic-defplay-inner-carbon.webp",
       "desc": "Specially constructed Senso V3 hollow handle slows down head rebound for supreme defensive touch.",
       "summary": "V3 Senso cavity engineered for the ultimate control defender.",
       "profile": {
@@ -888,7 +888,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar IV-L Light Contact",
       "brand": "TIBHAR",
       "price": "₹1,932 · 47% OFF (MRP ₹3,650)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Soft wood inner core neutralizes incoming loop pace for steady baseline rally resets.",
       "summary": "Soft core shock absorption for reliable rallies.",
       "profile": {
@@ -919,7 +919,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
       "price": "₹2,693 · 47% OFF (MRP ₹5,089)",
-      "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
+      "image": "/images/products/tt-don-197-donic-waldner-allplay.webp",
       "desc": "All-round Swedish touch allowing defensive players to push, chop, and counter-hit with precision.",
       "summary": "Versatile all-wood blade adaptable for close-table defense.",
       "profile": {
@@ -952,7 +952,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
       "price": "₹2,693 · 47% OFF (MRP ₹5,089)",
-      "image": "/images/products/tt-don-197-donic-waldner-allplay.jpg",
+      "image": "/images/products/tt-don-197-donic-waldner-allplay.webp",
       "desc": "The global benchmark all-round frame. Combines Swedish craftsmanship with peerless ball placement.",
       "summary": "Legendary Jan-Ove Waldner touch for every rally situation.",
       "profile": {
@@ -983,7 +983,7 @@ export const CATEGORY_RACKETS = {
       "name": "Tibhar Gravity All",
       "brand": "TIBHAR",
       "price": "₹2,037 · 47% OFF (MRP ₹3,850)",
-      "image": "/images/products/tt-tib-261-tibhar-gravity-all.jpg",
+      "image": "/images/products/tt-tib-261-tibhar-gravity-all.webp",
       "desc": "Balanced European all-round frame providing solid feedback and wide sweet spot on all strokes.",
       "summary": "Confidence builder with harmonious speed and control.",
       "profile": {
@@ -1014,7 +1014,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
       "price": "₹3,609 · 47% OFF (MRP ₹6,819)",
-      "image": "/images/products/tt-don-196-donic-waldner-off-2016.jpg",
+      "image": "/images/products/tt-don-196-donic-waldner-off-2016.webp",
       "desc": "Versatile offensive-allround wood frame built for all-zone play from close blocks to mid-court loops.",
       "summary": "Versatile attacker blade for every table zone.",
       "profile": {
@@ -1045,7 +1045,7 @@ export const CATEGORY_RACKETS = {
       "name": "Samsonov Stratus Powerwood",
       "brand": "TIBHAR",
       "price": "₹3,281 · 47% OFF (MRP ₹6,200)",
-      "image": "/images/why-hero-racket.jpg",
+      "image": "/images/why-hero-racket.webp",
       "desc": "Hard Limba plies delivering crisp sensation and strong dynamic reserve on active blocks and drives.",
       "summary": "Dynamic all-round offensive frame with clear touch.",
       "profile": {
@@ -1076,7 +1076,7 @@ export const CATEGORY_RACKETS = {
       "name": "Butterfly Primorac Classic",
       "brand": "BUTTERFLY",
       "price": "₹3,329 · 47% OFF (MRP ₹6,290)",
-      "image": "/images/products/tt-but-049-butterfly-primorac-fl.png",
+      "image": "/images/products/tt-but-049-butterfly-primorac-fl.webp",
       "desc": "Proven 5-ply African wood design engineered for balanced progression and clean ball feedback.",
       "summary": "Time-tested African wood feel. Smooth rally transition.",
       "profile": {
@@ -1107,7 +1107,7 @@ export const CATEGORY_RACKETS = {
       "name": "Donic Appelgren Allplay",
       "brand": "DONIC",
       "price": "₹2,381 · 47% OFF (MRP ₹4,499)",
-      "image": "/images/products/tt-don-207-donic-appelgreen-exclusive.png",
+      "image": "/images/products/tt-don-207-donic-appelgreen-exclusive.webp",
       "desc": "Mikael Appelgren signature classic offering absolute control on pushes, blocks, and placement.",
       "summary": "The ultimate control racket for thoughtful match tacticians.",
       "profile": {

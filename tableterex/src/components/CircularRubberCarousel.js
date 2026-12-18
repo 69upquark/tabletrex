@@ -12,7 +12,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Hurricane 8-80 Power",
       "brand": "NITTAKU",
       "price": "₹3,243 · 47% OFF (MRP ₹6,129)",
-      "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg",
+      "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.webp",
       "desc": "Engineered specifically for the 40+ poly ball. The high-elastic #80 sponge gives fast speed recovery while the sticky topsheet generates lethal arc rotation.",
       "summary": "Sticky high-elastic #80 sponge generating lethal arc rotation.",
       "profile": {
@@ -43,7 +43,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 05",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
-      "image": "/images/products/tt-but-039-butterfly-tenergy-05.png",
+      "image": "/images/products/tt-but-039-butterfly-tenergy-05.webp",
       "desc": "Spring Sponge technology combined with high-tension rubber produces heavy rotation on looping drives and serve returns.",
       "summary": "The global benchmark for heavy rotation topspin loops.",
       "profile": {
@@ -74,7 +74,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluegrip S2",
       "brand": "DONIC",
       "price": "₹3,032 · 47% OFF (MRP ₹5,729)",
-      "image": "/images/products/tt-don-157-donic-bluegrip-s2.jpg",
+      "image": "/images/products/tt-don-157-donic-bluegrip-s2.webp",
       "desc": "Chinese-style tacky topsheet paired with medium-soft European tensor sponge for surgical control and heavy backspin chops.",
       "summary": "Tacky European hybrid with surgical spin touch.",
       "profile": {
@@ -105,7 +105,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc G-1",
       "brand": "NITTAKU",
       "price": "₹3,095 · 47% OFF (MRP ₹5,849)",
-      "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.jpg",
+      "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.webp",
       "desc": "Japan #1 best-selling tensor rubber. Grip sheet generates extreme mechanical friction on high-arc looping topspins.",
       "summary": "Japan #1 power tensor rubber for aggressive loop arcs.",
       "profile": {
@@ -136,7 +136,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Evolution MX-P",
       "brand": "TIBHAR",
       "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
-      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
+      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
       "desc": "Dynamic Red Power Sponge delivering maximum catapult velocity and extreme rotation on heavy forward loop drives.",
       "summary": "Red Power Sponge tensor for relentless offensive topspins.",
       "profile": {
@@ -167,7 +167,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Baracuda",
       "brand": "DONIC",
       "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
-      "image": "/images/products/tt-don-170-donic-barracudda.png",
+      "image": "/images/products/tt-don-170-donic-barracudda.webp",
       "desc": "Noticeably higher ball flight curve and vicious top-spin trajectory giving exceptional safety over the net.",
       "summary": "High-arc trajectory specialist for safe topspin consistency.",
       "profile": {
@@ -200,7 +200,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 64",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
-      "image": "/images/products/tt-but-040-butterfly-tenergy-64.png",
+      "image": "/images/products/tt-but-040-butterfly-tenergy-64.webp",
       "desc": "Code 64 pimples produce the fastest catapult and flat drive speed within the Tenergy series from mid-distance.",
       "summary": "Fastest catapult Tenergy sheet for aggressive drives.",
       "profile": {
@@ -231,7 +231,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluestorm Z1",
       "brand": "DONIC",
       "price": "₹3,265 · 47% OFF (MRP ₹6,169)",
-      "image": "/images/products/tt-don-151-donic-bluestorm-z1.jpg",
+      "image": "/images/products/tt-don-151-donic-bluestorm-z1.webp",
       "desc": "Noticeably thinner top sheet under high tension creates room for thicker sponge and unprecedented explosive power on contact.",
       "summary": "Explosive thin topsheet tensor for maximum velocity.",
       "profile": {
@@ -262,7 +262,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Evolution MX-P",
       "brand": "TIBHAR",
       "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
-      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
+      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
       "desc": "Hard 47.5° sponge catapulting flat hits and forward drives with blistering speed.",
       "summary": "Maximum European catapult acceleration on forward strokes.",
       "profile": {
@@ -293,7 +293,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc S1",
       "brand": "NITTAKU",
       "price": "₹2,450 · 47% OFF (MRP ₹4,629)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/black-rubber.webp",
       "desc": "Soft tension sponge producing explosive speed and high ball arc with crisp sound on counter-drives.",
       "summary": "Soft-touch tensor delivering high speed and crisp acoustic pop.",
       "profile": {
@@ -324,7 +324,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Acuda S2",
       "brand": "DONIC",
       "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
-      "image": "/images/products/tt-don-168-donic-acuda-s2.png",
+      "image": "/images/products/tt-don-168-donic-acuda-s2.webp",
       "desc": "Fast, soft, and easy to control. Delivers explosive speed even during difficult passive match situations.",
       "summary": "Medium-soft tensor with outstanding forward energy transfer.",
       "profile": {
@@ -355,7 +355,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Rozena",
       "brand": "BUTTERFLY",
       "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
-      "image": "/images/products/tt-but-032-butterfly-rozena.png",
+      "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Spring Sponge technology combined with High Tension topsheet forgives minor stroke imperfections while sustaining fast pace.",
       "summary": "High-tolerance Spring Sponge speed with forgiving trajectory.",
       "profile": {
@@ -388,7 +388,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹1,204 · 47% OFF (MRP ₹2,275)",
-      "image": "/images/products/tt-don-183-donic-liga.jpg",
+      "image": "/images/products/tt-don-183-donic-liga.webp",
       "desc": "High-grip elastic surface engineered for spin development, steady rally control, and pinpoint placement.",
       "summary": "All-round high-grip rubber for fundamental precision and touch.",
       "profile": {
@@ -419,7 +419,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
-      "image": "/images/products/tt-don-184-donic-twingo-plus.png",
+      "image": "/images/products/tt-don-184-donic-twingo-plus.webp",
       "desc": "Maximum ball contact time and forgiving bounce for learning spins, active blocks, and steady pushes.",
       "summary": "Forgiving all-round sheet for absolute table control.",
       "profile": {
@@ -450,7 +450,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc S1",
       "brand": "NITTAKU",
       "price": "₹2,450 · 47% OFF (MRP ₹4,629)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/black-rubber.webp",
       "desc": "Soft sponge feel creates deep ball absorption for controlled returns against heavy aggressive topspins.",
       "summary": "Deep ball dwell time for counter-spin and placement control.",
       "profile": {
@@ -481,7 +481,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluegrip S2",
       "brand": "DONIC",
       "price": "₹3,032 · 47% OFF (MRP ₹5,729)",
-      "image": "/images/products/tt-don-157-donic-bluegrip-s2.jpg",
+      "image": "/images/products/tt-don-157-donic-bluegrip-s2.webp",
       "desc": "Tacky Chinese surface with soft European sponge enables surgical short-game touch and tight drop-shots.",
       "summary": "Sticky top sheet providing surgical short-table precision.",
       "profile": {
@@ -512,7 +512,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Rozena",
       "brand": "BUTTERFLY",
       "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
-      "image": "/images/products/tt-but-032-butterfly-rozena.png",
+      "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Engineered specifically for players needing high tolerance on active blocking and directional placement.",
       "summary": "High-tolerance balance for consistent rally control.",
       "profile": {
@@ -543,7 +543,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Hybrid K1",
       "brand": "TIBHAR",
       "price": "₹2,858 · 47% OFF (MRP ₹5,400)",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/tibhar-rubber.webp",
       "desc": "Sticky surface grip neutralizes incoming topspin velocity, giving control on serve-receives and block returns.",
       "summary": "Sticky Euro-Hybrid surface for superior serve receive touch.",
       "profile": {
@@ -576,7 +576,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 05",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
-      "image": "/images/products/tt-but-039-butterfly-tenergy-05.png",
+      "image": "/images/products/tt-but-039-butterfly-tenergy-05.webp",
       "desc": "Spring Sponge technology powers high-impact loop drives with tremendous rotational energy.",
       "summary": "The world tournament standard attacking tensor rubber.",
       "profile": {
@@ -607,7 +607,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Evolution MX-P",
       "brand": "TIBHAR",
       "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
-      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg",
+      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
       "desc": "Maximum catapult acceleration and heavy topspin bite for aggressive power loopers.",
       "summary": "High-performance tensor engineered for explosive loop attacks.",
       "profile": {
@@ -638,7 +638,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc G-1",
       "brand": "NITTAKU",
       "price": "₹3,095 · 47% OFF (MRP ₹5,849)",
-      "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.jpg",
+      "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.webp",
       "desc": "Japan #1 offensive rubber delivering high arc stability on aggressive counter-loop rallies.",
       "summary": "Maximum grip topsheet for dominant offensive loop drives.",
       "profile": {
@@ -669,7 +669,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Bluestorm Z1",
       "brand": "DONIC",
       "price": "₹3,265 · 47% OFF (MRP ₹6,169)",
-      "image": "/images/products/tt-don-151-donic-bluestorm-z1.jpg",
+      "image": "/images/products/tt-don-151-donic-bluestorm-z1.webp",
       "desc": "Thinner topsheet under high tension accommodates max+ sponge for blistering flat power.",
       "summary": "Noticeably explosive catapult on direct forward attacks.",
       "profile": {
@@ -700,7 +700,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Tenergy 64",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
-      "image": "/images/products/tt-but-040-butterfly-tenergy-64.png",
+      "image": "/images/products/tt-but-040-butterfly-tenergy-64.webp",
       "desc": "Dynamic Spring Sponge creates blistering mid-distance velocity on forward counter attacks.",
       "summary": "Extreme catapult velocity from all attacking zones.",
       "profile": {
@@ -731,7 +731,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Hurricane 8-80 Power",
       "brand": "NITTAKU",
       "price": "₹3,243 · 47% OFF (MRP ₹6,129)",
-      "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.jpg",
+      "image": "/images/products/tt-nit-120-nittaku-hurricane-8-80-power.webp",
       "desc": "Tacky surface grips the 40+ ball with heavy arc rotation on loop-drives and decisive kills.",
       "summary": "Sticky offensive power with rapid rebound response.",
       "profile": {
@@ -764,7 +764,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Spike P2",
       "brand": "DONIC",
       "price": "₹2,174 · 47% OFF (MRP ₹4,109)",
-      "image": "/images/products/tt-don-178-donic-spike-p2.png",
+      "image": "/images/products/tt-don-178-donic-spike-p2.webp",
       "desc": "Soft-sponge long pimple rubber designed for modern defensive choppers demanding spin variation.",
       "summary": "Soft-sponge long pimple rubber for heavy backspin reversal.",
       "profile": {
@@ -795,7 +795,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹1,204 · 47% OFF (MRP ₹2,275)",
-      "image": "/images/products/tt-don-183-donic-liga.jpg",
+      "image": "/images/products/tt-don-183-donic-liga.webp",
       "desc": "High-grip classic surface allows clean baseline chops with controlled backspin rotation.",
       "summary": "Controlled inverted sheet for reliable baseline chopping.",
       "profile": {
@@ -826,7 +826,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Moristo SP AX",
       "brand": "NITTAKU",
       "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/black-rubber.webp",
       "desc": "Tension short pimples enabling active defensive counter-blocks and flat trajectory returns.",
       "summary": "Japanese short pimple sheet for active defensive counter-blocks.",
       "profile": {
@@ -857,7 +857,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
-      "image": "/images/products/tt-don-184-donic-twingo-plus.png",
+      "image": "/images/products/tt-don-184-donic-twingo-plus.webp",
       "desc": "Gentle catapult absorption helps defensive players neutralize aggressive attacks with safety.",
       "summary": "Low-rebound inverted rubber for safe table returns.",
       "profile": {
@@ -888,7 +888,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Rozena",
       "brand": "BUTTERFLY",
       "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
-      "image": "/images/products/tt-but-032-butterfly-rozena.png",
+      "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Forgiving High Tension surface allows defensive players to launch sudden attacking counter-loops.",
       "summary": "High-tolerance sheet for modern counter-choppers.",
       "profile": {
@@ -919,7 +919,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Hybrid K1",
       "brand": "TIBHAR",
       "price": "₹2,858 · 47% OFF (MRP ₹5,400)",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/tibhar-rubber.webp",
       "desc": "Tacky surface grips incoming ball rotation, generating extreme variation on chops from distance.",
       "summary": "Sticky topsheet generating heavy backspin variation.",
       "profile": {
@@ -952,7 +952,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹1,204 · 47% OFF (MRP ₹2,275)",
-      "image": "/images/products/tt-don-183-donic-liga.jpg",
+      "image": "/images/products/tt-don-183-donic-liga.webp",
       "desc": "The classic all-round training rubber. Grippy topsheet provides consistent touch on every stroke.",
       "summary": "High-grip elastic surface giving great touch and spin development.",
       "profile": {
@@ -983,7 +983,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
-      "image": "/images/products/tt-don-184-donic-twingo-plus.png",
+      "image": "/images/products/tt-don-184-donic-twingo-plus.webp",
       "desc": "Forgiving response with steady dwell time for rally development and counter pushes.",
       "summary": "High-control all-round rubber for versatile play.",
       "profile": {
@@ -1014,7 +1014,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Nittaku Fastarc S1",
       "brand": "NITTAKU",
       "price": "₹2,450 · 47% OFF (MRP ₹4,629)",
-      "image": "/images/black-rubber.jpg",
+      "image": "/images/black-rubber.webp",
       "desc": "Soft tension sponge giving comfortable dwell time and effortless rally speed on both wings.",
       "summary": "Comfortable Japanese tensor for all-round versatility.",
       "profile": {
@@ -1045,7 +1045,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Donic Acuda S2",
       "brand": "DONIC",
       "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
-      "image": "/images/products/tt-don-168-donic-acuda-s2.png",
+      "image": "/images/products/tt-don-168-donic-acuda-s2.webp",
       "desc": "Harmonious balance of speed, spin, and touch. Performs cleanly in both close-table and mid-court situations.",
       "summary": "Medium-soft German tensor with well-rounded match dynamics.",
       "profile": {
@@ -1076,7 +1076,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Butterfly Rozena",
       "brand": "BUTTERFLY",
       "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
-      "image": "/images/products/tt-but-032-butterfly-rozena.png",
+      "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Spring Sponge technology designed to absorb opponents aggressive spin while maintaining high offensive quality.",
       "summary": "Forgiving tournament tensor for consistent all-round play.",
       "profile": {
@@ -1107,7 +1107,7 @@ export const CATEGORY_RUBBERS = {
       "name": "Tibhar Hybrid K1",
       "brand": "TIBHAR",
       "price": "₹2,858 · 47% OFF (MRP ₹5,400)",
-      "image": "/images/tibhar-rubber.jpg",
+      "image": "/images/tibhar-rubber.webp",
       "desc": "Sticky surface paired with responsive sponge allows quick transition from passive defense to offensive counter.",
       "summary": "Tacky hybrid tensor for versatile attacking and control rallies.",
       "profile": {

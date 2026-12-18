@@ -3,7 +3,7 @@
 export const SITE_URL = 'https://tabletrex.in';
 export const SITE_NAME = 'TableTrex';
 export const SITE_ALT_NAME = 'TableTrex India';
-export const DEFAULT_OG_IMAGE = '/images/hero-action.jpg';
+export const DEFAULT_OG_IMAGE = '/images/hero-action.webp';
 export const STORE_PHONE = '+91-7249821567';
 export const STORE_EMAIL = 'hello@tabletrex.in';
 
@@ -132,7 +132,7 @@ export function getSiteJsonLd() {
         name: SITE_NAME,
         alternateName: [SITE_ALT_NAME],
         url: SITE_URL,
-        logo: absoluteUrl('/logo.png'),
+        logo: absoluteUrl('/logo.webp'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
           'Official TableTrex India store for Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free assembly.',

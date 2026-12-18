@@ -75,7 +75,7 @@ export default function PhilosophySection() {
           {/* Floating polaroid image 1 */}
           <div className="phil-polaroid" aria-hidden="true">
             <img
-              src="/images/hero-action.jpg"
+              src="/images/hero-action.webp"
               alt="Table tennis tournament action"
             />
           </div>
@@ -92,7 +92,7 @@ export default function PhilosophySection() {
           {/* Floating polaroid image 2 */}
           <div className="phil-polaroid-2" aria-hidden="true">
             <img
-              src="/images/custom-racket.jpg"
+              src="/images/custom-racket.webp"
               alt="Custom assembled pro racket"
             />
           </div>

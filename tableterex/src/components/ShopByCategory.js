@@ -28,7 +28,7 @@ const CATS = [
     desc: 'Performance blades across offensive, defensive and all-round play.',
     href: '/products?category=Blades',
     cta: 'EXPLORE BLADES',
-    img: '/images/pro-blade.jpg',
+    img: '/images/pro-blade.webp',
     accent: false,
   },
   {
@@ -39,7 +39,7 @@ const CATS = [
     desc: 'Spin, speed, control, pips and offensive setups from leading brands.',
     href: '/products?category=Rubbers',
     cta: 'EXPLORE RUBBERS',
-    img: '/images/red-rubber.jpg',
+    img: '/images/red-rubber.webp',
     accent: true,
   },
   {
@@ -50,7 +50,7 @@ const CATS = [
     desc: 'Ready-to-play rackets from leading table tennis brands.',
     href: '/products?category=Ready+Bats',
     cta: 'VIEW BATS',
-    img: '/images/custom-racket.jpg',
+    img: '/images/custom-racket.webp',
     accent: false,
   },
   {
@@ -61,7 +61,7 @@ const CATS = [
     desc: 'Training and match balls in multiple grades and pack sizes.',
     href: '/products?category=Plastic+Balls',
     cta: 'VIEW BALLS',
-    img: '/images/category-balls.jpg',
+    img: '/images/category-balls.webp',
     accent: false,
   },
   {
@@ -72,7 +72,7 @@ const CATS = [
     desc: 'Grips, edge tape, rubber care, cases, bags and essential table tennis gear.',
     href: '/products?category=Care+%26+Glue',
     cta: 'VIEW ACCESSORIES',
-    img: '/images/category-accessories.jpg',
+    img: '/images/category-accessories.webp',
     accent: false,
   },
 ];

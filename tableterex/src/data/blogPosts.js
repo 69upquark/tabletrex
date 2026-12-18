@@ -16,7 +16,7 @@ export const BLOG_POSTS = [
     publishDate: 'March 17, 2026',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/why-rubber-macro-seamless.png',
+    image: '/images/why-rubber-macro-seamless.webp',
     featured: false,
     excerpt:
       'Understanding how micro-cellular sponge pore structures and mechanical surface friction interact at 40mm+ ball speeds to generate optimal trajectory and arc.',
@@ -80,7 +80,7 @@ export const BLOG_POSTS = [
     publishDate: 'March 17, 2026',
     author: 'Arjun Sen',
     authorRole: 'National Circuit Coach & Blade Consultant',
-    image: '/images/pro-blade.jpg',
+    image: '/images/pro-blade.webp',
     featured: false,
     excerpt:
       'Why outer carbon blades feel crisp but punish mistimed strokes, while limba-layered all-wood frames cultivate supreme ball feel and rotational mastery.',
@@ -136,7 +136,7 @@ export const BLOG_POSTS = [
     publishDate: 'March 17, 2026',
     author: 'Sunil Gokhale',
     authorRole: 'Master Restorer & Gear Specialist',
-    image: '/images/black-rubber.jpg',
+    image: '/images/black-rubber.webp',
     featured: false,
     excerpt:
       'Step-by-step preservation routines using de-ionized foam cleaners and non-adhesive protective films to keep your topsheet tack fresh through monsoon seasons.',
@@ -181,7 +181,7 @@ export const BLOG_POSTS = [
     publishDate: 'March 17, 2026',
     author: 'Kavita Menon',
     authorRole: 'Former Junior National Finalist',
-    image: '/images/hero-action.jpg',
+    image: '/images/hero-action.webp',
     featured: false,
     excerpt:
       'Transform passive short returns into offensive kill shots. Master the elbow pivot, high wrist drop, and side-spin brush that redefined modern backhand play.',
@@ -226,7 +226,7 @@ export const BLOG_POSTS = [
     publishDate: 'March 17, 2026',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/custom-racket.jpg',
+    image: '/images/custom-racket.webp',
     featured: false,
     excerpt:
       'Why recreational blister-pack bats hold back your game, and how an 85g all-wood foundation paired with 2.0mm tensor sheets builds lifelong technical stroke habits.',
@@ -271,7 +271,7 @@ export const BLOG_POSTS = [
     publishDate: 'March 17, 2026',
     author: 'Arjun Sen',
     authorRole: 'National Circuit Coach & Blade Consultant',
-    image: '/images/red-rubber.jpg',
+    image: '/images/red-rubber.webp',
     featured: false,
     excerpt:
       'Can you master the physical full-body brush loop of DHS Hurricane 3, or does your game thrive on the instantaneous spring recoil of Butterfly Tenergy?',
@@ -316,7 +316,7 @@ export const BLOG_POSTS = [
     publishDate: 'December 17, 2026',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/products/tt-but-063-butterfly-viscaria-fl.png',
+    image: '/images/products/tt-but-063-butterfly-viscaria-fl.webp',
     featured: false,
     excerpt:
       'Compare authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades and rubbers in India across beginner, club, and tournament budgets—with wholesale-direct pricing at TableTrex.',
@@ -382,7 +382,7 @@ export const BLOG_POSTS = [
     publishDate: 'December 17, 2026',
     author: 'Arjun Sen',
     authorRole: 'National Circuit Coach & Blade Consultant',
-    image: '/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg',
+    image: '/images/products/tt-tib-251-tibhar-evolution-mx-p.webp',
     featured: false,
     excerpt:
       'Side-by-side spin, speed, sponge hardness, durability, and Indian price breakdown of the four most searched tournament rubbers on the circuit.',
@@ -440,7 +440,7 @@ export const BLOG_POSTS = [
     publishDate: 'December 17, 2026',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/products/tt-but-020-butterfly-timo-boll-cf-1000.png',
+    image: '/images/products/tt-but-020-butterfly-timo-boll-cf-1000.webp',
     featured: false,
     excerpt:
       'Find the best table tennis racket price in India across every budget—from ITTF-approved bats under ₹1,000 to mid-range Butterfly & Donic rackets and custom pro setups.',
@@ -510,7 +510,7 @@ export const BLOG_POSTS = [
     publishDate: 'December 17, 2026',
     author: 'Arjun Sen',
     authorRole: 'National Circuit Coach & Blade Consultant',
-    image: '/images/products/tt-but-039-butterfly-tenergy-05.png',
+    image: '/images/products/tt-but-039-butterfly-tenergy-05.webp',
     featured: false,
     excerpt:
       'Complete 2026 Indian price list for authentic Butterfly table tennis rackets, Viscaria & Timo Boll ALC blades, and Tenergy 05, Dignics 09C & Rozena rubbers.',
@@ -592,7 +592,7 @@ export const BLOG_POSTS = [
     publishDate: 'December 17, 2026',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/products/tt-but-093-butterfly-trainig-ball-40-pcs-pack.png',
+    image: '/images/products/tt-but-093-butterfly-trainig-ball-40-pcs-pack.webp',
     featured: false,
     excerpt:
       'Equip your Indian table tennis academy, school, or club with bulk 72/144-pack 40+ ABS balls, durable coaching bats, 500ml water-based glue, and 50m edge tape rolls.',
@@ -663,7 +663,7 @@ export const BLOG_POSTS = [
     publishDate: '2026-12-17',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/products/tt-but-012-butterfly-wakaba-1000.png',
+    image: '/images/products/tt-but-012-butterfly-wakaba-1000.webp',
     featured: true,
     excerpt:
       'Discover the best genuine Butterfly, Donic, and Tibhar table tennis rackets under ₹2,000 in India—plus sub-₹2,000 wood blades and Free Insured Pan-India Express Shipping on every order.',
@@ -747,7 +747,7 @@ export const BLOG_POSTS = [
     publishDate: '2026-12-17',
     author: 'Arjun Sen',
     authorRole: 'National Circuit Coach & Blade Consultant',
-    image: '/images/products/tt-but-049-butterfly-primorac-fl.png',
+    image: '/images/products/tt-but-049-butterfly-primorac-fl.webp',
     featured: false,
     excerpt:
       'Outgrown your beginner bat? Compare carbon ready bats (Timo Boll CF 1000, Donic Carbotec 7000) against custom intermediate setups built on Primorac FL and Stratus Powerwood.',
@@ -829,7 +829,7 @@ export const BLOG_POSTS = [
     publishDate: '2026-12-17',
     author: 'Vikram Rathore',
     authorRole: 'Chief Equipment Technician · TableTrex Lab',
-    image: '/images/products/tt-nit-131-nittaku-acoustic-fl.jpg',
+    image: '/images/products/tt-nit-131-nittaku-acoustic-fl.webp',
     featured: false,
     excerpt:
       'An unbiased Indian buyer’s comparison of Butterfly, Donic, Nittaku, and Tibhar across blade craftsmanship, rubber longevity in Indian humidity, and rupee-for-rupee value.',
@@ -910,7 +910,7 @@ export const BLOG_POSTS = [
     publishDate: '2026-12-17',
     author: 'Arjun Sen',
     authorRole: 'National Circuit Coach & Blade Consultant',
-    image: '/images/products/tt-but-045-butterfly-dignics-09-c.png',
+    image: '/images/products/tt-but-045-butterfly-dignics-09-c.webp',
     featured: false,
     excerpt:
       'Stop guessing blade-and-rubber pairings. Use this 4-tier Indian combo blueprint (₹4.1k to ₹25k) with verified SKU pricing, sponge thickness rules, and free workshop assembly.',

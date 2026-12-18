@@ -102,7 +102,7 @@ export default function WhyTableTrex() {
           </div>
           <div className="why-split-media">
             <img
-              src="/images/why-rubber-macro-seamless.png"
+              src="/images/why-rubber-macro-seamless.webp"
               alt="Close-up macro of competition table tennis rubber and sponge"
               className="why-split-img"
               loading="lazy"
@@ -134,7 +134,7 @@ export default function WhyTableTrex() {
           </div>
           <div className="why-split-media">
             <img
-              src="/images/why-blade-macro-seamless.png"
+              src="/images/why-blade-macro-seamless.webp"
               alt="Handcrafted wood grain handle with metallic emblem lens on limestone pedestal"
               className="why-split-img"
               loading="lazy"
@@ -167,7 +167,7 @@ export default function WhyTableTrex() {
             <Link href="/products/tt-but-065" className="why-lineup-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="why-lineup-img-box">
                 <img
-                  src="/images/products/tt-but-065-butterfly-timoboll-alc-fl.png"
+                  src="/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp"
                   alt="Butterfly Timo Boll ALC"
                   className="why-lineup-img"
                   loading="lazy"
@@ -185,7 +185,7 @@ export default function WhyTableTrex() {
             <Link href="/products/tt-but-039" className="why-lineup-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="why-lineup-img-box">
                 <img
-                  src="/images/products/tt-but-039-butterfly-tenergy-05.png"
+                  src="/images/products/tt-but-039-butterfly-tenergy-05.webp"
                   alt="Butterfly Tenergy 05"
                   className="why-lineup-img"
                   loading="lazy"
@@ -203,7 +203,7 @@ export default function WhyTableTrex() {
             <Link href="/products/tt-nit-123" className="why-lineup-card" style={{ textDecoration: 'none', color: 'inherit' }}>
               <div className="why-lineup-img-box">
                 <img
-                  src="/images/products/tt-nit-123-nittaku-fastarc-g1.jpg"
+                  src="/images/products/tt-nit-123-nittaku-fastarc-g1.webp"
                   alt="Nittaku Fastarc G-1"
                   className="why-lineup-img"
                   loading="lazy"

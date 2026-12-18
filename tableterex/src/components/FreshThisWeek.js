@@ -11,7 +11,7 @@ const WEEK_DROPS = [
     name: 'Waldner Black Devil',
     brand: 'DONIC',
     badge: 'FRESH STOCK',
-    img: '/images/products/tt-don-193-donic-waldner-black-devil.jpg',
+    img: '/images/products/tt-don-193-donic-waldner-black-devil.webp',
   },
   {
     id: 'w2',
@@ -19,7 +19,7 @@ const WEEK_DROPS = [
     name: 'Fastarc G-1',
     brand: 'NITTAKU',
     badge: 'NEW BATCH',
-    img: '/images/products/tt-nit-123-nittaku-fastarc-g1.jpg',
+    img: '/images/products/tt-nit-123-nittaku-fastarc-g1.webp',
   },
   {
     id: 'w3',
@@ -27,7 +27,7 @@ const WEEK_DROPS = [
     name: 'Evolution MX-P',
     brand: 'TIBHAR',
     badge: 'RESTOCK',
-    img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg',
+    img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.webp',
   },
   {
     id: 'w4',
@@ -35,7 +35,7 @@ const WEEK_DROPS = [
     name: 'Timo Boll ALC',
     brand: 'BUTTERFLY',
     badge: 'PRO SERIES',
-    img: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.png',
+    img: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp',
   },
   {
     id: 'w5',
@@ -43,7 +43,7 @@ const WEEK_DROPS = [
     name: 'Dignics 09C',
     brand: 'BUTTERFLY',
     badge: 'POPULAR',
-    img: '/images/products/tt-but-045-butterfly-dignics-09-c.png',
+    img: '/images/products/tt-but-045-butterfly-dignics-09-c.webp',
   },
 ];
 

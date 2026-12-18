@@ -2,12 +2,12 @@
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 
 const COMMUNITY_ITEMS = [
-  { id: 'c1', label: 'PLAYERS',      alt: 'Competitive table tennis player in match action',            img: '/images/hero-action.jpg',                 size: 'large' },
-  { id: 'c2', label: 'TRAINING',     alt: 'Precision offensive table tennis blade in TableTrex studio', img: '/images/pro-blade.jpg',                   size: 'small' },
-  { id: 'c3', label: 'WORKSHOP',     alt: 'Custom VOC-free glued table tennis racket assembly',         img: '/images/custom-racket.jpg',               size: 'small' },
-  { id: 'c4', label: 'COMPETITIONS', alt: 'Handcrafted multi-ply wood blade grain macro',               img: '/images/why-blade-macro-seamless.png',    size: 'large' },
-  { id: 'c5', label: 'EQUIPMENT',    alt: 'High-spin competition table tennis rubber and sponge macro', img: '/images/why-rubber-macro-seamless.png',   size: 'small' },
-  { id: 'c6', label: 'TOURNAMENTS',  alt: 'ITTF-approved 3-star competition table tennis balls',        img: '/images/category-balls.jpg',              size: 'small' },
+  { id: 'c1', label: 'PLAYERS',      alt: 'Competitive table tennis player in match action',            img: '/images/hero-action.webp',                 size: 'large' },
+  { id: 'c2', label: 'TRAINING',     alt: 'Precision offensive table tennis blade in TableTrex studio', img: '/images/pro-blade.webp',                   size: 'small' },
+  { id: 'c3', label: 'WORKSHOP',     alt: 'Custom VOC-free glued table tennis racket assembly',         img: '/images/custom-racket.webp',               size: 'small' },
+  { id: 'c4', label: 'COMPETITIONS', alt: 'Handcrafted multi-ply wood blade grain macro',               img: '/images/why-blade-macro-seamless.webp',    size: 'large' },
+  { id: 'c5', label: 'EQUIPMENT',    alt: 'High-spin competition table tennis rubber and sponge macro', img: '/images/why-rubber-macro-seamless.webp',   size: 'small' },
+  { id: 'c6', label: 'TOURNAMENTS',  alt: 'ITTF-approved 3-star competition table tennis balls',        img: '/images/category-balls.webp',              size: 'small' },
 ];
 
 const COMMUNITY_WA_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(

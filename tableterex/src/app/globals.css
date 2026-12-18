@@ -6549,7 +6549,7 @@ body::before {
    ============================================== */
 .why-editorial-section {
   width: 100%;
-  background: var(--cream) url('/images/why-wall-texture.jpg') center / cover repeat;
+  background: var(--cream) url('/images/why-wall-texture.webp') center / cover repeat;
   position: relative;
   color: var(--black);
   overflow: hidden;
@@ -6563,7 +6563,7 @@ body::before {
   border-top: 1px solid rgba(17, 17, 16, 0.22);
   border-bottom: 1px solid rgba(17, 17, 16, 0.22);
   width: 100%;
-  background: url('/images/why-wall-texture.jpg') center / cover;
+  background: url('/images/why-wall-texture.webp') center / cover;
   position: relative;
 }
 
@@ -6591,7 +6591,7 @@ body::before {
 .why-hero-block {
   width: 100%;
   min-height: 700px;
-  background: #E8E0D0 url('/images/why-hero-panoramic-clean.jpg') no-repeat right bottom / cover;
+  background: #E8E0D0 url('/images/why-hero-panoramic-clean.webp') no-repeat right bottom / cover;
   position: relative;
   display: flex;
   align-items: center;
@@ -6751,7 +6751,7 @@ body::before {
   min-height: 500px;
   align-items: stretch;
   position: relative;
-  background: url('/images/why-wall-texture.jpg') center / cover;
+  background: url('/images/why-wall-texture.webp') center / cover;
   transition: background 0.3s ease;
 }
 
@@ -6857,7 +6857,7 @@ body::before {
 
 /* ── 3. Bottom Lineup Showcase & CTA Block (Pillars 04 & 05) ── */
 .why-lineup-block {
-  background: url('/images/why-wall-texture.jpg') center / cover;
+  background: url('/images/why-wall-texture.webp') center / cover;
   display: grid;
   grid-template-columns: 2.2fr 1fr;
   align-items: center;
@@ -7010,7 +7010,7 @@ body::before {
 
 /* ── 4. Editorial Bottom Strip ── */
 .why-footer-strip {
-  background: url('/images/why-wall-texture.jpg') center / cover;
+  background: url('/images/why-wall-texture.webp') center / cover;
   display: flex;
   justify-content: space-between;
   align-items: center;

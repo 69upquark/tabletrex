@@ -51,7 +51,7 @@ export default function BrandStory() {
         <div className="brand-story-right">
           <div className="brand-story-img-wrap">
             <img
-              src="/images/why-hero-racket.jpg"
+              src="/images/why-hero-racket.webp"
               alt="Custom TableTrex tournament table tennis racket in studio"
               loading="lazy"
               decoding="async"

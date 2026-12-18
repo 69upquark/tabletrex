@@ -22,7 +22,7 @@ function escapeXml(value) {
 }
 
 function buildAbsoluteAssetUrl(path) {
-  if (!path) return `${SITE_URL}/images/hero-action.jpg`;
+  if (!path) return `${SITE_URL}/images/hero-action.webp`;
   if (path.startsWith('http://') || path.startsWith('https://')) return path;
   const normalized = path.startsWith('/') ? path : `/${path}`;
   return `${SITE_URL}${normalized}`;

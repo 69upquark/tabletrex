@@ -741,7 +741,7 @@ export default async function ComparisonDetailPage({ params }) {
 
                   <Link href={`/products/${product.id}`} className="cmpd-img-box">
                     <Image
-                      src={product.image || '/images/hero-action.jpg'}
+                      src={product.image || '/images/hero-action.webp'}
                       alt={`${cleanName} — ${product.brand} ${product.category}`}
                       width={240}
                       height={200}

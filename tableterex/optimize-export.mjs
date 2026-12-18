@@ -9,16 +9,18 @@ let saved = 0;
 async function optimize() {
   while (files.length) {
     const name = files.pop();
-    if (!/\.(png|jpe?g)$/i.test(name)) continue;
+    if (!/\.(webp|png|jpe?g)$/i.test(name)) continue;
     const file = path.join(root, name);
     const source = await readFile(file);
-    if (source.length < 450000) continue;
+    if (source.length < 350000) continue;
     const image = sharp(source).autoOrient().resize(1600, 1600, {
       fit: 'inside', withoutEnlargement: true,
     });
-    const result = await (/\.png$/i.test(name)
-      ? image.png({ palette: true, effort: 3 })
-      : image.jpeg({ quality: 86, mozjpeg: true })).toBuffer();
+    const result = await (/\.webp$/i.test(name)
+      ? image.webp({ quality: 82, effort: 4 })
+      : /\.png$/i.test(name)
+        ? image.png({ palette: true, effort: 3 })
+        : image.jpeg({ quality: 86, mozjpeg: true })).toBuffer();
     if (result.length >= source.length) continue;
     await writeFile(file, result);
     count++;

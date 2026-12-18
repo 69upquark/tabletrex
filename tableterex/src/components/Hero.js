@@ -30,7 +30,7 @@ export default function Hero() {
     <section className="hero" id="hero">
       <div className="hero-bg">
         <img
-          src="/images/hero-action.jpg"
+          src="/images/hero-action.webp"
           alt="TableTrex tournament table tennis player in action"
           fetchPriority="high"
         />

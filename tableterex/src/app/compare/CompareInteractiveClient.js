@@ -923,7 +923,7 @@ export default function CompareInteractiveClient() {
 
                   <Link href={`/products/${product.id}`} className="cmp-img-stage">
                     <Image
-                      src={product.image || '/images/hero-action.jpg'}
+                      src={product.image || '/images/hero-action.webp'}
                       alt={`${cleanTitle} — ${product.brand} ${product.category}`}
                       width={210}
                       height={180}
@@ -1048,7 +1048,7 @@ export default function CompareInteractiveClient() {
                   <div className="cmp-guide-thumbs">
                     <div className="cmp-thumb-box">
                       <Image
-                        src={matchup.leftProduct.image || '/images/hero-action.jpg'}
+                        src={matchup.leftProduct.image || '/images/hero-action.webp'}
                         alt={leftName}
                         width={96}
                         height={86}
@@ -1058,7 +1058,7 @@ export default function CompareInteractiveClient() {
                     <span className="cmp-vs-chip">VS</span>
                     <div className="cmp-thumb-box">
                       <Image
-                        src={matchup.rightProduct.image || '/images/hero-action.jpg'}
+                        src={matchup.rightProduct.image || '/images/hero-action.webp'}
                         alt={rightName}
                         width={96}
                         height={86}

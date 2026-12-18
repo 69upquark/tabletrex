@@ -24,7 +24,7 @@ const BEST_SELLERS = [
     specs: { spin: 98, speed: 85, control: 72 },
     tags: ['SPRING SPONGE', 'HIGH TENSION', 'TOURNAMENT CHOICE'],
     accent: '#ff3b30',
-    img: '/images/products/tt-but-039-butterfly-tenergy-05.png',
+    img: '/images/products/tt-but-039-butterfly-tenergy-05.webp',
     desc: 'The global benchmark for high-tension spin attack. Spring Sponge technology delivers explosive catapult effect and tremendous rotation on heavy loop drives.',
   },
   {
@@ -44,7 +44,7 @@ const BEST_SELLERS = [
     specs: { spin: 99, speed: 86, control: 78 },
     tags: ['POWER SPONGE', 'GRIP SHEET', 'TOKYO CRAFT'],
     accent: '#ff9500',
-    img: '/images/products/tt-nit-123-nittaku-fastarc-g1.jpg',
+    img: '/images/products/tt-nit-123-nittaku-fastarc-g1.webp',
     desc: 'The #1 best-selling tensor rubber in Japan. Combines an ultra-grippy top sheet with elastic power sponge for high-arc looping consistency.',
   },
   {
@@ -64,7 +64,7 @@ const BEST_SELLERS = [
     specs: { spin: 96, speed: 94, control: 70 },
     tags: ['RED POWER SPONGE', 'MAX CATAPULT', 'GERMAN TENSOR'],
     accent: '#e06830',
-    img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.jpg',
+    img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.webp',
     desc: 'Dynamic offensive rubber engineered for maximum catapult and explosive velocity on heavy forward top-spin drives.',
   },
   {
@@ -84,7 +84,7 @@ const BEST_SELLERS = [
     specs: { spin: 97, speed: 82, control: 88 },
     tags: ['CHINESE TACKY SURFACE', 'DYNAMIC SPONGE', 'PINPOINT CONTROL'],
     accent: '#2ed573',
-    img: '/images/products/tt-don-157-donic-bluegrip-s2.jpg',
+    img: '/images/products/tt-don-157-donic-bluegrip-s2.webp',
     desc: 'The best of both worlds: Chinese-style grippy top sheet paired with a medium-soft European tensor sponge for surgical ball control and heavy spin.',
   },
   {
@@ -104,7 +104,7 @@ const BEST_SELLERS = [
     specs: { spin: 86, speed: 78, control: 94 },
     tags: ['5-PLY CLASSIC WOOD', 'SUPREME DWELL', 'WALDNER SIGNATURE'],
     accent: '#0090ff',
-    img: '/images/products/tt-don-197-donic-waldner-allplay.jpg',
+    img: '/images/products/tt-don-197-donic-waldner-allplay.webp',
     desc: 'One of the world’s most trusted all-round blades. Balanced flex and pure wood feedback give effortless placement, blocks, and controlled topspin.',
   },
   {
@@ -124,7 +124,7 @@ const BEST_SELLERS = [
     specs: { spin: 89, speed: 72, control: 98 },
     tags: ['INNER CARBON', 'SENSITIVE TOUCH', 'MODERN DEFENDER'],
     accent: '#a55eea',
-    img: '/images/products/tt-don-204-donic-defplay-inner-carbon.png',
+    img: '/images/products/tt-don-204-donic-defplay-inner-carbon.webp',
     desc: 'Engineered for modern defenders and high-control all-rounders. Soft vibration-damped carbon layers absorb incoming pace while unlocking sharp counter-attacks.',
   },
 ];

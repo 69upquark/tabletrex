@@ -137,7 +137,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
         {/* Left: Mascot Logo & TableTrex Brand */}
         <Link href="/" className="nav-logo" aria-label="TableTrex Home">
           <img
-            src="/images/tableterex-logo.png"
+            src="/images/tableterex-logo.webp"
             alt="TableTrex Logo"
             draggable={false}
             className="nav-logo-img"
@@ -239,7 +239,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
           <div className="nav-mobile-header">
             <Link href="/" className="nav-logo" onClick={() => setMobileOpen(false)}>
               <img
-                src="/images/tableterex-logo.png"
+                src="/images/tableterex-logo.webp"
                 alt="TableTrex Logo"
                 className="nav-logo-img"
               />

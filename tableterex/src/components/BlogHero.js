@@ -97,7 +97,7 @@ export default function BlogHero({
       {/* ── Immersive Background Image with Parallax & Gradient Overlays ── */}
       <div className="blog-hero-bg">
         <img
-          src="/images/hero-athlete.jpg"
+          src="/images/hero-athlete.webp"
           alt="TableTrex table tennis equipment reviews and India buying guides"
           className="blog-hero-img"
         />

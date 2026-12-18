@@ -1070,7 +1070,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
               <div className="tt-summary-lines">
                 <div className="tt-summary-line">
                   <Image
-                    src={activeSetup.blade?.image || '/images/tableterex-logo.png'}
+                    src={activeSetup.blade?.image || '/images/tableterex-logo.webp'}
                     alt={activeSetup.blade?.name || 'Selected Blade'}
                     width={44}
                     height={44}
@@ -1094,7 +1094,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
                 <div className="tt-summary-line">
                   <Image
-                    src={activeSetup.fhRubber?.image || '/images/tableterex-logo.png'}
+                    src={activeSetup.fhRubber?.image || '/images/tableterex-logo.webp'}
                     alt={activeSetup.fhRubber?.name || 'Forehand Rubber'}
                     width={44}
                     height={44}
@@ -1120,7 +1120,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
                 <div className="tt-summary-line">
                   <Image
-                    src={activeSetup.bhRubber?.image || '/images/tableterex-logo.png'}
+                    src={activeSetup.bhRubber?.image || '/images/tableterex-logo.webp'}
                     alt={activeSetup.bhRubber?.name || 'Backhand Rubber'}
                     width={44}
                     height={44}

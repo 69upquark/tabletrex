@@ -146,7 +146,7 @@ export default function AboutPage() {
             <div className="about-story-media">
               <div className="about-story-frame">
                 <img
-                  src="/images/hero-athlete.jpg"
+                  src="/images/hero-athlete.webp"
                   alt="Competitive Table Tennis Athlete"
                   className="about-story-img"
                 />

@@ -34,7 +34,7 @@ export async function GET() {
       specs: p.specs || '',
       origin: p.origin || '',
       url: `${SITE_URL}/products/${p.id}`,
-      image: absoluteUrl(p.image || '/images/hero-action.jpg'),
+      image: absoluteUrl(p.image || '/images/hero-action.webp'),
     };
   });
 

@@ -117,35 +117,35 @@ const CATEGORIES = [
     titleBold: 'Tournament',
     titleLight: 'Rubbers',
     theme: 'orange',
-    img: '/images/categories/rubber.png',
+    img: '/images/categories/rubber.webp',
   },
   {
     name: 'Blades',
     titleBold: 'Pro Carbon',
     titleLight: 'Blades',
     theme: 'white',
-    img: '/images/categories/blade.png',
+    img: '/images/categories/blade.webp',
   },
   {
     name: 'Ready Bats',
     titleBold: 'Pre-Assembled',
     titleLight: 'Match Bats',
     theme: 'black',
-    img: '/images/categories/racket.png',
+    img: '/images/categories/racket.webp',
   },
   {
     name: 'Plastic Balls',
     titleBold: '3-Star ITTF',
     titleLight: 'Plastic Balls',
     theme: 'white',
-    img: '/images/categories/balls.png',
+    img: '/images/categories/balls.webp',
   },
   {
     name: 'Care & Glue',
     titleBold: 'VOC-Free Glue',
     titleLight: '& Care',
     theme: 'black',
-    img: '/images/categories/glue.png',
+    img: '/images/categories/glue.webp',
   },
 ];
 
@@ -729,7 +729,7 @@ export default function ProductsPage() {
       <section className="hero" id="hero">
         <div className="hero-bg">
           <img
-            src="/images/hero-action.jpg"
+            src="/images/hero-action.webp"
             alt="Table tennis pro player in action"
             fetchPriority="high"
           />
@@ -1361,7 +1361,7 @@ export default function ProductsPage() {
         <div className="nl-story-grid">
           <div className="nl-story-img-card">
             <img
-              src="/images/hero-athlete.jpg"
+              src="/images/hero-athlete.webp"
               alt="Professional Table Tennis Athlete"
               className="nl-story-img"
               loading="lazy"

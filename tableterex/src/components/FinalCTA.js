@@ -7,7 +7,7 @@ const ALBUM_ITEMS = [
   {
     id: 'office-3',
     type: 'image',
-    src: '/images/office/office3.png',
+    src: '/images/office/office3.webp',
     alt: 'TableTrex Workshop & Gear Lab',
     restX: '0%',
     restY: '55%',
@@ -17,7 +17,7 @@ const ALBUM_ITEMS = [
   {
     id: 'office-5',
     type: 'image',
-    src: '/images/office/office5.png',
+    src: '/images/office/office5.webp',
     alt: 'TableTrex Pune Dispatch Hub',
     restX: '0%',
     restY: '75%',
@@ -40,7 +40,7 @@ const ALBUM_ITEMS = [
   {
     id: 'office-4',
     type: 'image',
-    src: '/images/office/office4.png',
+    src: '/images/office/office4.webp',
     alt: 'Blade & Rubber Setup Testing Notes',
     restX: '0%',
     restY: '65%',
@@ -50,7 +50,7 @@ const ALBUM_ITEMS = [
   {
     id: 'office-1',
     type: 'image',
-    src: '/images/office/office1.png',
+    src: '/images/office/office1.webp',
     alt: 'TableTrex Studio Community',
     restX: '-5%',
     restY: '35%',
@@ -60,7 +60,7 @@ const ALBUM_ITEMS = [
   {
     id: 'office-2',
     type: 'image',
-    src: '/images/office/office2.png',
+    src: '/images/office/office2.webp',
     alt: 'TableTrex Assembly Team',
     restX: '0%',
     restY: '55%',
