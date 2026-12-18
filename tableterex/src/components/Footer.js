@@ -138,8 +138,7 @@ export default function Footer() {
         <div className="footer-brand">
           <span className="footer-logo">TABLE<span>TREX</span></span>
           <p className="footer-tagline">
-            INDIA&apos;S PREMIUM TABLE TENNIS EQUIPMENT STORE.<br />
-            PRECISION. SPEED. CONTROL.
+            AUTHENTIC TT GEAR · PAN-INDIA EXPRESS.
           </p>
           <div className="footer-socials" style={{ flexWrap: 'wrap', gap: '10px' }}>
             {QUICK_ACTION_LINKS.map((item) =>
@@ -190,9 +189,7 @@ export default function Footer() {
                 +91 72498 21567
               </a>
             </li>
-            <li><span style={contactMetaStyle}>Pune, Maharashtra · Pan-India Dispatch</span></li>
-            <li><span style={contactMetaStyle}>WhatsApp &lt;20 min · Mon–Sat 10 AM–8 PM IST</span></li>
-            <li><span style={contactMetaStyle}>GST Tax Invoice Available (B2B GSTIN)</span></li>
+            <li><span style={contactMetaStyle}>Pune, MH · Mon–Sat 10 AM–8 PM · GST Invoice</span></li>
           </ul>
         </div>
 
@@ -294,96 +291,69 @@ export default function Footer() {
       </div>
 
       {/* SEO Category & Brand Collections Strip */}
-      <div
-        style={{
-          maxWidth: '1320px',
-          margin: '28px auto 0',
-          padding: '18px 24px 0',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: '10px 18px',
-        }}
-      >
-        <span className="footer-col-title" style={{ marginBottom: 0 }}>[ COLLECTIONS ]</span>
-        {COLLECTION_LINKS.map((col) => (
-          <Link
-            key={col.href}
-            href={col.href}
-            style={{
-              fontSize: '0.72rem',
-              letterSpacing: '0.06em',
-              color: 'rgba(245,240,232,0.72)',
-              textDecoration: 'none',
-              textTransform: 'uppercase',
-            }}
-          >
-            {col.label}
-          </Link>
-        ))}
+      <div className="footer-seo-strip">
+        <span className="footer-col-title" style={{ marginBottom: 0, flexShrink: 0 }}>[ COLLECTIONS ]</span>
+        <div className="footer-seo-links">
+          {COLLECTION_LINKS.map((col) => (
+            <Link
+              key={col.href}
+              href={col.href}
+              style={{
+                fontSize: '0.72rem',
+                letterSpacing: '0.06em',
+                color: 'rgba(245,240,232,0.72)',
+                textDecoration: 'none',
+                textTransform: 'uppercase',
+              }}
+            >
+              {col.label}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Pro Discovery Hubs & Top Cities Strip */}
-      <div
-        style={{
-          maxWidth: '1320px',
-          margin: '18px auto 0',
-          padding: '16px 24px 0',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: '10px 18px',
-        }}
-      >
-        <span className="footer-col-title" style={{ marginBottom: 0 }}>[ HUBS &amp; CITIES ]</span>
-        {CITY_HUB_LINKS.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            style={{
-              fontSize: '0.72rem',
-              letterSpacing: '0.06em',
-              color: 'rgba(245,240,232,0.72)',
-              textDecoration: 'none',
-              textTransform: 'uppercase',
-            }}
-          >
-            {item.label}
-          </Link>
-        ))}
+      <div className="footer-seo-strip">
+        <span className="footer-col-title" style={{ marginBottom: 0, flexShrink: 0 }}>[ HUBS &amp; CITIES ]</span>
+        <div className="footer-seo-links">
+          {CITY_HUB_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              style={{
+                fontSize: '0.72rem',
+                letterSpacing: '0.06em',
+                color: 'rgba(245,240,232,0.72)',
+                textDecoration: 'none',
+                textTransform: 'uppercase',
+              }}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Store Policies Strip */}
-      <div
-        style={{
-          maxWidth: '1320px',
-          margin: '18px auto 0',
-          padding: '16px 24px 0',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
-          display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          gap: '10px 18px',
-        }}
-      >
-        <span className="footer-col-title" style={{ marginBottom: 0 }}>[ POLICIES ]</span>
-        {POLICY_LINKS.map((policy) => (
-          <Link
-            key={policy.href}
-            href={policy.href}
-            style={{
-              fontSize: '0.72rem',
-              letterSpacing: '0.06em',
-              color: 'rgba(245,240,232,0.72)',
-              textDecoration: 'none',
-              textTransform: 'uppercase',
-            }}
-          >
-            {policy.label}
-          </Link>
-        ))}
+      <div className="footer-seo-strip">
+        <span className="footer-col-title" style={{ marginBottom: 0, flexShrink: 0 }}>[ POLICIES ]</span>
+        <div className="footer-seo-links">
+          {POLICY_LINKS.map((policy) => (
+            <Link
+              key={policy.href}
+              href={policy.href}
+              style={{
+                fontSize: '0.72rem',
+                letterSpacing: '0.06em',
+                color: 'rgba(245,240,232,0.72)',
+                textDecoration: 'none',
+                textTransform: 'uppercase',
+              }}
+            >
+              {policy.label}
+            </Link>
+          ))}
+        </div>
       </div>
 
       {/* Bottom */}

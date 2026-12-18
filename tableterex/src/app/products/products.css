@@ -12,7 +12,7 @@
   color: var(--black);
   min-height: 100vh;
   font-family: var(--font-mono);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -2477,8 +2477,8 @@
 @media (max-width: 992px) {
   .nl-hero {
     height: auto;
-    min-height: 520px;
-    padding: 30px 0;
+    min-height: 360px;
+    padding: 20px 0;
   }
 
   .nl-hero-overlay {
@@ -2511,7 +2511,8 @@
   }
 
   .nl-products-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .nl-story-grid {
@@ -2543,8 +2544,39 @@
 }
 
 @media (max-width: 600px) {
+  .nl-page,
+  .nl-page-container {
+    overflow-x: clip;
+  }
+
+  .nl-hero {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 14px 0 18px !important;
+  }
+
+  .nl-hero-script-badge,
+  .nl-hero-slider-ctrl,
+  .nl-hero-desc {
+    display: none !important;
+  }
+
   .nl-hero-content-container {
-    padding: 36px 20px;
+    padding: 14px 14px;
+  }
+
+  .nl-hero-left {
+    gap: 10px;
+  }
+
+  .nl-hero-headline {
+    font-size: clamp(1.65rem, 6.5vw, 2.2rem);
+  }
+
+  .nl-hero-stats {
+    gap: 18px;
+    margin-top: 8px;
+    padding-top: 10px;
   }
 
   .nl-hero-overlay {
@@ -2557,54 +2589,273 @@
     );
   }
 
+  .nl-page-container .hero {
+    height: auto !important;
+    min-height: auto !important;
+    padding: 78px 0 20px !important;
+  }
+
+  .nl-page-container .hero-content {
+    padding: 0 14px !important;
+  }
+
+  .nl-page-container .hero-eyebrow {
+    margin-bottom: 8px;
+    font-size: 0.6rem;
+  }
+
+  .nl-page-container .hero-headline-wrap {
+    margin-bottom: 10px;
+  }
+
+  .nl-page-container .hero-line-1,
+  .nl-page-container .hero-line-2 {
+    font-size: clamp(2rem, 9vw, 2.75rem);
+    line-height: 0.98;
+  }
+
+  .nl-page-container .hero-text-badge {
+    margin-bottom: 12px;
+    padding: 5px 12px;
+    font-size: 0.62rem;
+  }
+
+  .nl-page-container .hero-tagline,
+  .nl-page-container .hero-scroll-hint {
+    display: none !important;
+  }
+
+  .nl-page-container .hero-cta-group {
+    gap: 8px;
+  }
+
+  .nl-page-container .hero-cta-group .btn-primary,
+  .nl-page-container .hero-cta-group .btn-outline {
+    padding: 10px 14px;
+    font-size: 0.68rem;
+  }
+
+  .nl-value-props {
+    padding: 12px 0;
+  }
+
   .nl-categories-section,
   .nl-promo-section,
   .nl-bestsellers-section,
   .nl-story-section,
+  .nl-reviews-section {
+    padding: 28px 14px;
+  }
+
   .nl-inspiration-section,
-  .nl-reviews-section,
   .nl-social-section,
   .nl-newsletter-section,
   .nl-footer {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .nl-section-header {
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+  }
+
+  .nl-section-title {
+    font-size: clamp(1.35rem, 5.5vw, 1.85rem);
   }
 
   .nl-categories-grid {
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    overflow-x: auto;
     gap: 10px;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nl-categories-grid::-webkit-scrollbar {
+    display: none;
   }
 
   .nl-cat-feature-card {
-    min-height: 112px;
-    height: 112px;
-    padding: 14px 14px;
-    border-radius: 16px;
+    flex: 0 0 156px;
+    min-height: 76px;
+    height: 76px;
+    padding: 10px 12px;
+    border-radius: 14px;
   }
 
   .nl-cat-feature-card:nth-child(5) {
-    grid-column: span 2;
-    min-height: 98px;
-    height: 98px;
+    grid-column: auto;
+    min-height: 76px;
+    height: 76px;
   }
 
   .nl-cat-content {
-    width: 60%;
+    width: 64%;
   }
 
   .nl-cat-title-bold,
   .nl-cat-title-light {
-    font-size: 0.96rem;
+    font-size: 0.78rem;
     line-height: 1.15;
   }
 
   .nl-cat-img-wrapper {
-    width: 40%;
+    width: 38%;
+    height: 82%;
     right: 6px;
   }
 
+  .nl-catalog-search-wrap {
+    min-width: 0;
+  }
+
+  .nl-brand-pills-bar {
+    gap: 6px;
+  }
+
+  .nl-brand-pill {
+    padding: 7px 12px;
+    font-size: 0.72rem;
+  }
+
+  .nl-filter-chip {
+    padding: 5px 10px;
+    font-size: 0.68rem;
+  }
+
   .nl-products-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .nl-product-card {
+    aspect-ratio: 1;
+    min-height: 0;
+    border-radius: 16px;
+    border-width: 1.5px;
+    padding: 0;
+  }
+
+  .nl-card-top-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 7px;
+    font-size: 0.56rem;
+  }
+
+  .nl-card-top-actions {
+    top: 8px;
+    right: 8px;
+    gap: 5px;
+  }
+
+  .nl-card-quickview-btn,
+  .nl-card-heart-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .nl-card-quickview-btn svg,
+  .nl-card-heart-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .nl-card-bottom {
+    padding: 10px;
+    gap: 6px;
+  }
+
+  .nl-card-rating {
+    font-size: 0.62rem;
+    margin-bottom: 2px;
+  }
+
+  .nl-card-title {
+    font-size: 0.82rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 2px;
+  }
+
+  .nl-card-subtitle {
+    font-size: 0.68rem;
+    margin: 0 0 6px 0;
+  }
+
+  .nl-card-price-row {
+    gap: 4px;
+  }
+
+  .nl-card-price {
+    font-size: 0.9rem;
+  }
+
+  .nl-card-mrp {
+    font-size: 0.64rem;
+  }
+
+  .nl-card-off-badge,
+  .nl-card-save-badge {
+    font-size: 0.62rem;
+    padding: 2px 5px;
+  }
+
+  .nl-card-cart-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 11px;
+  }
+
+  .nl-story-img-card,
+  .nl-single-quote-mark {
+    display: none;
+  }
+
+  .nl-story-center-card,
+  .nl-story-dark-card,
+  .nl-single-review-card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  .nl-story-title,
+  .nl-story-dark-title {
+    font-size: 1.45rem;
+  }
+
+  .nl-secondary-trust {
+    margin-bottom: 16px;
+    padding: 14px 0;
+  }
+
+  .nl-reviews-header {
+    margin-bottom: 20px;
+  }
+
+  .nl-single-review-top {
+    margin-bottom: 12px;
+  }
+
+  .nl-single-quote-text {
+    font-size: 0.98rem;
+    line-height: 1.5;
+    margin-bottom: 18px;
+  }
+
+  .nl-single-author-row {
+    padding-top: 14px;
+  }
+
+  .nl-single-card-footer {
+    margin-top: 16px;
+    padding-top: 14px;
   }
 
   .nl-social-grid {
@@ -2630,5 +2881,12 @@
 
   .nl-modal-img-wrap {
     min-height: 240px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nl-card-subtitle,
+  .nl-card-save-badge {
+    display: none;
   }
 }

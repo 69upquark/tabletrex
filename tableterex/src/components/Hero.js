@@ -44,11 +44,11 @@ export default function Hero() {
         </h1>
 
         <div className="hero-text-badge">
-          100% GENUINE BUTTERFLY, NITTAKU, DONIC &amp; TIBHAR · FREE ₹0 PAN-INDIA INSURED SHIPPING
+          GENUINE PRO TT GEAR · ₹0 INDIA SHIPPING
         </div>
 
         <p className="hero-tagline">
-          Shop tournament table tennis blades, pro rubbers, and custom-glued bats from TableTrex&apos;s fresh weekly batches — dispatched insured across India at ₹0 shipping.
+          Official Butterfly, Nittaku, Donic &amp; Tibhar gear. Free workshop assembly across India.
         </p>
 
         <div className="hero-cta-group" style={{ flexWrap: 'wrap' }}>

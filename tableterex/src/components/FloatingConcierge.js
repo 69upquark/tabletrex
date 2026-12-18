@@ -230,52 +230,106 @@ export default function FloatingConcierge() {
 
   if (!isOpen) {
     return (
-      <div
-        style={{
-          position: 'fixed',
-          right: '16px',
-          bottom: '16px',
-          zIndex: 900,
-          maxWidth: 'calc(100vw - 32px)',
-        }}
-      >
+      <div className="trex-concierge-anchor">
+        <style>{`
+          .trex-concierge-anchor {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 900;
+            max-width: calc(100vw - 32px);
+          }
+          .trex-concierge-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            background: rgba(17, 17, 16, 0.96);
+            color: #F5F0E8;
+            border: 1px solid rgba(245, 240, 232, 0.2);
+            border-radius: 999px;
+            padding: 10px 16px 10px 13px;
+            font-size: 0.76rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+          }
+          .trex-pill-desktop {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+          }
+          .trex-bubble-mobile {
+            display: none;
+            position: relative;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+          }
+          @media (max-width: 640px) {
+            .trex-concierge-anchor {
+              right: 14px;
+              bottom: 14px;
+            }
+            .trex-concierge-pill {
+              width: 44px;
+              height: 44px;
+              padding: 0;
+              border-radius: 999px;
+              box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
+            }
+            .trex-pill-desktop {
+              display: none;
+            }
+            .trex-bubble-mobile {
+              display: inline-flex;
+            }
+          }
+        `}</style>
         <button
           type="button"
           onClick={() => setIsOpen(true)}
           aria-label="Open TrexBot 24/7 Equipment Finder"
-          style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '9px',
-            background: 'rgba(17, 17, 16, 0.96)',
-            color: '#F5F0E8',
-            border: '1px solid rgba(245, 240, 232, 0.2)',
-            borderRadius: '999px',
-            padding: '10px 16px 10px 13px',
-            fontSize: '0.76rem',
-            fontWeight: 800,
-            letterSpacing: '0.02em',
-            whiteSpace: 'nowrap',
-            boxShadow: '0 14px 34px rgba(0, 0, 0, 0.34)',
-            backdropFilter: 'blur(10px)',
-            cursor: 'pointer',
-          }}
+          className="trex-concierge-pill"
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: '8px',
-              height: '8px',
-              borderRadius: '999px',
-              background: '#25D366',
-              boxShadow: '0 0 0 3px rgba(37, 211, 102, 0.22)',
-              flexShrink: 0,
-            }}
-          />
-          <span style={{ color: '#25D366', display: 'inline-flex' }}>
-            <WhatsAppIcon size={15} />
+          <span className="trex-pill-desktop">
+            <span
+              aria-hidden="true"
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '999px',
+                background: '#25D366',
+                boxShadow: '0 0 0 3px rgba(37, 211, 102, 0.22)',
+                flexShrink: 0,
+              }}
+            />
+            <span style={{ color: '#25D366', display: 'inline-flex' }}>
+              <WhatsAppIcon size={15} />
+            </span>
+            <span>TrexBot · Pick Your Bat / WhatsApp</span>
           </span>
-          <span>TrexBot · Pick Your Bat / WhatsApp</span>
+          <span className="trex-bubble-mobile" aria-hidden="true">
+            <span style={{ color: '#25D366', display: 'inline-flex' }}>
+              <WhatsAppIcon size={20} />
+            </span>
+            <span
+              style={{
+                position: 'absolute',
+                top: '7px',
+                right: '7px',
+                width: '7px',
+                height: '7px',
+                borderRadius: '999px',
+                background: '#25D366',
+                boxShadow: '0 0 0 2px #111110',
+              }}
+            />
+          </span>
         </button>
       </div>
     );

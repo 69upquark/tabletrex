@@ -6,17 +6,17 @@ const TRUST_PILLARS = [
   {
     code: 'VERIFIED PROOF',
     title: 'Pre-Dispatch Authenticity Photo Proof',
-    desc: 'Receive live WhatsApp photos of your blade/rubber security hologram and official importer MRP sticker before your parcel leaves Pune.',
+    desc: 'Live WhatsApp photos of your hologram & official importer MRP sticker before dispatch from Pune.',
   },
   {
     code: 'WORKSHOP INCLUDED',
     title: 'Free VOC-Free Workshop Assembly',
-    desc: 'Zero-charge tournament water-based latex gluing, flush 0.2 mm surgical contour cut, and branded protective edge tape on every custom bat.',
+    desc: 'Free water-based latex gluing, 0.2 mm surgical contour cut, and protective edge tape on custom bats.',
   },
   {
     code: 'B2B & INSTITUTIONAL',
     title: 'GST Tax Invoice for Clubs & Academies',
-    desc: 'Proper GST-compliant retail and B2B GSTIN tax invoices for table tennis academies, schools, colleges, and tournament clubs across India.',
+    desc: 'GST-compliant retail & B2B GSTIN tax invoices for academies, schools, and tournament clubs.',
   },
 ];
 
@@ -247,31 +247,10 @@ export default function WhyTableTrex() {
       </div>
 
       {/* ── 3B. INDIAN BUYER TRUST & ACADEMY BULK PILLARS ── */}
-      <div
-        style={{
-          padding: '64px clamp(24px, 5vw, 96px)',
-          borderBottom: '1px solid rgba(17, 17, 16, 0.2)',
-          background: 'rgba(17, 17, 16, 0.03)',
-        }}
-      >
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-            gap: '24px',
-            marginBottom: '36px',
-          }}
-        >
+      <div className="why-trust-section">
+        <div className="why-trust-grid">
           {TRUST_PILLARS.map((item) => (
-            <div
-              key={item.code}
-              style={{
-                background: 'rgba(255, 255, 255, 0.72)',
-                border: '1px solid rgba(17, 17, 16, 0.14)',
-                borderRadius: '10px',
-                padding: '28px 24px',
-              }}
-            >
+            <div key={item.code} className="why-trust-card">
               <span
                 className="text-label"
                 style={{
@@ -312,19 +291,7 @@ export default function WhyTableTrex() {
           ))}
         </div>
 
-        <div
-          style={{
-            display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '20px',
-            background: '#111110',
-            color: '#E8E0D0',
-            padding: '28px 32px',
-            borderRadius: '12px',
-          }}
-        >
+        <div className="why-academy-banner">
           <div style={{ maxWidth: '620px' }}>
             <span
               className="text-label"
