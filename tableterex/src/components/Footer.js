@@ -9,6 +9,8 @@ const NEWSLETTER_STORAGE_KEY = 'tabletrex_newsletter_v1';
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Store', href: '/products' },
+  { label: 'Price List', href: '/price-list' },
+  { label: 'Weight Tool', href: '/tools' },
   { label: 'Compare Gear', href: '/compare' },
   { label: 'Pro Deals', href: '/deals' },
   { label: 'Academy Bulk', href: '/academy' },
@@ -17,6 +19,8 @@ const NAV_LINKS = [
   { label: 'Brands', href: '/#shop-by-brand' },
 ];
 const CITY_HUB_LINKS = [
+  { label: 'Price List', href: '/price-list' },
+  { label: 'Weight Tool', href: '/tools' },
   { label: 'Compare Gear', href: '/compare' },
   { label: 'Pro Deals', href: '/deals' },
   { label: 'Academy Bulk', href: '/academy' },

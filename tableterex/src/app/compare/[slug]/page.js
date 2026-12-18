@@ -103,16 +103,40 @@ export async function generateMetadata({ params }) {
 
   const canonicalPath = `/compare/${comparison.slug}`;
   const ogImage = comparison.leftProduct?.image || DEFAULT_OG_IMAGE;
+  const baseTitle = normalizeName(comparison.shortTitle || comparison.title);
+  const leftName = normalizeName(comparison.leftProduct?.name);
+  const rightName = normalizeName(comparison.rightProduct?.name);
+  const leftPrice = `₹${Math.round(Number(comparison.leftProduct?.numericPrice) || 0).toLocaleString('en-IN')}`;
+  const rightPrice = `₹${Math.round(Number(comparison.rightProduct?.numericPrice) || 0).toLocaleString('en-IN')}`;
+
+  const withPrices = `${baseTitle} (${leftPrice} vs ${rightPrice}) | ${SITE_NAME}`;
+  const withComparison = `${baseTitle} — India Price & Spin Comparison | ${SITE_NAME}`;
+  const withIndiaPrice = `${baseTitle} — India Price & Spin | ${SITE_NAME}`;
+  const withShortSuffix = `${baseTitle} — India Price | ${SITE_NAME}`;
+  const plainFallback = `${baseTitle} | ${SITE_NAME}`;
+
+  const absoluteTitle =
+    withComparison.length <= 64
+      ? withComparison
+      : withPrices.length <= 64
+        ? withPrices
+        : withIndiaPrice.length <= 64
+          ? withIndiaPrice
+          : withShortSuffix.length <= 64
+            ? withShortSuffix
+            : plainFallback;
 
   return {
-    title: comparison.title,
+    title: {
+      absolute: absoluteTitle,
+    },
     description: comparison.seoDescription,
     keywords: [
-      comparison.shortTitle,
-      `${normalizeName(comparison.leftProduct.name)} vs ${normalizeName(comparison.rightProduct.name)}`,
+      baseTitle,
+      leftName && rightName ? `${leftName} vs ${rightName}` : baseTitle,
       `${comparison.category} comparison india`,
       'table tennis gear comparison india',
-      'TableTrex',
+      SITE_NAME,
     ],
     alternates: {
       canonical: canonicalPath,
@@ -122,18 +146,18 @@ export async function generateMetadata({ params }) {
       locale: 'en_IN',
       siteName: SITE_NAME,
       url: absoluteUrl(canonicalPath),
-      title: `${comparison.title} | ${SITE_NAME} India`,
+      title: absoluteTitle,
       description: comparison.seoDescription,
       images: [
         {
           url: ogImage,
-          alt: comparison.shortTitle,
+          alt: baseTitle,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${comparison.shortTitle} | ${SITE_NAME} India`,
+      title: absoluteTitle,
       description: comparison.seoDescription,
       images: [ogImage],
     },

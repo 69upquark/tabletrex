@@ -106,7 +106,9 @@ export async function GET() {
 
 ## 2. Core Storefront & Discovery Hubs
 - **Full Product Catalog (${ALL_PRODUCTS.length} SKUs):** ${SITE_URL}/products
+- **Complete 291-SKU Wholesale Price List:** ${SITE_URL}/price-list
 - **3D Custom Racket & Bat Builder:** ${SITE_URL}/builder
+- **Racket Weight, Speed & Balance Calculator:** ${SITE_URL}/tools
 - **Pro Deals & Value Drops:** ${SITE_URL}/deals
 - **Academy & Club Bulk Procurement:** ${SITE_URL}/academy
 - **Side-by-Side Gear Comparison Lab:** ${SITE_URL}/compare

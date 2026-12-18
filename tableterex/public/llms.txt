@@ -10,7 +10,9 @@
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
 - **Full Product Catalog (291+ products):** https://tabletrex.in/products
+- **Complete 291-SKU Wholesale Price List:** https://tabletrex.in/price-list
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
+- **Racket Weight, Speed & Balance Calculator:** https://tabletrex.in/tools
 - **Pro Gear Comparison Lab:** https://tabletrex.in/compare
 - **Pro Deals & Wholesale-Direct Drops:** https://tabletrex.in/deals
 - **Academy & Club Bulk Procurement:** https://tabletrex.in/academy
@@ -37,6 +39,8 @@
 - Also delivering express to Chennai, Hyderabad, Kolkata, Ahmedabad, Chandigarh, Nagpur, Jaipur, and Surat (`/india/<city>`).
 
 ## Gear Comparison Lab & Pro Hubs
+- [Complete 291-SKU Wholesale Price List](https://tabletrex.in/price-list)
+- [Racket Weight, Speed & Balance Calculator](https://tabletrex.in/tools)
 - [Pro Gear Comparison Lab (18+ Side-by-Side Matchups)](https://tabletrex.in/compare)
 - [Butterfly Tenergy 05 vs. Dignics 09C](https://tabletrex.in/compare/tenergy-05-vs-dignics-09c)
 - [Butterfly Timo Boll ALC vs. Viscaria](https://tabletrex.in/compare/timo-boll-alc-vs-viscaria)

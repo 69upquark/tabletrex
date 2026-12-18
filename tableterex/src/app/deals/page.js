@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AddToBagMiniButton from '@/components/AddToBagMiniButton';
+import ReferralGenerator from '@/components/ReferralGenerator';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { PRO_COMBOS } from '@/data/combos';
 import { formatINR } from '@/utils/pricing';
@@ -755,6 +756,10 @@ export default function DealsPage() {
               </Link>
             </div>
           </section>
+
+          <div style={{ marginTop: 32 }}>
+            <ReferralGenerator />
+          </div>
         </div>
       </main>
 

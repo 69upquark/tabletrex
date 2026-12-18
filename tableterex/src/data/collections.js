@@ -7,7 +7,7 @@ import { ALL_PRODUCTS } from './allProducts.js';
 export const SEO_COLLECTIONS = [
   {
     slug: 'table-tennis-rackets-best-price-india',
-    title: 'Table Tennis Rackets Best Price in India — Pre-Assembled Bats',
+    title: 'Table Tennis Rackets India Price — 47% OFF, Free Shipping',
     h1: 'Table Tennis Rackets & Match Bats at Best Prices in India',
     description:
       'Shop authentic pre-assembled Butterfly, Donic, and Tibhar table tennis rackets in India at discounted wholesale-direct prices. Ready-to-play bats for school, club, and tournament players.',
@@ -46,7 +46,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rubbers-india',
-    title: 'Buy Table Tennis Rubbers Online India — Tenergy, Dignics, Fastarc, MX-P',
+    title: 'Table Tennis Rubbers India Price — 47% OFF, Free Shipping',
     h1: 'Pro Table Tennis Rubbers Online in India — Spin, Speed & Control Sheets',
     description:
       'Buy 100% genuine Butterfly Tenergy & Dignics, Nittaku Fastarc G-1, Donic Bluestorm, and Tibhar Evolution MX-P & Hybrid K3 table tennis rubbers in India with fast Pan-India dispatch.',
@@ -85,7 +85,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-blades-india',
-    title: 'Buy Table Tennis Blades Online India — Butterfly, Nittaku, Donic & Tibhar',
+    title: 'Table Tennis Blades India Price — 47% OFF & Free Shipping',
     h1: 'Table Tennis Blades Online in India — All-Wood & Carbon Frames',
     description:
       'Explore 100+ genuine Butterfly, Nittaku, Donic, and Tibhar table tennis blades in India. Shop Viscaria, Timo Boll ALC, Primorac, Nittaku Acoustic, and Tibhar Samsonov blades.',
@@ -124,7 +124,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-balls-3-star-india',
-    title: 'ITTF 3-Star Table Tennis Plastic Balls & Academy Bulk Packs India',
+    title: 'ITTF 3-Star Table Tennis Balls India — 47% OFF Free Shipping',
     h1: 'ITTF 3-Star Table Tennis Balls & Training Packs in India',
     description:
       'Buy ITTF-approved 40+ ABS 3-star match balls and multi-ball academy training packs from Nittaku, Butterfly, Donic, and Tibhar in India at wholesale-friendly prices.',
@@ -157,7 +157,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'butterfly-table-tennis-india',
-    title: 'Butterfly Table Tennis Blades, Rubbers & Rackets Price India',
+    title: 'Butterfly Table Tennis India Price — 47% OFF, Free Shipping',
     h1: 'Butterfly Table Tennis Equipment India — Blades, Rubbers & Bats',
     description:
       'Shop 100+ genuine Butterfly Japan table tennis products in India: Tenergy 05, Dignics 09C, Viscaria, Timo Boll blades, RDJ series rackets & Flextra rubbers at discounted prices.',
@@ -196,7 +196,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'donic-table-tennis-india',
-    title: 'Donic Table Tennis Rubbers, Blades & Bats Price India',
+    title: 'Donic Table Tennis India Price — 47% OFF & Free Shipping',
     h1: 'Donic Table Tennis Rubbers, Blades, Bats & Balls in India',
     description:
       'Buy authentic German-engineered Donic table tennis rubbers (Bluestorm Z1/Z2/Z3/Pro), Waldner & Persson blades, Schildkrot bats, and 3-star balls in India at best prices.',
@@ -229,7 +229,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'nittaku-table-tennis-india',
-    title: 'Nittaku Table Tennis Rubbers, Blades & 3-Star Balls India',
+    title: 'Nittaku Table Tennis India Price — 47% OFF, Free Shipping',
     h1: 'Nittaku Table Tennis Blades, Fastarc Rubbers & 3-Star Balls in India',
     description:
       'Shop genuine Made-in-Japan Nittaku Acoustic & Violin blades, Fastarc G-1 & C-1 rubbers, Hammond Z2, and ITTF Nittaku 3-Star Premium 40+ balls in India.',
@@ -262,7 +262,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'tibhar-table-tennis-india',
-    title: 'Tibhar Table Tennis Evolution Rubbers, Blades & Bats India',
+    title: 'Tibhar Table Tennis India Price — 47% OFF & Free Shipping',
     h1: 'Tibhar Table Tennis Evolution Rubbers, Blades & Care Gear in India',
     description:
       'Buy authentic Tibhar Evolution MX-P, MX-D, Hybrid K3 rubbers, Samsonov & Felix Lebrun blades, 3-star balls, and VOC-free table tennis care accessories in India.',
@@ -295,7 +295,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-2000-india',
-    title: 'Best Table Tennis Rackets, Blades & Rubbers Under ₹2,000 in India',
+    title: 'Table Tennis Rackets Under ₹2,000 — 47% OFF, Free Shipping',
     h1: 'Best Table Tennis Rackets, Blades & Rubbers Under ₹2,000 in India',
     description:
       'Discover the best genuine Butterfly, Donic, Tibhar, and Nittaku table tennis bats, blades, and rubbers under ₹2,000 in India. Ideal for beginners, schools, and club upgrades.',
@@ -340,7 +340,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-1000-india',
-    title: 'Best Table Tennis Rackets Under ₹1,000 in India — Genuine Butterfly & Donic Bats',
+    title: 'Table Tennis Rackets Under ₹1,000 — 47% OFF, Free Shipping',
     h1: 'Best Table Tennis Rackets Under ₹1,000 in India',
     description:
       'Shop authentic Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ideal for beginners, schools, and casual club play with ₹0 free shipping.',
@@ -381,7 +381,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rubbers-under-2500-india',
-    title: 'Best Table Tennis Rubbers Under ₹2,500 in India — Butterfly, Nittaku, Donic & Tibhar',
+    title: 'Table Tennis Rubbers Under ₹2,500 — 47% OFF, Free Shipping',
     h1: 'Best Table Tennis Rubbers Under ₹2,500 in India',
     description:
       'Buy genuine ITTF-approved table tennis rubbers under ₹2,500 in India including Butterfly Sriver, Flextra & Tackiness Chop, Nittaku Fastarc S1 & Flyatt Soft, and Donic Spike pips.',
@@ -422,7 +422,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'carbon-table-tennis-blades-india',
-    title: 'Carbon Table Tennis Blades in India — ALC, ZLC, Super ALC & Innerforce Frames',
+    title: 'Carbon Table Tennis Blades India — 47% OFF, Free Shipping',
     h1: 'Carbon Table Tennis Blades in India — ALC, ZLC & Composite Frames',
     description:
       'Shop 60+ genuine carbon table tennis blades in India: Butterfly Viscaria, Timo Boll ALC/ZLC, Fan Zhendong ALC, Harimoto Innerforce, Nittaku Acoustic Carbon & Tibhar Krypto Carbon.',
@@ -466,7 +466,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-glue-cleaner-accessories-india',
-    title: 'Table Tennis Glue, Rubber Cleaners, Edge Tapes & Care Accessories India',
+    title: 'Table Tennis Glue & Cleaners India — 47% OFF Free Shipping',
     h1: 'Table Tennis Glue, Rubber Cleaners, Edge Tapes & Care Accessories',
     description:
       'Shop ITTF-compliant VOC-free table tennis glues, rubber cleaners, protective films, edge tapes, grip tapes, and rolling pins from Butterfly, Donic, Nittaku, and Tibhar in India.',

@@ -76,6 +76,18 @@ export default function sitemap() {
       priority: 0.9,
     },
     {
+      url: `${SITE_URL}/price-list`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/tools`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
       url: `${SITE_URL}/academy`,
       lastModified,
       changeFrequency: 'weekly',

@@ -28,24 +28,40 @@ export async function generateMetadata({ params }) {
     };
   }
 
-  const title = `Buy ${product.name} Online India — ${product.price}`;
-  const discountNote =
-    product.mrp && product.discountPercent
-      ? ` (MRP ${product.mrp}, Save ${product.discountPercent}%)`
+  const cleanName = String(product.name || '').replace(/\s+/g, ' ').trim();
+  const numericSale = Number(product.numericPrice) || 0;
+  const inrShort = `₹${Math.round(numericSale).toLocaleString('en-IN')}`;
+  const pct = Number(product.discountPercent) || 0;
+  const mrpNum = Number(product.mrpPrice) || 0;
+  const savingsAmount = mrpNum > numericSale ? Math.round(mrpNum - numericSale) : 0;
+  const mrpShort = mrpNum > 0 ? `₹${Math.round(mrpNum).toLocaleString('en-IN')}` : '';
+
+  const withPctTitle =
+    pct > 0
+      ? `${cleanName} — ${inrShort} (${pct}% OFF) | ${SITE_NAME}`
+      : `${cleanName} — ${inrShort} | ${SITE_NAME}`;
+  const fallbackTitle = `${cleanName} ${inrShort} | ${SITE_NAME}`;
+  const absoluteTitle = withPctTitle.length <= 64 ? withPctTitle : fallbackTitle;
+
+  const savingsNote =
+    pct > 0 && mrpShort
+      ? ` (${pct}% OFF MRP ${mrpShort}${savingsAmount > 0 ? `, Save ₹${savingsAmount.toLocaleString('en-IN')}` : ''})`
       : '';
-  const description = `${product.name} by ${product.brand} at ${product.price}${discountNote}. ${product.specs || product.desc} 100% genuine gear with free Pan-India express shipping & VOC-free assembly at TableTrex.`;
+  const description = `${cleanName} at ${inrShort}${savingsNote}. Free India Shipping & Hologram Proof. Genuine ${product.brand} ${product.category} with VOC-free assembly at ${SITE_NAME}.`;
   const imagePath = product.image || DEFAULT_OG_IMAGE;
 
   return {
-    title,
+    title: {
+      absolute: absoluteTitle,
+    },
     description,
     keywords: [
-      product.name,
-      `${product.name} price in india`,
-      `buy ${product.name} online`,
+      cleanName,
+      `${cleanName} price in india`,
+      `buy ${cleanName} online`,
       `${product.brand} ${product.category}`,
       'table tennis equipment india',
-      'TableTrex',
+      SITE_NAME,
     ],
     alternates: {
       canonical: `/products/${product.id}`,
@@ -55,18 +71,18 @@ export async function generateMetadata({ params }) {
       locale: 'en_IN',
       siteName: SITE_NAME,
       url: absoluteUrl(`/products/${product.id}`),
-      title: `${product.name} — ${product.price} | TableTrex India`,
+      title: absoluteTitle,
       description,
       images: [
         {
           url: imagePath,
-          alt: `${product.name} — ${product.brand} ${product.category}`,
+          alt: `${cleanName} — ${product.brand} ${product.category}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${product.name} — ${product.price} | TableTrex India`,
+      title: absoluteTitle,
       description,
       images: [imagePath],
     },
