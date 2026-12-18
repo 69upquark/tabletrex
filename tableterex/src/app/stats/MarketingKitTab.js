@@ -55,7 +55,7 @@ const ACQUISITION_TEMPLATES = [
     body: `SCRIPT 1 (Hook: Fake vs Real Butterfly Gear - 25s)
 [0-3s] "90% of Butterfly rubbers sold below ₹3,000 in India are fake — here is how to check."
 [3-15s] Show sponge pores, laser batch code & ITTF mark on Butterfly Tenergy 05.
-[15-25s] "Get 100% authentic Japan-imported Butterfly & Nittaku gear at 47% OFF MRP + FREE Pan-India shipping + FREE pro VOC gluing."
+[15-25s] "Get 100% authentic Japan-imported Butterfly & Nittaku gear at 47% OFF MRP + Insured Pan-India shipping + FREE pro VOC gluing."
 Link in bio / pinned comment:
 https://tabletrex.in/authenticity?utm_source=instagram&utm_medium=reels&utm_campaign=3script_pack
 
@@ -82,7 +82,7 @@ What coaches love working with us for:
 • Up to 47% OFF official MRP on authentic stock (Tenergy 05, Fastarc G1, Evolution MX-P, Waldner series)
 • Extra Academy / Bulk team pricing for 5+ setups or ball boxes
 • FREE pro VOC-free blade assembly, rubber cutting & edge tape
-• FREE insured express shipping pan-India on every order
+• Insured express shipping pan-India on every order
 
 View academy rates & submit a quick team requirement (under 30 sec):
 https://tabletrex.in/academy?utm_source=whatsapp&utm_medium=coach_outreach&utm_campaign=academy_bulk`,
@@ -100,7 +100,7 @@ Upgrade before your next club ladder or ranking match:
 • Tibhar Evolution MX-P — ₹3,818 (MRP ₹7,215 · 47% OFF)
 • Butterfly Timo Boll ALC FL — ₹12,807 (MRP ₹24,200 · 47% OFF)
 
-100% Authentic · Free Insured Pan-India Shipping · Free Pro VOC Assembly
+100% Authentic · Insured Pan-India Shipping · Free Pro VOC Assembly
 Order directly on WhatsApp or explore live deals:
 https://tabletrex.in/deals?utm_source=whatsapp&utm_medium=status_blast&utm_campaign=club_deals`,
   },
@@ -111,7 +111,7 @@ https://tabletrex.in/deals?utm_source=whatsapp&utm_medium=status_blast&utm_campa
     utmNote: 'utm_source=reddit & quora · utm_medium=buyer_advice',
     body: `TEMPLATE A — "Best custom TT racket upgrade in India (under ₹6k–₹10k)?"
 If you are moving up from a premade bat, avoid over-fast carbon at first. Pair a controllable 5-ply / All+ blade with spin-friendly tensor rubbers like Nittaku Fastarc G1 (durable top sheet, great arc) or Donic Baracuda.
-You can compare exact speed/spin ratings and total setup cost in INR here (includes free VOC assembly + pan-India insured shipping):
+You can compare exact speed/spin ratings and total setup cost in INR here (free VOC assembly included · insured pan-India shipping):
 https://tabletrex.in/tools?utm_source=reddit&utm_medium=community_advice&utm_campaign=racket_finder
 
 TEMPLATE B — "Butterfly Tenergy 05 vs Nittaku Fastarc G1 vs Tibhar MX-P?"
@@ -432,7 +432,7 @@ export default function MarketingKitTab({ storedKey, statsData, onRefresh }) {
       ctx.font = '800 22px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText(
-        '100% AUTHENTIC · FREE INDIA SHIPPING · FREE GLUING',
+        '100% AUTHENTIC · INSURED INDIA SHIPPING · FREE GLUING',
         size / 2,
         1003
       );
@@ -561,7 +561,7 @@ export default function MarketingKitTab({ storedKey, statsData, onRefresh }) {
       `Sale Price: ${formatINR(productMetrics.sale)} (MRP ${formatINR(productMetrics.mrp)} · Save ${formatINR(productMetrics.savings)})`,
       selectedProduct.specs ? `Specs: ${selectedProduct.specs}` : null,
       '',
-      '100% Authentic · Free Insured Pan-India Shipping · Free Pro VOC Assembly',
+      '100% Authentic · Insured Pan-India Shipping · Free Pro VOC Assembly',
       `Order now: ${productUrl}`,
       '#TableTennisIndia #TableTrex #ButterflyTableTennis #TTIndia #TableTennisGear',
     ]

@@ -7,7 +7,7 @@ import { ALL_PRODUCTS } from './allProducts.js';
 export const SEO_COLLECTIONS = [
   {
     slug: 'table-tennis-rackets-best-price-india',
-    title: 'Table Tennis Rackets India Price — 47% OFF, Free Shipping',
+    title: 'Table Tennis Rackets India Price — 47% OFF',
     h1: 'Table Tennis Rackets & Match Bats at Best Prices in India',
     description:
       'Shop authentic pre-assembled Butterfly, Donic, and Tibhar table tennis rackets in India at discounted wholesale-direct prices. Ready-to-play bats for school, club, and tournament players.',
@@ -46,7 +46,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rubbers-india',
-    title: 'Table Tennis Rubbers India Price — 47% OFF, Free Shipping',
+    title: 'Table Tennis Rubbers India Price — 47% OFF',
     h1: 'Pro Table Tennis Rubbers Online in India — Spin, Speed & Control Sheets',
     description:
       'Buy 100% genuine Butterfly Tenergy & Dignics, Nittaku Fastarc G-1, Donic Bluestorm, and Tibhar Evolution MX-P & Hybrid K3 table tennis rubbers in India with fast Pan-India dispatch.',
@@ -85,7 +85,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-blades-india',
-    title: 'Table Tennis Blades India Price — 47% OFF & Free Shipping',
+    title: 'Table Tennis Blades India Price — 47% OFF',
     h1: 'Table Tennis Blades Online in India — All-Wood & Carbon Frames',
     description:
       'Explore 100+ genuine Butterfly, Nittaku, Donic, and Tibhar table tennis blades in India. Shop Viscaria, Timo Boll ALC, Primorac, Nittaku Acoustic, and Tibhar Samsonov blades.',
@@ -124,7 +124,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-balls-3-star-india',
-    title: 'ITTF 3-Star Table Tennis Balls India — 47% OFF Free Shipping',
+    title: 'ITTF 3-Star Table Tennis Balls India — 47% OFF',
     h1: 'ITTF 3-Star Table Tennis Balls & Training Packs in India',
     description:
       'Buy ITTF-approved 40+ ABS 3-star match balls and multi-ball academy training packs from Nittaku, Butterfly, Donic, and Tibhar in India at wholesale-friendly prices.',
@@ -157,7 +157,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'butterfly-table-tennis-india',
-    title: 'Butterfly Table Tennis India Price — 47% OFF, Free Shipping',
+    title: 'Butterfly Table Tennis India Price — 47% OFF',
     h1: 'Butterfly Table Tennis Equipment India — Blades, Rubbers & Bats',
     description:
       'Shop 100+ genuine Butterfly Japan table tennis products in India: Tenergy 05, Dignics 09C, Viscaria, Timo Boll blades, RDJ series rackets & Flextra rubbers at discounted prices.',
@@ -196,7 +196,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'donic-table-tennis-india',
-    title: 'Donic Table Tennis India Price — 47% OFF & Free Shipping',
+    title: 'Donic Table Tennis India Price — 47% OFF',
     h1: 'Donic Table Tennis Rubbers, Blades, Bats & Balls in India',
     description:
       'Buy authentic German-engineered Donic table tennis rubbers (Bluestorm Z1/Z2/Z3/Pro), Waldner & Persson blades, Schildkrot bats, and 3-star balls in India at best prices.',
@@ -229,7 +229,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'nittaku-table-tennis-india',
-    title: 'Nittaku Table Tennis India Price — 47% OFF, Free Shipping',
+    title: 'Nittaku Table Tennis India Price — 47% OFF',
     h1: 'Nittaku Table Tennis Blades, Fastarc Rubbers & 3-Star Balls in India',
     description:
       'Shop genuine Made-in-Japan Nittaku Acoustic & Violin blades, Fastarc G-1 & C-1 rubbers, Hammond Z2, and ITTF Nittaku 3-Star Premium 40+ balls in India.',
@@ -262,7 +262,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'tibhar-table-tennis-india',
-    title: 'Tibhar Table Tennis India Price — 47% OFF & Free Shipping',
+    title: 'Tibhar Table Tennis India Price — 47% OFF',
     h1: 'Tibhar Table Tennis Evolution Rubbers, Blades & Care Gear in India',
     description:
       'Buy authentic Tibhar Evolution MX-P, MX-D, Hybrid K3 rubbers, Samsonov & Felix Lebrun blades, 3-star balls, and VOC-free table tennis care accessories in India.',
@@ -295,7 +295,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-2000-india',
-    title: 'Table Tennis Rackets Under ₹2,000 — 47% OFF, Free Shipping',
+    title: 'Table Tennis Rackets Under ₹2,000 India — 47% OFF',
     h1: 'Best Table Tennis Rackets, Blades & Rubbers Under ₹2,000 in India',
     description:
       'Discover the best genuine Butterfly, Donic, Tibhar, and Nittaku table tennis bats, blades, and rubbers under ₹2,000 in India. Ideal for beginners, schools, and club upgrades.',
@@ -324,9 +324,9 @@ export const SEO_COLLECTIONS = [
           'Yes. Pairing a sub-₹1,700 wood blade such as Donic Persson Exclusive or Tibhar Champ with control rubbers like Butterfly Flextra (₹1,233) or Nittaku Flyatt Soft (₹1,799) keeps your total custom bat affordable while allowing future rubber upgrades.',
       },
       {
-        question: 'Do orders in this collection qualify for free shipping across India?',
+        question: 'How does TableTrex ship orders in this collection across India?',
         answer:
-          'Yes—every order on TableTrex receives unconditional free insured Pan-India express shipping (₹0), regardless of order value.',
+          'Every order on TableTrex ships from our Pune workshop via Insured Pan-India Express Shipping, with courier rates confirmed transparently at checkout regardless of order value.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -340,10 +340,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-1000-india',
-    title: 'Table Tennis Rackets Under ₹1,000 — 47% OFF, Free Shipping',
+    title: 'Table Tennis Rackets Under ₹1,000 India — 47% OFF',
     h1: 'Best Table Tennis Rackets Under ₹1,000 in India',
     description:
-      'Shop authentic Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ideal for beginners, schools, and casual club play with ₹0 free shipping.',
+      'Shop authentic Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ideal for beginners, schools, and casual club play with insured Pan-India shipping from Pune.',
     keywords: [
       'table tennis racket under 1000 india',
       'best table tennis bat under 1000',
@@ -355,7 +355,7 @@ export const SEO_COLLECTIONS = [
     maxPrice: 1000,
     intro: [
       'Finding a genuine, ITTF-brand table tennis bat under ₹1,000 in India does not mean settling for unbranded wooden paddles that peel after a week. TableTrex offers wholesale-direct pricing on entry-level Butterfly RDJ (S1, S2, S3) and Donic (Top Team 300/400/500, Waldner 400/500/600, Sensation, Persson) rackets starting from just ₹370.',
-      'Every bat in this sub-₹1,000 collection ships in sealed manufacturer packaging with ₹0 unconditional free insured Pan-India express delivery—making it effortless for students, school teams, and office recreation rooms to buy real Butterfly and Donic equipment.',
+      'Every bat in this sub-₹1,000 collection ships from Pune in sealed manufacturer packaging via insured Pan-India express delivery—making it effortless for students, school teams, and office recreation rooms to buy real Butterfly and Donic equipment.',
     ],
     faqs: [
       {
@@ -366,12 +366,12 @@ export const SEO_COLLECTIONS = [
       {
         question: 'What is the most affordable authentic table tennis bat on TableTrex?',
         answer:
-          'The Donic Top Team 300 Bat (₹370) and Donic Waldner 400 Bat (₹423) provide genuine Donic Schildkrot build quality under ₹500 with free insured Pan-India shipping.',
+          'The Donic Top Team 300 Bat (₹370) and Donic Waldner 400 Bat (₹423) provide genuine Donic Schildkrot build quality under ₹500 with insured Pan-India express shipping from Pune.',
       },
       {
-        question: 'Is shipping free even on sub-₹1,000 orders?',
+        question: 'Are sub-₹1,000 orders eligible for insured Pan-India express shipping?',
         answer:
-          'Yes. TableTrex includes ₹0 Free Insured Pan-India Express Shipping on every single catalog order with no minimum spend.',
+          'Yes. TableTrex dispatches every catalog order from Pune with Insured Pan-India Express Shipping and no minimum spend, with courier rates confirmed transparently at checkout.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -381,7 +381,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rubbers-under-2500-india',
-    title: 'Table Tennis Rubbers Under ₹2,500 — 47% OFF, Free Shipping',
+    title: 'Table Tennis Rubbers Under ₹2,500 India — 47% OFF',
     h1: 'Best Table Tennis Rubbers Under ₹2,500 in India',
     description:
       'Buy genuine ITTF-approved table tennis rubbers under ₹2,500 in India including Butterfly Sriver, Flextra & Tackiness Chop, Nittaku Fastarc S1 & Flyatt Soft, and Donic Spike pips.',
@@ -422,7 +422,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'carbon-table-tennis-blades-india',
-    title: 'Carbon Table Tennis Blades India — 47% OFF, Free Shipping',
+    title: 'Carbon Table Tennis Blades India — 47% OFF',
     h1: 'Carbon Table Tennis Blades in India — ALC, ZLC & Composite Frames',
     description:
       'Shop 60+ genuine carbon table tennis blades in India: Butterfly Viscaria, Timo Boll ALC/ZLC, Fan Zhendong ALC, Harimoto Innerforce, Nittaku Acoustic Carbon & Tibhar Krypto Carbon.',
@@ -452,7 +452,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Does TableTrex verify Butterfly and Nittaku carbon blades before shipping?',
         answer:
-          'Yes. Every premium carbon blade undergoes pre-dispatch hologram and serial verification at our Pune workshop and ships with ₹0 insured Pan-India express delivery.',
+          'Yes. Every premium carbon blade undergoes pre-dispatch hologram and serial verification at our Pune workshop and ships with insured Pan-India express delivery, with courier rates confirmed transparently at checkout.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -466,7 +466,7 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-glue-cleaner-accessories-india',
-    title: 'Table Tennis Glue & Cleaners India — 47% OFF Free Shipping',
+    title: 'Table Tennis Glue & Cleaners India — 47% OFF',
     h1: 'Table Tennis Glue, Rubber Cleaners, Edge Tapes & Care Accessories',
     description:
       'Shop ITTF-compliant VOC-free table tennis glues, rubber cleaners, protective films, edge tapes, grip tapes, and rolling pins from Butterfly, Donic, Nittaku, and Tibhar in India.',
@@ -480,7 +480,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Care & Glue',
     intro: [
       'Proper maintenance doubles the spin lifespan of high-tension table tennis rubbers and protects expensive blade edges from table chips. TableTrex stocks 35+ authentic care essentials—including Butterfly Free Chack II, Donic Vario Clean & Formula Pro, Tibhar Clean Fix VOC-free water-based glues, rubber cleaners, sponges, protective adhesive films, grip tapes, and side edge tapes.',
-      'Whether you are a player maintaining your daily match bat or a Pune/Delhi/Mumbai academy re-gluing dozens of student rackets, every care accessory ships pan-India at wholesale-direct INR pricing with zero minimum order for free insured shipping.',
+      'Whether you are a player maintaining your daily match bat or a Pune/Delhi/Mumbai academy re-gluing dozens of student rackets, every care accessory ships pan-India from Pune at wholesale-direct INR pricing with insured express courier rates confirmed at checkout.',
     ],
     faqs: [
       {
@@ -507,7 +507,7 @@ export const SEO_COLLECTIONS = [
     title: 'Long Pips & Anti-Spin Rubbers India (47% OFF) | TableTrex',
     h1: 'Long Pips, Short Pips & Anti-Spin Table Tennis Rubbers in India',
     description:
-      'Shop genuine Butterfly Feint Long II/III, Super Anti, Nittaku Moristo SP, Donic Spike P2 & Piranja Formula Tec pips and anti-spin rubbers in India with free insured shipping.',
+      'Shop genuine Butterfly Feint Long II/III, Super Anti, Nittaku Moristo SP, Donic Spike P2 & Piranja Formula Tec pips and anti-spin rubbers in India with insured Pan-India shipping.',
     keywords: [
       'long pips table tennis rubber india',
       'butterfly feint long iii price india',
@@ -519,7 +519,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Rubbers',
     intro: [
       'Defensive choppers, close-to-table disruptors, and fast flat-hitters rely on specialized pips-out and anti-spin topsheets to neutralize heavy topspin loops and force weak returns. TableTrex stocks ITTF-approved long pips (Butterfly Feint Long II, Butterfly Feint Long III, Donic Spike P2, Donic Piranja Formula Tec), high-speed short pips (Nittaku Moristo SP), and frictionless-style control anti-spin sheets (Butterfly Super Anti).',
-      'Every sheet is sourced from authorized Butterfly, Nittaku, and Donic channels and ships across India at wholesale-direct pricing (~47% below MRP) with ₹0 insured express shipping. Pair your pips or anti-spin backhand rubber with a blade and inverted forehand rubber in our Custom Bat Builder for complimentary VOC-free workshop assembly.',
+      'Every sheet is sourced from authorized Butterfly, Nittaku, and Donic channels and ships across India from Pune at wholesale-direct pricing (~47% below MRP) with insured express shipping. Pair your pips or anti-spin backhand rubber with a blade and inverted forehand rubber in our Custom Bat Builder for complimentary VOC-free workshop assembly.',
     ],
     faqs: [
       {
@@ -552,7 +552,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Tenergy 05 / 64 / 80 India Price | TableTrex',
     h1: 'Butterfly Tenergy 05, 64, 80 & 19 Table Tennis Rubbers in India',
     description:
-      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,610 (47% OFF MRP) with hologram verification and free shipping.',
+      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,610 (47% OFF MRP) with hologram verification and insured Pan-India shipping.',
     keywords: [
       'butterfly tenergy 05 price india',
       'butterfly tenergy 05 fx india',
@@ -565,7 +565,7 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Butterfly',
     intro: [
       'Butterfly Tenergy remains the gold-standard High Tension Spring Sponge rubber line on Indian state, national, and academy circuits. Our complete Tenergy range covers Tenergy 05 and 05 FX for maximum spin and high-arc topspin loops, Tenergy 80 and 80 FX for all-round balance, Tenergy 64 and 64 FX for blinding mid-distance speed, and Tenergy 19 for extra topsheet dwell and tight short-game grip.',
-      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,610 (47% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, ₹0 Pan-India insured express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
+      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,610 (47% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, insured Pan-India express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
     ],
     faqs: [
       {
@@ -592,7 +592,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Dignics 09C & Glayzer India Price | TableTrex',
     h1: 'Butterfly Dignics 05, 64, 09C & Glayzer Series Rubbers in India',
     description:
-      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,880) and Butterfly Glayzer / Glayzer 09C (₹3,858) in India. Spring Sponge X performance with 47% OFF & free shipping.',
+      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,880) and Butterfly Glayzer / Glayzer 09C (₹3,858) in India. Spring Sponge X performance with 47% OFF & insured Pan-India shipping.',
     keywords: [
       'butterfly dignics 09c price india',
       'butterfly dignics 05 india',
@@ -605,7 +605,7 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Butterfly',
     intro: [
       'Built around Butterfly’s next-generation Spring Sponge X and abrasion-resistant topsheets, the Dignics and Glayzer families deliver higher spin ceilings and longer sheet durability for the modern 40+ ABS ball. Dignics 09C pairs a slightly tacky topsheet with hard Spring Sponge X for lethal heavy loops and razor-sharp short pushes, while Dignics 05 and 64 maximize explosive counter-topspin pace.',
-      'For developing tournament players seeking Spring Sponge X feel at nearly half the cost, Butterfly Glayzer and Glayzer 09C (₹3,858) deliver accessible dwell time, predictable bounce, and crisp spin control. Every sheet ships from Pune with ₹0 insured Pan-India express shipping.',
+      'For developing tournament players seeking Spring Sponge X feel at nearly half the cost, Butterfly Glayzer and Glayzer 09C (₹3,858) deliver accessible dwell time, predictable bounce, and crisp spin control. Every sheet ships from Pune with insured Pan-India express shipping, with courier rates confirmed at checkout.',
     ],
     faqs: [
       {
@@ -645,7 +645,7 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Butterfly',
     intro: [
       'Butterfly’s Arylate-Carbon (ALC) and Zylon-Carbon (ZLC) blades define modern offensive table tennis worldwide and across Indian national ranking tournaments. This flagship collection brings together the legendary Butterfly Viscaria FL (₹12,489), Viscaria Super ALC (₹19,051), Timo Boll ALC (₹12,807), Timo Boll ZLC (₹17,726), and Timo Boll Spirit (₹9,393) alongside Harimoto Innerforce ALC, Super ALC, and ZLC frames.',
-      'We also stock accessible stepping-stone models like Timo Boll J FL (₹3,614) and Timo Boll CAF FL (₹5,084) for junior academy players. Every blade is factory-boxed with serial & hologram verification in Pune and ships free across India.',
+      'We also stock accessible stepping-stone models like Timo Boll J FL (₹3,614) and Timo Boll CAF FL (₹5,084) for junior academy players. Every blade is factory-boxed with serial & hologram verification in Pune and ships via insured Pan-India express delivery.',
     ],
     faqs: [
       {
@@ -688,7 +688,7 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Donic',
     intro: [
       'Named after table tennis legend Jan-Ove Waldner, Donic’s Waldner series is one of India’s most trusted equipment lines from school coaching camps to senior tournament play. For recreational, school, and club beginners seeking ready-to-play convenience, TableTrex carries the full pre-assembled Donic Waldner 400 through Waldner 5000 Bat range starting at ₹423.',
-      'For custom racket builders, our pro Donic Waldner blades span classic 5-ply control frames like Waldner Exclusive (₹1,682) and Waldner Allplay (₹2,693) up to offensive carbon powerhouses including Waldner Legend Carbon (₹4,281), Waldner UltraSenso Carbon (₹5,438), Black Devil (₹5,630), and Waldner World Champion Off (₹7,699)—all with ₹0 Pan-India shipping.',
+      'For custom racket builders, our pro Donic Waldner blades span classic 5-ply control frames like Waldner Exclusive (₹1,682) and Waldner Allplay (₹2,693) up to offensive carbon powerhouses including Waldner Legend Carbon (₹4,281), Waldner UltraSenso Carbon (₹5,438), Black Devil (₹5,630), and Waldner World Champion Off (₹7,699)—all with insured Pan-India express shipping from Pune.',
     ],
     faqs: [
       {
@@ -776,7 +776,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Blades',
     intro: [
       'You do not need to spend ₹12,000+ to play with a tournament-capable custom table tennis blade. Because TableTrex operates on wholesale-direct pricing (~47% below Indian retail MRP), over 30 genuine Butterfly, Nittaku, Donic, and Tibhar blades fall under ₹5,000—spanning entry all-wood frames, intermediate 5-ply loopers, and genuine carbon composite blades.',
-      'Standout picks under ₹5,000 include Butterfly Primorac FL (₹3,879), Butterfly Mizutani Jun Major FL (₹4,834), Tibhar Samsonov Stratus Powerwood (₹3,625), Donic Waldner Legend Carbon (₹4,281), Nittaku Flyatt Carbon (₹3,492), and Donic Testra Carbon (₹2,116). Every blade ships free across India with complimentary VOC-free assembly when paired with rubbers.',
+      'Standout picks under ₹5,000 include Butterfly Primorac FL (₹3,879), Butterfly Mizutani Jun Major FL (₹4,834), Tibhar Samsonov Stratus Powerwood (₹3,625), Donic Waldner Legend Carbon (₹4,281), Nittaku Flyatt Carbon (₹3,492), and Donic Testra Carbon (₹2,116). Every blade ships across India from Pune via insured express courier with complimentary VOC-free assembly when paired with rubbers.',
     ],
     faqs: [
       {
@@ -790,9 +790,9 @@ export const SEO_COLLECTIONS = [
           'Yes—Donic Testra Carbon (₹2,116), Tibhar Carbon Shot (₹2,408), Nittaku Flyatt Carbon (₹3,492), Donic Waldner Legend Carbon (₹4,281), Donic Whiper Inner/Outer Carbon (₹4,328), and Tibhar Samsonov Carbon (₹4,850) are all under ₹5,000.',
       },
       {
-        question: 'Is Pan-India shipping free on blades under ₹5,000?',
+        question: 'How are blades under ₹5,000 shipped across India?',
         answer:
-          'Yes. Every single blade on TableTrex qualifies for ₹0 unconditional free insured Pan-India express shipping, with 0–1 day dispatch from Pune.',
+          'Every blade on TableTrex ships from our Pune workshop via Insured Pan-India Express Shipping with 0–1 day dispatch, and courier rates are confirmed transparently at checkout.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>

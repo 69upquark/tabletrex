@@ -525,7 +525,7 @@ export default function ProductDetailClient({ productId }) {
                 </span>
               </div>
               <span className="pd-tax-note">
-                Inclusive of GST · Free Shipping
+                Inclusive of GST
               </span>
 
               <div className="pd-stock-status">
@@ -649,7 +649,7 @@ export default function ProductDetailClient({ productId }) {
               <div className="pd-perk-item">
                 <div className="pd-perk-icon">⚡</div>
                 <div>
-                  <div className="pd-perk-title">Free Express Air</div>
+                  <div className="pd-perk-title">Insured Express Air</div>
                   <div className="pd-perk-desc">Dispatched same day</div>
                 </div>
               </div>

@@ -81,7 +81,7 @@ const PROTOCOL_STEPS = [
   },
   {
     step: 'Step 3 · Sealed & Insured Dispatch',
-    text: 'Once confirmed, your gear ships the same day (orders before 2 PM IST) via ₹0 Free Insured Pan-India Express Air Courier with a GST Tax Invoice.',
+    text: 'Once confirmed, your gear ships the same day (orders before 2 PM IST) via Insured Pan-India Express Air Courier with a GST Tax Invoice.',
   },
 ];
 
@@ -104,7 +104,7 @@ const AUTHENTICITY_FAQS = [
   {
     question: 'Do orders include GST Tax Invoices?',
     answer:
-      'Yes. Every TableTrex order includes a transparent GST Tax Invoice, ₹0 free insured Pan-India express shipping, free VOC-free custom workshop assembly on blade + rubber combos, and our 7-day return and exchange protection.',
+      'Yes. Every TableTrex order includes a transparent GST Tax Invoice, insured Pan-India express shipping, free VOC-free custom workshop assembly on blade + rubber combos, and our 7-day return and exchange protection.',
   },
 ];
 
@@ -213,7 +213,7 @@ export default function AuthenticityPage() {
           >
             Every Butterfly, Nittaku, Donic, Tibhar, Stiga, and DHS blade or rubber sheet shipped from
             our Pune workshop is 100% genuine factory-imported inventory—verified with unedited
-            pre-dispatch WhatsApp photos, GST tax invoices, and ₹0 Free Insured Pan-India Express
+            pre-dispatch WhatsApp photos, GST tax invoices, and Insured Pan-India Express
             Shipping.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
@@ -467,7 +467,7 @@ export default function AuthenticityPage() {
                 Zero Showroom Middlemen
               </h3>
               <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.85 }}>
-                Orders ship straight from our Pune workshop with ₹0 Pan-India insured courier and
+                Orders ship straight from our Pune workshop via Pan-India insured courier with
                 complimentary VOC-free racket assembly.
               </p>
             </div>
@@ -547,7 +547,7 @@ export default function AuthenticityPage() {
               Ready to verify your next blade or rubber sheet?
             </h2>
             <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(245, 239, 227, 0.82)' }}>
-              Pune Workshop · +91 72498 21567 · hello@tabletrex.in · Free ₹0 Insured Shipping
+              Pune Workshop · +91 72498 21567 · hello@tabletrex.in · Insured Pan-India Shipping
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>

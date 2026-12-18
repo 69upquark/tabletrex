@@ -47,7 +47,7 @@ export async function generateMetadata({ params }) {
     pct > 0 && mrpShort
       ? ` (${pct}% OFF MRP ${mrpShort}${savingsAmount > 0 ? `, Save ₹${savingsAmount.toLocaleString('en-IN')}` : ''})`
       : '';
-  const description = `${cleanName} at ${inrShort}${savingsNote}. Free India Shipping & Hologram Proof. Genuine ${product.brand} ${product.category} with VOC-free assembly at ${SITE_NAME}.`;
+  const description = `${cleanName} at ${inrShort}${savingsNote}. Insured India Shipping & Hologram Proof. Genuine ${product.brand} ${product.category} with VOC-free assembly at ${SITE_NAME}.`;
   const imagePath = product.image || DEFAULT_OG_IMAGE;
 
   return {

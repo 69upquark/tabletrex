@@ -270,7 +270,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
           </div>
 
           <div className="nav-mobile-footer">
-            <span className="nav-mobile-tagline">100% AUTHENTIC GEAR · FREE PAN-INDIA DELIVERY</span>
+            <span className="nav-mobile-tagline">100% AUTHENTIC GEAR · PAN-INDIA DISPATCH</span>
           </div>
         </div>
       </div>

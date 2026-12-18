@@ -290,7 +290,7 @@ export default function AcademyBulkClient() {
         ? `🏷️ *Academy Rebate (${summary.tier.percentLabel}):* − ${formatINR(summary.tierDiscount)}`
         : null,
       `💳 *Estimated Net Total:* ${formatINR(summary.netTotal)} (MRP ${formatINR(summary.totalMrp)})`,
-      '🚚 *Shipping:* ₹0 Free Insured Pan-India Express Shipping',
+      '🚚 *Shipping:* Insured Pan-India Express Shipping',
       '',
       '*Academy / Contact Details:*',
       coachName.trim() ? `• Coach / Captain: ${coachName.trim()}` : null,
@@ -747,7 +747,7 @@ export default function AcademyBulkClient() {
         </div>
         <div className="acad-line-stat">
           <span>Insured Pan-India Express Shipping</span>
-          <strong style={{ color: '#25d366' }}>₹0 (FREE)</strong>
+          <strong>Confirmed in Quote</strong>
         </div>
 
         <div className="acad-line-total">

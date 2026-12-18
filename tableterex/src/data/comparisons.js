@@ -56,7 +56,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Can I pair Tenergy 05 and Dignics 09C on the same custom racket at TableTrex?',
         answer:
-          'Yes! One of the most popular pro setups in India is Dignics 09C on the Forehand and Tenergy 05 on the Backhand. Use the TableTrex Custom Bat Builder for complimentary VOC-free gluing and free pan-India shipping.',
+          'Yes! One of the most popular pro setups in India is Dignics 09C on the Forehand and Tenergy 05 on the Backhand. Use the TableTrex Custom Bat Builder for complimentary VOC-free gluing and insured Pan-India express shipping.',
       },
     ],
   },
@@ -110,7 +110,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Are TableTrex Butterfly ALC blades 100% genuine Japan imports?',
         answer:
-          'Yes. Every Butterfly blade sold by TableTrex is sourced via authorized Indian distribution channels with original serial verification and insured pan-India shipping at ₹0.',
+          'Yes. Every Butterfly blade sold by TableTrex is sourced via authorized Indian distribution channels with original serial verification and insured Pan-India express shipping from Pune.',
       },
     ],
   },
@@ -272,7 +272,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'How fast does TableTrex deliver rubbers across India?',
         answer:
-          'All catalog orders include Free Insured Pan-India Express Shipping (₹0) dispatched from Pune, typically arriving in 2–5 business days.',
+          'All catalog orders dispatch from Pune via Insured Pan-India Express Shipping, typically arriving in 2–5 business days with courier rates confirmed at checkout.',
       },
     ],
   },
@@ -488,7 +488,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Can TableTrex build a complete custom bat with either blade?',
         answer:
-          'Yes! Select Butterfly Korbel or Donic Waldner Allplay in our Custom Bat Builder, choose two rubbers, and get free VOC-free gluing plus free pan-India shipping.',
+          'Yes! Select Butterfly Korbel or Donic Waldner Allplay in our Custom Bat Builder, choose two rubbers, and get free VOC-free gluing plus insured Pan-India express shipping.',
       },
     ],
   },
@@ -540,9 +540,9 @@ export const COMPARISON_MATCHUPS = [
           'If you want zero-hassle plug-and-play convenience around ₹3,175, the Waldner 5000 is excellent. If you plan to replace rubbers over time as you train at an academy, check our Custom Bat Builder.',
       },
       {
-        question: 'Does TableTrex ship ready bats free across India?',
+        question: 'Does TableTrex ship ready bats across India?',
         answer:
-          'Yes, all ready bats ship with Free Insured Pan-India Express Shipping (₹0) directly from Pune.',
+          'Yes, all ready bats ship directly from Pune via Insured Pan-India Express Shipping, with courier rates confirmed transparently at checkout.',
       },
     ],
   },
@@ -594,9 +594,9 @@ export const COMPARISON_MATCHUPS = [
           'If you already know how to topspin and want thicker 2.1mm sponge for noticeably faster drives and heavier spin serves, the Waldner 1000 feels a full tier livelier.',
       },
       {
-        question: 'Are both rackets delivered free anywhere in India?',
+        question: 'Are both rackets delivered anywhere in India with insured shipping?',
         answer:
-          'Yes—TableTrex provides Free Insured Pan-India Express Shipping (₹0) on every catalog order regardless of price.',
+          'Yes—TableTrex provides Insured Pan-India Express Shipping from Pune on every catalog order regardless of price, with courier rates confirmed at checkout.',
       },
     ],
   },
@@ -758,7 +758,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Are both rubbers covered by TableTrex genuine product guarantee?',
         answer:
-          'Yes, both ship sealed from authorized Butterfly India stock with Free Insured Pan-India Express Shipping.',
+          'Yes, both ship sealed from authorized Butterfly India stock with Insured Pan-India Express Shipping.',
       },
     ],
   },
@@ -920,7 +920,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Does TableTrex offer free VOC-free gluing if I order Glayzer 09C with a blade?',
         answer:
-          'Yes! All custom 3-piece builds in our Custom Bat Builder include free VOC-free gluing, precision cut, edge tape, and ₹0 pan-India shipping.',
+          'Yes! All custom 3-piece builds in our Custom Bat Builder include free VOC-free gluing, precision cut, edge tape, and insured Pan-India express shipping.',
       },
     ],
   },
@@ -974,7 +974,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Can I build a Tibhar Hybrid K3 + ALC blade combo on TableTrex?',
         answer:
-          'Yes! Open the TableTrex Custom Bat Builder to pair Hybrid K3 or Dignics 09C with any blade for complimentary assembly and ₹0 insured shipping across India.',
+          'Yes! Open the TableTrex Custom Bat Builder to pair Hybrid K3 or Dignics 09C with any blade for complimentary assembly and insured Pan-India express shipping.',
       },
     ],
   },

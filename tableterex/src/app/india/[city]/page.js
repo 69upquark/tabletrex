@@ -29,7 +29,7 @@ function getCityWhatsAppUrl(city) {
   const message = [
     `Hi TableTrex! 👋 I'm ordering from ${city.name}, ${city.state}.`,
     '',
-    `Please help me with gear recommendations / stock availability for ${city.deliveryEta} dispatch (₹0 Free Insured Express Shipping from Pune).`,
+    `Please help me with gear recommendations / stock availability for ${city.deliveryEta} dispatch (Insured Express Shipping from Pune).`,
     '',
     'Looking for: Ready Bat / Custom Blade + Rubber Setup / Academy Bulk Order',
   ].join('\n');
@@ -46,7 +46,7 @@ function getCityJsonLd(city, products) {
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: `Table Tennis Equipment in ${city.name}, ${city.state} | ${SITE_NAME}`,
-      description: `Buy genuine Butterfly, Nittaku, Donic & Tibhar table tennis blades, rubbers & rackets in ${city.name} with ${city.deliveryEta} delivery and ₹0 free insured express shipping from Pune.`,
+      description: `Buy genuine Butterfly, Nittaku, Donic & Tibhar table tennis blades, rubbers & rackets in ${city.name} with ${city.deliveryEta} delivery and insured express shipping from Pune.`,
       inLanguage: 'en-IN',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
@@ -110,7 +110,7 @@ export async function generateMetadata({ params }) {
 
   const canonicalPath = `/india/${city.slug}`;
   const title = `Table Tennis Rackets, Blades & Rubbers in ${city.name} — ${city.deliveryEta}`;
-  const description = `Shop 100% genuine Butterfly, Nittaku, Donic & Tibhar table tennis gear in ${city.name}, ${city.state}. ${city.deliveryEta} dispatch from Pune with ₹0 Free Insured Pan-India Express Shipping & free VOC-free bat assembly.`;
+  const description = `Shop 100% genuine Butterfly, Nittaku, Donic & Tibhar table tennis gear in ${city.name}, ${city.state}. ${city.deliveryEta} dispatch from Pune with Insured Pan-India Express Shipping & free VOC-free bat assembly.`;
 
   return {
     title,
@@ -596,7 +596,7 @@ export default async function IndiaCityHubPage({ params }) {
                 🚚 {city.deliveryEta}
               </span>
               <span className="city-eta-pill">
-                ₹0 Free Insured Express Shipping from Pune
+                Insured Express Shipping from Pune
               </span>
               <span className="city-eta-pill">📦 {city.courierPartner}</span>
             </div>

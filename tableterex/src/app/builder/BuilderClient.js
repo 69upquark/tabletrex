@@ -457,7 +457,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
               <p className="tt-builder-subtitle">
                 Take our 3-step playing style quiz or hand-pick any ITTF-approved blade,
                 forehand rubber, backhand rubber &amp; sheet color. Every
-                3-piece setup ships free across India with complimentary VOC-free workshop gluing.
+                3-piece setup includes complimentary VOC-free workshop gluing and insured Pan-India express dispatch.
               </p>
             </div>
 
@@ -471,8 +471,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                 <span>Branded Protective Edge Tape Applied</span>
               </div>
               <div className="tt-perk-line">
-                <span className="tt-perk-badge">₹0</span>
-                <span>Free Insured Pan-India Express Shipping</span>
+                <span className="tt-perk-badge">✓</span>
+                <span>Insured Pan-India Express Shipping</span>
               </div>
             </div>
           </div>
@@ -1106,8 +1106,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
               <div className="tt-assembly-callout">
                 <strong>Free VOC-Free Workshop Assembly + Flush Cut + Branded Edge Tape (₹0 extra)</strong>
                 <span>
-                  Includes pre-dispatch hologram photo verification via WhatsApp &amp; Free
-                  Insured Pan-India Express Shipping (₹0).
+                  Includes pre-dispatch hologram photo verification via WhatsApp &amp;
+                  Insured Pan-India Express Shipping.
                 </span>
               </div>
 
@@ -1122,7 +1122,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   <span>− {formatINR(activeSetup.savings)}</span>
                 </div>
                 <div className="tt-total-row">
-                  <span>Workshop Assembly &amp; Pan-India Shipping</span>
+                  <span>VOC-Free Workshop Assembly &amp; Edge Tape</span>
                   <span className="tt-free-tag">FREE (₹0)</span>
                 </div>
                 <div className="tt-total-grand">

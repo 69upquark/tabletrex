@@ -43,7 +43,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-tagline">
-          Official Butterfly, Nittaku, Donic &amp; Tibhar gear. Free India shipping &amp; assembly.
+          Official Butterfly, Nittaku, Donic &amp; Tibhar gear. Insured Pan-India shipping &amp; free assembly.
         </p>
 
         <div className="hero-cta-group" style={{ flexWrap: 'wrap' }}>

@@ -137,15 +137,15 @@ export default function StoreDrawer({
   if (cartTotal < PERK_TIER_1) {
     const rem = PERK_TIER_1 - cartTotal;
     perkPct = Math.min(100, Math.round((cartTotal / PERK_TIER_1) * 100));
-    perkText = `✓ Free Pan-India Shipping · Add ₹${rem.toLocaleString('en-IN')} for free edge tape`;
+    perkText = `Insured Pan-India courier · Add ₹${rem.toLocaleString('en-IN')} for free edge tape`;
   } else if (cartTotal < PERK_TIER_2) {
     const rem = PERK_TIER_2 - cartTotal;
     perkPct = Math.min(100, Math.round((cartTotal / PERK_TIER_2) * 100));
-    perkText = `✓ Free Shipping & Edge Tape · Add ₹${rem.toLocaleString('en-IN')} for free 3-star balls`;
+    perkText = `✓ Free Edge Tape unlocked · Add ₹${rem.toLocaleString('en-IN')} for free 3-star balls`;
   } else {
     perkPct = 100;
     allPerksUnlocked = true;
-    perkText = '✓ Free Shipping, Edge Tape & Balls Unlocked';
+    perkText = '✓ Free Edge Tape & 3-Star Balls Unlocked';
   }
 
   const handleQtyDelta = (itemKey, delta) => {
@@ -430,7 +430,7 @@ export default function StoreDrawer({
           </div>
         </div>
 
-        {/* ── Free Shipping + Perks Progress Bar (Bag Tab Only) ── */}
+        {/* ── Pro Perks Progress Bar (Bag Tab Only) ── */}
         {activeTab === 'bag' && cart.length > 0 && (
           <div
             style={{

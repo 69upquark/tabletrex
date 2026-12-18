@@ -774,7 +774,7 @@ export default function CompareInteractiveClient() {
             Put any two products from our 291-SKU Butterfly, Nittaku, Donic, and Tibhar catalog
             side-by-side. Compare live Indian TableTrex sale prices, 47% OFF MRP savings, speed,
             spin, control, and origin—then add directly to bag or pair them in our Custom Bat Builder
-            with free VOC-free workshop gluing and ₹0 insured pan-India shipping.
+            with free VOC-free workshop gluing and insured pan-India shipping.
           </p>
         </header>
 
@@ -796,7 +796,7 @@ export default function CompareInteractiveClient() {
               ))}
             </div>
             <span className="cmp-presets-label">
-              Showing {categoryPool.length} SKUs · Free Pan-India Shipping ₹0
+              Showing {categoryPool.length} SKUs · Insured Pan-India Shipping
             </span>
           </div>
 
@@ -969,7 +969,7 @@ export default function CompareInteractiveClient() {
                     </div>
                     <div>
                       <span className="cmp-meta-k">Pan-India Shipping</span>
-                      <span className="cmp-meta-v">₹0 Free Insured</span>
+                      <span className="cmp-meta-v">Insured Express</span>
                     </div>
                   </div>
 

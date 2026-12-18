@@ -27,7 +27,7 @@ export const INDIA_CITIES = [
       {
         question: 'How fast does TableTrex deliver table tennis gear in Pune?',
         answer:
-          'Orders placed from Pune dispatch directly from our Pune warehouse with Next-Day / 1–2 Business Days delivery and ₹0 Free Insured Express Shipping on every order.',
+          'Orders placed from Pune dispatch directly from our Pune warehouse with Next-Day / 1–2 Business Days Insured Express delivery, with courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Can I get custom blade and rubber assembly before delivery in Pune?',
@@ -63,7 +63,7 @@ export const INDIA_CITIES = [
       {
         question: 'What is the shipping time and cost from TableTrex to Mumbai?',
         answer:
-          'Because our fulfillment workshop is in Pune, Mumbai, Thane, and Navi Mumbai orders arrive in Next-Day / 1–2 Business Days with ₹0 Free Insured Express Shipping.',
+          'Because our fulfillment workshop is in Pune, Mumbai, Thane, and Navi Mumbai orders arrive in Next-Day / 1–2 Business Days via Blue Dart Express & Maharashtra Overnight Surface/Air, with insured courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Which table tennis rubbers resist Mumbai humidity best?',
@@ -99,7 +99,7 @@ export const INDIA_CITIES = [
       {
         question: 'How long does delivery take to Bengaluru pincodes?',
         answer:
-          'All orders to Bengaluru ship via Insured Air in 2–3 Business Days at ₹0 shipping cost, packed in crush-proof corrugated boxes.',
+          'All orders to Bengaluru ship from Pune via Insured Air in 2–3 Business Days, packed in crush-proof corrugated boxes with courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Can corporate teams in Whitefield or ORR order multiple rackets with GST billing?',
@@ -122,7 +122,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Delhi NCR’s extreme 42°C+ summer heat and bone-dry winters demand careful bat storage. Never leave your racket inside a parked car or sunlit kit bag—high heat dries rubber polymers and risks wood ply warping. In winter (below 12°C), store your bat indoors at room temperature before practice.',
     localFocus:
-      'Powering competitive paddlers across Talkatora, Thyagaraj, Siri Fort, Dwarka, Noida, and Gurugram academies as well as CBSE, DU, and university championship circuits. From affordable school rackets under ₹2,000 to Viscaria and Dignics match kits, we ship insured by air with zero shipping fee.',
+      'Powering competitive paddlers across Talkatora, Thyagaraj, Siri Fort, Dwarka, Noida, and Gurugram academies as well as CBSE, DU, and university championship circuits. From affordable school rackets under ₹2,000 to Viscaria and Dignics match kits, we ship insured by air directly from Pune.',
     featuredProductIds: [
       'tt-but-013',
       'tt-tib-261',
@@ -135,7 +135,7 @@ export const INDIA_CITIES = [
       {
         question: 'How many days does TableTrex take to deliver to Delhi, Noida, and Gurugram?',
         answer:
-          'Delhi NCR shipments fly via Blue Dart Air / Delhivery Express Air in 2–3 Business Days with ₹0 Free Insured Pan-India Express Shipping.',
+          'Delhi NCR shipments fly via Blue Dart Air / Delhivery Express Air in 2–3 Business Days with Insured Pan-India Express Shipping from Pune and courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Are Butterfly Viscaria and Tenergy 05 genuine with manufacturer packaging?',
@@ -171,7 +171,7 @@ export const INDIA_CITIES = [
       {
         question: 'What is the delivery ETA for Chennai and Tamil Nadu orders?',
         answer:
-          'Chennai metro orders arrive in 2–3 Business Days via Insured Air at ₹0 shipping cost, securely cushioned against transit impact.',
+          'Chennai metro orders arrive in 2–3 Business Days via Insured Air from Pune, securely cushioned against transit impact with courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Which balls and rubbers are most popular among Chennai academies?',
@@ -207,7 +207,7 @@ export const INDIA_CITIES = [
       {
         question: 'How quickly do TableTrex orders reach Hyderabad and Secunderabad?',
         answer:
-          'Hyderabad orders typically deliver in 2–3 Business Days via Insured Air / Overnight Corridor Express with ₹0 Free Insured Shipping.',
+          'Hyderabad orders typically deliver in 2–3 Business Days via Insured Air / Overnight Corridor Express from Pune, with courier charges confirmed transparently at checkout.',
       },
       {
         question: 'Can I upgrade my pre-assembled bat to a custom blade + rubber setup?',
@@ -243,7 +243,7 @@ export const INDIA_CITIES = [
       {
         question: 'How long does shipping take from TableTrex to Kolkata?',
         answer:
-          'Orders to Kolkata and Howrah ship via Insured Air and arrive in 2–3 Business Days with ₹0 shipping fees.',
+          'Orders to Kolkata and Howrah ship from Pune via Insured Air and arrive in 2–3 Business Days, with insured courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Do you stock long-pips and defensive choppers’ gear for Kolkata club players?',
@@ -279,7 +279,7 @@ export const INDIA_CITIES = [
       {
         question: 'What is the delivery timeline to Ahmedabad and Gandhinagar?',
         answer:
-          'Deliveries to Ahmedabad and Gandhinagar arrive in 2–3 Business Days via Insured Air/Express Corridor with ₹0 shipping charge.',
+          'Deliveries to Ahmedabad and Gandhinagar arrive in 2–3 Business Days via Insured Air/Express Corridor from Pune, with courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Which blades and rubbers work best for fast attacking styles in Ahmedabad?',
@@ -302,7 +302,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Chandigarh’s crisp winter mornings and hot dry summers create wide temperature swings. Keep your bat out of cold car boots in December–January (cold sponge loses rebound) and out of hot cars in May–June; warm the ball and rubber with 5 minutes of steady rallies before match play.',
     localFocus:
-      'Supporting Tricity players across Sector-23 TT Hall, Mohali, Panchkula, and Panjab University / school national qualifiers. Academies and players across the Tricity get verified Japanese and German gear, complimentary VOC-free assembly, and ₹0 insured air delivery.',
+      'Supporting Tricity players across Sector-23 TT Hall, Mohali, Panchkula, and Panjab University / school national qualifiers. Academies and players across the Tricity get verified Japanese and German gear, complimentary VOC-free assembly, and insured air delivery from Pune.',
     featuredProductIds: [
       'tt-but-013',
       'tt-tib-265',
@@ -315,7 +315,7 @@ export const INDIA_CITIES = [
       {
         question: 'How long does TableTrex take to deliver to Chandigarh, Mohali, and Panchkula?',
         answer:
-          'Tricity orders ship insured via Delhivery Air / Blue Dart Express and arrive in 3–4 Business Days at ₹0 shipping cost.',
+          'Tricity orders ship insured from Pune via Delhivery Air / Blue Dart Express and arrive in 3–4 Business Days, with courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Does TableTrex offer free custom racket gluing for Tricity players?',
@@ -338,7 +338,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Nagpur’s extreme summer heat (44°C+) can quickly dry out topsheets and stress adhesive bonds if rackets are left in hot transport. Always keep your racket in an insulated padded case indoors, and clean dust off rubbers with VOC-free cleaner after every academy session.',
     localFocus:
-      'Connecting Vidarbha’s district, school, and club paddlers directly to our Pune warehouse. Whether equipping school teams under ₹2,000 per bat or upgrading state-level loopers to Tibhar Powerwood and Butterfly ALC setups, Nagpur orders ship insured at ₹0.',
+      'Connecting Vidarbha’s district, school, and club paddlers directly to our Pune warehouse. Whether equipping school teams under ₹2,000 per bat or upgrading state-level loopers to Tibhar Powerwood and Butterfly ALC setups, Nagpur orders ship insured directly from Pune.',
     featuredProductIds: [
       'tt-but-001',
       'tt-tib-261',
@@ -351,7 +351,7 @@ export const INDIA_CITIES = [
       {
         question: 'What is the shipping ETA and fee for Nagpur orders?',
         answer:
-          'Orders from Pune to Nagpur typically reach in 3–4 Business Days (often faster within Maharashtra) with ₹0 Free Insured Express Shipping.',
+          'Orders from Pune to Nagpur typically reach in 3–4 Business Days (often faster within Maharashtra) via Insured Express Shipping, with courier rates confirmed transparently at checkout.',
       },
       {
         question: 'What are the best budget rackets for Nagpur school tournaments?',
@@ -387,7 +387,7 @@ export const INDIA_CITIES = [
       {
         question: 'How many days does delivery take to Jaipur and Rajasthan?',
         answer:
-          'Jaipur orders ship from Pune via Delhivery Air / Blue Dart Express in 3–4 Business Days with ₹0 Free Insured Shipping.',
+          'Jaipur orders ship from Pune via Delhivery Air / Blue Dart Express in 3–4 Business Days with Insured Express Shipping and courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Are all blades and rubbers protected against heat/transit damage?',
@@ -410,7 +410,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Surat’s warm coastal-adjacent humidity makes topsheets feel slick during heavy multi-ball training. Keep a clean towel court-side, clean rubbers post-practice with VOC-free cleaner, and seal with protective films + silica gel inside your racket case to maintain maximum spin bite.',
     localFocus:
-      'Supporting Surat’s energetic academy and school circuits across Athwa, Vesu, Adajan, and Piplod. From beginner Butterfly RDJ bats and Donic 3-star balls to custom offensive builds with free VOC-free assembly, Surat orders enjoy direct Western Corridor shipping at ₹0.',
+      'Supporting Surat’s energetic academy and school circuits across Athwa, Vesu, Adajan, and Piplod. From beginner Butterfly RDJ bats and Donic 3-star balls to custom offensive builds with free VOC-free assembly, Surat orders enjoy direct Western Corridor insured express shipping from Pune.',
     featuredProductIds: [
       'tt-but-003',
       'tt-don-209',
@@ -423,7 +423,7 @@ export const INDIA_CITIES = [
       {
         question: 'How fast does TableTrex deliver table tennis equipment to Surat?',
         answer:
-          'Surat orders dispatch from Pune via Western Corridor Express / Blue Dart in 3–4 Business Days with ₹0 Free Insured Shipping.',
+          'Surat orders dispatch from Pune via Western Corridor Express / Blue Dart in 3–4 Business Days with Insured Express Shipping and courier rates confirmed transparently at checkout.',
       },
       {
         question: 'Can I customize sponge thickness and grip style before shipping to Surat?',

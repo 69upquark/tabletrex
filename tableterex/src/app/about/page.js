@@ -19,8 +19,8 @@ const PILLARS = [
   },
   {
     num: '03',
-    title: 'FREE INSURED PAN-INDIA EXPRESS SHIPPING',
-    desc: 'Every catalog order ships free (₹0) across India in crush-proof boxes via Bluedart, Delhivery, or DTDC Insured Air—with same-day dispatch on orders confirmed before 2 PM IST (Mon–Sat).',
+    title: 'INSURED PAN-INDIA EXPRESS SHIPPING',
+    desc: 'Every catalog order ships across India in crush-proof boxes via Bluedart, Delhivery, or DTDC Insured Air—with same-day dispatch on orders confirmed before 2 PM IST (Mon–Sat).',
   },
   {
     num: '04',
@@ -107,7 +107,7 @@ export default function AboutPage() {
               </div>
               <div className="about-hero-stat">
                 <span className="about-hero-stat-num">₹0</span>
-                <span className="about-hero-stat-label">Insured Pan-India Express Shipping</span>
+                <span className="about-hero-stat-label">VOC-Free Workshop Assembly</span>
               </div>
               <div className="about-hero-stat">
                 <span className="about-hero-stat-num">2 PM IST</span>
@@ -136,7 +136,7 @@ export default function AboutPage() {
                 From our workshop in Pune, Maharashtra, TableTrex brings together 291+ pro SKUs across 5
                 authorized global brands—Butterfly, Nittaku, Donic, Tibhar, and Looop. Every order includes
                 pre-dispatch hologram photo verification, free VOC-free gluing &amp; edge taping, GST tax
-                invoices, and free insured pan-India express delivery.
+                invoices, and insured pan-India express delivery.
               </p>
               <blockquote className="about-story-quote">
                 &ldquo;A player’s racket is an extension of their nervous system. When the equipment is genuine and balanced to the millimeter, confidence transforms into champions.&rdquo;

@@ -1,7 +1,7 @@
 'use client';
 
 const STATS = [
-  { num: '₹',    unit: '0',     label: 'Free Insured Pan-India Shipping'       },
+  { num: 'PAN',  unit: '-IN',   label: 'Insured Express Dispatch'              },
   { num: 'SAME', unit: '-DAY',  label: 'Dispatch (Orders Before 2 PM IST)'     },
   { num: '100',  unit: '%',     label: 'Authentic Hologram Verified'           },
   { num: 'VOC',  unit: '-FREE', label: 'Free Custom Bat Assembly'              },

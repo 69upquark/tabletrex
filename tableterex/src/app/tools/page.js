@@ -33,9 +33,9 @@ const TOOLS_FAQS = [
       'Because natural wood plies and sponge batches vary by ±2g–4g from factory to factory, our calculator explicitly displays an Estimated Range by blade class (82g–92g) and cut rubber class (43g–52g, or lighter for pips/anti) plus optional +5g glue and edge tape. You can request a lighter or heavier blade selection in your order notes or WhatsApp confirmation.',
   },
   {
-    question: 'Is workshop assembly and Pan-India shipping free on calculated setups?',
+    question: 'Is workshop assembly free on calculated custom setups?',
     answer:
-      'Yes. Every 3-piece custom setup (Blade + FH Rubber + BH Rubber) includes complimentary VOC-free workshop gluing, flush blade trimming, branded edge tape, and ₹0 Free Insured Pan-India Express Shipping dispatched from Pune, Maharashtra.',
+      'Yes. Every 3-piece custom setup (Blade + FH Rubber + BH Rubber) includes complimentary VOC-free workshop gluing, flush blade trimming, and branded edge tape, dispatched via Insured Pan-India Express Shipping from Pune, Maharashtra.',
   },
 ];
 
@@ -44,7 +44,7 @@ export const metadata = {
     absolute: 'Table Tennis Racket Weight, Speed & Balance Calculator | TableTrex',
   },
   description:
-    'Calculate estimated assembled table tennis racket weight, head balance, Speed/Spin/Control/Dwell telemetry, and live INR savings across Butterfly, Nittaku, Donic & Tibhar blades and rubbers. Includes cut rubber sizing, +5g glue/edge tape, and ₹0 Free Insured Pan-India Express Shipping.',
+    'Calculate estimated assembled table tennis racket weight, head balance, Speed/Spin/Control/Dwell telemetry, and live INR savings across Butterfly, Nittaku, Donic & Tibhar blades and rubbers. Includes cut rubber sizing, +5g glue/edge tape, and Insured Pan-India Express Shipping.',
   keywords: [
     'table tennis racket weight calculator',
     'ping pong bat weight speed balance calculator',
@@ -76,7 +76,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Table Tennis Racket Weight, Speed & Balance Calculator | TableTrex',
     description:
-      'Estimate assembled bat weight (168g–190g+), balance, Speed/Spin/Control telemetry & add directly to your bag with ₹0 Pan-India shipping.',
+      'Estimate assembled bat weight (168g–190g+), balance, Speed/Spin/Control telemetry & add directly to your bag with insured Pan-India shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -287,7 +287,7 @@ export default function ToolsPage() {
               <span className="tools-hero-pill">95+ Blades &amp; 90+ Rubbers</span>
               <span className="tools-hero-pill">Cut Size Weight Adjustment</span>
               <span className="tools-hero-pill">+5g VOC-Free Glue &amp; Tape</span>
-              <span className="tools-hero-pill">₹0 Pan-India Express Shipping</span>
+              <span className="tools-hero-pill">Insured Pan-India Express Shipping</span>
             </div>
           </header>
 

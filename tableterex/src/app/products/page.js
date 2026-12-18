@@ -41,8 +41,8 @@ const VALUE_PROPS = [
         <circle cx="18.5" cy="18.5" r="2.5" />
       </svg>
     ),
-    title: 'Free Pan-India Dispatch',
-    desc: '₹0 insured express shipping',
+    title: 'Insured Express Dispatch',
+    desc: 'Pan-India air & surface courier',
   },
   {
     icon: (

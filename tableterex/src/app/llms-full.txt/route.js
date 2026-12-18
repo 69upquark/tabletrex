@@ -98,7 +98,7 @@ export async function GET() {
 - **Workshop & Dispatch Hub:** Pune, Maharashtra, India
 - **WhatsApp Concierge & Direct Orders:** +91 72498 21567 (https://wa.me/917249821567)
 - **Official Support Email:** ${STORE_EMAIL} (Direct phone: ${STORE_PHONE})
-- **Shipping Policy:** ₹0 Free Insured Pan-India Express Shipping on every catalog order (zero minimum cart value; 0–1 day dispatch; 2–5 day insured delivery across India)
+- **Shipping Policy:** Insured Pan-India Express Shipping (standard courier rates apply; 0–1 day dispatch; 2–5 day insured delivery across India)
 - **Returns & Exchange:** 7-day return/exchange window (${SITE_URL}/return-policy)
 - **Authenticity Guarantee & Verification:** Pre-dispatch hologram photo verification + sealed official distributor stock from Butterfly, Nittaku, Donic, Tibhar, and Looop (${SITE_URL}/authenticity)
 - **Workshop Assembly:** Free VOC-Free Assembly + Edge Tape (water-based latex gluing, pressure-rolling, edge sealing, and flush contour trim on custom blade + rubber orders)
@@ -136,7 +136,7 @@ ${cityLines}
 ${blogLines}
 
 ## 8. Complete ${ALL_PRODUCTS.length}-SKU Live INR Pricing Table
-All prices below are in Indian Rupees (INR ₹), inclusive of GST, eligible for ₹0 Free Insured Pan-India Express Shipping.
+All prices below are in Indian Rupees (INR ₹), inclusive of GST, with Insured Pan-India Express Shipping (standard courier rates apply).
 
 | ID | Brand | Category | Product | Sale Price INR | MRP INR | URL |
 | --- | --- | --- | --- | --- | --- | --- |

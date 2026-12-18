@@ -195,7 +195,7 @@ export default function ExitOfferBot() {
       `🎯 *Budget & Style:* ${lookingFor}`,
       ...cartLines,
       '',
-      '🚚 Free Insured Pan-India Express Shipping (₹0)',
+      '🚚 *Shipping:* Insured Pan-India Express Courier',
       sourceLabel && sourceLabel !== 'Direct' ? `📣 Source: ${sourceLabel}` : null,
     ].filter((line) => line !== null);
 

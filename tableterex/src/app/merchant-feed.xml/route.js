@@ -62,14 +62,6 @@ export async function GET() {
       ${mpn ? `<g:mpn>${mpn}</g:mpn>` : ''}
       <g:google_product_category>${googleCategory}</g:google_product_category>
       <g:product_type>${productType}</g:product_type>
-      <g:shipping>
-        <g:country>IN</g:country>
-        <g:price>0.00 INR</g:price>
-        <g:min_handling_time>0</g:min_handling_time>
-        <g:max_handling_time>1</g:max_handling_time>
-        <g:min_transit_time>2</g:min_transit_time>
-        <g:max_transit_time>5</g:max_transit_time>
-      </g:shipping>
     </item>`;
   }).join('\n');
 

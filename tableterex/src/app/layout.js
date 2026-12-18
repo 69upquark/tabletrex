@@ -16,7 +16,7 @@ export const metadata = {
     template: '%s | TableTrex India',
   },
   description:
-    'Shop 100% authentic Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and 3-star balls in India at competitive wholesale-direct prices with free VOC-free assembly and free insured Pan-India express shipping (₹0).',
+    'Shop 100% authentic Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and 3-star balls in India at competitive wholesale-direct prices with free VOC-free assembly and insured Pan-India express dispatch.',
   keywords: [
     'table tennis equipment india',
     'buy table tennis racket india',

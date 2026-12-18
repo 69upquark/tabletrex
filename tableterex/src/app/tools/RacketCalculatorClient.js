@@ -370,7 +370,7 @@ export default function RacketCalculatorClient() {
 📊 *Stats:* Speed ${telemetry.stats.speed} · Spin ${telemetry.stats.spin} · Control ${telemetry.stats.control} · Dwell ${telemetry.stats.dwell}
 
 💰 *Combined Price:* ${formatINR(telemetry.totalPrice)} (MRP ${formatINR(telemetry.totalMrp)} · Save ${formatINR(telemetry.savings)})
-🚚 *Shipping:* ₹0 Free Insured Pan-India Express Shipping
+🚚 *Shipping:* Insured Pan-India Express Shipping
 🔗 *Open in Builder:* ${setupUrl}`;
 
     return `https://wa.me/917249821567?text=${encodeURIComponent(msg)}`;
@@ -1146,7 +1146,7 @@ export default function RacketCalculatorClient() {
             </span>
           </div>
           <div style={{ marginTop: 8, fontSize: '0.76rem', color: '#ffb18b', fontWeight: 700 }}>
-            ✓ Free VOC-Free Assembly + Edge Tape (₹0) · ✓ Free Insured Pan-India Express Shipping (₹0)
+            ✓ Free VOC-Free Assembly + Edge Tape (₹0) · ✓ Insured Pan-India Express Shipping
           </div>
         </div>
 

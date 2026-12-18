@@ -362,7 +362,7 @@ export const BLOG_POSTS = [
     faqs: [
       {
         question: 'Where can I buy 100% genuine Butterfly, Nittaku, Donic, and Tibhar gear at the best price in India?',
-        answer: 'TableTrex (tabletrex.in) supplies authentic Butterfly, Nittaku, Donic, and Tibhar blades, rubbers, ready bats, and 3-star balls across India at wholesale-direct prices—typically around 47% below retail MRP, inclusive of GST and free Pan-India insured shipping.',
+        answer: 'TableTrex (tabletrex.in) supplies authentic Butterfly, Nittaku, Donic, and Tibhar blades, rubbers, ready bats, and 3-star balls across India at wholesale-direct prices—typically around 47% below retail MRP, inclusive of GST with insured Pan-India express shipping from Pune.',
       },
       {
         question: 'Does TableTrex assemble custom rackets before shipping?',
@@ -666,7 +666,7 @@ export const BLOG_POSTS = [
     image: '/images/products/tt-but-012-butterfly-wakaba-1000.webp',
     featured: true,
     excerpt:
-      'Discover the best genuine Butterfly, Donic, and Tibhar table tennis rackets under ₹2,000 in India—plus sub-₹2,000 wood blades and Free Insured Pan-India Express Shipping on every order.',
+      'Discover the best genuine Butterfly, Donic, and Tibhar table tennis rackets under ₹2,000 in India—plus sub-₹2,000 wood blades and Insured Pan-India Express Shipping from Pune.',
     tags: [
       'Best Table Tennis Racket Under 2000 India',
       'Table Tennis Bat Under 1000 India',
@@ -692,12 +692,12 @@ export const BLOG_POSTS = [
     takeaways: [
       'Under ₹1,000, Butterfly RDJ S1 (₹810) and Butterfly RDJ S3 (₹921) ship with ITTF-approved rubber topsheets—far superior to toy-grade supermarket bats.',
       'In the ₹1,200–₹2,000 sweet spot, Butterfly WAKABA 1000 (₹1,730), Donic Waldner 900 Bat (₹1,852), and Butterfly TIMO BOLL 3000 (₹1,921) unlock reliable topspin and serve spin.',
-      'Every order at TableTrex includes Free Insured Pan-India Express Shipping (₹0 shipping fee) and wholesale-direct ~47% off Indian MRP pricing.',
+      'Every order at TableTrex dispatches from Pune via Insured Pan-India Express Shipping (courier rates confirmed at checkout) alongside wholesale-direct ~47% off Indian MRP pricing.',
     ],
     content: [
       {
         heading: 'Why Most Sub-₹2,000 Table Tennis Bats Disappoint Indian Beginners',
-        text: 'Most rackets sold under ₹2,000 on general marketplaces rely on stiff, non-elastic rubber sheets bonded over brittle plywood. When a 40+ ABS plastic ball hits a dead sponge, it slips rather than gripping—making it nearly impossible to learn a proper topspin loop or spin serve.\n\nBecause TableTrex operates on wholesale-direct pricing (~47% below printed Indian MRP), genuine ITTF-brand rackets from Butterfly, Donic, and Tibhar that normally retail between ₹1,530 and ₹3,630 fall squarely under ₹2,000—with Free Insured Pan-India Express Shipping on every order.',
+        text: 'Most rackets sold under ₹2,000 on general marketplaces rely on stiff, non-elastic rubber sheets bonded over brittle plywood. When a 40+ ABS plastic ball hits a dead sponge, it slips rather than gripping—making it nearly impossible to learn a proper topspin loop or spin serve.\n\nBecause TableTrex operates on wholesale-direct pricing (~47% below printed Indian MRP), genuine ITTF-brand rackets from Butterfly, Donic, and Tibhar that normally retail between ₹1,530 and ₹3,630 fall squarely under ₹2,000—with Insured Pan-India Express Shipping from Pune.',
       },
       {
         heading: 'Best Table Tennis Rackets Under ₹2,000 in India (Verified 2026 Price List)',
@@ -726,8 +726,8 @@ export const BLOG_POSTS = [
         answer: 'For developing topspin and offensive club rallies, Butterfly TIMO BOLL 3000 (₹1,921), Donic Waldner 900 Bat (₹1,852), and Butterfly WAKABA 1000 (₹1,730) are the highest-performing genuine bats under ₹2,000. Under ₹1,000, Butterfly RDJ S1 (₹810) and Butterfly RDJ S3 (₹921) lead on control and ITTF topsheet grip.',
       },
       {
-        question: 'Are rackets under ₹2,000 at TableTrex eligible for free shipping across India?',
-        answer: 'Yes. TableTrex provides Free Insured Pan-India Express Shipping (₹0 shipping cost) on all catalog orders across India—whether you order an ₹810 entry bat or a pro custom blade.',
+        question: 'Are rackets under ₹2,000 at TableTrex eligible for insured Pan-India shipping?',
+        answer: 'Yes. TableTrex provides Insured Pan-India Express Shipping from Pune on all catalog orders across India—whether you order an ₹810 entry bat or a pro custom blade, with courier rates confirmed at checkout.',
       },
       {
         question: 'Should I buy a ₹1,800 ready bat or a separate blade under ₹2,000?',
@@ -817,7 +817,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'Does TableTrex assemble custom intermediate bats before shipping?',
-        answer: 'Yes. Ordering your blade and two rubbers together from TableTrex includes complimentary workshop assembly using VOC-free water-based glue, precision trimming, edge tape, and Free Insured Pan-India Express Shipping.',
+        answer: 'Yes. Ordering your blade and two rubbers together from TableTrex includes complimentary workshop assembly using VOC-free water-based glue, precision trimming, edge tape, and Insured Pan-India Express Shipping.',
       },
     ],
   },
@@ -942,7 +942,7 @@ export const BLOG_POSTS = [
     takeaways: [
       'Match blade stiffness to rubber sponge hardness: pair stiff ALC carbon blades with medium or hybrid sponges, and pair flexible 5-ply wood blades with crisp 47.5° tensors.',
       'Use a softer sponge (or 1.9–2.0mm thickness) on your backhand than your forehand so compact blocks and flicks stay safe.',
-      'Across ₹4,148 to ₹24,979, every TableTrex custom combo includes free VOC-free workshop assembly, edge tape, and Free Insured Pan-India Express Shipping.',
+      'Across ₹4,148 to ₹24,979, every TableTrex custom combo includes free VOC-free workshop assembly, edge tape, and Insured Pan-India Express Shipping.',
     ],
     content: [
       {
@@ -981,7 +981,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'Does TableTrex charge extra for cutting and gluing custom combos?',
-        answer: 'No. Workshop assembly with VOC-free water-based glue, precision roller bonding, edge tape, and Insured Pan-India Express Shipping are 100% free.',
+        answer: 'No. Workshop assembly with VOC-free water-based glue, precision roller bonding, and edge tape are complimentary—and orders dispatch from Pune via Insured Pan-India Express Shipping with courier rates confirmed at checkout.',
       },
     ],
   },
@@ -1038,7 +1038,7 @@ export const BLOG_POSTS = [
       },
       {
         heading: '3. Why ₹1,500 "Tenergy" Listings Are Fake vs. TableTrex’s ₹5,610 Direct Price',
-        text: 'Indian players frequently see "Butterfly Tenergy 05" listed for ₹1,400–₹1,800 on open e-commerce marketplaces or unverified social pages. Economically, it is impossible for an authentic Japanese Tamasu Co. Spring Sponge sheet to sell at ₹1,500 anywhere in the world after Japanese manufacturing costs, international freight, and Indian customs duties.\n\nThose ₹1,500 sheets are third-party replicas with hard, non-catapult rubber that plays worse than an entry-level training bat and fails ITTF tournament inspection.\n\nAt TableTrex, our direct wholesale-to-player sourcing bypasses multi-tier retail markups so you get 100% genuine Butterfly TENERGY 05 at ₹5,610.00 (47% off ₹10,600 MRP) and Butterfly VISCARIA FL at ₹12,489.00 (47% off ₹23,600 MRP)—complete with an official GST invoice, a WhatsApp pre-dispatch photo of your exact box hologram and serial number before shipping, and Free Insured Pan-India Express Shipping.',
+        text: 'Indian players frequently see "Butterfly Tenergy 05" listed for ₹1,400–₹1,800 on open e-commerce marketplaces or unverified social pages. Economically, it is impossible for an authentic Japanese Tamasu Co. Spring Sponge sheet to sell at ₹1,500 anywhere in the world after Japanese manufacturing costs, international freight, and Indian customs duties.\n\nThose ₹1,500 sheets are third-party replicas with hard, non-catapult rubber that plays worse than an entry-level training bat and fails ITTF tournament inspection.\n\nAt TableTrex, our direct wholesale-to-player sourcing bypasses multi-tier retail markups so you get 100% genuine Butterfly TENERGY 05 at ₹5,610.00 (47% off ₹10,600 MRP) and Butterfly VISCARIA FL at ₹12,489.00 (47% off ₹23,600 MRP)—complete with an official GST invoice, a WhatsApp pre-dispatch photo of your exact box hologram and serial number before shipping, and Insured Pan-India Express Shipping.',
       },
     ],
     faqs: [
@@ -1052,7 +1052,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'Does TableTrex provide a GST invoice and insured shipping for Butterfly blades and rubbers?',
-        answer: 'Yes. Every order includes an official TableTrex GST tax invoice for authenticity and warranty traceability, plus Free Insured Pan-India Express Shipping in protective crush-proof packaging.',
+        answer: 'Yes. Every order includes an official TableTrex GST tax invoice for authenticity and warranty traceability, plus Insured Pan-India Express Shipping in protective crush-proof packaging.',
       },
     ],
   },
@@ -1109,7 +1109,7 @@ export const BLOG_POSTS = [
       },
       {
         heading: 'Blade Pairing Advice for Long Pips & Anti-Spin Setups',
-        text: 'Avoid pairing OX long pips or Anti-Spin rubbers with ultra-fast outer-carbon blades like Viscaria or Primorac Carbon—excessive catapult makes passive blocks fly off the end of the table before the pips can flex.\n\nInstead, pair your pips or Super Anti sheet with a high-feedback all-wood or defensive inner-fiber frame:\n\n• Controlled All-Wood Allround: Butterfly PRIMORAC FL (₹3,879) or Donic Persson Exclusive (₹1,682) gives you enough forehand power for topspin counters while keeping backhand pips blocks short and low.\n\n• Dedicated Defensive Stability: Donic Defplay Inner Carbon (₹4,328) offers an oversized, vibration-damped sweet spot built specifically for choppers and twiddlers.\n\nPro tip: Pick a Straight (ST) handle if you frequently twiddle your bat mid-rally, and mention "Assemble Racket" at checkout so TableTrex’s workshop mounts your pips/anti-spin sheet neatly with VOC-free adhesive and Free Insured Pan-India Express Shipping.',
+        text: 'Avoid pairing OX long pips or Anti-Spin rubbers with ultra-fast outer-carbon blades like Viscaria or Primorac Carbon—excessive catapult makes passive blocks fly off the end of the table before the pips can flex.\n\nInstead, pair your pips or Super Anti sheet with a high-feedback all-wood or defensive inner-fiber frame:\n\n• Controlled All-Wood Allround: Butterfly PRIMORAC FL (₹3,879) or Donic Persson Exclusive (₹1,682) gives you enough forehand power for topspin counters while keeping backhand pips blocks short and low.\n\n• Dedicated Defensive Stability: Donic Defplay Inner Carbon (₹4,328) offers an oversized, vibration-damped sweet spot built specifically for choppers and twiddlers.\n\nPro tip: Pick a Straight (ST) handle if you frequently twiddle your bat mid-rally, and mention "Assemble Racket" at checkout so TableTrex’s workshop mounts your pips/anti-spin sheet neatly with VOC-free adhesive and Insured Pan-India Express Shipping.',
       },
     ],
     faqs: [

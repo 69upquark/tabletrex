@@ -48,7 +48,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, and ready bats with live INR pricing & free pan-India shipping.',
+      'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, and ready bats with live INR pricing & insured pan-India shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };

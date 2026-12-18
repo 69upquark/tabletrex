@@ -132,7 +132,7 @@ export default function BlogHero({
                 Verified Butterfly, Donic, Nittaku &amp; Tibhar Pricing
               </span>
               <span className="blog-hero-stmt-line">
-                Free Assembly &amp; Insured Pan-India Express Shipping
+                Free VOC-Free Assembly &amp; Insured Pan-India Courier
               </span>
             </div>
 

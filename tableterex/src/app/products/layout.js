@@ -11,10 +11,10 @@ import {
 
 const title = 'All Table Tennis Blades, Rubbers, Rackets & Balls';
 const description =
-  'Browse 291+ authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India at competitive wholesale-direct prices with free insured Pan-India express shipping (₹0).';
+  'Browse 291+ authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India at competitive wholesale-direct prices with insured Pan-India express dispatch.';
 const ogTitle = 'Shop Authentic Table Tennis Gear Online India | TableTrex';
 const ogDescription =
-  'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, match bats & 3-star balls with free insured Pan-India express delivery.';
+  'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, match bats & 3-star balls with insured Pan-India express dispatch.';
 
 export const metadata = {
   title,

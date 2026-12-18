@@ -30,7 +30,7 @@ const PRICE_LIST_FAQS = [
   {
     question: 'What is the shipping cost for orders placed from this wholesale price list?',
     answer:
-      'Every catalog order qualifies for ₹0 Free Insured Pan-India Express Shipping — with zero minimum order threshold. Dispatches leave our Pune warehouse in tamper-proof, shock-protected packaging with end-to-end transit insurance across 19,000+ Indian pin codes.',
+      'Every catalog order dispatches from our Pune warehouse via Insured Pan-India Express Shipping in tamper-proof, shock-protected packaging with end-to-end transit insurance across 19,000+ Indian pin codes. Courier charges are calculated transparently at checkout.',
   },
   {
     question: 'Do you provide Free VOC-free rubber gluing and custom blade assembly?',
@@ -44,7 +44,7 @@ export const metadata = {
     absolute: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
   },
   description:
-    'Live 2026 wholesale price list for all 291 genuine Butterfly, Nittaku, Donic, Tibhar & Looop table tennis blades, rubbers, ready bats, and 3-star balls in India at 47% OFF MRP with GST invoice, Free VOC-free gluing, and ₹0 Free Insured Pan-India Express Shipping.',
+    'Live 2026 wholesale price list for all 291 genuine Butterfly, Nittaku, Donic, Tibhar & Looop table tennis blades, rubbers, ready bats, and 3-star balls in India at 47% OFF MRP with GST invoice, Free VOC-free gluing, and Insured Pan-India Express Shipping.',
   keywords: [
     'table tennis price list india',
     'table tennis blades rubbers price list',
@@ -65,7 +65,7 @@ export const metadata = {
     url: absoluteUrl('/price-list'),
     title: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
     description:
-      'Printable & searchable wholesale price sheet for 291 Butterfly, Nittaku, Donic, Tibhar & Looop SKUs at 47% OFF MRP with GST invoice and ₹0 Pan-India shipping.',
+      'Printable & searchable wholesale price sheet for 291 Butterfly, Nittaku, Donic, Tibhar & Looop SKUs at 47% OFF MRP with GST invoice and Insured Pan-India shipping.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -77,7 +77,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
     description:
-      '291 genuine Butterfly, Nittaku, Donic, Tibhar & Looop SKUs at 47% OFF MRP with GST invoice, Free VOC-free gluing & ₹0 Pan-India shipping.',
+      '291 genuine Butterfly, Nittaku, Donic, Tibhar & Looop SKUs at 47% OFF MRP with GST invoice, Free VOC-free gluing & Insured Pan-India shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };

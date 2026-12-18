@@ -24,7 +24,7 @@ export async function GET() {
       category: 'PRO DEALS',
       author: `${STORE_EMAIL} (TableTrex India)`,
       description:
-        'Shop wholesale-direct discounts across 291+ Butterfly, Nittaku, Donic, and Tibhar blades, rubbers, ready bats, and 3-star balls with ₹0 free insured Pan-India express shipping.',
+        'Shop wholesale-direct discounts across 291+ Butterfly, Nittaku, Donic, and Tibhar blades, rubbers, ready bats, and 3-star balls with insured Pan-India express shipping (standard courier rates apply).',
     },
     {
       title: 'TableTrex Gear Comparison Lab — Side-by-Side Rubber & Blade Benchmarks',

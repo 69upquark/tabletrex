@@ -54,11 +54,10 @@ export async function GET() {
       authenticity: 'Pre-dispatch hologram photo verification',
     },
     shipping: {
-      costInr: 0,
-      policy: 'Free Insured Pan-India Express Shipping on all catalog orders',
+      rates: 'Standard insured courier rates apply',
+      policy: 'Insured Pan-India Express Shipping (standard courier rates apply)',
       handlingDays: '0-1',
       transitDays: '2-5',
-      minimumOrderInr: 0,
       policyUrl: `${SITE_URL}/shipping-policy`,
     },
     returns: {

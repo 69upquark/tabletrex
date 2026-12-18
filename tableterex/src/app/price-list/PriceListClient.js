@@ -41,7 +41,7 @@ const PRICE_LIST_FAQS = [
   {
     question: 'What is the shipping cost for orders placed from this wholesale price list?',
     answer:
-      'Every catalog order qualifies for ₹0 Free Insured Pan-India Express Shipping — with zero minimum order threshold. Dispatches leave our Pune warehouse in tamper-proof, shock-protected packaging with end-to-end transit insurance across 19,000+ Indian pin codes.',
+      'Every catalog order dispatches from our Pune warehouse via Insured Pan-India Express Shipping in tamper-proof, shock-protected packaging with end-to-end transit insurance across 19,000+ Indian pin codes. Courier charges are calculated transparently at checkout.',
   },
   {
     question: 'Do you provide Free VOC-free rubber gluing and custom blade assembly?',
@@ -182,7 +182,7 @@ export default function PriceListClient() {
         : null,
       '✅ Flat ~47% OFF MRP Wholesale Pricing',
       '🧾 GST Tax Invoice Ready · Free VOC-Free Assembly',
-      '🚚 ₹0 Free Insured Pan-India Express Shipping',
+      '🚚 Insured Pan-India Express Shipping',
       '',
       '🔗 View Live Price List & Order:',
       'https://tabletrex.in/price-list',
@@ -870,7 +870,7 @@ export default function PriceListClient() {
           </p>
           <p className="pl-print-sub">
             tabletrex.in · hello@tabletrex.in · +91 72498 21567 · Pune, Maharashtra ·
-            GST Tax Invoice Ready · Free VOC-Free Gluing · ₹0 Free Insured Pan-India Express Shipping ·
+            GST Tax Invoice Ready · Free VOC-Free Gluing · Insured Pan-India Express Shipping ·
             Showing {summaryStats.totalSkus} SKUs
             {selectedBrand !== 'ALL' ? ` · Brand: ${selectedBrand}` : ''}
             {selectedCategory !== 'ALL' ? ` · Category: ${selectedCategory}` : ''}
@@ -895,7 +895,7 @@ export default function PriceListClient() {
           <p className="pl-hero-copy">
             Transparent dealer &amp; player wholesale sheet across Butterfly, Nittaku, Donic,
             Tibhar, and Looop. Every SKU includes GST tax invoicing, complimentary VOC-free
-            rubber gluing on blade+rubber combos, and ₹0 Free Insured Pan-India Express Shipping
+            rubber gluing on blade+rubber combos, and Insured Pan-India Express Shipping
             from Pune, Maharashtra.
           </p>
 
@@ -1040,7 +1040,7 @@ export default function PriceListClient() {
               <strong>{ALL_PRODUCTS.length}</strong> verified TableTrex India SKUs
             </span>
             <span>
-              GST Inclusive · ₹0 Pan-India Express Shipping · Free VOC-Free Assembly
+              GST Inclusive · Insured Pan-India Express Shipping · Free VOC-Free Assembly
             </span>
           </div>
 

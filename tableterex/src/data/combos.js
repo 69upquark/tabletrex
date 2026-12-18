@@ -563,7 +563,7 @@ I built a custom 3-piece racket setup on TableTrex Builder and would like to ord
 -----------------------------------
 💰 *Combined Price:* ${formatINR(totalPrice)} (MRP ${formatINR(totalMrp)} · Save ${formatINR(savings)})
 🛠️ *Workshop Service:* Free VOC-Free Assembly + Flush Cut + Branded Edge Tape
-🚚 *Shipping:* Free Insured Pan-India Express Shipping (₹0)
+🚚 *Shipping:* Insured Pan-India Express Shipping
 ${shareUrl ? `🔗 *Setup Link:* ${shareUrl}\n` : ''}
 Please confirm stock and share UPI / payment details for dispatch. Thank you!`;
 

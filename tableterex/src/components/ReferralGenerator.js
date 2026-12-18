@@ -107,7 +107,7 @@ export default function ReferralGenerator({ compact = false }) {
       LANDING_PAGES.find((p) => p.path === targetPath)?.label.split(' (')[0] ||
       'TableTrex Store';
 
-    const message = `Hey! Check out TableTrex India (${selectedLanding}) using my club/coach referral link:\n\n${generatedUrl}\n\nEvery custom 3-piece bat gets Free VOC-Free Workshop Assembly + Free Branded Edge Tape + ₹0 Insured Pan-India Express Shipping!`;
+    const message = `Hey! Check out TableTrex India (${selectedLanding}) using my club/coach referral link:\n\n${generatedUrl}\n\nEvery custom 3-piece bat gets Free VOC-Free Workshop Assembly + Free Branded Edge Tape + Insured Pan-India Courier!`;
     const waHref = `https://wa.me/?text=${encodeURIComponent(message)}`;
 
     if (typeof window !== 'undefined') {
@@ -317,7 +317,7 @@ export default function ReferralGenerator({ compact = false }) {
             Create a custom TableTrex referral URL for your academy squad, college team, or
             league group. Teammates &amp; buyers receive{' '}
             <strong>Free Branded Edge Tape + Free VOC-Free Workshop Assembly</strong> plus{' '}
-            <strong>₹0 Insured Pan-India Shipping</strong>, while every referred visit and
+            <strong>Insured Pan-India Courier</strong>, while every referred visit and
             order appears in TableTrex&apos;s live attribution telemetry.
           </p>
         </div>

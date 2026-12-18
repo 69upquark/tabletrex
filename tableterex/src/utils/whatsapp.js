@@ -69,7 +69,7 @@ export function getWhatsAppProductUrl(product, selectedOptions = {}, qty = 1) {
     optionsText ? `\n*Selected Options:*\n${optionsText}` : null,
     '',
     '-----------------------------------',
-    '🚚 *Shipping:* Free Insured Pan-India Express Delivery (₹0)',
+    '🚚 *Shipping:* Insured Pan-India Express Courier',
     '*Please help me with:*',
     '[1] Confirm availability for Pan-India express dispatch',
     '[2] Payment details (UPI / Netbanking / Cards / COD)',
@@ -138,7 +138,7 @@ export function getWhatsAppCartUrl(cartItems = [], subtotal = 0, meta = {}) {
         }`
       : null,
     discountAmount > 0 ? `💳 *Net Payable:* ₹${finalTotal.toLocaleString('en-IN')}.00` : null,
-    '🚚 *Shipping:* Free Insured Pan-India Express Delivery (₹0)',
+    '🚚 *Shipping:* Insured Pan-India Express Courier',
     meta?.freeAssembly
       ? '🔧 *Workshop Assembly:* FREE VOC-Free Gluing, Flush Cut & Edge Tape'
       : null,

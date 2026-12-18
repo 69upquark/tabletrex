@@ -28,9 +28,9 @@ const ACADEMY_FAQS = [
       'Yes. You can combine 72-ball seamless packs, 144-ball 40+ ABS training ball cartons, starter ready bats, custom blade + rubber setups, and 500ml water-based glue bottles in a single bulk quote to reach higher discount tiers faster.',
   },
   {
-    question: 'What is the delivery timeline and shipping cost for bulk academy orders?',
+    question: 'What is the delivery timeline and shipping process for bulk academy orders?',
     answer:
-      'Every academy and club bulk order qualifies for ₹0 Free Insured Pan-India Express Shipping from our Pune hub—delivering in 1–2 business days across Pune/Mumbai, 2–3 business days to major metros, and 3–4 business days to institutional campuses across India.',
+      'Every academy and club bulk order dispatches via Insured Pan-India Express Shipping from our Pune hub—delivering in 1–2 business days across Pune/Mumbai, 2–3 business days to major metros, and 3–4 business days to institutional campuses across India, with shipping calculated per box weight in your proforma quote.',
   },
 ];
 
@@ -39,7 +39,7 @@ export const metadata = {
     absolute: 'Table Tennis Academy & Club Bulk Equipment India | GST Billing | TableTrex',
   },
   description:
-    'Estimate instant bulk discounts for Indian table tennis academies, schools, and clubs. Order starter bats, custom setups, 40+ training ball cartons, and 500ml glue with 5%–12% extra rebates, GST tax invoice, and ₹0 insured Pan-India shipping.',
+    'Estimate instant bulk discounts for Indian table tennis academies, schools, and clubs. Order starter bats, custom setups, 40+ training ball cartons, and 500ml glue with 5%–12% extra rebates, GST tax invoice, and insured Pan-India shipping.',
   keywords: [
     'table tennis academy bulk equipment india',
     'table tennis balls bulk carton india',
@@ -57,7 +57,7 @@ export const metadata = {
     url: absoluteUrl('/academy'),
     title: 'Table Tennis Academy & Club Bulk Equipment India | GST Billing | TableTrex',
     description:
-      'Interactive bulk quote estimator for Indian academies, schools & clubs. Up to 12% extra institutional rebate, GST tax invoice, and ₹0 free insured Pan-India shipping.',
+      'Interactive bulk quote estimator for Indian academies, schools & clubs. Up to 12% extra institutional rebate, GST tax invoice, and insured Pan-India express shipping.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -279,7 +279,7 @@ export default function AcademyPage() {
             <p className="acad-hero-copy">
               Equip your coaching hall, school sports department, or corporate club with
               100% genuine Butterfly, Nittaku, Donic, and Tibhar gear. Calculate instant
-              volume rebates below and dispatch with ₹0 Free Insured Pan-India Express
+              volume rebates below and dispatch with Insured Pan-India Express
               Shipping.
             </p>
 

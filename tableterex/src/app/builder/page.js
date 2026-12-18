@@ -13,7 +13,7 @@ export const metadata = {
     absolute: 'Custom Table Tennis Racket Builder & Setup Quiz India | TableTrex',
   },
   description:
-    'Build your custom ITTF-approved table tennis racket online in India. Take the 4-step setup quiz or pair any Butterfly, Nittaku, Donic, or Tibhar blade with forehand & backhand rubbers—free VOC-free workshop assembly, flush cut, edge tape, and free insured pan-India shipping.',
+    'Build your custom ITTF-approved table tennis racket online in India. Take the 4-step setup quiz or pair any Butterfly, Nittaku, Donic, or Tibhar blade with forehand & backhand rubbers—free VOC-free workshop assembly, flush cut, edge tape, and insured pan-India shipping.',
   keywords: [
     'custom table tennis racket builder india',
     'table tennis setup quiz india',
@@ -32,7 +32,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'Custom Table Tennis Racket Builder & Setup Quiz India | TableTrex',
     description:
-      'Take the 4-step quiz or manually configure your Blade, Forehand Rubber, Backhand Rubber, and Grip. Includes free VOC-free assembly, edge tape & free pan-India express shipping.',
+      'Take the 4-step quiz or manually configure your Blade, Forehand Rubber, Backhand Rubber, and Grip. Includes free VOC-free assembly, edge tape & insured pan-India express shipping.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -46,7 +46,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Custom Table Tennis Racket Builder & Setup Quiz | TableTrex',
     description:
-      'Configure your custom Blade + FH + BH Rubber setup with free VOC-free gluing & free insured pan-India express shipping.',
+      'Configure your custom Blade + FH + BH Rubber setup with free VOC-free gluing & insured pan-India express shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -73,9 +73,9 @@ export const BUILDER_FAQS = [
       'Unopened, factory-sealed blades and uncut rubber sheets are eligible for our 7-day return window. Once rubbers are custom-cut and glued onto a blade to your specification, the assembled bat cannot be returned unless there is a verified manufacturing defect or transit damage—our Pune workshop inspects every sheet and blade before assembly.',
   },
   {
-    question: 'How much is shipping for custom setups across India?',
+    question: 'How are custom setups dispatched across India?',
     answer:
-      'Shipping is ₹0 across India. Every TableTrex catalog and custom-builder order qualifies for Free Insured Pan-India Express Shipping dispatched directly from our Pune, Maharashtra workshop.',
+      'Every TableTrex catalog and custom-builder order dispatches via Insured Pan-India Express Shipping directly from our Pune, Maharashtra workshop, with live shipping rates shown at checkout.',
   },
 ];
 

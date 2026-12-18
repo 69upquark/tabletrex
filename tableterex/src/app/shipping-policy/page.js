@@ -6,7 +6,7 @@ import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, absoluteUrl } from '@/utils/seo'
 export const metadata = {
   title: 'Shipping & Delivery Policy',
   description:
-    'Free insured Pan-India express shipping details, dispatch timelines, custom racket assembly handling times, and order tracking at TableTrex India.',
+    'Insured Pan-India express shipping details, dispatch timelines, custom racket assembly handling times, and order tracking at TableTrex India.',
   alternates: { canonical: '/shipping-policy' },
   openGraph: {
     type: 'website',
@@ -15,13 +15,13 @@ export const metadata = {
     url: absoluteUrl('/shipping-policy'),
     title: 'Shipping & Delivery Policy | TableTrex India',
     description:
-      'Free Pan-India insured air shipping, same-day dispatch before 2 PM IST, pre-dispatch hologram proof, and GST tax invoices at TableTrex.',
+      'Pan-India insured air shipping, same-day dispatch before 2 PM IST, pre-dispatch hologram proof, and GST tax invoices at TableTrex.',
     images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'TableTrex Shipping Policy' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shipping & Delivery Policy | TableTrex India',
-    description: 'Free Pan-India insured air shipping & same-day dispatch before 2 PM IST at TableTrex India.',
+    description: 'Pan-India insured air shipping & same-day dispatch before 2 PM IST at TableTrex India.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -47,7 +47,7 @@ export default function ShippingPolicyPage() {
           <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
             <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>1. Shipping Rates &amp; Insured Courier Partners</h2>
             <p style={{ margin: 0 }}>
-              <strong>Free Insured Express Shipping (₹0)</strong> is included across India on all catalog orders. Parcels are shipped via <strong>Bluedart / Delhivery / DTDC Insured Air</strong> (and insured surface freight for bulky institutional table/carton orders) inside rigid crush-proof boxes with multi-layer cushioning to protect blade plies and sponge corners.
+              <strong>Standard insured courier rates apply across India</strong> and are confirmed transparently on WhatsApp before dispatch. Parcels are shipped via <strong>Bluedart / Delhivery / DTDC Insured Air</strong> (and insured surface freight for bulky institutional table/carton orders) inside rigid crush-proof boxes with multi-layer cushioning to protect blade plies and sponge corners.
             </p>
           </section>
 

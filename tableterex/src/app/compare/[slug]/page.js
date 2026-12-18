@@ -816,7 +816,7 @@ export default async function ComparisonDetailPage({ params }) {
                     </div>
                     <div>
                       <span className="cmpd-meta-k">India Dispatch</span>
-                      <span className="cmpd-meta-v">Free Insured (₹0)</span>
+                      <span className="cmpd-meta-v">Insured Express</span>
                     </div>
                   </div>
 
@@ -911,8 +911,8 @@ export default async function ComparisonDetailPage({ params }) {
                   </tr>
                   <tr>
                     <td>Shipping Policy</td>
-                    <td>Free Insured Pan-India Express (₹0)</td>
-                    <td>Free Insured Pan-India Express (₹0)</td>
+                    <td>Insured Pan-India Express</td>
+                    <td>Insured Pan-India Express</td>
                   </tr>
                 </tbody>
               </table>
@@ -953,7 +953,7 @@ export default async function ComparisonDetailPage({ params }) {
               <p className="cmpd-builder-sub">
                 Pair your chosen blade and rubbers inside the TableTrex Custom Bat Builder. Our
                 Pune workshop includes complimentary VOC-free gluing, flush trimming, edge tape,
-                and free insured pan-India shipping.
+                and insured pan-India express shipping.
               </p>
             </div>
             <div className="cmpd-builder-actions">

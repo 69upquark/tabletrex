@@ -47,7 +47,7 @@ const dealsItemList = [...topSavingsProGear, ...readyBatsUnder2k];
 export const metadata = {
   title: 'Table Tennis Deals & Biggest Rupee Savings India (Up to 47% OFF)',
   description:
-    'Save up to ₹25,800+ off MRP on genuine Butterfly, Nittaku, Donic & Tibhar pro blades, rubbers, Ready Bats under ₹2,000, and custom assembled bat kits with ₹0 Free Insured Pan-India Express Shipping.',
+    'Save up to ₹25,800+ off MRP on genuine Butterfly, Nittaku, Donic & Tibhar pro blades, rubbers, Ready Bats under ₹2,000, and custom assembled bat kits with Insured Pan-India Express Shipping.',
   keywords: [
     'table tennis deals india',
     'butterfly racket discount india',
@@ -482,7 +482,7 @@ export default function DealsPage() {
 
           <header className="deals-hero">
             <span className="deals-eyebrow">
-              [ WHOLESALE-DIRECT INDIA PRICING · ₹0 INSURED SHIPPING ]
+              [ WHOLESALE-DIRECT INDIA PRICING · INSURED PAN-INDIA SHIPPING ]
             </span>
             <h1 className="deals-h1">
               Pro Table Tennis Deals &amp; Biggest Rupee Savings
@@ -490,8 +490,8 @@ export default function DealsPage() {
             <p className="deals-hero-copy">
               Every Butterfly, Nittaku, Donic, and Tibhar blade, rubber, and racket on
               TableTrex carries transparent MRP-to-offer savings — plus Free VOC-Free
-              Assembly &amp; Edge Tape on custom combos and Free Insured Pan-India Express
-              Shipping (₹0) on every order.
+              Assembly &amp; Edge Tape on custom combos and Insured Pan-India Express
+              Shipping on every order.
             </p>
             <div className="deals-hero-actions">
               <a href="#pro-savings" className="deals-btn deals-btn-orange">

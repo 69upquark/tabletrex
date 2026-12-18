@@ -254,7 +254,7 @@ export default function BlogPostClient({ postId }) {
                           marginBottom: '6px',
                         }}
                       >
-                        TABLETREX PRO DESK · FREE ASSEMBLY &amp; SHIPPING
+                        TABLETREX PRO DESK · FREE ASSEMBLY
                       </div>
                       <h3
                         style={{
@@ -276,7 +276,7 @@ export default function BlogPostClient({ postId }) {
                         }}
                       >
                         Consult our Pune gear specialists on WhatsApp or assemble your blade &amp;
-                        rubbers in our Custom Bat Builder with free VOC-free gluing and Free Insured
+                        rubbers in our Custom Bat Builder with free VOC-free gluing and Insured
                         Pan-India Express Shipping.
                       </p>
                     </div>
@@ -595,7 +595,7 @@ export default function BlogPostClient({ postId }) {
                 <h2 className="bp-gear-title">Upgrade Your Matchday Setup</h2>
                 <p className="bp-gear-desc">
                   Explore tournament-grade blades, high-tension rubbers, and custom assembled rackets
-                  with Free Insured Pan-India Express Shipping.
+                  with Insured Pan-India Express Shipping.
                 </p>
               </div>
               <Link href="/products" className="bp-gear-btn">
