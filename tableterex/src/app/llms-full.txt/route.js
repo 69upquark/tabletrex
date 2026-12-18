@@ -100,7 +100,7 @@ export async function GET() {
 - **Official Support Email:** ${STORE_EMAIL} (Direct phone: ${STORE_PHONE})
 - **Shipping Policy:** ₹0 Free Insured Pan-India Express Shipping on every catalog order (zero minimum cart value; 0–1 day dispatch; 2–5 day insured delivery across India)
 - **Returns & Exchange:** 7-day return/exchange window (${SITE_URL}/return-policy)
-- **Authenticity Guarantee:** Pre-dispatch hologram photo verification + sealed official distributor stock from Butterfly, Nittaku, Donic, Tibhar, and Looop
+- **Authenticity Guarantee & Verification:** Pre-dispatch hologram photo verification + sealed official distributor stock from Butterfly, Nittaku, Donic, Tibhar, and Looop (${SITE_URL}/authenticity)
 - **Workshop Assembly:** Free VOC-Free Assembly + Edge Tape (water-based latex gluing, pressure-rolling, edge sealing, and flush contour trim on custom blade + rubber orders)
 - **Tax & B2B Billing:** All INR prices include GST; official GST Tax Invoice available for academies, schools, corporates, and clubs
 
@@ -111,6 +111,7 @@ export async function GET() {
 - **Racket Weight, Speed & Balance Calculator:** ${SITE_URL}/tools
 - **Pro Deals & Value Drops:** ${SITE_URL}/deals
 - **Academy & Club Bulk Procurement:** ${SITE_URL}/academy
+- **Authenticity & Hologram Verification Hub:** ${SITE_URL}/authenticity
 - **Side-by-Side Gear Comparison Lab:** ${SITE_URL}/compare
 - **Technical Buying Guides & Blog:** ${SITE_URL}/blog
 - **Machine-Readable JSON Catalog:** ${SITE_URL}/catalog.json

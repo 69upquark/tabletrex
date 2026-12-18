@@ -94,6 +94,12 @@ export default function sitemap() {
       priority: 0.85,
     },
     {
+      url: `${SITE_URL}/authenticity`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
       url: `${SITE_URL}/blog`,
       lastModified,
       changeFrequency: 'weekly',

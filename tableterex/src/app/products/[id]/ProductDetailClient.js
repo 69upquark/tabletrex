@@ -547,6 +547,44 @@ export default function ProductDetailClient({ productId }) {
               <span className="pd-tax-note">
                 Inclusive of GST · Free ₹0 Insured Pan-India Air Courier
               </span>
+              <div
+                style={{
+                  marginTop: '10px',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: '8px',
+                  padding: '8px 12px',
+                  borderRadius: '10px',
+                  background: 'rgba(231, 223, 207, 0.45)',
+                  border: '1px solid rgba(17, 17, 16, 0.08)',
+                  fontSize: '0.73rem',
+                  lineHeight: 1.4,
+                  color: '#111110',
+                }}
+              >
+                <span style={{ fontWeight: 600 }}>
+                  {savings > 0
+                    ? `✓ Saves ₹${savings.toLocaleString('en-IN')} vs MRP + ₹0 Shipping & Free Workshop Assembly`
+                    : '✓ Wholesale-Direct Price + ₹0 Shipping & Free Workshop Assembly'}
+                </span>
+                <Link
+                  href="/authenticity"
+                  style={{
+                    background: '#111110',
+                    color: '#f5efe3',
+                    padding: '4px 10px',
+                    borderRadius: '999px',
+                    fontSize: '0.68rem',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    whiteSpace: 'nowrap',
+                  }}
+                >
+                  100% Genuine · Verify Protocol →
+                </Link>
+              </div>
 
               <div className="pd-stock-status">
                 <span className="pd-pulse-dot" />

@@ -502,6 +502,302 @@ export const SEO_COLLECTIONS = [
     getProducts: (products = ALL_PRODUCTS) =>
       products.filter((p) => p.category === 'Care & Glue'),
   },
+  {
+    slug: 'long-pips-short-pips-anti-spin-rubbers-india',
+    title: 'Long Pips & Anti-Spin Rubbers India (47% OFF) | TableTrex',
+    h1: 'Long Pips, Short Pips & Anti-Spin Table Tennis Rubbers in India',
+    description:
+      'Shop genuine Butterfly Feint Long II/III, Super Anti, Nittaku Moristo SP, Donic Spike P2 & Piranja Formula Tec pips and anti-spin rubbers in India with free insured shipping.',
+    keywords: [
+      'long pips table tennis rubber india',
+      'butterfly feint long iii price india',
+      'anti spin rubber table tennis india',
+      'short pips rubber nittaku moristo sp',
+      'donic piranja formula tec india',
+      'defensive chopper rubber india',
+    ],
+    filterCategory: 'Rubbers',
+    intro: [
+      'Defensive choppers, close-to-table disruptors, and fast flat-hitters rely on specialized pips-out and anti-spin topsheets to neutralize heavy topspin loops and force weak returns. TableTrex stocks ITTF-approved long pips (Butterfly Feint Long II, Butterfly Feint Long III, Donic Spike P2, Donic Piranja Formula Tec), high-speed short pips (Nittaku Moristo SP), and frictionless-style control anti-spin sheets (Butterfly Super Anti).',
+      'Every sheet is sourced from authorized Butterfly, Nittaku, and Donic channels and ships across India at wholesale-direct pricing (~47% below MRP) with ₹0 insured express shipping. Pair your pips or anti-spin backhand rubber with a blade and inverted forehand rubber in our Custom Bat Builder for complimentary VOC-free workshop assembly.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between Butterfly Feint Long II and Feint Long III?',
+        answer:
+          'Butterfly Feint Long II (₹2,149) features stiffer pips optimized for disruptive close-to-table blocking and classic long-distance chopping, while Feint Long III (₹2,149) uses softer pips that grip incoming topspin slightly more for heavier backspin variation and easier push attacks.',
+      },
+      {
+        question: 'Who should use Butterfly Super Anti instead of long pips?',
+        answer:
+          'Butterfly Super Anti (₹2,164) has a smooth, low-friction inverted-looking topsheet that reverses opponent spin passively and stays highly insensitive to serve spin, making it easier to control for players transitioning from inverted backhands.',
+      },
+      {
+        question: 'Which short-pips rubber is best for fast flat hitting and counter-driving?',
+        answer:
+          'Nittaku Moristo SP (₹2,471) pairs Japanese tension sponge with grippy short pips for explosive backhand punches, crisp service returns, and deceptive sink on blocks.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          p.category === 'Rubbers' &&
+          /pip|long|short|anti|piranja|fient|feint|detecs|driva|super block|baxter/i.test(
+            p.name + ' ' + (p.specs || '')
+          )
+      ),
+  },
+  {
+    slug: 'butterfly-tenergy-rubbers-india',
+    title: 'Butterfly Tenergy 05 / 64 / 80 India Price | TableTrex',
+    h1: 'Butterfly Tenergy 05, 64, 80 & 19 Table Tennis Rubbers in India',
+    description:
+      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,610 (47% OFF MRP) with hologram verification and free shipping.',
+    keywords: [
+      'butterfly tenergy 05 price india',
+      'butterfly tenergy 05 fx india',
+      'tenergy 64 price in india',
+      'tenergy 80 vs tenergy 05 india',
+      'butterfly tenergy 19 india',
+      'original butterfly rubber india',
+    ],
+    filterCategory: 'Rubbers',
+    filterBrand: 'Butterfly',
+    intro: [
+      'Butterfly Tenergy remains the gold-standard High Tension Spring Sponge rubber line on Indian state, national, and academy circuits. Our complete Tenergy range covers Tenergy 05 and 05 FX for maximum spin and high-arc topspin loops, Tenergy 80 and 80 FX for all-round balance, Tenergy 64 and 64 FX for blinding mid-distance speed, and Tenergy 19 for extra topsheet dwell and tight short-game grip.',
+      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,610 (47% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, ₹0 Pan-India insured express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
+    ],
+    faqs: [
+      {
+        question: 'Which Butterfly Tenergy rubber should I choose — 05, 80, 64, or 19?',
+        answer:
+          'Choose Tenergy 05 for heavy topspin loops close to the table, Tenergy 80 if you want a balanced blend of spin and speed on both wings, Tenergy 64 for fast flat hits and mid-distance counter-loops, and Tenergy 19 for extra grip on active blocks and serves.',
+      },
+      {
+        question: 'What is the difference between standard Tenergy and FX versions like Tenergy 05 FX?',
+        answer:
+          'The FX editions (05 FX, 64 FX, 80 FX) pair the same High Tension topsheet with a softer Spring Sponge (32° vs 36°), making them noticeably lighter, easier to activate on backhand flicks, and more forgiving on passive blocks.',
+      },
+      {
+        question: 'How does TableTrex verify that Butterfly Tenergy rubbers are 100% genuine?',
+        answer:
+          'Every Butterfly Tenergy sheet ships in factory-sealed Japanese packaging with official security markings, and our Pune dispatch desk shares pre-dispatch hologram and serial photo confirmation on WhatsApp upon request.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => /tenergy/i.test(p.name)),
+  },
+  {
+    slug: 'butterfly-dignics-glayzer-rubbers-india',
+    title: 'Butterfly Dignics 09C & Glayzer India Price | TableTrex',
+    h1: 'Butterfly Dignics 05, 64, 09C & Glayzer Series Rubbers in India',
+    description:
+      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,880) and Butterfly Glayzer / Glayzer 09C (₹3,858) in India. Spring Sponge X performance with 47% OFF & free shipping.',
+    keywords: [
+      'butterfly dignics 09c price india',
+      'butterfly dignics 05 india',
+      'butterfly glayzer price india',
+      'butterfly glayzer 09c india',
+      'spring sponge x rubber india',
+      'dignics vs glayzer india',
+    ],
+    filterCategory: 'Rubbers',
+    filterBrand: 'Butterfly',
+    intro: [
+      'Built around Butterfly’s next-generation Spring Sponge X and abrasion-resistant topsheets, the Dignics and Glayzer families deliver higher spin ceilings and longer sheet durability for the modern 40+ ABS ball. Dignics 09C pairs a slightly tacky topsheet with hard Spring Sponge X for lethal heavy loops and razor-sharp short pushes, while Dignics 05 and 64 maximize explosive counter-topspin pace.',
+      'For developing tournament players seeking Spring Sponge X feel at nearly half the cost, Butterfly Glayzer and Glayzer 09C (₹3,858) deliver accessible dwell time, predictable bounce, and crisp spin control. Every sheet ships from Pune with ₹0 insured Pan-India express shipping.',
+    ],
+    faqs: [
+      {
+        question: 'Is Butterfly Glayzer 09C a good budget alternative to Dignics 09C?',
+        answer:
+          'Yes. Butterfly Glayzer 09C (₹3,858) uses the same tacky-hybrid topsheet concept paired with a slightly softer grey Spring Sponge X than Dignics 09C (₹6,880), giving intermediate players forgiving arc and strong spin at a much lower price.',
+      },
+      {
+        question: 'How does Dignics 05 differ from Dignics 09C?',
+        answer:
+          'Dignics 05 is faster and bouncier for continuous two-wing topspin rallies away from the table, whereas Dignics 09C features a high-friction slightly tacky topsheet that excels in heavy third-ball attacks, flicks, and spin-loaded serves.',
+      },
+      {
+        question: 'Are Dignics and Glayzer rubbers suitable for carbon blades like Viscaria?',
+        answer:
+          'Yes—Dignics 05 and Dignics 09C paired with Viscaria or Timo Boll ALC are among the most popular setups on the international and Indian senior national tour, while Glayzer works well on both all-wood and Innerforce blades.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => /dignics|glayzer/i.test(p.name)),
+  },
+  {
+    slug: 'butterfly-viscaria-timo-boll-blades-india',
+    title: 'Butterfly Viscaria & Timo Boll ALC India Price | TableTrex',
+    h1: 'Butterfly Viscaria, Timo Boll ALC & Harimoto Innerforce Blades in India',
+    description:
+      'Buy authentic Butterfly Viscaria FL, Viscaria Super ALC, Timo Boll ALC, ZLC, Spirit & Harimoto Innerforce blades in India. Hologram verified with free VOC-free assembly.',
+    keywords: [
+      'butterfly viscaria price india',
+      'butterfly timo boll alc price india',
+      'viscaria super alc india',
+      'harimoto innerforce alc india',
+      'timo boll spirit blade india',
+      'butterfly alc blade price',
+    ],
+    filterCategory: 'Blades',
+    filterBrand: 'Butterfly',
+    intro: [
+      'Butterfly’s Arylate-Carbon (ALC) and Zylon-Carbon (ZLC) blades define modern offensive table tennis worldwide and across Indian national ranking tournaments. This flagship collection brings together the legendary Butterfly Viscaria FL (₹12,489), Viscaria Super ALC (₹19,051), Timo Boll ALC (₹12,807), Timo Boll ZLC (₹17,726), and Timo Boll Spirit (₹9,393) alongside Harimoto Innerforce ALC, Super ALC, and ZLC frames.',
+      'We also stock accessible stepping-stone models like Timo Boll J FL (₹3,614) and Timo Boll CAF FL (₹5,084) for junior academy players. Every blade is factory-boxed with serial & hologram verification in Pune and ships free across India.',
+    ],
+    faqs: [
+      {
+        question: 'Should I buy Butterfly Viscaria FL or Timo Boll ALC FL?',
+        answer:
+          'Both share the iconic 5-ply wood + 2-ply outer Arylate-Carbon Koto outer construction. Viscaria (₹12,489) has a slightly fuller flared handle and marginally softer, rounder dwell for backhand loops, while Timo Boll ALC (₹12,807) feels slightly crisper and more direct on forehand drives.',
+      },
+      {
+        question: 'How does Harimoto Innerforce ALC compare to Viscaria?',
+        answer:
+          'Harimoto Innerforce ALC places the ALC fiber next to the core rather than under the outer ply, creating deeper wood-like ball hold on soft opening loops before unleashing carbon power on hard swings.',
+      },
+      {
+        question: 'Do you offer free assembly if I pair Viscaria with Tenergy or Dignics rubbers?',
+        answer:
+          'Yes. Add your blade and rubbers via our 3D Custom Bat Builder or cart, and our Pune workshop will glue, pressure-roll, edge-tape, and trim your setup free using VOC-free water-based latex adhesive.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          p.category === 'Blades' &&
+          /viscaria|timoboll|timo boll|harimoto/i.test(p.name)
+      ),
+  },
+  {
+    slug: 'donic-waldner-series-rackets-blades-india',
+    title: 'Donic Waldner Bats & Blades India (47% OFF) | TableTrex',
+    h1: 'Donic Waldner Series Bats & Blades in India — Entry to World Champion',
+    description:
+      'Shop genuine Donic Waldner 400 to 5000 pre-assembled rackets plus Donic Waldner Allplay, Exclusive, Off 2016, Legend Carbon & World Champion Off blades in India at 47% OFF.',
+    keywords: [
+      'donic waldner racket price india',
+      'donic waldner 1000 vs 3000 vs 5000',
+      'donic waldner allplay blade india',
+      'donic waldner legend carbon india',
+      'donic waldner black devil india',
+      'donic waldner bat online india',
+    ],
+    filterBrand: 'Donic',
+    intro: [
+      'Named after table tennis legend Jan-Ove Waldner, Donic’s Waldner series is one of India’s most trusted equipment lines from school coaching camps to senior tournament play. For recreational, school, and club beginners seeking ready-to-play convenience, TableTrex carries the full pre-assembled Donic Waldner 400 through Waldner 5000 Bat range starting at ₹423.',
+      'For custom racket builders, our pro Donic Waldner blades span classic 5-ply control frames like Waldner Exclusive (₹1,682) and Waldner Allplay (₹2,693) up to offensive carbon powerhouses including Waldner Legend Carbon (₹4,281), Waldner UltraSenso Carbon (₹5,438), Black Devil (₹5,630), and Waldner World Champion Off (₹7,699)—all with ₹0 Pan-India shipping.',
+    ],
+    faqs: [
+      {
+        question: 'Which Donic Waldner pre-assembled bat should I buy: 700, 1000, 3000, or 5000?',
+        answer:
+          'Waldner 700 (₹1,058) and 1000 (₹2,063) offer high control and balanced spin for school and intermediate players, while Waldner 3000 (₹2,857) and Waldner 5000 (₹3,175) introduce carbon layers and faster Liga/Alpha-Slick rubbers for attacking club play.',
+      },
+      {
+        question: 'Is Donic Waldner Allplay good for a player’s first custom table tennis bat?',
+        answer:
+          'Yes. Donic Waldner Allplay (₹2,693) is one of the highest-rated 5-ply all-round blades in the world, offering unmatched feeling, easy block control, and strong synergy with mid-soft rubbers like Fastarc C-1 or Bluestorm Z3.',
+      },
+      {
+        question: 'Which Donic Waldner blade offers carbon speed for offensive loopers?',
+        answer:
+          'Donic Waldner Legend Carbon (₹4,281) and Waldner World Champion Off (₹7,699) deliver crisp carbon acceleration while retaining classic Waldner touch.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => /waldner/i.test(p.name)),
+  },
+  {
+    slug: 'all-wood-control-table-tennis-blades-india',
+    title: 'Best All-Wood Control TT Blades India Price | TableTrex',
+    h1: 'Best All-Wood & Control Table Tennis Blades in India',
+    description:
+      'Shop 35+ authentic 5-ply & 7-ply all-wood table tennis blades in India: Butterfly Primorac, Korbel, Nittaku Acoustic, Violin, Donic Waldner Allplay & Tibhar Stratus Powerwood.',
+    keywords: [
+      'all wood table tennis blade india',
+      'butterfly primorac fl price india',
+      'butterfly petr korbel india',
+      'nittaku acoustic blade price india',
+      'tibhar stratus powerwood india',
+      'best control table tennis blade',
+    ],
+    filterCategory: 'Blades',
+    intro: [
+      'Coaches across Pune, Mumbai, Bengaluru, and Delhi overwhelmingly recommend all-wood blades for developing clean stroke mechanics, crisp spin generation, and predictable short-game touch. Unlike stiff outer-carbon frames, 5-ply and 7-ply all-wood blades flex slightly upon impact, giving players longer dwell time to brush the ball and feel subtle spin variations.',
+      'Our curated All-Wood & Control collection brings together iconic tournament benchmarks—Butterfly Primorac FL (₹3,879), Butterfly Korbel (₹5,837), Nittaku Acoustic FL (₹8,985), Nittaku Violin FL (₹7,488), Donic Waldner Allplay (₹2,693), and Tibhar Samsonov Stratus Powerwood (₹3,625)—alongside budget club favorites like Donic Appelgreen Exclusive (₹1,682).',
+    ],
+    faqs: [
+      {
+        question: 'Which all-wood blade is best for intermediate topspin players in India?',
+        answer:
+          'Butterfly Primorac FL (₹3,879), Tibhar Samsonov Stratus Powerwood (₹3,625), and Butterfly Korbel (₹5,837) are timeless 5-ply offensive-allround benchmarks that provide generous spin arc and enough speed to win rallies without sacrificing control.',
+      },
+      {
+        question: 'Why are Nittaku Acoustic and Nittaku Violin so prized by players?',
+        answer:
+          'Crafted in Japan using stringed-instrument wood bonding technology, Nittaku Violin (₹7,488) and Acoustic (₹8,985) deliver extraordinary vibration feedback, linear speed scaling, and effortless feel on blocks and counter-loops.',
+      },
+      {
+        question: 'What is a great affordable all-wood blade under ₹2,000?',
+        answer:
+          'Donic Appelgreen Exclusive (₹1,682), Donic Waldner Exclusive (₹1,682), and Donic Testra Off (₹1,444) give beginners and academy trainees true custom-blade control well under ₹2,000.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          p.category === 'Blades' &&
+          (!/carbon|alc|zlc|szlc|cnf|t5000|dyneema|innerforace|viscaria|boll|diode/i.test(
+            p.name
+          ) ||
+            (/primorac|korbel|allplay|petr|acoustic fl|powerwood|exclusive|appelgreen/i.test(
+              p.name
+            ) &&
+              !/carbon/i.test(p.name)))
+      ),
+  },
+  {
+    slug: 'table-tennis-blades-under-5000-india',
+    title: 'Best TT Blades Under ₹5,000 India (47% OFF) | TableTrex',
+    h1: 'Best Table Tennis Blades Under ₹5,000 in India — All-Wood & Carbon',
+    description:
+      'Shop 30+ genuine Butterfly, Nittaku, Donic & Tibhar table tennis blades under ₹5,000 in India. Includes Primorac, Timo Boll J, Waldner Legend Carbon, Flyatt Carbon & Stratus Powerwood.',
+    keywords: [
+      'best table tennis blade under 5000 india',
+      'table tennis blades under 4000 india',
+      'budget carbon table tennis blade india',
+      'butterfly blade under 5000',
+      'tibhar blade under 5000 india',
+      'donic blade price india',
+    ],
+    filterCategory: 'Blades',
+    intro: [
+      'You do not need to spend ₹12,000+ to play with a tournament-capable custom table tennis blade. Because TableTrex operates on wholesale-direct pricing (~47% below Indian retail MRP), over 30 genuine Butterfly, Nittaku, Donic, and Tibhar blades fall under ₹5,000—spanning entry all-wood frames, intermediate 5-ply loopers, and genuine carbon composite blades.',
+      'Standout picks under ₹5,000 include Butterfly Primorac FL (₹3,879), Butterfly Mizutani Jun Major FL (₹4,834), Tibhar Samsonov Stratus Powerwood (₹3,625), Donic Waldner Legend Carbon (₹4,281), Nittaku Flyatt Carbon (₹3,492), and Donic Testra Carbon (₹2,116). Every blade ships free across India with complimentary VOC-free assembly when paired with rubbers.',
+    ],
+    faqs: [
+      {
+        question: 'Which are the top all-round and offensive blades under ₹5,000 in India?',
+        answer:
+          'Butterfly Primorac FL (₹3,879), Tibhar Samsonov Stratus Powerwood (₹3,625), and Donic Waldner Allplay (₹2,693) lead for spin and control, while Butterfly Mizutani Jun Major FL (₹4,834) and Donic Waldner Off 2016 (₹3,609) add extra offensive punch.',
+      },
+      {
+        question: 'Can I buy a genuine carbon blade under ₹5,000 on TableTrex?',
+        answer:
+          'Yes—Donic Testra Carbon (₹2,116), Tibhar Carbon Shot (₹2,408), Nittaku Flyatt Carbon (₹3,492), Donic Waldner Legend Carbon (₹4,281), Donic Whiper Inner/Outer Carbon (₹4,328), and Tibhar Samsonov Carbon (₹4,850) are all under ₹5,000.',
+      },
+      {
+        question: 'Is Pan-India shipping free on blades under ₹5,000?',
+        answer:
+          'Yes. Every single blade on TableTrex qualifies for ₹0 unconditional free insured Pan-India express shipping, with 0–1 day dispatch from Pune.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => p.category === 'Blades' && p.numericPrice <= 5000),
+  },
 ];
 
 /**
