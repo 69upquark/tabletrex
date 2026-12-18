@@ -187,9 +187,6 @@ export default function FinalCTA() {
     <section className="final-cta-section" id="final-cta">
       {/* ── Headline & Section Tag ── */}
       <div className="final-cta-inner">
-        <span className="text-label" style={{ color: 'rgba(245,240,232,0.85)' }}>
-          GET STARTED · FREE ₹0 PAN-INDIA INSURED SHIPPING
-        </span>
         <h2 className="final-cta-headline text-display">
           <span className="final-cta-line">BUILD YOUR</span>
           <span className="final-cta-line">SETUP.</span>
@@ -242,26 +239,6 @@ export default function FinalCTA() {
           >
             BUILD CUSTOM BAT →
           </Link>
-          <a
-            href="https://wa.me/917249821567"
-            target="_blank"
-            rel="noopener noreferrer"
-            id="final-cta-whatsapp-btn"
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.72rem',
-              fontWeight: 700,
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase',
-              padding: '14px 26px',
-              background: 'rgba(17, 17, 16, 0.14)',
-              color: '#111110',
-              textDecoration: 'none',
-              border: '1.5px solid #111110',
-            }}
-          >
-            CHAT ON WHATSAPP →
-          </a>
         </div>
       </div>
 

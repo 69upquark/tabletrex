@@ -136,17 +136,12 @@ export default function FreshThisWeek() {
 
   return (
     <section className="fresh-section" id="fresh-this-week">
-      <div className="fresh-watermark" aria-hidden="true">DROP</div>
-
       {/* ── Top Header Bar ── */}
       <div className="fresh-top">
         <div className="fresh-header-bar">
           <div className="fresh-title-group">
             <div className="fresh-icon-title">
               <div>
-                <div className="fresh-header-badges">
-                  <span className="fresh-new-batch-badge">NEW BATCH</span>
-                </div>
                 <h2 className="fresh-section-title text-display">
                   FRESH STOCK
                 </h2>
@@ -154,10 +149,6 @@ export default function FreshThisWeek() {
             </div>
           </div>
         </div>
-
-        <p className="fresh-supporting-copy">
-          New product batches arrive every week, bringing a constantly changing selection of table tennis gear across blades, rubbers, ready-made bats, balls, accessories and more.
-        </p>
       </div>
 
       {/* ── 3D Arc Curved Carousel Container ── */}
@@ -235,9 +226,6 @@ export default function FreshThisWeek() {
                       }}
                       aria-label={`View ${p.name}`}
                     >
-                      <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
-                        {p.badge}
-                      </span>
                       <img
                         src={p.img}
                         alt={p.name}
@@ -303,9 +291,6 @@ export default function FreshThisWeek() {
                   </div>
                 ) : (
                   <div className="fresh-arc-card-inner">
-                    <span className={`fresh-badge fresh-badge--${p.badge.toLowerCase().replace(/\s+/g, '-')}`}>
-                      {p.badge}
-                    </span>
                     <img
                       src={p.img}
                       alt={p.name}

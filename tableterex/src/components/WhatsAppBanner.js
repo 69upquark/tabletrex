@@ -15,9 +15,8 @@ export default function WhatsAppBanner() {
       style={{ flexWrap: 'wrap' }}
     >
       <div className="wa-banner-text">
-        <span className="wa-banner-label">— INSTANT SUPPORT</span>
         <h2 className="wa-banner-title text-display">
-          ORDER ON<br />WHATSAPP
+          Order or Ask<br />on WhatsApp
         </h2>
       </div>
       <a
@@ -27,7 +26,7 @@ export default function WhatsAppBanner() {
         className="wa-banner-cta"
         id="wa-banner-btn"
       >
-        CHAT NOW →
+        Chat Now →
       </a>
 
       <div

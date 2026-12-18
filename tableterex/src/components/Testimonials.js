@@ -1,24 +1,20 @@
 'use client';
-import { VerifiedBadgeIcon } from '@/components/icons';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 
 const REVIEWS = [
   {
     id: 'r1',
-    name: 'Illustrative player scenario',
-    text: 'Ordered the Timo Boll ALC paired with Dignics 09C on forehand and Tenergy 05 on backhand. TableTrex shared the Butterfly hologram and importer MRP sticker photos on WhatsApp before gluing, and the flush edge-tape finish was tournament ready.',
+    text: 'Timo Boll ALC with Dignics 09C and Tenergy 05 arrived tournament-ready after WhatsApp hologram proof and flush edge-tape gluing.',
     setup: 'Timo Boll ALC + Dignics 09C / Tenergy 05',
   },
   {
     id: 'r2',
-    name: 'Illustrative player scenario',
-    text: 'Their workshop team helped me decide between 2.0mm and Max sponge on Fastarc G-1 over WhatsApp in under fifteen minutes. Zero air bubbles under the sheet, weight matched on scale, and insured Bluedart air delivery reached Bengaluru in two days.',
+    text: 'Workshop helped pick 2.0mm Fastarc G-1 on Nittaku Acoustic. Scale-matched, bubble-free, and delivered to Bengaluru in two days.',
     setup: 'Nittaku Acoustic + Fastarc G-1',
   },
   {
     id: 'r3',
-    name: 'Illustrative player scenario',
-    text: 'We procure training rubbers and custom beginner-to-intermediate setups for our academy batches with proper GST tax invoices. Consistent fresh stock, VOC-free assembly at zero extra cost, and zero worries about grey-market counterfeits.',
+    text: 'Our academy orders Waldner Senso Carbon and Tibhar MX-P batches with GST invoices, fresh stock, and free VOC-free assembly.',
     setup: 'Donic Waldner Senso Carbon + Tibhar MX-P',
   },
 ];
@@ -33,14 +29,7 @@ export default function Reviews() {
       <div className="rev-watermark" aria-hidden="true">SETUPS</div>
 
       <div className="rev-header">
-        <span className="text-label">ILLUSTRATIVE PLAYER STORIES</span>
-        <div className="rev-aggregate">
-
-          <div className="rev-verified-banner">
-            <VerifiedBadgeIcon size={24} color="var(--orange)" />
-            <span className="rev-total text-label">HOLOGRAM-VERIFIED CLUB &amp; TOURNAMENT SETUPS ACROSS INDIA</span>
-          </div>
-        </div>
+        <span className="text-label">EXAMPLE SETUPS</span>
         <h2 className="rev-title text-display">SETUPS FOR<br />INDIAN PLAYERS</h2>
       </div>
 
@@ -48,7 +37,7 @@ export default function Reviews() {
         {REVIEWS.map((r) => (
           <div key={r.id} className="rev-card" id={`review-${r.id}`}>
             <div className="rev-card-header">
-              <span className="text-label">EXAMPLE SETUP</span>
+              <span className="text-label">Example Setup</span>
             </div>
 
             <blockquote
@@ -66,12 +55,6 @@ export default function Reviews() {
             </blockquote>
 
             <div className="rev-author" style={{ gap: '12px', flexWrap: 'wrap' }}>
-              <div>
-                <span className="rev-name" style={{ fontFamily: 'var(--font-sans)', fontWeight: 600, fontSize: '1.05rem', letterSpacing: '0.01em' }}>
-                  {r.name}
-                </span>
-
-              </div>
               <span className="rev-setup-tag" style={{ textTransform: 'none', letterSpacing: '0.04em', fontSize: '0.68rem', whiteSpace: 'normal' }}>
                 {r.setup}
               </span>
@@ -88,7 +71,7 @@ export default function Reviews() {
           background: 'rgba(255, 90, 31, 0.08)',
           border: '1px solid rgba(255, 90, 31, 0.35)',
           borderRadius: '10px',
-          padding: 'clamp(18px, 3vw, 28px) clamp(16px, 3.5vw, 32px)',
+          padding: 'clamp(18px, 3vw, 24px) clamp(16px, 3.5vw, 28px)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -100,33 +83,27 @@ export default function Reviews() {
         }}
       >
         <div style={{ maxWidth: '700px', minWidth: 0 }}>
-          <span
-            className="text-label"
-            style={{ color: 'var(--orange)', display: 'block', marginBottom: '6px', fontSize: '0.68rem', letterSpacing: '0.16em' }}
-          >
-            LIVE WORKSHOP TRANSPARENCY
-          </span>
           <h3
             style={{
               fontFamily: 'var(--font-sans)',
-              fontSize: '1.35rem',
+              fontSize: '1.25rem',
               fontWeight: 600,
               color: 'var(--cream)',
-              margin: '0 0 8px 0',
+              margin: '0 0 6px 0',
             }}
           >
-            Pre-Dispatch Unboxing &amp; Glue Verification via WhatsApp
+            Pre-Dispatch Photo Proof
           </h3>
           <p
             style={{
               fontFamily: 'var(--font-sans)',
               fontSize: '0.92rem',
-              lineHeight: 1.6,
+              lineHeight: 1.55,
               color: 'rgba(232, 224, 208, 0.78)',
               margin: 0,
             }}
           >
-            Before we dispatch any order from Pune, our technician sends WhatsApp photos of your sealed hologram, official importer MRP sticker, gram-scale weight reading, and flush VOC-free glued edge tape.
+            Sealed hologram, scale weight &amp; glue finish sent on WhatsApp before dispatch.
           </p>
         </div>
 
@@ -157,7 +134,7 @@ export default function Reviews() {
             lineHeight: 1.4,
           }}
         >
-          Request Verification on WhatsApp →
+          Verify on WhatsApp →
         </a>
       </div>
     </section>

@@ -258,26 +258,6 @@ export default function LeadCaptureBox({
       }}
     >
       <div style={{ marginBottom: '20px' }}>
-        <span
-          style={{
-            display: 'inline-block',
-            fontFamily: 'var(--font-mono, monospace)',
-            fontSize: '0.68rem',
-            fontWeight: 700,
-            letterSpacing: '0.1em',
-            textTransform: 'uppercase',
-            padding: '5px 10px',
-            background: palette.badgeBg,
-            color: palette.badgeText,
-            marginBottom: '10px',
-            textAlign: 'center',
-            maxWidth: '100%',
-            boxSizing: 'border-box',
-            lineHeight: 1.4,
-          }}
-        >
-          FREE GEAR CONSULTATION · WHATSAPP EXPERT
-        </span>
         <h3
           style={{
             margin: '0 0 6px 0',
@@ -287,7 +267,7 @@ export default function LeadCaptureBox({
             color: palette.title,
           }}
         >
-          Get a Custom Racket Setup &amp; Best Price Quote
+          Custom Setup Quote
         </h3>
         <p
           style={{
@@ -297,8 +277,7 @@ export default function LeadCaptureBox({
             color: palette.muted,
           }}
         >
-          Tell us your playing style and budget — our TableTrex equipment specialist will send
-          tailored blade &amp; rubber options with free VOC-free assembly.
+          Share your level &amp; budget for tailored blade and rubber picks.
         </p>
       </div>
 
@@ -385,7 +364,7 @@ export default function LeadCaptureBox({
           >
             <div>
               <label htmlFor={`${uid}-name`} style={labelStyle}>
-                Full Name *
+                Name *
               </label>
               <input
                 id={`${uid}-name`}
@@ -401,7 +380,7 @@ export default function LeadCaptureBox({
 
             <div>
               <label htmlFor={`${uid}-phone`} style={labelStyle}>
-                Mobile / WhatsApp Number *
+                WhatsApp *
               </label>
               <input
                 id={`${uid}-phone`}
@@ -418,7 +397,7 @@ export default function LeadCaptureBox({
 
             <div>
               <label htmlFor={`${uid}-city`} style={labelStyle}>
-                City / Pincode
+                City
               </label>
               <input
                 id={`${uid}-city`}
@@ -432,7 +411,7 @@ export default function LeadCaptureBox({
 
             <div>
               <label htmlFor={`${uid}-level`} style={labelStyle}>
-                Playing Level
+                Level
               </label>
               <select
                 id={`${uid}-level`}
@@ -450,7 +429,7 @@ export default function LeadCaptureBox({
 
             <div>
               <label htmlFor={`${uid}-budget`} style={labelStyle}>
-                Budget (INR)
+                Budget
               </label>
               <select
                 id={`${uid}-budget`}
@@ -468,7 +447,7 @@ export default function LeadCaptureBox({
 
             <div style={{ gridColumn: '1 / -1' }}>
               <label htmlFor={`${uid}-looking`} style={labelStyle}>
-                What are you looking for?
+                Gear
               </label>
               <input
                 id={`${uid}-looking`}
@@ -525,16 +504,8 @@ export default function LeadCaptureBox({
                 textAlign: 'center',
               }}
             >
-              GET RECOMMENDATION ON WHATSAPP →
+              Get Recommendation →
             </button>
-            <span
-              style={{
-                fontSize: '0.78rem',
-                color: palette.muted,
-              }}
-            >
-              Instant reply · 100% genuine gear · Pan-India delivery
-            </span>
           </div>
         </form>
       )}

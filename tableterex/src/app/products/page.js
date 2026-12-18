@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 import AnimatedCartButton from '@/components/AnimatedCartButton';
 import StoreDrawer from '@/components/StoreDrawer';
 import { searchProducts } from '@/utils/productSearch';
-import { inferMrpFromSale } from '@/utils/pricing';
+import { inferMrpFromSale, calcDiscountPercent } from '@/utils/pricing';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 import {
   usePersistentCart,
@@ -64,49 +64,6 @@ const VALUE_PROPS = [
     ),
     title: 'Secure Payments',
     desc: 'UPI, Cards & Netbanking Verified',
-  },
-];
-
-/* ─── 4 Secondary Guarantees for Continuous Marquee ─── */
-const SECONDARY_TRUST = [
-  {
-    icon: (
-      <svg className="nl-vp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
-    title: 'Genuine Import',
-    desc: 'Authorized Indian Stock',
-  },
-  {
-    icon: (
-      <svg className="nl-vp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
-    title: 'Competition Grade',
-    desc: 'ITTF Tournament Approved',
-  },
-  {
-    icon: (
-      <svg className="nl-vp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-        <polyline points="9 22 9 12 15 12 15 22" />
-      </svg>
-    ),
-    title: 'Pro Craftsmanship',
-    desc: 'Free Racket Assembly',
-  },
-  {
-    icon: (
-      <svg className="nl-vp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-      </svg>
-    ),
-    title: 'Trusted by Pros',
-    desc: '10,000+ players nationwide',
   },
 ];
 
@@ -185,15 +142,15 @@ const REVIEWS = [
     badge: 'National Level Coach · Pune TT Academy',
     setup: 'Butterfly Dignics 09C + Timo Boll ALC',
     rating: 5,
-    quote: '“Every rubber and blade arrived factory-sealed in mint condition. The Butterfly Dignics 09C and Timo Boll ALC pairing gave my state academy players extraordinary arc, explosive spin, and counter-drive control.”',
+    quote: '“Factory-sealed blades and rubbers with crisp spin and control for our academy players.”',
   },
   {
     name: 'Vikram S.',
     initials: 'VS',
-    badge: 'Verified Tournament Player · Maharashtra State Ranking',
+    badge: 'Tournament Player · Maharashtra State Ranking',
     setup: 'Nittaku Fastarc G-1 + Donic Waldner 909',
     rating: 5,
-    quote: '“Authentic products directly from authorized importers. Nittaku Fastarc G-1 and Donic Waldner 909 are the real deal. Super fast dispatch, prompt WhatsApp tracking updates, and impeccable customer care.”',
+    quote: '“Authentic distributor stock with fast dispatch and reliable WhatsApp updates.”',
   },
   {
     name: 'Ananya P.',
@@ -201,7 +158,7 @@ const REVIEWS = [
     badge: 'State Cadet Champion · All-India Junior Circuit',
     setup: 'Tibhar Evolution MX-P + Free Chack II Assembly',
     rating: 5,
-    quote: '“The custom assembly was flawless — zero air bubbles, perfect edge-tape alignment, and genuine Free Chack II used. TableTrex is our entire team’s official go-to equipment store for tournament season.”',
+    quote: '“Flawless custom assembly with clean edge-tape alignment right out of the box.”',
   },
   {
     name: 'Devendra K.',
@@ -209,7 +166,7 @@ const REVIEWS = [
     badge: 'Club Captain · Mumbai Suburban TT League',
     setup: 'Stiga Pro Carbon Blade + Butterfly Rozena',
     rating: 5,
-    quote: '“Getting genuine ITTF tournament-grade gear delivered in 48 hours with batch codes matching official distributor imports gives complete peace of mind. Hands down India’s finest table tennis catalog.”',
+    quote: '“Genuine ITTF-approved gear delivered within 48 hours with matching batch codes.”',
   },
 ];
 
@@ -737,21 +694,17 @@ export default function ProductsPage() {
         </div>
 
         <div className="hero-content">
-          <span className="hero-eyebrow text-label">
-            OFFICIAL STORE &nbsp;•&nbsp; INDIA&apos;S PREMIUM TABLE TENNIS CATALOG
-          </span>
-
           <h1 className="hero-headline-wrap" style={{ marginTop: 0, fontWeight: 'inherit' }}>
             <span className="hero-line-1 text-display">PLAY BEYOND</span>
             <span className="hero-line-2 text-display hero-accent">LIMITS</span>
           </h1>
 
           <div className="hero-text-badge">
-            WHOLESALE PRICES · RETAIL QUANTITIES
+            WHOLESALE PRICES · GENUINE GEAR
           </div>
 
           <p className="hero-tagline">
-            Shop table tennis rackets and performance-focused rubber from fresh weekly batches. Build your setup around the way you play.
+            Shop genuine blades, rubbers, bats, and balls from authorized Indian batches.
           </p>
 
           <div className="hero-cta-group">
@@ -847,15 +800,15 @@ export default function ProductsPage() {
         <div className="nl-section-header" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '18px' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', flexWrap: 'wrap', gap: '16px' }}>
             <div>
-              <span className="nl-mono-label">
-                {activeSubGroup
-                  ? `${activeBrand?.toUpperCase()} · ${activeSubGroup.toUpperCase()}`
-                  : activeBrand
-                  ? `BRAND: ${activeBrand.toUpperCase()}`
-                  : activeCategory
-                  ? `CATEGORY: ${activeCategory.toUpperCase()}`
-                  : 'OFFICIAL MANUFACTURER CATALOG'}
-              </span>
+              {(activeSubGroup || activeBrand || activeCategory) && (
+                <span className="nl-mono-label">
+                  {activeSubGroup
+                    ? `${activeBrand?.toUpperCase()} · ${activeSubGroup.toUpperCase()}`
+                    : activeBrand
+                    ? `BRAND: ${activeBrand.toUpperCase()}`
+                    : `CATEGORY: ${activeCategory.toUpperCase()}`}
+                </span>
+              )}
               <h2 className="nl-section-title nl-serif">
                 {activeSubGroup
                   ? `${activeBrand} ${activeSubGroup}`
@@ -863,14 +816,10 @@ export default function ProductsPage() {
                   ? `${activeBrand} Collection`
                   : activeCategory
                   ? `${activeCategory} Collection`
-                  : `All ${ALL_PRODUCTS.length} Competition Equipment Items`}
+                  : `ALL EQUIPMENT (${ALL_PRODUCTS.length})`}
               </h2>
               <p style={{ margin: '6px 0 0', fontSize: '0.82rem', color: 'rgba(17, 17, 16, 0.65)', fontFamily: 'var(--font-mono)' }}>
-                Showing {displayedProducts.length} of {filteredProducts.length} products
-                {activeBrand ? ` in ${activeBrand}` : ' from Butterfly, Nittaku, Donic, Tibhar & Looop'}
-                {activeSubGroup ? ` (${activeSubGroup})` : ''}
-                {budgetFilter ? ` · ${budgetFilter.label}` : ''}
-                {playStyle !== 'all' && activeStyleLabel ? ` · ${activeStyleLabel}` : ''}
+                Showing {displayedProducts.length} of {filteredProducts.length} items
               </p>
             </div>
 
@@ -1180,10 +1129,10 @@ export default function ProductsPage() {
         {displayedProducts.length === 0 ? (
           <div className="nl-empty-catalog-state">
             <h3 style={{ fontSize: '1.25rem', fontFamily: 'var(--font-serif)', marginBottom: '8px' }}>
-              No products match your criteria
+              No matching products
             </h3>
             <p style={{ fontSize: '0.86rem', color: 'rgba(17, 17, 16, 0.68)', marginBottom: '20px', maxWidth: '520px', marginInline: 'auto' }}>
-              Try adjusting your search terms, price tier, or clearing selected brand and category filters — or message our pro desk directly on WhatsApp.
+              Adjust your filters or message us on WhatsApp.
             </p>
             <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
               <a
@@ -1192,14 +1141,14 @@ export default function ProductsPage() {
                 rel="noopener noreferrer"
                 className="nl-empty-wa-btn"
               >
-                Ask on WhatsApp for &ldquo;{searchQuery.trim() || emptyQueryLabel}&rdquo; →
+                Ask on WhatsApp →
               </a>
               <button
                 type="button"
                 className="nl-btn-secondary"
                 onClick={resetAllFilters}
               >
-                Clear All Filters
+                Reset Filters
               </button>
             </div>
           </div>
@@ -1211,7 +1160,6 @@ export default function ProductsPage() {
                 const inCart = cart.some((item) => item.id === prod.id);
                 const unitPrice = Number(prod.numericPrice) || 0;
                 const unitMrp = inferMrpFromSale(unitPrice, prod.mrpPrice);
-                const savingsAmount = Math.max(0, unitMrp - unitPrice);
                 const displayPrice =
                   typeof prod.price === 'string'
                     ? prod.price.replace(/\.00$/, '')
@@ -1313,11 +1261,6 @@ export default function ProductsPage() {
                           <div className="nl-card-price">{displayPrice}</div>
                           {displayMrp && <span className="nl-card-mrp">{displayMrp}</span>}
                           <span className="nl-card-off-badge">{discountPct}% OFF</span>
-                          {savingsAmount > 0 && (
-                            <span className="nl-card-save-badge">
-                              Save ₹{savingsAmount.toLocaleString('en-IN')}
-                            </span>
-                          )}
                         </div>
                       </div>
 
@@ -1348,7 +1291,7 @@ export default function ProductsPage() {
                     cursor: 'pointer',
                   }}
                 >
-                  LOAD MORE PRODUCTS ({filteredProducts.length - visibleCount} REMAINING) ↓
+                  Load More ({filteredProducts.length - visibleCount}) ↓
                 </button>
               </div>
             )}
@@ -1356,105 +1299,11 @@ export default function ProductsPage() {
         )}
       </section>
 
-      {/* ── 8. BRAND HERITAGE & QUALITY GUARANTEE ── */}
-      <section className="nl-story-section" id="story">
-        <div className="nl-story-grid">
-          <div className="nl-story-img-card">
-            <img
-              src="/images/hero-athlete.webp"
-              alt="Professional Table Tennis Athlete"
-              className="nl-story-img"
-              loading="lazy"
-            />
-          </div>
-
-          <div className="nl-story-center-card">
-            <span className="nl-mono-label">AUTHENTIC TOURNAMENT EQUIPMENT</span>
-            <h2 className="nl-story-title nl-serif">
-              Engineered for
-              <br />
-              Championship Play
-            </h2>
-            <p className="nl-story-desc">
-              Every rubber sheet, blade ply, and competition table in our inventory is sourced directly from authorized Indian distribution channels of Butterfly, Nittaku, Donic, and Tibhar.
-            </p>
-            <div>
-              <a href="#bestsellers" className="nl-btn-primary">
-                VIEW CATALOG →
-              </a>
-            </div>
-          </div>
-
-          <div className="nl-story-dark-card">
-            <div className="nl-story-dark-overlay" />
-            <div className="nl-story-dark-content">
-              <h3 className="nl-story-dark-title">
-                TableTrex
-                <br />
-                Pro Quality Guarantee
-              </h3>
-
-              <ul className="nl-pillars-list">
-                <li className="nl-pillar-item">
-                  <svg className="nl-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="9 12 11 14 15 10" />
-                  </svg>
-                  <span>100% Factory Sealed Batches</span>
-                </li>
-                <li className="nl-pillar-item">
-                  <svg className="nl-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="9 12 11 14 15 10" />
-                  </svg>
-                  <span>Official ITTF Approved Stamps</span>
-                </li>
-                <li className="nl-pillar-item">
-                  <svg className="nl-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="9 12 11 14 15 10" />
-                  </svg>
-                  <span>Laser-Checked Blade Weight</span>
-                </li>
-                <li className="nl-pillar-item">
-                  <svg className="nl-pillar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="9 12 11 14 15 10" />
-                  </svg>
-                  <span>Free Professional Assembly</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── 9. SECONDARY TRUST MARQUEE ── */}
-      <section className="nl-secondary-trust" aria-label="Secondary Guarantees">
-        <div className="nl-vp-marquee">
-          <div className="nl-vp-track">
-            {[0, 1, 2, 3].map((copyIndex) => (
-              <div key={copyIndex} className="nl-vp-group" aria-hidden={copyIndex > 0 ? 'true' : undefined}>
-                {SECONDARY_TRUST.map((item, i) => (
-                  <div key={i} className="nl-vp-item">
-                    {item.icon}
-                    <div>
-                      <div className="nl-vp-title">{item.title}</div>
-                      <div className="nl-vp-desc">{item.desc}</div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 10. SINGLE CLEAN AUTO-ROTATING TESTIMONIAL CARD ── */}
+      {/* ── 8. SINGLE CLEAN AUTO-ROTATING TESTIMONIAL CARD ── */}
       <section className="nl-reviews-section" id="reviews">
         <div className="nl-reviews-header">
-          <span className="nl-mono-label">VERIFIED COMMUNITY REVIEWS</span>
-          <h2 className="nl-section-title nl-serif">Trusted by Players & Academies</h2>
+          <span className="nl-mono-label">PLAYER REVIEWS</span>
+          <h2 className="nl-section-title nl-serif">Trusted by Players &amp; Academies</h2>
         </div>
 
         <div className="nl-single-review-card">
@@ -1464,12 +1313,6 @@ export default function ProductsPage() {
                 <div className="nl-single-stars" aria-label="5 out of 5 stars">
                   ★★★★★
                 </div>
-                <span className="nl-single-verified-pill">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                  VERIFIED PURCHASE
-                </span>
               </div>
               <div className="nl-single-quote-mark" aria-hidden="true">
                 “
@@ -1543,20 +1386,22 @@ export default function ProductsPage() {
               <h2 className="nl-modal-title nl-serif">{selectedProduct.name}</h2>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap' }}>
                 <div className="nl-modal-price" style={{ fontSize: '1.35rem', fontWeight: 800 }}>
-                  {selectedProduct.price}
+                  {String(selectedProduct.price || '').replace(/\.00$/, '')}
                 </div>
                 {(() => {
                   const unitPrice = Number(selectedProduct.numericPrice) || 0;
                   const mrpPrice = inferMrpFromSale(unitPrice, selectedProduct.mrpPrice);
-                  const savings = Math.max(0, mrpPrice - unitPrice);
-                  return savings > 0 ? (
+                  const discPct = selectedProduct.discountPercent || calcDiscountPercent(mrpPrice, unitPrice);
+                  return mrpPrice > unitPrice ? (
                     <>
                       <span style={{ fontSize: '0.85rem', textDecoration: 'line-through', opacity: 0.5 }}>
                         ₹{mrpPrice.toLocaleString('en-IN')}
                       </span>
-                      <span className="nl-card-save-badge">
-                        Save ₹{savings.toLocaleString('en-IN')}
-                      </span>
+                      {discPct > 0 && (
+                        <span className="nl-card-off-badge">
+                          {discPct}% OFF
+                        </span>
+                      )}
                     </>
                   ) : null;
                 })()}

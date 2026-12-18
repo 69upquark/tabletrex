@@ -296,7 +296,7 @@ export default function FloatingConcierge() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Open TrexBot 24/7 Equipment Finder"
+          aria-label="Ask TrexBot for gear help"
           className="trex-concierge-pill"
         >
           <span className="trex-pill-desktop">
@@ -314,7 +314,7 @@ export default function FloatingConcierge() {
             <span style={{ color: '#25D366', display: 'inline-flex' }}>
               <WhatsAppIcon size={15} />
             </span>
-            <span>TrexBot · Pick Your Bat / WhatsApp</span>
+            <span>Ask TrexBot</span>
           </span>
           <span className="trex-bubble-mobile" aria-hidden="true">
             <span style={{ color: '#25D366', display: 'inline-flex' }}>
@@ -385,10 +385,10 @@ export default function FloatingConcierge() {
           />
           <div>
             <div style={{ fontSize: '0.78rem', fontWeight: 800, letterSpacing: '0.03em' }}>
-              TrexBot · 24/7 Equipment Finder
+              TrexBot · Gear Help
             </div>
             <div style={{ fontSize: '0.65rem', color: 'rgba(245, 240, 232, 0.65)' }}>
-              Instant catalog match · Free VOC gluing &amp; ₹0 shipping
+              Ask for blade, rubber or budget recommendations.
             </div>
           </div>
         </div>

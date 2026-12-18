@@ -2189,9 +2189,9 @@ body::before {
 .philosophy-section {
   background: var(--black);
   position: relative;
-  padding: 120px 40px 160px;
+  padding: 88px 40px 108px;
   overflow: hidden;
-  min-height: 600px;
+  min-height: 480px;
 }
 
 .phil-tag {
@@ -2297,7 +2297,7 @@ body::before {
 .phil-cream-band {
   background: var(--cream);
   position: relative;
-  padding: 120px 40px 160px;
+  padding: 80px 40px 104px;
   overflow: hidden;
 }
 
@@ -2613,7 +2613,7 @@ body::before {
   }
 
   .phil-cream-band {
-    padding: 40px 16px 56px;
+    padding: 36px 16px 48px;
   }
 
   .gear-section {
@@ -2633,7 +2633,7 @@ body::before {
   }
 
   .phil-right {
-    margin-top: 32px;
+    margin-top: 20px;
   }
 }
 
@@ -2799,7 +2799,7 @@ body::before {
    ============================================== */
 .fresh-section {
   background: var(--black);
-  padding: 100px 40px;
+  padding: 72px 40px;
   position: relative;
   overflow: hidden;
 }
@@ -2819,7 +2819,7 @@ body::before {
 }
 
 .fresh-top {
-  margin-bottom: 50px;
+  margin-bottom: 24px;
   position: relative;
   z-index: 1;
 }
@@ -2828,7 +2828,7 @@ body::before {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  margin-bottom: 16px;
+  margin-bottom: 0;
   flex-wrap: wrap;
   gap: 24px;
 }
@@ -4245,11 +4245,15 @@ body::before {
    ============================================== */
 .finder-section {
   background: var(--black);
-  padding: 100px 40px;
+  padding: 72px 40px;
   position: relative;
   overflow: hidden;
   width: 100%;
   box-sizing: border-box;
+}
+
+.finder-header-box {
+  margin-bottom: 22px !important;
 }
 
 .finder-watermark {
@@ -4294,7 +4298,7 @@ body::before {
 }
 
 .finder-col-header {
-  margin-bottom: 24px;
+  margin-bottom: 16px;
 }
 
 .finder-title {
@@ -4302,7 +4306,7 @@ body::before {
   font-size: clamp(2.4rem, 4.5vw, 5.5rem);
   line-height: 0.88;
   color: var(--cream);
-  margin: 14px 0 8px;
+  margin: 0 0 6px;
 }
 
 .finder-sub {
@@ -4760,7 +4764,7 @@ body::before {
    ============================================== */
 .build-section {
   background: var(--black);
-  padding: 100px 40px;
+  padding: 72px 40px;
   position: relative;
   overflow: hidden;
 }
@@ -4780,7 +4784,7 @@ body::before {
 }
 
 .build-header {
-  margin-bottom: 6px;
+  margin-bottom: 12px;
   position: relative;
   z-index: 1;
 }
@@ -4790,7 +4794,7 @@ body::before {
   font-size: clamp(3rem, 7vw, 9rem);
   line-height: 0.88;
   color: var(--cream);
-  margin: 14px 0 16px;
+  margin: 0 0 6px;
 }
 
 .build-sub {
@@ -6605,7 +6609,7 @@ body::before {
 
 /* ── Section Title Header ── */
 .why-header {
-  padding: 84px clamp(24px, 5vw, 96px) 44px;
+  padding: 56px clamp(24px, 5vw, 96px) 32px;
   border-top: 1px solid rgba(17, 17, 16, 0.22);
   border-bottom: 1px solid rgba(17, 17, 16, 0.22);
   width: 100%;
@@ -6618,7 +6622,7 @@ body::before {
   font-size: clamp(3rem, 6.5vw, 6.8rem);
   line-height: 0.9;
   color: var(--black);
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .why-accent {
@@ -8156,7 +8160,7 @@ body::before {
    SHOP BY BUDGET SECTION
    ========================================================================== */
 .budget-section {
-  padding: 80px 24px 90px;
+  padding: 64px 24px 72px;
   background: var(--black);
   color: var(--cream);
   position: relative;
@@ -8173,9 +8177,9 @@ body::before {
   justify-content: space-between;
   align-items: flex-end;
   gap: 24px;
-  margin-bottom: 48px;
+  margin-bottom: 28px;
   border-bottom: 1px solid rgba(232, 224, 208, 0.12);
-  padding-bottom: 24px;
+  padding-bottom: 16px;
   flex-wrap: wrap;
 }
 
@@ -8183,7 +8187,7 @@ body::before {
   font-size: clamp(2.5rem, 5vw, 4.5rem);
   color: var(--cream);
   line-height: 0.95;
-  margin-top: 8px;
+  margin-top: 0;
 }
 
 .budget-header-desc {
@@ -9601,7 +9605,7 @@ body {
   }
 
   .phil-cream-band {
-    padding: 40px 16px 56px;
+    padding: 36px 16px 48px;
   }
 
   /* Navbar & Mobile Drawer */
@@ -9792,7 +9796,20 @@ body {
 
   /* WhyTableTrex Editorial, Trust & Academy */
   .why-header {
-    padding: 28px 16px;
+    padding: 24px 16px 20px;
+  }
+
+  .fresh-top {
+    margin-bottom: 14px;
+  }
+
+  .budget-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+  }
+
+  .build-header {
+    margin-bottom: 8px;
   }
 
   .why-hero-block {
@@ -10058,7 +10075,7 @@ body {
   }
 
   .finder-header-box {
-    margin-bottom: 24px !important;
+    margin-bottom: 16px !important;
     padding: 0 !important;
   }
 

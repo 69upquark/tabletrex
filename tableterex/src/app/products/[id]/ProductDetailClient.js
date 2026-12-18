@@ -370,27 +370,7 @@ export default function ProductDetailClient({ productId }) {
 
   return (
     <div className="pd-page">
-      {/* ── 1. TOP ANNOUNCEMENT BAR ── */}
-      <div className="pd-topbar">
-        <div className="pd-topbar-inner">
-          <div>
-            ⚡ <strong>OFFICIAL INDIAN DISTRIBUTOR</strong> · 100% Genuine{' '}
-            {showIttfBadge ? 'ITTF Approved ' : ''}Table Tennis Gear
-          </div>
-          <div className="pd-topbar-right">
-            <span style={{ color: 'var(--orange)', fontWeight: 700 }}>
-              {showWorkshopGluing
-                ? 'FREE Workshop Gluing & VOC-Free Assembly Available'
-                : 'FREE ₹0 Insured Pan-India Air Courier · Same-Day Dispatch'}
-            </span>
-            <Link href="/products" className="pd-topbar-link">
-              View All Equipment →
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {/* ── 2. UNIFIED STORE NAVBAR ── */}
+      {/* ── 1. UNIFIED STORE NAVBAR ── */}
       <Navbar
         solid
         rightActions={
@@ -538,57 +518,19 @@ export default function ProductDetailClient({ productId }) {
             {/* Price Box */}
             <div className="pd-price-box">
               <div className="pd-price-row">
-                <span className="pd-current-price">{product.price}</span>
-                <span className="pd-mrp-price">₹{mrpPrice.toLocaleString('en-IN')}.00 MRP</span>
+                <span className="pd-current-price">{String(product.price || '').replace(/\.00$/, '')}</span>
+                <span className="pd-mrp-price">₹{mrpPrice.toLocaleString('en-IN')} MRP</span>
                 <span className="pd-save-pill">
                   Save ₹{savings.toLocaleString('en-IN')} ({discountPct}% OFF)
                 </span>
               </div>
               <span className="pd-tax-note">
-                Inclusive of GST · Free ₹0 Insured Pan-India Air Courier
+                Inclusive of GST · Free Shipping
               </span>
-              <div
-                style={{
-                  marginTop: '10px',
-                  display: 'flex',
-                  flexWrap: 'wrap',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: '8px',
-                  padding: '8px 12px',
-                  borderRadius: '10px',
-                  background: 'rgba(231, 223, 207, 0.45)',
-                  border: '1px solid rgba(17, 17, 16, 0.08)',
-                  fontSize: '0.73rem',
-                  lineHeight: 1.4,
-                  color: '#111110',
-                }}
-              >
-                <span style={{ fontWeight: 600 }}>
-                  {savings > 0
-                    ? `✓ Saves ₹${savings.toLocaleString('en-IN')} vs MRP + ₹0 Shipping & Free Workshop Assembly`
-                    : '✓ Wholesale-Direct Price + ₹0 Shipping & Free Workshop Assembly'}
-                </span>
-                <Link
-                  href="/authenticity"
-                  style={{
-                    background: '#111110',
-                    color: '#f5efe3',
-                    padding: '4px 10px',
-                    borderRadius: '999px',
-                    fontSize: '0.68rem',
-                    fontWeight: 700,
-                    textDecoration: 'none',
-                    whiteSpace: 'nowrap',
-                  }}
-                >
-                  100% Genuine · Verify Protocol →
-                </Link>
-              </div>
 
               <div className="pd-stock-status">
                 <span className="pd-pulse-dot" />
-                <span>IN STOCK — Same-Day Dispatch before 2 PM IST</span>
+                <span>In Stock · Ships Today</span>
               </div>
             </div>
 
@@ -675,7 +617,7 @@ export default function ProductDetailClient({ productId }) {
                 className="pd-buy-now-btn"
                 onClick={handleBuyNow}
               >
-                <span>BUY NOW (UPI / COD / CARDS)</span>
+                <span>Buy Now</span>
                 <span aria-hidden="true">→</span>
               </button>
 
@@ -690,38 +632,8 @@ export default function ProductDetailClient({ productId }) {
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.12c-.24.68-1.39 1.31-1.92 1.39-.5.08-1.14.12-3.69-.93-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.32-1.76-1.32-3.36s.84-2.39 1.14-2.72c.3-.33.66-.41.88-.41.22 0 .44 0 .63.01.2.01.47-.08.74.56.27.66.93 2.27 1.01 2.44.08.16.14.36.03.58-.11.22-.16.36-.33.56-.16.2-.35.45-.5.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.96 1.04-1.29.22-.33.44-.27.74-.16.3.11 1.92.9 2.25 1.06.33.16.55.25.63.39.08.14.08.82-.16 1.5z" />
                 </svg>
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', lineHeight: 1.2 }}>
-                  <span>1-CLICK WHATSAPP ORDER</span>
-                  <span className="pd-whatsapp-btn-sub">
-                    Instant confirmation · Pune workshop dispatch &amp; setup advice
-                  </span>
-                </div>
+                <span>Order on WhatsApp</span>
               </a>
-            </div>
-
-            {/* Delivery, Payment & Trust Bar */}
-            <div className="pd-trust-bar" aria-label="Delivery, payment and buyer guarantees">
-              <div className="pd-trust-row">
-                <span className="pd-trust-icon">🚚</span>
-                <div>
-                  <span className="pd-trust-label">Free Insured Delivery:</span>
-                  Free ₹0 Insured Pan-India Air Courier · Same-Day Dispatch before 2 PM IST (Est. 2–5 Days)
-                </div>
-              </div>
-              <div className="pd-trust-row">
-                <span className="pd-trust-icon">💳</span>
-                <div>
-                  <span className="pd-trust-label">Payments:</span>
-                  UPI (GPay/PhonePe) · Cards · Netbanking · COD Available
-                </div>
-              </div>
-              <div className="pd-trust-badges">
-                <Link href="/return-policy" className="pd-trust-chip">
-                  ↺ 7-Day Easy Return &amp; Exchange
-                </Link>
-                <span className="pd-trust-chip">🧾 GST Tax Invoice Available</span>
-                <span className="pd-trust-chip">📸 Pre-Dispatch Hologram Photo Proof</span>
-              </div>
             </div>
 
             {/* Perks Strip */}
@@ -729,16 +641,16 @@ export default function ProductDetailClient({ productId }) {
               <div className="pd-perk-item">
                 <div className="pd-perk-icon">🛡️</div>
                 <div>
-                  <div className="pd-perk-title">100% Genuine Importers</div>
-                  <div className="pd-perk-desc">Authentic serials &amp; fresh batches</div>
+                  <div className="pd-perk-title">Genuine Importers</div>
+                  <div className="pd-perk-desc">Authorized Indian stock</div>
                 </div>
               </div>
 
               <div className="pd-perk-item">
                 <div className="pd-perk-icon">⚡</div>
                 <div>
-                  <div className="pd-perk-title">Same-Day Dispatch</div>
-                  <div className="pd-perk-desc">Free insured delivery in 2–5 days</div>
+                  <div className="pd-perk-title">Free Express Air</div>
+                  <div className="pd-perk-desc">Dispatched same day</div>
                 </div>
               </div>
 
@@ -747,7 +659,7 @@ export default function ProductDetailClient({ productId }) {
                   <div className="pd-perk-icon">🔧</div>
                   <div>
                     <div className="pd-perk-title">Free Workshop Gluing</div>
-                    <div className="pd-perk-desc">VOC-free gluing &amp; precision edge tape</div>
+                    <div className="pd-perk-desc">VOC-free + edge tape</div>
                   </div>
                 </div>
               ) : product.category === 'Ready Bats' ? (
@@ -755,7 +667,7 @@ export default function ProductDetailClient({ productId }) {
                   <div className="pd-perk-icon">🏓</div>
                   <div>
                     <div className="pd-perk-title">Factory Match-Ready</div>
-                    <div className="pd-perk-desc">Pre-assembled ITTF topsheets &amp; grip</div>
+                    <div className="pd-perk-desc">Pre-assembled ITTF topsheets</div>
                   </div>
                 </div>
               ) : (
@@ -763,16 +675,16 @@ export default function ProductDetailClient({ productId }) {
                   <div className="pd-perk-icon">📦</div>
                   <div>
                     <div className="pd-perk-title">Shock-Safe Packaging</div>
-                    <div className="pd-perk-desc">Sealed manufacturer batch protection</div>
+                    <div className="pd-perk-desc">Sealed manufacturer stock</div>
                   </div>
                 </div>
               )}
 
               <div className="pd-perk-item">
-                <div className="pd-perk-icon">💬</div>
+                <div className="pd-perk-icon">🧾</div>
                 <div>
-                  <div className="pd-perk-title">Pro Equipment Advice</div>
-                  <div className="pd-perk-desc">Pune coaches ready on WhatsApp</div>
+                  <div className="pd-perk-title">7-Day Return &amp; GST</div>
+                  <div className="pd-perk-desc">B2B &amp; retail invoices</div>
                 </div>
               </div>
             </div>
@@ -791,7 +703,7 @@ export default function ProductDetailClient({ productId }) {
               className={`pd-tab-btn${activeTab === 'overview' ? ' active' : ''}`}
               onClick={() => setActiveTab('overview')}
             >
-              Overview &amp; Player Style
+              Overview
             </button>
             <button
               type="button"
@@ -800,7 +712,7 @@ export default function ProductDetailClient({ productId }) {
               className={`pd-tab-btn${activeTab === 'specs' ? ' active' : ''}`}
               onClick={() => setActiveTab('specs')}
             >
-              Technical Specifications
+              Specs
             </button>
             <button
               type="button"
@@ -809,7 +721,7 @@ export default function ProductDetailClient({ productId }) {
               className={`pd-tab-btn${activeTab === 'assembly' ? ' active' : ''}`}
               onClick={() => setActiveTab('assembly')}
             >
-              {showWorkshopGluing ? 'Assembly & Care' : 'Care & Storage'}
+              Assembly &amp; Care
             </button>
             <button
               type="button"
@@ -828,27 +740,28 @@ export default function ProductDetailClient({ productId }) {
               className="pd-overview-layout"
               role="tabpanel"
               hidden={activeTab !== 'overview'}
-              style={activeTab === 'overview' ? undefined : { display: 'none' }}
+              style={
+                activeTab === 'overview'
+                  ? performanceMetrics
+                    ? undefined
+                    : { display: 'block', maxWidth: '780px' }
+                  : { display: 'none' }
+              }
             >
               <div className="pd-overview-text">
-                <h3>Engineered for Precision &amp; Consistency</h3>
+                <h3>About {product.name}</h3>
                 <p>
-                  The <strong>{product.name}</strong> from <strong>{product.brand}</strong> is built for players seeking dependable quality, clean feel, and reliable match performance across practice and tournament play.
-                </p>
-                <p>
-                  Every unit distributed by TableTrex is sourced directly through official manufacturer channels in fresh weekly batches and stored in temperature-controlled conditions at our Pune workshop.
+                  {product.desc ||
+                    `Official ${product.brand} ${product.category.toLowerCase()} sourced through authorized Indian distributors.`}
                 </p>
 
-                <h4 style={{ fontSize: '1rem', marginTop: '24px', marginBottom: '12px' }}>
-                  Key Highlights:
-                </h4>
                 <ul className="pd-features-list">
                   <li className="pd-feature-item">
                     <span className="pd-feature-check">✓</span>
                     <span>
                       {showIttfBadge
-                        ? 'Approved by the International Table Tennis Federation (ITTF) for sanctioned competition.'
-                        : `100% genuine ${product.brand} specification verified with fresh batch seal.`}
+                        ? 'ITTF approved for sanctioned competition.'
+                        : `100% genuine ${product.brand} authorized batch.`}
                     </span>
                   </li>
                   <li className="pd-feature-item">
@@ -861,14 +774,14 @@ export default function ProductDetailClient({ productId }) {
                     <span className="pd-feature-check">✓</span>
                     <span>
                       {showWorkshopGluing
-                        ? 'Eligible for complimentary VOC-free workshop gluing & precision edge taping on bat builds.'
-                        : 'Shipped in reinforced shock-cushioned packaging with GST tax invoice.'}
+                        ? 'Free VOC-free assembly & edge tape on bat builds.'
+                        : 'Shock-safe packaging with GST tax invoice.'}
                     </span>
                   </li>
                 </ul>
               </div>
 
-              {performanceMetrics ? (
+              {performanceMetrics && (
                 <div className="pd-performance-box">
                   <div className="pd-performance-title">Performance Metrics</div>
                   {performanceMetrics.map((metric) => (
@@ -885,34 +798,6 @@ export default function ProductDetailClient({ productId }) {
                       </div>
                     </div>
                   ))}
-                </div>
-              ) : (
-                <div className="pd-performance-box">
-                  <div className="pd-performance-title">Quick Spec Highlights</div>
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Brand</span>
-                      <span>{product.brand}</span>
-                    </div>
-                  </div>
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Category</span>
-                      <span>{product.category}</span>
-                    </div>
-                  </div>
-                  <div className="pd-meter-row">
-                    <div className="pd-meter-header">
-                      <span>Origin</span>
-                      <span>{originFlag} {product.origin || 'Imported'}</span>
-                    </div>
-                  </div>
-                  <div className="pd-meter-row" style={{ marginBottom: 0 }}>
-                    <div className="pd-meter-header">
-                      <span>Certification</span>
-                      <span>{showIttfBadge ? 'ITTF Competition Grade' : 'See catalog specifications'}</span>
-                    </div>
-                  </div>
                 </div>
               )}
             </div>
@@ -1068,11 +953,11 @@ export default function ProductDetailClient({ productId }) {
               <div>
                 <span className="pd-bundle-tag">PRO CUSTOM RACKET BUILDER</span>
                 <h2 className="pd-bundle-title">
-                  Complete Your Custom Bat — Pair With 2 Pro Rubbers (Free VOC-Free Assembly + Edge Tape)
+                  Complete Your Custom Bat
                 </h2>
               </div>
               <span className="pd-bundle-perk-pill">
-                ✓ Free Assembly + Edge Tape Included
+                Free Assembly + Edge Tape
               </span>
             </div>
 
@@ -1117,10 +1002,10 @@ export default function ProductDetailClient({ productId }) {
             <div className="pd-bundle-footer">
               <div>
                 <span className="pd-bundle-total-label">
-                  3-Piece Custom Setup Total (includes Free Gluing &amp; Edge Tape)
+                  3-Piece Total
                 </span>
                 <div className="pd-bundle-total-price">
-                  ₹{bundleTotalPrice.toLocaleString('en-IN')}.00
+                  ₹{bundleTotalPrice.toLocaleString('en-IN')}
                 </div>
               </div>
               <button

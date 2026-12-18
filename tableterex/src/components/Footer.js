@@ -13,22 +13,17 @@ const NAV_LINKS = [
   { label: 'Weight Tool', href: '/tools' },
   { label: 'Compare Gear', href: '/compare' },
   { label: 'Pro Deals', href: '/deals' },
-  { label: 'Academy Bulk', href: '/academy' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
   { label: 'Brands', href: '/#shop-by-brand' },
 ];
 const CITY_HUB_LINKS = [
-  { label: 'Price List', href: '/price-list' },
-  { label: 'Weight Tool', href: '/tools' },
-  { label: 'Compare Gear', href: '/compare' },
-  { label: 'Pro Deals', href: '/deals' },
-  { label: 'Academy Bulk', href: '/academy' },
   { label: 'Authenticity Check', href: '/authenticity' },
   { label: 'Pune', href: '/india/pune' },
   { label: 'Mumbai', href: '/india/mumbai' },
   { label: 'Bengaluru', href: '/india/bangalore' },
   { label: 'Delhi', href: '/india/delhi' },
+  { label: 'Academy Bulk', href: '/academy' },
 ];
 const QUICK_ACTION_LINKS = [
   {
@@ -39,23 +34,15 @@ const QUICK_ACTION_LINKS = [
     )}`,
     external: true,
   },
-  { id: 'custom-bat-builder', label: 'Custom Bat Builder', href: '/builder', external: false },
-  { id: 'all-products', label: 'All 291+ Products', href: '/products', external: false },
-  { id: 'free-return-policy', label: 'Free Return Policy', href: '/return-policy', external: false },
+  { id: 'custom-bat-builder', label: 'Bat Builder', href: '/builder', external: false },
 ];
 const COLLECTION_LINKS = [
   { label: 'TT Rackets Best Price', href: '/collections/table-tennis-rackets-best-price-india' },
-  { label: 'Rackets Under ₹2,000', href: '/collections/table-tennis-rackets-under-2000-india' },
   { label: 'Pro Rubbers India', href: '/collections/table-tennis-rubbers-india' },
-  { label: 'Tenergy Rubbers', href: '/collections/butterfly-tenergy-rubbers-india' },
-  { label: 'Long Pips & Anti', href: '/collections/long-pips-short-pips-anti-spin-rubbers-india' },
   { label: 'Carbon & Wood Blades', href: '/collections/table-tennis-blades-india' },
-  { label: 'Viscaria & Boll', href: '/collections/butterfly-viscaria-timo-boll-blades-india' },
   { label: '3-Star ITTF Balls', href: '/collections/table-tennis-balls-3-star-india' },
   { label: 'Butterfly India', href: '/collections/butterfly-table-tennis-india' },
-  { label: 'Donic India', href: '/collections/donic-table-tennis-india' },
   { label: 'Nittaku India', href: '/collections/nittaku-table-tennis-india' },
-  { label: 'Tibhar India', href: '/collections/tibhar-table-tennis-india' },
 ];
 const POLICY_LINKS = [
   { label: 'Return Policy', href: '/return-policy' },
@@ -137,10 +124,7 @@ export default function Footer() {
         {/* Brand */}
         <div className="footer-brand">
           <span className="footer-logo">TABLE<span>TREX</span></span>
-          <p className="footer-tagline">
-            AUTHENTIC TT GEAR · PAN-INDIA EXPRESS.
-          </p>
-          <div className="footer-socials" style={{ flexWrap: 'wrap', gap: '10px' }}>
+          <div className="footer-socials" style={{ flexWrap: 'wrap', gap: '10px', marginTop: '14px' }}>
             {QUICK_ACTION_LINKS.map((item) =>
               item.external ? (
                 <a
@@ -197,8 +181,7 @@ export default function Footer() {
         <div className="footer-newsletter">
           <span className="footer-col-title">[ NEWSLETTER ]</span>
           <p className="footer-newsletter-desc">
-            SIGN UP FOR NEW ARRIVALS,<br />
-            EXCLUSIVE DEALS &amp; PRO TIPS.
+            New drops &amp; setup guides.
           </p>
           {sent ? (
             <div role="status" style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -314,7 +297,7 @@ export default function Footer() {
 
       {/* Pro Discovery Hubs & Top Cities Strip */}
       <div className="footer-seo-strip">
-        <span className="footer-col-title" style={{ marginBottom: 0, flexShrink: 0 }}>[ HUBS &amp; CITIES ]</span>
+        <span className="footer-col-title" style={{ marginBottom: 0, flexShrink: 0 }}>[ CITIES &amp; GUIDES ]</span>
         <div className="footer-seo-links">
           {CITY_HUB_LINKS.map((item) => (
             <Link
@@ -358,8 +341,7 @@ export default function Footer() {
 
       {/* Bottom */}
       <div className="footer-bottom">
-        <span className="footer-copy">© TABLETREX 2026 — ALL RIGHTS RESERVED</span>
-        <span className="footer-copy">BUILT FOR CHAMPIONS</span>
+        <span className="footer-copy">© TABLETREX 2026</span>
       </div>
 
       {/* Watermark */}

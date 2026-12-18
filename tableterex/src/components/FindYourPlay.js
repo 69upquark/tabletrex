@@ -230,15 +230,11 @@ export default function FindYourPlay() {
 
   return (
     <section className="finder-section" id="find-your-play">
-            {/* ── Section Header Box with Price Tiers ── */}
+      {/* ── Section Header Box ── */}
       <div className="finder-header-box" style={{ maxWidth: '1400px', margin: '0 auto 36px', padding: '0 20px' }}>
-        <span className="text-label" style={{ color: 'var(--orange)', letterSpacing: '0.2em' }}>SETUP DISCOVERY</span>
-        <h2 className="text-display" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', color: 'var(--cream)', lineHeight: 1, margin: '8px 0 16px' }}>
+        <h2 className="text-display" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.5rem)', color: 'var(--cream)', lineHeight: 1, margin: 0 }}>
           FIND YOUR SETUP
         </h2>
-        <p style={{ color: 'rgba(232, 224, 208, 0.65)', fontFamily: 'var(--font-mono)', fontSize: '0.75rem', letterSpacing: '0.05em', margin: 0 }}>
-          Explore table tennis setups by playing level, racket style and rubber performance. Find the components that fit the way you play.
-        </p>
       </div>
 
       <div className="finder-grid">
@@ -259,9 +255,8 @@ export default function FindYourPlay() {
               </div>
               <span className="finder-result-price">{activeRacket.price}</span>
             </div>
-            <p className="finder-result-desc">{activeRacket.desc}</p>
             <Link href={getProductHref(activeRacket.name, activeRacket.brand)} className="finder-cta" id="finder-racket-cta">
-              EXPLORE THIS BLADE →
+              VIEW BLADE →
             </Link>
           </div>
 
@@ -294,7 +289,6 @@ export default function FindYourPlay() {
                     />
                   </div>
                   <span className="finder-card-title">{card.name}</span>
-                  <p className="finder-card-desc">{card.desc}</p>
                   <div className="finder-card-indicator" aria-hidden="true">
                     <span className="finder-card-dot" />
                   </div>
@@ -325,9 +319,8 @@ export default function FindYourPlay() {
               </div>
               <span className="finder-result-price">{activeRubber.price}</span>
             </div>
-            <p className="finder-result-desc">{activeRubber.desc}</p>
             <Link href={getProductHref(activeRubber.name, activeRubber.brand)} className="finder-cta" id="finder-rubber-cta">
-              EXPLORE THIS RUBBER →
+              VIEW RUBBER →
             </Link>
           </div>
 
@@ -360,7 +353,6 @@ export default function FindYourPlay() {
                     />
                   </div>
                   <span className="finder-card-title">{card.name}</span>
-                  <p className="finder-card-desc">{card.desc}</p>
                   <div className="finder-card-indicator" aria-hidden="true">
                     <span className="finder-card-dot" />
                   </div>
@@ -391,11 +383,8 @@ export default function FindYourPlay() {
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: '1 1 240px', minWidth: 0, maxWidth: '100%' }}>
-          <span className="text-label" style={{ color: 'var(--orange)', letterSpacing: '0.16em' }}>
-            ACTIVE PAIRING · FREE VOC-FREE WORKSHOP GLUING WHEN PAIRED WITH BH RUBBER
-          </span>
           <div style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.3rem, 2.2vw, 1.8rem)', color: 'var(--cream)', letterSpacing: '0.04em' }}>
-            {activeRacket.name} + {activeRubber.name}
+            {activeRacket.name} + {activeRubber.name} · Free Assembly
             {pairTotal > 0 ? ` · ${formatINR(pairTotal)}` : ''}
           </div>
         </div>
@@ -409,7 +398,7 @@ export default function FindYourPlay() {
             id="finder-add-pair-btn"
             style={{ cursor: 'pointer', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'center', justifyContent: 'center' }}
           >
-            {pairAdded ? 'PAIRED SETUP ADDED TO BAG ✓' : 'ADD PAIRED BLADE + RUBBER TO BAG'}
+            {pairAdded ? 'ADDED TO BAG ✓' : 'ADD PAIR TO BAG'}
           </button>
 
           <Link
@@ -418,7 +407,7 @@ export default function FindYourPlay() {
             id="finder-combine-builder-link"
             style={{ borderColor: 'var(--orange)', color: 'var(--cream)', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'center', justifyContent: 'center' }}
           >
-            COMBINE &amp; CUSTOMIZE IN BUILDER →
+            CUSTOMIZE IN BUILDER →
           </Link>
         </div>
       </div>

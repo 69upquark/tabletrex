@@ -48,12 +48,6 @@ export default function PhilosophySection() {
         scrollTrigger: { trigger: '.phil-card', start: 'top 80%' },
       }
     );
-    // Watermark scroll
-    gsap.to('.phil-watermark', {
-      x: -120,
-      ease: 'none',
-      scrollTrigger: { trigger: '.phil-cream-band', start: 'top bottom', end: 'bottom top', scrub: 1 },
-    });
   }, []);
 
   return (
@@ -61,7 +55,7 @@ export default function PhilosophySection() {
       {/* ── DARK SECTION ── */}
       <section className="philosophy-section" id="philosophy">
         <span className="phil-tag-right">
-          TABLE TENNIS IS A GAME OF PRECISION,<br />REACTION, AND SYNERGY
+          PRECISION · SPEED · CONTROL
         </span>
 
         {/* Main headline */}
@@ -84,9 +78,7 @@ export default function PhilosophySection() {
         {/* Right description */}
         <div className="phil-right">
           <p className="phil-right-text">
-            WE BRING TOGETHER BEGINNERS AND PROFESSIONALS<br />
-            WHO VALUE PERFORMANCE, STRUCTURE, AND DESIGN.<br />
-            NO NOISE — JUST INTENTION.
+            AUTHENTIC GEAR FOR BEGINNERS AND TOURNAMENT PLAYERS — NO NOISE, JUST PERFORMANCE.
           </p>
 
           {/* Floating polaroid image 2 */}
@@ -107,42 +99,23 @@ export default function PhilosophySection() {
 
       {/* ── CREAM TRANSITION BAND ── */}
       <section className="phil-cream-band">
-        {/* Watermark */}
-        <div className="phil-watermark" aria-hidden="true">
-          PRECISION&nbsp;&nbsp;SPEED&nbsp;&nbsp;CONTROL&nbsp;&nbsp;PRECISION&nbsp;&nbsp;SPEED
-        </div>
-
-        {/* TASK / GOAL / APPROACH card */}
+        {/* GENUINE / PRICING / ASSEMBLY card */}
         <div className="phil-card">
           <div className="phil-card-header">
-            <span>TASK</span>
-            <span>GOAL</span>
-            <span>APPROACH</span>
+            <span>GENUINE</span>
+            <span>PRICING</span>
+            <span>ASSEMBLY</span>
           </div>
           <div className="phil-card-body">
             <p className="phil-card-col">
-              TO SOURCE AND DELIVER THE WORLD&apos;S FINEST TABLE TENNIS EQUIPMENT —
-              MODERN, GENUINE, FAST.
+              Genuine Butterfly, Nittaku, Donic &amp; Tibhar stock.
             </p>
-            <div className="phil-card-col">
-              <p>THE GOAL WAS TO COMBINE ELITE SELECTION,</p>
-              <p>COMPETITIVE PRICING,</p>
-              <p>AND A SEAMLESS EXPERIENCE</p>
-              <p>IN A SINGLE PLATFORM.</p>
-            </div>
-            <div className="phil-card-col">
-              <p>
-                THE PROJECT TARGETS<br />
-                PLAYERS OF ALL SKILL LEVELS —<br />
-                FROM BEGINNERS<br />
-                TO PROFESSIONALS.
-              </p>
-              <br />
-              <p>
-                MINIMALISM WITHOUT EMPTINESS.<br />
-                PRECISION WITHOUT COMPLEXITY.
-              </p>
-            </div>
+            <p className="phil-card-col">
+              Wholesale-direct pricing with full GST invoice.
+            </p>
+            <p className="phil-card-col">
+              Free VOC-free workshop assembly &amp; edge tape.
+            </p>
           </div>
         </div>
       </section>

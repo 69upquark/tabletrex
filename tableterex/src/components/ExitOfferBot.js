@@ -147,7 +147,7 @@ export default function ExitOfferBot() {
     setError('');
 
     const trimmedQuery = query.trim();
-    const lookingFor = trimmedQuery || 'Wholesale Rate + Free Edge Tape & Workshop Gluing';
+    const lookingFor = trimmedQuery || 'Instant WhatsApp recommendation + club deal';
     const attrib = getAttribution();
     const sourceLabel = inferSourceLabel(attrib);
     const pageUrl =
@@ -189,10 +189,10 @@ export default function ExitOfferBot() {
         : [];
 
     const messageLines = [
-      'Hi TableTrex! 👋 I locked my wholesale rate + free edge tape & workshop gluing:',
+      'Hi TableTrex! 👋 Looking for a setup recommendation + club deal:',
       '',
       `📱 *WhatsApp / Mobile:* +91 ${tenDigitPhone}`,
-      `🎯 *Requirement:* ${lookingFor}`,
+      `🎯 *Budget & Style:* ${lookingFor}`,
       ...cartLines,
       '',
       '🚚 Free Insured Pan-India Express Shipping (₹0)',
@@ -207,7 +207,7 @@ export default function ExitOfferBot() {
   return (
     <aside
       role="dialog"
-      aria-label="Lock Your Wholesale Rate Offer"
+      aria-label="Need Help Picking Your Setup?"
       style={{
         position: 'fixed',
         left: '12px',
@@ -233,26 +233,10 @@ export default function ExitOfferBot() {
           alignItems: 'flex-start',
           justifyContent: 'space-between',
           gap: '10px',
-          marginBottom: '10px',
+          marginBottom: '8px',
         }}
       >
         <div style={{ minWidth: 0 }}>
-          <span
-            style={{
-              display: 'inline-block',
-              background: 'rgba(201, 86, 30, 0.22)',
-              color: '#FF945E',
-              padding: '3px 8px',
-              borderRadius: '999px',
-              fontSize: '0.62rem',
-              fontWeight: 800,
-              letterSpacing: '0.09em',
-              textTransform: 'uppercase',
-              marginBottom: '6px',
-            }}
-          >
-            TableTrex Workshop Perk · ₹0 Shipping
-          </span>
           <h3
             style={{
               margin: 0,
@@ -262,14 +246,14 @@ export default function ExitOfferBot() {
               color: '#F5F0E8',
             }}
           >
-            Lock Your Wholesale Rate + Free Edge Tape &amp; Workshop Gluing
+            Need Help Picking Your Setup?
           </h3>
         </div>
 
         <button
           type="button"
           onClick={() => setVisible(false)}
-          aria-label="Close wholesale rate offer"
+          aria-label="Close setup recommendation dialog"
           style={{
             width: '26px',
             height: '26px',
@@ -308,8 +292,7 @@ export default function ExitOfferBot() {
               color: '#F5F0E8',
             }}
           >
-            ✓ Locked! Your wholesale rate + free edge tape &amp; VOC-free gluing perk is saved for +91{' '}
-            {normalizeIndianMobile(phone)}.
+            ✓ Saved for +91 {normalizeIndianMobile(phone)}. Open WhatsApp for your setup recommendation &amp; club deal.
           </p>
           <a
             href={whatsAppUrl}
@@ -342,8 +325,7 @@ export default function ExitOfferBot() {
               color: 'rgba(245, 240, 232, 0.78)',
             }}
           >
-            Drop your WhatsApp number for direct-wholesale pricing, free VOC-free assembly &amp;
-            insured Pan-India delivery.
+            Leave your budget &amp; style for an instant WhatsApp recommendation + club deal.
           </p>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -360,7 +342,7 @@ export default function ExitOfferBot() {
                   marginBottom: '4px',
                 }}
               >
-                10-Digit WhatsApp / Mobile Number *
+                WhatsApp / Mobile Number *
               </label>
               <input
                 id={`${uid}-phone`}
@@ -397,14 +379,14 @@ export default function ExitOfferBot() {
                   marginBottom: '4px',
                 }}
               >
-                Quick Note (Optional)
+                Budget &amp; Play Style (Optional)
               </label>
               <input
                 id={`${uid}-query`}
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Need bat under ₹5,000"
+                placeholder="e.g. Under ₹5,000 · Spin"
                 style={{
                   width: '100%',
                   padding: '8px 11px',
@@ -450,7 +432,7 @@ export default function ExitOfferBot() {
               cursor: 'pointer',
             }}
           >
-            Lock Wholesale Rate + Free Perks →
+            Get WhatsApp Recommendation →
           </button>
         </form>
       )}

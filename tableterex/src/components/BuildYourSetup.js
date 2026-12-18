@@ -89,19 +89,9 @@ export default function BuildYourSetup() {
 
   return (
     <section className="build-section" id="build-setup">
-      <div className="build-watermark" aria-hidden="true">SETUP</div>
-
       <div className="build-header">
-        <span className="text-label">RECOMMENDED COMBINATIONS</span>
-        <h2 className="build-title text-display">BUILD YOUR<br />GAME</h2>
-        <p className="build-sub">
-          Curated racket and rubber combinations built around specific playing styles, from controlled all-round setups to high-speed offensive builds.
-        </p>
-
-        <div className="neo-section-rule" aria-hidden="true">
-          <span className="neo-rule-diamond">◇</span>
-          <span className="neo-rule-title">CURATED COMBINATIONS</span>
-          <span className="neo-rule-dots" />
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: '12px' }}>
+          <h2 className="build-title text-display" style={{ margin: 0 }}>BUILD YOUR<br />GAME</h2>
           <span className="neo-rule-count">06 BUILDS</span>
         </div>
       </div>
@@ -133,11 +123,8 @@ export default function BuildYourSetup() {
                 <div className="neo-card-upper-inner">
                   <div className="neo-card-header">
                     <div className="neo-card-header-top">
-                      <span className="neo-intent-pill">{s.intent}</span>
-                      <div className="neo-card-meta">
-                        <span className="neo-range-tag">{s.level}</span>
-                        <span className="neo-num-tag">{s.num}</span>
-                      </div>
+                      <span className="neo-range-tag">{s.level}</span>
+                      <span className="neo-num-tag">{s.num}</span>
                     </div>
                     <div className="neo-card-title-row">
                       <div className="neo-icon-wrap" title={s.name}>
@@ -148,9 +135,6 @@ export default function BuildYourSetup() {
                         />
                       </div>
                       <div className="neo-card-title-col">
-                        <div className="neo-style-badge">
-                          <span className="neo-style-bracket">[{s.style}]</span>
-                        </div>
                         <h3 className="neo-card-title">{s.name}</h3>
                       </div>
                     </div>
@@ -192,47 +176,26 @@ export default function BuildYourSetup() {
                             {formatINR(s.bhObj?.numericPrice)}
                           </span>
                         </div>
-                        <div className="neo-spec-row">
-                          <span className="neo-spec-key">ASSEMBLY</span>
-                          <span className="neo-spec-val neo-spec-val--weight">
-                            {s.weight} · {s.grip}
-                          </span>
-                          <span className="neo-spec-price neo-spec-price--balance">
-                            GLUE ₹0
-                          </span>
-                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              {/* LOWER TICKET STUB (Description + Total Price + Add to Bag & Customize CTAs) */}
+              {/* LOWER TICKET STUB (Total Price + Add to Bag & Customize CTAs) */}
               <div className="neo-card-lower">
                 <div className="neo-card-lower-inner">
-                  <div className="neo-lower-desc-wrap">
-                    <p className="neo-desc">{s.desc}</p>
-                    <div className="neo-dots-col" aria-hidden="true">
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                      <span />
-                    </div>
-                  </div>
-
                   <div
                     className="neo-lower-footer"
                     style={{
                       flexWrap: 'wrap',
                       gap: '12px',
-                      marginTop: '8px',
+                      marginTop: 0,
                     }}
                   >
                     <div className="neo-price-block">
                       <span className="neo-price-label">
-                        3-PIECE TOTAL · SAVE {formatINR(s.savings)}
+                        TOTAL · SAVE {formatINR(s.savings)} · + Free Glue
                       </span>
                       <span className="neo-price-val">{s.totalPrice}</span>
                     </div>
@@ -252,7 +215,7 @@ export default function BuildYourSetup() {
                         id={`setup-bag-btn-${s.id}`}
                         style={{ border: 'none', cursor: 'pointer' }}
                       >
-                        {isAdded ? 'ADDED TO BAG ✓' : 'ADD COMPLETE SETUP TO BAG'}
+                        {isAdded ? 'ADDED ✓' : 'ADD SETUP'}
                       </button>
 
                       <Link
@@ -266,7 +229,7 @@ export default function BuildYourSetup() {
                           border: 'none',
                         }}
                       >
-                        CUSTOMIZE IN BUILDER →
+                        CUSTOMIZE →
                       </Link>
                     </div>
                   </div>
@@ -279,7 +242,7 @@ export default function BuildYourSetup() {
 
       <div className="build-footer-cta">
         <Link href="/builder" className="btn-primary" id="build-customize-btn">
-          OPEN CUSTOM BAT BUILDER &amp; QUIZ →
+          OPEN CUSTOM BAT BUILDER →
         </Link>
       </div>
     </section>

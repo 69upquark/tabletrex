@@ -155,7 +155,7 @@ function SpecBar({ label, value }) {
   );
 }
 
-export default function BestSellers({ onProductClick }) {
+export default function BestSellers() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [selectedStyle, setSelectedStyle] = useState(BEST_SELLERS[0].style);
   const [added, setAdded] = useState([]);
@@ -276,7 +276,7 @@ export default function BestSellers({ onProductClick }) {
             })}
           </div>
           <Link href="/products" className="bs-view-all" id="bs-view-all-btn">
-            VIEW ALL PRODUCTS →
+            VIEW ALL →
           </Link>
         </div>
       </div>
@@ -351,7 +351,7 @@ export default function BestSellers({ onProductClick }) {
               </Link>
             </h3>
 
-            {/* Metadata Line (Rating | Price | Authentic Micro-Badge) */}
+            {/* Metadata Line (Rating | Price) */}
             <div className="bs-meta-line" style={{ flexWrap: 'wrap', gap: '10px' }}>
               <div className="bs-meta-rating">
                 <Stars rating={activeProduct.rating} />
@@ -359,33 +359,6 @@ export default function BestSellers({ onProductClick }) {
               </div>
               <span className="bs-meta-sep">•</span>
               <span className="bs-meta-price">{activeProduct.price}</span>
-              <span
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.6rem',
-                  letterSpacing: '0.1em',
-                  textTransform: 'uppercase',
-                  padding: '4px 10px',
-                  borderRadius: '999px',
-                  background: 'rgba(46, 213, 115, 0.16)',
-                  border: '1px solid rgba(46, 213, 115, 0.45)',
-                  color: '#7bed9f',
-                  fontWeight: 700,
-                }}
-              >
-                100% Authentic · Sealed Original
-              </span>
-            </div>
-
-            <p className="bs-desc">{activeProduct.desc}</p>
-
-            {/* Tags Pills */}
-            <div className="bs-tags-row">
-              {activeProduct.tags.map((t) => (
-                <span key={t} className="bs-tag-chip">
-                  {t}
-                </span>
-              ))}
             </div>
 
             {/* Actions: Add To Cart & View Specs */}
@@ -411,29 +384,6 @@ export default function BestSellers({ onProductClick }) {
               >
                 View Specs →
               </Link>
-              {onProductClick && (
-                <button
-                  type="button"
-                  className="bs-quick-btn"
-                  onClick={() =>
-                    onProductClick(
-                      matchedCatalog
-                        ? { ...matchedCatalog, desc: activeProduct.desc }
-                        : {
-                            id: activeProduct.catalogId,
-                            name: activeProduct.name,
-                            brand: activeProduct.brand,
-                            category: 'Rubbers',
-                            price: activeProduct.price.split(' · ')[0],
-                            image: activeProduct.img,
-                            desc: activeProduct.desc,
-                          }
-                    )
-                  }
-                >
-                  QUICK VIEW
-                </button>
-              )}
             </div>
           </div>
 

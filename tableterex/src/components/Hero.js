@@ -11,7 +11,6 @@ export default function Hero() {
       const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
       tl.fromTo('.hero-line-1',      { opacity: 1, y: 12 }, { opacity: 1, y: 0, duration: 0.55 }, 0)
         .fromTo('.hero-line-2',      { opacity: 1, y: 12 }, { opacity: 1, y: 0, duration: 0.55 }, 0.06)
-        .fromTo('.hero-text-badge',  { opacity: 1, y: 8 },  { opacity: 1, y: 0, duration: 0.45 }, 0.08)
         .fromTo('.hero-tagline',     { opacity: 1, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0.12)
         .fromTo('.hero-cta-group',   { opacity: 1, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 0.16)
         .fromTo('.hero-scroll-hint', { opacity: 1 },        { opacity: 1, duration: 0.4 }, 0.25);
@@ -43,12 +42,8 @@ export default function Hero() {
           <span className="hero-line-2 text-display hero-accent">LIMITS</span>
         </h1>
 
-        <div className="hero-text-badge">
-          GENUINE PRO TT GEAR · ₹0 INDIA SHIPPING
-        </div>
-
         <p className="hero-tagline">
-          Official Butterfly, Nittaku, Donic &amp; Tibhar gear. Free workshop assembly across India.
+          Official Butterfly, Nittaku, Donic &amp; Tibhar gear. Free India shipping &amp; assembly.
         </p>
 
         <div className="hero-cta-group" style={{ flexWrap: 'wrap' }}>

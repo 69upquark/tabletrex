@@ -137,16 +137,15 @@ export default function StoreDrawer({
   if (cartTotal < PERK_TIER_1) {
     const rem = PERK_TIER_1 - cartTotal;
     perkPct = Math.min(100, Math.round((cartTotal / PERK_TIER_1) * 100));
-    perkText = `Add ₹${rem.toLocaleString('en-IN')} more for Priority Free VOC-Free Workshop Assembly & Protective Edge Tape`;
+    perkText = `✓ Free Pan-India Shipping · Add ₹${rem.toLocaleString('en-IN')} for free edge tape`;
   } else if (cartTotal < PERK_TIER_2) {
     const rem = PERK_TIER_2 - cartTotal;
     perkPct = Math.min(100, Math.round((cartTotal / PERK_TIER_2) * 100));
-    perkText = `✓ Priority Assembly & Edge Tape unlocked! Add ₹${rem.toLocaleString('en-IN')} more for a Free 3-Star ITTF Match Ball Pack`;
+    perkText = `✓ Free Shipping & Edge Tape · Add ₹${rem.toLocaleString('en-IN')} for free 3-star balls`;
   } else {
     perkPct = 100;
     allPerksUnlocked = true;
-    perkText =
-      '✓ All Pro Perks Unlocked: Priority VOC-Free Assembly, Protective Edge Tape & Free 3-Star ITTF Match Ball Pack!';
+    perkText = '✓ Free Shipping, Edge Tape & Balls Unlocked';
   }
 
   const handleQtyDelta = (itemKey, delta) => {
@@ -344,20 +343,9 @@ export default function StoreDrawer({
             }}
           >
             <div>
-              <div
-                style={{
-                  fontSize: '0.66rem',
-                  letterSpacing: '0.14em',
-                  textTransform: 'uppercase',
-                  color: '#e86c3a',
-                  fontWeight: 700,
-                }}
-              >
-                TABLETREX INDIA · PRO STORE
-              </div>
               <h3
                 style={{
-                  margin: '2px 0 0',
+                  margin: 0,
                   fontFamily: 'Playfair Display, serif',
                   fontSize: '1.35rem',
                   fontWeight: 600,
@@ -442,20 +430,17 @@ export default function StoreDrawer({
           </div>
         </div>
 
-        {/* ── Free Shipping + Tiered Pro Perks Progress Bar (Bag Tab Only) ── */}
+        {/* ── Free Shipping + Perks Progress Bar (Bag Tab Only) ── */}
         {activeTab === 'bag' && cart.length > 0 && (
           <div
             style={{
-              padding: '11px 20px',
+              padding: '10px 20px',
               background: '#ebe3d3',
               borderBottom: '1px solid rgba(17,17,16,0.08)',
               flexShrink: 0,
             }}
           >
-            <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#1b8a4b', marginBottom: '3px' }}>
-              ✓ FREE Insured Pan-India Express Delivery unlocked on every order!
-            </div>
-            <div style={{ fontSize: '0.74rem', fontWeight: 600, marginBottom: '6px', color: '#111110', lineHeight: 1.35 }}>
+            <div style={{ fontSize: '0.73rem', fontWeight: 700, marginBottom: '6px', color: '#1b8a4b', lineHeight: 1.35 }}>
               {perkText}
             </div>
             <div
@@ -504,10 +489,10 @@ export default function StoreDrawer({
               >
                 <div style={{ fontSize: '2rem', marginBottom: '10px', opacity: 0.75 }}>🏓</div>
                 <h4 style={{ margin: '0 0 6px', fontSize: '1.1rem', fontWeight: 700 }}>
-                  Your Bag Is Empty
+                  Your bag is empty
                 </h4>
                 <p style={{ margin: '0 0 18px', fontSize: '0.85rem', opacity: 0.7, lineHeight: 1.5 }}>
-                  Add blades, rubbers, or ready bats to get wholesale-direct pricing, free Pan-India delivery, and free VOC-free assembly.
+                  Add blades, rubbers or bats to start.
                 </p>
                 <div style={{ display: 'flex', gap: '10px', justifyContent: 'center', flexWrap: 'wrap' }}>
                   <button
@@ -675,7 +660,7 @@ export default function StoreDrawer({
                           }}
                         >
                           <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#111110' }}>
-                            ₹{(unitPrice * itemQty).toLocaleString('en-IN')}.00
+                            ₹{(unitPrice * itemQty).toLocaleString('en-IN')}
                           </span>
                           {unitMrp > unitPrice && (
                             <span style={{ fontSize: '0.74rem', textDecoration: 'line-through', opacity: 0.48 }}>
@@ -850,7 +835,7 @@ export default function StoreDrawer({
                               {addon.name}
                             </div>
                             <div style={{ fontSize: '0.72rem', fontWeight: 700, color: '#c85a32' }}>
-                              {addon.price}
+                              {String(addon.price || '').replace(/\.00$/, '')}
                             </div>
                           </div>
                           <button
@@ -898,7 +883,7 @@ export default function StoreDrawer({
                       color: '#c85a32',
                     }}
                   >
-                    Quick Delivery &amp; Payment Details
+                    Delivery &amp; Payment
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px', minWidth: 0 }}>
@@ -921,7 +906,7 @@ export default function StoreDrawer({
                   </div>
                   {showPhoneHint && (
                     <div style={{ fontSize: '0.68rem', color: '#b42318', fontWeight: 600 }}>
-                      Please enter a 10-digit mobile / WhatsApp number for delivery updates.
+                      Enter 10-digit WhatsApp number
                     </div>
                   )}
 
@@ -1008,7 +993,7 @@ export default function StoreDrawer({
                         style={{ marginTop: '2px', accentColor: '#c85a32' }}
                       />
                       <span>
-                        Free VOC-Free Assembly (Flush Cut + Edge Tape)
+                        Free Assembly + Edge Tape
                         {hasBladeAndRubber && (
                           <span style={{ display: 'block', fontSize: '0.67rem', color: '#1b8a4b', fontWeight: 700 }}>
                             Auto-selected for your Blade + Rubber setup
@@ -1033,8 +1018,8 @@ export default function StoreDrawer({
                     type="text"
                     value={customer.gstin || ''}
                     onChange={(e) => setCustomer({ gstin: e.target.value.toUpperCase() })}
-                    placeholder="Optional GSTIN (for Club / B2B Tax Invoice)"
-                    aria-label="Optional GSTIN"
+                    placeholder="GSTIN (optional)"
+                    aria-label="GSTIN (optional)"
                     style={inputStyle}
                   />
 
@@ -1091,10 +1076,10 @@ export default function StoreDrawer({
             >
               <div style={{ fontSize: '2rem', marginBottom: '10px', opacity: 0.75 }}>♡</div>
               <h4 style={{ margin: '0 0 6px', fontSize: '1.1rem', fontWeight: 700 }}>
-                Your Wishlist Is Empty
+                Your wishlist is empty
               </h4>
               <p style={{ margin: '0 0 18px', fontSize: '0.85rem', opacity: 0.7, lineHeight: 1.5 }}>
-                Tap the heart icon on any blade, rubber, or match racket to compare your favorite setups here.
+                Save items to compare them here.
               </p>
               <button
                 type="button"
@@ -1186,11 +1171,11 @@ export default function StoreDrawer({
 
                   <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
                     <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#111110' }}>
-                      {prod.price}
+                      {String(prod.price || '').replace(/\.00$/, '')}
                     </span>
                     {prod.mrp && (
                       <span style={{ fontSize: '0.75rem', textDecoration: 'line-through', opacity: 0.48 }}>
-                        {prod.mrp}
+                        {String(prod.mrp).replace(/\.00$/, '')}
                       </span>
                     )}
                     {prod.discountPercent && (
@@ -1277,8 +1262,8 @@ export default function StoreDrawer({
                   marginBottom: '4px',
                 }}
               >
-                <span>Wholesale Savings vs MRP</span>
-                <span>− ₹{totalSavings.toLocaleString('en-IN')}.00</span>
+                <span>Savings vs MRP</span>
+                <span>− ₹{totalSavings.toLocaleString('en-IN')}</span>
               </div>
             )}
 
@@ -1294,7 +1279,7 @@ export default function StoreDrawer({
                 }}
               >
                 <span>Promo ({appliedPromo})</span>
-                <span>− ₹{discountAmount.toLocaleString('en-IN')}.00</span>
+                <span>− ₹{discountAmount.toLocaleString('en-IN')}</span>
               </div>
             )}
 
@@ -1309,7 +1294,7 @@ export default function StoreDrawer({
               }}
             >
               <span style={{ fontSize: '0.9rem', fontWeight: 600, color: '#55524d' }}>
-                Total ({cartCount} {cartCount === 1 ? 'item' : 'items'}) · Free Shipping
+                Total ({cartCount} {cartCount === 1 ? 'item' : 'items'})
               </span>
               <span
                 style={{
@@ -1319,7 +1304,7 @@ export default function StoreDrawer({
                   color: '#111110',
                 }}
               >
-                ₹{finalPayable.toLocaleString('en-IN')}.00
+                ₹{finalPayable.toLocaleString('en-IN')}
               </span>
             </div>
 
@@ -1356,16 +1341,13 @@ export default function StoreDrawer({
             <div
               style={{
                 display: 'flex',
-                justifyContent: 'space-between',
+                justifyContent: 'flex-end',
                 alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: '8px',
                 marginTop: '9px',
                 fontSize: '0.7rem',
                 color: '#6b655c',
               }}
             >
-              <span>100% Genuine Gear · GST Tax Invoice Available</span>
               <button
                 type="button"
                 onClick={handleClear}
