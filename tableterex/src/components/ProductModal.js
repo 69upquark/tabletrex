@@ -74,9 +74,10 @@ function ProductModalContent({ product, onClose }) {
 
   // Prevent body scroll while modal is mounted
   useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
-      document.body.style.overflow = '';
+      document.body.style.overflow = prevOverflow === 'hidden' ? 'hidden' : '';
       if (addedTimerRef.current) {
         clearTimeout(addedTimerRef.current);
       }
@@ -166,6 +167,11 @@ function ProductModalContent({ product, onClose }) {
         aria-modal="true"
         aria-label={matchedProduct.name}
         id="product-modal"
+        style={{
+          maxHeight: 'calc(100svh - 24px)',
+          overflowY: 'auto',
+          overscrollBehavior: 'contain',
+        }}
       >
         {/* Header */}
         <div className="modal-header">
@@ -189,7 +195,7 @@ function ProductModalContent({ product, onClose }) {
           </div>
 
           {/* Details */}
-          <div className="modal-details" data-bg-text={matchedProduct.category}>
+          <div className="modal-details" data-bg-text={matchedProduct.category} style={{ minWidth: 0 }}>
             <span className="modal-product-label">
               {matchedProduct.brand} — {matchedProduct.category}
             </span>

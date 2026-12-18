@@ -547,9 +547,17 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-bottom: 40px;
   border-bottom: 1px solid rgba(17, 17, 16, 0.1);
   padding-bottom: 20px;
+}
+
+.nl-page-container .hero-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .nl-section-title {
@@ -2543,6 +2551,52 @@
   }
 }
 
+@media (max-width: 768px) {
+  .nav-action-label {
+    display: none;
+  }
+
+  .nav-action-btn {
+    padding: 8px 10px;
+    gap: 5px;
+  }
+
+  .nl-modal-backdrop {
+    padding: 12px;
+    align-items: center;
+  }
+
+  .nl-modal-card {
+    grid-template-columns: 1fr;
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nl-modal-img-wrap {
+    min-height: 190px;
+    max-height: 230px;
+  }
+
+  .nl-modal-body {
+    padding: 20px 18px;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .nl-modal-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .nl-modal-actions .nl-btn-primary,
+  .nl-modal-actions .nl-btn-secondary {
+    padding: 13px 16px;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 @media (max-width: 600px) {
   .nl-page,
   .nl-page-container {
@@ -2626,7 +2680,8 @@
   }
 
   .nl-page-container .hero-cta-group {
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .nl-page-container .hero-cta-group .btn-primary,
@@ -2731,8 +2786,8 @@
   }
 
   .nl-product-card {
-    aspect-ratio: 1;
-    min-height: 0;
+    aspect-ratio: 3 / 4;
+    min-height: 245px;
     border-radius: 16px;
     border-width: 1.5px;
     padding: 0;
@@ -2743,29 +2798,39 @@
     left: 8px;
     padding: 3px 7px;
     font-size: 0.56rem;
+    max-width: calc(100% - 76px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .nl-card-top-actions {
     top: 8px;
     right: 8px;
-    gap: 5px;
+    gap: 4px;
   }
 
   .nl-card-quickview-btn,
   .nl-card-heart-btn {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .nl-card-quickview-btn svg,
   .nl-card-heart-btn svg {
-    width: 13px;
-    height: 13px;
+    width: 12px;
+    height: 12px;
   }
 
   .nl-card-bottom {
-    padding: 10px;
+    padding: 28px 9px 10px;
     gap: 6px;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0) 0%,
+      rgba(0, 0, 0, 0.78) 45%,
+      rgba(0, 0, 0, 0.96) 100%
+    );
   }
 
   .nl-card-rating {
@@ -2774,7 +2839,8 @@
   }
 
   .nl-card-title {
-    font-size: 0.82rem;
+    font-size: 0.78rem;
+    line-height: 1.25;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
@@ -2783,9 +2849,9 @@
     margin-bottom: 2px;
   }
 
-  .nl-card-subtitle {
-    font-size: 0.68rem;
-    margin: 0 0 6px 0;
+  .nl-card-subtitle,
+  .nl-card-save-badge {
+    display: none;
   }
 
   .nl-card-price-row {
@@ -2793,24 +2859,28 @@
   }
 
   .nl-card-price {
-    font-size: 0.9rem;
+    font-size: 0.88rem;
   }
 
   .nl-card-mrp {
     font-size: 0.64rem;
   }
 
-  .nl-card-off-badge,
-  .nl-card-save-badge {
-    font-size: 0.62rem;
+  .nl-card-off-badge {
+    font-size: 0.58rem;
     padding: 2px 5px;
   }
 
   .nl-card-cart-btn {
-    width: 36px;
-    height: 36px;
-    min-width: 36px;
-    border-radius: 11px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    border-radius: 10px;
+  }
+
+  .nl-card-cart-btn svg {
+    width: 16px;
+    height: 16px;
   }
 
   .nl-story-img-card,
@@ -2877,10 +2947,18 @@
 
   .nl-modal-card {
     grid-template-columns: 1fr;
+    max-height: calc(100svh - 24px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .nl-modal-img-wrap {
-    min-height: 240px;
+    min-height: 190px;
+    max-height: 230px;
+  }
+
+  .nl-modal-body {
+    padding: 20px 18px;
   }
 }
 

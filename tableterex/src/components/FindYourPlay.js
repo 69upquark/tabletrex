@@ -338,7 +338,7 @@ export default function FindYourPlay() {
           />
 
           {/* ── 6 Performance Cards ── */}
-          <div className="finder-cards-grid" role="group" aria-label="Rubber performance selection">
+          <div className="finder-cards-grid" role="group" aria-label="Rubber performance selection" style={{ marginTop: '14px' }}>
             {RUBBER_CARDS.map((card) => {
               const IconComponent = card.icon;
               const isSelected = rubberStyle === card.id;
@@ -375,8 +375,10 @@ export default function FindYourPlay() {
       <div
         style={{
           maxWidth: '1600px',
+          width: '100%',
+          boxSizing: 'border-box',
           margin: '36px auto 0',
-          padding: '22px 26px',
+          padding: 'clamp(16px, 3vw, 22px)',
           background: 'rgba(255, 255, 255, 0.03)',
           border: '1px solid rgba(255, 90, 39, 0.35)',
           display: 'flex',
@@ -388,7 +390,7 @@ export default function FindYourPlay() {
           zIndex: 1,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', minWidth: '240px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', flex: '1 1 240px', minWidth: 0, maxWidth: '100%' }}>
           <span className="text-label" style={{ color: 'var(--orange)', letterSpacing: '0.16em' }}>
             ACTIVE PAIRING · FREE VOC-FREE WORKSHOP GLUING WHEN PAIRED WITH BH RUBBER
           </span>
@@ -398,14 +400,14 @@ export default function FindYourPlay() {
           </div>
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center', maxWidth: '100%' }}>
           <button
             type="button"
             onClick={handleAddPairedToBag}
             disabled={!bladeProduct && !rubberProduct}
             className="btn-primary"
             id="finder-add-pair-btn"
-            style={{ cursor: 'pointer' }}
+            style={{ cursor: 'pointer', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'center', justifyContent: 'center' }}
           >
             {pairAdded ? 'PAIRED SETUP ADDED TO BAG ✓' : 'ADD PAIRED BLADE + RUBBER TO BAG'}
           </button>
@@ -414,7 +416,7 @@ export default function FindYourPlay() {
             href={builderHref}
             className="ready-view-all-link"
             id="finder-combine-builder-link"
-            style={{ borderColor: 'var(--orange)', color: 'var(--cream)' }}
+            style={{ borderColor: 'var(--orange)', color: 'var(--cream)', maxWidth: '100%', boxSizing: 'border-box', textAlign: 'center', justifyContent: 'center' }}
           >
             COMBINE &amp; CUSTOMIZE IN BUILDER →
           </Link>

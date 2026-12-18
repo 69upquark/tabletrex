@@ -210,11 +210,15 @@ export default function ExitOfferBot() {
       aria-label="Lock Your Wholesale Rate Offer"
       style={{
         position: 'fixed',
-        left: '16px',
-        bottom: '16px',
-        zIndex: 920,
-        width: 'min(360px, calc(100vw - 32px))',
+        left: '12px',
+        bottom: '12px',
+        zIndex: 1060,
+        width: 'min(360px, calc(100vw - 24px))',
         maxWidth: '360px',
+        maxHeight: 'calc(100svh - 28px)',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        overscrollBehavior: 'contain',
         background: '#111110',
         color: '#F5F0E8',
         border: '1.5px solid rgba(201, 86, 30, 0.72)',
@@ -232,7 +236,7 @@ export default function ExitOfferBot() {
           marginBottom: '10px',
         }}
       >
-        <div>
+        <div style={{ minWidth: 0 }}>
           <span
             style={{
               display: 'inline-block',

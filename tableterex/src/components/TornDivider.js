@@ -46,6 +46,7 @@ export default function TornDivider({
     <div
       className={`torn-divider torn-divider--${variant} ${className}`}
       style={{
+        '--td-h': `${height}px`,
         width: '100%',
         lineHeight: 0,
         position: 'relative',
@@ -58,10 +59,11 @@ export default function TornDivider({
       aria-hidden="true"
     >
       <svg
+        className="torn-divider-svg"
         viewBox="0 0 1920 100"
         preserveAspectRatio="none"
         xmlns="http://www.w3.org/2000/svg"
-        style={{ width: '100%', height: `${height}px`, display: 'block' }}
+        style={{ width: '100%', height: 'var(--td-h, 80px)', display: 'block' }}
       >
         <path d={mainPath} fill={fill} />
         <path

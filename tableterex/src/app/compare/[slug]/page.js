@@ -335,6 +335,8 @@ export default async function ComparisonDetailPage({ params }) {
             font-size: 0.68rem;
             font-weight: 700;
             letter-spacing: 0.06em;
+            white-space: nowrap;
+            flex-shrink: 0;
           }
           .cmpd-img-box {
             display: flex;
@@ -487,14 +489,14 @@ export default async function ComparisonDetailPage({ params }) {
           .cmpd-table-wrap {
             margin-top: 20px;
             overflow-x: auto;
+            max-width: 100%;
+            border-radius: 10px;
           }
           .cmpd-table {
             width: 100%;
             border-collapse: collapse;
             font-size: 0.84rem;
             background: #ffffff;
-            border-radius: 10px;
-            overflow: hidden;
           }
           .cmpd-table th,
           .cmpd-table td {
@@ -686,7 +688,7 @@ export default async function ComparisonDetailPage({ params }) {
             .cmpd-dual,
             .cmpd-metric-pair,
             .cmpd-verdicts {
-              grid-template-columns: 1fr;
+              grid-template-columns: minmax(0, 1fr);
             }
             .cmpd-siblings-grid {
               grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -696,8 +698,20 @@ export default async function ComparisonDetailPage({ params }) {
             .cmpd-wrap {
               padding: 0 16px;
             }
+            .cmpd-panel,
+            .cmpd-card,
+            .cmpd-verdict-card,
+            .cmpd-builder-cta {
+              padding: 16px 14px;
+            }
+            .cmpd-table th,
+            .cmpd-table td {
+              padding: 9px 8px;
+              font-size: 0.74rem;
+              word-break: break-word;
+            }
             .cmpd-siblings-grid {
-              grid-template-columns: 1fr;
+              grid-template-columns: minmax(0, 1fr);
             }
           }
         `}</style>

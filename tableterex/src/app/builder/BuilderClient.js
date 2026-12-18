@@ -489,7 +489,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                 id="builder-tab-quiz"
               >
                 <span className="tt-tab-kicker">MODE A</span>
-                <span>4-STEP SETUP QUIZ</span>
+                <span>3-STEP SETUP QUIZ</span>
               </button>
               <button
                 type="button"
@@ -1429,7 +1429,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-quiz-steps {
           display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
+          grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: 8px;
           margin-bottom: 22px;
         }
@@ -1855,7 +1855,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           display: flex;
           justify-content: space-between;
           align-items: center;
-          gap: 10px;
+          flex-wrap: wrap;
+          gap: 8px;
           border-bottom: 1px solid rgba(232, 224, 208, 0.1);
           padding-bottom: 12px;
         }
@@ -1867,6 +1868,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-weight: 800;
           letter-spacing: 0.1em;
           padding: 4px 8px;
+          white-space: nowrap;
+          flex-shrink: 0;
         }
 
         .tt-summary-lines {
@@ -2021,6 +2024,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-total-row {
           display: flex;
           justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 8px;
           font-size: 0.74rem;
           color: rgba(232, 224, 208, 0.75);
         }
@@ -2036,6 +2041,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-free-tag {
           color: #ff5a27;
+          white-space: nowrap;
+          flex-shrink: 0;
         }
 
         .tt-total-grand {
@@ -2161,7 +2168,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         @media (max-width: 980px) {
           .tt-builder-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
 
           .tt-builder-summary {
@@ -2170,15 +2177,29 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         @media (max-width: 680px) {
+          .tt-builder-container {
+            padding: 0 14px;
+          }
+
+          .tt-builder-perks-card {
+            min-width: 0;
+            width: 100%;
+          }
+
+          .tt-panel,
+          .tt-summary-card {
+            padding: 16px 14px;
+          }
+
           .tt-quiz-steps {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr);
           }
 
           .tt-quiz-options,
           .tt-quiz-options--3,
           .tt-picker-grid,
           .tt-addons-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
         }
       `}</style>

@@ -198,6 +198,7 @@ export default function CompareInteractiveClient() {
           color: #111110;
           min-height: 100vh;
           padding: calc(var(--nav-h, 72px) + 28px) 0 88px;
+          overflow-x: clip;
         }
         .cmp-wrap {
           max-width: 1320px;
@@ -347,6 +348,7 @@ export default function CompareInteractiveClient() {
           border: 1px solid rgba(17, 17, 16, 0.12);
           border-radius: 10px;
           padding: 14px;
+          min-width: 0;
         }
         .cmp-selector-label {
           font-size: 0.7rem;
@@ -358,6 +360,9 @@ export default function CompareInteractiveClient() {
         .cmp-input,
         .cmp-select {
           width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
           padding: 10px 12px;
           border-radius: 8px;
           border: 1px solid rgba(17, 17, 16, 0.22);
@@ -366,6 +371,10 @@ export default function CompareInteractiveClient() {
           font-size: 0.85rem;
           font-weight: 600;
           outline: none;
+        }
+        .cmp-select {
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .cmp-input:focus,
         .cmp-select:focus {
@@ -730,7 +739,7 @@ export default function CompareInteractiveClient() {
         @media (max-width: 860px) {
           .cmp-controls-grid,
           .cmp-dual-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .cmp-swap-btn {
             width: 100%;
@@ -744,7 +753,7 @@ export default function CompareInteractiveClient() {
             padding: 16px;
           }
           .cmp-guides-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
         }
       `}</style>

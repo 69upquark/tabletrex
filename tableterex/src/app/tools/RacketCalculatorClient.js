@@ -455,6 +455,7 @@ export default function RacketCalculatorClient() {
           border: 1px solid rgba(17, 17, 16, 0.14);
           border-radius: 12px;
           padding: 24px;
+          min-width: 0;
         }
         .calc-panel-dark {
           background: #111110;
@@ -514,6 +515,7 @@ export default function RacketCalculatorClient() {
           border-radius: 10px;
           padding: 15px 16px;
           margin-bottom: 14px;
+          min-width: 0;
         }
         .calc-group-head {
           display: flex;
@@ -536,6 +538,10 @@ export default function RacketCalculatorClient() {
         }
         .calc-select {
           width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
           box-sizing: border-box;
           background: #f9f6ef;
           color: #111110;
@@ -674,6 +680,10 @@ export default function RacketCalculatorClient() {
           padding-bottom: 8px;
           border-bottom: 1px solid rgba(255, 255, 255, 0.1);
         }
+        .calc-breakdown-item strong {
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
         .calc-stat-row {
           margin-bottom: 10px;
         }
@@ -741,7 +751,7 @@ export default function RacketCalculatorClient() {
         }
         @media (max-width: 960px) {
           .calc-shell {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .calc-panel-dark {
             position: static;
@@ -753,7 +763,7 @@ export default function RacketCalculatorClient() {
             padding: 18px 16px;
           }
           .calc-fit-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
         }
       `}</style>

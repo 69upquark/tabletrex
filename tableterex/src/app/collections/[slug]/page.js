@@ -162,6 +162,17 @@ const COLLECTION_PILL_LABELS = {
   'nittaku-table-tennis-india': 'Nittaku',
   'tibhar-table-tennis-india': 'Tibhar',
   'table-tennis-rackets-under-2000-india': 'Under ₹2,000',
+  'table-tennis-rackets-under-1000-india': 'Bats Under ₹1,000',
+  'table-tennis-rubbers-under-2500-india': 'Rubbers Under ₹2,500',
+  'carbon-table-tennis-blades-india': 'Carbon Blades',
+  'table-tennis-glue-cleaner-accessories-india': 'Care & Glue',
+  'long-pips-short-pips-anti-spin-rubbers-india': 'Pips & Anti-Spin',
+  'butterfly-tenergy-rubbers-india': 'Tenergy Series',
+  'butterfly-dignics-glayzer-rubbers-india': 'Dignics & Glayzer',
+  'butterfly-viscaria-timo-boll-blades-india': 'Viscaria & ALC',
+  'donic-waldner-series-rackets-blades-india': 'Donic Waldner',
+  'all-wood-control-table-tennis-blades-india': 'All-Wood Blades',
+  'table-tennis-blades-under-5000-india': 'Blades Under ₹5,000',
 };
 
 export default async function CollectionPage({ params }) {
@@ -457,9 +468,31 @@ export default async function CollectionPage({ params }) {
               gap: 12px;
             }
           }
+          @media (max-width: 640px) {
+            .col-strip {
+              flex-wrap: nowrap;
+              overflow-x: auto;
+              -webkit-overflow-scrolling: touch;
+              scrollbar-width: none;
+              padding-bottom: 6px;
+            }
+            .col-strip::-webkit-scrollbar {
+              display: none;
+            }
+            .col-pill {
+              flex-shrink: 0;
+              white-space: nowrap;
+            }
+          }
           @media (max-width: 460px) {
             .col-grid {
-              grid-template-columns: 1fr;
+              grid-template-columns: minmax(0, 1fr);
+            }
+            .col-card {
+              min-width: 0;
+            }
+            .col-card-body {
+              padding: 12px 14px 14px;
             }
           }
         `}</style>

@@ -262,14 +262,18 @@ export default function LeadCaptureBox({
           style={{
             display: 'inline-block',
             fontFamily: 'var(--font-mono, monospace)',
-            fontSize: '0.7rem',
+            fontSize: '0.68rem',
             fontWeight: 700,
-            letterSpacing: '0.12em',
+            letterSpacing: '0.1em',
             textTransform: 'uppercase',
-            padding: '4px 10px',
+            padding: '5px 10px',
             background: palette.badgeBg,
             color: palette.badgeText,
             marginBottom: '10px',
+            textAlign: 'center',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
+            lineHeight: 1.4,
           }}
         >
           FREE GEAR CONSULTATION · WHATSAPP EXPERT
@@ -375,7 +379,7 @@ export default function LeadCaptureBox({
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))',
               gap: '14px',
             }}
           >
@@ -504,16 +508,21 @@ export default function LeadCaptureBox({
             <button
               type="submit"
               style={{
+                width: '100%',
+                maxWidth: '100%',
+                boxSizing: 'border-box',
                 background: '#c9561e',
                 color: '#ffffff',
                 border: 'none',
-                padding: '14px 26px',
+                padding: '13px 16px',
                 fontFamily: 'var(--font-mono, monospace)',
-                fontSize: '0.8rem',
+                fontSize: '0.78rem',
                 fontWeight: 800,
-                letterSpacing: '0.12em',
+                letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 cursor: 'pointer',
+                lineHeight: 1.35,
+                textAlign: 'center',
               }}
             >
               GET RECOMMENDATION ON WHATSAPP →

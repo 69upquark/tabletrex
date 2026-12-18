@@ -284,6 +284,7 @@ export default function StoreDrawer({
 
   const inputStyle = {
     width: '100%',
+    minWidth: 0,
     padding: '8px 10px',
     borderRadius: '8px',
     border: '1px solid rgba(17,17,16,0.16)',
@@ -885,6 +886,7 @@ export default function StoreDrawer({
                     display: 'flex',
                     flexDirection: 'column',
                     gap: '10px',
+                    minWidth: 0,
                   }}
                 >
                   <div
@@ -899,7 +901,7 @@ export default function StoreDrawer({
                     Quick Delivery &amp; Payment Details
                   </div>
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px', minWidth: 0 }}>
                     <input
                       type="text"
                       value={customer.name || ''}
@@ -923,7 +925,7 @@ export default function StoreDrawer({
                     </div>
                   )}
 
-                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1.2fr', gap: '8px' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '8px', minWidth: 0 }}>
                     <input
                       type="text"
                       value={customer.cityPincode || ''}
@@ -1036,14 +1038,14 @@ export default function StoreDrawer({
                     style={inputStyle}
                   />
 
-                  <form onSubmit={handleApplyPromo} style={{ display: 'flex', gap: '6px' }}>
+                  <form onSubmit={handleApplyPromo} style={{ display: 'flex', gap: '6px', minWidth: 0 }}>
                     <input
                       type="text"
                       value={promoInput}
                       onChange={(e) => setPromoInput(e.target.value)}
                       placeholder="Promo code (try TTXCLUB5)"
                       aria-label="Promo code"
-                      style={{ ...inputStyle, flex: 1, textTransform: 'uppercase' }}
+                      style={{ ...inputStyle, flex: 1, minWidth: 0, textTransform: 'uppercase' }}
                     />
                     <button
                       type="submit"
@@ -1182,7 +1184,7 @@ export default function StoreDrawer({
                     {prod.name}
                   </Link>
 
-                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginBottom: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap', marginBottom: '10px' }}>
                     <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#111110' }}>
                       {prod.price}
                     </span>
@@ -1301,6 +1303,8 @@ export default function StoreDrawer({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'baseline',
+                flexWrap: 'wrap',
+                gap: '8px',
                 marginBottom: '12px',
               }}
             >
@@ -1354,6 +1358,8 @@ export default function StoreDrawer({
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: '8px',
                 marginTop: '9px',
                 fontSize: '0.7rem',
                 color: '#6b655c',

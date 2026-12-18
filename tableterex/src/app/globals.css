@@ -905,6 +905,7 @@ body::before {
 
 .hero-cta-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   margin-bottom: 0;
 }
@@ -1281,6 +1282,9 @@ body::before {
   transform: translate(-50%, -48%) scale(0.96);
   z-index: 5001;
   width: min(900px, 92vw);
+  max-height: calc(100svh - 24px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   background: var(--cream);
   opacity: 0;
   pointer-events: none;
@@ -1372,6 +1376,7 @@ body::before {
   gap: 16px;
   background: var(--cream);
   position: relative;
+  overflow: hidden;
 }
 
 /* modal watermark text */
@@ -2100,7 +2105,7 @@ body::before {
   }
 
   .navbar {
-    padding: 0 20px;
+    padding: 0 16px;
   }
 
   .section {
@@ -2550,13 +2555,50 @@ body::before {
     margin-top: 48px;
   }
 
-  .phil-card-body {
+  .phil-card {
+    display: grid;
     grid-template-columns: 1fr;
+    padding: 8px 0;
   }
 
-  .phil-card-header {
-    grid-template-columns: 1fr;
-    gap: 8px;
+  .phil-card-header,
+  .phil-card-body {
+    display: contents;
+  }
+
+  .phil-card-header span {
+    display: block;
+    padding: 16px 20px 6px;
+  }
+
+  .phil-card-header span:nth-child(1) {
+    order: 1;
+  }
+
+  .phil-card-header span:nth-child(2) {
+    order: 3;
+  }
+
+  .phil-card-header span:nth-child(3) {
+    order: 5;
+  }
+
+  .phil-card-col {
+    padding: 0 20px 18px;
+  }
+
+  .phil-card-body .phil-card-col:nth-child(1) {
+    order: 2;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .phil-card-body .phil-card-col:nth-child(2) {
+    order: 4;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .phil-card-body .phil-card-col:nth-child(3) {
+    order: 6;
   }
 }
 
@@ -2566,11 +2608,12 @@ body::before {
   }
 
   .philosophy-section {
-    padding: 100px 20px 160px;
+    padding: 44px 16px;
+    min-height: auto;
   }
 
   .phil-cream-band {
-    padding: 80px 20px 140px;
+    padding: 40px 16px 56px;
   }
 
   .gear-section {
@@ -3991,8 +4034,9 @@ body::before {
 /* Actions Row */
 .bs-actions-row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 16px;
+  gap: 8px 14px;
   margin-top: 8px;
 }
 
@@ -4161,7 +4205,7 @@ body::before {
     justify-content: flex-start;
     scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
-    padding: 4px 0;
+    padding: 10px 4px;
     gap: 10px;
   }
 
@@ -6144,8 +6188,10 @@ body::before {
 
 .neo-card-header-top {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
@@ -6794,6 +6840,7 @@ body::before {
   width: 32px;
   height: 1.5px;
   background: rgba(17, 17, 16, 0.4);
+  flex-shrink: 0;
 }
 
 .why-card-heading {
@@ -7717,6 +7764,7 @@ body::before {
   .final-album-wrap {
     overflow-x: auto;
     overflow-y: hidden;
+    padding-top: 16px;
     padding-bottom: 24px;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -7994,7 +8042,7 @@ body::before {
 
 @media (max-width: 480px) {
   .rv-canvas-wrap {
-    height: 240px;
+    height: 300px;
   }
 }
 
@@ -9542,8 +9590,96 @@ body {
   .community-section,
   .reviews-section,
   .final-cta-section,
+  .budget-section,
+  .philosophy-section,
   .section {
     padding: 44px 16px !important;
+  }
+
+  .philosophy-section {
+    min-height: auto;
+  }
+
+  .phil-cream-band {
+    padding: 40px 16px 56px;
+  }
+
+  /* Navbar & Mobile Drawer */
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .nav-logo {
+    gap: 6px;
+  }
+
+  .nav-logo-img {
+    height: 28px;
+    width: 28px;
+  }
+
+  .nav-logo-text {
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-right-actions {
+    gap: 6px;
+  }
+
+  .nav-action-btn {
+    padding: 7px 9px;
+    gap: 0;
+    font-size: 0.65rem;
+    min-height: 36px;
+  }
+
+  .nav-action-btn > span:not(.nav-action-badge):not([aria-hidden="true"]),
+  .nav-action-btn .nav-action-label {
+    display: none !important;
+  }
+
+  .nav-action-badge {
+    min-width: 17px;
+    height: 17px;
+    font-size: 0.6rem;
+    margin-left: 3px;
+  }
+
+  .nav-mobile-toggle {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .nav-mobile-drawer {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-mobile-drawer-inner {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 20px 20px 32px;
+  }
+
+  .nav-mobile-links {
+    padding: 20px 0;
+    gap: 8px;
+  }
+
+  .nav-mobile-link {
+    font-size: clamp(1.35rem, 6vw, 2rem);
+    padding: 8px 0;
+  }
+
+  /* Torn Divider */
+  .torn-divider svg,
+  .torn-divider-svg {
+    max-height: 36px !important;
+    height: 36px !important;
   }
 
   /* Hero */
@@ -9583,6 +9719,7 @@ body {
   }
 
   .hero-cta-group {
+    flex-wrap: wrap;
     gap: 10px;
   }
 
@@ -9596,7 +9733,100 @@ body {
     display: none;
   }
 
-  /* WhyTableTrex Trust & Academy */
+  /* ShopByCategory */
+  .shop-cat-header {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .cat-pill-bar {
+    flex-wrap: wrap;
+    margin-top: 4px;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .cat-pill-link.blob-btn {
+    padding: 7px 14px;
+    font-size: 0.68rem;
+  }
+
+  .cat-card {
+    aspect-ratio: 4 / 3;
+    min-height: 270px;
+  }
+
+  .cat-card--secondary {
+    aspect-ratio: 4 / 3;
+    min-height: 235px;
+  }
+
+  .cat-content {
+    padding: 20px 18px;
+  }
+
+  .cat-content--compact {
+    padding: 18px 16px;
+  }
+
+  .cat-title {
+    font-size: 1.65rem;
+    line-height: 1.05;
+    margin-bottom: 10px;
+  }
+
+  .cat-title-sm {
+    white-space: pre-line;
+    font-size: 1.35rem;
+  }
+
+  .cat-desc {
+    opacity: 0.85;
+    transform: none;
+    max-height: 44px;
+    overflow: hidden;
+    font-size: 0.72rem;
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+
+  /* WhyTableTrex Editorial, Trust & Academy */
+  .why-header {
+    padding: 28px 16px;
+  }
+
+  .why-hero-block {
+    min-height: 480px;
+  }
+
+  .why-hero-badge {
+    display: none;
+  }
+
+  .why-split-card {
+    min-height: auto;
+  }
+
+  .why-split-content,
+  .why-split-card:last-child .why-split-content {
+    padding: 24px 16px;
+  }
+
+  .why-split-media {
+    height: 240px;
+  }
+
+  .why-split-img {
+    mask-image: none !important;
+    -webkit-mask-image: none !important;
+    height: 240px;
+  }
+
+  .why-lineup-block {
+    padding: 28px 16px;
+    gap: 32px;
+  }
+
   .why-trust-section {
     padding: 34px 16px;
   }
@@ -9616,8 +9846,25 @@ body {
     gap: 14px;
   }
 
+  #why-bulk-quote-cta {
+    padding: 12px 18px;
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+    font-size: 0.72rem;
+  }
+
   .why-footer-strip {
     display: none;
+  }
+
+  /* Testimonials */
+  .rev-title {
+    font-size: clamp(2.2rem, 8.5vw, 7rem);
+  }
+
+  .rev-card {
+    padding: 22px 18px;
   }
 
   /* Stats Bar */
@@ -9633,11 +9880,11 @@ body {
 
   /* Footer */
   .footer {
-    padding: 42px 16px 24px;
+    padding: 42px 16px 84px;
   }
 
   .footer-inner {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 24px 14px;
     padding-bottom: 32px;
   }
@@ -9645,6 +9892,14 @@ body {
   .footer-brand,
   .footer-newsletter {
     grid-column: 1 / -1;
+  }
+
+  .footer-links a {
+    overflow-wrap: anywhere;
+  }
+
+  .footer-newsletter-input {
+    min-width: 0;
   }
 
   .footer-socials {
@@ -9698,6 +9953,7 @@ body {
 
   .final-album-wrap {
     margin-top: 28px;
+    padding-top: 16px;
   }
 
   .wa-banner,
@@ -9719,12 +9975,43 @@ body {
   }
 
   /* BestSellers, FindYourPlay & BuildYourSetup Mobile Readability */
+  .bs-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .bs-header-right {
+    text-align: left;
+    width: 100%;
+  }
+
+  .bs-style-selector {
+    justify-content: flex-start;
+    gap: 6px;
+  }
+
   .bs-showcase-container {
     margin-bottom: 42px;
   }
 
   .bs-showcase-frame {
     min-height: 480px;
+    padding-top: 150px;
+  }
+
+  .bs-bg-media-img {
+    object-position: center 22%;
+  }
+
+  .bs-vignette-overlay {
+    background: linear-gradient(
+      to top,
+      rgba(12, 13, 17, 0.98) 0%,
+      rgba(12, 13, 17, 0.88) 54%,
+      rgba(12, 13, 17, 0.25) 84%,
+      transparent 100%
+    );
   }
 
   .bs-content-wrap {
@@ -9741,6 +10028,11 @@ body {
     line-height: 1.45;
   }
 
+  .bs-actions-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   .bs-specs-bottom-right {
     position: relative;
     bottom: auto;
@@ -9754,6 +10046,15 @@ body {
   .bs-thumbs-bar {
     left: 16px;
     max-width: calc(100% - 32px);
+    padding: 10px 4px;
+  }
+
+  .diag-center-stage,
+  .diag-canvas-container {
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: 620 / 450;
+    width: 100%;
   }
 
   .finder-header-box {
@@ -9826,39 +10127,129 @@ body {
     font-size: 0.56rem;
     letter-spacing: 0.1em;
   }
+
+  /* ProductModal */
+  .modal-header {
+    padding: 14px 16px;
+  }
+
+  .modal-img-wrap {
+    padding: 20px 16px;
+  }
+
+  .modal-img-wrap img,
+  .modal-img {
+    max-height: 200px;
+  }
+
+  .modal-details {
+    padding: 20px 16px;
+  }
+
+  .modal-product-name {
+    font-size: 1.55rem;
+  }
+
+  .modal-actions {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-add-cart {
+    padding: 12px 16px;
+    flex: 1 1 180px;
+  }
 }
 
-/* ── TrexBot Compact Floating Trigger & Responsive Drawer (<= 640px) ── */
+/* ── Small Mobile Polish & TrexBot Responsive Drawer (<= 640px) ── */
 @media (max-width: 640px) {
-  .trex-bot-wrap,
-  .trex-bot-container,
-  .trex-bot-floating {
-    bottom: 12px !important;
-    right: 12px !important;
-    max-width: calc(100vw - 24px) !important;
+  .phil-right-text br {
+    display: none;
   }
 
-  .trex-bot-trigger,
-  button[aria-label="Open TrexBot 24/7 Equipment Finder"] {
-    padding: 10px 13px !important;
-    gap: 7px !important;
-    min-height: 42px;
-    font-size: 0.72rem !important;
+  .bs-cta-btn,
+  .bs-quick-btn {
+    padding: 10px 14px;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
   }
 
-  .trex-bot-label,
-  .trex-bot-secondary {
-    display: none !important;
+  /* FreshThisWeek 3D Carousel */
+  .fresh-arc-viewport {
+    min-height: 410px;
+    padding: 16px 0 12px;
   }
 
-  .trex-bot-panel,
-  .trex-bot-drawer,
+  .fresh-arc-stage {
+    height: 350px;
+  }
+
+  .fresh-arc-arrow {
+    top: auto;
+    bottom: 0;
+    transform: none;
+    width: 38px;
+    height: 38px;
+    z-index: 40;
+  }
+
+  .fresh-arc-prev {
+    left: 4px;
+  }
+
+  .fresh-arc-next {
+    right: 4px;
+  }
+
+  .fresh-arc-arrow:hover {
+    transform: scale(1.06);
+  }
+
+  .fresh-arc-dots {
+    margin-top: 16px;
+    min-height: 38px;
+  }
+
+  .fresh-arc-card-caption {
+    padding: 12px 12px;
+    gap: 2px;
+  }
+
+  .fresh-arc-card-price {
+    white-space: nowrap;
+    font-size: 0.85rem;
+  }
+
+  .fresh-arc-card-mrp {
+    font-size: 0.68rem;
+  }
+
+  /* Pre-Dispatch Verification Card */
+  #pre-dispatch-verification-card,
+  .pre-dispatch-card {
+    padding: 22px 16px !important;
+  }
+
+  #pre-dispatch-verification-card a {
+    white-space: normal !important;
+    text-align: center;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* TrexBot Drawer */
   aside[aria-label="TrexBot 24/7 Equipment Finder"] {
     bottom: 12px !important;
     right: 12px !important;
     width: calc(100vw - 24px) !important;
     max-width: calc(100vw - 24px) !important;
-    max-height: calc(100svh - 24px);
+    max-height: calc(100svh - 24px) !important;
     overflow-y: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 12px !important;
   }
 }

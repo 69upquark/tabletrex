@@ -236,7 +236,7 @@ export default function FloatingConcierge() {
             position: fixed;
             right: 16px;
             bottom: 16px;
-            z-index: 900;
+            z-index: 950;
             max-width: calc(100vw - 32px);
           }
           .trex-concierge-pill {
@@ -278,6 +278,9 @@ export default function FloatingConcierge() {
             .trex-concierge-pill {
               width: 44px;
               height: 44px;
+              min-width: 44px;
+              min-height: 44px;
+              flex-shrink: 0;
               padding: 0;
               border-radius: 999px;
               box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
@@ -320,13 +323,14 @@ export default function FloatingConcierge() {
             <span
               style={{
                 position: 'absolute',
-                top: '7px',
-                right: '7px',
+                top: '6px',
+                right: '6px',
                 width: '7px',
                 height: '7px',
                 borderRadius: '999px',
                 background: '#25D366',
                 boxShadow: '0 0 0 2px #111110',
+                pointerEvents: 'none',
               }}
             />
           </span>
@@ -342,14 +346,17 @@ export default function FloatingConcierge() {
         position: 'fixed',
         right: '16px',
         bottom: '16px',
-        zIndex: 900,
+        zIndex: 1050,
         width: 'min(340px, calc(100vw - 32px))',
         maxWidth: '340px',
+        maxHeight: 'min(580px, calc(100svh - 24px))',
         background: '#111110',
         color: '#F5F0E8',
         border: '1px solid rgba(245, 240, 232, 0.18)',
         borderRadius: '14px',
-        overflow: 'hidden',
+        overflowY: 'auto',
+        overflowX: 'hidden',
+        overscrollBehavior: 'contain',
         boxShadow: '0 22px 48px rgba(0, 0, 0, 0.42)',
       }}
     >

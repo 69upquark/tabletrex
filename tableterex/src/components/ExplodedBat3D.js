@@ -96,9 +96,9 @@ export default function ExplodedBat3D({ selectedSetup }) {
 
   return (
     <div className="diag-3d-standalone" id="exploded-bat-showcase" ref={containerRef}>
-      <div className="diag-center-stage">
+      <div className="diag-center-stage diag-bat-3d-shell">
         {/* Real 3D WebGL Canvas (viewport-gated) */}
-        <div className="diag-canvas-container" style={{ minHeight: '460px' }}>
+        <div className="diag-canvas-container">
           {hasEntered ? (
             <CanvasErrorBoundary>
               <ExplodedBatCanvas

@@ -1271,8 +1271,8 @@ function Carousel({
     }
   };
 
-  const multX = isMobile ? 0.58 : 1;
-  const multY = isMobile ? 0.68 : 1;
+  const multX = isMobile ? 0.62 : 1;
+  const multY = isMobile ? 0.48 : 1;
   const multZ = isMobile ? 0.55 : 1;
   const scaleMult = isMobile ? 0.88 : 1;
 
@@ -1330,11 +1330,13 @@ function Carousel({
             return (
               <div
                 key={card.id}
+                data-diff={diff}
                 className={`crc-card${isActive ? ' active' : ''}${isBack ? ' is-back' : ''}`}
                 style={{
                   transform: `translateX(${x}px) translateY(${y}px) translateZ(${z}px) rotateY(${pos.rotateY}deg) scale(${scale})`,
                   opacity: pos.opacity,
                   zIndex: pos.zIndex,
+                  pointerEvents: diff === 3 ? 'none' : undefined,
                 }}
                 onClick={() => {
                   if (isActive) {
@@ -1344,7 +1346,7 @@ function Carousel({
                   }
                 }}
                 role="button"
-                tabIndex={0}
+                tabIndex={diff === 3 ? -1 : 0}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     if (isActive) {

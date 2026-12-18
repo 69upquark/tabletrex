@@ -404,7 +404,7 @@ export default function ProductDetailClient({ productId }) {
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
                 <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
               </svg>
-              <span>WISHLIST</span>
+              <span className="nav-action-label">WISHLIST</span>
               {wishlist.length > 0 && <span className="nav-action-badge">{wishlist.length}</span>}
             </button>
 
@@ -419,7 +419,7 @@ export default function ProductDetailClient({ productId }) {
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <path d="M16 10a4 4 0 0 1-8 0" />
               </svg>
-              <span>BAG</span>
+              <span className="nav-action-label">BAG</span>
               {cartCount > 0 && <span className="nav-action-badge">{cartCount}</span>}
             </button>
           </>
@@ -923,48 +923,50 @@ export default function ProductDetailClient({ productId }) {
               hidden={activeTab !== 'specs'}
               style={activeTab === 'specs' ? undefined : { display: 'none' }}
             >
-              <table className="pd-specs-table">
-                <tbody>
-                  <tr>
-                    <td className="pd-specs-k">Product Name</td>
-                    <td className="pd-specs-v">{product.name}</td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">Manufacturer / Brand</td>
-                    <td className="pd-specs-v">{product.brand}</td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">Category</td>
-                    <td className="pd-specs-v">{product.category}</td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">Catalog Specifications</td>
-                    <td className="pd-specs-v">{product.specs}</td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">Materials / Build</td>
-                    <td className="pd-specs-v">{product.material || 'Tournament Grade Materials'}</td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">Country of Origin</td>
-                    <td className="pd-specs-v">
-                      {originFlag} {product.origin || 'Imported'}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">ITTF Approval Status</td>
-                    <td className="pd-specs-v">
-                      {showIttfBadge
-                        ? 'Official ITTF Tournament Certified Stamp'
-                        : 'Approval not specified'}
-                    </td>
-                  </tr>
-                  <tr>
-                    <td className="pd-specs-k">Distributor Authorization</td>
-                    <td className="pd-specs-v">Official Indian Authorized Stockist (TableTrex, Pune)</td>
-                  </tr>
-                </tbody>
-              </table>
+              <div className="pd-specs-table-wrap">
+                <table className="pd-specs-table">
+                  <tbody>
+                    <tr>
+                      <td className="pd-specs-k">Product Name</td>
+                      <td className="pd-specs-v">{product.name}</td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">Manufacturer / Brand</td>
+                      <td className="pd-specs-v">{product.brand}</td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">Category</td>
+                      <td className="pd-specs-v">{product.category}</td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">Catalog Specifications</td>
+                      <td className="pd-specs-v">{product.specs}</td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">Materials / Build</td>
+                      <td className="pd-specs-v">{product.material || 'Tournament Grade Materials'}</td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">Country of Origin</td>
+                      <td className="pd-specs-v">
+                        {originFlag} {product.origin || 'Imported'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">ITTF Approval Status</td>
+                      <td className="pd-specs-v">
+                        {showIttfBadge
+                          ? 'Official ITTF Tournament Certified Stamp'
+                          : 'Approval not specified'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td className="pd-specs-k">Distributor Authorization</td>
+                      <td className="pd-specs-v">Official Indian Authorized Stockist (TableTrex, Pune)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
 
             {/* 3. Assembly / Care */}

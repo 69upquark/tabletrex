@@ -76,7 +76,28 @@ function useBarFill(targetPct, active) {
   return width;
 }
 
-function CalloutRow({ c, idx, visible, isDimmed }) {
+function wrapCalloutLines(text, maxChars = 18) {
+  const clean = String(text || '').trim();
+  if (!clean || clean.length <= maxChars) return [clean];
+  const words = clean.split(/\s+/);
+  if (words.length === 1) return [clean];
+
+  let splitIdx = 1;
+  let line1 = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const candidate = `${line1} ${words[i]}`;
+    if (candidate.length <= maxChars) {
+      line1 = candidate;
+      splitIdx = i + 1;
+    } else {
+      break;
+    }
+  }
+  if (splitIdx >= words.length) return [line1];
+  return [line1, words.slice(splitIdx).join(' ')];
+}
+
+function CalloutRow({ c, idx, visible, isDimmed, canvasW = 620 }) {
   const [dotOn, setDotOn] = useState(false);
   const [lineProg, setLineProg] = useState(0);
   const [labelOn, setLabelOn] = useState(false);
@@ -117,19 +138,49 @@ function CalloutRow({ c, idx, visible, isDimmed }) {
   const nameTxt = useTypewriter(c.name || '', labelOn, 24);
   const barPct = useBarFill(c.val || 0, labelOn);
 
-  const { dotX, dotY, midX, midY, endX, side, tag, price, statLabel } = c;
+  const { dotX, dotY, midX, midY, side, tag, price, statLabel } = c;
+  let { endX } = c;
   const isRight = side === 'right';
   const ta = isRight ? 'start' : 'end';
-  const lx = isRight ? endX + 8 : endX - 8;
+
+  const fullLines = wrapCalloutLines(c.name || '', 18);
+  const line1Full = fullLines[0] || '';
+  const line2Full = fullLines[1] || '';
+  const isTwoLine = fullLines.length > 1;
+  const line1Txt = nameTxt.slice(0, line1Full.length);
+  const line2Txt =
+    isTwoLine && nameTxt.length > line1Full.length + 1
+      ? nameTxt.slice(line1Full.length + 1)
+      : '';
+
+  const BAR_W = 68;
+  const BAR_H = 3.5;
+
+  const maxNameChars = Math.max(line1Full.length, line2Full.length);
+  const headerLen = (tag ? tag.length : 0) + (price ? price.length + 3 : 0);
+  const estWidth = Math.max(maxNameChars * 6.4, headerLen * 4.6, BAR_W + 58);
+
+  let lx = isRight ? endX + 6 : endX - 6;
+  if (!isRight) {
+    const minSafeMargin = 8;
+    if (lx - estWidth < minSafeMargin) {
+      lx = Math.min(midX - 10, estWidth + minSafeMargin);
+      endX = Math.min(midX - 6, lx + 4);
+    }
+  } else {
+    const maxSafeRight = canvasW - 8;
+    if (lx + estWidth > maxSafeRight) {
+      lx = Math.max(midX + 10, maxSafeRight - estWidth);
+      endX = Math.max(midX + 6, lx - 4);
+    }
+  }
 
   // Path length for SVG line drawing animation
   const pathLen = Math.hypot(midX - dotX, midY - dotY) + Math.abs(endX - midX) + 4;
   const dashOff = pathLen * (1 - smoothstep(lineProg));
 
-  const BAR_W = 76;
-  const BAR_H = 3.5;
   const barX = isRight ? lx : lx - BAR_W;
-  const barY = midY + 14;
+  const barY = isTwoLine ? midY + 23 : midY + 14;
   const fillW = (barPct / 100) * BAR_W;
 
   const opacityStyle = isDimmed ? { opacity: 0.28, transition: 'opacity 0.3s ease' } : { transition: 'opacity 0.3s ease' };
@@ -204,42 +255,62 @@ function CalloutRow({ c, idx, visible, isDimmed }) {
             textAnchor={ta}
             fill="#FF5A27"
             style={{
-              fontSize: '8.5px',
+              fontSize: '8px',
               fontFamily: 'var(--font-mono), monospace',
-              letterSpacing: '0.14em',
+              letterSpacing: '0.1em',
               fontWeight: 800,
             }}
           >
-            {tag}
-            <tspan
-              dx={isRight ? '8' : '-8'}
-              fill="#FFFFFF"
-              style={{
-                fontSize: '8px',
-                fontFamily: 'var(--font-mono), monospace',
-                letterSpacing: '0.06em',
-                fontWeight: 600,
-                opacity: 0.9,
-              }}
-            >
-              {price}
-            </tspan>
+            {!isRight && price && (
+              <tspan
+                fill="#FFFFFF"
+                style={{
+                  fontSize: '7px',
+                  fontFamily: 'var(--font-mono), monospace',
+                  letterSpacing: '0.03em',
+                  fontWeight: 600,
+                  opacity: 0.9,
+                }}
+              >
+                {price}{' · '}
+              </tspan>
+            )}
+            <tspan fill="#FF5A27">{tag}</tspan>
+            {isRight && price && (
+              <tspan
+                fill="#FFFFFF"
+                style={{
+                  fontSize: '7px',
+                  fontFamily: 'var(--font-mono), monospace',
+                  letterSpacing: '0.03em',
+                  fontWeight: 600,
+                  opacity: 0.9,
+                }}
+              >
+                {' · '}{price}
+              </tspan>
+            )}
           </text>
 
-          {/* Row 2: EXACT EQUIPMENT NAME */}
+          {/* Row 2: EXACT EQUIPMENT NAME (auto-wraps cleanly when > 18 chars) */}
           <text
             x={lx}
-            y={midY + 4}
+            y={midY + 3}
             textAnchor={ta}
             fill="#FFFFFF"
             style={{
-              fontSize: '11px',
+              fontSize: '10.5px',
               fontFamily: "var(--font-sans), 'Inter', sans-serif",
-              letterSpacing: '0.04em',
+              letterSpacing: '0.03em',
               fontWeight: 800,
             }}
           >
-            {nameTxt}
+            <tspan x={lx}>{line1Txt}</tspan>
+            {isTwoLine && line2Txt && (
+              <tspan x={lx} dy="11.5">
+                {line2Txt}
+              </tspan>
+            )}
           </text>
 
           {/* Row 3: ANIMATED TELEMETRY STAT BAR */}
@@ -303,9 +374,9 @@ export default function BatCalloutOverlay({
       side: 'left',
       dotX: 210,
       dotY: 216,
-      midX: 140,
+      midX: 184,
       midY: 216,
-      endX: 80,
+      endX: 164,
     },
     {
       id: 'blade',
@@ -317,9 +388,9 @@ export default function BatCalloutOverlay({
       side: 'right',
       dotX: 300,
       dotY: 214,
-      midX: 385,
-      midY: 228,
-      endX: 450,
+      midX: 375,
+      midY: 224,
+      endX: 432,
     },
     {
       id: 'weight',
@@ -331,9 +402,9 @@ export default function BatCalloutOverlay({
       side: 'right',
       dotX: 321,
       dotY: 335,
-      midX: 395,
-      midY: 367,
-      endX: 455,
+      midX: 385,
+      midY: 362,
+      endX: 436,
     },
   ];
 
@@ -365,7 +436,7 @@ export default function BatCalloutOverlay({
           width: '100%',
           height: '100%',
           pointerEvents: 'none',
-          overflow: 'visible',
+          overflow: 'hidden',
           zIndex: 6,
         }}
       >
@@ -383,6 +454,7 @@ export default function BatCalloutOverlay({
               idx={i}
               visible={!isCombined}
               isDimmed={!isFocused}
+              canvasW={canvasW}
             />
           );
         })}

@@ -74,6 +74,27 @@ function useBarFill(targetPct, active) {
   return width;
 }
 
+function wrapSubLines(text, maxChars = 17) {
+  const clean = String(text || '').trim();
+  if (!clean || clean.length <= maxChars) return [clean];
+  const words = clean.split(/\s+/);
+  if (words.length === 1) return [clean];
+
+  let splitIdx = 1;
+  let line1 = words[0];
+  for (let i = 1; i < words.length; i++) {
+    const candidate = `${line1} ${words[i]}`;
+    if (candidate.length <= maxChars) {
+      line1 = candidate;
+      splitIdx = i + 1;
+    } else {
+      break;
+    }
+  }
+  if (splitIdx >= words.length) return [line1];
+  return [line1, words.slice(splitIdx).join(' ')];
+}
+
 function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
   const [dotOn,    setDotOn]    = useState(false);
   const [lineProg, setLineProg] = useState(0);
@@ -121,6 +142,15 @@ function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
   const dotX = c.xNorm * canvasW;
   const dotY = c.yNorm * canvasH;
   const isRight = c.side === 'right';
+  const subLines = wrapSubLines(c.sub, isRight ? 19 : 17);
+  const subLine1Full = subLines[0] || '';
+  const subLine2Full = subLines[1] || '';
+  const isTwoLineSub = subLines.length > 1;
+  const subLine1Txt = subTxt.slice(0, subLine1Full.length);
+  const subLine2Txt =
+    isTwoLineSub && subTxt.length > subLine1Full.length + 1
+      ? subTxt.slice(subLine1Full.length + 1)
+      : '';
 
   const diagLen  = isRight ? 40 : 26;
   const horizLen = isRight ? 28 : 16;
@@ -134,22 +164,23 @@ function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
   const BAR_W = 72;
   const BAR_H = 4;
 
-  const estWidth = Math.max((c.label || '').length * 7.5, (c.sub || '').length * 5.8, BAR_W);
+  const maxSubChars = Math.max(subLine1Full.length, subLine2Full.length);
+  const estWidth = Math.max((c.label || '').length * 7.8, maxSubChars * 5.6, BAR_W + 20);
 
   let lx = isRight ? endX + 6 : endX - 6;
   const ta = isRight ? 'start' : 'end';
 
   if (!isRight) {
-    const minSafeMargin = 12;
+    const minSafeMargin = 10;
     if (lx - estWidth < minSafeMargin) {
-      lx = estWidth + minSafeMargin;
-      endX = Math.max(endX, lx + 4);
+      lx = Math.min(midX - 10, estWidth + minSafeMargin);
+      endX = Math.min(midX - 6, lx + 4);
     }
   } else {
-    const maxSafeRight = canvasW - 12;
+    const maxSafeRight = canvasW - 10;
     if (lx + estWidth > maxSafeRight) {
-      lx = maxSafeRight - estWidth;
-      endX = Math.min(endX, lx - 4);
+      lx = Math.max(midX + 10, maxSafeRight - estWidth);
+      endX = Math.max(midX + 6, lx - 4);
     }
   }
 
@@ -158,7 +189,7 @@ function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
   const ds = dotOn ? 1 : 0;
 
   const barX = isRight ? lx : lx - BAR_W;
-  const barY = midY + 11;
+  const barY = isTwoLineSub ? midY + 21 : midY + 12;
   const fillW = (barPct / 100) * BAR_W;
 
   return (
@@ -198,15 +229,20 @@ function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
         <g className="rv-word-group" style={{ animation: 'rv-word-blink 0.38s ease-out forwards', pointerEvents: 'none' }}>
           <text
             x={lx} y={midY - 8} textAnchor={ta} fill="#FFFFFF"
-            style={{ fontSize: '10.5px', fontFamily: "'Bebas Neue', 'Anton', sans-serif", letterSpacing: '0.12em', fontWeight: 400 }}
+            style={{ fontSize: '11.5px', fontFamily: "'Bebas Neue', 'Anton', sans-serif", letterSpacing: '0.11em', fontWeight: 400 }}
           >
             {mainTxt}
           </text>
           <text
             x={lx} y={midY + 5} textAnchor={ta} fill="#FFFFFF"
-            style={{ fontSize: '8px', fontFamily: "'Inter', sans-serif", letterSpacing: '0.08em', opacity: 0.85 }}
+            style={{ fontSize: '9px', fontFamily: "'Inter', sans-serif", letterSpacing: '0.06em', opacity: 0.88 }}
           >
-            {subTxt}
+            <tspan x={lx}>{subLine1Txt}</tspan>
+            {isTwoLineSub && subLine2Txt && (
+              <tspan x={lx} dy="10">
+                {subLine2Txt}
+              </tspan>
+            )}
           </text>
         </g>
       )}
@@ -217,8 +253,8 @@ function CalloutItem({ c, canvasW, canvasH, idx, visible }) {
           <rect x={barX} y={barY} width={BAR_W} height={BAR_H} rx={BAR_H / 2} fill="rgba(255,255,255,0.18)" />
           <rect x={barX} y={barY} width={Math.max(0, fillW)} height={BAR_H} rx={BAR_H / 2} fill="#FFFFFF" style={{ opacity: 0.92 }} />
           <text
-            x={barX + BAR_W + 5} y={barY + BAR_H - 0.5} textAnchor="start" fill="#FFFFFF"
-            style={{ fontSize: '7px', fontFamily: "'Inter', 'Helvetica', sans-serif", letterSpacing: '0.04em', opacity: 0.70 }}
+            x={isRight ? barX + BAR_W + 5 : barX - 5} y={barY + BAR_H - 0.3} textAnchor={isRight ? 'start' : 'end'} fill="#FFFFFF"
+            style={{ fontSize: '8px', fontFamily: "'Inter', 'Helvetica', sans-serif", letterSpacing: '0.04em', opacity: 0.78 }}
           >
             {Math.round(barPct)}
           </text>
@@ -246,7 +282,7 @@ export default function CalloutOverlay({ callouts, activeKey = 'default', visibl
         }
       `}</style>
       <svg
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'visible', zIndex: 6 }}
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none', overflow: 'hidden', zIndex: 6 }}
         viewBox={`0 0 ${canvasW} ${canvasH}`}
         preserveAspectRatio="xMidYMid meet"
       >

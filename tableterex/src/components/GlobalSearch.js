@@ -102,7 +102,7 @@ export default function GlobalSearch() {
           <circle cx="11" cy="11" r="8" />
           <line x1="21" y1="21" x2="16.65" y2="16.65" />
         </svg>
-        <span>SEARCH</span>
+        <span className="nav-action-label">SEARCH</span>
       </button>
 
       {open && (
@@ -120,7 +120,7 @@ export default function GlobalSearch() {
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'flex-start',
-            padding: '72px 16px 24px',
+            padding: 'min(72px, 12vh) 12px 16px',
             overflowY: 'auto',
           }}
         >
@@ -148,7 +148,7 @@ export default function GlobalSearch() {
                 color: '#f5f0e8',
               }}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e86c3a" strokeWidth="2.3">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e86c3a" strokeWidth="2.3" style={{ flexShrink: 0 }}>
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
               </svg>
@@ -161,6 +161,7 @@ export default function GlobalSearch() {
                 aria-label="Search products, brands, and guides"
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   background: 'transparent',
                   border: 'none',
                   outline: 'none',
@@ -173,6 +174,7 @@ export default function GlobalSearch() {
                 onClick={() => setOpen(false)}
                 aria-label="Close search"
                 style={{
+                  flexShrink: 0,
                   background: 'rgba(255,255,255,0.12)',
                   color: '#ffffff',
                   border: 'none',
@@ -188,7 +190,7 @@ export default function GlobalSearch() {
             </div>
 
             {/* Search Results Body */}
-            <div style={{ padding: '18px', maxHeight: '68vh', overflowY: 'auto' }}>
+            <div style={{ padding: '18px', maxHeight: 'min(68dvh, calc(100svh - 140px))', overflowY: 'auto' }}>
               {results.collections.length > 0 && (
                 <div style={{ marginBottom: '18px' }}>
                   <div style={{ fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', opacity: 0.65, marginBottom: '8px' }}>
@@ -296,7 +298,9 @@ export default function GlobalSearch() {
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
+                        justifyContent: 'center',
                         gap: '8px',
+                        maxWidth: '100%',
                         padding: '10px 16px',
                         borderRadius: '999px',
                         background: '#1b8a4b',
@@ -304,6 +308,9 @@ export default function GlobalSearch() {
                         fontSize: '0.82rem',
                         fontWeight: 700,
                         textDecoration: 'none',
+                        wordBreak: 'break-word',
+                        whiteSpace: 'normal',
+                        textAlign: 'center',
                       }}
                     >
                       <span>Ask on WhatsApp for &ldquo;{cleanQuery}&rdquo; →</span>
@@ -327,6 +334,7 @@ export default function GlobalSearch() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '10px',
+                            minWidth: 0,
                             padding: '10px',
                             borderRadius: '10px',
                             background: '#ffffff',

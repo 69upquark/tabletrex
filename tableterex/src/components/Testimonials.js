@@ -82,12 +82,13 @@ export default function Reviews() {
 
       <div
         id="pre-dispatch-verification-card"
+        className="pre-dispatch-card"
         style={{
           marginTop: '24px',
           background: 'rgba(255, 90, 31, 0.08)',
           border: '1px solid rgba(255, 90, 31, 0.35)',
           borderRadius: '10px',
-          padding: '28px 32px',
+          padding: 'clamp(18px, 3vw, 28px) clamp(16px, 3.5vw, 32px)',
           display: 'flex',
           flexWrap: 'wrap',
           alignItems: 'center',
@@ -95,9 +96,10 @@ export default function Reviews() {
           gap: '20px',
           position: 'relative',
           zIndex: 1,
+          boxSizing: 'border-box',
         }}
       >
-        <div style={{ maxWidth: '700px' }}>
+        <div style={{ maxWidth: '700px', minWidth: 0 }}>
           <span
             className="text-label"
             style={{ color: 'var(--orange)', display: 'block', marginBottom: '6px', fontSize: '0.68rem', letterSpacing: '0.16em' }}
@@ -132,9 +134,11 @@ export default function Reviews() {
           href={VERIFICATION_WA_URL}
           target="_blank"
           rel="noopener noreferrer"
+          className="pre-dispatch-wa-btn"
           style={{
             display: 'inline-flex',
             alignItems: 'center',
+            justifyContent: 'center',
             gap: '8px',
             background: '#25D366',
             color: '#111110',
@@ -143,10 +147,14 @@ export default function Reviews() {
             fontWeight: 700,
             letterSpacing: '0.08em',
             textTransform: 'uppercase',
-            padding: '14px 24px',
+            padding: '13px 18px',
             borderRadius: '8px',
             textDecoration: 'none',
-            whiteSpace: 'nowrap',
+            textAlign: 'center',
+            maxWidth: '100%',
+            boxSizing: 'border-box',
+            whiteSpace: 'normal',
+            lineHeight: 1.4,
           }}
         >
           Request Verification on WhatsApp →

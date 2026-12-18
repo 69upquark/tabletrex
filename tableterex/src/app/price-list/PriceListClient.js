@@ -387,9 +387,13 @@ export default function PriceListClient() {
         }
         .pl-input-wrap {
           position: relative;
+          min-width: 0;
         }
         .pl-search-input {
           width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
           padding: 11px 14px;
           border-radius: 8px;
           border: 1.5px solid rgba(17, 17, 16, 0.2);
@@ -405,6 +409,9 @@ export default function PriceListClient() {
         }
         .pl-select {
           width: 100%;
+          max-width: 100%;
+          min-width: 0;
+          box-sizing: border-box;
           padding: 11px 12px;
           border-radius: 8px;
           border: 1.5px solid rgba(17, 17, 16, 0.2);
@@ -665,10 +672,10 @@ export default function PriceListClient() {
             grid-template-columns: repeat(2, minmax(0, 1fr));
           }
           .pl-search-sort-row {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
           .pl-faq-grid {
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
           }
         }
 
@@ -678,6 +685,10 @@ export default function PriceListClient() {
           }
           .pl-hero {
             padding: 24px 18px;
+          }
+          .pl-filter-title {
+            width: 100%;
+            margin-bottom: 4px;
           }
           .pl-table thead {
             display: none;

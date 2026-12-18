@@ -261,9 +261,9 @@ export default function BuildYourSetup() {
                         className="neo-cta-btn"
                         id={`setup-btn-${s.id}`}
                         style={{
-                          background: 'transparent',
+                          background: 'rgba(17, 17, 16, 0.1)',
                           color: '#111110',
-                          border: '1.5px solid #111110',
+                          border: 'none',
                         }}
                       >
                         CUSTOMIZE IN BUILDER →

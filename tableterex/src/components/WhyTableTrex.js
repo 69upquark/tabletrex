@@ -292,7 +292,7 @@ export default function WhyTableTrex() {
         </div>
 
         <div className="why-academy-banner">
-          <div style={{ maxWidth: '620px' }}>
+          <div style={{ maxWidth: '620px', minWidth: 0 }}>
             <span
               className="text-label"
               style={{
@@ -334,6 +334,13 @@ export default function WhyTableTrex() {
             rel="noopener noreferrer"
             className="why-pill-btn why-pill-btn--accent"
             id="why-bulk-quote-cta"
+            style={{
+              maxWidth: '100%',
+              boxSizing: 'border-box',
+              textAlign: 'center',
+              justifyContent: 'center',
+              whiteSpace: 'normal',
+            }}
           >
             Request Academy / Club Bulk Quote on WhatsApp <span>→</span>
           </a>
