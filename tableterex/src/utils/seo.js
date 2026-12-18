@@ -182,7 +182,9 @@ export function getSiteJsonLd() {
  */
 export function getProductJsonLd(product) {
   const url = absoluteUrl(`/products/${product.id}`);
-  const imageUrl = absoluteUrl(product.image || DEFAULT_OG_IMAGE);
+  const imageUrls = Array.from(
+    new Set([product.image || DEFAULT_OG_IMAGE, ...(Array.isArray(product.images) ? product.images : [])].filter(Boolean))
+  ).map((src) => absoluteUrl(src));
   const price = Number(product.numericPrice) || 0;
   const mrpPrice = Number(product.mrpPrice) || 0;
   const ratingValue = Number(product.rating);
@@ -197,7 +199,7 @@ export function getProductJsonLd(product) {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: product.name,
-    image: [imageUrl],
+    image: imageUrls,
     description:
       product.desc ||
       `${product.name} by ${product.brand} — ${product.specs || product.category}`,

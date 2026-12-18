@@ -1,7 +1,7 @@
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { SEO_COLLECTIONS } from '@/data/collections';
-import { SITE_URL, parseDateAtUtcNoon } from '@/utils/seo';
+import { SITE_URL, absoluteUrl, parseDateAtUtcNoon } from '@/utils/seo';
 
 export const dynamic = 'force-static';
 
@@ -176,18 +176,25 @@ export default function sitemap() {
     priority: 0.85,
   }));
 
-  const productRoutes = ALL_PRODUCTS.map((product) => ({
-    url: `${SITE_URL}/products/${product.id}`,
-    lastModified,
-    changeFrequency: 'weekly',
-    priority: 0.85,
-  }));
+  const productRoutes = ALL_PRODUCTS.map((product) => {
+    const imgs = Array.from(
+      new Set([product.image, ...(Array.isArray(product.images) ? product.images : [])].filter(Boolean))
+    ).map((src) => absoluteUrl(src));
+    return {
+      url: `${SITE_URL}/products/${product.id}`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.85,
+      ...(imgs.length > 0 ? { images: imgs } : {}),
+    };
+  });
 
   const blogRoutes = BLOG_POSTS.map((post) => ({
     url: `${SITE_URL}/blog/${post.id}`,
     lastModified: parseDateAtUtcNoon(post.publishDate),
     changeFrequency: 'monthly',
     priority: 0.8,
+    ...(post.image ? { images: [absoluteUrl(post.image)] } : {}),
   }));
 
   return [

@@ -1184,7 +1184,7 @@ export default function ProductsPage() {
                   >
                     <img
                       src={prod.image}
-                      alt={prod.name}
+                      alt={`${prod.name} — ${prod.brand} ${prod.category} Price India`}
                       className="nl-product-card-bg"
                       loading="lazy"
                     />

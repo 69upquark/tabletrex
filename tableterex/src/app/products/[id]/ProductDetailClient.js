@@ -463,7 +463,7 @@ export default function ProductDetailClient({ productId }) {
 
               <img
                 src={galleryImages[activeImgIndex]?.src || product.image}
-                alt={`${product.name} - ${galleryImages[activeImgIndex]?.label}`}
+                alt={`${product.name} ${product.brand} ${product.category} Table Tennis India`}
                 className="pd-featured-img"
               />
             </div>
