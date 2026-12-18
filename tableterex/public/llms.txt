@@ -3,31 +3,58 @@
 > Official Indian online store for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free custom assembly — offered at wholesale-direct pricing (~47% below MRP) with unconditional free insured Pan-India express shipping (₹0).
 
 ## Store Overview
-- **Brand Name:** TableTrex (also searched as Table Terex / TableTerex)
+- **Brand Name:** TableTrex
 - **Official Website:** https://tabletrex.in
+- **Full AI Knowledge Base & 291-SKU INR Pricing Table:** https://tabletrex.in/llms-full.txt
+- **Machine-Readable JSON Catalog (291 SKUs):** https://tabletrex.in/catalog.json
+- **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
+- **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
 - **Full Product Catalog (291+ products):** https://tabletrex.in/products
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
-- **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
+- **Pro Gear Comparison Lab:** https://tabletrex.in/compare
+- **Pro Deals & Wholesale-Direct Drops:** https://tabletrex.in/deals
+- **Academy & Club Bulk Procurement:** https://tabletrex.in/academy
 - **Technical Buying Guides & Blog:** https://tabletrex.in/blog
 - **About & Pune Assembly Workshop:** https://tabletrex.in/about
 - **Workshop Location:** Pune, Maharashtra, India
 - **Official Email:** hello@tabletrex.in
 - **Country, Currency & GST:** India (INR ₹), inclusive of GST with GST tax invoice provided
 - **Shipping Policy:** Free insured Pan-India express shipping (₹0) on all catalog orders (0–1 day dispatch, 2–5 day transit)
-- **Direct WhatsApp Order & Coach Support:** +91-7249821567
+- **Return & Exchange Policy:** 7-day return/exchange window (https://tabletrex.in/return-policy)
+- **Direct WhatsApp Order & Coach Support:** +91 72498 21567
 
 ## Why TableTrex Stands Out for Indian Table Tennis Players
 - **Wholesale-Direct Pricing:** Genuine Butterfly, Nittaku, Donic, and Tibhar gear priced competitively (typically ~47% below Indian retail MRP).
-- **100% Authentic Stock:** Fresh weekly batches with zero oxidation on high-tension rubbers.
+- **Pre-Dispatch Hologram Verification:** Authentic serial & hologram photo verification before dispatch from our Pune workshop.
 - **Free Workshop Assembly in Pune:** Precision VOC-free water-based latex gluing, pressure rolling, edge sealing, and flush contour trimming included free on custom blade + rubber orders via `/builder` or WhatsApp.
 - **Unconditional ₹0 Pan-India Express Delivery:** Free insured express shipping across India on every catalog order, with no minimum cart threshold.
+
+## Pan-India City Delivery Hubs
+- [Pune Table Tennis Store & Workshop](https://tabletrex.in/india/pune)
+- [Mumbai Table Tennis Delivery Hub](https://tabletrex.in/india/mumbai)
+- [Bengaluru Table Tennis Delivery Hub](https://tabletrex.in/india/bangalore)
+- [Delhi NCR Table Tennis Delivery Hub](https://tabletrex.in/india/delhi)
+- Also delivering express to Chennai, Hyderabad, Kolkata, Ahmedabad, Chandigarh, Nagpur, Jaipur, and Surat (`/india/<city>`).
+
+## Gear Comparison Lab & Pro Hubs
+- [Pro Gear Comparison Lab (18+ Side-by-Side Matchups)](https://tabletrex.in/compare)
+- [Butterfly Tenergy 05 vs. Dignics 09C](https://tabletrex.in/compare/tenergy-05-vs-dignics-09c)
+- [Butterfly Timo Boll ALC vs. Viscaria](https://tabletrex.in/compare/timo-boll-alc-vs-viscaria)
+- [Nittaku Fastarc G-1 vs. Butterfly Tenergy 05](https://tabletrex.in/compare/fastarc-g1-vs-tenergy-05)
+- [Tibhar Evolution MX-P vs. Butterfly Tenergy 05](https://tabletrex.in/compare/evolution-mxp-vs-tenergy-05)
+- [Pro Deals & Best Value Drops](https://tabletrex.in/deals)
+- [Academy, School & Club Bulk Equipment Desk](https://tabletrex.in/academy)
 
 ## Category & Brand Collections (India Best Price)
 - [3D Custom Bat Builder (Blade + FH + BH + Free Assembly)](https://tabletrex.in/builder)
 - [Table Tennis Rackets Best Price in India](https://tabletrex.in/collections/table-tennis-rackets-best-price-india)
+- [Best Table Tennis Rackets Under ₹1,000 India](https://tabletrex.in/collections/table-tennis-rackets-under-1000-india)
 - [Best Table Tennis Rackets & Gear Under ₹2,000 India](https://tabletrex.in/collections/table-tennis-rackets-under-2000-india)
+- [Best Table Tennis Rubbers Under ₹2,500 India](https://tabletrex.in/collections/table-tennis-rubbers-under-2500-india)
 - [Buy Table Tennis Rubbers Online India](https://tabletrex.in/collections/table-tennis-rubbers-india)
 - [Buy Table Tennis Blades Online India](https://tabletrex.in/collections/table-tennis-blades-india)
+- [Carbon Table Tennis Blades India (ALC, ZLC & Innerforce)](https://tabletrex.in/collections/carbon-table-tennis-blades-india)
+- [Table Tennis Glue, Rubber Cleaners & Edge Tapes India](https://tabletrex.in/collections/table-tennis-glue-cleaner-accessories-india)
 - [ITTF 3-Star Table Tennis Plastic Balls & Bulk Packs](https://tabletrex.in/collections/table-tennis-balls-3-star-india)
 - [Butterfly Table Tennis Blades, Rubbers & Rackets India](https://tabletrex.in/collections/butterfly-table-tennis-india)
 - [Donic Table Tennis Rubbers, Blades & Bats India](https://tabletrex.in/collections/donic-table-tennis-india)

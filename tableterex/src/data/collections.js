@@ -338,6 +338,170 @@ export const SEO_COLLECTIONS = [
             p.category === 'Rubbers')
       ),
   },
+  {
+    slug: 'table-tennis-rackets-under-1000-india',
+    title: 'Best Table Tennis Rackets Under ₹1,000 in India — Genuine Butterfly & Donic Bats',
+    h1: 'Best Table Tennis Rackets Under ₹1,000 in India',
+    description:
+      'Shop authentic Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ideal for beginners, schools, and casual club play with ₹0 free shipping.',
+    keywords: [
+      'table tennis racket under 1000 india',
+      'best table tennis bat under 1000',
+      'butterfly rdj s1 price india',
+      'donic top team 300 bat',
+      'cheap original table tennis bat india',
+    ],
+    filterCategory: 'Ready Bats',
+    maxPrice: 1000,
+    intro: [
+      'Finding a genuine, ITTF-brand table tennis bat under ₹1,000 in India does not mean settling for unbranded wooden paddles that peel after a week. TableTrex offers wholesale-direct pricing on entry-level Butterfly RDJ (S1, S2, S3) and Donic (Top Team 300/400/500, Waldner 400/500/600, Sensation, Persson) rackets starting from just ₹370.',
+      'Every bat in this sub-₹1,000 collection ships in sealed manufacturer packaging with ₹0 unconditional free insured Pan-India express delivery—making it effortless for students, school teams, and office recreation rooms to buy real Butterfly and Donic equipment.',
+    ],
+    faqs: [
+      {
+        question: 'Which is the best Butterfly table tennis racket under ₹1,000 in India?',
+        answer:
+          'The Butterfly RDJ S1 (₹810), RDJ S2 (₹873), and RDJ S3 (₹921) are the top-selling Butterfly bats under ₹1,000, offering balanced 5-ply wood handles and grippy ITTF-approved rubbers for beginners.',
+      },
+      {
+        question: 'What is the most affordable authentic table tennis bat on TableTrex?',
+        answer:
+          'The Donic Top Team 300 Bat (₹370) and Donic Waldner 400 Bat (₹423) provide genuine Donic Schildkrot build quality under ₹500 with free insured Pan-India shipping.',
+      },
+      {
+        question: 'Is shipping free even on sub-₹1,000 orders?',
+        answer:
+          'Yes. TableTrex includes ₹0 Free Insured Pan-India Express Shipping on every single catalog order with no minimum spend.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) => p.category === 'Ready Bats' && Number(p.numericPrice) <= 1000
+      ),
+  },
+  {
+    slug: 'table-tennis-rubbers-under-2500-india',
+    title: 'Best Table Tennis Rubbers Under ₹2,500 in India — Butterfly, Nittaku, Donic & Tibhar',
+    h1: 'Best Table Tennis Rubbers Under ₹2,500 in India',
+    description:
+      'Buy genuine ITTF-approved table tennis rubbers under ₹2,500 in India including Butterfly Sriver, Flextra & Tackiness Chop, Nittaku Fastarc S1 & Flyatt Soft, and Donic Spike pips.',
+    keywords: [
+      'table tennis rubber under 2500 india',
+      'butterfly sriver price india',
+      'butterfly flextra rubber india',
+      'nittaku fastarc s1 price',
+      'affordable custom tt rubber india',
+    ],
+    filterCategory: 'Rubbers',
+    maxPrice: 2500,
+    intro: [
+      'Upgrading to a custom blade + rubber racket does not require ₹6,000+ flagship sheets on both wings. This collection curates every genuine Butterfly, Nittaku, Donic, and Tibhar rubber sheet priced at or under ₹2,500—covering classic Butterfly Sriver/EL/FX, Flextra, Tackiness Chop, Feint Long II/III, Nittaku Fastarc S1, Flyatt Soft, Hurricane 3, and Donic Liga/Vario/Spike pips.',
+      'Pair any two rubbers from this tier with an all-wood blade and our Pune workshop will assemble, seal, pressure-roll, and flush-trim your racket for free with VOC-free water-based glue and protective edge tape.',
+    ],
+    faqs: [
+      {
+        question: 'Which table tennis rubber under ₹2,500 is best for beginners building a first custom bat?',
+        answer:
+          'Butterfly Flextra (₹1,233), Donic Liga (₹1,204), and Nittaku Flyatt Soft (₹1,799) give generous dwell time, predictable bounce, and long rubber lifespan for players moving up from pre-made bats.',
+      },
+      {
+        question: 'Can I get spinny tensor or classic attack rubbers under ₹2,500?',
+        answer:
+          'Yes. Nittaku Fastarc S1 (₹2,450), Butterfly Sriver / Sriver EL / Sriver FX (₹2,249), and Nittaku Hurricane 3 (₹2,249) deliver reliable offensive spin well under ₹2,500.',
+      },
+      {
+        question: 'Are defensive long-pips and anti-spin rubbers available under ₹2,500?',
+        answer:
+          'Yes—Butterfly Feint Long II & III (₹2,149), Butterfly Super Anti (₹2,164), and Donic Spike P1/P2 (₹1,926) are all available under ₹2,500.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) => p.category === 'Rubbers' && Number(p.numericPrice) <= 2500
+      ),
+  },
+  {
+    slug: 'carbon-table-tennis-blades-india',
+    title: 'Carbon Table Tennis Blades in India — ALC, ZLC, Super ALC & Innerforce Frames',
+    h1: 'Carbon Table Tennis Blades in India — ALC, ZLC & Composite Frames',
+    description:
+      'Shop 60+ genuine carbon table tennis blades in India: Butterfly Viscaria, Timo Boll ALC/ZLC, Fan Zhendong ALC, Harimoto Innerforce, Nittaku Acoustic Carbon & Tibhar Krypto Carbon.',
+    keywords: [
+      'carbon table tennis blade india',
+      'butterfly viscaria alc price india',
+      'innerforce alc blade india',
+      'zlc table tennis blade',
+      'nittaku acoustic carbon india',
+    ],
+    filterCategory: 'Blades',
+    intro: [
+      'Composite carbon blades expand the sweet spot, sharpen counter-loop trajectory, and deliver crisp energy transfer away from the table. Our Carbon Blades collection brings together over 60 authentic Arylate-Carbon (ALC), Zylon-Carbon (ZLC), Super ALC/ZLC, CNF, and Inner-Carbon frames from Butterfly, Nittaku, Donic, and Tibhar.',
+      'Whether you want outer-carbon precision like Butterfly Viscaria and Timo Boll ALC, inner-carbon dwell time like Harimoto Innerforce ALC and Nittaku Acoustic Carbon Inner, or high-value frames like Donic Testra Carbon and Tibhar Carbon Shot, every blade ships with pre-dispatch hologram photo verification and free VOC-free assembly when ordered with rubbers.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between Outer ALC and Innerforce ALC blades?',
+        answer:
+          'Outer ALC blades (like Butterfly Viscaria and Timo Boll ALC) place Arylate-Carbon directly under the outer veneer for instant speed and crisp blocking, while Innerforce ALC blades (like Harimoto Innerforce ALC) place fiber closer to the core for extra wood-like dwell on soft loops.',
+      },
+      {
+        question: 'What is the most affordable genuine carbon blade on TableTrex?',
+        answer:
+          'Donic Testra Carbon (₹2,116) and Tibhar Carbon Shot (₹2,408) offer lightweight carbon stability at entry-friendly pricing, while Nittaku Flyatt Carbon (₹3,492) and Donic Persson Carbotec (₹3,850) step up mid-range pace.',
+      },
+      {
+        question: 'Does TableTrex verify Butterfly and Nittaku carbon blades before shipping?',
+        answer:
+          'Yes. Every premium carbon blade undergoes pre-dispatch hologram and serial verification at our Pune workshop and ships with ₹0 insured Pan-India express delivery.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          p.category === 'Blades' &&
+          /carbon|carbo|\balc\b|\bzlc\b|\bszlc\b|\bsalc\b|\bzlf\b|\bzfl\b|\bcnf\b|\bcaf\b|\bzac\b|innerforce|innerforace|viscaria|spirit|garaydia|sardius|schlager|black devil|world champion|new era|zhang jike/i.test(
+            p.name || ''
+          )
+      ),
+  },
+  {
+    slug: 'table-tennis-glue-cleaner-accessories-india',
+    title: 'Table Tennis Glue, Rubber Cleaners, Edge Tapes & Care Accessories India',
+    h1: 'Table Tennis Glue, Rubber Cleaners, Edge Tapes & Care Accessories',
+    description:
+      'Shop ITTF-compliant VOC-free table tennis glues, rubber cleaners, protective films, edge tapes, grip tapes, and rolling pins from Butterfly, Donic, Nittaku, and Tibhar in India.',
+    keywords: [
+      'table tennis glue voc free india',
+      'butterfly free chack ii india',
+      'table tennis rubber cleaner india',
+      'table tennis edge tape',
+      'donic vario clean glue india',
+    ],
+    filterCategory: 'Care & Glue',
+    intro: [
+      'Proper maintenance doubles the spin lifespan of high-tension table tennis rubbers and protects expensive blade edges from table chips. TableTrex stocks 35+ authentic care essentials—including Butterfly Free Chack II, Donic Vario Clean & Formula Pro, Tibhar Clean Fix VOC-free water-based glues, rubber cleaners, sponges, protective adhesive films, grip tapes, and side edge tapes.',
+      'Whether you are a player maintaining your daily match bat or a Pune/Delhi/Mumbai academy re-gluing dozens of student rackets, every care accessory ships pan-India at wholesale-direct INR pricing with zero minimum order for free insured shipping.',
+    ],
+    faqs: [
+      {
+        question: 'Are all glues stocked on TableTrex VOC-free and ITTF-legal?',
+        answer:
+          'Yes. Butterfly Free Chack II, Donic Vario Clean, Donic Formula Pro, and Tibhar Clean Fix / Power Glue are modern water-based VOC-free latex adhesives safe for tension sponges and legal for ITTF tournaments.',
+      },
+      {
+        question: 'How should I clean my table tennis rubbers after practice?',
+        answer:
+          'Spray 1–2 pumps of a VOC-free cleaner like Butterfly Rubber Cleaner Set, Donic Bio Clean, or Tibhar Rubber Cleaner VOC Free onto the sheet, wipe gently with a clean sponge, let air-dry, and apply a protective film.',
+      },
+      {
+        question: 'Do you stock 50m academy rolls of edge tape and 500ml bulk glue?',
+        answer:
+          'Yes. Academies can order 500ml bulk bottles of Butterfly Free Chack, Donic Vario Clean, and Tibhar Clean Fix alongside 50-meter Donic and Tibhar edge tape rolls directly online or via our Academy Bulk desk.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => p.category === 'Care & Glue'),
+  },
 ];
 
 /**

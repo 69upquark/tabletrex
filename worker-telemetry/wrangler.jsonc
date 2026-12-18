@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tabletrex-telemetry",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "tabletrex-telemetry",
+      "database_id": "a6b1b254-52ee-4c47-991d-0d9d6fd98897"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "tabletrex.in/api/*",
+      "zone_id": "2ed0a7881a59b261565946ace705bf8b"
+    },
+    {
+      "pattern": "www.tabletrex.in/api/*",
+      "zone_id": "2ed0a7881a59b261565946ace705bf8b"
+    }
+  ]
+  // Secrets (never stored here):
+  // - wrangler secret put DASHBOARD_KEY
+  // - wrangler secret put NOTIFY_WEBHOOK_URL (optional)
+}

@@ -2,7 +2,7 @@
 
 import { useId, useState } from 'react';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
-import { getAttribution, trackEvent } from '@/utils/analytics';
+import { getAttribution, sendTelemetry, trackEvent } from '@/utils/analytics';
 
 const LEADS_STORAGE_KEY = 'tabletrex_leads_v1';
 const ATTRIB_STORAGE_KEY = 'tabletrex_attrib_v1';
@@ -224,6 +224,18 @@ export default function LeadCaptureBox({
       playing_level: playingLevel,
       budget_range: budget,
       lead_source: 'lead_capture_box',
+    });
+
+    sendTelemetry({
+      event_type: 'lead_submit',
+      lead_type: 'consultation',
+      name: trimmedName,
+      phone: trimmedPhone,
+      city_pincode: cityPincode.trim(),
+      level: playingLevel,
+      budget,
+      looking_for: lookingFor.trim() || 'Expert setup recommendation',
+      context_title: pageTitle,
     });
 
     const waUrl = buildWhatsAppLeadUrl(attribRef);

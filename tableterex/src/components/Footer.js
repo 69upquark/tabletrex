@@ -8,10 +8,22 @@ const NEWSLETTER_STORAGE_KEY = 'tabletrex_newsletter_v1';
 
 const NAV_LINKS = [
   { label: 'Home', href: '/' },
-  { label: 'About', href: '/about' },
-  { label: 'Blog', href: '/blog' },
   { label: 'Store', href: '/products' },
+  { label: 'Compare Gear', href: '/compare' },
+  { label: 'Pro Deals', href: '/deals' },
+  { label: 'Academy Bulk', href: '/academy' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
   { label: 'Brands', href: '/#shop-by-brand' },
+];
+const CITY_HUB_LINKS = [
+  { label: 'Compare Gear', href: '/compare' },
+  { label: 'Pro Deals', href: '/deals' },
+  { label: 'Academy Bulk', href: '/academy' },
+  { label: 'Pune', href: '/india/pune' },
+  { label: 'Mumbai', href: '/india/mumbai' },
+  { label: 'Bengaluru', href: '/india/bangalore' },
+  { label: 'Delhi', href: '/india/delhi' },
 ];
 const QUICK_ACTION_LINKS = [
   {
@@ -300,6 +312,37 @@ export default function Footer() {
             }}
           >
             {col.label}
+          </Link>
+        ))}
+      </div>
+
+      {/* Pro Discovery Hubs & Top Cities Strip */}
+      <div
+        style={{
+          maxWidth: '1320px',
+          margin: '18px auto 0',
+          padding: '16px 24px 0',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          gap: '10px 18px',
+        }}
+      >
+        <span className="footer-col-title" style={{ marginBottom: 0 }}>[ HUBS &amp; CITIES ]</span>
+        {CITY_HUB_LINKS.map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            style={{
+              fontSize: '0.72rem',
+              letterSpacing: '0.06em',
+              color: 'rgba(245,240,232,0.72)',
+              textDecoration: 'none',
+              textTransform: 'uppercase',
+            }}
+          >
+            {item.label}
           </Link>
         ))}
       </div>

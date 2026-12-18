@@ -5,8 +5,44 @@ import { SITE_URL, parseDateAtUtcNoon } from '@/utils/seo';
 
 export const dynamic = 'force-static';
 
+const COMPARISON_SLUGS = [
+  'tenergy-05-vs-dignics-09c',
+  'timo-boll-alc-vs-viscaria',
+  'fastarc-g1-vs-tenergy-05',
+  'evolution-mxp-vs-tenergy-05',
+  'dignics-09c-vs-evolution-mxp',
+  'viscaria-vs-harimoto-innerforce-alc',
+  'donic-bluestorm-z1-vs-tibhar-evolution-mxp',
+  'donic-acuda-s1-vs-nittaku-fastarc-g1',
+  'petr-korbel-vs-donic-waldner-allplay',
+  'donic-waldner-3000-vs-waldner-5000',
+  'butterfly-rdj-s1-vs-donic-waldner-1000',
+  'nittaku-acoustic-vs-butterfly-viscaria',
+  'tenergy-05-vs-tenergy-05-fx',
+  'dignics-05-vs-dignics-09c',
+  'tibhar-stratus-powerwood-vs-butterfly-korbel',
+  'butterfly-glayzer-vs-rozena',
+  'butterfly-glayzer-09c-vs-dignics-09c',
+  'tibhar-hybrid-k3-vs-dignics-09c',
+];
+
+const CITY_SLUGS = [
+  'pune',
+  'mumbai',
+  'bangalore',
+  'delhi',
+  'chennai',
+  'hyderabad',
+  'kolkata',
+  'ahmedabad',
+  'chandigarh',
+  'nagpur',
+  'jaipur',
+  'surat',
+];
+
 export default function sitemap() {
-  const lastModified = new Date('2026-12-17T12:00:00.000Z');
+  const lastModified = new Date('2026-12-18T12:00:00.000Z');
 
   const staticRoutes = [
     {
@@ -26,6 +62,24 @@ export default function sitemap() {
       lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/deals`,
+      lastModified,
+      changeFrequency: 'daily',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/compare`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
+    {
+      url: `${SITE_URL}/academy`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.85,
     },
     {
       url: `${SITE_URL}/blog`,
@@ -63,6 +117,24 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
+    {
+      url: `${SITE_URL}/llms.txt`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/llms-full.txt`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/rss.xml`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.5,
+    },
   ];
 
   const collectionRoutes = SEO_COLLECTIONS.map((col) => ({
@@ -70,6 +142,20 @@ export default function sitemap() {
     lastModified,
     changeFrequency: 'weekly',
     priority: 0.9,
+  }));
+
+  const comparisonRoutes = COMPARISON_SLUGS.map((slug) => ({
+    url: `${SITE_URL}/compare/${slug}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.85,
+  }));
+
+  const cityRoutes = CITY_SLUGS.map((city) => ({
+    url: `${SITE_URL}/india/${city}`,
+    lastModified,
+    changeFrequency: 'weekly',
+    priority: 0.85,
   }));
 
   const productRoutes = ALL_PRODUCTS.map((product) => ({
@@ -89,6 +175,8 @@ export default function sitemap() {
   return [
     ...staticRoutes,
     ...collectionRoutes,
+    ...comparisonRoutes,
+    ...cityRoutes,
     ...productRoutes,
     ...blogRoutes,
   ];

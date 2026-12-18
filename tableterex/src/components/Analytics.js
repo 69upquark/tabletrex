@@ -1,9 +1,15 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
-import { captureAttribution, trackEvent } from '@/utils/analytics';
+import FloatingConcierge from '@/components/FloatingConcierge';
+import {
+  captureAttribution,
+  inferSourceLabel,
+  sendTelemetry,
+  trackEvent,
+} from '@/utils/analytics';
 
 const GA4_ID = (process.env.NEXT_PUBLIC_GA4_ID || '').trim();
 const GADS_ID = (process.env.NEXT_PUBLIC_GADS_ID || '').trim();
@@ -14,9 +20,20 @@ const PRIMARY_GTAG_ID = GA4_ID || GADS_ID;
 
 export default function Analytics() {
   const pathname = usePathname();
+  const lastTrackedPathRef = useRef('');
 
   useEffect(() => {
-    captureAttribution();
+    const attrib = captureAttribution();
+    if (!pathname || pathname.startsWith('/stats')) return;
+    if (lastTrackedPathRef.current === pathname) return;
+    lastTrackedPathRef.current = pathname;
+
+    sendTelemetry({
+      event_type: 'page_view',
+      path: pathname,
+      title: typeof document !== 'undefined' ? document.title || '' : '',
+      source_label: inferSourceLabel(attrib),
+    });
   }, [pathname]);
 
   useEffect(() => {
@@ -110,6 +127,8 @@ export default function Analytics() {
           {clarityInitCode}
         </Script>
       )}
+
+      {!pathname?.startsWith('/stats') && <FloatingConcierge />}
     </>
   );
 }

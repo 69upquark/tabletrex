@@ -1,0 +1,1156 @@
+import { ALL_PRODUCTS } from '@/data/allProducts';
+import { formatINR } from '@/utils/pricing';
+
+/**
+ * 18 high-intent head-to-head table tennis equipment comparisons.
+ * Every leftId / rightId maps to a verified SKU in ALL_PRODUCTS.
+ */
+export const COMPARISON_MATCHUPS = [
+  {
+    slug: 'tenergy-05-vs-dignics-09c',
+    title: 'Butterfly Tenergy 05 vs Dignics 09C: Which Pro Rubber Should You Buy in India?',
+    shortTitle: 'Tenergy 05 vs Dignics 09C',
+    seoDescription:
+      'Compare Butterfly Tenergy 05 (₹5,610) vs Dignics 09C (₹6,880) in India. Side-by-side speed, spin, sponge hardness, tacky-hybrid vs classic spring sponge breakdown & buyer verdict.',
+    category: 'Rubbers',
+    leftId: 'tt-but-039',
+    rightId: 'tt-but-045',
+    specsLeft: {
+      speed: 88,
+      spin: 94,
+      control: 80,
+      hardness: '36° Spring Sponge (Medium-Hard)',
+    },
+    specsRight: {
+      speed: 87,
+      spin: 98,
+      control: 84,
+      hardness: '44° Spring Sponge X (Hard Tacky-Hybrid)',
+    },
+    verdictLeft:
+      'Best for classic two-wing loopers who want effortless catapult, higher arc over the net, and forgiving timing.',
+    verdictRight:
+      'Best for aggressive forehand attackers who brush hard, demand razor-sharp short game spin, and dominate counter-topspins.',
+    chooseLeftBullets: [
+      'You want an easier, higher-throwing arc on mid-distance topspin rallies.',
+      'You prefer a livelier catapult on compact backhand flicks and blocks.',
+      'You want Butterfly tour-grade spin while saving ₹1,270 per sheet.',
+    ],
+    chooseRightBullets: [
+      'You love tacky-hybrid topsheet grip for heavy, low-bounce serves and pushes.',
+      'You swing hard with full body acceleration and want maximum spin ceiling.',
+      'You need extra control in short touch play over the table without sacrificing power.',
+    ],
+    priceNote: 'Save ₹1,270 with Butterfly TENERGY 05',
+    faqs: [
+      {
+        question: 'Is Dignics 09C worth ₹1,270 more than Tenergy 05 for Indian club players?',
+        answer:
+          'If you have an active forehand swing and prioritize razor-sharp serves, short pushes, and heavy counter-loops, Dignics 09C justifies the ₹1,270 premium with its 44° Spring Sponge X and tacky topsheet. If you rely on natural sponge bounce and play both wings smoothly, Tenergy 05 remains easier to activate.',
+      },
+      {
+        question: 'Which rubber is faster between Butterfly Tenergy 05 and Dignics 09C?',
+        answer:
+          'Tenergy 05 feels livelier on medium-paced strokes because its 36° Spring Sponge compresses easily. Dignics 09C matches or exceeds its top-end speed only on full-power drives and counter-loops.',
+      },
+      {
+        question: 'Can I pair Tenergy 05 and Dignics 09C on the same custom racket at TableTrex?',
+        answer:
+          'Yes! One of the most popular pro setups in India is Dignics 09C on the Forehand and Tenergy 05 on the Backhand. Use the TableTrex Custom Bat Builder for complimentary VOC-free gluing and free pan-India shipping.',
+      },
+    ],
+  },
+  {
+    slug: 'timo-boll-alc-vs-viscaria',
+    title: 'Butterfly Timo Boll ALC vs Viscaria FL: Flagship ALC Blade Comparison India',
+    shortTitle: 'Timo Boll ALC vs Viscaria FL',
+    seoDescription:
+      'Butterfly Timo Boll ALC FL (₹12,807) vs Viscaria FL (₹12,489) compared. Analyze Koto outer ply feel, handle ergonomics, dwell time, speed & price in India.',
+    category: 'Blades',
+    leftId: 'tt-but-065',
+    rightId: 'tt-but-063',
+    specsLeft: {
+      speed: 91,
+      spin: 88,
+      control: 82,
+      hardness: 'Outer ALC · Crisp Koto Feel (5-Ply + 2 ALC)',
+    },
+    specsRight: {
+      speed: 90,
+      spin: 90,
+      control: 84,
+      hardness: 'Outer ALC · Balanced Koto Dwell (5-Ply + 2 ALC)',
+    },
+    verdictLeft:
+      'Best for modern topspin attackers who like a slightly crisper, direct head balance and narrower flared handle.',
+    verdictRight:
+      'Best for two-wing tournament players seeking the gold-standard ALC balance, slightly fuller handle, and effortless transition.',
+    chooseLeftBullets: [
+      'You prefer a slightly crisper, sharper rebound right off the bounce.',
+      'You have medium-to-slim hands and favor a slightly slimmer flared grip.',
+      'You play high-tempo close-to-table counter-drives with European/Japanese tensors.',
+    ],
+    chooseRightBullets: [
+      'You want the most proven World Tour blade architecture ever built.',
+      'You prefer slightly softer wood dwell for heavy opening loops and tacky rubbers.',
+      'You save ₹318 while getting the iconic blue-black Viscaria flared handle.',
+    ],
+    priceNote: 'Save ₹318 with Butterfly VISCARIA FL',
+    faqs: [
+      {
+        question: 'Do Butterfly Timo Boll ALC and Viscaria use the exact same wood and carbon plies?',
+        answer:
+          'Yes—both use the legendary Koto outer ply, Arylate-Carbon weave, Limba inner ply, and Kiri core (5-ply wood + 2 ALC). The practical differences come from head-shape balance, handle thickness, and slight batch resonance.',
+      },
+      {
+        question: 'Which blade pairs better with Dignics 09C or Hurricane-style tacky rubbers?',
+        answer:
+          'Viscaria FL is widely favored for tacky or semi-tacky hybrids like Dignics 09C because its slightly fuller handle and balanced flex give a touch more dwell on heavy forehand loops.',
+      },
+      {
+        question: 'Are TableTrex Butterfly ALC blades 100% genuine Japan imports?',
+        answer:
+          'Yes. Every Butterfly blade sold by TableTrex is sourced via authorized Indian distribution channels with original serial verification and insured pan-India shipping at ₹0.',
+      },
+    ],
+  },
+  {
+    slug: 'fastarc-g1-vs-tenergy-05',
+    title: 'Nittaku Fastarc G1 vs Butterfly Tenergy 05: High-Value Spin vs Tour Benchmark',
+    shortTitle: 'Fastarc G1 vs Tenergy 05',
+    seoDescription:
+      'Compare Nittaku Fastarc G1 (₹3,095) vs Butterfly Tenergy 05 (₹5,610). See speed, spin, sponge durability, and save ₹2,515 per sheet in India.',
+    category: 'Rubbers',
+    leftId: 'tt-nit-123',
+    rightId: 'tt-but-039',
+    specsLeft: {
+      speed: 85,
+      spin: 91,
+      control: 85,
+      hardness: '47.5° ESN Hard Sponge (Direct Linear Power)',
+    },
+    specsRight: {
+      speed: 88,
+      spin: 94,
+      control: 80,
+      hardness: '36° Butterfly Spring Sponge (High Catapult)',
+    },
+    verdictLeft:
+      'Best for intermediate-to-advanced loopers wanting crisp linear power, long topsheet life, and ₹2,515 savings per sheet.',
+    verdictRight:
+      'Best for competitive players wanting effortless Spring Sponge catapult and the highest arc on off-balance loops.',
+    chooseLeftBullets: [
+      'You want predictable, linear trajectory without unwanted bounce on serve receive.',
+      'You value exceptional topsheet durability for daily academy training.',
+      'You save ₹2,515 on a single sheet—or ₹5,030 across a full two-rubber setup.',
+    ],
+    chooseRightBullets: [
+      'You want instant Spring Sponge pop even on compact half-strokes.',
+      'You rely on steep, diving topspin arcs from mid-distance.',
+      'You want the tour standard that pairs effortlessly with ALC and 5-ply blades.',
+    ],
+    priceNote: 'Save ₹2,515 with Nittaku Fastarc G1',
+    faqs: [
+      {
+        question: 'Can Nittaku Fastarc G1 really replace Butterfly Tenergy 05?',
+        answer:
+          'For 80% of club and state-level attackers, yes. Fastarc G1 offers similar top-end spin and even better serve-receive control because it is less bouncy on soft touches, while costing ₹2,515 less per sheet.',
+      },
+      {
+        question: 'Which rubber lasts longer under regular Indian club play?',
+        answer:
+          'Nittaku Fastarc G1 is famous across Indian academies for retaining its topsheet grip for months of heavy multi-ball and match training.',
+      },
+      {
+        question: 'Which sponge thickness should I pick for Fastarc G1?',
+        answer:
+          'Choose 2.0mm for all-round looping precision or Max if you play a fast offensive blade and want maximum depth on counter-drives.',
+      },
+    ],
+  },
+  {
+    slug: 'evolution-mxp-vs-tenergy-05',
+    title: 'Tibhar Evolution MX-P vs Butterfly Tenergy 05: German Power vs Japanese Spin',
+    shortTitle: 'Evolution MX-P vs Tenergy 05',
+    seoDescription:
+      'Tibhar Evolution MX-P (₹3,818) vs Butterfly Tenergy 05 (₹5,610) head-to-head. Compare catapult, arc height, flat-hit power, and save ₹1,792 per sheet.',
+    category: 'Rubbers',
+    leftId: 'tt-tib-251',
+    rightId: 'tt-but-039',
+    specsLeft: {
+      speed: 91,
+      spin: 90,
+      control: 79,
+      hardness: '47.5° Red Power Sponge (Explosive Catapult)',
+    },
+    specsRight: {
+      speed: 88,
+      spin: 94,
+      control: 80,
+      hardness: '36° Spring Sponge (High-Arc Topspin)',
+    },
+    verdictLeft:
+      'Best for fast-attacking loop-drivers who hit flatter through the ball and want scorching speed for ₹1,792 less.',
+    verdictRight:
+      'Best for spin-first loopers who open heavy against backspin and want maximum safety over the net.',
+    chooseLeftBullets: [
+      'You hit fast, penetrating drives and explosive third-ball finishes.',
+      'You play slightly flatter backhand punches and aggressive counter-blocks.',
+      'You want pro-tour speed while saving ₹1,792 per rubber sheet.',
+    ],
+    chooseRightBullets: [
+      'You brush the ball thinly for heavy topspin against heavy chop or push.',
+      'You want a slightly higher arc and longer topsheet longevity.',
+      'You prefer Butterfly Spring Sponge consistency across varying humidity.',
+    ],
+    priceNote: 'Save ₹1,792 with Tibhar EVOLUTION MX-P',
+    faqs: [
+      {
+        question: 'Is Tibhar Evolution MX-P faster than Butterfly Tenergy 05?',
+        answer:
+          'Yes, on flat hits and direct counter-drives, Evolution MX-P has a lower, faster trajectory and sharper German ESN catapult. Tenergy 05 produces higher arc and heavier spin rotation.',
+      },
+      {
+        question: 'Which is easier to control on blocks and short pushes?',
+        answer:
+          'Both require active touch because they are high-tension rubbers, though Tenergy 05 gives slightly more arc forgiveness when looping low balls.',
+      },
+      {
+        question: 'Does TableTrex cut and glue Evolution MX-P or Tenergy 05 onto my blade for free?',
+        answer:
+          'Yes—combine either rubber with any blade in the TableTrex Custom Bat Builder for free VOC-free gluing, flush edge cut, and protective edge tape.',
+      },
+    ],
+  },
+  {
+    slug: 'dignics-09c-vs-evolution-mxp',
+    title: 'Butterfly Dignics 09C vs Tibhar Evolution MX-P: Hybrid Grip vs Pure Speed',
+    shortTitle: 'Dignics 09C vs Evolution MX-P',
+    seoDescription:
+      'Compare Butterfly Dignics 09C (₹6,880) vs Tibhar Evolution MX-P (₹3,818). Tacky-hybrid spin control vs explosive German tensor speed — save ₹3,062.',
+    category: 'Rubbers',
+    leftId: 'tt-but-045',
+    rightId: 'tt-tib-251',
+    specsLeft: {
+      speed: 87,
+      spin: 98,
+      control: 84,
+      hardness: '44° Spring Sponge X (Tacky-Hybrid)',
+    },
+    specsRight: {
+      speed: 91,
+      spin: 90,
+      control: 79,
+      hardness: '47.5° Red Power Sponge (Non-Tacky Tensor)',
+    },
+    verdictLeft:
+      'Best for high-level spin attackers who demand sticky serve grip, dead-short pushes, and ferocious counter-loops.',
+    verdictRight:
+      'Best for direct power attackers wanting instant pace on half-swings and ₹3,062 savings per sheet.',
+    chooseLeftBullets: [
+      'You want maximum serve spin and heavy, kicking topspin trajectory.',
+      'You generate high racket head speed and hate uncontrollable tensor bounce.',
+      'You want elite durability from Butterfly Spring Sponge X.',
+    ],
+    chooseRightBullets: [
+      'You want instant German catapult for fast blocks, drives, and mid-distance smashes.',
+      'You prefer a classic non-tacky topsheet feel with effortless speed.',
+      'You save ₹3,062 per sheet—nearly enough for a complete extra rubber.',
+    ],
+    priceNote: 'Save ₹3,062 with Tibhar EVOLUTION MX-P',
+    faqs: [
+      {
+        question: 'Why does Dignics 09C feel slower than Evolution MX-P on soft hits?',
+        answer:
+          'Dignics 09C uses a tacky topsheet and dense 44° Japanese sponge that absorbs light touches for short-game precision. When you swing full speed, its power ramps up dramatically.',
+      },
+      {
+        question: 'Can I put Dignics 09C on forehand and Evolution MX-P on backhand?',
+        answer:
+          'Yes, that is an outstanding offensive pairing: Dignics 09C gives heavy forehand loop spin and sharp serves, while MX-P delivers fast, punchy backhand drives.',
+      },
+      {
+        question: 'How fast does TableTrex deliver rubbers across India?',
+        answer:
+          'All catalog orders include Free Insured Pan-India Express Shipping (₹0) dispatched from Pune, typically arriving in 2–5 business days.',
+      },
+    ],
+  },
+  {
+    slug: 'viscaria-vs-harimoto-innerforce-alc',
+    title: 'Butterfly Viscaria FL vs Harimoto Innerforce ALC FL: Outer vs Inner ALC Guide',
+    shortTitle: 'Viscaria FL vs Harimoto Innerforce ALC',
+    seoDescription:
+      'Butterfly Viscaria FL (₹12,489) vs Harimoto Innerforce ALC FL (₹15,929). Outer-ALC direct speed vs Inner-ALC Limba dwell & control compared in India.',
+    category: 'Blades',
+    leftId: 'tt-but-063',
+    rightId: 'tt-but-070',
+    specsLeft: {
+      speed: 90,
+      spin: 90,
+      control: 84,
+      hardness: 'Outer ALC · Koto Surface (Crisp Direct Speed)',
+    },
+    specsRight: {
+      speed: 86,
+      spin: 93,
+      control: 89,
+      hardness: 'Inner ALC · Limba Surface (Deep Dwell & Feel)',
+    },
+    verdictLeft:
+      'Best for fast two-wing attackers who play close to the table, counter-drive early, and want ₹3,440 savings.',
+    verdictRight:
+      'Best for spin-heavy loopers who want all-wood touch on soft shots with ALC gears kicking in on full swings.',
+    chooseLeftBullets: [
+      'You take the ball early off the bounce with fast backhand flicks and blocks.',
+      'You want crisp carbon feedback right behind the Koto outer veneer.',
+      'You save ₹3,440 compared to the Harimoto Innerforce ALC.',
+    ],
+    chooseRightBullets: [
+      'You love Limba outer-ply dwell time for spinny opening loops and touch pushes.',
+      'You want dual-gear behaviour: calm in short play, explosive when you swing hard.',
+      'You prefer a slightly larger head size (158×152mm) for added sweet spot.',
+    ],
+    priceNote: 'Save ₹3,440 with Butterfly VISCARIA FL',
+    faqs: [
+      {
+        question: 'What is the main difference between Outer ALC (Viscaria) and Inner ALC (Harimoto)?',
+        answer:
+          'Viscaria places the Arylate-Carbon layer directly under the outer Koto ply for instant speed and crisp rebound. Harimoto Innerforce places ALC closer to the core under two wood plies, giving softer touch on light strokes and deep dwell on loops.',
+      },
+      {
+        question: 'Which blade is better for intermediate players upgrading from an all-wood blade?',
+        answer:
+          'Harimoto Innerforce ALC offers a smoother transition from 5-ply wood because of its Limba feel and higher control, while Viscaria rewards compact, fast-tempo technique.',
+      },
+      {
+        question: 'Does Viscaria work well with softer rubbers like Tenergy 05 FX or Rozena?',
+        answer:
+          'Yes! Pairing Viscaria with medium or soft-medium rubbers balances out its crisp outer carbon kick and creates huge dwell for club players.',
+      },
+    ],
+  },
+  {
+    slug: 'donic-bluestorm-z1-vs-tibhar-evolution-mxp',
+    title: 'Donic Bluestorm Z1 vs Tibhar Evolution MX-P: German Tension Shootout India',
+    shortTitle: 'Bluestorm Z1 vs Evolution MX-P',
+    seoDescription:
+      'Compare Donic Bluestorm Z1 (₹3,265) vs Tibhar Evolution MX-P (₹3,818). Thin-topsheet 2.1/Max+ catapult vs classic 47.5° Red Power Sponge performance.',
+    category: 'Rubbers',
+    leftId: 'tt-don-151',
+    rightId: 'tt-tib-251',
+    specsLeft: {
+      speed: 92,
+      spin: 89,
+      control: 78,
+      hardness: '47.5° Medium-Pored Blue Sponge (Thin Topsheet)',
+    },
+    specsRight: {
+      speed: 91,
+      spin: 90,
+      control: 79,
+      hardness: '47.5° Red Power Sponge (Classic Tensor)',
+    },
+    verdictLeft:
+      'Best for aggressive power-loopers who want maximum sponge thickness, loud click, and ₹553 savings.',
+    verdictRight:
+      'Best for tournament attackers wanting slightly higher topspin arc and predictable mid-distance kick.',
+    chooseLeftBullets: [
+      'You want an ultra-thin topsheet paired with thicker sponge for blistering flat drives.',
+      'You play close-to-table fast topspin and quick blocking exchanges.',
+      'You save ₹553 per sheet while staying in the 47.5° German ESN class.',
+    ],
+    chooseRightBullets: [
+      'You prefer a slightly meatier topsheet bite for heavy loop-against-backspin.',
+      'You play mid-distance counter-topspin rallies requiring strong arc safety.',
+      'You want the most battle-tested Tibhar pro rubber on the circuit.',
+    ],
+    priceNote: 'Save ₹553 with Donic BLUESTORM Z1',
+    faqs: [
+      {
+        question: 'How does Donic Bluestorm Z1 differ from Tibhar Evolution MX-P?',
+        answer:
+          'Bluestorm Z1 uses a thinner topsheet over a thicker, dynamic blue sponge for explosive flat speed and crisp sound. Evolution MX-P has a slightly thicker topsheet that grips better for heavy topspin arcs.',
+      },
+      {
+        question: 'Are both rubbers made in Germany?',
+        answer:
+          'Yes, both Donic Bluestorm Z1 and Tibhar Evolution MX-P are precision German-engineered ESN high-tension rubbers.',
+      },
+      {
+        question: 'Which blade types pair best with these 47.5° rubbers?',
+        answer:
+          'Both shine on 5-ply offensive wood blades like Butterfly Korbel or Tibhar Stratus Powerwood, as well as balanced ALC frames.',
+      },
+    ],
+  },
+  {
+    slug: 'donic-acuda-s1-vs-nittaku-fastarc-g1',
+    title: 'Donic Acuda S1 vs Nittaku Fastarc G1: Fast Spin Rubber Comparison India',
+    shortTitle: 'Acuda S1 vs Fastarc G1',
+    seoDescription:
+      'Donic Acuda S1 (₹3,079) vs Nittaku Fastarc G1 (₹3,095). Almost identical ₹3,000-tier pricing—compare German speed-glue catapult vs Japanese direct spin precision.',
+    category: 'Rubbers',
+    leftId: 'tt-don-166',
+    rightId: 'tt-nit-123',
+    specsLeft: {
+      speed: 87,
+      spin: 88,
+      control: 82,
+      hardness: '47.5° Classic ESN (Lively Speed-Glue Feel)',
+    },
+    specsRight: {
+      speed: 85,
+      spin: 91,
+      control: 85,
+      hardness: '47.5° Japanese-Spec ESN (Direct High-Spin)',
+    },
+    verdictLeft:
+      'Best for classic fast attackers who want lively bounce, crisp sound, and effortless drive speed right off the sponge.',
+    verdictRight:
+      'Best for disciplined loopers who want sharper spin, tighter short-game control, and longer topsheet durability.',
+    chooseLeftBullets: [
+      'You love an instant, springy speed-glue sensation on drives and smashes.',
+      'You want fast rebound on compact backhand counters and blocks.',
+      'You save ₹16 and can pick extra Donic topsheet color options where stocked.',
+    ],
+    chooseRightBullets: [
+      'You prioritize heavier spin rotation and precise placement over pure bounce.',
+      'You want superior serve-receive predictability and resistance to incoming spin.',
+      'You want Japanese-spec quality control and top-tier rubber longevity.',
+    ],
+    priceNote: 'Save ₹16 with Donic Acuda S1 (Virtually Identical Price)',
+    faqs: [
+      {
+        question: 'At ~₹3,090, should I buy Donic Acuda S1 or Nittaku Fastarc G1?',
+        answer:
+          'Choose Fastarc G1 for forehand looping, heavier spin, and longer durability. Choose Acuda S1 if you prefer a livelier, softer-feeling catapult for fast drives and blocking.',
+      },
+      {
+        question: 'Which one is better for an all-wood blade like Petr Korbel?',
+        answer:
+          'Both pair superbly with 5-ply offensive wood blades. Fastarc G1 turns Korbel into a spin monster, while Acuda S1 boosts direct speed.',
+      },
+      {
+        question: 'Are both rubbers ITTF-approved for district and national tournaments in India?',
+        answer:
+          'Yes, both Donic Acuda S1 and Nittaku Fastarc G1 carry official ITTF approval stamps for competitive play.',
+      },
+    ],
+  },
+  {
+    slug: 'petr-korbel-vs-donic-waldner-allplay',
+    title: 'Butterfly Petr Korbel vs Donic Waldner Allplay: Classic 5-Ply Wood Blade Guide',
+    shortTitle: 'Butterfly Korbel vs Waldner Allplay',
+    seoDescription:
+      'Compare Butterfly Korbel (₹5,837) vs Donic Waldner Allplay (₹2,693). All-wood Limba looping power vs legendary all-round control—save ₹3,144.',
+    category: 'Blades',
+    leftId: 'tt-but-053',
+    rightId: 'tt-don-197',
+    specsLeft: {
+      speed: 78,
+      spin: 88,
+      control: 88,
+      hardness: '5-Ply Limba Offensive (5.9mm)',
+    },
+    specsRight: {
+      speed: 68,
+      spin: 86,
+      control: 94,
+      hardness: '5-Ply All-Round Control Wood',
+    },
+    verdictLeft:
+      'Best for developing and club attackers ready for full offensive looping speed with classic Butterfly Limba flex.',
+    verdictRight:
+      'Best for beginners, coaches, and tactical all-rounders prioritizing maximum ball feel, placement, and ₹3,144 savings.',
+    chooseLeftBullets: [
+      'You already loop consistently and want offensive 5-ply pace to finish points.',
+      'You pair high-tension rubbers like Fastarc G1, Rozena, or Tenergy 05.',
+      'You want an iconic Japanese tournament blade that grows with your game.',
+    ],
+    chooseRightBullets: [
+      'You are building clean stroke mechanics, serves, and spin touch.',
+      'You want unmatched feedback and high safety margin on blocks and pushes.',
+      'You save ₹3,144—more than enough to fund a premium rubber sheet.',
+    ],
+    priceNote: 'Save ₹3,144 with Donic Waldner Allplay',
+    faqs: [
+      {
+        question: 'Is Butterfly Korbel too fast for an improving beginner?',
+        answer:
+          'Korbel is very controllable with 1.8mm–2.0mm medium rubbers, making it great for fast-learning beginners with coaching. However, Donic Waldner Allplay offers even higher placement safety at less than half the price.',
+      },
+      {
+        question: 'Why do pros still recommend 5-ply wood blades like Korbel and Waldner Allplay?',
+        answer:
+          'Pure 5-ply wood flexes cleanly on contact, teaching players to brush the ball and generate real spin rather than relying on stiff carbon bounce.',
+      },
+      {
+        question: 'Can TableTrex build a complete custom bat with either blade?',
+        answer:
+          'Yes! Select Butterfly Korbel or Donic Waldner Allplay in our Custom Bat Builder, choose two rubbers, and get free VOC-free gluing plus free pan-India shipping.',
+      },
+    ],
+  },
+  {
+    slug: 'donic-waldner-3000-vs-waldner-5000',
+    title: 'Donic Waldner 3000 vs Waldner 5000 Bat: Which Ready Racket Wins in India?',
+    shortTitle: 'Waldner 3000 vs Waldner 5000',
+    seoDescription:
+      'Compare Donic Waldner 3000 Bat (₹2,857) vs Donic Waldner 5000 Bat (₹3,175). Speed, carbon/wood feel, 2.1mm sponge performance & ₹318 price gap explained.',
+    category: 'Ready Bats',
+    leftId: 'tt-don-215',
+    rightId: 'tt-don-214',
+    specsLeft: {
+      speed: 78,
+      spin: 80,
+      control: 82,
+      hardness: '2.1mm Sponge · Balanced Attack Ready Bat',
+    },
+    specsRight: {
+      speed: 85,
+      spin: 86,
+      control: 77,
+      hardness: '2.1mm Sponge · Top-Tier Carbon Attack Bat',
+    },
+    verdictLeft:
+      'Best for intermediate recreational and office/club players wanting easier control on drives and ₹318 savings.',
+    verdictRight:
+      'Best for aggressive ready-bat attackers wanting the fastest Waldner-series punch and spin.',
+    chooseLeftBullets: [
+      'You want cleaner control on blocks, pushes, and long rallies.',
+      'You are stepping up from entry-level rackets to serious spin play.',
+      'You save ₹318 while keeping full 2.1mm attacking sponge thickness.',
+    ],
+    chooseRightBullets: [
+      'You play an assertive attacking game and want maximum ready-bat speed.',
+      'You want the flagship Waldner pre-assembled model with higher spin rating.',
+      'You want maximum power out of the box without assembling a custom bat yet.',
+    ],
+    priceNote: 'Save ₹318 with Donic Waldner 3000 Bat',
+    faqs: [
+      {
+        question: 'What is the real difference between Donic Waldner 3000 and Waldner 5000?',
+        answer:
+          'Both feature 2.1mm attacking sponge and ergonomic ABP-style handling, but the Waldner 5000 upgrades the ply stiffness and topsheet grip for higher top-end speed and spin, while the 3000 is slightly more forgiving.',
+      },
+      {
+        question: 'Should I buy Waldner 5000 or build a custom bat instead?',
+        answer:
+          'If you want zero-hassle plug-and-play convenience around ₹3,175, the Waldner 5000 is excellent. If you plan to replace rubbers over time as you train at an academy, check our Custom Bat Builder.',
+      },
+      {
+        question: 'Does TableTrex ship ready bats free across India?',
+        answer:
+          'Yes, all ready bats ship with Free Insured Pan-India Express Shipping (₹0) directly from Pune.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-rdj-s1-vs-donic-waldner-1000',
+    title: 'Butterfly RDJ S1 vs Donic Waldner 1000 Bat: Best Starter Ready Racket India',
+    shortTitle: 'Butterfly RDJ S1 vs Waldner 1000',
+    seoDescription:
+      'Compare Butterfly RDJ S1 (₹810) vs Donic Waldner 1000 Bat (₹2,063). Entry-level value vs 2.1mm German attack sponge—save ₹1,253 with RDJ S1.',
+    category: 'Ready Bats',
+    leftId: 'tt-but-001',
+    rightId: 'tt-don-216',
+    specsLeft: {
+      speed: 62,
+      spin: 68,
+      control: 90,
+      hardness: 'Entry Match Sponge · ITTF Approved Rubbers',
+    },
+    specsRight: {
+      speed: 74,
+      spin: 76,
+      control: 84,
+      hardness: '2.1mm Attack Sponge · Adjustable Balance',
+    },
+    verdictLeft:
+      'Best for school players, home tables, and first-time buyers wanting genuine Butterfly quality under ₹1,000.',
+    verdictRight:
+      'Best for regular office/club challengers wanting thicker 2.1mm sponge, heavier spin, and stronger offensive punch.',
+    chooseLeftBullets: [
+      'You want an unbeatable sub-₹1,000 genuine Butterfly starter racket.',
+      'You prioritize maximum control while learning forehand and backhand basics.',
+      'You save ₹1,253 per bat—great when buying two bats for home or hostel.',
+    ],
+    chooseRightBullets: [
+      'You already rally confidently and want 2.1mm attacking sponge catapult.',
+      'You want stronger topspin and smash speed over basic recreational bats.',
+      'You prefer Donic German-engineered ergonomics for longer sessions.',
+    ],
+    priceNote: 'Save ₹1,253 with Butterfly RDJ S1',
+    faqs: [
+      {
+        question: 'Is the Butterfly RDJ S1 at ₹810 genuine and tournament-legal?',
+        answer:
+          'Yes! Butterfly RDJ S1 features ITTF-approved rubbers and is 100% genuine stock sourced through authorized Indian distributors.',
+      },
+      {
+        question: 'When is Donic Waldner 1000 worth the extra ₹1,253 over RDJ S1?',
+        answer:
+          'If you already know how to topspin and want thicker 2.1mm sponge for noticeably faster drives and heavier spin serves, the Waldner 1000 feels a full tier livelier.',
+      },
+      {
+        question: 'Are both rackets delivered free anywhere in India?',
+        answer:
+          'Yes—TableTrex provides Free Insured Pan-India Express Shipping (₹0) on every catalog order regardless of price.',
+      },
+    ],
+  },
+  {
+    slug: 'nittaku-acoustic-vs-butterfly-viscaria',
+    title: 'Nittaku Acoustic FL vs Butterfly Viscaria FL: Pure Wood Feel vs ALC Carbon',
+    shortTitle: 'Nittaku Acoustic vs Viscaria FL',
+    seoDescription:
+      'Compare Nittaku Acoustic FL (₹8,985) vs Butterfly Viscaria FL (₹12,489). Violin-crafted 5-ply wood dwell vs Arylate-Carbon speed—save ₹3,504.',
+    category: 'Blades',
+    leftId: 'tt-nit-131',
+    rightId: 'tt-but-063',
+    specsLeft: {
+      speed: 81,
+      spin: 92,
+      control: 91,
+      hardness: '5-Ply Limba-Tung Wood (5.7mm Instrument-Grade)',
+    },
+    specsRight: {
+      speed: 90,
+      spin: 90,
+      control: 84,
+      hardness: '5-Ply + 2 Outer ALC (Koto Carbon Power)',
+    },
+    verdictLeft:
+      'Best for feel-driven two-wing loopers who crave unmatched vibration feedback, spin dwell, and ₹3,504 savings.',
+    verdictRight:
+      'Best for high-tempo tournament attackers needing effortless ALC speed, bigger sweet spot, and flat counter punch.',
+    chooseLeftBullets: [
+      'You value crisp acoustic ball feedback crafted with Nittaku instrument gluing.',
+      'You build points with heavy, spinny opening loops and tricky serves.',
+      'You save ₹3,504 while owning one of Japan’s finest all-wood blades.',
+    ],
+    chooseRightBullets: [
+      'You play fast third-ball attacks and rapid counter-looping exchanges.',
+      'You want carbon stability across the entire blade face on off-center blocks.',
+      'You pair hard modern rubbers and need instant outer-ply penetration.',
+    ],
+    priceNote: 'Save ₹3,504 with Nittaku Acoustic FL',
+    faqs: [
+      {
+        question: 'Can Nittaku Acoustic keep up with carbon blades in modern 40+ plastic ball play?',
+        answer:
+          'Yes! While thinner at 5.7mm, Nittaku Acoustic has remarkable elasticity and pairs brilliantly with fast modern rubbers like Fastarc G1, Tenergy 05, or Evolution MX-P.',
+      },
+      {
+        question: 'Which blade has the bigger sweet spot and faster block?',
+        answer:
+          'Butterfly Viscaria FL has a larger, more uniform sweet spot and faster passive block thanks to its outer Arylate-Carbon layers.',
+      },
+      {
+        question: 'How do both handles compare for medium hands?',
+        answer:
+          'The standard Nittaku Acoustic FL handle is slim and nimble, whereas Viscaria FL feels slightly fuller and rounder in the palm.',
+      },
+    ],
+  },
+  {
+    slug: 'tenergy-05-vs-tenergy-05-fx',
+    title: 'Butterfly Tenergy 05 vs Tenergy 05 FX: Standard 36° vs Soft 32° Sponge Guide',
+    shortTitle: 'Tenergy 05 vs Tenergy 05 FX',
+    seoDescription:
+      'Butterfly Tenergy 05 (₹5,610) vs Tenergy 05 FX (₹5,610) compared. Same ₹5,610 price—discover 36° power & counter-looping vs 32° FX dwell & backhand control.',
+    category: 'Rubbers',
+    leftId: 'tt-but-039',
+    rightId: 'tt-but-119',
+    specsLeft: {
+      speed: 88,
+      spin: 94,
+      control: 80,
+      hardness: '36° Spring Sponge (Medium-Hard)',
+    },
+    specsRight: {
+      speed: 84,
+      spin: 94,
+      control: 87,
+      hardness: '32° Spring Sponge FX (Soft-Medium)',
+    },
+    verdictLeft:
+      'Best for forehand attackers and confident two-wing loopers who swing fast and want maximum top-end drive stability.',
+    verdictRight:
+      'Best for backhand play, intermediate upgraders, and spin-touch loopers who want extra dwell, click, and block forgiveness.',
+    chooseLeftBullets: [
+      'You swing forcefully on forehand loops and counter-topspins without bottoming out.',
+      'You want sharper top-end pace and firmer short-game support.',
+      'You already control fast offensive blades comfortably.',
+    ],
+    chooseRightBullets: [
+      'You want an easier, softer sponge on the backhand for flicks and opening loops.',
+      'You play a stiff carbon blade (like Viscaria) and want more dwell time.',
+      'You want identical 94-rated topsheet spin with noticeably higher control.',
+    ],
+    priceNote: 'Same ₹5,610 price — choose by 36° power vs 32° FX control',
+    faqs: [
+      {
+        question: 'Do Tenergy 05 and Tenergy 05 FX use the same topsheet?',
+        answer:
+          'Yes! Both feature the exact same high-spin Tenergy 05 pimple geometry. The only difference is the sponge density: 36° on Tenergy 05 versus the softer 32° Spring Sponge FX on Tenergy 05 FX.',
+      },
+      {
+        question: 'Should I put Tenergy 05 on forehand and Tenergy 05 FX on backhand?',
+        answer:
+          'Yes—that is one of the classic all-time Butterfly combinations. It gives you firm power on forehand and effortless dwell and blocking safety on backhand.',
+      },
+      {
+        question: 'Which thickness should I pick if I choose Tenergy 05 FX?',
+        answer:
+          'Most players choose 2.1mm for maximum spin and dwell on backhand, or 1.9mm if pairing with a very fast Super-ALC/ZLC blade.',
+      },
+    ],
+  },
+  {
+    slug: 'dignics-05-vs-dignics-09c',
+    title: 'Butterfly Dignics 05 vs Dignics 09C: Speed-Arc Tensor vs Tacky-Hybrid Spin',
+    shortTitle: 'Dignics 05 vs Dignics 09C',
+    seoDescription:
+      'Compare Butterfly Dignics 05 (₹6,880) vs Dignics 09C (₹6,880). Both ₹6,880 with Spring Sponge X—compare non-tacky explosive rebound vs tacky-hybrid spin.',
+    category: 'Rubbers',
+    leftId: 'tt-but-043',
+    rightId: 'tt-but-045',
+    specsLeft: {
+      speed: 92,
+      spin: 95,
+      control: 82,
+      hardness: '40° Spring Sponge X (Non-Tacky High Tension)',
+    },
+    specsRight: {
+      speed: 87,
+      spin: 98,
+      control: 84,
+      hardness: '44° Spring Sponge X (Tacky-Hybrid Topsheet)',
+    },
+    verdictLeft:
+      'Best for fast two-wing counter-loopers and backhand/forehand speed attackers who want effortless Spring Sponge X rebound.',
+    verdictRight:
+      'Best for forehand-dominant spin artists who want tacky serve grip, razor-sharp short pushes, and heavy kicking arcs.',
+    chooseLeftBullets: [
+      'You want higher natural bounce for fast backhand banana flicks and counter-blocks.',
+      'You play slightly further from the table and rely on crisp catapult.',
+      'You prefer a clean, non-tacky topsheet that activates smoothly on every stroke.',
+    ],
+    chooseRightBullets: [
+      'You love tacky friction for heavy short serves and razor-low pushes.',
+      'You swing through the ball on forehand and want the highest spin ceiling.',
+      'You want less passive bounce on serve receive against tricky opponents.',
+    ],
+    priceNote: 'Same ₹6,880 price — choose explosive 40° speed vs tacky 44° spin',
+    faqs: [
+      {
+        question: 'Which Dignics rubber is better on backhand: Dignics 05 or Dignics 09C?',
+        answer:
+          'Most players find Dignics 05 easier and faster on the backhand because its 40° sponge compresses smoothly on compact backhand strokes. Dignics 09C excels on forehand or for players with very strong backhand acceleration.',
+      },
+      {
+        question: 'How does Spring Sponge X compare to standard Tenergy Spring Sponge?',
+        answer:
+          'Spring Sponge X has roughly 14% higher elasticity and noticeably better topsheet abrasion resistance, maintaining bite longer than older generation sponges.',
+      },
+      {
+        question: 'Are both rubbers covered by TableTrex genuine product guarantee?',
+        answer:
+          'Yes, both ship sealed from authorized Butterfly India stock with Free Insured Pan-India Express Shipping.',
+      },
+    ],
+  },
+  {
+    slug: 'tibhar-stratus-powerwood-vs-butterfly-korbel',
+    title: 'Tibhar Stratus Powerwood vs Butterfly Korbel: Best 5-Ply Offensive Wood Blade',
+    shortTitle: 'Stratus Powerwood vs Korbel',
+    seoDescription:
+      'Compare Tibhar Samsonov Stratus Powerwood (₹3,625) vs Butterfly Korbel (₹5,837). Two elite 5-ply Limba offensive blades compared—save ₹2,212 with Stratus Powerwood.',
+    category: 'Blades',
+    leftId: 'tt-tib-265',
+    rightId: 'tt-but-053',
+    specsLeft: {
+      speed: 80,
+      spin: 87,
+      control: 87,
+      hardness: '5-Ply Limba-Ayous Offensive (Crisp Flex)',
+    },
+    specsRight: {
+      speed: 78,
+      spin: 88,
+      control: 88,
+      hardness: '5-Ply Limba-Ayous Offensive (Iconic Japanese Feel)',
+    },
+    verdictLeft:
+      'Best for aggressive all-wood attackers wanting slightly punchier top-end speed and ₹2,212 savings.',
+    verdictRight:
+      'Best for classical loopers wanting timeless Japanese Butterfly build quality, smooth vibration, and legendary dwell.',
+    chooseLeftBullets: [
+      'You want nearly identical 5-ply Limba looping magic while saving ₹2,212.',
+      'You favor a slightly crisper kick on fast drives and third-ball attacks.',
+      'You pair German ESN rubbers like Evolution MX-P or Bluestorm Z1.',
+    ],
+    chooseRightBullets: [
+      'You want the quintessential Butterfly all-wood benchmark trusted by generations.',
+      'You prefer slightly softer, warmer feedback on touch pushes and mid-distance loops.',
+      'You want rock-solid resale and familiarity across Indian academies.',
+    ],
+    priceNote: 'Save ₹2,212 with Tibhar SAMSONOV STRATUS POWERWOOD',
+    faqs: [
+      {
+        question: 'Is Tibhar Stratus Powerwood really comparable to Butterfly Korbel?',
+        answer:
+          'Yes! Both share a similar classic 5-ply Limba-outer offensive wood recipe. Stratus Powerwood feels a touch stiffer and livelier on drives, while Korbel feels slightly smoother on heavy brush loops.',
+      },
+      {
+        question: 'Which blade is better for an intermediate player building a ₹7,000–₹10,000 custom bat?',
+        answer:
+          'Stratus Powerwood at ₹3,625 leaves extra budget to upgrade both rubbers (for instance pairing with Fastarc G1 or Evolution MX-P), delivering extraordinary total value.',
+      },
+      {
+        question: 'Do both blades accept standard flared rubber cuts cleanly?',
+        answer:
+          'Yes, and TableTrex glues and flush-trims any 2 rubbers onto either blade for ₹0 extra inside our Custom Bat Builder.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-glayzer-vs-rozena',
+    title: 'Butterfly Glayzer vs Rozena: Which Mid-Priced Butterfly Rubber Fits Your Game?',
+    shortTitle: 'Glayzer vs Rozena',
+    seoDescription:
+      'Compare Butterfly Glayzer (₹3,858) vs Butterfly Rozena (₹3,702). Spring Sponge X durability & higher spin arc vs forgiving High-Tension Spring Sponge control.',
+    category: 'Rubbers',
+    leftId: 'tt-but-033',
+    rightId: 'tt-but-032',
+    specsLeft: {
+      speed: 82,
+      spin: 89,
+      control: 86,
+      hardness: '38° Spring Sponge X (Higher Spin & Durability)',
+    },
+    specsRight: {
+      speed: 83,
+      spin: 84,
+      control: 88,
+      hardness: '35° Spring Sponge (Ultra-Forgiving Tolerance)',
+    },
+    verdictLeft:
+      'Best for intermediate-to-advanced loopers wanting Dignics-family Spring Sponge X grip and steeper arc for just ₹156 more.',
+    verdictRight:
+      'Best for improving club players wanting effortless speed, huge angle tolerance, and ₹156 savings.',
+    chooseLeftBullets: [
+      'You want heavier spin and longer topsheet durability from Spring Sponge X.',
+      'You brush your loops actively and want a steeper, safer net clearance.',
+      'You are stepping toward Dignics/Tenergy performance on a smart budget.',
+    ],
+    chooseRightBullets: [
+      'You want maximum forgiveness when your racket angle is slightly off.',
+      'You play an all-round mix of flat drives, blocks, and easy topspins.',
+      'You save ₹156 per sheet while enjoying genuine Butterfly Spring Sponge feel.',
+    ],
+    priceNote: 'Save ₹156 with Butterfly ROZENA (Glayzer adds Spring Sponge X)',
+    faqs: [
+      {
+        question: 'Is Butterfly Glayzer an upgrade over Rozena?',
+        answer:
+          'Yes, in terms of technology and spin ceiling. Glayzer uses Butterfly’s newer Spring Sponge X (38°) with higher spin and better topsheet longevity, while Rozena (35° Spring Sponge) remains slightly softer and more forgiving on flat hits.',
+      },
+      {
+        question: 'Which is better for backhand if I am moving up from a ready bat?',
+        answer:
+          'Rozena is remarkably forgiving on backhand blocks and drives. If you already loop backhand consistently and want heavier spin, Glayzer gives noticeably more bite.',
+      },
+      {
+        question: 'Can I pair Glayzer on forehand and Rozena on backhand?',
+        answer:
+          'Yes! That combination creates a balanced, confidence-inspiring custom bat under ₹10,000 when paired with a 5-ply wood blade.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-glayzer-09c-vs-dignics-09c',
+    title: 'Butterfly Glayzer 09C vs Dignics 09C: Accessible Hybrid vs Pro Tour Flagship',
+    shortTitle: 'Glayzer 09C vs Dignics 09C',
+    seoDescription:
+      'Compare Butterfly Glayzer 09C (₹3,858) vs Dignics 09C (₹6,880). Both tacky-hybrid Spring Sponge X rubbers—see if saving ₹3,022 with Glayzer 09C fits your level.',
+    category: 'Rubbers',
+    leftId: 'tt-but-034',
+    rightId: 'tt-but-045',
+    specsLeft: {
+      speed: 80,
+      spin: 91,
+      control: 89,
+      hardness: '42° Spring Sponge X (Forgiving Tacky-Hybrid)',
+    },
+    specsRight: {
+      speed: 87,
+      spin: 98,
+      control: 84,
+      hardness: '44° Spring Sponge X (Pro Tacky-Hybrid)',
+    },
+    verdictLeft:
+      'Best for intermediate and developing tournament players wanting tacky-hybrid spin control and massive ₹3,022 savings per sheet.',
+    verdictRight:
+      'Best for high-level competitors with fast racket head speed seeking maximum spin ceiling and heavy tour-grade power.',
+    chooseLeftBullets: [
+      'You want tacky-hybrid short-game control without needing pro-level arm speed.',
+      'You get a slightly softer 42° sponge that activates more easily on 5-ply wood.',
+      'You save ₹3,022 per sheet—over ₹6,000 saved on a two-rubber refresh.',
+    ],
+    chooseRightBullets: [
+      'You play state/national-level counter-loops and swing aggressively every rally.',
+      'You want maximum topsheet tackiness and lethal spin kick off the bounce.',
+      'You pair a stiff ALC/ZLC blade and demand zero bottoming-out at full power.',
+    ],
+    priceNote: 'Save ₹3,022 with Butterfly GLAYZER 09 C',
+    faqs: [
+      {
+        question: 'How close is Butterfly Glayzer 09C to Dignics 09C?',
+        answer:
+          'Glayzer 09C borrows the same tacky-hybrid philosophy and Spring Sponge X DNA in a slightly softer 42° hardness, giving you 85% of the spin/short-game feel at ₹3,022 lower cost and much higher forgiveness.',
+      },
+      {
+        question: 'Which sponge hardness is easier to control: 42° or 44°?',
+        answer:
+          'Glayzer 09C’s 42° sponge is noticeably easier to compress for club and academy players, especially on backhand and mid-speed forehand loops.',
+      },
+      {
+        question: 'Does TableTrex offer free VOC-free gluing if I order Glayzer 09C with a blade?',
+        answer:
+          'Yes! All custom 3-piece builds in our Custom Bat Builder include free VOC-free gluing, precision cut, edge tape, and ₹0 pan-India shipping.',
+      },
+    ],
+  },
+  {
+    slug: 'tibhar-hybrid-k3-vs-dignics-09c',
+    title: 'Tibhar Hybrid K3 vs Butterfly Dignics 09C: Hybrid Spin Battle in India',
+    shortTitle: 'Hybrid K3 vs Dignics 09C',
+    seoDescription:
+      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Dignics 09C (₹6,880). German sticky-catapult speed vs Japanese Spring Sponge X spin longevity—save ₹2,249.',
+    category: 'Rubbers',
+    leftId: 'tt-tib-245',
+    rightId: 'tt-but-045',
+    specsLeft: {
+      speed: 90,
+      spin: 95,
+      control: 83,
+      hardness: '53° ESN Sticky-Hybrid (Lively Catapult)',
+    },
+    specsRight: {
+      speed: 87,
+      spin: 98,
+      control: 84,
+      hardness: '44° Butterfly Spring Sponge X (Dense Control)',
+    },
+    verdictLeft:
+      'Best for modern attackers who want tacky spin PLUS effortless German tensor catapult and ₹2,249 savings.',
+    verdictRight:
+      'Best for purists seeking denser short-game damping, unmatched topsheet longevity, and peak spin rotation.',
+    chooseLeftBullets: [
+      'You want tacky topspin grip with faster, livelier German rebound on blocks and drives.',
+      'You prefer an easier-feeling catapult when forced away from the table.',
+      'You save ₹2,249 per sheet compared to Dignics 09C.',
+    ],
+    chooseRightBullets: [
+      'You value ultra-precise short touches that stay low over the net.',
+      'You want Butterfly Spring Sponge X topsheet durability over months of play.',
+      'You want maximum heavy spin kick on serves and forehand third-ball loops.',
+    ],
+    priceNote: 'Save ₹2,249 with Tibhar HYBRID K3 (NEW)',
+    faqs: [
+      {
+        question: 'Why does Tibhar Hybrid K3 feel faster than Dignics 09C despite a 53° ESN rating?',
+        answer:
+          'ESN hardness scales differ from Butterfly’s scale (53° ESN corresponds roughly to ~42°–43° Butterfly feel) and Hybrid K3’s sponge produces noticeably more German tensor catapult on light-to-medium strokes.',
+      },
+      {
+        question: 'Which rubber holds its topsheet tackiness and spin longer?',
+        answer:
+          'Dignics 09C is widely recognized for exceptional topsheet abrasion resistance, while Hybrid K3 rewards regular cleaning with a rubber protector sheet after sessions.',
+      },
+      {
+        question: 'Can I build a Tibhar Hybrid K3 + ALC blade combo on TableTrex?',
+        answer:
+          'Yes! Open the TableTrex Custom Bat Builder to pair Hybrid K3 or Dignics 09C with any blade for complimentary assembly and ₹0 insured shipping across India.',
+      },
+    ],
+  },
+];
+
+function getProductMap() {
+  const map = new Map();
+  for (const product of ALL_PRODUCTS) {
+    map.set(product.id, product);
+  }
+  return map;
+}
+
+/**
+ * Build a helpful /builder deep link for any two compared products.
+ */
+export function getComparisonBuilderHref(leftProduct, rightProduct) {
+  if (!leftProduct || !rightProduct) return '/builder?mode=custom';
+
+  const leftCat = leftProduct.category;
+  const rightCat = rightProduct.category;
+
+  if (leftCat === 'Blades' && rightCat === 'Rubbers') {
+    return `/builder?b=${encodeURIComponent(leftProduct.id)}&fh=${encodeURIComponent(rightProduct.id)}&mode=custom`;
+  }
+  if (rightCat === 'Blades' && leftCat === 'Rubbers') {
+    return `/builder?b=${encodeURIComponent(rightProduct.id)}&fh=${encodeURIComponent(leftProduct.id)}&mode=custom`;
+  }
+  if (leftCat === 'Rubbers' && rightCat === 'Rubbers') {
+    return `/builder?fh=${encodeURIComponent(leftProduct.id)}&bh=${encodeURIComponent(rightProduct.id)}&mode=custom`;
+  }
+  if (leftCat === 'Blades') {
+    return `/builder?b=${encodeURIComponent(leftProduct.id)}&mode=custom`;
+  }
+  if (rightCat === 'Blades') {
+    return `/builder?b=${encodeURIComponent(rightProduct.id)}&mode=custom`;
+  }
+  return '/builder?mode=custom';
+}
+
+/**
+ * Resolve a comparison matchup by slug with live products & pricing from ALL_PRODUCTS.
+ */
+export function getComparisonBySlug(slug) {
+  if (!slug) return null;
+  const matchup = COMPARISON_MATCHUPS.find((item) => item.slug === slug);
+  if (!matchup) return null;
+
+  const productMap = getProductMap();
+  const leftProduct = productMap.get(matchup.leftId) || null;
+  const rightProduct = productMap.get(matchup.rightId) || null;
+
+  if (!leftProduct || !rightProduct) return null;
+
+  const leftPrice = Number(leftProduct.numericPrice) || 0;
+  const rightPrice = Number(rightProduct.numericPrice) || 0;
+  const priceDiff = Math.abs(leftPrice - rightPrice);
+
+  let cheaperSide = 'equal';
+  let cheaperProduct = null;
+  let savingsLabel = `Both priced at ${formatINR(leftPrice)}`;
+
+  if (leftPrice < rightPrice) {
+    cheaperSide = 'left';
+    cheaperProduct = leftProduct;
+    savingsLabel = `Save ${formatINR(priceDiff)} with ${leftProduct.name}`;
+  } else if (rightPrice < leftPrice) {
+    cheaperSide = 'right';
+    cheaperProduct = rightProduct;
+    savingsLabel = `Save ${formatINR(priceDiff)} with ${rightProduct.name}`;
+  }
+
+  return {
+    ...matchup,
+    leftProduct,
+    rightProduct,
+    priceDiff,
+    cheaperSide,
+    cheaperProduct,
+    savingsLabel,
+    builderHref: getComparisonBuilderHref(leftProduct, rightProduct),
+  };
+}
+
+/**
+ * Resolve all 18 comparison matchups with live product references for the /compare index.
+ */
+export function getAllResolvedComparisons() {
+  return COMPARISON_MATCHUPS.map((m) => getComparisonBySlug(m.slug)).filter(Boolean);
+}
+
+/**
+ * Deterministic performance profile estimator for ANY product in ALL_PRODUCTS
+ * so the interactive /compare picker displays meaningful Speed / Spin / Control bars
+ * for all 291 SKUs (while curated matchups use their exact specsLeft / specsRight).
+ */
+export function estimateProductMetrics(product) {
+  if (!product) {
+    return { speed: 75, spin: 75, control: 75, structure: 'Standard Spec' };
+  }
+
+  // Check if product appears in any curated matchup first
+  for (const m of COMPARISON_MATCHUPS) {
+    if (m.leftId === product.id) {
+      return {
+        speed: m.specsLeft.speed,
+        spin: m.specsLeft.spin,
+        control: m.specsLeft.control,
+        structure: m.specsLeft.hardness,
+      };
+    }
+    if (m.rightId === product.id) {
+      return {
+        speed: m.specsRight.speed,
+        spin: m.specsRight.spin,
+        control: m.specsRight.control,
+        structure: m.specsRight.hardness,
+      };
+    }
+  }
+
+  const name = String(product.name || '').toLowerCase();
+  const specs = String(product.specs || '').toLowerCase();
+  const price = Number(product.numericPrice) || 2000;
+  const cat = product.category;
+
+  // Parse explicit Speed / Spin numbers if present in specs string
+  const speedMatch = specs.match(/speed\s*[:\-]?\s*(\d{2,3})/i);
+  const spinMatch = specs.match(/spin\s*[:\-]?\s*(\d{2,3})/i);
+  const controlMatch = specs.match(/control\s*[:\-]?\s*(\d{2,3})/i);
+
+  let speed = speedMatch ? Math.min(99, Number(speedMatch[1])) : 76;
+  let spin = spinMatch ? Math.min(99, Number(spinMatch[1])) : 78;
+  let control = controlMatch ? Math.min(99, Number(controlMatch[1])) : 82;
+
+  if (!speedMatch || !spinMatch) {
+    if (cat === 'Blades') {
+      const hasCarbon =
+        name.includes('alc') ||
+        name.includes('zlc') ||
+        name.includes('szlc') ||
+        name.includes('carbon') ||
+        name.includes('cnf') ||
+        name.includes('super') ||
+        specs.includes('carbon');
+      const isDef = name.includes('def') || name.includes('chop') || name.includes('allround');
+      speed = hasCarbon ? 90 : isDef ? 64 : Math.min(86, 70 + Math.round(price / 900));
+      spin = hasCarbon ? 88 : 87;
+      control = hasCarbon ? 82 : isDef ? 95 : 88;
+    } else if (cat === 'Rubbers') {
+      const isPips =
+        name.includes('long') ||
+        name.includes('pips') ||
+        name.includes('feint') ||
+        name.includes('fient') ||
+        name.includes('grass') ||
+        name.includes('anti');
+      const isPro = price >= 4500 || name.includes('dignics') || name.includes('tenergy') || name.includes('k3');
+      speed = isPips ? 58 : isPro ? 89 : Math.min(88, 74 + Math.round(price / 400));
+      spin = isPips ? 66 : isPro ? 95 : Math.min(92, 78 + Math.round(price / 380));
+      control = isPips ? 93 : isPro ? 83 : 85;
+    } else if (cat === 'Ready Bats') {
+      speed = Math.min(88, 58 + Math.round(price / 140));
+      spin = Math.min(88, 62 + Math.round(price / 135));
+      control = Math.max(74, 92 - Math.round(price / 300));
+    } else {
+      speed = 80;
+      spin = 80;
+      control = 90;
+    }
+  }
+
+  let structure = product.specs || product.material || product.category;
+  if (structure.length > 56) {
+    structure = `${structure.slice(0, 53).trim()}...`;
+  }
+
+  return { speed, spin, control, structure };
+}

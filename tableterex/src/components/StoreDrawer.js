@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { getWhatsAppCartUrl } from '@/utils/whatsapp';
 import { inferMrpFromSale, calcDiscountPercent } from '@/utils/pricing';
+import { sendTelemetry, trackEvent } from '@/utils/analytics';
 import {
   getCartItemKey,
   addProductToCart,
@@ -21,6 +22,10 @@ const PAYMENT_OPTIONS = [
   { value: 'Card / Netbanking', label: 'Card / Netbanking' },
   { value: 'COD', label: 'COD' },
 ];
+
+function buildOrderRef() {
+  return `TTX-${Date.now().toString(36).toUpperCase()}`;
+}
 
 export default function StoreDrawer({
   open,
@@ -233,6 +238,49 @@ export default function StoreDrawer({
     promoCode: appliedPromo,
     discountAmount,
   });
+
+  const handleWhatsAppCheckout = () => {
+    const orderRef = buildOrderRef();
+    const orderItems = cart.map((item) => ({
+      id: item.id,
+      name: item.name,
+      brand: item.brand,
+      category: item.category,
+      qty: Number(item.qty) || 1,
+      price: Number(item.numericPrice) || 0,
+      selectedOptions: item.selectedOptions || {},
+    }));
+
+    trackEvent('begin_checkout', {
+      currency: 'INR',
+      value: finalPayable,
+      items: orderItems.map((item) => ({
+        item_id: item.id,
+        item_name: item.name,
+        item_brand: item.brand,
+        item_category: item.category,
+        price: item.price,
+        quantity: item.qty,
+      })),
+    });
+
+    sendTelemetry({
+      event_type: 'whatsapp_order',
+      order_ref: orderRef,
+      customer_name: (customer.name || '').trim(),
+      customer_phone: (customer.phone || '').trim(),
+      city_pincode: (customer.cityPincode || '').trim(),
+      address: (customer.address || '').trim(),
+      payment_method: customer.paymentMethod || 'UPI',
+      free_assembly: Boolean(customer.freeAssembly),
+      assembly_note: (customer.assemblyNote || '').trim(),
+      gstin: (customer.gstin || '').trim(),
+      promo_code: appliedPromo || '',
+      discount_inr: discountAmount,
+      total_inr: finalPayable,
+      items: orderItems,
+    });
+  };
 
   const inputStyle = {
     width: '100%',
@@ -1272,9 +1320,11 @@ export default function StoreDrawer({
             </div>
 
             <a
+              id="drawer-whatsapp-checkout-btn"
               href={whatsAppUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={handleWhatsAppCheckout}
               style={{
                 width: '100%',
                 padding: '13px 18px',
