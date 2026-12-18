@@ -168,11 +168,10 @@ export default function FindYourPlay() {
       itemsToAdd.push({
         ...bladeProduct,
         qty: 1,
-        variantKey: `${bladeProduct.id}::blade::FL (Flared)`,
-        variantLabel: 'Blade · FL (Flared)',
+        variantKey: `${bladeProduct.id}::blade`,
+        variantLabel: 'Blade Core',
         selectedOptions: {
           Role: 'Blade Core',
-          Grip: 'FL (Flared)',
         },
       });
     }

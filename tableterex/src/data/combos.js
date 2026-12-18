@@ -463,11 +463,10 @@ export function buildCartItemsFromSetup({
     items.push({
       ...blade,
       qty: 1,
-      variantKey: `${blade.id}::blade::${grip}`,
-      variantLabel: `Blade · ${grip} · ${assemblyLabel}`,
+      variantKey: `${blade.id}::blade`,
+      variantLabel: `Blade · ${assemblyLabel}`,
       selectedOptions: {
         Role: 'Blade Core',
-        Grip: grip,
         Assembly: 'VOC-Free Gluing Included',
       },
     });
@@ -556,7 +555,6 @@ export function getBuilderWhatsAppUrl({
 I built a custom 3-piece racket setup on TableTrex Builder and would like to order it:
 
 🪵 *Blade:* ${blade?.name || 'Custom Blade'} (${formatINR(blade?.numericPrice)})
-   • Handle Grip: ${grip}
 🔴 *Forehand Rubber:* ${fhRubber?.name || 'Custom FH'} (${formatINR(fhRubber?.numericPrice)})
    • Color: ${fhColor}
 ⚫ *Backhand Rubber:* ${bhRubber?.name || 'Custom BH'} (${formatINR(bhRubber?.numericPrice)})

@@ -103,19 +103,8 @@ export function getRubberColorOptions(product) {
   return ['Black', 'Red'];
 }
 
-export function getBladeGripOptions(product) {
-  if (!product || product.category !== 'Blades') return [];
-  const name = (product.name || '').replace(/\s+/g, ' ').trim();
-
-  if (/\bFL\s*\/\s*ST\b/i.test(name)) {
-    return ['FL (Flared)', 'ST (Straight)'];
-  }
-
-  if (/\b(FL|ST|AN|CS|PEN|CPEN)\b/i.test(name)) {
-    return [];
-  }
-
-  return ['FL (Flared)', 'ST (Straight)', 'AN (Anatomic)'];
+export function getBladeGripOptions() {
+  return [];
 }
 
 const CARE_COLOR_KEYWORDS = new Set([

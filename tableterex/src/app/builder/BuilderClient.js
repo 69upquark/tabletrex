@@ -7,9 +7,7 @@ import { useSearchParams } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import {
-  HANDLE_GRIPS,
   PRO_COMBOS,
-  QUIZ_OPTIONS,
   getProductById,
   getSelectableBlades,
   getSelectableRubbers,
@@ -19,10 +17,7 @@ import {
   buildCartItemsFromSetup,
   getBuilderWhatsAppUrl,
 } from '@/data/combos';
-import {
-  getRubberColorOptions,
-  getBladeGripOptions,
-} from '@/utils/productOptions';
+import { getRubberColorOptions } from '@/utils/productOptions';
 import { calcDiscountPercent, formatINR, inferMrpFromSale } from '@/utils/pricing';
 import {
   addProductToCart,
@@ -53,33 +48,12 @@ const QUIZ_STYLES = [
   { id: 'defensive-pips', label: 'Defensive / Long Pips', sub: 'Chopping control, reversal & spin variation' },
 ];
 
-function normalizeGripParam(raw) {
-  if (!raw) return 'FL (Flared)';
-  const upper = raw.trim().toUpperCase();
-  if (upper.startsWith('ST')) return 'ST (Straight)';
-  if (upper.startsWith('AN')) return 'AN (Anatomic)';
-  return 'FL (Flared)';
-}
-
-function shortGripCode(gripLabel) {
-  const upper = String(gripLabel || 'FL').toUpperCase();
-  if (upper.startsWith('ST')) return 'ST';
-  if (upper.startsWith('AN')) return 'AN';
-  return 'FL';
-}
-
 function resolveOption(options, preferred, fallback) {
   if (Array.isArray(options) && options.length > 0) {
     if (preferred && options.includes(preferred)) return preferred;
     return options[0];
   }
   return preferred || fallback;
-}
-
-function getGripOptionsForBlade(blade) {
-  const explicit = getBladeGripOptions(blade);
-  if (explicit.length > 0) return explicit;
-  return HANDLE_GRIPS.map((g) => g.label);
 }
 
 function resolveInitialConfig(searchParams) {
@@ -90,7 +64,6 @@ function resolveInitialConfig(searchParams) {
   const bhParam = searchParams?.get('bh');
   const fhcParam = searchParams?.get('fhc');
   const bhcParam = searchParams?.get('bhc');
-  const gripParam = searchParams?.get('grip');
   const modeParam = searchParams?.get('mode');
 
   const presetCombo = presetId
@@ -103,7 +76,6 @@ function resolveInitialConfig(searchParams) {
       blade: presetCombo.bladeObj,
       fhRubber: presetCombo.fhObj,
       bhRubber: presetCombo.bhObj,
-      grip: gripParam ? normalizeGripParam(gripParam) : presetCombo.grip,
       fhColor: fhcParam || presetCombo.fhColor,
       bhColor: bhcParam || presetCombo.bhColor,
       activePresetName: presetCombo.name,
@@ -115,8 +87,6 @@ function resolveInitialConfig(searchParams) {
     const blade = getProductById(bParam) || defaultCombo.bladeObj;
     const fhRubber = getProductById(fhParam) || defaultCombo.fhObj;
     const bhRubber = getProductById(bhParam) || getProductById(fhParam) || defaultCombo.bhObj;
-    const gripOptions = getGripOptionsForBlade(blade);
-    const grip = resolveOption(gripOptions, normalizeGripParam(gripParam), 'FL (Flared)');
     const fhColor = resolveOption(getRubberColorOptions(fhRubber), fhcParam || 'Black', 'Black');
     const bhColor = resolveOption(getRubberColorOptions(bhRubber), bhcParam || 'Red', 'Red');
 
@@ -125,7 +95,6 @@ function resolveInitialConfig(searchParams) {
       blade,
       fhRubber,
       bhRubber,
-      grip,
       fhColor,
       bhColor,
       activePresetName: 'Shared Custom Setup',
@@ -137,7 +106,6 @@ function resolveInitialConfig(searchParams) {
     blade: defaultCombo.bladeObj,
     fhRubber: defaultCombo.fhObj,
     bhRubber: defaultCombo.bhObj,
-    grip: defaultCombo.grip,
     fhColor: defaultCombo.fhColor,
     bhColor: defaultCombo.bhColor,
     activePresetName: null,
@@ -161,18 +129,16 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
   const [mode, setMode] = useState(initialConfig.initialMode);
   const [presetBadge, setPresetBadge] = useState(initialConfig.activePresetName);
 
-  // Mode A — 4-Step Quiz state
+  // Mode A — 3-Step Quiz state
   const [quizStep, setQuizStep] = useState(1);
   const [quizBudget, setQuizBudget] = useState('5k-10k');
   const [quizLevel, setQuizLevel] = useState('intermediate');
   const [quizStyle, setQuizStyle] = useState('spin-loop');
-  const [quizGrip, setQuizGrip] = useState('FL (Flared)');
 
   // Mode B — Manual Customizer state
   const [selectedBlade, setSelectedBlade] = useState(initialConfig.blade || blades[0]);
   const [selectedFh, setSelectedFh] = useState(initialConfig.fhRubber || rubbers[0]);
   const [selectedBh, setSelectedBh] = useState(initialConfig.bhRubber || rubbers[0]);
-  const [grip, setGrip] = useState(initialConfig.grip || 'FL (Flared)');
   const [fhColor, setFhColor] = useState(initialConfig.fhColor || 'Black');
   const [bhColor, setBhColor] = useState(initialConfig.bhColor || 'Red');
 
@@ -239,9 +205,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         budgetTier: quizBudget,
         level: quizLevel,
         style: quizStyle,
-        grip: quizGrip,
       }),
-    [quizBudget, quizLevel, quizStyle, quizGrip]
+    [quizBudget, quizLevel, quizStyle]
   );
 
   const selectedAddons = useMemo(
@@ -257,7 +222,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
             blade: quizRecommendation.blade,
             fhRubber: quizRecommendation.fhRubber,
             bhRubber: quizRecommendation.bhRubber,
-            grip: quizRecommendation.grip,
             fhColor: quizRecommendation.fhColor,
             bhColor: quizRecommendation.bhColor,
             reason: quizRecommendation.reason,
@@ -267,7 +231,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
             blade: selectedBlade,
             fhRubber: selectedFh,
             bhRubber: selectedBh,
-            grip,
             fhColor,
             bhColor,
             reason: presetBadge
@@ -316,7 +279,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     selectedBlade,
     selectedFh,
     selectedBh,
-    grip,
     fhColor,
     bhColor,
     presetBadge,
@@ -326,10 +288,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
   const handleSelectBlade = (blade) => {
     setSelectedBlade(blade);
     setPresetBadge(null);
-    const validGrips = getGripOptionsForBlade(blade);
-    if (!validGrips.includes(grip)) {
-      setGrip(validGrips[0] || 'FL (Flared)');
-    }
   };
 
   const handleSelectFh = (rubber) => {
@@ -351,7 +309,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     setSelectedBlade(combo.bladeObj);
     setSelectedFh(combo.fhObj);
     setSelectedBh(combo.bhObj);
-    setGrip(combo.grip);
     setFhColor(combo.fhColor);
     setBhColor(combo.bhColor);
     setPresetBadge(combo.name);
@@ -362,7 +319,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     setSelectedBlade(quizRecommendation.blade);
     setSelectedFh(quizRecommendation.fhRubber);
     setSelectedBh(quizRecommendation.bhRubber);
-    setGrip(quizRecommendation.grip);
     setFhColor(quizRecommendation.fhColor);
     setBhColor(quizRecommendation.bhColor);
     setPresetBadge('Quiz Match');
@@ -382,7 +338,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     if (activeSetup.bhRubber?.id) params.set('bh', activeSetup.bhRubber.id);
     if (activeSetup.fhColor) params.set('fhc', activeSetup.fhColor);
     if (activeSetup.bhColor) params.set('bhc', activeSetup.bhColor);
-    if (activeSetup.grip) params.set('grip', shortGripCode(activeSetup.grip));
 
     const storedAttrib = getAttribution();
     const refVal =
@@ -424,7 +379,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
       blade: activeSetup.blade,
       fhRubber: activeSetup.fhRubber,
       bhRubber: activeSetup.bhRubber,
-      grip: activeSetup.grip,
+      grip: '',
       fhColor: activeSetup.fhColor,
       fhThickness: '',
       bhColor: activeSetup.bhColor,
@@ -459,7 +414,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     blade: activeSetup.blade,
     fhRubber: activeSetup.fhRubber,
     bhRubber: activeSetup.bhRubber,
-    grip: activeSetup.grip,
+    grip: '',
     fhColor: activeSetup.fhColor,
     fhThickness: '',
     bhColor: activeSetup.bhColor,
@@ -479,7 +434,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
     });
   };
 
-  const bladeGripChoices = getGripOptionsForBlade(selectedBlade);
   const fhColorChoices = getRubberColorOptions(selectedFh);
   const bhColorChoices = getRubberColorOptions(selectedBh);
   const sameSideColors =
@@ -501,8 +455,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                 CUSTOM RACKET BUILDER &amp; SETUP QUIZ
               </h1>
               <p className="tt-builder-subtitle">
-                Take our 4-step playing style quiz or hand-pick any ITTF-approved blade,
-                forehand rubber, backhand rubber, sheet color &amp; handle grip. Every
+                Take our 3-step playing style quiz or hand-pick any ITTF-approved blade,
+                forehand rubber, backhand rubber &amp; sheet color. Every
                 3-piece setup ships free across India with complimentary VOC-free workshop gluing.
               </p>
             </div>
@@ -579,18 +533,17 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                 <div className="tt-panel-head">
                   <div>
                     <span className="tt-panel-kicker">MODE A · GUIDED RECOMMENDER</span>
-                    <h2 className="tt-panel-title">4-STEP SETUP FINDER</h2>
+                    <h2 className="tt-panel-title">3-STEP SETUP FINDER</h2>
                   </div>
-                  <span className="tt-step-counter">STEP {quizStep} OF 4</span>
+                  <span className="tt-step-counter">STEP {quizStep} OF 3</span>
                 </div>
 
-                {/* Clickable 4-step progress bar */}
+                {/* Clickable 3-step progress bar */}
                 <div className="tt-quiz-steps" role="navigation" aria-label="Quiz Steps">
                   {[
                     { num: 1, title: '01 · Budget' },
                     { num: 2, title: '02 · Level' },
                     { num: 3, title: '03 · Playstyle' },
-                    { num: 4, title: '04 · Grip & Sponge' },
                   ].map((s) => (
                     <button
                       key={s.num}
@@ -660,40 +613,13 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                         <button
                           key={opt.id}
                           type="button"
-                          onClick={() => {
-                            setQuizStyle(opt.id);
-                            setQuizStep(4);
-                          }}
+                          onClick={() => setQuizStyle(opt.id)}
                           className={`tt-quiz-card${quizStyle === opt.id ? ' active' : ''}`}
                         >
                           <span className="tt-quiz-card-title">{opt.label}</span>
                           <span className="tt-quiz-card-sub">{opt.sub}</span>
                         </button>
                       ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Step 4: Grip */}
-                {quizStep === 4 && (
-                  <div className="tt-quiz-stage">
-                    <h3 className="tt-quiz-question">4. Choose your handle grip</h3>
-
-                    <div className="tt-quiz-subblock">
-                      <span className="tt-subblock-label">HANDLE GRIP SHAPE</span>
-                      <div className="tt-quiz-options tt-quiz-options--3">
-                        {QUIZ_OPTIONS.grips.map((g) => (
-                          <button
-                            key={g.id}
-                            type="button"
-                            onClick={() => setQuizGrip(g.label)}
-                            className={`tt-quiz-card${quizGrip === g.label ? ' active' : ''}`}
-                          >
-                            <span className="tt-quiz-card-title">{g.id}</span>
-                            <span className="tt-quiz-card-sub">{g.short} Handle</span>
-                          </button>
-                        ))}
-                      </div>
                     </div>
                   </div>
                 )}
@@ -709,11 +635,11 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                     >
                       ← PREVIOUS STEP
                     </button>
-                    {quizStep < 4 ? (
+                    {quizStep < 3 ? (
                       <button
                         type="button"
                         className="tt-btn-outline"
-                        onClick={() => setQuizStep((s) => Math.min(4, s + 1))}
+                        onClick={() => setQuizStep((s) => Math.min(3, s + 1))}
                       >
                         NEXT STEP →
                       </button>
@@ -811,25 +737,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                         </button>
                       );
                     })}
-                  </div>
-
-                  {/* Handle Grip Selector */}
-                  <div className="tt-variant-bar">
-                    <div className="tt-variant-group">
-                      <span className="tt-variant-label">HANDLE GRIP:</span>
-                      <div className="tt-variant-pills">
-                        {bladeGripChoices.map((g) => (
-                          <button
-                            key={g}
-                            type="button"
-                            onClick={() => setGrip(g)}
-                            className={`tt-variant-pill${grip === g ? ' active' : ''}`}
-                          >
-                            {g}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
                   </div>
                 </div>
 
@@ -1077,7 +984,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                     className="tt-sum-thumb"
                   />
                   <div className="tt-sum-info">
-                    <span className="tt-sum-role">BLADE · {activeSetup.grip}</span>
+                    <span className="tt-sum-role">BLADE · {activeSetup.blade?.brand}</span>
                     <Link
                       href={`/products/${activeSetup.blade?.id}`}
                       className="tt-sum-name"

@@ -13,10 +13,7 @@ import {
   usePersistentWishlist,
 } from '@/utils/storeStorage';
 import { getWhatsAppProductUrl } from '@/utils/whatsapp';
-import {
-  getRubberColorOptions,
-  getBladeGripOptions,
-} from '@/utils/productOptions';
+import { getRubberColorOptions } from '@/utils/productOptions';
 import './product-detail.css';
 
 /* ─── Helpers ─── */
@@ -153,10 +150,8 @@ export default function ProductDetailClient({ productId }) {
 
   // Configuration options
   const colorOptions = useMemo(() => getRubberColorOptions(product), [product]);
-  const gripOptions = useMemo(() => getBladeGripOptions(product), [product]);
 
   const [selectedColor, setSelectedColor] = useState(colorOptions[0] || '');
-  const [selectedGrip, setSelectedGrip] = useState(gripOptions[0] || '');
 
   // Quantity, Cart & Wishlist State
   const [qty, setQty] = useState(1);
@@ -233,9 +228,8 @@ export default function ProductDetailClient({ productId }) {
   const currentSelectedOptions = useMemo(() => {
     const opts = {};
     if (selectedColor) opts.color = selectedColor;
-    if (selectedGrip) opts.grip = selectedGrip;
     return opts;
-  }, [selectedColor, selectedGrip]);
+  }, [selectedColor]);
 
   const openBagDrawer = useCallback((tab = 'bag') => {
     setDrawerTab(tab);
@@ -333,9 +327,8 @@ export default function ProductDetailClient({ productId }) {
     if (!product) return '#';
     const displayOptions = {};
     if (selectedColor) displayOptions['Rubber Color'] = selectedColor;
-    if (selectedGrip) displayOptions['Handle Grip'] = selectedGrip;
     return getWhatsAppProductUrl(product, displayOptions, qty);
-  }, [product, selectedColor, selectedGrip, qty]);
+  }, [product, selectedColor, qty]);
 
   const handleOpenReviews = () => {
     setActiveTab('reviews');
@@ -568,28 +561,6 @@ export default function ProductDetailClient({ productId }) {
             </p>
 
             {/* ── Option Selectors ── */}
-
-            {/* Handle Grip for Blades */}
-            {gripOptions.length > 0 && (
-              <div className="pd-option-block">
-                <div className="pd-option-label">
-                  <span>Handle Grip</span>
-                  <span className="pd-option-chosen">{selectedGrip}</span>
-                </div>
-                <div className="pd-pills-row">
-                  {gripOptions.map((g) => (
-                    <button
-                      key={g}
-                      type="button"
-                      className={`pd-pill-btn${selectedGrip === g ? ' active' : ''}`}
-                      onClick={() => setSelectedGrip(g)}
-                    >
-                      {g}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
 
             {/* Color for Rubbers */}
             {colorOptions.length > 0 && (
@@ -1074,7 +1045,7 @@ export default function ProductDetailClient({ productId }) {
                   <div className="pd-bundle-slot">1. Your Blade</div>
                   <span className="pd-bundle-item-name">{product.name}</span>
                   <div className="pd-bundle-item-meta">
-                    <span>{selectedGrip ? `${selectedGrip} Grip` : product.brand}</span>
+                    <span>{product.brand}</span>
                     <strong>{product.price}</strong>
                   </div>
                 </div>
@@ -1143,12 +1114,11 @@ export default function ProductDetailClient({ productId }) {
 
             {rubberOppositeSetup.matchingBlade && (
               <div className="pd-bundle-footer">
-                <span>1 blade + {selectedColor} and {rubberOppositeSetup.altColor} sheets ? ?{(numericPrice * 2 + rubberOppositeSetup.matchingBlade.numericPrice).toLocaleString("en-IN")}</span>
+                <span>1 blade + {selectedColor} and {rubberOppositeSetup.altColor} sheets — ₹{(numericPrice * 2 + rubberOppositeSetup.matchingBlade.numericPrice).toLocaleString('en-IN')}</span>
                 <button type="button" className="pd-bundle-cta-btn" onClick={() => {
                   const blade = rubberOppositeSetup.matchingBlade;
-                  const grip = getBladeGripOptions(blade)[0];
                   addBundle([
-                    { product: blade, options: grip ? { grip } : {} },
+                    { product: blade, options: {} },
                     { product, options: currentSelectedOptions },
                     { product, options: { ...currentSelectedOptions, color: rubberOppositeSetup.altColor } },
                   ]);
