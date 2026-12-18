@@ -1,0 +1,51 @@
+name: Daily IndexNow & Edge Warm Bot
+
+on:
+  schedule:
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+jobs:
+  indexnow-and-warm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Warm key feeds and sitemap
+        run: |
+          curl -fsSI https://tabletrex.in/sitemap.xml > /dev/null
+          curl -fsSI https://tabletrex.in/merchant-feed.xml > /dev/null
+          curl -fsSI https://tabletrex.in/llms-full.txt > /dev/null
+
+      - name: Ping IndexNow with priority URLs
+        run: |
+          curl -fsS -X POST https://api.indexnow.org/indexnow \
+            -H "Content-Type: application/json" \
+            -d '{
+              "host": "tabletrex.in",
+              "key": "8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e",
+              "keyLocation": "https://tabletrex.in/8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e.txt",
+              "urlList": [
+                "https://tabletrex.in/",
+                "https://tabletrex.in/products",
+                "https://tabletrex.in/builder",
+                "https://tabletrex.in/compare",
+                "https://tabletrex.in/price-list",
+                "https://tabletrex.in/tools",
+                "https://tabletrex.in/deals",
+                "https://tabletrex.in/academy",
+                "https://tabletrex.in/authenticity",
+                "https://tabletrex.in/blog",
+                "https://tabletrex.in/collections/table-tennis-rackets-best-price-india",
+                "https://tabletrex.in/collections/table-tennis-rubbers-india",
+                "https://tabletrex.in/collections/table-tennis-blades-india",
+                "https://tabletrex.in/collections/butterfly-tenergy-rubbers-india",
+                "https://tabletrex.in/collections/butterfly-viscaria-timo-boll-blades-india",
+                "https://tabletrex.in/collections/long-pips-short-pips-anti-spin-rubbers-india",
+                "https://tabletrex.in/compare/tenergy-05-vs-dignics-09c",
+                "https://tabletrex.in/compare/timo-boll-alc-vs-viscaria",
+                "https://tabletrex.in/india/pune",
+                "https://tabletrex.in/india/mumbai",
+                "https://tabletrex.in/india/bangalore",
+                "https://tabletrex.in/india/delhi",
+                "https://tabletrex.in/sitemap.xml"
+              ]
+            }'
