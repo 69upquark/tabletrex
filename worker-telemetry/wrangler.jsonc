@@ -29,7 +29,10 @@
       "pattern": "www.tabletrex.in/api/*",
       "zone_id": "2ed0a7881a59b261565946ace705bf8b"
     }
-  ]
+  ],
+  "triggers": {
+    "crons": ["0 4 * * *"]
+  }
   // Secrets (never stored here):
   // - wrangler secret put DASHBOARD_KEY
   // - wrangler secret put NOTIFY_WEBHOOK_URL (optional)

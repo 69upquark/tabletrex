@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from 'react';
 import Link from 'next/link';
+import MarketingKitTab from './MarketingKitTab';
 
 const DASHBOARD_KEY_STORAGE = 'tabletrex_stats_key_v1';
 const KEY_SYNC_EVENT = 'tabletrex-stats-key-sync';
@@ -44,11 +45,15 @@ function formatInr(amount) {
   return `₹${num.toLocaleString('en-IN')}`;
 }
 
-function formatDateTimeIst(isoString) {
-  if (!isoString) return '—';
+function formatDateTimeIst(isoOrEpoch) {
+  if (isoOrEpoch === null || isoOrEpoch === undefined || isoOrEpoch === '') return '—';
   try {
-    const dt = new Date(isoString);
-    if (Number.isNaN(dt.getTime())) return String(isoString);
+    const normalized =
+      typeof isoOrEpoch === 'string' && /^\d+$/.test(isoOrEpoch.trim())
+        ? Number(isoOrEpoch.trim())
+        : isoOrEpoch;
+    const dt = new Date(normalized);
+    if (Number.isNaN(dt.getTime())) return String(isoOrEpoch);
     return dt.toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',
       day: '2-digit',
@@ -57,7 +62,7 @@ function formatDateTimeIst(isoString) {
       minute: '2-digit',
     });
   } catch {
-    return String(isoString);
+    return String(isoOrEpoch);
   }
 }
 
@@ -110,7 +115,7 @@ function DailyVisitsOrdersChart({ daily = [] }) {
 
   const maxVisits = Math.max(
     1,
-    ...daily.map((d) => Number(d.unique_visits ?? d.visits ?? d.page_views ?? 0))
+    ...daily.map((d) => Number(d.visits ?? d.unique_visits ?? d.pageViews ?? d.page_views ?? 0))
   );
   const maxOrders = Math.max(
     1,
@@ -120,6 +125,7 @@ function DailyVisitsOrdersChart({ daily = [] }) {
   const slotW = chartW / daily.length;
   const barW = Math.min(18, Math.max(5, slotW * 0.34));
   const activeDay = hoveredIdx !== null ? daily[hoveredIdx] : daily[daily.length - 1];
+  const activeDate = activeDay ? activeDay.day_ist || activeDay.date || '' : '';
 
   return (
     <div>
@@ -155,7 +161,7 @@ function DailyVisitsOrdersChart({ daily = [] }) {
               fontWeight: 700,
             }}
           >
-            {activeDay.date}: {Number(activeDay.unique_visits ?? activeDay.visits ?? 0)} visits ·{' '}
+            {activeDate}: {Number(activeDay.visits ?? activeDay.unique_visits ?? 0)} visits ·{' '}
             {Number(activeDay.orders ?? activeDay.whatsapp_orders ?? 0)} orders
           </div>
         )}
@@ -196,18 +202,19 @@ function DailyVisitsOrdersChart({ daily = [] }) {
           })}
 
           {daily.map((d, idx) => {
-            const visits = Number(d.unique_visits ?? d.visits ?? d.page_views ?? 0);
+            const dayLabel = d.day_ist || d.date || '';
+            const visits = Number(d.visits ?? d.unique_visits ?? d.pageViews ?? d.page_views ?? 0);
             const orders = Number(d.orders ?? d.whatsapp_orders ?? 0);
             const visitH = Math.max(visits > 0 ? 4 : 0, (visits / maxVisits) * chartH);
             const orderH = Math.max(orders > 0 ? 4 : 0, (orders / maxOrders) * chartH);
             const centerX = padLeft + idx * slotW + slotW / 2;
             const showLabel =
               daily.length <= 10 || idx === 0 || idx === daily.length - 1 || idx % 5 === 0;
-            const shortDate = String(d.date || '').slice(5);
+            const shortDate = String(dayLabel).slice(5);
 
             return (
               <g
-                key={d.date || idx}
+                key={dayLabel || idx}
                 onMouseEnter={() => setHoveredIdx(idx)}
                 onMouseLeave={() => setHoveredIdx(null)}
                 style={{ cursor: 'pointer' }}
@@ -220,7 +227,7 @@ function DailyVisitsOrdersChart({ daily = [] }) {
                   rx="3"
                   fill={hoveredIdx === idx ? '#2E2D2A' : '#111110'}
                 >
-                  <title>{`${d.date}: ${visits} unique visits`}</title>
+                  <title>{`${dayLabel}: ${visits} unique visits`}</title>
                 </rect>
 
                 <rect
@@ -231,7 +238,7 @@ function DailyVisitsOrdersChart({ daily = [] }) {
                   rx="3"
                   fill={hoveredIdx === idx ? '#E06830' : '#C9561E'}
                 >
-                  <title>{`${d.date}: ${orders} WhatsApp orders`}</title>
+                  <title>{`${dayLabel}: ${orders} WhatsApp orders`}</title>
                 </rect>
 
                 {showLabel && (
@@ -258,7 +265,8 @@ function DailyVisitsOrdersChart({ daily = [] }) {
 const STATUS_BADGE_MAP = {
   initiated: { bg: 'rgba(201, 86, 30, 0.14)', color: '#B8471F', label: 'Initiated' },
   pending: { bg: 'rgba(201, 86, 30, 0.14)', color: '#B8471F', label: 'Pending' },
-  paid: { bg: 'rgba(27, 138, 75, 0.14)', color: '#1B8A4B', label: 'Paid' },
+  confirmed: { bg: 'rgba(27, 138, 75, 0.14)', color: '#1B8A4B', label: 'Confirmed' },
+  paid: { bg: 'rgba(27, 138, 75, 0.14)', color: '#1B8A4B', label: 'Confirmed' },
   shipped: { bg: 'rgba(17, 17, 16, 0.12)', color: '#111110', label: 'Shipped' },
   cancelled: { bg: 'rgba(180, 35, 24, 0.12)', color: '#B42318', label: 'Cancelled' },
 };
@@ -268,6 +276,7 @@ export default function StatsDashboardClient() {
 
   const [keyInput, setKeyInput] = useState('');
   const [days, setDays] = useState(7);
+  const [activeTab, setActiveTab] = useState('telemetry');
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -400,14 +409,31 @@ export default function StatsDashboardClient() {
     }
   };
 
-  const summary = useMemo(() => {
-    const raw = data?.summary || data || {};
-    const orders = Array.isArray(data?.orders) ? data.orders : [];
-    const leads = Array.isArray(data?.leads) ? data.leads : [];
+  const orders = useMemo(
+    () =>
+      Array.isArray(data?.recentOrders)
+        ? data.recentOrders
+        : Array.isArray(data?.orders)
+          ? data.orders
+          : [],
+    [data]
+  );
+  const leads = useMemo(
+    () =>
+      Array.isArray(data?.recentLeads)
+        ? data.recentLeads
+        : Array.isArray(data?.leads)
+          ? data.leads
+          : [],
+    [data]
+  );
 
-    const uniqueVisits = Number(raw.unique_visits ?? raw.uniqueVisits ?? raw.sessions ?? 0);
-    const pageViews = Number(raw.page_views ?? raw.pageViews ?? raw.views ?? 0);
-    const addToCarts = Number(raw.add_to_cart ?? raw.addToCart ?? 0);
+  const summary = useMemo(() => {
+    const raw = data?.range || data?.summary || data || {};
+
+    const uniqueVisits = Number(raw.visits ?? raw.unique_visits ?? raw.uniqueVisits ?? 0);
+    const pageViews = Number(raw.pageViews ?? raw.page_views ?? 0);
+    const addToCarts = Number(raw.addToCarts ?? raw.add_to_cart ?? 0);
     const rawRate = raw.add_to_cart_rate ?? raw.addToBagRate;
     const addToBagRate =
       rawRate !== undefined && rawRate !== null
@@ -417,15 +443,18 @@ export default function StatsDashboardClient() {
           : 0;
 
     const whatsappOrders = Number(
-      raw.whatsapp_orders ?? raw.orders_count ?? raw.ordersCount ?? orders.length
+      raw.whatsappOrders ?? raw.whatsapp_orders ?? orders.length
     );
-    const computedPaidRev = orders
-      .filter((o) => o.status === 'paid' || o.status === 'shipped')
+    const computedConfirmedRev = orders
+      .filter((o) => {
+        const st = String(o.status || '').toLowerCase();
+        return st === 'confirmed' || st === 'shipped';
+      })
       .reduce((sum, o) => sum + (Number(o.total_inr) || 0), 0);
     const confirmedRevenue = Number(
-      raw.confirmed_revenue_inr ?? raw.confirmedRevenue ?? computedPaidRev
+      raw.confirmedRevenue ?? raw.confirmed_revenue_inr ?? computedConfirmedRev
     );
-    const leadsCount = Number(raw.leads_count ?? raw.leadsCount ?? leads.length);
+    const leadsCount = Number(raw.leadsCount ?? raw.leads_count ?? leads.length);
 
     return {
       uniqueVisits,
@@ -435,10 +464,10 @@ export default function StatsDashboardClient() {
       confirmedRevenue,
       leadsCount,
     };
-  }, [data]);
+  }, [data, orders, leads]);
 
   const dailySeries = useMemo(
-    () => (Array.isArray(data?.daily) ? data.daily : Array.isArray(data?.dailySeries) ? data.dailySeries : []),
+    () => (Array.isArray(data?.dailySeries) ? data.dailySeries : Array.isArray(data?.daily) ? data.daily : []),
     [data]
   );
   const sources = useMemo(() => (Array.isArray(data?.sources) ? data.sources : []), [data]);
@@ -455,8 +484,6 @@ export default function StatsDashboardClient() {
           : [],
     [data]
   );
-  const orders = useMemo(() => (Array.isArray(data?.orders) ? data.orders : []), [data]);
-  const leads = useMemo(() => (Array.isArray(data?.leads) ? data.leads : []), [data]);
 
   const maxSourceCount = Math.max(
     1,
@@ -594,91 +621,140 @@ export default function StatsDashboardClient() {
             borderRadius: '16px',
             padding: '18px 22px',
             display: 'flex',
-            flexWrap: 'wrap',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '14px',
+            flexDirection: 'column',
+            gap: '16px',
           }}
         >
-          <div>
-            <div
-              style={{
-                fontSize: '0.68rem',
-                fontWeight: 800,
-                letterSpacing: '0.14em',
-                textTransform: 'uppercase',
-                color: '#C9561E',
-              }}
-            >
-              TABLETREX.IN · LIVE STORE TELEMETRY
+          <div
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '14px',
+            }}
+          >
+            <div>
+              <div
+                style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 800,
+                  letterSpacing: '0.14em',
+                  textTransform: 'uppercase',
+                  color: '#C9561E',
+                }}
+              >
+                TABLETREX.IN · LIVE STORE TELEMETRY
+              </div>
+              <h1 style={{ margin: '2px 0 0', fontSize: '1.45rem', fontWeight: 800 }}>
+                Owner Visits, Orders &amp; Marketing Console
+              </h1>
             </div>
-            <h1 style={{ margin: '2px 0 0', fontSize: '1.45rem', fontWeight: 800 }}>
-              Owner Visits, Orders &amp; Leads Console
-            </h1>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+              {[
+                { label: 'Today', value: 1 },
+                { label: '7 Days', value: 7 },
+                { label: '30 Days', value: 30 },
+              ].map((opt) => {
+                const active = days === opt.value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setDays(opt.value)}
+                    style={{
+                      padding: '8px 13px',
+                      borderRadius: '999px',
+                      border: active ? '1px solid #C9561E' : '1px solid rgba(255,255,255,0.2)',
+                      background: active ? '#C9561E' : 'transparent',
+                      color: '#FFFFFF',
+                      fontSize: '0.75rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                );
+              })}
+
+              <button
+                type="button"
+                onClick={() => fetchStats(storedKey, days)}
+                disabled={isRefreshing}
+                style={{
+                  padding: '8px 14px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255,255,255,0.25)',
+                  background: 'rgba(255,255,255,0.08)',
+                  color: '#FFFFFF',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                {isRefreshing ? 'Refreshing…' : '↻ Refresh'}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleLock}
+                style={{
+                  padding: '8px 12px',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(255,255,255,0.2)',
+                  background: 'transparent',
+                  color: 'rgba(245,240,232,0.75)',
+                  fontSize: '0.75rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                Lock
+              </button>
+            </div>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px' }}>
+          <div
+            role="tablist"
+            aria-label="Stats Dashboard Sections"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              gap: '8px',
+              paddingTop: '12px',
+              borderTop: '1px solid rgba(255,255,255,0.12)',
+            }}
+          >
             {[
-              { label: 'Today', value: 1 },
-              { label: '7 Days', value: 7 },
-              { label: '30 Days', value: 30 },
-            ].map((opt) => {
-              const active = days === opt.value;
+              { id: 'telemetry', label: 'Live Telemetry & Orders' },
+              { id: 'marketing', label: '5 Free Marketing Bots & Posters' },
+            ].map((tab) => {
+              const isSelected = activeTab === tab.id;
               return (
                 <button
-                  key={opt.value}
+                  key={tab.id}
                   type="button"
-                  onClick={() => setDays(opt.value)}
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveTab(tab.id)}
                   style={{
-                    padding: '8px 13px',
-                    borderRadius: '999px',
-                    border: active ? '1px solid #C9561E' : '1px solid rgba(255,255,255,0.2)',
-                    background: active ? '#C9561E' : 'transparent',
+                    padding: '9px 16px',
+                    borderRadius: '10px',
+                    border: isSelected ? '1px solid #C9561E' : '1px solid rgba(255,255,255,0.16)',
+                    background: isSelected ? '#C9561E' : 'rgba(255,255,255,0.06)',
                     color: '#FFFFFF',
-                    fontSize: '0.75rem',
-                    fontWeight: 700,
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.02em',
                     cursor: 'pointer',
                   }}
                 >
-                  {opt.label}
+                  {tab.label}
                 </button>
               );
             })}
-
-            <button
-              type="button"
-              onClick={() => fetchStats(storedKey, days)}
-              disabled={isRefreshing}
-              style={{
-                padding: '8px 14px',
-                borderRadius: '999px',
-                border: '1px solid rgba(255,255,255,0.25)',
-                background: 'rgba(255,255,255,0.08)',
-                color: '#FFFFFF',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
-            >
-              {isRefreshing ? 'Refreshing…' : '↻ Refresh'}
-            </button>
-
-            <button
-              type="button"
-              onClick={handleLock}
-              style={{
-                padding: '8px 12px',
-                borderRadius: '999px',
-                border: '1px solid rgba(255,255,255,0.2)',
-                background: 'transparent',
-                color: 'rgba(245,240,232,0.75)',
-                fontSize: '0.75rem',
-                fontWeight: 700,
-                cursor: 'pointer',
-              }}
-            >
-              Lock
-            </button>
           </div>
         </header>
 
@@ -698,6 +774,15 @@ export default function StatsDashboardClient() {
             {error}
           </div>
         )}
+
+        {activeTab === 'marketing' ? (
+          <MarketingKitTab
+            storedKey={storedKey}
+            statsData={data}
+            onRefresh={() => fetchStats(storedKey, days)}
+          />
+        ) : (
+          <>
 
         {/* KPI Cards */}
         <section
@@ -877,7 +962,7 @@ export default function StatsDashboardClient() {
                       {prod.product_name || prod.name || prod.product_id || 'Product'}
                     </span>
                     <span style={{ fontWeight: 800, color: '#111110', flexShrink: 0 }}>
-                      {Number(prod.views ?? 0)} views · {Number(prod.add_to_cart ?? prod.adds ?? 0)} adds
+                      {Number(prod.views ?? 0)} views · {Number(prod.carts ?? prod.add_to_cart ?? prod.adds ?? 0)} adds
                     </span>
                   </div>
                 ))}
@@ -912,9 +997,11 @@ export default function StatsDashboardClient() {
                 <tbody>
                   {orders.map((order, idx) => {
                     const rowId = order.id || order.order_ref || idx;
-                    const items = parseOrderItems(order.items);
+                    const items = parseOrderItems(order.items ?? order.items_json);
                     const statusKey = String(order.status || 'initiated').toLowerCase();
                     const badge = STATUS_BADGE_MAP[statusKey] || STATUS_BADGE_MAP.initiated;
+                    const isConfirmedOrShipped =
+                      statusKey === 'confirmed' || statusKey === 'paid' || statusKey === 'shipped';
                     const waPhone = normalizePhoneForWa(order.customer_phone);
                     const waText = encodeURIComponent(
                       `Hi ${order.customer_name || 'there'}! Regarding your TableTrex order ${order.order_ref || ''} (${formatInr(order.total_inr)}): `
@@ -925,7 +1012,7 @@ export default function StatsDashboardClient() {
                         <td style={{ padding: '12px 8px', whiteSpace: 'nowrap' }}>
                           <div style={{ fontWeight: 800 }}>{order.order_ref || `#${rowId}`}</div>
                           <div style={{ fontSize: '0.72rem', color: '#6B6558' }}>
-                            {formatDateTimeIst(order.created_at)}
+                            {formatDateTimeIst(order.created_at ?? order.ts)}
                           </div>
                         </td>
                         <td style={{ padding: '12px 8px' }}>
@@ -987,23 +1074,22 @@ export default function StatsDashboardClient() {
                             <button
                               type="button"
                               disabled={
-                                statusKey === 'paid' ||
-                                statusKey === 'shipped' ||
-                                updatingOrderKey === `${order.id || order.order_ref}:paid`
+                                isConfirmedOrShipped ||
+                                updatingOrderKey === `${order.id || order.order_ref}:confirmed`
                               }
-                              onClick={() => handleOrderStatus(order, 'paid')}
+                              onClick={() => handleOrderStatus(order, 'confirmed')}
                               style={{
                                 padding: '6px 10px',
                                 borderRadius: '8px',
                                 border: 'none',
-                                background: statusKey === 'paid' || statusKey === 'shipped' ? '#E4DFD3' : '#1B8A4B',
-                                color: statusKey === 'paid' || statusKey === 'shipped' ? '#6B6558' : '#FFFFFF',
+                                background: isConfirmedOrShipped ? '#E4DFD3' : '#1B8A4B',
+                                color: isConfirmedOrShipped ? '#6B6558' : '#FFFFFF',
                                 fontSize: '0.7rem',
                                 fontWeight: 700,
-                                cursor: statusKey === 'paid' || statusKey === 'shipped' ? 'default' : 'pointer',
+                                cursor: isConfirmedOrShipped ? 'default' : 'pointer',
                               }}
                             >
-                              Confirm Paid
+                              Confirm Order
                             </button>
 
                             <button
@@ -1088,7 +1174,7 @@ export default function StatsDashboardClient() {
                     return (
                       <tr key={lead.id || idx} style={{ borderBottom: '1px solid rgba(17,17,16,0.08)', verticalAlign: 'top' }}>
                         <td style={{ padding: '11px 8px', whiteSpace: 'nowrap', color: '#6B6558' }}>
-                          {formatDateTimeIst(lead.created_at)}
+                          {formatDateTimeIst(lead.created_at ?? lead.ts)}
                         </td>
                         <td style={{ padding: '11px 8px', whiteSpace: 'nowrap' }}>
                           <span
@@ -1121,7 +1207,7 @@ export default function StatsDashboardClient() {
                           )}
                         </td>
                         <td style={{ padding: '11px 8px', whiteSpace: 'nowrap', fontSize: '0.75rem' }}>
-                          {lead.source_label || 'Direct'}
+                          {lead.source_label || lead.source || 'Direct'}
                         </td>
                         <td style={{ padding: '11px 8px', whiteSpace: 'nowrap' }}>
                           {waPhone ? (
@@ -1153,6 +1239,8 @@ export default function StatsDashboardClient() {
             </div>
           )}
         </section>
+          </>
+        )}
       </div>
     </main>
   );

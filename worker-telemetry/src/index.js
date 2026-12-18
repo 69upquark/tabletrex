@@ -11,8 +11,54 @@ const ALLOWED_EXACT_ORIGINS = new Set([
   'https://tabletrex.pages.dev',
 ]);
 
-const LEAD_EVENT_TYPES = new Set(['lead_submit', 'newsletter', 'academy_bulk']);
+const LEAD_EVENT_TYPES = new Set(['lead_submit', 'newsletter', 'academy_bulk', 'exit_rescue']);
+const ALLOWED_EXPLICIT_EVENTS = new Set(['bot_recommend']);
 const ALLOWED_ORDER_STATUSES = new Set(['initiated', 'confirmed', 'shipped', 'cancelled']);
+
+const INDEXNOW_KEY = '8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e';
+const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+const INDEXNOW_PRIORITY_URLS = [
+  'https://tabletrex.in/',
+  'https://tabletrex.in/deals',
+  'https://tabletrex.in/price-list',
+  'https://tabletrex.in/builder',
+  'https://tabletrex.in/compare',
+  'https://tabletrex.in/tools',
+  'https://tabletrex.in/authenticity',
+  'https://tabletrex.in/academy',
+  'https://tabletrex.in/products',
+  'https://tabletrex.in/blog',
+  'https://tabletrex.in/collections/table-tennis-rackets-best-price-india',
+  'https://tabletrex.in/collections/table-tennis-rubbers-india',
+  'https://tabletrex.in/collections/table-tennis-blades-india',
+  'https://tabletrex.in/collections/table-tennis-balls-3-star-india',
+  'https://tabletrex.in/collections/butterfly-table-tennis-india',
+  'https://tabletrex.in/collections/donic-table-tennis-india',
+  'https://tabletrex.in/collections/nittaku-table-tennis-india',
+  'https://tabletrex.in/collections/tibhar-table-tennis-india',
+  'https://tabletrex.in/collections/table-tennis-rackets-under-2000-india',
+  'https://tabletrex.in/collections/table-tennis-rackets-under-1000-india',
+  'https://tabletrex.in/compare/tenergy-05-vs-dignics-09c',
+  'https://tabletrex.in/compare/timo-boll-alc-vs-viscaria',
+  'https://tabletrex.in/compare/fastarc-g1-vs-tenergy-05',
+  'https://tabletrex.in/compare/evolution-mxp-vs-tenergy-05',
+  'https://tabletrex.in/compare/dignics-09c-vs-evolution-mxp',
+  'https://tabletrex.in/compare/viscaria-vs-harimoto-innerforce-alc',
+  'https://tabletrex.in/compare/donic-bluestorm-z1-vs-tibhar-evolution-mxp',
+  'https://tabletrex.in/compare/petr-korbel-vs-donic-waldner-allplay',
+  'https://tabletrex.in/india/pune',
+  'https://tabletrex.in/india/mumbai',
+  'https://tabletrex.in/india/bangalore',
+  'https://tabletrex.in/india/delhi',
+  'https://tabletrex.in/sitemap.xml',
+  'https://tabletrex.in/rss.xml',
+  'https://tabletrex.in/llms-full.txt',
+];
+const EDGE_WARM_URLS = [
+  'https://tabletrex.in/sitemap.xml',
+  'https://tabletrex.in/merchant-feed.xml',
+  'https://tabletrex.in/llms-full.txt',
+];
 
 const TEXT_ENCODER = new TextEncoder();
 
@@ -187,6 +233,60 @@ function isPlainObject(value) {
 }
 
 /**
+ * Format a concise human-readable notification message for Slack/Discord/webhook consumers.
+ */
+function formatNotifyText(notifySummary) {
+  if (notifySummary.type === 'whatsapp_order') {
+    const orderRef = notifySummary.order_ref || 'NEW';
+    const customer = notifySummary.customer_name || 'Guest';
+    const city = notifySummary.city_pincode || 'India';
+    const total = Number(notifySummary.total_inr || 0).toLocaleString('en-IN');
+    return `TableTrex Order ${orderRef}: ₹${total} · ${customer} (${city}) [${notifySummary.source}]`;
+  }
+  const leadLabel = notifySummary.type || 'lead';
+  const name = notifySummary.name || 'Visitor';
+  const city = notifySummary.city_pincode || 'India';
+  const note = notifySummary.looking_for ? ` · ${notifySummary.looking_for}` : '';
+  return `TableTrex Lead (${leadLabel}): ${name} (${city})${note} [${notifySummary.source}]`;
+}
+
+/**
+ * Send Slack/Discord-compatible webhook notification when NOTIFY_WEBHOOK_URL is configured.
+ * Invoked inside ctx.waitUntil(...) via persistTelemetryAndNotify.
+ */
+async function notifyWebhookIfConfigured(env, notifySummary, nowMs) {
+  if (!notifySummary || typeof env?.NOTIFY_WEBHOOK_URL !== 'string' || !env.NOTIFY_WEBHOOK_URL.startsWith('https://')) {
+    return;
+  }
+
+  const messageText = formatNotifyText(notifySummary);
+
+  try {
+    await fetch(env.NOTIFY_WEBHOOK_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        text: messageText,
+        content: messageText,
+        service: 'tabletrex',
+        ts: nowMs,
+        ...notifySummary,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+  } catch (webhookError) {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        route: '/api/track',
+        message: 'Notify webhook failed',
+        error: webhookError instanceof Error ? webhookError.message : String(webhookError),
+      })
+    );
+  }
+}
+
+/**
  * Persist telemetry event (and order/lead row when applicable) in D1,
  * plus optional notification webhook when NOTIFY_WEBHOOK_URL is configured.
  */
@@ -332,29 +432,7 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
 
     await db.batch(statements);
 
-    if (notifySummary && typeof env.NOTIFY_WEBHOOK_URL === 'string' && env.NOTIFY_WEBHOOK_URL.startsWith('https://')) {
-      try {
-        await fetch(env.NOTIFY_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            service: 'tabletrex-telemetry',
-            ts: nowMs,
-            ...notifySummary,
-          }),
-          signal: AbortSignal.timeout(5000),
-        });
-      } catch (webhookError) {
-        console.error(
-          JSON.stringify({
-            level: 'error',
-            route: '/api/track',
-            message: 'Notify webhook failed',
-            error: webhookError instanceof Error ? webhookError.message : String(webhookError),
-          })
-        );
-      }
-    }
+    await notifyWebhookIfConfigured(env, notifySummary, nowMs);
   } catch (error) {
     console.error(
       JSON.stringify({
@@ -383,7 +461,7 @@ async function handleTrack(request, env, ctx) {
 
   const payload = parsed.data;
   const eventType = cleanStr(payload.event_type, 64);
-  if (!eventType || !/^[a-z0-9_:-]{1,64}$/i.test(eventType)) {
+  if (!eventType || (!ALLOWED_EXPLICIT_EVENTS.has(eventType) && !/^[a-z0-9_:-]{1,64}$/i.test(eventType))) {
     return jsonResponse({ ok: false, error: 'Invalid or missing event_type' }, 400, request);
   }
 
@@ -592,6 +670,15 @@ async function handleGetStats(request, env, url) {
 
     // 13: Recent 30 leads
     db.prepare(`SELECT * FROM leads ORDER BY id DESC LIMIT 30`),
+
+    // 14: Latest cron_index_run event
+    db.prepare(
+      `SELECT ts, day_ist, meta_json
+       FROM events
+       WHERE event_type = 'cron_index_run'
+       ORDER BY id DESC
+       LIMIT 1`
+    ),
   ]);
 
   const todayEvents = results[0]?.results?.[0] || {};
@@ -661,6 +748,15 @@ async function handleGetStats(request, env, url) {
     (a, b) => b.visits - a.visits || b.revenue - a.revenue
   );
 
+  const lastIndexRow = results[14]?.results?.[0] || null;
+  const lastIndexRun = lastIndexRow
+    ? {
+        ts: Number(lastIndexRow.ts || 0),
+        day_ist: lastIndexRow.day_ist || null,
+        meta_json: lastIndexRow.meta_json || null,
+      }
+    : null;
+
   return jsonResponse(
     {
       ok: true,
@@ -697,6 +793,7 @@ async function handleGetStats(request, env, url) {
       sources,
       recentOrders: results[12]?.results || [],
       recentLeads: results[13]?.results || [],
+      lastIndexRun,
     },
     200,
     request,
@@ -759,6 +856,104 @@ async function handlePatchStats(request, env) {
   return jsonResponse({ ok: true, id, status }, 200, request, { 'Cache-Control': 'no-store' });
 }
 
+/**
+ * Submit priority TableTrex URLs to IndexNow, warm edge cache for key feeds,
+ * and log the run cleanly into D1 events.
+ */
+async function runIndexNowAndCacheWarm(env) {
+  const nowMs = Date.now();
+  const dayIst = getIstDay(nowMs);
+  const urlsCount = INDEXNOW_PRIORITY_URLS.length;
+  let status = 0;
+
+  try {
+    const indexRes = await fetch(INDEXNOW_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' },
+      body: JSON.stringify({
+        host: 'tabletrex.in',
+        key: INDEXNOW_KEY,
+        keyLocation: `https://tabletrex.in/${INDEXNOW_KEY}.txt`,
+        urlList: INDEXNOW_PRIORITY_URLS,
+      }),
+      signal: AbortSignal.timeout(8000),
+    });
+    status = indexRes.status;
+    await indexRes.body?.cancel();
+  } catch (indexError) {
+    console.error(
+      JSON.stringify({
+        level: 'error',
+        route: '/api/index-ping',
+        message: 'IndexNow submission failed',
+        error: indexError instanceof Error ? indexError.message : String(indexError),
+      })
+    );
+  }
+
+  await Promise.allSettled(
+    EDGE_WARM_URLS.map(async (warmUrl) => {
+      const res = await fetch(warmUrl, {
+        method: 'GET',
+        headers: { 'User-Agent': 'TableTrex-WarmBot' },
+        signal: AbortSignal.timeout(8000),
+      });
+      await res.body?.cancel();
+    })
+  );
+
+  if (env?.DB) {
+    try {
+      await env.DB
+        .prepare(
+          `INSERT INTO events (
+            ts, day_ist, event_type, path, meta_json
+          ) VALUES (?1, ?2, 'cron_index_run', '/api/index-ping', ?3)`
+        )
+        .bind(nowMs, dayIst, JSON.stringify({ status, urlsCount }))
+        .run();
+    } catch (dbError) {
+      console.error(
+        JSON.stringify({
+          level: 'error',
+          route: '/api/index-ping',
+          message: 'Failed to log cron_index_run event',
+          error: dbError instanceof Error ? dbError.message : String(dbError),
+        })
+      );
+    }
+  }
+
+  return {
+    status,
+    urlsCount,
+    timestamp: nowMs,
+  };
+}
+
+/**
+ * Handle POST /api/index-ping
+ */
+async function handleIndexPing(request, env) {
+  const authorized = await verifyDashboardAuth(request, env);
+  if (!authorized) {
+    return jsonResponse({ ok: false, error: 'Unauthorized' }, 401, request);
+  }
+
+  const result = await runIndexNowAndCacheWarm(env);
+  return jsonResponse(
+    {
+      ok: true,
+      status: result.status,
+      urlsCount: result.urlsCount,
+      timestamp: result.timestamp,
+    },
+    200,
+    request,
+    { 'Cache-Control': 'no-store' }
+  );
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -809,6 +1004,15 @@ export default {
         });
       }
 
+      if (pathname === '/api/index-ping') {
+        if (method !== 'POST') {
+          return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, request, {
+            Allow: 'POST, OPTIONS',
+          });
+        }
+        return await handleIndexPing(request, env);
+      }
+
       return jsonResponse({ ok: false, error: 'Not found' }, 404, request);
     } catch (error) {
       console.error(
@@ -821,5 +1025,9 @@ export default {
       );
       return jsonResponse({ ok: false, error: 'Internal server error' }, 500, request);
     }
+  },
+
+  async scheduled(controller, env, ctx) {
+    ctx.waitUntil(runIndexNowAndCacheWarm(env));
   },
 };

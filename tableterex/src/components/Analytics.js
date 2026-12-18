@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import FloatingConcierge from '@/components/FloatingConcierge';
+import ExitOfferBot from '@/components/ExitOfferBot';
 import {
   captureAttribution,
   inferSourceLabel,
@@ -128,7 +129,12 @@ export default function Analytics() {
         </Script>
       )}
 
-      {!pathname?.startsWith('/stats') && <FloatingConcierge />}
+      {!pathname?.startsWith('/stats') && (
+        <>
+          <FloatingConcierge />
+          <ExitOfferBot />
+        </>
+      )}
     </>
   );
 }
