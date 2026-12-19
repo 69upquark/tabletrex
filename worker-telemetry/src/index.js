@@ -1,5 +1,6 @@
 const IST_OFFSET_MS = 330 * 60 * 1000;
 const MAX_BODY_CHARS = 16384;
+const MAX_ADMIN_BODY_CHARS = 524288;
 const DEFAULT_DAYS = 7;
 const MAX_DAYS = 90;
 
@@ -88,8 +89,8 @@ function resolveCorsOrigin(request) {
 function buildCorsHeaders(request, extra = {}) {
   return {
     'Access-Control-Allow-Origin': resolveCorsOrigin(request),
-    'Access-Control-Allow-Methods': 'GET, POST, PATCH, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type, X-Dashboard-Key',
+    'Access-Control-Allow-Methods': 'GET, POST, PATCH, DELETE, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type, X-Dashboard-Key, X-Admin-Pin',
     'Vary': 'Origin',
     ...extra,
   };
@@ -105,27 +106,44 @@ function jsonResponse(data, status, request, extraHeaders = {}) {
   });
 }
 
+async function timingSafeMatch(provided, expected) {
+  if (!provided || !expected) return false;
+  const [providedHash, expectedHash] = await Promise.all([
+    crypto.subtle.digest('SHA-256', TEXT_ENCODER.encode(provided)),
+    crypto.subtle.digest('SHA-256', TEXT_ENCODER.encode(expected)),
+  ]);
+  return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
+}
+
 /**
  * Constant-time comparison of X-Dashboard-Key against env.DASHBOARD_KEY.
  * Fails closed when DASHBOARD_KEY is unset or empty.
  */
 async function verifyDashboardAuth(request, env) {
   const expected = typeof env?.DASHBOARD_KEY === 'string' ? env.DASHBOARD_KEY : '';
-  if (!expected) {
-    return false;
-  }
-
   const provided = request.headers.get('X-Dashboard-Key') || '';
-  if (!provided) {
+  return timingSafeMatch(provided, expected);
+}
+
+/**
+ * Verify Admin Stock panel PIN (from D1 admin_settings.admin_pin) or owner DASHBOARD_KEY.
+ */
+async function verifyAdminAuth(request, env) {
+  if (await verifyDashboardAuth(request, env)) {
+    return true;
+  }
+  const providedPin = cleanStr(request.headers.get('X-Admin-Pin'), 64);
+  if (!providedPin || !env?.DB) {
     return false;
   }
-
-  const [providedHash, expectedHash] = await Promise.all([
-    crypto.subtle.digest('SHA-256', TEXT_ENCODER.encode(provided)),
-    crypto.subtle.digest('SHA-256', TEXT_ENCODER.encode(expected)),
-  ]);
-
-  return crypto.subtle.timingSafeEqual(providedHash, expectedHash);
+  const row = await env.DB
+    .prepare(`SELECT value FROM admin_settings WHERE key = 'admin_pin' LIMIT 1`)
+    .first();
+  const expectedPin = row?.value ? String(row.value) : '';
+  if (!expectedPin) {
+    return false;
+  }
+  return timingSafeMatch(providedPin, expectedPin);
 }
 
 /**
@@ -150,13 +168,13 @@ async function hashVisitorDaily(ip, dayIst) {
 }
 
 /**
- * Stream-read and parse a JSON body while enforcing a strict < 16384 char limit.
+ * Stream-read and parse a JSON body while enforcing a configurable max payload size.
  */
-async function readBoundedJson(request) {
+async function readBoundedJson(request, maxChars = MAX_BODY_CHARS) {
   const contentLengthHeader = request.headers.get('Content-Length');
   if (contentLengthHeader !== null) {
     const contentLength = Number.parseInt(contentLengthHeader, 10);
-    if (Number.isFinite(contentLength) && contentLength >= MAX_BODY_CHARS) {
+    if (Number.isFinite(contentLength) && contentLength >= maxChars) {
       return { error: 'Payload too large', status: 413 };
     }
   }
@@ -176,12 +194,12 @@ async function readBoundedJson(request) {
       if (done) break;
       if (value) {
         totalBytes += value.byteLength;
-        if (totalBytes >= MAX_BODY_CHARS) {
+        if (totalBytes >= maxChars) {
           await reader.cancel();
           return { error: 'Payload too large', status: 413 };
         }
         text += decoder.decode(value, { stream: true });
-        if (text.length >= MAX_BODY_CHARS) {
+        if (text.length >= maxChars) {
           await reader.cancel();
           return { error: 'Payload too large', status: 413 };
         }
@@ -192,7 +210,7 @@ async function readBoundedJson(request) {
     return { error: 'Unable to read request body', status: 400 };
   }
 
-  if (!text || text.length >= MAX_BODY_CHARS) {
+  if (!text || text.length >= maxChars) {
     return { error: text ? 'Payload too large' : 'Empty request body', status: text ? 413 : 400 };
   }
 
@@ -1000,6 +1018,470 @@ async function runIndexNowAndCacheWarm(env) {
 }
 
 /**
+ * Map a D1 admin_inventory row to frontend AdminStockClient item format.
+ */
+function mapAdminInventoryRow(r) {
+  const base = {
+    id: r.id,
+    sortOrder: Number(r.sort_order) || 0,
+    category: r.category,
+    brand: r.brand,
+    name: r.name,
+    rawName: r.raw_name || r.name,
+    pdfPage: r.pdf_page ?? null,
+    image: r.image || null,
+    specs: r.specs || `${r.brand} • ${r.category}`,
+    costPrice: Number(r.cost_price) || 0,
+    sellPrice: Number(r.sell_price) || 0,
+    mrpPrice: Number(r.mrp_price) || 0,
+    storeProductId: r.store_product_id || null,
+    storeProductName: r.store_product_name || null,
+    batchRaw: r.batch_raw || '',
+    note: r.note || '',
+    updatedAt: Number(r.updated_at) || 0,
+    updatedBy: r.updated_by || '',
+  };
+  if (r.category === 'Rubber') {
+    base.colors = {
+      red: Math.max(0, Number(r.red) || 0),
+      black: Math.max(0, Number(r.black) || 0),
+      green: Math.max(0, Number(r.green) || 0),
+      blue: Math.max(0, Number(r.blue) || 0),
+      violet: Math.max(0, Number(r.violet) || 0),
+    };
+  } else {
+    base.qty = Math.max(0, Number(r.qty) || 0);
+  }
+  return base;
+}
+
+function mapAdminSaleRow(s) {
+  return {
+    id: s.id,
+    soldAt: s.sold_at,
+    itemId: s.item_id,
+    itemName: s.item_name,
+    brand: s.brand,
+    category: s.category,
+    variant: s.variant,
+    colorKey: s.color_key || null,
+    qty: Number(s.qty) || 0,
+    unitSellPrice: Number(s.unit_sell_price) || 0,
+    unitCostPrice: Number(s.unit_cost_price) || 0,
+    totalRevenue: Number(s.total_revenue) || 0,
+    totalCost: Number(s.total_cost) || 0,
+    profit: Number(s.profit) || 0,
+    channel: s.channel || 'Other',
+    buyerName: s.buyer_name || '',
+    note: s.note || '',
+    soldBy: s.sold_by || '',
+    voided: Boolean(s.voided),
+  };
+}
+
+const VALID_COLOR_KEYS = new Set(['red', 'black', 'green', 'blue', 'violet']);
+
+async function handleAdminRoute(request, env, pathname, method) {
+  if (!env?.DB) {
+    return jsonResponse({ ok: false, error: 'Database not configured' }, 500, request);
+  }
+
+  const authorized = await verifyAdminAuth(request, env);
+  if (!authorized) {
+    return jsonResponse({ ok: false, error: 'Invalid admin PIN' }, 401, request);
+  }
+
+  // GET /api/admin — fetch full shared inventory + sales
+  if (pathname === '/api/admin' && method === 'GET') {
+    const [invRes, salesRes] = await Promise.all([
+      env.DB.prepare(`SELECT * FROM admin_inventory ORDER BY sort_order ASC, brand ASC, name ASC`).all(),
+      env.DB.prepare(`SELECT * FROM admin_sales ORDER BY sold_at DESC LIMIT 2000`).all(),
+    ]);
+    const invRows = Array.isArray(invRes?.results) ? invRes.results : [];
+    const saleRows = Array.isArray(salesRes?.results) ? salesRes.results : [];
+    return jsonResponse(
+      {
+        ok: true,
+        seeded: invRows.length > 0,
+        inventory: invRows.map(mapAdminInventoryRow),
+        sales: saleRows.map(mapAdminSaleRow),
+        serverTime: Date.now(),
+      },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  // POST /api/admin/seed — seed initial inventory only if D1 table is empty (or force=true on reset)
+  if (pathname === '/api/admin/seed' && method === 'POST') {
+    const parsed = await readBoundedJson(request, MAX_ADMIN_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const items = Array.isArray(parsed.data?.items) ? parsed.data.items : [];
+    const force = Boolean(parsed.data?.force);
+    const updatedBy = cleanStr(parsed.data?.updatedBy, 64) || 'Owner';
+
+    if (items.length === 0) {
+      return jsonResponse({ ok: false, error: 'No items supplied' }, 400, request);
+    }
+
+    const existingCountRow = await env.DB.prepare(`SELECT COUNT(*) AS cnt FROM admin_inventory`).first();
+    const existingCount = Number(existingCountRow?.cnt) || 0;
+
+    if (existingCount > 0 && !force) {
+      const existing = await env.DB.prepare(
+        `SELECT * FROM admin_inventory ORDER BY sort_order ASC, brand ASC, name ASC`
+      ).all();
+      return jsonResponse(
+        {
+          ok: true,
+          alreadySeeded: true,
+          inventory: (existing?.results || []).map(mapAdminInventoryRow),
+        },
+        200,
+        request,
+        { 'Cache-Control': 'no-store' }
+      );
+    }
+
+    const nowMs = Date.now();
+    const stmtSql = `
+      INSERT OR REPLACE INTO admin_inventory (
+        id, sort_order, category, brand, name, raw_name, pdf_page, image, specs,
+        red, black, green, blue, violet, qty,
+        cost_price, sell_price, mrp_price, store_product_id, store_product_name,
+        batch_raw, note, updated_at, updated_by
+      ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24)
+    `;
+
+    if (force) {
+      await env.DB.prepare(`DELETE FROM admin_inventory`).run();
+    }
+
+    // Batch inserts cleanly in chunks of 60 statements
+    const CHUNK = 60;
+    for (let i = 0; i < items.length; i += CHUNK) {
+      const slice = items.slice(i, i + CHUNK);
+      const stmts = slice.map((item, idx) => {
+        const isRubber = item.category === 'Rubber';
+        const c = item.colors || {};
+        return env.DB.prepare(stmtSql).bind(
+          cleanStr(item.id, 128) || crypto.randomUUID(),
+          i + idx,
+          isRubber ? 'Rubber' : 'Blade',
+          cleanStr(item.brand, 80) || 'Other',
+          cleanStr(item.name, 160) || 'Unnamed',
+          cleanStr(item.rawName, 160),
+          item.pdfPage ?? null,
+          cleanStr(item.image, 256),
+          cleanStr(item.specs, 256),
+          isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.red, 0))) : 0,
+          isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.black, 0))) : 0,
+          isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.green, 0))) : 0,
+          isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.blue, 0))) : 0,
+          isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.violet, 0))) : 0,
+          isRubber ? 0 : Math.max(0, Math.floor(toFiniteNumber(item.qty, 0))),
+          Math.max(0, toFiniteNumber(item.costPrice, 0)),
+          Math.max(0, toFiniteNumber(item.sellPrice, 0)),
+          Math.max(0, toFiniteNumber(item.mrpPrice, 0)),
+          cleanStr(item.storeProductId, 80),
+          cleanStr(item.storeProductName, 160),
+          cleanStr(item.batchRaw, 128),
+          cleanStr(item.note, 256),
+          nowMs,
+          updatedBy
+        );
+      });
+      await env.DB.batch(stmts);
+    }
+
+    const res = await env.DB.prepare(
+      `SELECT * FROM admin_inventory ORDER BY sort_order ASC, brand ASC, name ASC`
+    ).all();
+    return jsonResponse(
+      { ok: true, alreadySeeded: false, inventory: (res?.results || []).map(mapAdminInventoryRow) },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  // POST /api/admin/item — create a new product OR full update
+  if (pathname === '/api/admin/item' && method === 'POST') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const item = parsed.data?.item;
+    if (!isPlainObject(item)) {
+      return jsonResponse({ ok: false, error: 'Missing item payload' }, 400, request);
+    }
+
+    const nowMs = Date.now();
+    const id = cleanStr(item.id, 128) || `custom-${crypto.randomUUID().slice(0, 8)}`;
+    const isRubber = item.category === 'Rubber';
+    const c = item.colors || {};
+    const updatedBy = cleanStr(parsed.data?.updatedBy, 64) || 'Owner';
+
+    await env.DB.prepare(
+      `INSERT INTO admin_inventory (
+        id, sort_order, category, brand, name, raw_name, pdf_page, image, specs,
+        red, black, green, blue, violet, qty,
+        cost_price, sell_price, mrp_price, store_product_id, store_product_name,
+        batch_raw, note, updated_at, updated_by
+      ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, ?19, ?20, ?21, ?22, ?23, ?24)
+      ON CONFLICT(id) DO UPDATE SET
+        brand = excluded.brand,
+        name = excluded.name,
+        red = excluded.red,
+        black = excluded.black,
+        green = excluded.green,
+        blue = excluded.blue,
+        violet = excluded.violet,
+        qty = excluded.qty,
+        cost_price = excluded.cost_price,
+        sell_price = excluded.sell_price,
+        note = excluded.note,
+        updated_at = excluded.updated_at,
+        updated_by = excluded.updated_by`
+    )
+      .bind(
+        id,
+        typeof item.sortOrder === 'number' ? item.sortOrder : -1,
+        isRubber ? 'Rubber' : 'Blade',
+        cleanStr(item.brand, 80) || 'Other',
+        cleanStr(item.name, 160) || 'New Product',
+        cleanStr(item.rawName, 160) || cleanStr(item.name, 160),
+        item.pdfPage ?? null,
+        cleanStr(item.image, 256),
+        cleanStr(item.specs, 256),
+        isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.red, 0))) : 0,
+        isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.black, 0))) : 0,
+        isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.green, 0))) : 0,
+        isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.blue, 0))) : 0,
+        isRubber ? Math.max(0, Math.floor(toFiniteNumber(c.violet, 0))) : 0,
+        isRubber ? 0 : Math.max(0, Math.floor(toFiniteNumber(item.qty, 0))),
+        Math.max(0, toFiniteNumber(item.costPrice, 0)),
+        Math.max(0, toFiniteNumber(item.sellPrice, 0)),
+        Math.max(0, toFiniteNumber(item.mrpPrice, 0)),
+        cleanStr(item.storeProductId, 80),
+        cleanStr(item.storeProductName, 160),
+        cleanStr(item.batchRaw, 128),
+        cleanStr(item.note, 256),
+        nowMs,
+        updatedBy
+      )
+      .run();
+
+    const saved = await env.DB.prepare(`SELECT * FROM admin_inventory WHERE id = ?1`).bind(id).first();
+    return jsonResponse(
+      { ok: true, item: saved ? mapAdminInventoryRow(saved) : null },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  // PATCH /api/admin/item — fast inline field edit (color, qty, costPrice, sellPrice)
+  if (pathname === '/api/admin/item' && method === 'PATCH') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const id = cleanStr(parsed.data?.id, 128);
+    const field = cleanStr(parsed.data?.field, 32);
+    const value = Math.max(0, Number(parsed.data?.value) || 0);
+    const updatedBy = cleanStr(parsed.data?.updatedBy, 64) || 'Owner';
+    const nowMs = Date.now();
+
+    if (!id || !field) {
+      return jsonResponse({ ok: false, error: 'Missing id or field' }, 400, request);
+    }
+
+    let col = null;
+    let bindVal = Math.floor(value);
+    if (VALID_COLOR_KEYS.has(field) || field === 'qty') {
+      col = field;
+    } else if (field === 'costPrice') {
+      col = 'cost_price';
+      bindVal = value;
+    } else if (field === 'sellPrice') {
+      col = 'sell_price';
+      bindVal = value;
+    }
+
+    if (!col) {
+      return jsonResponse({ ok: false, error: 'Invalid field' }, 400, request);
+    }
+
+    await env.DB.prepare(
+      `UPDATE admin_inventory SET ${col} = ?1, updated_at = ?2, updated_by = ?3 WHERE id = ?4`
+    )
+      .bind(bindVal, nowMs, updatedBy, id)
+      .run();
+
+    return jsonResponse({ ok: true, id, field, value: bindVal }, 200, request, {
+      'Cache-Control': 'no-store',
+    });
+  }
+
+  // POST /api/admin/sale — atomic sale record + stock deduction
+  if (pathname === '/api/admin/sale' && method === 'POST') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const s = parsed.data?.sale;
+    const updateSkuPricing = Boolean(parsed.data?.updateSkuPricing);
+    if (!isPlainObject(s) || !cleanStr(s.itemId, 128)) {
+      return jsonResponse({ ok: false, error: 'Missing sale payload' }, 400, request);
+    }
+
+    const saleId = cleanStr(s.id, 128) || `sale-${crypto.randomUUID()}`;
+    const itemId = cleanStr(s.itemId, 128);
+    const qty = Math.max(1, Math.floor(toFiniteNumber(s.qty, 1)));
+    const unitSell = Math.max(0, toFiniteNumber(s.unitSellPrice, 0));
+    const unitCost = Math.max(0, toFiniteNumber(s.unitCostPrice, 0));
+    const totalRevenue = qty * unitSell;
+    const totalCost = qty * unitCost;
+    const profit = totalRevenue - totalCost;
+    const colorKey = VALID_COLOR_KEYS.has(s.colorKey) ? s.colorKey : null;
+    const soldBy = cleanStr(s.soldBy, 64) || 'Owner';
+    const nowMs = Date.now();
+
+    const insertSaleStmt = env.DB.prepare(
+      `INSERT INTO admin_sales (
+        id, sold_at, item_id, item_name, brand, category, variant, color_key,
+        qty, unit_sell_price, unit_cost_price, total_revenue, total_cost, profit,
+        channel, buyer_name, note, sold_by, voided, created_at
+      ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, ?16, ?17, ?18, 0, ?19)`
+    ).bind(
+      saleId,
+      cleanStr(s.soldAt, 64) || new Date(nowMs).toISOString(),
+      itemId,
+      cleanStr(s.itemName, 160) || 'Product',
+      cleanStr(s.brand, 80) || 'Other',
+      s.category === 'Rubber' ? 'Rubber' : 'Blade',
+      cleanStr(s.variant, 64) || 'Blade',
+      colorKey,
+      qty,
+      unitSell,
+      unitCost,
+      totalRevenue,
+      totalCost,
+      profit,
+      cleanStr(s.channel, 64) || 'WhatsApp',
+      cleanStr(s.buyerName, 128) || '',
+      cleanStr(s.note, 256) || '',
+      soldBy,
+      nowMs
+    );
+
+    const stockCol = s.category === 'Rubber' && colorKey ? colorKey : 'qty';
+    const deductStmt = updateSkuPricing && (unitCost > 0 || unitSell > 0)
+      ? env.DB.prepare(
+          `UPDATE admin_inventory
+           SET ${stockCol} = MAX(0, ${stockCol} - ?1),
+               cost_price = CASE WHEN ?2 > 0 THEN ?2 ELSE cost_price END,
+               sell_price = CASE WHEN ?3 > 0 THEN ?3 ELSE sell_price END,
+               updated_at = ?4,
+               updated_by = ?5
+           WHERE id = ?6`
+        ).bind(qty, unitCost, unitSell, nowMs, soldBy, itemId)
+      : env.DB.prepare(
+          `UPDATE admin_inventory
+           SET ${stockCol} = MAX(0, ${stockCol} - ?1),
+               updated_at = ?2,
+               updated_by = ?3
+           WHERE id = ?4`
+        ).bind(qty, nowMs, soldBy, itemId);
+
+    await env.DB.batch([insertSaleStmt, deductStmt]);
+
+    const [savedSale, savedItem] = await Promise.all([
+      env.DB.prepare(`SELECT * FROM admin_sales WHERE id = ?1`).bind(saleId).first(),
+      env.DB.prepare(`SELECT * FROM admin_inventory WHERE id = ?1`).bind(itemId).first(),
+    ]);
+
+    return jsonResponse(
+      {
+        ok: true,
+        sale: savedSale ? mapAdminSaleRow(savedSale) : null,
+        item: savedItem ? mapAdminInventoryRow(savedItem) : null,
+      },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  // POST /api/admin/sale/undo — atomic undo sale & restore stock
+  if (pathname === '/api/admin/sale/undo' && method === 'POST') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const saleId = cleanStr(parsed.data?.saleId, 128);
+    const updatedBy = cleanStr(parsed.data?.updatedBy, 64) || 'Owner';
+    if (!saleId) return jsonResponse({ ok: false, error: 'Missing saleId' }, 400, request);
+
+    const existingSale = await env.DB.prepare(
+      `SELECT * FROM admin_sales WHERE id = ?1 AND voided = 0`
+    )
+      .bind(saleId)
+      .first();
+
+    if (!existingSale) {
+      return jsonResponse({ ok: false, error: 'Sale not found or already undone' }, 404, request);
+    }
+
+    const stockCol =
+      existingSale.category === 'Rubber' && VALID_COLOR_KEYS.has(existingSale.color_key)
+        ? existingSale.color_key
+        : 'qty';
+    const qty = Math.max(0, Number(existingSale.qty) || 0);
+    const nowMs = Date.now();
+
+    await env.DB.batch([
+      env.DB.prepare(`UPDATE admin_sales SET voided = 1 WHERE id = ?1 AND voided = 0`).bind(saleId),
+      env.DB.prepare(
+        `UPDATE admin_inventory SET ${stockCol} = ${stockCol} + ?1, updated_at = ?2, updated_by = ?3 WHERE id = ?4`
+      ).bind(qty, nowMs, updatedBy, existingSale.item_id),
+    ]);
+
+    const updatedItem = await env.DB.prepare(`SELECT * FROM admin_inventory WHERE id = ?1`)
+      .bind(existingSale.item_id)
+      .first();
+
+    return jsonResponse(
+      { ok: true, saleId, item: updatedItem ? mapAdminInventoryRow(updatedItem) : null },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  // POST /api/admin/pin — change shared PIN across devices
+  if (pathname === '/api/admin/pin' && method === 'POST') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const newPin = cleanStr(parsed.data?.newPin, 64);
+    if (!newPin || newPin.length < 4) {
+      return jsonResponse({ ok: false, error: 'PIN must be at least 4 characters' }, 400, request);
+    }
+
+    await env.DB.prepare(
+      `INSERT INTO admin_settings (key, value) VALUES ('admin_pin', ?1)
+       ON CONFLICT(key) DO UPDATE SET value = excluded.value`
+    )
+      .bind(newPin)
+      .run();
+
+    return jsonResponse({ ok: true }, 200, request, { 'Cache-Control': 'no-store' });
+  }
+
+  return jsonResponse({ ok: false, error: 'Not found' }, 404, request);
+}
+
+/**
  * Handle POST /api/index-ping
  */
 async function handleIndexPing(request, env) {
@@ -1079,6 +1561,10 @@ export default {
           });
         }
         return await handleIndexPing(request, env);
+      }
+
+      if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) {
+        return await handleAdminRoute(request, env, pathname, method);
       }
 
       return jsonResponse({ ok: false, error: 'Not found' }, 404, request);

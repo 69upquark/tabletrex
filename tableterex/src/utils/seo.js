@@ -123,6 +123,14 @@ export function getBreadcrumbJsonLd(items = []) {
  * Site-wide SportingGoodsStore + WebSite schema graph for root layout.
  */
 export function getSiteJsonLd() {
+  const verifiedProfiles = [
+    'https://github.com/69upquark/tabletrex',
+    process.env.NEXT_PUBLIC_GBP_URL,
+    process.env.NEXT_PUBLIC_INSTAGRAM_URL,
+    process.env.NEXT_PUBLIC_YOUTUBE_URL,
+    process.env.NEXT_PUBLIC_TRUSTPILOT_URL,
+  ].filter(Boolean);
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -130,6 +138,7 @@ export function getSiteJsonLd() {
         '@type': 'SportingGoodsStore',
         '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
+        legalName: SITE_ALT_NAME,
         alternateName: [SITE_ALT_NAME, 'TableTrex Store', 'TableTrex Table Tennis India', 'tabletrex.in'],
         url: SITE_URL,
         logo: absoluteUrl('/icon-512.png'),
@@ -156,22 +165,53 @@ export function getSiteJsonLd() {
         address: STORE_ADDRESS,
         priceRange: '₹₹',
         currenciesAccepted: 'INR',
+        paymentAccepted: 'UPI, Credit Card, Debit Card, NetBanking, Bank Transfer',
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+            opens: '10:00',
+            closes: '20:00',
+          },
+        ],
+        publishingPrinciples: `${SITE_URL}/authenticity`,
+        termsOfService: `${SITE_URL}/terms`,
         areaServed: {
           '@type': 'Country',
           name: 'India',
         },
-        sameAs: [
-          'https://github.com/69upquark/tabletrex',
-        ],
-        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
-        contactPoint: {
-          '@type': 'ContactPoint',
-          telephone: STORE_PHONE,
-          email: STORE_EMAIL,
-          contactType: 'sales',
-          areaServed: 'IN',
-          availableLanguage: ['English', 'Hindi'],
+        sameAs: verifiedProfiles,
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'TableTrex India Table Tennis Equipment Catalog',
+          itemListElement: [
+            { '@type': 'OfferCatalog', name: 'Table Tennis Blades', url: absoluteUrl('/collections/table-tennis-blades-india') },
+            { '@type': 'OfferCatalog', name: 'Table Tennis Rubbers', url: absoluteUrl('/collections/table-tennis-rubbers-india') },
+            { '@type': 'OfferCatalog', name: 'Ready-Made Table Tennis Rackets', url: absoluteUrl('/collections/table-tennis-rackets-best-price-india') },
+            { '@type': 'OfferCatalog', name: 'ITTF 3-Star Plastic Balls', url: absoluteUrl('/collections/table-tennis-balls-3-star-india') },
+          ],
         },
+        hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            telephone: STORE_PHONE,
+            email: STORE_EMAIL,
+            contactType: 'sales',
+            areaServed: 'IN',
+            availableLanguage: ['English', 'Hindi'],
+            url: absoluteUrl('/contact'),
+          },
+          {
+            '@type': 'ContactPoint',
+            telephone: STORE_PHONE,
+            email: STORE_EMAIL,
+            contactType: 'customer support',
+            areaServed: 'IN',
+            availableLanguage: ['English', 'Hindi'],
+            url: absoluteUrl('/contact'),
+          },
+        ],
       },
       {
         '@type': 'WebSite',
@@ -199,7 +239,97 @@ export function getSiteJsonLd() {
 }
 
 /**
- * Product + Offer + optional AggregateRating + BreadcrumbList schema for product detail pages.
+ * Homepage WebPage + FAQPage schema so Google & AI Search read verified store facts on /.
+ */
+export function getHomePageJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE_URL}/#webpage`,
+        url: SITE_URL,
+        name: 'TableTrex India — Buy Table Tennis Blades, Rubbers & Rackets Online',
+        description:
+          'Official TableTrex India store in Pune, Maharashtra for genuine Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, match rackets, and 3-star balls.',
+        inLanguage: 'en-IN',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(DEFAULT_OG_IMAGE) },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE_URL}/#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Is TableTrex India (tabletrex.in) a genuine table tennis store?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 291+ Butterfly, Nittaku, Donic, Tibhar, and LOOOP blades, rubbers, rackets, and 3-star balls across India with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How does TableTrex verify product authenticity before shipping?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Before dispatch from Pune, TableTrex sends unedited WhatsApp photos of your sealed product security hologram, official Indian importer MRP sticker, and digital gram-scale weight reading, plus provides a GST tax invoice.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does TableTrex offer free custom racket gluing and Pan-India shipping?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Blade and rubber combos include free VOC-free latex assembly, pressure rolling, flush cutting, and branded edge tape in Pune, with insured Pan-India express shipping via Bluedart, Delhivery, and DTDC.',
+            },
+          },
+        ],
+      },
+    ],
+  };
+}
+
+const BRAND_COLLECTION_MAP = {
+  Butterfly: { name: 'Butterfly India Store', path: '/collections/butterfly-table-tennis-india' },
+  Donic: { name: 'Donic India Store', path: '/collections/donic-table-tennis-india' },
+  Nittaku: { name: 'Nittaku India Store', path: '/collections/nittaku-table-tennis-india' },
+  Tibhar: { name: 'Tibhar India Store', path: '/collections/tibhar-table-tennis-india' },
+};
+
+/**
+ * Generate factual, product-specific FAQs for rich results & AI answers on all 291 SKUs.
+ */
+export function getProductFaqs(product) {
+  const cleanName = String(product?.name || '').replace(/\s+/g, ' ').trim();
+  const brand = product?.brand || 'TableTrex';
+  const category = product?.category || 'Table Tennis Equipment';
+  const priceStr = product?.price || `₹${Math.round(Number(product?.numericPrice) || 0).toLocaleString('en-IN')}`;
+  const isCustomGear = category === 'Blades' || category === 'Rubbers';
+
+  return [
+    {
+      question: `What is the price of ${cleanName} in India at TableTrex?`,
+      answer: `${cleanName} by ${brand} is available at ${priceStr} (inclusive of GST, with official GST tax invoice) at TableTrex India (${SITE_URL}).`,
+    },
+    {
+      question: `Is ${cleanName} at TableTrex 100% genuine?`,
+      answer: `Yes. Every ${brand} ${category.toLowerCase()} unit is sourced through official manufacturer/authorized Indian importer channels (${product?.origin || 'Factory Imported'}). Before shipping from our Pune workshop, we send unedited WhatsApp photos (+91 72498 21567) of the security hologram, barcode, and importer MRP sticker.`,
+    },
+    {
+      question: isCustomGear
+        ? `Does TableTrex offer free VOC-free gluing for ${cleanName}?`
+        : `How fast does TableTrex ship ${cleanName} across India?`,
+      answer: isCustomGear
+        ? `Yes. When you order ${cleanName} together with a blade and rubber sheets in one order, our Pune workshop performs complimentary VOC-free latex assembly, pressure rolling, 0.2 mm flush cutting, and branded edge taping at ₹0 extra charge.`
+        : `Orders confirmed before 2:00 PM IST (Mon–Sat) dispatch same-day from our Pune, Maharashtra workshop via Bluedart, Delhivery, or DTDC Insured Air — reaching metro cities in 2–3 business days and rest of India in 3–5 business days.`,
+    },
+  ];
+}
+
+/**
+ * Product + Offer + optional AggregateRating + FAQPage + BreadcrumbList schema for product detail pages.
  */
 export function getProductJsonLd(product) {
   const url = absoluteUrl(`/products/${product.id}`);
@@ -290,18 +420,38 @@ export function getProductJsonLd(product) {
   };
 
   const categoryCollection = CATEGORY_COLLECTION_MAP[product.category];
+  const brandCollection = BRAND_COLLECTION_MAP[product.brand];
   const breadcrumbItems = [
     { name: 'Home', url: '/' },
     { name: 'Products', url: '/products' },
-    ...(categoryCollection
+    ...(brandCollection
+      ? [{ name: brandCollection.name, url: brandCollection.path }]
+      : categoryCollection
       ? [{ name: categoryCollection.name, url: categoryCollection.path }]
       : []),
     { name: product.name, url: `/products/${product.id}` },
   ];
 
+  const productFaqs = getProductFaqs(product);
+
   return {
     '@context': 'https://schema.org',
-    '@graph': [productNode, buildBreadcrumbListNode(breadcrumbItems)],
+    '@graph': [
+      productNode,
+      buildBreadcrumbListNode(breadcrumbItems),
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: productFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
   };
 }
 

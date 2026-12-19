@@ -1,0 +1,2204 @@
+'use client';
+
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
+import {
+  RUBBER_COLORS,
+  buildSeedInventory,
+  getDefaultCategoryImage,
+  getItemTotalStock,
+} from '@/data/adminInventory';
+import './admin.css';
+
+const STORAGE_KEYS = {
+  inventory: 'tabletrex_admin_inventory_v1',
+  sales: 'tabletrex_admin_sales_v1',
+  pin: 'tabletrex_admin_pin_v1',
+  sessionPin: 'tabletrex_admin_session_pin_v1',
+  actor: 'tabletrex_admin_actor_v1',
+};
+
+const DEFAULT_PIN = '2026';
+
+const SALES_CHANNELS = [
+  'WhatsApp',
+  'Academy / Walk-in',
+  'Website',
+  'Tournament',
+  'Dealer / B2B',
+  'Instagram',
+  'Other',
+];
+
+const COLOR_HEX = {
+  red: '#DC2626',
+  black: '#18181B',
+  green: '#16A34A',
+  blue: '#2563EB',
+  violet: '#7C3AED',
+};
+
+function formatInr(amount) {
+  const num = Number(amount) || 0;
+  return `₹${num.toLocaleString('en-IN')}`;
+}
+
+function toLocalDateTimeInputValue(date = new Date()) {
+  const pad = (n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(
+    date.getHours()
+  )}:${pad(date.getMinutes())}`;
+}
+
+function formatDateTimeIst(isoString) {
+  if (!isoString) return '—';
+  const dt = new Date(isoString);
+  if (Number.isNaN(dt.getTime())) return String(isoString);
+  return dt.toLocaleString('en-IN', {
+    timeZone: 'Asia/Kolkata',
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+  });
+}
+
+function escapeCsvCell(val) {
+  const s = String(val ?? '');
+  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+function downloadTextFile(filename, content, mimeType) {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+
+/** Merge image/specs metadata into inventory rows */
+function hydrateSavedInventory(savedList) {
+  const seedMap = new Map(buildSeedInventory().map((s) => [s.id, s]));
+  return savedList.map((item) => {
+    const seed = seedMap.get(item.id);
+    return {
+      ...item,
+      image: item.image || seed?.image || getDefaultCategoryImage(item.category),
+      specs: item.specs || seed?.specs || `${item.brand} • ${item.category}`,
+      storeProductId: item.storeProductId ?? seed?.storeProductId ?? null,
+      storeProductName: item.storeProductName ?? seed?.storeProductName ?? null,
+      mrpPrice: item.mrpPrice ?? seed?.mrpPrice ?? 0,
+    };
+  });
+}
+
+export default function AdminStockClient() {
+  const [mounted, setMounted] = useState(false);
+  const [unlocked, setUnlocked] = useState(false);
+  const [activePin, setActivePin] = useState('');
+  const [pinInput, setPinInput] = useState('');
+  const [pinError, setPinError] = useState('');
+  const [unlocking, setUnlocking] = useState(false);
+
+  const [cloudSynced, setCloudSynced] = useState(false);
+  const [syncing, setSyncing] = useState(false);
+  const [actor, setActor] = useState('You');
+
+  const [inventory, setInventory] = useState([]);
+  const [sales, setSales] = useState([]);
+  const [activeTab, setActiveTab] = useState('stock');
+
+  // Stock View & Filters
+  const [viewMode, setViewMode] = useState('cards');
+  const [search, setSearch] = useState('');
+  const [categoryFilter, setCategoryFilter] = useState('All');
+  const [brandFilter, setBrandFilter] = useState('All');
+  const [stockFilter, setStockFilter] = useState('All');
+  const [sortBy, setSortBy] = useState('sheet');
+  const [visibleCount, setVisibleCount] = useState(36);
+  const [expandedColorIds, setExpandedColorIds] = useState({});
+
+  // Sales Filters
+  const [salesSearch, setSalesSearch] = useState('');
+  const [salesRange, setSalesRange] = useState('all');
+  const [dateFrom, setDateFrom] = useState('');
+  const [dateTo, setDateTo] = useState('');
+
+  // Record Sale Modal
+  const [saleModalOpen, setSaleModalOpen] = useState(false);
+  const [submittingSale, setSubmittingSale] = useState(false);
+  const [saleForm, setSaleForm] = useState({
+    itemId: '',
+    variant: 'red',
+    qty: 1,
+    unitSellPrice: 0,
+    unitCostPrice: 0,
+    soldAt: toLocalDateTimeInputValue(),
+    channel: 'WhatsApp',
+    buyerName: '',
+    note: '',
+    updateSkuPricing: true,
+  });
+
+  // Add Item Modal
+  const [addModalOpen, setAddModalOpen] = useState(false);
+  const [submittingItem, setSubmittingItem] = useState(false);
+  const [newSkuForm, setNewSkuForm] = useState({
+    category: 'Rubber',
+    brand: 'Butterfly',
+    name: '',
+    costPrice: 0,
+    sellPrice: 0,
+    qty: 1,
+    red: 1,
+    black: 1,
+    green: 0,
+    blue: 0,
+    violet: 0,
+  });
+
+  const [pinChangeForm, setPinChangeForm] = useState({ newPin: '', confirmPin: '' });
+  const [toastMsg, setToastMsg] = useState('');
+  const patchTimersRef = useRef({});
+
+  const showToast = useCallback((msg) => {
+    setToastMsg(msg);
+    window.clearTimeout(showToast._t);
+    showToast._t = window.setTimeout(() => setToastMsg(''), 3200);
+  }, []);
+
+  /** Load full state from shared Cloudflare D1 API (/api/admin). Returns status/data. */
+  const fetchCloudState = useCallback(
+    async (pinToUse, { seedIfEmpty = false, quiet = false } = {}) => {
+      if (!pinToUse) return { mode: 'unauthorized' };
+      if (!quiet) setSyncing(true);
+      try {
+        const res = await fetch('/api/admin', {
+          method: 'GET',
+          headers: { 'X-Admin-Pin': pinToUse },
+          cache: 'no-store',
+        });
+
+        if (res.status === 401) {
+          return { mode: 'unauthorized' };
+        }
+        if (res.status === 404) {
+          // Local Next.js dev server without Cloudflare Worker /api/admin route
+          return { mode: 'local-fallback' };
+        }
+        if (!res.ok) {
+          return { mode: 'error' };
+        }
+
+        const data = await res.json();
+        if (!data.seeded && seedIfEmpty) {
+          const initialSeed = buildSeedInventory();
+          const seedRes = await fetch('/api/admin/seed', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Pin': pinToUse,
+            },
+            body: JSON.stringify({ items: initialSeed, updatedBy: actor }),
+          });
+          if (seedRes.ok) {
+            const seedData = await seedRes.json();
+            const hydrated = hydrateSavedInventory(seedData.inventory || initialSeed);
+            setInventory(hydrated);
+            setSales(Array.isArray(data.sales) ? data.sales : []);
+            setCloudSynced(true);
+            return { mode: 'cloud', inventory: hydrated };
+          }
+        }
+
+        const hydrated = hydrateSavedInventory(data.inventory || []);
+        setInventory(hydrated);
+        setSales(Array.isArray(data.sales) ? data.sales : []);
+        setCloudSynced(true);
+        return { mode: 'cloud', inventory: hydrated };
+      } catch {
+        return { mode: 'local-fallback' };
+      } finally {
+        if (!quiet) setSyncing(false);
+      }
+    },
+    [actor]
+  );
+
+  // Initial mount: restore actor & session unlock if available
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const savedActor = window.localStorage.getItem(STORAGE_KEYS.actor);
+        if (savedActor === 'You' || savedActor === 'Dad') setActor(savedActor);
+
+        const sessionPin = window.sessionStorage.getItem(STORAGE_KEYS.sessionPin) || '';
+        const rawInv = window.localStorage.getItem(STORAGE_KEYS.inventory);
+        const rawSales = window.localStorage.getItem(STORAGE_KEYS.sales);
+        const localInv = rawInv ? hydrateSavedInventory(JSON.parse(rawInv)) : buildSeedInventory();
+        const localSales = rawSales ? JSON.parse(rawSales) : [];
+
+        if (!cancelled) {
+          setInventory(Array.isArray(localInv) && localInv.length ? localInv : buildSeedInventory());
+          if (Array.isArray(localSales)) setSales(localSales);
+        }
+
+        if (sessionPin) {
+          const result = await fetchCloudState(sessionPin, { seedIfEmpty: true, quiet: true });
+          if (cancelled) return;
+          if (result.mode === 'cloud') {
+            setActivePin(sessionPin);
+            setUnlocked(true);
+          } else if (result.mode === 'local-fallback') {
+            const localPin = window.localStorage.getItem(STORAGE_KEYS.pin) || DEFAULT_PIN;
+            if (sessionPin === localPin) {
+              setActivePin(sessionPin);
+              setUnlocked(true);
+            }
+          }
+        }
+      } catch {
+        if (!cancelled) setInventory(buildSeedInventory());
+      } finally {
+        if (!cancelled) setMounted(true);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchCloudState]);
+
+  // Persist local cache whenever inventory or sales update
+  useEffect(() => {
+    if (!mounted) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.inventory, JSON.stringify(inventory));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [inventory, mounted]);
+
+  useEffect(() => {
+    if (!mounted) return;
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.sales, JSON.stringify(sales));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [sales, mounted]);
+
+  // Live auto-refresh every 20s and on window focus so User & Dad stay in sync
+  useEffect(() => {
+    if (!unlocked || !cloudSynced || !activePin) return undefined;
+    const syncNow = () => {
+      if (document.visibilityState === 'visible') {
+        fetchCloudState(activePin, { quiet: true });
+      }
+    };
+    const intervalId = window.setInterval(syncNow, 20000);
+    window.addEventListener('focus', syncNow);
+    return () => {
+      window.clearInterval(intervalId);
+      window.removeEventListener('focus', syncNow);
+    };
+  }, [unlocked, cloudSynced, activePin, fetchCloudState]);
+
+  const handleSelectActor = (nextActor) => {
+    setActor(nextActor);
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.actor, nextActor);
+    } catch {
+      // Ignore
+    }
+    showToast(`Active user set to: ${nextActor}`);
+  };
+
+  const allBrands = useMemo(() => {
+    const set = new Set(inventory.map((i) => i.brand).filter(Boolean));
+    return ['All', ...Array.from(set).sort((a, b) => a.localeCompare(b))];
+  }, [inventory]);
+
+  const kpis = useMemo(() => {
+    let totalRubberSheets = 0;
+    let totalBlades = 0;
+    let totalCostVal = 0;
+    let totalRetailVal = 0;
+    let missingCostCount = 0;
+    let lowStockCount = 0;
+    let outStockCount = 0;
+
+    for (const item of inventory) {
+      const total = getItemTotalStock(item);
+      if (item.category === 'Rubber') totalRubberSheets += total;
+      else totalBlades += total;
+
+      const cost = Number(item.costPrice) || 0;
+      const sell = Number(item.sellPrice) || 0;
+      totalCostVal += total * cost;
+      totalRetailVal += total * sell;
+
+      if (total > 0 && cost <= 0) missingCostCount += 1;
+      if (total === 0) outStockCount += 1;
+      else if (total <= 3) lowStockCount += 1;
+    }
+
+    const activeSales = sales.filter((s) => !s.voided);
+    const totalRevenue = activeSales.reduce((a, s) => a + (Number(s.totalRevenue) || 0), 0);
+    const totalProfit = activeSales.reduce((a, s) => a + (Number(s.profit) || 0), 0);
+    const totalUnitsSold = activeSales.reduce((a, s) => a + (Number(s.qty) || 0), 0);
+    const marginPct = totalRevenue > 0 ? Math.round((totalProfit / totalRevenue) * 100) : 0;
+
+    return {
+      totalSkus: inventory.length,
+      totalUnits: totalRubberSheets + totalBlades,
+      totalRubberSheets,
+      totalBlades,
+      totalCostVal,
+      totalRetailVal,
+      missingCostCount,
+      lowStockCount,
+      outStockCount,
+      salesCount: activeSales.length,
+      totalUnitsSold,
+      totalRevenue,
+      totalProfit,
+      marginPct,
+    };
+  }, [inventory, sales]);
+
+  const filteredInventory = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const list = inventory.filter((item) => {
+      if (categoryFilter !== 'All' && item.category !== categoryFilter) return false;
+      if (brandFilter !== 'All' && item.brand !== brandFilter) return false;
+
+      const total = getItemTotalStock(item);
+      if (stockFilter === 'in' && total <= 0) return false;
+      if (stockFilter === 'low' && (total <= 0 || total > 3)) return false;
+      if (stockFilter === 'out' && total !== 0) return false;
+      if (stockFilter === 'nocost' && (total === 0 || (Number(item.costPrice) || 0) > 0)) {
+        return false;
+      }
+
+      if (q) {
+        const hay = `${item.brand} ${item.name} ${item.rawName || ''} ${item.specs || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (sortBy === 'stock_desc') {
+      return [...list].sort((a, b) => getItemTotalStock(b) - getItemTotalStock(a));
+    }
+    if (sortBy === 'stock_asc') {
+      return [...list].sort((a, b) => getItemTotalStock(a) - getItemTotalStock(b));
+    }
+    if (sortBy === 'name') {
+      return [...list].sort((a, b) => a.name.localeCompare(b.name));
+    }
+    return list;
+  }, [inventory, search, categoryFilter, brandFilter, stockFilter, sortBy]);
+
+  const displayedInventory = useMemo(() => {
+    if (search.trim() || brandFilter !== 'All' || stockFilter !== 'All') {
+      return filteredInventory;
+    }
+    return filteredInventory.slice(0, visibleCount);
+  }, [filteredInventory, search, brandFilter, stockFilter, visibleCount]);
+
+  const filteredSales = useMemo(() => {
+    const q = salesSearch.trim().toLowerCase();
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const sevenDaysAgo = startOfToday - 6 * 24 * 60 * 60 * 1000;
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+
+    return sales
+      .filter((s) => {
+        if (s.voided) return false;
+        const ts = new Date(s.soldAt).getTime();
+        if (salesRange === 'today' && ts < startOfToday) return false;
+        if (salesRange === '7d' && ts < sevenDaysAgo) return false;
+        if (salesRange === 'month' && ts < startOfMonth) return false;
+        if (salesRange === 'custom') {
+          if (dateFrom && ts < new Date(`${dateFrom}T00:00:00`).getTime()) return false;
+          if (dateTo && ts > new Date(`${dateTo}T23:59:59`).getTime()) return false;
+        }
+        if (q) {
+          const hay = `${s.itemName} ${s.brand} ${s.variant} ${s.buyerName || ''} ${
+            s.channel || ''
+          } ${s.soldBy || ''} ${s.note || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      })
+      .sort((a, b) => new Date(b.soldAt).getTime() - new Date(a.soldAt).getTime());
+  }, [sales, salesSearch, salesRange, dateFrom, dateTo]);
+
+  // PIN Auth
+  const handleUnlock = async (e) => {
+    e.preventDefault();
+    const pin = pinInput.trim();
+    if (!pin) return;
+    setUnlocking(true);
+    setPinError('');
+
+    const result = await fetchCloudState(pin, { seedIfEmpty: true });
+    if (result.mode === 'cloud') {
+      setActivePin(pin);
+      setUnlocked(true);
+      try {
+        window.sessionStorage.setItem(STORAGE_KEYS.sessionPin, pin);
+      } catch {
+        // Ignore
+      }
+    } else if (result.mode === 'local-fallback') {
+      const localPin = window.localStorage.getItem(STORAGE_KEYS.pin) || DEFAULT_PIN;
+      if (pin === localPin) {
+        setActivePin(pin);
+        setUnlocked(true);
+        setCloudSynced(false);
+        try {
+          window.sessionStorage.setItem(STORAGE_KEYS.sessionPin, pin);
+        } catch {
+          // Ignore
+        }
+      } else {
+        setPinError('Wrong PIN. Default PIN is 2026.');
+      }
+    } else {
+      setPinError('Wrong PIN. Check the PIN and try again.');
+    }
+    setUnlocking(false);
+  };
+
+  const handleLock = () => {
+    setUnlocked(false);
+    setActivePin('');
+    setPinInput('');
+    try {
+      window.sessionStorage.removeItem(STORAGE_KEYS.sessionPin);
+    } catch {
+      // Ignore
+    }
+  };
+
+  // Debounced cloud PATCH helper for inline edits
+  const syncFieldToCloud = useCallback(
+    (id, field, value) => {
+      if (!cloudSynced || !activePin) return;
+      const timerKey = `${id}:${field}`;
+      window.clearTimeout(patchTimersRef.current[timerKey]);
+      patchTimersRef.current[timerKey] = window.setTimeout(async () => {
+        try {
+          await fetch('/api/admin/item', {
+            method: 'PATCH',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Admin-Pin': activePin,
+            },
+            body: JSON.stringify({ id, field, value, updatedBy: actor }),
+          });
+        } catch {
+          // Ignore transient network hiccups; manual sync remains available
+        }
+      }, 280);
+    },
+    [cloudSynced, activePin, actor]
+  );
+
+  const updateItemField = (id, field, value) => {
+    const cleanVal = Math.max(0, Number(value) || 0);
+    setInventory((prev) =>
+      prev.map((item) => (item.id === id ? { ...item, [field]: cleanVal } : item))
+    );
+    syncFieldToCloud(id, field, cleanVal);
+  };
+
+  const updateRubberColor = (id, colorKey, value) => {
+    const cleanVal = Math.max(0, Math.floor(Number(value) || 0));
+    setInventory((prev) =>
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        return {
+          ...item,
+          colors: { ...(item.colors || {}), [colorKey]: cleanVal },
+        };
+      })
+    );
+    syncFieldToCloud(id, colorKey, cleanVal);
+  };
+
+  const openSaleModalForItem = (item) => {
+    const firstColor =
+      item?.category === 'Rubber'
+        ? RUBBER_COLORS.find((c) => (Number(item.colors?.[c.key]) || 0) > 0)?.key || 'red'
+        : 'blade';
+
+    setSaleForm({
+      itemId: item?.id || inventory[0]?.id || '',
+      variant: firstColor,
+      qty: 1,
+      unitSellPrice: Number(item?.sellPrice) || 0,
+      unitCostPrice: Number(item?.costPrice) || 0,
+      soldAt: toLocalDateTimeInputValue(new Date()),
+      channel: 'WhatsApp',
+      buyerName: '',
+      note: '',
+      updateSkuPricing: true,
+    });
+    setSaleModalOpen(true);
+  };
+
+  const selectedSaleItem = useMemo(
+    () => inventory.find((i) => i.id === saleForm.itemId) || null,
+    [inventory, saleForm.itemId]
+  );
+
+  const handleSelectSaleItem = (nextId) => {
+    const item = inventory.find((i) => i.id === nextId);
+    if (!item) return;
+    const firstColor =
+      item.category === 'Rubber'
+        ? RUBBER_COLORS.find((c) => (Number(item.colors?.[c.key]) || 0) > 0)?.key || 'red'
+        : 'blade';
+    setSaleForm((prev) => ({
+      ...prev,
+      itemId: nextId,
+      variant: firstColor,
+      unitSellPrice: Number(item.sellPrice) || 0,
+      unitCostPrice: Number(item.costPrice) || 0,
+    }));
+  };
+
+  const handleRecordSale = async (e) => {
+    e.preventDefault();
+    if (!selectedSaleItem || submittingSale) return;
+    setSubmittingSale(true);
+
+    const qty = Math.max(1, Math.floor(Number(saleForm.qty) || 1));
+    const unitSell = Math.max(0, Number(saleForm.unitSellPrice) || 0);
+    const unitCost = Math.max(0, Number(saleForm.unitCostPrice) || 0);
+    const totalRevenue = qty * unitSell;
+    const totalCost = qty * unitCost;
+    const profit = totalRevenue - totalCost;
+    const soldAtIso = saleForm.soldAt
+      ? new Date(saleForm.soldAt).toISOString()
+      : new Date().toISOString();
+
+    const variantLabel =
+      selectedSaleItem.category === 'Rubber'
+        ? RUBBER_COLORS.find((c) => c.key === saleForm.variant)?.label || saleForm.variant
+        : 'Blade';
+
+    const newSale = {
+      id: `sale-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+      soldAt: soldAtIso,
+      itemId: selectedSaleItem.id,
+      itemName: selectedSaleItem.name,
+      brand: selectedSaleItem.brand,
+      category: selectedSaleItem.category,
+      variant: variantLabel,
+      colorKey: selectedSaleItem.category === 'Rubber' ? saleForm.variant : null,
+      qty,
+      unitSellPrice: unitSell,
+      unitCostPrice: unitCost,
+      totalRevenue,
+      totalCost,
+      profit,
+      channel: saleForm.channel,
+      buyerName: saleForm.buyerName.trim(),
+      note: saleForm.note.trim(),
+      soldBy: actor,
+      voided: false,
+    };
+
+    if (cloudSynced && activePin) {
+      try {
+        const res = await fetch('/api/admin/sale', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': activePin,
+          },
+          body: JSON.stringify({
+            sale: newSale,
+            updateSkuPricing: saleForm.updateSkuPricing,
+          }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.sale) setSales((prev) => [data.sale, ...prev]);
+          if (data.item) {
+            const hydratedItem = hydrateSavedInventory([data.item])[0];
+            setInventory((prev) => prev.map((i) => (i.id === hydratedItem.id ? hydratedItem : i)));
+          }
+          setSaleModalOpen(false);
+          setSubmittingSale(false);
+          showToast(`Saved live! Sold ${qty}x ${selectedSaleItem.name} • Profit ${formatInr(profit)}`);
+          return;
+        }
+      } catch {
+        // Fallback below if offline
+      }
+    }
+
+    setInventory((prev) =>
+      prev.map((item) => {
+        if (item.id !== selectedSaleItem.id) return item;
+        const updated = { ...item };
+        if (saleForm.updateSkuPricing) {
+          if (unitCost > 0) updated.costPrice = unitCost;
+          if (unitSell > 0) updated.sellPrice = unitSell;
+        }
+        if (item.category === 'Rubber') {
+          const cur = Number(item.colors?.[saleForm.variant]) || 0;
+          updated.colors = {
+            ...(item.colors || {}),
+            [saleForm.variant]: Math.max(0, cur - qty),
+          };
+        } else {
+          updated.qty = Math.max(0, (Number(item.qty) || 0) - qty);
+        }
+        return updated;
+      })
+    );
+
+    setSales((prev) => [newSale, ...prev]);
+    setSaleModalOpen(false);
+    setSubmittingSale(false);
+    showToast(`Sold ${qty}x ${selectedSaleItem.name} • Profit ${formatInr(profit)}`);
+  };
+
+  const handleUndoSale = async (saleId) => {
+    const target = sales.find((s) => s.id === saleId);
+    if (!target || target.voided) return;
+    if (!window.confirm(`Undo this sale and add ${target.qty}x ${target.itemName} back to stock?`)) {
+      return;
+    }
+
+    if (cloudSynced && activePin) {
+      try {
+        const res = await fetch('/api/admin/sale/undo', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': activePin,
+          },
+          body: JSON.stringify({ saleId, updatedBy: actor }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.item) {
+            const hydratedItem = hydrateSavedInventory([data.item])[0];
+            setInventory((prev) => prev.map((i) => (i.id === hydratedItem.id ? hydratedItem : i)));
+          }
+          setSales((prev) => prev.map((s) => (s.id === saleId ? { ...s, voided: true } : s)));
+          showToast(`Restored ${target.qty}x ${target.itemName} to live stock.`);
+          return;
+        }
+      } catch {
+        // Fallback below
+      }
+    }
+
+    setInventory((prev) =>
+      prev.map((item) => {
+        if (item.id !== target.itemId) return item;
+        if (item.category === 'Rubber' && target.colorKey) {
+          return {
+            ...item,
+            colors: {
+              ...(item.colors || {}),
+              [target.colorKey]: (Number(item.colors?.[target.colorKey]) || 0) + target.qty,
+            },
+          };
+        }
+        return { ...item, qty: (Number(item.qty) || 0) + target.qty };
+      })
+    );
+    setSales((prev) => prev.map((s) => (s.id === saleId ? { ...s, voided: true } : s)));
+    showToast(`Restored ${target.qty}x ${target.itemName} back to stock.`);
+  };
+
+  const handleAddNewSku = async (e) => {
+    e.preventDefault();
+    const cleanName = newSkuForm.name.trim();
+    if (!cleanName || submittingItem) return;
+    setSubmittingItem(true);
+
+    const newItem = {
+      id: `custom-${Date.now()}`,
+      category: newSkuForm.category,
+      brand: newSkuForm.brand.trim() || 'Other',
+      name: cleanName,
+      rawName: cleanName,
+      image: getDefaultCategoryImage(newSkuForm.category),
+      specs: `${newSkuForm.brand.trim() || 'Other'} • ${newSkuForm.category}`,
+      costPrice: Math.max(0, Number(newSkuForm.costPrice) || 0),
+      sellPrice: Math.max(0, Number(newSkuForm.sellPrice) || 0),
+      mrpPrice: 0,
+      ...(newSkuForm.category === 'Rubber'
+        ? {
+            colors: {
+              red: Math.max(0, Number(newSkuForm.red) || 0),
+              black: Math.max(0, Number(newSkuForm.black) || 0),
+              green: Math.max(0, Number(newSkuForm.green) || 0),
+              blue: Math.max(0, Number(newSkuForm.blue) || 0),
+              violet: Math.max(0, Number(newSkuForm.violet) || 0),
+            },
+          }
+        : { qty: Math.max(0, Number(newSkuForm.qty) || 0) }),
+    };
+
+    if (cloudSynced && activePin) {
+      try {
+        const res = await fetch('/api/admin/item', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': activePin,
+          },
+          body: JSON.stringify({ item: newItem, updatedBy: actor }),
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const savedItem = hydrateSavedInventory([data.item || newItem])[0];
+          setInventory((prev) => [savedItem, ...prev]);
+          setAddModalOpen(false);
+          setSubmittingItem(false);
+          setNewSkuForm({
+            category: 'Rubber',
+            brand: 'Butterfly',
+            name: '',
+            costPrice: 0,
+            sellPrice: 0,
+            qty: 1,
+            red: 1,
+            black: 1,
+            green: 0,
+            blue: 0,
+            violet: 0,
+          });
+          showToast(`Added ${cleanName} live for both You & Dad!`);
+          return;
+        }
+      } catch {
+        // Fallback below
+      }
+    }
+
+    setInventory((prev) => [newItem, ...prev]);
+    setAddModalOpen(false);
+    setSubmittingItem(false);
+    showToast(`Added ${cleanName} to stock.`);
+  };
+
+  // CSV & Backup Exports
+  const handleExportStockCsv = () => {
+    const header = [
+      'Category',
+      'Brand',
+      'Product Name',
+      'Red',
+      'Black',
+      'Green',
+      'Blue',
+      'Violet',
+      'Blade Qty',
+      'Total Stock',
+      'Cost Price (INR)',
+      'Sell Price (INR)',
+      'Profit / Unit (INR)',
+    ];
+    const rows = inventory.map((i) => {
+      const total = getItemTotalStock(i);
+      const cost = Number(i.costPrice) || 0;
+      const sell = Number(i.sellPrice) || 0;
+      return [
+        i.category,
+        i.brand,
+        i.name,
+        i.category === 'Rubber' ? i.colors?.red || 0 : '',
+        i.category === 'Rubber' ? i.colors?.black || 0 : '',
+        i.category === 'Rubber' ? i.colors?.green || 0 : '',
+        i.category === 'Rubber' ? i.colors?.blue || 0 : '',
+        i.category === 'Rubber' ? i.colors?.violet || 0 : '',
+        i.category === 'Blade' ? i.qty || 0 : '',
+        total,
+        cost,
+        sell,
+        sell > 0 && cost > 0 ? sell - cost : '',
+      ]
+        .map(escapeCsvCell)
+        .join(',');
+    });
+    downloadTextFile(
+      `tabletrex-stock-${new Date().toISOString().slice(0, 10)}.csv`,
+      [header.map(escapeCsvCell).join(','), ...rows].join('\n'),
+      'text/csv;charset=utf-8'
+    );
+    showToast('Downloaded Stock CSV.');
+  };
+
+  const handleExportSalesCsv = () => {
+    const header = [
+      'Date & Time (IST)',
+      'Sold By',
+      'Brand',
+      'Item',
+      'Color / Type',
+      'Qty',
+      'Sold Price / Unit',
+      'Cost Price / Unit',
+      'Total Sale',
+      'Net Profit',
+      'Channel',
+      'Buyer',
+      'Note',
+    ];
+    const rows = sales
+      .filter((s) => !s.voided)
+      .map((s) =>
+        [
+          formatDateTimeIst(s.soldAt),
+          s.soldBy || 'Owner',
+          s.brand,
+          s.itemName,
+          s.variant,
+          s.qty,
+          s.unitSellPrice,
+          s.unitCostPrice,
+          s.totalRevenue,
+          s.profit,
+          s.channel,
+          s.buyerName || '',
+          s.note || '',
+        ]
+          .map(escapeCsvCell)
+          .join(',')
+      );
+    downloadTextFile(
+      `tabletrex-sales-${new Date().toISOString().slice(0, 10)}.csv`,
+      [header.map(escapeCsvCell).join(','), ...rows].join('\n'),
+      'text/csv;charset=utf-8'
+    );
+    showToast('Downloaded Sales CSV.');
+  };
+
+  const handleExportJsonBackup = () => {
+    downloadTextFile(
+      `tabletrex-backup-${new Date().toISOString().slice(0, 10)}.json`,
+      JSON.stringify({ exportedAt: new Date().toISOString(), inventory, sales }, null, 2),
+      'application/json;charset=utf-8'
+    );
+    showToast('Saved full JSON backup.');
+  };
+
+  const handleImportJsonBackup = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        if (!Array.isArray(parsed.inventory)) {
+          alert('Invalid backup file.');
+          return;
+        }
+        const hydrated = hydrateSavedInventory(parsed.inventory);
+        if (cloudSynced && activePin) {
+          await fetch('/api/admin/seed', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': activePin },
+            body: JSON.stringify({ items: hydrated, force: true, updatedBy: actor }),
+          });
+        }
+        setInventory(hydrated);
+        if (Array.isArray(parsed.sales)) setSales(parsed.sales);
+        showToast('Backup restored!');
+      } catch {
+        alert('Could not read JSON file.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  };
+
+  const handleResetToSeed = async () => {
+    if (!window.confirm('Reset stock counts back to the original 11-page PDF sheet?')) return;
+    const fresh = buildSeedInventory();
+    if (cloudSynced && activePin) {
+      await fetch('/api/admin/seed', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': activePin },
+        body: JSON.stringify({ items: fresh, force: true, updatedBy: actor }),
+      });
+    }
+    setInventory(fresh);
+    showToast('Stock reset to original PDF counts.');
+  };
+
+  const handleChangePin = async (e) => {
+    e.preventDefault();
+    const p1 = pinChangeForm.newPin.trim();
+    if (p1.length < 4 || p1 !== pinChangeForm.confirmPin.trim()) {
+      alert('PIN must match and be at least 4 characters.');
+      return;
+    }
+
+    if (cloudSynced && activePin) {
+      const res = await fetch('/api/admin/pin', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Admin-Pin': activePin },
+        body: JSON.stringify({ newPin: p1 }),
+      });
+      if (!res.ok) {
+        alert('Could not update PIN on cloud.');
+        return;
+      }
+    }
+
+    setActivePin(p1);
+    window.sessionStorage.setItem(STORAGE_KEYS.sessionPin, p1);
+    window.localStorage.setItem(STORAGE_KEYS.pin, p1);
+    setPinChangeForm({ newPin: '', confirmPin: '' });
+    showToast('Shared PIN updated across all devices!');
+  };
+
+  if (!mounted) {
+    return (
+      <div className="tt-pin-wrap">
+        <div style={{ fontSize: '0.9rem', color: '#6B6558' }}>Loading TableTrex Admin…</div>
+      </div>
+    );
+  }
+
+  // PIN SCREEN
+  if (!unlocked) {
+    return (
+      <div className="tt-pin-wrap">
+        <div className="tt-pin-card">
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '16px' }}>
+            <span className="tt-admin-logo-mark">TT</span>
+            <div>
+              <div style={{ fontSize: '0.68rem', fontWeight: 700, color: '#C9561E', letterSpacing: '0.08em' }}>
+                TABLETREX OWNER PANEL
+              </div>
+              <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.9rem', lineHeight: 1 }}>
+                Stock &amp; Sales Admin
+              </h1>
+            </div>
+          </div>
+
+          <p style={{ fontSize: '0.82rem', fontWeight: 500, color: '#6B6558', marginBottom: '18px', lineHeight: 1.5 }}>
+            Enter your shared PIN to access live synced stock counts, prices, and sales across your phone and laptop.
+          </p>
+
+          <form onSubmit={handleUnlock} className="tt-form-stack">
+            <div>
+              <label className="tt-field-label">Shared PIN</label>
+              <input
+                type="password"
+                inputMode="numeric"
+                autoFocus
+                value={pinInput}
+                onChange={(e) => setPinInput(e.target.value)}
+                placeholder="Default PIN: 2026"
+                className="tt-input"
+              />
+              {pinError && (
+                <div style={{ color: '#B42318', fontSize: '0.75rem', marginTop: '6px' }}>{pinError}</div>
+              )}
+            </div>
+            <button
+              type="submit"
+              disabled={unlocking}
+              className="tt-btn tt-btn-primary"
+              style={{ padding: '12px 18px' }}
+            >
+              {unlocking ? 'Connecting & Syncing…' : 'Unlock Stock Panel'}
+            </button>
+          </form>
+
+          <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid rgba(17,17,16,0.1)', display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem' }}>
+            <Link href="/" style={{ color: '#6B6558', textDecoration: 'none' }}>
+              ← Back to Store
+            </Link>
+            <Link href="/stats" style={{ color: '#C9561E', textDecoration: 'none' }}>
+              Store Stats →
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="tt-admin-page">
+      {toastMsg && <div className="tt-toast">{toastMsg}</div>}
+
+      {/* Top TableTrex Header */}
+      <header className="tt-admin-header">
+        <div className="tt-admin-header-inner">
+          <div className="tt-admin-brand-group">
+            <Link href="/" className="tt-admin-logo-link" title="Back to Storefront">
+              <span className="tt-admin-logo-mark">TT</span>
+              <div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
+                  <div className="tt-admin-title">TableTrex Stock Room</div>
+                  <span className={`tt-sync-badge ${cloudSynced ? 'live' : 'local'}`}>
+                    {cloudSynced ? '● Live Cloud Synced' : '○ Local Preview'}
+                  </span>
+                </div>
+                <div className="tt-admin-subtitle">
+                  {kpis.totalSkus} Products • {kpis.totalUnits.toLocaleString('en-IN')} Units Ready
+                </div>
+              </div>
+            </Link>
+          </div>
+
+          <div className="tt-admin-header-actions">
+            <div className="tt-actor-switch" title="Choose who is recording stock/sales">
+              {['You', 'Dad'].map((person) => (
+                <button
+                  key={person}
+                  type="button"
+                  onClick={() => handleSelectActor(person)}
+                  className={actor === person ? 'active' : ''}
+                >
+                  {person}
+                </button>
+              ))}
+            </div>
+
+            {cloudSynced && (
+              <button
+                type="button"
+                onClick={() => fetchCloudState(activePin)}
+                disabled={syncing}
+                className="tt-btn tt-btn-dark-ghost"
+              >
+                {syncing ? 'Syncing…' : '↻ Sync'}
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={() => openSaleModalForItem(inventory[0])}
+              className="tt-btn tt-btn-green"
+            >
+              + Record a Sale
+            </button>
+            <button
+              type="button"
+              onClick={() => setAddModalOpen(true)}
+              className="tt-btn tt-btn-primary"
+            >
+              + Add New Product
+            </button>
+            <button type="button" onClick={handleLock} className="tt-btn tt-btn-dark-ghost">
+              Lock
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main className="tt-admin-main">
+        {/* Clean 4-Card Summary */}
+        <section className="tt-kpi-grid">
+          <div className="tt-kpi-card">
+            <div className="tt-kpi-label">Total Stock on Hand</div>
+            <div className="tt-kpi-value">{kpis.totalUnits.toLocaleString('en-IN')}</div>
+            <div className="tt-kpi-meta">
+              <span>{kpis.totalRubberSheets.toLocaleString('en-IN')} Rubbers</span>
+              <span>•</span>
+              <span>{kpis.totalBlades.toLocaleString('en-IN')} Blades</span>
+            </div>
+          </div>
+
+          <div className="tt-kpi-card">
+            <div className="tt-kpi-label">Stock Value (Cost vs Retail)</div>
+            <div className="tt-kpi-value">{formatInr(kpis.totalCostVal)}</div>
+            <div className="tt-kpi-meta">
+              <span>Sell Value: {formatInr(kpis.totalRetailVal)}</span>
+              {kpis.missingCostCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('stock');
+                    setStockFilter('nocost');
+                  }}
+                  className="tt-kpi-link-btn"
+                >
+                  {kpis.missingCostCount} need Cost ₹
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="tt-kpi-card">
+            <div className="tt-kpi-label">Total Sales Revenue</div>
+            <div className="tt-kpi-value orange">{formatInr(kpis.totalRevenue)}</div>
+            <div className="tt-kpi-meta">
+              <span>{kpis.salesCount} orders</span>
+              <span>•</span>
+              <span>{kpis.totalUnitsSold} items sold</span>
+            </div>
+          </div>
+
+          <div className="tt-kpi-card">
+            <div className="tt-kpi-label">Net Profit Earned</div>
+            <div className="tt-kpi-value green">{formatInr(kpis.totalProfit)}</div>
+            <div className="tt-kpi-meta">
+              <span>Profit Margin: {kpis.marginPct}%</span>
+              {kpis.lowStockCount > 0 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setActiveTab('stock');
+                    setStockFilter('low');
+                  }}
+                  className="tt-kpi-link-btn"
+                >
+                  {kpis.lowStockCount} low stock
+                </button>
+              )}
+            </div>
+          </div>
+        </section>
+
+        {/* Simple 3-Tab Switcher */}
+        <div className="tt-tabs-bar">
+          <div className="tt-tabs-list">
+            <button
+              type="button"
+              onClick={() => setActiveTab('stock')}
+              className={`tt-tab-btn ${activeTab === 'stock' ? 'active' : ''}`}
+            >
+              1. My Stock ({kpis.totalSkus})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('sales')}
+              className={`tt-tab-btn ${activeTab === 'sales' ? 'active' : ''}`}
+            >
+              2. Sold History &amp; Profit ({kpis.salesCount})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('settings')}
+              className={`tt-tab-btn ${activeTab === 'settings' ? 'active' : ''}`}
+            >
+              3. Export &amp; Settings
+            </button>
+          </div>
+        </div>
+
+        {/* ===================== TAB 1: PRODUCT STOCK SHOWCASE ===================== */}
+        {activeTab === 'stock' && (
+          <>
+            <section className="tt-toolbar">
+              <div className="tt-toolbar-row">
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search product or brand (e.g. Tenergy 05, Viscaria, Mark V)…"
+                  className="tt-input"
+                />
+
+                <select
+                  value={categoryFilter}
+                  onChange={(e) => setCategoryFilter(e.target.value)}
+                  className="tt-select"
+                >
+                  <option value="All">All Products</option>
+                  <option value="Rubber">Rubbers Only</option>
+                  <option value="Blade">Blades Only</option>
+                </select>
+
+                <select
+                  value={brandFilter}
+                  onChange={(e) => setBrandFilter(e.target.value)}
+                  className="tt-select"
+                >
+                  {allBrands.map((b) => (
+                    <option key={b} value={b}>
+                      {b === 'All' ? 'All Brands' : b}
+                    </option>
+                  ))}
+                </select>
+
+                <select
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value)}
+                  className="tt-select"
+                >
+                  <option value="sheet">Sheet Order</option>
+                  <option value="stock_desc">Most Stock First</option>
+                  <option value="stock_asc">Lowest Stock First</option>
+                  <option value="name">Name A–Z</option>
+                </select>
+
+                <div className="tt-view-toggle" title="Switch display layout">
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('cards')}
+                    className={viewMode === 'cards' ? 'active' : ''}
+                  >
+                    Showcase Cards
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setViewMode('table')}
+                    className={viewMode === 'table' ? 'active' : ''}
+                  >
+                    Compact List
+                  </button>
+                </div>
+              </div>
+
+              <div className="tt-filter-pills">
+                <div className="tt-pills-group">
+                  {[
+                    { id: 'All', label: 'All Items' },
+                    { id: 'in', label: 'In Stock' },
+                    { id: 'low', label: 'Low Stock (1–3)' },
+                    { id: 'out', label: 'Out of Stock (0)' },
+                    { id: 'nocost', label: 'Need Cost Price ₹' },
+                  ].map((pill) => (
+                    <button
+                      key={pill.id}
+                      type="button"
+                      onClick={() => setStockFilter(pill.id)}
+                      className={`tt-pill ${stockFilter === pill.id ? 'active' : ''}`}
+                    >
+                      {pill.label}
+                    </button>
+                  ))}
+                </div>
+                <span style={{ fontSize: '0.76rem', color: '#6B6558' }}>
+                  Showing <strong>{displayedInventory.length}</strong> of {filteredInventory.length}{' '}
+                  matching products
+                </span>
+              </div>
+            </section>
+
+            {/* VIEW A: PRODUCT SHOWCASE CARDS */}
+            {viewMode === 'cards' ? (
+              <section className="tt-product-grid">
+                {displayedInventory.map((item) => {
+                  const total = getItemTotalStock(item);
+                  const cost = Number(item.costPrice) || 0;
+                  const sell = Number(item.sellPrice) || 0;
+                  const profit = cost > 0 && sell > 0 ? sell - cost : null;
+                  const showAllColors =
+                    expandedColorIds[item.id] ||
+                    (Number(item.colors?.green) || 0) > 0 ||
+                    (Number(item.colors?.blue) || 0) > 0 ||
+                    (Number(item.colors?.violet) || 0) > 0;
+
+                  const visibleColors = showAllColors
+                    ? RUBBER_COLORS
+                    : RUBBER_COLORS.slice(0, 2);
+
+                  const stockClass =
+                    total === 0 ? 'tt-stock-zero' : total <= 3 ? 'tt-stock-low' : 'tt-stock-ok';
+
+                  return (
+                    <article key={item.id} className="tt-product-card">
+                      <div className="tt-card-media">
+                        <span className="tt-card-brand-badge">{item.brand}</span>
+                        <span className={`tt-card-stock-badge ${stockClass}`}>
+                          {total === 0 ? 'Out of Stock' : `${total} in stock`}
+                        </span>
+                        <img
+                          src={item.image || getDefaultCategoryImage(item.category)}
+                          alt={item.name}
+                          loading="lazy"
+                        />
+                      </div>
+
+                      <div className="tt-card-body">
+                        <div className="tt-card-title-row">
+                          <div>
+                            <h3 className="tt-card-title">{item.name}</h3>
+                            <p className="tt-card-specs">
+                              {item.category}
+                              {item.storeProductName ? ' • Listed on TableTrex' : ''}
+                            </p>
+                          </div>
+                          {item.storeProductId && (
+                            <Link
+                              href={`/products/${item.storeProductId}`}
+                              target="_blank"
+                              className="tt-site-link"
+                            >
+                              View ↗
+                            </Link>
+                          )}
+                        </div>
+
+                        <div className="tt-stock-box">
+                          <div className="tt-stock-box-header">
+                            <span>{item.category === 'Rubber' ? 'Stock by Color' : 'Blade Stock'}</span>
+                            {item.category === 'Rubber' && !showAllColors && (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setExpandedColorIds((prev) => ({ ...prev, [item.id]: true }))
+                                }
+                                className="tt-more-colors-btn"
+                              >
+                                + Green / Blue / Violet
+                              </button>
+                            )}
+                          </div>
+
+                          {item.category === 'Rubber' ? (
+                            <div className="tt-color-rows">
+                              {visibleColors.map((c) => {
+                                const val = Number(item.colors?.[c.key]) || 0;
+                                return (
+                                  <div key={c.key} className="tt-color-stepper">
+                                    <span className="tt-color-label">
+                                      <span
+                                        className="tt-color-dot"
+                                        style={{ backgroundColor: COLOR_HEX[c.key] }}
+                                      />
+                                      {c.label}
+                                    </span>
+                                    <div className="tt-stepper-controls">
+                                      <button
+                                        type="button"
+                                        className="tt-step-btn"
+                                        onClick={() =>
+                                          updateRubberColor(item.id, c.key, Math.max(0, val - 1))
+                                        }
+                                      >
+                                        −
+                                      </button>
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        value={val}
+                                        onChange={(e) =>
+                                          updateRubberColor(item.id, c.key, e.target.value)
+                                        }
+                                        className="tt-step-input"
+                                      />
+                                      <button
+                                        type="button"
+                                        className="tt-step-btn"
+                                        onClick={() => updateRubberColor(item.id, c.key, val + 1)}
+                                      >
+                                        +
+                                      </button>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className="tt-color-stepper">
+                              <span className="tt-color-label">Pieces Ready</span>
+                              <div className="tt-stepper-controls">
+                                <button
+                                  type="button"
+                                  className="tt-step-btn"
+                                  onClick={() =>
+                                    updateItemField(item.id, 'qty', Math.max(0, total - 1))
+                                  }
+                                >
+                                  −
+                                </button>
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={total}
+                                  onChange={(e) => updateItemField(item.id, 'qty', e.target.value)}
+                                  className="tt-step-input"
+                                />
+                                <button
+                                  type="button"
+                                  className="tt-step-btn"
+                                  onClick={() => updateItemField(item.id, 'qty', total + 1)}
+                                >
+                                  +
+                                </button>
+                              </div>
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="tt-price-grid">
+                          <div className={`tt-price-cell ${total > 0 && cost === 0 ? 'needs-cost' : ''}`}>
+                            <label>Cost Price</label>
+                            <div className="tt-price-input-wrap">
+                              <span>₹</span>
+                              <input
+                                type="number"
+                                min="0"
+                                value={cost}
+                                onChange={(e) =>
+                                  updateItemField(item.id, 'costPrice', e.target.value)
+                                }
+                                className="tt-price-input"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="tt-price-cell">
+                            <label>Sell Price</label>
+                            <div className="tt-price-input-wrap">
+                              <span>₹</span>
+                              <input
+                                type="number"
+                                min="0"
+                                value={sell}
+                                onChange={(e) =>
+                                  updateItemField(item.id, 'sellPrice', e.target.value)
+                                }
+                                className="tt-price-input"
+                              />
+                            </div>
+                          </div>
+
+                          <div className="tt-price-cell">
+                            <label>Profit / Pc</label>
+                            {profit !== null ? (
+                              <div className={`tt-profit-val ${profit >= 0 ? 'pos' : 'neg'}`}>
+                                {profit >= 0 ? '+' : ''}
+                                {formatInr(profit)}
+                              </div>
+                            ) : (
+                              <div className="tt-profit-val empty">Set ₹</div>
+                            )}
+                          </div>
+                        </div>
+
+                        <div className="tt-card-footer">
+                          <span style={{ fontSize: '0.72rem', color: '#6B6558' }}>
+                            Stock Worth: <strong>{formatInr(total * (sell || cost))}</strong>
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => openSaleModalForItem(item)}
+                            className="tt-btn tt-btn-primary tt-btn-sm"
+                          >
+                            Record Sale →
+                          </button>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </section>
+            ) : (
+              /* VIEW B: COMPACT TABLE VIEW */
+              <section className="tt-table-card">
+                <div className="tt-table-scroll">
+                  <table className="tt-table">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Stock Breakdown</th>
+                        <th style={{ textAlign: 'center' }}>Total</th>
+                        <th>Cost ₹</th>
+                        <th>Sell ₹</th>
+                        <th>Profit / Pc</th>
+                        <th style={{ textAlign: 'right' }}>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {displayedInventory.map((item) => {
+                        const total = getItemTotalStock(item);
+                        const cost = Number(item.costPrice) || 0;
+                        const sell = Number(item.sellPrice) || 0;
+                        const profit = cost > 0 && sell > 0 ? sell - cost : null;
+                        return (
+                          <tr key={item.id}>
+                            <td>
+                              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                                <span className="tt-mini-thumb">
+                                  <img
+                                    src={item.image || getDefaultCategoryImage(item.category)}
+                                    alt={item.name}
+                                    loading="lazy"
+                                  />
+                                </span>
+                                <div>
+                                  <div style={{ fontWeight: 800 }}>{item.name}</div>
+                                  <div style={{ fontSize: '0.72rem', color: '#6B6558' }}>
+                                    {item.brand} • {item.category}
+                                  </div>
+                                </div>
+                              </div>
+                            </td>
+                            <td>
+                              {item.category === 'Rubber' ? (
+                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                                  {RUBBER_COLORS.map((c) => (
+                                    <label
+                                      key={c.key}
+                                      style={{
+                                        display: 'inline-flex',
+                                        alignItems: 'center',
+                                        gap: '4px',
+                                        background: '#ffffff',
+                                        border: '1px solid rgba(17,17,16,0.14)',
+                                        borderRadius: '8px',
+                                        padding: '3px 7px',
+                                        fontSize: '0.72rem',
+                                      }}
+                                    >
+                                      <span
+                                        className="tt-color-dot"
+                                        style={{ backgroundColor: COLOR_HEX[c.key] }}
+                                      />
+                                      {c.short}
+                                      <input
+                                        type="number"
+                                        min="0"
+                                        value={Number(item.colors?.[c.key]) || 0}
+                                        onChange={(e) =>
+                                          updateRubberColor(item.id, c.key, e.target.value)
+                                        }
+                                        style={{
+                                          width: '36px',
+                                          border: 'none',
+                                          textAlign: 'center',
+                                          fontWeight: 800,
+                                          outline: 'none',
+                                        }}
+                                      />
+                                    </label>
+                                  ))}
+                                </div>
+                              ) : (
+                                <input
+                                  type="number"
+                                  min="0"
+                                  value={total}
+                                  onChange={(e) => updateItemField(item.id, 'qty', e.target.value)}
+                                  className="tt-input"
+                                  style={{ width: '78px', padding: '6px 10px' }}
+                                />
+                              )}
+                            </td>
+                            <td style={{ textAlign: 'center', fontWeight: 800 }}>{total}</td>
+                            <td>
+                              <input
+                                type="number"
+                                min="0"
+                                value={cost}
+                                onChange={(e) =>
+                                  updateItemField(item.id, 'costPrice', e.target.value)
+                                }
+                                className="tt-input"
+                                style={{ width: '92px', padding: '6px 10px' }}
+                              />
+                            </td>
+                            <td>
+                              <input
+                                type="number"
+                                min="0"
+                                value={sell}
+                                onChange={(e) =>
+                                  updateItemField(item.id, 'sellPrice', e.target.value)
+                                }
+                                className="tt-input"
+                                style={{ width: '92px', padding: '6px 10px' }}
+                              />
+                            </td>
+                            <td style={{ fontWeight: 800, color: profit >= 0 ? '#1B8A4B' : '#B42318' }}>
+                              {profit !== null ? `${profit >= 0 ? '+' : ''}${formatInr(profit)}` : '—'}
+                            </td>
+                            <td style={{ textAlign: 'right' }}>
+                              <button
+                                type="button"
+                                onClick={() => openSaleModalForItem(item)}
+                                className="tt-btn tt-btn-primary tt-btn-sm"
+                              >
+                                Sell
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+            )}
+
+            {filteredInventory.length === 0 && (
+              <div className="tt-kpi-card" style={{ textAlign: 'center', padding: '40px 20px' }}>
+                <p style={{ color: '#6B6558' }}>No matching products found. Try clearing your filters.</p>
+              </div>
+            )}
+
+            {displayedInventory.length < filteredInventory.length && (
+              <div style={{ display: 'flex', justifyContent: 'center', gap: '12px', paddingTop: '8px' }}>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 48)}
+                  className="tt-btn"
+                >
+                  Load 48 More ({filteredInventory.length - displayedInventory.length} remaining)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredInventory.length)}
+                  className="tt-btn tt-btn-primary"
+                >
+                  Show All {filteredInventory.length}
+                </button>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ===================== TAB 2: SOLD HISTORY & PROFIT ===================== */}
+        {activeTab === 'sales' && (
+          <>
+            <section className="tt-toolbar">
+              <div className="tt-toolbar-row" style={{ gridTemplateColumns: '2fr 1fr auto auto' }}>
+                <input
+                  type="text"
+                  value={salesSearch}
+                  onChange={(e) => setSalesSearch(e.target.value)}
+                  placeholder="Search sold product, buyer, Dad/You, channel…"
+                  className="tt-input"
+                />
+                <select
+                  value={salesRange}
+                  onChange={(e) => setSalesRange(e.target.value)}
+                  className="tt-select"
+                >
+                  <option value="all">All Dates</option>
+                  <option value="today">Today</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="month">This Month</option>
+                  <option value="custom">Custom Dates</option>
+                </select>
+                <button type="button" onClick={handleExportSalesCsv} className="tt-btn">
+                  Export Sales CSV
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openSaleModalForItem(inventory[0])}
+                  className="tt-btn tt-btn-green"
+                >
+                  + Record Sale
+                </button>
+              </div>
+
+              {salesRange === 'custom' && (
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <label style={{ fontSize: '0.78rem' }}>
+                    From:{' '}
+                    <input
+                      type="date"
+                      value={dateFrom}
+                      onChange={(e) => setDateFrom(e.target.value)}
+                      className="tt-input"
+                      style={{ width: 'auto', marginLeft: '6px' }}
+                    />
+                  </label>
+                  <label style={{ fontSize: '0.78rem' }}>
+                    To:{' '}
+                    <input
+                      type="date"
+                      value={dateTo}
+                      onChange={(e) => setDateTo(e.target.value)}
+                      className="tt-input"
+                      style={{ width: 'auto', marginLeft: '6px' }}
+                    />
+                  </label>
+                </div>
+              )}
+            </section>
+
+            <section className="tt-table-card">
+              <div className="tt-table-scroll">
+                <table className="tt-table">
+                  <thead>
+                    <tr>
+                      <th>When Sold (IST)</th>
+                      <th>Product &amp; Color</th>
+                      <th style={{ textAlign: 'center' }}>Qty</th>
+                      <th style={{ textAlign: 'right' }}>Sold For</th>
+                      <th style={{ textAlign: 'right' }}>Cost</th>
+                      <th style={{ textAlign: 'right' }}>Your Profit</th>
+                      <th>Buyer / Who Sold</th>
+                      <th style={{ textAlign: 'right' }}>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {filteredSales.map((s) => (
+                      <tr key={s.id}>
+                        <td style={{ fontSize: '0.78rem', color: '#6B6558', whiteSpace: 'nowrap' }}>
+                          {formatDateTimeIst(s.soldAt)}
+                        </td>
+                        <td>
+                          <div style={{ fontWeight: 800 }}>{s.itemName}</div>
+                          <div style={{ fontSize: '0.74rem', color: '#6B6558' }}>
+                            {s.brand} • {s.variant}
+                          </div>
+                        </td>
+                        <td style={{ textAlign: 'center', fontWeight: 800 }}>{s.qty}</td>
+                        <td style={{ textAlign: 'right', fontWeight: 800 }}>
+                          {formatInr(s.totalRevenue)}
+                          <div style={{ fontSize: '0.7rem', color: '#6B6558', fontWeight: 500 }}>
+                            {formatInr(s.unitSellPrice)} / pc
+                          </div>
+                        </td>
+                        <td style={{ textAlign: 'right' }}>
+                          {formatInr(s.totalCost)}
+                          <div style={{ fontSize: '0.7rem', color: '#6B6558', fontWeight: 500 }}>
+                            {formatInr(s.unitCostPrice)} / pc
+                          </div>
+                        </td>
+                        <td
+                          style={{
+                            textAlign: 'right',
+                            fontWeight: 800,
+                            color: s.profit >= 0 ? '#1B8A4B' : '#B42318',
+                          }}
+                        >
+                          {s.profit >= 0 ? '+' : ''}
+                          {formatInr(s.profit)}
+                        </td>
+                        <td style={{ fontSize: '0.78rem' }}>
+                          <strong>{s.channel}</strong>
+                          {s.soldBy && (
+                            <span style={{ color: '#C9561E', marginLeft: '6px' }}>({s.soldBy})</span>
+                          )}
+                          {s.buyerName && <div>{s.buyerName}</div>}
+                          {s.note && <div style={{ color: '#6B6558' }}>{s.note}</div>}
+                        </td>
+                        <td style={{ textAlign: 'right' }}>
+                          <button
+                            type="button"
+                            onClick={() => handleUndoSale(s.id)}
+                            className="tt-btn tt-btn-danger-soft tt-btn-sm"
+                          >
+                            Undo Sale
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                    {filteredSales.length === 0 && (
+                      <tr>
+                        <td colSpan={8} style={{ textAlign: 'center', padding: '44px 16px', color: '#6B6558' }}>
+                          No sales recorded yet. Click <strong>Record Sale</strong> on any product card when you or your dad sell something.
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </>
+        )}
+
+        {/* ===================== TAB 3: EXPORT & SETTINGS ===================== */}
+        {activeTab === 'settings' && (
+          <section className="tt-form-grid-2" style={{ gap: '18px' }}>
+            <div className="tt-kpi-card" style={{ padding: '24px' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '8px' }}>
+                Export &amp; Backups
+              </h2>
+              <p style={{ fontSize: '0.8rem', color: '#6B6558', fontWeight: 500, lineHeight: 1.5, marginBottom: '16px' }}>
+                {cloudSynced
+                  ? 'All stock changes and sales sync live across devices via TableTrex Cloud. Download CSV spreadsheets for Excel anytime.'
+                  : 'Running in local preview mode. Download CSV spreadsheets or JSON backups anytime.'}
+              </p>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '20px' }}>
+                <button type="button" onClick={handleExportStockCsv} className="tt-btn">
+                  Download Stock CSV
+                </button>
+                <button type="button" onClick={handleExportSalesCsv} className="tt-btn">
+                  Download Sales CSV
+                </button>
+                <button type="button" onClick={handleExportJsonBackup} className="tt-btn tt-btn-primary">
+                  Download Backup (.json)
+                </button>
+              </div>
+
+              <div style={{ paddingTop: '16px', borderTop: '1px solid rgba(17,17,16,0.1)' }}>
+                <label className="tt-field-label">Restore From Backup (.json)</label>
+                <input type="file" accept=".json,application/json" onChange={handleImportJsonBackup} />
+              </div>
+
+              <div style={{ paddingTop: '16px', marginTop: '16px', borderTop: '1px solid rgba(17,17,16,0.1)' }}>
+                <button type="button" onClick={handleResetToSeed} className="tt-btn tt-btn-danger-soft tt-btn-sm">
+                  Reset Stock Counts Back to Original PDF Sheet
+                </button>
+              </div>
+            </div>
+
+            <div className="tt-kpi-card" style={{ padding: '24px' }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', marginBottom: '8px' }}>
+                Change Shared Admin PIN
+              </h2>
+              <p style={{ fontSize: '0.8rem', color: '#6B6558', fontWeight: 500, marginBottom: '16px' }}>
+                Default PIN is <strong>2026</strong>. Both you and your dad use the same PIN to access the live stock panel.
+              </p>
+              <form onSubmit={handleChangePin} className="tt-form-stack">
+                <div>
+                  <label className="tt-field-label">New PIN (4+ digits)</label>
+                  <input
+                    type="password"
+                    value={pinChangeForm.newPin}
+                    onChange={(e) => setPinChangeForm((p) => ({ ...p, newPin: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <label className="tt-field-label">Confirm New PIN</label>
+                  <input
+                    type="password"
+                    value={pinChangeForm.confirmPin}
+                    onChange={(e) =>
+                      setPinChangeForm((p) => ({ ...p, confirmPin: e.target.value }))
+                    }
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <button type="submit" className="tt-btn tt-btn-green">
+                    Save Shared PIN
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        )}
+      </main>
+
+      {/* ===================== MODAL: RECORD SALE ===================== */}
+      {saleModalOpen && (
+        <div className="tt-modal-backdrop">
+          <div className="tt-modal">
+            <div className="tt-modal-header">
+              <h2 className="tt-modal-title">Record Sale ({actor})</h2>
+              <button
+                type="button"
+                onClick={() => setSaleModalOpen(false)}
+                className="tt-modal-close"
+              >
+                ×
+              </button>
+            </div>
+
+            <form onSubmit={handleRecordSale} className="tt-form-stack">
+              <div>
+                <label className="tt-field-label">Product</label>
+                <select
+                  value={saleForm.itemId}
+                  onChange={(e) => handleSelectSaleItem(e.target.value)}
+                  className="tt-select"
+                >
+                  {inventory.map((i) => (
+                    <option key={i.id} value={i.id}>
+                      {i.brand} — {i.name} ({getItemTotalStock(i)} left)
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {selectedSaleItem?.category === 'Rubber' && (
+                <div>
+                  <label className="tt-field-label">Which Color?</label>
+                  <div className="tt-color-picker-grid">
+                    {RUBBER_COLORS.map((c) => {
+                      const avail = Number(selectedSaleItem.colors?.[c.key]) || 0;
+                      const active = saleForm.variant === c.key;
+                      return (
+                        <button
+                          key={c.key}
+                          type="button"
+                          onClick={() => setSaleForm((f) => ({ ...f, variant: c.key }))}
+                          className={`tt-color-pick-btn ${active ? 'active' : ''}`}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '4px' }}>
+                            <span
+                              className="tt-color-dot"
+                              style={{ backgroundColor: COLOR_HEX[c.key] }}
+                            />
+                            {c.short}
+                          </div>
+                          <div style={{ fontSize: '0.68rem', color: '#6B6558', marginTop: '2px' }}>
+                            ({avail})
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              <div className="tt-form-grid-3">
+                <div>
+                  <label className="tt-field-label">Qty Sold</label>
+                  <input
+                    type="number"
+                    min="1"
+                    required
+                    value={saleForm.qty}
+                    onChange={(e) => setSaleForm((f) => ({ ...f, qty: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <label className="tt-field-label">Sold Price ₹</label>
+                  <input
+                    type="number"
+                    min="0"
+                    required
+                    value={saleForm.unitSellPrice}
+                    onChange={(e) =>
+                      setSaleForm((f) => ({ ...f, unitSellPrice: e.target.value }))
+                    }
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <label className="tt-field-label">Cost Price ₹</label>
+                  <input
+                    type="number"
+                    min="0"
+                    required
+                    value={saleForm.unitCostPrice}
+                    onChange={(e) =>
+                      setSaleForm((f) => ({ ...f, unitCostPrice: e.target.value }))
+                    }
+                    className="tt-input"
+                  />
+                </div>
+              </div>
+
+              <div className="tt-form-grid-2">
+                <div>
+                  <label className="tt-field-label">Date &amp; Time</label>
+                  <input
+                    type="datetime-local"
+                    value={saleForm.soldAt}
+                    onChange={(e) => setSaleForm((f) => ({ ...f, soldAt: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <label className="tt-field-label">Where Sold</label>
+                  <select
+                    value={saleForm.channel}
+                    onChange={(e) => setSaleForm((f) => ({ ...f, channel: e.target.value }))}
+                    className="tt-select"
+                  >
+                    {SALES_CHANNELS.map((c) => (
+                      <option key={c} value={c}>
+                        {c}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="tt-form-grid-2">
+                <div>
+                  <label className="tt-field-label">Buyer Name / Phone</label>
+                  <input
+                    type="text"
+                    value={saleForm.buyerName}
+                    onChange={(e) => setSaleForm((f) => ({ ...f, buyerName: e.target.value }))}
+                    placeholder="Optional"
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <label className="tt-field-label">Note</label>
+                  <input
+                    type="text"
+                    value={saleForm.note}
+                    onChange={(e) => setSaleForm((f) => ({ ...f, note: e.target.value }))}
+                    placeholder="Optional note"
+                    className="tt-input"
+                  />
+                </div>
+              </div>
+
+              {(() => {
+                const q = Math.max(1, Number(saleForm.qty) || 1);
+                const rev = q * (Number(saleForm.unitSellPrice) || 0);
+                const cost = q * (Number(saleForm.unitCostPrice) || 0);
+                const prof = rev - cost;
+                return (
+                  <div className="tt-profit-preview">
+                    <span>
+                      Sale: <strong>{formatInr(rev)}</strong> • Cost:{' '}
+                      <strong>{formatInr(cost)}</strong>
+                    </span>
+                    <strong style={{ color: prof >= 0 ? '#1B8A4B' : '#B42318' }}>
+                      Profit: {formatInr(prof)}
+                    </strong>
+                  </div>
+                );
+              })()}
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '4px' }}>
+                <button
+                  type="button"
+                  onClick={() => setSaleModalOpen(false)}
+                  className="tt-btn"
+                >
+                  Cancel
+                </button>
+                <button type="submit" disabled={submittingSale} className="tt-btn tt-btn-green">
+                  {submittingSale ? 'Saving…' : 'Confirm & Deduct Stock'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* ===================== MODAL: ADD NEW PRODUCT ===================== */}
+      {addModalOpen && (
+        <div className="tt-modal-backdrop">
+          <div className="tt-modal">
+            <div className="tt-modal-header">
+              <h2 className="tt-modal-title">Add New Product</h2>
+              <button
+                type="button"
+                onClick={() => setAddModalOpen(false)}
+                className="tt-modal-close"
+              >
+                ×
+              </button>
+            </div>
+
+            <form onSubmit={handleAddNewSku} className="tt-form-stack">
+              <div className="tt-form-grid-2">
+                <div>
+                  <label className="tt-field-label">Type</label>
+                  <select
+                    value={newSkuForm.category}
+                    onChange={(e) => setNewSkuForm((f) => ({ ...f, category: e.target.value }))}
+                    className="tt-select"
+                  >
+                    <option value="Rubber">Rubber</option>
+                    <option value="Blade">Blade</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="tt-field-label">Brand</label>
+                  <input
+                    type="text"
+                    required
+                    value={newSkuForm.brand}
+                    onChange={(e) => setNewSkuForm((f) => ({ ...f, brand: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="tt-field-label">Product Name</label>
+                <input
+                  type="text"
+                  required
+                  value={newSkuForm.name}
+                  onChange={(e) => setNewSkuForm((f) => ({ ...f, name: e.target.value }))}
+                  placeholder="e.g. Dignics 05 or Viscaria FL"
+                  className="tt-input"
+                />
+              </div>
+
+              <div className="tt-form-grid-2">
+                <div>
+                  <label className="tt-field-label">Cost Price ₹</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={newSkuForm.costPrice}
+                    onChange={(e) => setNewSkuForm((f) => ({ ...f, costPrice: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+                <div>
+                  <label className="tt-field-label">Sell Price ₹</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={newSkuForm.sellPrice}
+                    onChange={(e) => setNewSkuForm((f) => ({ ...f, sellPrice: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+              </div>
+
+              {newSkuForm.category === 'Rubber' ? (
+                <div>
+                  <label className="tt-field-label">Initial Stock by Color</label>
+                  <div className="tt-color-picker-grid">
+                    {RUBBER_COLORS.map((c) => (
+                      <div key={c.key} style={{ textAlign: 'center' }}>
+                        <div style={{ fontSize: '0.68rem', color: '#6B6558', marginBottom: '4px' }}>
+                          {c.label}
+                        </div>
+                        <input
+                          type="number"
+                          min="0"
+                          value={newSkuForm[c.key]}
+                          onChange={(e) =>
+                            setNewSkuForm((f) => ({ ...f, [c.key]: e.target.value }))
+                          }
+                          className="tt-input"
+                          style={{ padding: '7px 4px', textAlign: 'center' }}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div>
+                  <label className="tt-field-label">Initial Qty</label>
+                  <input
+                    type="number"
+                    min="0"
+                    value={newSkuForm.qty}
+                    onChange={(e) => setNewSkuForm((f) => ({ ...f, qty: e.target.value }))}
+                    className="tt-input"
+                  />
+                </div>
+              )}
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '8px', marginTop: '4px' }}>
+                <button
+                  type="button"
+                  onClick={() => setAddModalOpen(false)}
+                  className="tt-btn"
+                >
+                  Cancel
+                </button>
+                <button type="submit" disabled={submittingItem} className="tt-btn tt-btn-primary">
+                  {submittingItem ? 'Adding…' : 'Add Product'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

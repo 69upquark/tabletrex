@@ -40,6 +40,9 @@ export default function Hero() {
         <h1 className="hero-headline-wrap" style={{ marginTop: 0, fontWeight: 'inherit' }}>
           <span className="hero-line-1 text-display">PLAY BEYOND</span>
           <span className="hero-line-2 text-display hero-accent">LIMITS</span>
+          <span style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap' }}>
+            {' '}— TableTrex India Table Tennis Blades, Rubbers &amp; Custom Rackets
+          </span>
         </h1>
 
         <p className="hero-tagline">

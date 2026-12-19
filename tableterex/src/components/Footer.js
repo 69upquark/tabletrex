@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { label: 'Pro Deals', href: '/deals' },
   { label: 'Blog', href: '/blog' },
   { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
   { label: 'Brands', href: '/#shop-by-brand' },
 ];
 const CITY_HUB_LINKS = [
@@ -173,6 +174,7 @@ export default function Footer() {
                 +91 72498 21567
               </a>
             </li>
+            <li><Link href="/contact">Pune Workshop &amp; Support</Link></li>
             <li><span style={contactMetaStyle}>Pune, MH · Mon–Sat 10 AM–8 PM · GST Invoice</span></li>
           </ul>
         </div>
@@ -340,8 +342,11 @@ export default function Footer() {
       </div>
 
       {/* Bottom */}
-      <div className="footer-bottom">
-        <span className="footer-copy">© TABLETREX 2026</span>
+      <div className="footer-bottom" style={{ flexWrap: 'wrap', gap: '12px' }}>
+        <span className="footer-copy">© TABLETREX INDIA 2026 · PUNE, MAHARASHTRA</span>
+        <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.66rem', letterSpacing: '0.08em', color: 'rgba(232, 224, 208, 0.58)' }}>
+          GST TAX INVOICES · UPI / CARDS / NETBANKING · INSURED PAN-INDIA DISPATCH
+        </span>
       </div>
 
       {/* Watermark */}

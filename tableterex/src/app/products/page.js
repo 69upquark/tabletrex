@@ -695,8 +695,8 @@ export default function ProductsPage() {
 
         <div className="hero-content">
           <h1 className="hero-headline-wrap" style={{ marginTop: 0, fontWeight: 'inherit' }}>
-            <span className="hero-line-1 text-display">PLAY BEYOND</span>
-            <span className="hero-line-2 text-display hero-accent">LIMITS</span>
+            <span className="hero-line-1 text-display">PRO TABLE TENNIS</span>
+            <span className="hero-line-2 text-display hero-accent">STORE INDIA</span>
           </h1>
 
           <div className="hero-text-badge">
@@ -1295,6 +1295,61 @@ export default function ProductsPage() {
                 </button>
               </div>
             )}
+
+            {/* Complete 291+ SKU Crawlable Catalog Directory for Search Bots & Quick Jump */}
+            <details
+              style={{
+                marginTop: '44px',
+                padding: '18px 22px',
+                borderRadius: '12px',
+                border: '1px solid rgba(17,17,16,0.12)',
+                background: 'rgba(255,255,255,0.55)',
+              }}
+            >
+              <summary
+                style={{
+                  cursor: 'pointer',
+                  fontFamily: 'var(--font-mono)',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                  letterSpacing: '0.08em',
+                  textTransform: 'uppercase',
+                  color: '#111110',
+                }}
+              >
+                Complete Directory: Browse All {ALL_PRODUCTS.length} Verified Table Tennis SKUs (A–Z)
+              </summary>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))',
+                  gap: '8px 16px',
+                  marginTop: '16px',
+                  fontSize: '0.8rem',
+                }}
+              >
+                {ALL_PRODUCTS.map((item) => (
+                  <Link
+                    key={`dir-${item.id}`}
+                    href={`/products/${item.id}`}
+                    style={{
+                      color: '#111110',
+                      textDecoration: 'none',
+                      borderBottom: '1px dotted rgba(17,17,16,0.2)',
+                      paddingBottom: '4px',
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      gap: '8px',
+                    }}
+                  >
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      {item.name}
+                    </span>
+                    <span style={{ fontWeight: 700, flexShrink: 0 }}>{item.price}</span>
+                  </Link>
+                ))}
+              </div>
+            </details>
           </>
         )}
       </section>

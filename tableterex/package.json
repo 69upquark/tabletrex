@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build && node fix-paths.js && node optimize-export.mjs",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "seo:indexnow": "node scripts/ping-indexnow.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.1",

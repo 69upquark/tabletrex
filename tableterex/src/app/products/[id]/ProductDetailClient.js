@@ -14,6 +14,7 @@ import {
 } from '@/utils/storeStorage';
 import { getWhatsAppProductUrl } from '@/utils/whatsapp';
 import { getRubberColorOptions } from '@/utils/productOptions';
+import { getProductFaqs } from '@/utils/seo';
 import './product-detail.css';
 
 /* ─── Helpers ─── */
@@ -1186,6 +1187,54 @@ export default function ProductDetailClient({ productId }) {
           </div>
         </section>
       )}
+
+      {/* ── 7B. PRODUCT BUYER FAQS & EXPLORE COLLECTIONS (SEO + E-E-A-T) ── */}
+      <section className="pd-related-section" style={{ paddingTop: '12px' }} aria-label="Product Questions and Collections">
+        <div className="pd-related-header">
+          <span className="nl-mono-label" style={{ color: 'var(--orange)' }}>
+            AUTHENTICITY, ASSEMBLY &amp; SHIPPING FAQ
+          </span>
+          <h2 className="nl-section-title nl-serif">
+            Questions About {product.name}
+          </h2>
+        </div>
+
+        <div style={{ display: 'grid', gap: '12px', marginBottom: '22px' }}>
+          {getProductFaqs(product).map((faq) => (
+            <div
+              key={faq.question}
+              style={{
+                background: '#ffffff',
+                border: '1px solid rgba(17,17,16,0.1)',
+                borderRadius: '12px',
+                padding: '16px 20px',
+              }}
+            >
+              <h3 style={{ fontSize: '0.98rem', fontWeight: 700, margin: '0 0 6px', color: 'var(--black)' }}>
+                {faq.question}
+              </h3>
+              <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6, color: 'rgba(17,17,16,0.82)' }}>
+                {faq.answer}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', fontSize: '0.82rem' }}>
+          <Link href="/authenticity" style={{ color: 'var(--black)', fontWeight: 700, textDecoration: 'underline' }}>
+            Verify Hologram &amp; Serial Protocol →
+          </Link>
+          <Link href="/price-list" style={{ color: 'var(--black)', fontWeight: 700, textDecoration: 'underline' }}>
+            2026 India Wholesale Price List →
+          </Link>
+          <Link href="/builder" style={{ color: 'var(--black)', fontWeight: 700, textDecoration: 'underline' }}>
+            3D Custom Racket Builder →
+          </Link>
+          <Link href="/compare" style={{ color: 'var(--black)', fontWeight: 700, textDecoration: 'underline' }}>
+            Compare Rubbers &amp; Blades →
+          </Link>
+        </div>
+      </section>
 
       {/* ── 8. PREMIUM BAG & WISHLIST DRAWER ── */}
       <StoreDrawer

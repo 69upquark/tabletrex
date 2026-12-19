@@ -1,0 +1,166 @@
+import Link from 'next/link';
+import Navbar from '@/components/Navbar';
+import Footer from '@/components/Footer';
+import {
+  SITE_NAME,
+  SITE_URL,
+  STORE_EMAIL,
+  STORE_PHONE,
+  DEFAULT_OG_IMAGE,
+  absoluteUrl,
+  buildBreadcrumbListNode,
+  serializeJsonLd,
+} from '@/utils/seo';
+import { WHATSAPP_PHONE } from '@/utils/whatsapp';
+
+export const metadata = {
+  title: 'Contact & Pune Workshop Support',
+  description:
+    'Contact TableTrex India (tabletrex.in) in Pune, Maharashtra for order tracking, pre-dispatch hologram photos, custom racket assembly, GST tax invoices, and academy bulk quotes.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    type: 'website',
+    locale: 'en_IN',
+    siteName: SITE_NAME,
+    url: absoluteUrl('/contact'),
+    title: 'Contact TableTrex India | Pune Workshop & Support',
+    description:
+      'Direct phone (+91 72498 21567), email (hello@tabletrex.in), WhatsApp support (<20 min SLA), and GST invoice desk in Pune, Maharashtra.',
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: 'Contact TableTrex India' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact TableTrex India | Pune Workshop & Support',
+    description: 'Pune workshop support, WhatsApp hologram proof & GST tax invoices at TableTrex India.',
+    images: [DEFAULT_OG_IMAGE],
+  },
+};
+
+const pageUrl = absoluteUrl('/contact');
+
+const contactJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: 'Contact TableTrex India — Pune Workshop & Support',
+      description:
+        'Official contact and workshop verification page for TableTrex India (tabletrex.in) in Pune, Maharashtra.',
+      inLanguage: 'en-IN',
+      isPartOf: { '@id': `${SITE_URL}/#website` },
+      about: { '@id': `${SITE_URL}/#organization` },
+      mainEntity: { '@id': `${SITE_URL}/#organization` },
+    },
+    buildBreadcrumbListNode([
+      { name: 'Home', url: '/' },
+      { name: 'Contact', url: '/contact' },
+    ]),
+  ],
+};
+
+export default function ContactPage() {
+  const whatsappUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
+    'Hi TableTrex! I have a question regarding an order or equipment recommendation.'
+  )}`;
+
+  return (
+    <div style={{ background: '#e7dfcf', color: '#111110', minHeight: '100vh' }}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactJsonLd) }}
+      />
+      <Navbar solid />
+
+      <main style={{ maxWidth: '960px', margin: '0 auto', padding: '120px 24px 80px' }}>
+        <nav aria-label="Breadcrumb" style={{ fontSize: '0.8rem', marginBottom: '16px', opacity: 0.78 }}>
+          <Link href="/" style={{ color: '#111110', textDecoration: 'none' }}>Home</Link>
+          <span> / Contact</span>
+        </nav>
+
+        <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', margin: '0 0 12px', lineHeight: 1.15 }}>
+          Contact TableTrex India
+        </h1>
+        <p style={{ fontSize: '0.96rem', opacity: 0.82, maxWidth: '720px', lineHeight: 1.65, marginBottom: '32px' }}>
+          Reach our Pune, Maharashtra table tennis assembly workshop directly for pre-dispatch hologram photos, custom bat advice, order AWB tracking, GSTIN billing, and return requests.
+        </p>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '18px', marginBottom: '28px' }}>
+          <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
+            <h2 style={{ fontSize: '1.08rem', margin: '0 0 10px' }}>Workshop &amp; Dispatch Desk</h2>
+            <p style={{ margin: '0 0 8px', fontSize: '0.92rem', lineHeight: 1.6 }}>
+              <strong>Business Name:</strong> TableTrex India<br />
+              <strong>Location:</strong> Pune, Maharashtra, India<br />
+              <strong>Hours:</strong> Monday – Saturday, 10:00 AM – 8:00 PM IST
+            </p>
+            <p style={{ margin: 0, fontSize: '0.88rem', opacity: 0.8 }}>
+              Same-day dispatch on confirmed orders before 2:00 PM IST via Bluedart, Delhivery, or DTDC Insured Air.
+            </p>
+          </section>
+
+          <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
+            <h2 style={{ fontSize: '1.08rem', margin: '0 0 10px' }}>Direct Channels</h2>
+            <p style={{ margin: '0 0 8px', fontSize: '0.92rem', lineHeight: 1.7 }}>
+              <strong>Phone / WhatsApp:</strong>{' '}
+              <a href={`tel:${STORE_PHONE}`} style={{ color: '#111110', fontWeight: 700 }}>
+                +91 72498 21567
+              </a>
+              <br />
+              <strong>Email:</strong>{' '}
+              <a href={`mailto:${STORE_EMAIL}`} style={{ color: '#111110', fontWeight: 700 }}>
+                {STORE_EMAIL}
+              </a>
+              <br />
+              <strong>WhatsApp SLA:</strong> Under 20 minutes during workshop hours
+            </p>
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                display: 'inline-block',
+                marginTop: '6px',
+                background: '#25D366',
+                color: '#111110',
+                padding: '9px 16px',
+                borderRadius: '999px',
+                fontWeight: 700,
+                fontSize: '0.84rem',
+                textDecoration: 'none',
+              }}
+            >
+              Message on WhatsApp →
+            </a>
+          </section>
+
+          <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
+            <h2 style={{ fontSize: '1.08rem', margin: '0 0 10px' }}>Buyer Protections &amp; GST</h2>
+            <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.9rem', lineHeight: 1.7 }}>
+              <li>GST Tax Invoices (Retail &amp; B2B GSTIN)</li>
+              <li>Unedited pre-dispatch hologram &amp; MRP sticker photos</li>
+              <li>7-Day Return &amp; Exchange Policy</li>
+              <li>Verified UPI, Cards &amp; NetBanking</li>
+            </ul>
+          </section>
+        </div>
+
+        <section style={{ background: '#111110', color: '#f5efe3', padding: '24px 28px', borderRadius: '16px' }}>
+          <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.35rem', margin: '0 0 12px', color: '#ffffff' }}>
+            Store Verification &amp; Policy Directory
+          </h2>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+            <Link href="/authenticity" style={{ color: '#ff5210', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>Authenticity Guarantee →</Link>
+            <Link href="/about" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>About &amp; Workshop →</Link>
+            <Link href="/shipping-policy" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>Shipping Policy →</Link>
+            <Link href="/return-policy" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>7-Day Return Policy →</Link>
+            <Link href="/privacy-policy" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>Privacy Policy →</Link>
+            <Link href="/terms" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>Terms of Service →</Link>
+          </div>
+        </section>
+      </main>
+
+      <Footer />
+    </div>
+  );
+}

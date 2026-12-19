@@ -113,7 +113,13 @@ export default function sitemap() {
       url: `${SITE_URL}/about`,
       lastModified,
       changeFrequency: 'monthly',
-      priority: 0.7,
+      priority: 0.75,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/return-policy`,
