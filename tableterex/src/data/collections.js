@@ -1213,6 +1213,160 @@ export const SEO_COLLECTIONS = [
     getProducts: (products = ALL_PRODUCTS) =>
       products.filter((p) => p.brand === '729' || p.brand === 'Double Fish'),
   },
+  {
+    slug: 'xiom-table-tennis-india',
+    title: 'XIOM Table Tennis India Price — Vega, Omega & Solo',
+    h1: 'XIOM Table Tennis Rubbers & Blades Online in India',
+    description:
+      'Buy genuine XIOM Vega Europe, Vega Pro X2, Vega Korea, Omega VII/VIII, Jekyll & Hyde C, Stradivarius & XIOM Solo blades in India at 47% OFF MRP with GST invoice.',
+    keywords: [
+      'xiom table tennis india',
+      'xiom vega europe price india',
+      'xiom omega vii pro india',
+      'xiom jekyll and hyde rubber india',
+      'xiom solo blade india',
+      'xiom stradivarius price india',
+    ],
+    intro: [
+      'Korean powerhouse XIOM combines Hyper Elasto tensor sponges with crisp tour-grade blades. Compare authentic Vega Europe, Vega Pro X2, Vega SPO, Omega VII/VIII Pro, Jekyll & Hyde C, Stradivarius, Allround S, and the 7-ply XIOM Solo blade—verified with pre-dispatch photos from Pune and GST tax invoices.',
+    ],
+    faqs: [
+      {
+        question: 'Which XIOM rubber is best for transitioning from beginner to intermediate?',
+        answer:
+          'XIOM Vega Europe (₹2,804) is a top coach recommendation thanks to its forgiving soft-medium sponge, high arc, and effortless spin consistency.',
+      },
+      {
+        question: 'Is XIOM Solo an all-wood offensive blade?',
+        answer:
+          'Yes—XIOM Solo (₹3,175) is a 7-ply all-wood Novus Tourwood offensive blade with linear punch, crisp topspin feedback, and reliable blocking stability.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'XIOM'),
+  },
+  {
+    slug: 'yinhe-table-tennis-india',
+    title: 'Yinhe (Milky Way) India Price — Rubbers, Blades & Balls',
+    h1: 'Yinhe (Milky Way) Table Tennis Equipment Online in India',
+    description:
+      'Shop genuine Yinhe Big Dipper V, Moon Pro, Apollo 5, Moxa 955, Aquatic OX, T-1S, T-2S, Balsa T-9/T-11S, MAX-01, M101 PLC & Y40+ 3-Star balls in India at 47% OFF MRP.',
+    keywords: [
+      'yinhe table tennis india',
+      'yinhe big dipper v price india',
+      'yinhe moon pro india',
+      'yinhe t1s t2s blade india',
+      'yinhe y40+ 3 star balls india',
+      'milky way aquatic ox india',
+    ],
+    intro: [
+      'Yinhe (Milky Way) delivers tournament-grade tacky rubbers, fast carbon/balsa blades, disruptive long pips, and ITTF-approved 3-star balls at standout value. Browse all 18+ genuine Yinhe SKUs including Big Dipper V, Moon Pro, Apollo 5, Moxa 955, Aquatic OX, MAX-01, M101 PLC, Volcanic 5, and Y40+ 3-Star ABS+ (6 pcs) balls.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between Yinhe Big Dipper V and Moon Pro?',
+        answer:
+          'Big Dipper V (₹1,958) features a tacky Chinese-style topsheet for heavy serve and opening-loop spin, while Moon Pro (₹1,693) feels faster and more linear on close-table drives.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Yinhe'),
+  },
+  {
+    slug: 'tsp-table-tennis-india',
+    title: 'TSP Table Tennis Rubbers India — Curl P-3 & Spectol',
+    h1: 'TSP Curl P-3, Spectol & Regalis Rubbers in India',
+    description:
+      'Buy authentic Japanese TSP Curl P-3 long pips, TSP Spectol, Spectol Red short pips & Regalis Blue inverted rubbers in India at 47% OFF MRP.',
+    keywords: [
+      'tsp table tennis india',
+      'tsp curl p3 price india',
+      'tsp spectol short pips india',
+      'tsp spectol red india',
+      'tsp regalis blue india',
+    ],
+    intro: [
+      'Japanese heritage line TSP created some of the most respected pimple rubbers in tournament history. Shop genuine TSP Curl P-3 long pips, Spectol & Spectol Red short pips, and Regalis Blue inverted rubber at wholesale-direct Indian INR pricing with GST invoice.',
+    ],
+    faqs: [
+      {
+        question: 'Which TSP rubber is best for classic blocking and chopping?',
+        answer:
+          'TSP Curl P-3 (₹2,910) excels at controlled chopping and spin variation, while TSP Spectol (₹2,699) is ideal for crisp fast hitting and flat short-pip blocks.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'TSP'),
+  },
+  {
+    slug: 'saviga-table-tennis-india',
+    title: 'Saviga 388D & Saviga V Long Pips India — 47% OFF',
+    h1: 'Saviga Table Tennis Long Pips Rubbers Online in India',
+    description:
+      'Shop genuine Saviga 388D (OX, 0.5mm, 1.0mm) and Saviga V (OX, 0.5mm, 1.0mm) ITTF-approved long pips rubbers in India at 47% OFF MRP with GST invoice.',
+    keywords: [
+      'saviga 388d ox price india',
+      'saviga v long pips india',
+      'saviga table tennis rubber india',
+      'best budget long pips india',
+    ],
+    intro: [
+      'Saviga is a favorite across Indian clubs and state tournaments for durable, high-disruption long pips at accessible pricing. Compare Saviga 388D and Saviga V across OX (no sponge), 0.5mm, and 1.0mm variants—dispatched insured from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'Should I choose Saviga 388D in OX, 0.5mm, or 1.0mm?',
+        answer:
+          'OX gives maximum spin reversal and wobble on close-table blocks; 0.5mm adds gentle cushion for controlled pushes; 1.0mm helps away-from-table choppers generate heavier backspin.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Saviga'),
+  },
+  {
+    slug: 'dawei-table-tennis-india',
+    title: 'Dawei 388B-1, 388C-1, 388C-2 & 388D-1 India Price',
+    h1: 'Dawei Pimple Table Tennis Rubbers Online in India',
+    description:
+      'Buy authentic Dawei 388B-1, 388C-1 (OX & 1.5mm), 388C-2 medium pips & 388D-1 OX long pips in India at 47% OFF MRP with GST tax invoice.',
+    keywords: [
+      'dawei 388d-1 ox india',
+      'dawei 388c-1 price india',
+      'dawei 388c-2 medium pips india',
+      'dawei 388b-1 short pips india',
+      'dawei table tennis india',
+    ],
+    intro: [
+      'Dawei’s legendary 388 series covers every pimple playing style—from crisp 388B-1 short pips and sinking 388C-1/388C-2 medium pips to classic 388D-1 OX long pips. Verified authentic and shipped insured Pan-India from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between Dawei 388C-1 and 388D-1?',
+        answer:
+          '388C-1 (₹1,375–₹1,428) is a medium-pips sheet built for low flat drives and dead sinking blocks, while 388D-1 OX (₹1,428) is a long-pips sheet made for deceptive wobbling spin reversal.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Dawei'),
+  },
+  {
+    slug: 'pips-kingdom-table-tennis-india',
+    title: 'Pips Kingdom B-1 & C-1 OX India Price — 47% OFF',
+    h1: 'Pips Kingdom Long Pips Rubbers Online in India',
+    description:
+      'Buy genuine Pips Kingdom B-1 OX and C-1 OX disruptive long pips table tennis rubbers in India at 47% OFF MRP with GST invoice and insured shipping.',
+    keywords: [
+      'pips kingdom b1 ox india',
+      'pips kingdom c1 ox india',
+      'pips kingdom long pips india',
+    ],
+    intro: [
+      'Pips Kingdom specializes in disruptive OX long-pips sheets designed for deceptive close-to-the-table blocking, awkward pushes, and rapid rhythm changes against heavy loopers. Compare B-1 OX and C-1 OX directly at 47% OFF MRP.',
+    ],
+    faqs: [
+      {
+        question: 'Are Pips Kingdom B-1 OX and C-1 OX sponge-less?',
+        answer:
+          'Yes—both are OX (no sponge) long-pips sheets priced at ₹1,428 (MRP ₹2,699), delivering crisp direct feedback and deceptive spin reversal.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Pips Kingdom'),
+  },
 ];
 
 /**

@@ -30,6 +30,14 @@ const COMPARISON_SLUGS = [
   'donic-barracudda-vs-nittaku-fastarc-g1',
   'tibhar-hybrid-k3-vs-butterfly-tenergy-05',
   'donic-waldner-600-vs-top-team-400',
+  'yasaka-rakza-7-vs-butterfly-rozena',
+  'victas-v15-extra-vs-tibhar-evolution-mx-p',
+  'andro-rasanter-r48-vs-donic-bluestorm-z1',
+  'stiga-dna-pro-m-vs-nittaku-fastarc-g1',
+  'dhs-hurricane-3-neo-vs-provincial-orange',
+  'xiom-vega-europe-vs-butterfly-rozena',
+  'yinhe-big-dipper-v-vs-dhs-hurricane-3-neo',
+  'saviga-388d-ox-vs-dawei-388d-1-ox',
 ];
 
 const CITY_HUBS = [

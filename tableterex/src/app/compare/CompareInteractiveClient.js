@@ -767,7 +767,7 @@ export default function CompareInteractiveClient() {
 
         <header className="cmp-hero">
           <span className="cmp-eyebrow">
-            [ TABLETREX EQUIPMENT LAB · {ALL_PRODUCTS.length} VERIFIED SKUS · 22 PRO GUIDES ]
+            [ TABLETREX EQUIPMENT LAB · {ALL_PRODUCTS.length} VERIFIED SKUS · 30 PRO GUIDES ]
           </span>
           <h1 className="cmp-h1">Compare Any Two Blades, Rubbers or Ready Bats</h1>
           <p className="cmp-lead">

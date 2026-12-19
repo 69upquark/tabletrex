@@ -34,7 +34,7 @@ export async function GET() {
       category: 'COMPARISON LAB',
       author: `${STORE_EMAIL} (TableTrex Lab)`,
       description:
-        'Compare Butterfly Tenergy 05 vs Dignics 09C, Viscaria vs Timo Boll ALC, Fastarc G-1 vs Evolution MX-P, and 22 tournament matchups with live Indian pricing.',
+        'Compare Butterfly Tenergy 05 vs Dignics 09C, Viscaria vs Timo Boll ALC, Rakza 7 vs Rozena, Victas V>15 vs MX-P, DHS Hurricane 3 NEO vs Provincial, and 30 tournament matchups with live Indian pricing.',
     },
   ];
 

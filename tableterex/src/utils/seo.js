@@ -326,6 +326,12 @@ const BRAND_COLLECTION_MAP = {
   Materialspezialist: { name: 'Materialspezialist India Store', path: '/collections/materialspezialist-table-tennis-india' },
   '729': { name: '729 & Double Fish India', path: '/collections/729-double-fish-table-tennis-india' },
   'Double Fish': { name: '729 & Double Fish India', path: '/collections/729-double-fish-table-tennis-india' },
+  XIOM: { name: 'XIOM India Store', path: '/collections/xiom-table-tennis-india' },
+  Yinhe: { name: 'Yinhe India Store', path: '/collections/yinhe-table-tennis-india' },
+  TSP: { name: 'TSP India Store', path: '/collections/tsp-table-tennis-india' },
+  Saviga: { name: 'Saviga India Store', path: '/collections/saviga-table-tennis-india' },
+  Dawei: { name: 'Dawei India Store', path: '/collections/dawei-table-tennis-india' },
+  'Pips Kingdom': { name: 'Pips Kingdom India Store', path: '/collections/pips-kingdom-table-tennis-india' },
 };
 
 /**

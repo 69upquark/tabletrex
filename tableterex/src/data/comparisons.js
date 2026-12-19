@@ -1118,7 +1118,7 @@ export const COMPARISON_MATCHUPS = [
       'You prefer a classic non-tacky Japanese topsheet that needs minimal babying.',
       'You are already dialed in on the Spring Sponge timing and arc.',
     ],
-    priceNote: 'Save ₹979 with Tibhar HYBRID K3 (NEW)',
+    priceNote: 'Save ₹979 with Tibhar HYBRID K3',
     faqs: [
       {
         question: 'Is Tibhar Hybrid K3 stickier than Tenergy 05?',
@@ -1187,6 +1187,350 @@ export const COMPARISON_MATCHUPS = [
         question: 'How fast do entry-level bats ship in India?',
         answer:
           'Both ship via Insured Pan-India Express Shipping from Pune with same-day dispatch before 2 PM IST and transparent courier rates confirmed at checkout.',
+      },
+    ],
+  },
+  {
+    slug: 'yasaka-rakza-7-vs-butterfly-rozena',
+    shortTitle: 'Rakza 7 vs Rozena',
+    seoDescription:
+      'Compare Yasaka Rakza 7 (₹3,704) vs Butterfly Rozena (₹3,702). Best ~₹3,700 upgrade rubbers in India—natural spin grip vs Spring Sponge tolerance.',
+    category: 'Rubbers',
+    leftId: 'tt-yas-354',
+    rightId: 'tt-but-032',
+    specsLeft: {
+      speed: 88,
+      spin: 92,
+      control: 86,
+      hardness: '45°–47° Medium-Hard German Tensor',
+    },
+    specsRight: {
+      speed: 89,
+      spin: 90,
+      control: 88,
+      hardness: '35° Butterfly Spring Sponge (~45° ESN)',
+    },
+    verdictLeft:
+      'Best for natural-rubber grip, long topsheet durability, and heavy spin-arc openings at ₹3,704.',
+    verdictRight:
+      'Best for Tenergy-style forgiving catapult and easy backhand blocking at ₹3,702.',
+    chooseLeftBullets: [
+      'You want maximum natural-rubber bite and strong durability over 6–12 months.',
+      'You rely on spinny forehand loops and crisp short-table pushes.',
+      'You prefer a slightly firmer, more direct German tensor feeling.',
+    ],
+    chooseRightBullets: [
+      'You want the closest stepping-stone feel to Butterfly Tenergy 05.',
+      'You value forgiveness on slightly off-angle blocks and counter-drives.',
+      'You want Spring Sponge bounce with calmer control on serves.',
+    ],
+    priceNote: 'Nearly identical price — ₹2 apart (both ~₹3,700)',
+    faqs: [
+      {
+        question: 'Is Yasaka Rakza 7 better than Butterfly Rozena for Indian club players?',
+        answer:
+          'Both sit at ~₹3,700 on TableTrex. Rakza 7 excels in natural grip and longevity, while Rozena offers gentler Spring Sponge forgiveness for faster progression toward Tenergy.',
+      },
+      {
+        question: 'Can I pair Rakza 7 on forehand and Rozena on backhand?',
+        answer:
+          'Yes—that is a very popular intermediate-to-advanced combination on 5-ply wood or inner-carbon blades.',
+      },
+    ],
+  },
+  {
+    slug: 'victas-v15-extra-vs-tibhar-evolution-mx-p',
+    shortTitle: 'V>15 Extra vs MX-P',
+    seoDescription:
+      'Compare Victas V>15 Extra (₹3,704) vs Tibhar Evolution MX-P (₹3,818). Top German pro-tour offensive rubbers in India—direct control vs raw catapult.',
+    category: 'Rubbers',
+    leftId: 'tt-vic-373',
+    rightId: 'tt-tib-251',
+    specsLeft: {
+      speed: 93,
+      spin: 93,
+      control: 84,
+      hardness: '47.5° Firm High-Energy Sponge',
+    },
+    specsRight: {
+      speed: 95,
+      spin: 94,
+      control: 79,
+      hardness: '47.5° Red Power Sponge',
+    },
+    verdictLeft:
+      'Best for precise counter-loops, lower throw stability, and reliable blocking under pressure at ₹3,704.',
+    verdictRight:
+      'Best for explosive catapult speed and heavy mid-distance power loops at ₹3,818.',
+    chooseLeftBullets: [
+      'You play aggressive close-to-table counter-topspins and want crisp stability.',
+      'You prefer slightly lower throw and predictable energy transfer on blocks.',
+      'You want flagship pro performance for ₹114 less than MX-P.',
+    ],
+    chooseRightBullets: [
+      'You want maximum catapult bounce on heavy forward topspin drives.',
+      'You step back to mid-distance and need effortless finishing velocity.',
+      'You prefer a high, explosive arc with strong dwell sensation.',
+    ],
+    priceNote: 'Save ₹114 with Victas V>15 Extra',
+    faqs: [
+      {
+        question: 'Which is easier to block with: Victas V>15 Extra or Evolution MX-P?',
+        answer:
+          'Victas V>15 Extra feels slightly more linear and controlled on passive blocks, while MX-P delivers more lively rebound catapult.',
+      },
+      {
+        question: 'Are both 47.5° German-made pro rubbers?',
+        answer:
+          'Yes—both use 47.5° German tensor sponges designed for advanced offensive play with 40+ ABS balls.',
+      },
+    ],
+  },
+  {
+    slug: 'andro-rasanter-r48-vs-donic-bluestorm-z1',
+    shortTitle: 'Rasanter R48 vs Bluestorm Z1',
+    seoDescription:
+      'Compare Andro Rasanter R48 (₹3,704) vs Donic Bluestorm Z1 (₹3,265). Modern German speed-spin rubbers in India—balance vs explosive Z1 pace.',
+    category: 'Rubbers',
+    leftId: 'tt-and-397',
+    rightId: 'tt-don-151',
+    specsLeft: {
+      speed: 92,
+      spin: 95,
+      control: 84,
+      hardness: '48° Energy Cell Sponge',
+    },
+    specsRight: {
+      speed: 95,
+      spin: 92,
+      control: 78,
+      hardness: '47.5° Thin-Topsheet FD3 Sponge',
+    },
+    verdictLeft:
+      'Best for modern Energy Cell spin dwell, heavy opening loops, and crisp control at ₹3,704.',
+    verdictRight:
+      'Best for blistering top-end speed and sharper direct drives at ₹3,265 (save ₹439).',
+    chooseLeftBullets: [
+      'You want longer ball dwell and higher spin forgiveness on backspin openings.',
+      'You play balanced two-wing topspin rallies close to the table.',
+      'You prefer Andro’s modern Energy Cell sponge elasticity.',
+    ],
+    chooseRightBullets: [
+      'You want maximum straight-line velocity for aggressive third-ball finishes.',
+      'You prefer saving ₹439 while staying in the elite German tensor tier.',
+      'You love a crisp, punchy thin-topsheet click on counter-hits.',
+    ],
+    priceNote: 'Save ₹439 with Donic BLUESTORM Z1',
+    faqs: [
+      {
+        question: 'Is Andro Rasanter R48 more spinny than Donic Bluestorm Z1?',
+        answer:
+          'Rasanter R48 emphasizes higher spin safety and Energy Cell dwell, whereas Bluestorm Z1 prioritizes explosive low-arc speed.',
+      },
+    ],
+  },
+  {
+    slug: 'stiga-dna-pro-m-vs-nittaku-fastarc-g1',
+    shortTitle: 'DNA Pro M vs Fastarc G1',
+    seoDescription:
+      'Compare Stiga DNA Pro M (₹3,863) vs Nittaku Fastarc G1 (₹3,095). German ESC power vs Japan #1 linear tensor in India at 47% OFF MRP.',
+    category: 'Rubbers',
+    leftId: 'tt-sti-499',
+    rightId: 'tt-nit-123',
+    specsLeft: {
+      speed: 94,
+      spin: 92,
+      control: 82,
+      hardness: '47.5° ESC Medium-Hard Sponge',
+    },
+    specsRight: {
+      speed: 90,
+      spin: 96,
+      control: 86,
+      hardness: '47.5° Japanese Power Sponge',
+    },
+    verdictLeft:
+      'Best for punchier flat-loop power and modern German catapult at ₹3,863.',
+    verdictRight:
+      'Best for extreme mechanical spin, legendary durability, and saving ₹768 at ₹3,095.',
+    chooseLeftBullets: [
+      'You want brisk ESC rebound speed on flatter drives and aggressive flicks.',
+      'You prefer a livelier catapult off the table without full swing force.',
+    ],
+    chooseRightBullets: [
+      'You want Japan’s #1 grippy tensor topsheet with outstanding service life.',
+      'You want predictable linear response and heavy loop spin while saving ₹768.',
+    ],
+    priceNote: 'Save ₹768 with Nittaku Fastarc G1',
+    faqs: [
+      {
+        question: 'Which lasts longer between Stiga DNA Pro M and Nittaku Fastarc G1?',
+        answer:
+          'Nittaku Fastarc G1 is famously durable among tournament players, consistently holding crisp grip across months of club sessions.',
+      },
+    ],
+  },
+  {
+    slug: 'dhs-hurricane-3-neo-vs-provincial-orange',
+    shortTitle: 'H3 NEO vs Provincial Orange',
+    seoDescription:
+      'Compare DHS Hurricane 3 NEO Commercial (₹1,852) vs DHS Hurricane 3 Provincial Orange Sponge (₹3,704). Exact differences in India at 47% OFF MRP.',
+    category: 'Rubbers',
+    leftId: 'tt-dhs-513',
+    rightId: 'tt-dhs-496',
+    specsLeft: {
+      speed: 82,
+      spin: 95,
+      control: 90,
+      hardness: 'Commercial NEO Orange Sponge',
+    },
+    specsRight: {
+      speed: 88,
+      spin: 98,
+      control: 86,
+      hardness: 'Provincial Selected Orange Sponge',
+    },
+    verdictLeft:
+      'Best for value-focused Chinese-style looping and developing strong forehand brush technique at ₹1,852.',
+    verdictRight:
+      'Best for serious competitors wanting tighter quality control, stronger top-gear speed, and heavier spin at ₹3,704.',
+    chooseLeftBullets: [
+      'You want genuine DHS Hurricane 3 NEO tacky spin under ₹2,000.',
+      'You are learning active full-stroke Chinese forehand looping.',
+    ],
+    chooseRightBullets: [
+      'You compete in state/national tournaments and want tighter factory QC.',
+      'You want noticeably higher elasticity, consistency, and top-end power.',
+    ],
+    priceNote: 'Save ₹1,852 with Commercial DHS Hurricane 3 NEO',
+    faqs: [
+      {
+        question: 'Is Provincial Orange worth double the price of Commercial Hurricane 3 NEO?',
+        answer:
+          'For beginners and casual club players, Commercial NEO (₹1,852) gives tremendous spin value. Advanced loopers immediately feel the tighter sponge consistency and higher top gear of Provincial Orange (₹3,704).',
+      },
+    ],
+  },
+  {
+    slug: 'xiom-vega-europe-vs-butterfly-rozena',
+    shortTitle: 'Vega Europe vs Rozena',
+    seoDescription:
+      'Compare XIOM Vega Europe (₹2,804) vs Butterfly Rozena (₹3,702). Best intermediate backhand rubbers in India—soft arc value vs Spring Sponge.',
+    category: 'Rubbers',
+    leftId: 'tt-xio-506',
+    rightId: 'tt-but-032',
+    specsLeft: {
+      speed: 84,
+      spin: 90,
+      control: 92,
+      hardness: '42.5° Soft-Medium Hyper Elasto',
+    },
+    specsRight: {
+      speed: 89,
+      spin: 90,
+      control: 88,
+      hardness: '35° Spring Sponge (~45° ESN)',
+    },
+    verdictLeft:
+      'Best for effortless high-arc consistency, gentle touch, and saving ₹898 at ₹2,804.',
+    verdictRight:
+      'Best for higher top-end pace and stepping into Butterfly’s Spring Sponge ecosystem at ₹3,702.',
+    chooseLeftBullets: [
+      'You want an ultra-forgiving backhand rubber with effortless sound and arc.',
+      'You want to save ₹898 without sacrificing authentic German-made quality.',
+    ],
+    chooseRightBullets: [
+      'You want extra speed headroom as your strokes accelerate.',
+      'You plan to graduate later to Tenergy 05 or Tenergy 05 FX.',
+    ],
+    priceNote: 'Save ₹898 with XIOM Vega Europe',
+    faqs: [
+      {
+        question: 'Which rubber is softer: XIOM Vega Europe or Butterfly Rozena?',
+        answer:
+          'XIOM Vega Europe (42.5° ESN) feels noticeably softer and more forgiving on backhand flicks and blocks than Rozena (~45° ESN feel).',
+      },
+    ],
+  },
+  {
+    slug: 'yinhe-big-dipper-v-vs-dhs-hurricane-3-neo',
+    shortTitle: 'Big Dipper V vs H3 NEO',
+    seoDescription:
+      'Compare Yinhe Big Dipper V (₹1,958) vs DHS Hurricane 3 NEO (₹1,852). Best budget tacky Chinese forehand rubbers under ₹2,000 in India.',
+    category: 'Rubbers',
+    leftId: 'tt-yin-468',
+    rightId: 'tt-dhs-513',
+    specsLeft: {
+      speed: 86,
+      spin: 94,
+      control: 86,
+      hardness: 'Factory-Tuned Hybrid Sponge',
+    },
+    specsRight: {
+      speed: 82,
+      spin: 95,
+      control: 90,
+      hardness: 'NEO Orange Sponge',
+    },
+    verdictLeft:
+      'Best for easier built-in speed and Euro-friendly catapult without boosting at ₹1,958.',
+    verdictRight:
+      'Best for classic tacky short-game control, razor-sharp serves, and maximum brush spin at ₹1,852.',
+    chooseLeftBullets: [
+      'You like Chinese tackiness but want livelier bounce on medium strokes.',
+      'You do not want to boost your rubber.',
+    ],
+    chooseRightBullets: [
+      'You want the iconic Hurricane 3 spin curve and ultra-low short pushes.',
+      'You generate your own racket-head speed and want maximum control at ₹1,852.',
+    ],
+    priceNote: 'Save ₹106 with DHS Hurricane 3 NEO',
+    faqs: [
+      {
+        question: 'Which tacky rubber under ₹2,000 is easier to use unboosted?',
+        answer:
+          'Yinhe Big Dipper V (₹1,958) plays slightly livelier straight out of the packet, while DHS Hurricane 3 NEO (₹1,852) rewards active brushing with iconic spin and short-game control.',
+      },
+    ],
+  },
+  {
+    slug: 'saviga-388d-ox-vs-dawei-388d-1-ox',
+    shortTitle: 'Saviga 388D OX vs Dawei 388D-1 OX',
+    seoDescription:
+      'Compare Saviga 388D OX (₹1,534) vs Dawei 388D-1 OX (₹1,428). Best budget OX long pips rubbers in India for spin reversal and blocking.',
+    category: 'Rubbers',
+    leftId: 'tt-sav-459',
+    rightId: 'tt-daw-467',
+    specsLeft: {
+      speed: 52,
+      spin: 88,
+      control: 86,
+      hardness: 'OX (No Sponge) · Stiff Disruptive Pips',
+    },
+    specsRight: {
+      speed: 55,
+      spin: 86,
+      control: 89,
+      hardness: 'OX (No Sponge) · Classic Flexible Pips',
+    },
+    verdictLeft:
+      'Best for punchier close-table blocks and sharp wobble reversal at ₹1,534.',
+    verdictRight:
+      'Best for forgiving control, steady pushes, and saving ₹106 at ₹1,428.',
+    chooseLeftBullets: [
+      'You prioritize maximum wobble and awkward sinking balls on chop blocks.',
+      'You play aggressively close to the table disrupting heavy loopers.',
+    ],
+    chooseRightBullets: [
+      'You want an easier, ultra-controllable entry into OX long-pips play.',
+      'You want reliable placement and classic durability for ₹1,428.',
+    ],
+    priceNote: 'Save ₹106 with Dawei 388D-1 OX',
+    faqs: [
+      {
+        question: 'Are Saviga 388D OX and Dawei 388D-1 OX ITTF-approved for tournaments?',
+        answer:
+          'Yes—both are genuine ITTF-approved OX (no sponge) long-pips sheets widely used in Indian club, district, and state tournaments.',
       },
     ],
   },

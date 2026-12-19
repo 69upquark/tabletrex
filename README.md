@@ -7,8 +7,8 @@
 - **Official Store:** https://tabletrex.in
 - **Complete 461-SKU INR Price List:** https://tabletrex.in/price-list
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
-- **Pro Gear Comparison Lab (22 Matchups):** https://tabletrex.in/compare
-- **Technical Buying Guides (19 Guides):** https://tabletrex.in/blog
+- **Pro Gear Comparison Lab (30 Matchups):** https://tabletrex.in/compare
+- **Technical Buying Guides (22 Guides):** https://tabletrex.in/blog
 - **Academy & Club Bulk Orders:** https://tabletrex.in/academy
 - **Authenticity & Hologram Verification:** https://tabletrex.in/authenticity
 - **About & Pune Workshop FAQ:** https://tabletrex.in/about
@@ -35,6 +35,17 @@
 - [Nittaku Table Tennis India](https://tabletrex.in/collections/nittaku-table-tennis-india)
 - [Donic Table Tennis India](https://tabletrex.in/collections/donic-table-tennis-india)
 - [Tibhar Table Tennis India](https://tabletrex.in/collections/tibhar-table-tennis-india)
+- [Yasaka Table Tennis India](https://tabletrex.in/collections/yasaka-table-tennis-india)
+- [Victas Table Tennis India](https://tabletrex.in/collections/victas-table-tennis-india)
+- [Andro Table Tennis India](https://tabletrex.in/collections/andro-table-tennis-india)
+- [Stiga Table Tennis India](https://tabletrex.in/collections/stiga-table-tennis-india)
+- [DHS Table Tennis India](https://tabletrex.in/collections/dhs-table-tennis-india)
+- [XIOM Table Tennis India](https://tabletrex.in/collections/xiom-table-tennis-india)
+- [Yinhe (Milky Way) Table Tennis India](https://tabletrex.in/collections/yinhe-table-tennis-india)
+- [TSP Table Tennis India](https://tabletrex.in/collections/tsp-table-tennis-india)
+- [Saviga Long Pips India](https://tabletrex.in/collections/saviga-table-tennis-india)
+- [Dawei Pimple Rubbers India](https://tabletrex.in/collections/dawei-table-tennis-india)
+- [Pips Kingdom India](https://tabletrex.in/collections/pips-kingdom-table-tennis-india)
 - [Table Tennis Rackets Under ₹1,500](https://tabletrex.in/collections/table-tennis-rackets-under-1500-india)
 - [Table Tennis Rackets Under ₹3,000](https://tabletrex.in/collections/table-tennis-rackets-under-3000-india)
 - [Table Tennis Rackets Under ₹5,000](https://tabletrex.in/collections/table-tennis-rackets-under-5000-india)

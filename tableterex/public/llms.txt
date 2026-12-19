@@ -20,18 +20,18 @@
 - **Machine-Readable JSON Catalog (461 SKUs):** https://tabletrex.in/catalog.json
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
-- **XML Sitemap (566 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
+- **XML Sitemap (583 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
 
 ## Core Tools & Store Pages
 - **Full Product Catalog (461+ products):** https://tabletrex.in/products
 - **Complete 461-SKU Wholesale Price List:** https://tabletrex.in/price-list
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
 - **Racket Weight, Speed & Balance Calculator:** https://tabletrex.in/tools
-- **Pro Gear Comparison Lab (22 Matchups):** https://tabletrex.in/compare
+- **Pro Gear Comparison Lab (30 Matchups):** https://tabletrex.in/compare
 - **Pro Deals & Wholesale-Direct Drops:** https://tabletrex.in/deals
 - **Academy & Club Bulk Procurement:** https://tabletrex.in/academy
 - **Authenticity & Hologram Verification Guide:** https://tabletrex.in/authenticity
-- **Technical Buying Guides & Blog (19 Guides):** https://tabletrex.in/blog
+- **Technical Buying Guides & Blog (22 Guides):** https://tabletrex.in/blog
 - **About & Pune Assembly Workshop (FAQ):** https://tabletrex.in/about
 - **Contact & Workshop Verification:** https://tabletrex.in/contact
 

@@ -362,13 +362,13 @@ export const QUIZ_OPTIONS = {
  */
 export const QUIZ_RECOMMENDATIONS = {
   'under-5k': {
-    'spin-loop': { bladeId: 'tt-tib-264', fhRubberId: 'tt-nit-128', bhRubberId: 'tt-don-183', reason: 'Offensive 5-ply wood with Flyatt Soft FH grip and Liga BH stability under ₹5,700.' },
+    'spin-loop': { bladeId: 'tt-tib-264', fhRubberId: 'tt-dhs-513', bhRubberId: 'tt-don-183', reason: 'Offensive 5-ply wood with DHS Hurricane 3 NEO tacky FH spin and Donic Liga BH control under ₹5,800.' },
     'fast-attack': { bladeId: 'tt-don-201', fhRubberId: 'tt-tib-259', bhRubberId: 'tt-don-183', reason: 'Testra Carbon punch paired with Tibhar Game and Donic Liga for fast direct drives.' },
     'all-round': { bladeId: 'tt-tib-261', fhRubberId: 'tt-don-183', bhRubberId: 'tt-don-184', reason: 'Ideal ₹4.4k Club All-Round build for clean strokes, blocking, and high control.' },
-    'defensive-pips': { bladeId: 'tt-tib-261', fhRubberId: 'tt-don-183', bhRubberId: 'tt-don-178', reason: 'Controlled all-wood touch with Donic Spike P2 long-pips for disruptive chop variation.' },
+    'defensive-pips': { bladeId: 'tt-tib-261', fhRubberId: 'tt-don-183', bhRubberId: 'tt-sav-459', reason: 'Controlled all-wood touch with Saviga 388D OX long-pips for disruptive wobble blocks under ₹4,800.' },
   },
   '5k-10k': {
-    'spin-loop': { bladeId: 'tt-tib-265', fhRubberId: 'tt-nit-120', bhRubberId: 'tt-nit-123', reason: 'Tournament-favorite Powerwood paired with Hurricane 8-80 Power FH and Fastarc G1 BH.' },
+    'spin-loop': { bladeId: 'tt-yas-360', fhRubberId: 'tt-yas-354', bhRubberId: 'tt-xio-506', reason: 'Swedish classic Yasaka Sweden Extra paired with Rakza 7 FH spin and soft XIOM Vega Europe BH arc.' },
     'fast-attack': { bladeId: 'tt-don-188', fhRubberId: 'tt-don-151', bhRubberId: 'tt-nit-126', reason: 'Carbospeed pace with Bluestorm Z1 explosive sponge and forgiving Fastarc S1 backhand.' },
     'all-round': { bladeId: 'tt-don-197', fhRubberId: 'tt-nit-126', bhRubberId: 'tt-nit-128', reason: 'Waldner Allplay touch upgraded with Japanese Tensor rubbers for balanced versatility.' },
     'defensive-pips': { bladeId: 'tt-nit-137', fhRubberId: 'tt-but-023', bhRubberId: 'tt-don-178', reason: 'Modern Defender pairing: Tackiness Chop FH + Spike P2 long-pips BH on Flyatt Carbon.' },
@@ -383,7 +383,7 @@ export const QUIZ_RECOMMENDATIONS = {
     'spin-loop': { bladeId: 'tt-but-065', fhRubberId: 'tt-but-045', bhRubberId: 'tt-but-039', reason: 'World-tour lethal spin: Timo Boll ALC + Dignics 09C tacky FH + Tenergy 05 BH.' },
     'fast-attack': { bladeId: 'tt-but-063', fhRubberId: 'tt-but-043', bhRubberId: 'tt-but-040', reason: 'Viscaria ALC speed machine with Dignics 05 FH and Tenergy 64 fast-arc BH.' },
     'all-round': { bladeId: 'tt-but-064', fhRubberId: 'tt-but-039', bhRubberId: 'tt-but-119', reason: 'Ovtcharov Innerforce ALC dwell control with Tenergy 05 FH and softer Tenergy 05 FX BH.' },
-    'defensive-pips': { bladeId: 'tt-but-056', fhRubberId: 'tt-but-039', bhRubberId: 'tt-tib-257', reason: 'Modern pro chopper: Butterfly Diode Pro + Tenergy 05 FH counter-loop + Grass D.Techs BH.' },
+    'defensive-pips': { bladeId: 'tt-but-056', fhRubberId: 'tt-but-039', bhRubberId: 'tt-tib-257', reason: 'Modern pro chopper: Butterfly Diode Pro + Tenergy 05 FH counter-loop + Grass D.TecS BH.' },
   },
 };
 
