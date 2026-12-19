@@ -56,7 +56,7 @@ const WEEK_DROPS = [
   {
     id: 'w7',
     catalogId: 'tt-but-484',
-    name: 'Butterfly Timo Boll ZLF',
+    name: 'Butterfly TIMO BOLL ZLF FL',
     brand: 'BUTTERFLY',
     badge: 'PRO SERIES',
     img: '/images/products/tt-but-484-butterfly-timo-boll-zlf-fl.webp',
@@ -64,7 +64,7 @@ const WEEK_DROPS = [
   {
     id: 'w8',
     catalogId: 'tt-but-045',
-    name: 'Dignics 09C',
+    name: 'Butterfly DIGNICS 09C',
     brand: 'BUTTERFLY',
     badge: 'POPULAR',
     img: '/images/products/tt-but-045-butterfly-dignics-09-c.webp',

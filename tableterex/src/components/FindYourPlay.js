@@ -122,8 +122,8 @@ const RACKET_PICKS = {
   BEGINNER: { name: 'Donic Waldner Allplay', brand: 'DONIC', price: '₹2,693 · 47% OFF (MRP ₹5,089)', desc: 'PERFECT FIRST BLADE. ALL-ROUND SWEDISH TOUCH.' },
   INTERMEDIATE: { name: 'Tibhar Gravity All', brand: 'TIBHAR', price: '₹2,037 · 47% OFF (MRP ₹3,850)', desc: 'UPGRADE READY. PROGRESSIVE SWEET SPOT FOR PACE.' },
   ADVANCED: { name: 'Nittaku Acoustic FL', brand: 'NITTAKU', price: '₹8,985 · 47% OFF (MRP ₹16,979)', desc: 'ACOUSTIC LUTHERIE. PURE TACTILE RESONANCE.' },
-  OFFENSIVE: { name: 'Butterfly Timo Boll ALC', brand: 'BUTTERFLY', price: '₹12,807 · 47% OFF (MRP ₹24,200)', desc: 'ARYLATE-CARBON. WORLD-CLASS TOURNAMENT STANDARD.' },
-  DEFENSIVE: { name: 'Nittaku Flyatt Carbon', brand: 'NITTAKU', price: '₹3,243 · 47% OFF (MRP ₹6,129)', desc: 'DEFENSIVE CARBON. SUPREME DAMPENING FOR CHOPPERS.' },
+  OFFENSIVE: { catalogId: 'tt-but-065', name: 'Butterfly TIMO BOLL ALC FL', brand: 'BUTTERFLY', price: '₹12,807 · 47% OFF (MRP ₹24,200)', desc: 'ARYLATE-CARBON. WORLD-CLASS TOURNAMENT STANDARD.' },
+  DEFENSIVE: { catalogId: 'tt-nit-137', name: 'Nittaku Flyatt Carbon', brand: 'NITTAKU', price: '₹3,492 · 47% OFF (MRP ₹6,599)', desc: 'CONTROLLED CARBON. CRISP TOUCH & CONSISTENCY.' },
   'ALL-ROUND': { name: 'Donic Waldner Off 2016', brand: 'DONIC', price: '₹3,609 · 47% OFF (MRP ₹6,819)', desc: 'JAN-OVE WALDNER EDITION. BALANCED FOR EVERY ZONE.' },
 };
 
@@ -132,7 +132,7 @@ const RUBBER_PICKS = {
   SPEED: { name: 'Tibhar Evolution MX-P', brand: 'TIBHAR', price: '₹3,818 · 47% OFF (MRP ₹7,215)', desc: 'RED POWER SPONGE. MAXIMUM CATAPULT ACCELERATION.' },
   CONTROL: { name: 'Donic Liga', brand: 'DONIC', price: '₹1,204 · 47% OFF (MRP ₹2,275)', desc: 'HIGH-GRIP ELASTIC SHEET FOR PINPOINT TOUCH.' },
   OFFENSIVE: { name: 'Butterfly Tenergy 05', brand: 'BUTTERFLY', price: '₹5,610 · 47% OFF (MRP ₹10,600)', desc: 'SPRING SPONGE TENSOR. #1 ON THE WORLD PRO TOUR.' },
-  DEFENSIVE: { name: 'Donic Spike P2', brand: 'DONIC', price: '₹2,174 · 47% OFF (MRP ₹4,109)', desc: 'LONG-PIPS WITH SOFT SPONGE FOR HEAVY BACKSPIN.' },
+  DEFENSIVE: { catalogId: 'tt-don-178', name: 'Donic Spike P2', brand: 'DONIC', price: '₹1,926 · 47% OFF (MRP ₹3,639)', desc: 'LONG-PIPS WITH SOFT SPONGE FOR HEAVY BACKSPIN.' },
   'ALL-ROUND': { name: 'Nittaku Fastarc S1', brand: 'NITTAKU', price: '₹2,450 · 47% OFF (MRP ₹4,629)', desc: 'SOFT-FEEL JAPANESE TENSOR FOR CONSISTENT RALLIES.' },
 };
 
@@ -147,8 +147,8 @@ export default function FindYourPlay() {
   const activeRacket = selectedRacket || RACKET_PICKS[racketStyle];
   const activeRubber = selectedRubber || RUBBER_PICKS[rubberStyle];
 
-  const bladeId = getProductIdByName(activeRacket?.name);
-  const rubberId = getProductIdByName(activeRubber?.name);
+  const bladeId = activeRacket?.catalogId || getProductIdByName(activeRacket?.name);
+  const rubberId = activeRubber?.catalogId || getProductIdByName(activeRubber?.name);
   const bladeProduct = getProductById(bladeId);
   const rubberProduct = getProductById(rubberId);
 
@@ -255,7 +255,7 @@ export default function FindYourPlay() {
               </div>
               <span className="finder-result-price">{activeRacket.price}</span>
             </div>
-            <Link href={getProductHref(activeRacket.name, activeRacket.brand)} className="finder-cta" id="finder-racket-cta">
+            <Link href={activeRacket?.catalogId ? `/products/${activeRacket.catalogId}` : getProductHref(activeRacket.name, activeRacket.brand)} className="finder-cta" id="finder-racket-cta">
               VIEW BLADE →
             </Link>
           </div>
@@ -319,7 +319,7 @@ export default function FindYourPlay() {
               </div>
               <span className="finder-result-price">{activeRubber.price}</span>
             </div>
-            <Link href={getProductHref(activeRubber.name, activeRubber.brand)} className="finder-cta" id="finder-rubber-cta">
+            <Link href={activeRubber?.catalogId ? `/products/${activeRubber.catalogId}` : getProductHref(activeRubber.name, activeRubber.brand)} className="finder-cta" id="finder-rubber-cta">
               VIEW RUBBER →
             </Link>
           </div>

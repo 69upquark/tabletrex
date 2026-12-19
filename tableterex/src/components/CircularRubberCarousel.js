@@ -8,7 +8,7 @@ import './CircularRacketCarousel.css'; // Re-use same CSS — same layout
 export const CATEGORY_RUBBERS = {
   "SPIN": [
     {
-      "id": "nittaku-h8-80",
+      "id": "tt-nit-120-nittaku-h8-80",
       "name": "Nittaku Hurricane 8-80 Power",
       "brand": "NITTAKU",
       "price": "₹3,243 · 47% OFF (MRP ₹6,129)",
@@ -36,11 +36,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-028 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-120"
     },
     {
-      "id": "butterfly-t05-spin",
-      "name": "Butterfly Tenergy 05",
+      "id": "tt-but-039-butterfly-t05-spin",
+      "name": "Butterfly TENERGY 05",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
       "image": "/images/products/tt-but-039-butterfly-tenergy-05.webp",
@@ -67,11 +68,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-001 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-039"
     },
     {
-      "id": "donic-bluegrip-s2-spin",
-      "name": "Donic Bluegrip S2",
+      "id": "tt-don-157-donic-bluegrip-s2-spin",
+      "name": "Donic BLUEGRIP S2",
       "brand": "DONIC",
       "price": "₹3,032 · 47% OFF (MRP ₹5,729)",
       "image": "/images/products/tt-don-157-donic-bluegrip-s2.webp",
@@ -98,11 +100,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-042 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-157"
     },
     {
-      "id": "nittaku-fastarc-g1-spin",
-      "name": "Nittaku Fastarc G-1",
+      "id": "tt-nit-123-nittaku-fastarc-g1-spin",
+      "name": "Nittaku Fastarc G1",
       "brand": "NITTAKU",
       "price": "₹3,095 · 47% OFF (MRP ₹5,849)",
       "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.webp",
@@ -129,11 +132,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-012 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-123"
     },
     {
-      "id": "tibhar-evolution-mxp-spin",
-      "name": "Tibhar Evolution MX-P",
+      "id": "tt-tib-251-tibhar-evolution-mxp-spin",
+      "name": "Tibhar EVOLUTION MX-P",
       "brand": "TIBHAR",
       "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
       "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
@@ -160,13 +164,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG TIB-09 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-tib-251"
     },
     {
-      "id": "donic-baracuda-spin",
+      "id": "tt-don-170-donic-baracuda-spin",
       "name": "Donic Baracuda",
       "brand": "DONIC",
-      "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
+      "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
       "image": "/images/products/tt-don-170-donic-barracudda.webp",
       "desc": "Noticeably higher ball flight curve and vicious top-spin trajectory giving exceptional safety over the net.",
       "summary": "High-arc trajectory specialist for safe topspin consistency.",
@@ -191,13 +196,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-026 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-170"
     }
   ],
   "SPEED": [
     {
-      "id": "butterfly-t64-speed",
-      "name": "Butterfly Tenergy 64",
+      "id": "tt-but-040-butterfly-t64-speed",
+      "name": "Butterfly TENERGY 64",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
       "image": "/images/products/tt-but-040-butterfly-tenergy-64.webp",
@@ -224,11 +230,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-002 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-040"
     },
     {
-      "id": "donic-bluestorm-z1-speed",
-      "name": "Donic Bluestorm Z1",
+      "id": "tt-don-151-donic-bluestorm-z1-speed",
+      "name": "Donic BLUESTORM Z1",
       "brand": "DONIC",
       "price": "₹3,265 · 47% OFF (MRP ₹6,169)",
       "image": "/images/products/tt-don-151-donic-bluestorm-z1.webp",
@@ -255,11 +262,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-039 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-151"
     },
     {
-      "id": "tibhar-mxp-speed",
-      "name": "Tibhar Evolution MX-P",
+      "id": "tt-tib-251-tibhar-mxp-speed",
+      "name": "Tibhar EVOLUTION MX-P",
       "brand": "TIBHAR",
       "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
       "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
@@ -286,14 +294,15 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG TIB-09 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-tib-251"
     },
     {
-      "id": "nittaku-fastarc-s1-speed",
+      "id": "tt-nit-126-nittaku-fastarc-s1-speed",
       "name": "Nittaku Fastarc S1",
       "brand": "NITTAKU",
       "price": "₹2,450 · 47% OFF (MRP ₹4,629)",
-      "image": "/images/black-rubber.webp",
+      "image": "/images/products/tt-nit-126-nittaku-fastarc-s1.webp",
       "desc": "Soft tension sponge producing explosive speed and high ball arc with crisp sound on counter-drives.",
       "summary": "Soft-touch tensor delivering high speed and crisp acoustic pop.",
       "profile": {
@@ -317,10 +326,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-013 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-126"
     },
     {
-      "id": "donic-acuda-s2-speed",
+      "id": "tt-don-168-donic-acuda-s2-speed",
       "name": "Donic Acuda S2",
       "brand": "DONIC",
       "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
@@ -348,13 +358,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-019 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-168"
     },
     {
-      "id": "butterfly-rozena-speed",
-      "name": "Butterfly Rozena",
+      "id": "tt-but-032-butterfly-rozena-speed",
+      "name": "Butterfly ROZENA",
       "brand": "BUTTERFLY",
-      "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
+      "price": "₹3,702 · 47% OFF (MRP ₹6,995)",
       "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Spring Sponge technology combined with High Tension topsheet forgives minor stroke imperfections while sustaining fast pace.",
       "summary": "High-tolerance Spring Sponge speed with forgiving trajectory.",
@@ -379,12 +390,13 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-025 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-032"
     }
   ],
   "CONTROL": [
     {
-      "id": "donic-liga-ctrl",
+      "id": "tt-don-183-donic-liga-ctrl",
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹1,204 · 47% OFF (MRP ₹2,275)",
@@ -412,10 +424,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-002 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-183"
     },
     {
-      "id": "donic-twingo-plus-ctrl",
+      "id": "tt-don-184-donic-twingo-plus-ctrl",
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
@@ -443,14 +456,15 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-001 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-184"
     },
     {
-      "id": "nittaku-fastarc-s1-ctrl",
+      "id": "tt-nit-126-nittaku-fastarc-s1-ctrl",
       "name": "Nittaku Fastarc S1",
       "brand": "NITTAKU",
       "price": "₹2,450 · 47% OFF (MRP ₹4,629)",
-      "image": "/images/black-rubber.webp",
+      "image": "/images/products/tt-nit-126-nittaku-fastarc-s1.webp",
       "desc": "Soft sponge feel creates deep ball absorption for controlled returns against heavy aggressive topspins.",
       "summary": "Deep ball dwell time for counter-spin and placement control.",
       "profile": {
@@ -474,11 +488,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-013 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-126"
     },
     {
-      "id": "donic-bluegrip-s2-ctrl",
-      "name": "Donic Bluegrip S2",
+      "id": "tt-don-157-donic-bluegrip-s2-ctrl",
+      "name": "Donic BLUEGRIP S2",
       "brand": "DONIC",
       "price": "₹3,032 · 47% OFF (MRP ₹5,729)",
       "image": "/images/products/tt-don-157-donic-bluegrip-s2.webp",
@@ -505,13 +520,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-042 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-157"
     },
     {
-      "id": "butterfly-rozena-ctrl",
-      "name": "Butterfly Rozena",
+      "id": "tt-but-032-butterfly-rozena-ctrl",
+      "name": "Butterfly ROZENA",
       "brand": "BUTTERFLY",
-      "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
+      "price": "₹3,702 · 47% OFF (MRP ₹6,995)",
       "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Engineered specifically for players needing high tolerance on active blocking and directional placement.",
       "summary": "High-tolerance balance for consistent rally control.",
@@ -536,20 +552,21 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-025 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-032"
     },
     {
-      "id": "tibhar-hybrid-k1-ctrl",
-      "name": "Tibhar Hybrid K1",
+      "id": "tt-tib-245-tibhar-hybrid-k1-ctrl",
+      "name": "Tibhar HYBRID K3",
       "brand": "TIBHAR",
-      "price": "₹2,858 · 47% OFF (MRP ₹5,400)",
-      "image": "/images/tibhar-rubber.webp",
-      "desc": "Sticky surface grip neutralizes incoming topspin velocity, giving control on serve-receives and block returns.",
-      "summary": "Sticky Euro-Hybrid surface for superior serve receive touch.",
+      "price": "₹4,631 · 47% OFF (MRP ₹8,750)",
+      "image": "/images/products/tt-tib-245-tibhar-hybrid-k3.webp",
+      "desc": "Official Tibhar HYBRID K3 engineered for high-level competitive play and precision table tennis performance.",
+      "summary": "Pro hybrid sticky-tensor rubber. Heavy spin & power.",
       "profile": {
         "sponge": {
           "label": "SPONGE",
-          "sub": "2.0mm CONTROL HYBRID",
+          "sub": "53° HARD HYBRID SPONGE",
           "val": 77
         },
         "topsheet": {
@@ -567,13 +584,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG TIB-15 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-tib-245"
     }
   ],
   "OFFENSIVE": [
     {
-      "id": "butterfly-t05-off",
-      "name": "Butterfly Tenergy 05",
+      "id": "tt-but-039-butterfly-t05-off",
+      "name": "Butterfly TENERGY 05",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
       "image": "/images/products/tt-but-039-butterfly-tenergy-05.webp",
@@ -600,11 +618,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-001 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-039"
     },
     {
-      "id": "tibhar-evolution-mxp-off",
-      "name": "Tibhar Evolution MX-P",
+      "id": "tt-tib-251-tibhar-evolution-mxp-off",
+      "name": "Tibhar EVOLUTION MX-P",
       "brand": "TIBHAR",
       "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
       "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
@@ -631,11 +650,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG TIB-09 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-tib-251"
     },
     {
-      "id": "nittaku-fastarc-g1-off",
-      "name": "Nittaku Fastarc G-1",
+      "id": "tt-nit-123-nittaku-fastarc-g1-off",
+      "name": "Nittaku Fastarc G1",
       "brand": "NITTAKU",
       "price": "₹3,095 · 47% OFF (MRP ₹5,849)",
       "image": "/images/products/tt-nit-123-nittaku-fastarc-g1.webp",
@@ -662,11 +682,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-012 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-123"
     },
     {
-      "id": "donic-bluestorm-z1-off",
-      "name": "Donic Bluestorm Z1",
+      "id": "tt-don-151-donic-bluestorm-z1-off",
+      "name": "Donic BLUESTORM Z1",
       "brand": "DONIC",
       "price": "₹3,265 · 47% OFF (MRP ₹6,169)",
       "image": "/images/products/tt-don-151-donic-bluestorm-z1.webp",
@@ -693,11 +714,12 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-039 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-151"
     },
     {
-      "id": "butterfly-t64-off",
-      "name": "Butterfly Tenergy 64",
+      "id": "tt-but-040-butterfly-t64-off",
+      "name": "Butterfly TENERGY 64",
       "brand": "BUTTERFLY",
       "price": "₹5,610 · 47% OFF (MRP ₹10,600)",
       "image": "/images/products/tt-but-040-butterfly-tenergy-64.webp",
@@ -724,10 +746,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-002 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-040"
     },
     {
-      "id": "nittaku-h8-80-off",
+      "id": "tt-nit-120-nittaku-h8-80-off",
       "name": "Nittaku Hurricane 8-80 Power",
       "brand": "NITTAKU",
       "price": "₹3,243 · 47% OFF (MRP ₹6,129)",
@@ -755,15 +778,16 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-028 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-120"
     }
   ],
   "DEFENSIVE": [
     {
-      "id": "donic-spike-p2-def",
+      "id": "tt-don-178-donic-spike-p2-def",
       "name": "Donic Spike P2",
       "brand": "DONIC",
-      "price": "₹2,174 · 47% OFF (MRP ₹4,109)",
+      "price": "₹1,926 · 47% OFF (MRP ₹3,639)",
       "image": "/images/products/tt-don-178-donic-spike-p2.webp",
       "desc": "Soft-sponge long pimple rubber designed for modern defensive choppers demanding spin variation.",
       "summary": "Soft-sponge long pimple rubber for heavy backspin reversal.",
@@ -788,10 +812,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-032 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-178"
     },
     {
-      "id": "donic-liga-def",
+      "id": "tt-don-183-donic-liga-def",
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹1,204 · 47% OFF (MRP ₹2,275)",
@@ -819,15 +844,16 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-002 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-183"
     },
     {
-      "id": "nittaku-moristo-sp-def",
-      "name": "Nittaku Moristo SP AX",
+      "id": "tt-nit-125-nittaku-moristo-sp-def",
+      "name": "Nittaku Moristo SP",
       "brand": "NITTAKU",
-      "price": "₹2,714 · 47% OFF (MRP ₹5,129)",
-      "image": "/images/black-rubber.webp",
-      "desc": "Tension short pimples enabling active defensive counter-blocks and flat trajectory returns.",
+      "price": "₹2,471 · 47% OFF (MRP ₹4,669)",
+      "image": "/images/products/tt-nit-125-nittaku-moristo-sp.webp",
+      "desc": "the high-tension performance qualities of the smooth Moristo rubbers are available in short pips. Super-elasticity enables swift attack and amazing block. MADE IN JAPAN",
       "summary": "Japanese short pimple sheet for active defensive counter-blocks.",
       "profile": {
         "sponge": {
@@ -850,10 +876,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-024 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-125"
     },
     {
-      "id": "donic-twingo-plus-def",
+      "id": "tt-don-184-donic-twingo-plus-def",
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
@@ -881,13 +908,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-001 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-184"
     },
     {
-      "id": "butterfly-rozena-def",
-      "name": "Butterfly Rozena",
+      "id": "tt-but-032-butterfly-rozena-def",
+      "name": "Butterfly ROZENA",
       "brand": "BUTTERFLY",
-      "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
+      "price": "₹3,702 · 47% OFF (MRP ₹6,995)",
       "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Forgiving High Tension surface allows defensive players to launch sudden attacking counter-loops.",
       "summary": "High-tolerance sheet for modern counter-choppers.",
@@ -912,20 +940,21 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-025 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-032"
     },
     {
-      "id": "tibhar-hybrid-k1-def",
-      "name": "Tibhar Hybrid K1",
+      "id": "tt-tib-245-tibhar-hybrid-k1-def",
+      "name": "Tibhar HYBRID K3",
       "brand": "TIBHAR",
-      "price": "₹2,858 · 47% OFF (MRP ₹5,400)",
-      "image": "/images/tibhar-rubber.webp",
-      "desc": "Tacky surface grips incoming ball rotation, generating extreme variation on chops from distance.",
-      "summary": "Sticky topsheet generating heavy backspin variation.",
+      "price": "₹4,631 · 47% OFF (MRP ₹8,750)",
+      "image": "/images/products/tt-tib-245-tibhar-hybrid-k3.webp",
+      "desc": "Official Tibhar HYBRID K3 engineered for high-level competitive play and precision table tennis performance.",
+      "summary": "Pro hybrid sticky-tensor rubber. Heavy spin & power.",
       "profile": {
         "sponge": {
           "label": "SPONGE",
-          "sub": "1.8mm DAMP HYBRID",
+          "sub": "53° HARD HYBRID SPONGE",
           "val": 66
         },
         "topsheet": {
@@ -943,12 +972,13 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG TIB-15 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-tib-245"
     }
   ],
   "ALL-ROUND": [
     {
-      "id": "donic-liga-all",
+      "id": "tt-don-183-donic-liga-all",
       "name": "Donic Liga",
       "brand": "DONIC",
       "price": "₹1,204 · 47% OFF (MRP ₹2,275)",
@@ -976,10 +1006,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-002 TOURNAMENT",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-183"
     },
     {
-      "id": "donic-twingo-plus-all",
+      "id": "tt-don-184-donic-twingo-plus-all",
       "name": "Donic Twingo Plus",
       "brand": "DONIC",
       "price": "₹1,185 · 47% OFF (MRP ₹2,239)",
@@ -1007,14 +1038,15 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-001 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-184"
     },
     {
-      "id": "nittaku-fastarc-s1-all",
+      "id": "tt-nit-126-nittaku-fastarc-s1-all",
       "name": "Nittaku Fastarc S1",
       "brand": "NITTAKU",
       "price": "₹2,450 · 47% OFF (MRP ₹4,629)",
-      "image": "/images/black-rubber.webp",
+      "image": "/images/products/tt-nit-126-nittaku-fastarc-s1.webp",
       "desc": "Soft tension sponge giving comfortable dwell time and effortless rally speed on both wings.",
       "summary": "Comfortable Japanese tensor for all-round versatility.",
       "profile": {
@@ -1038,10 +1070,11 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 54-013 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-nit-126"
     },
     {
-      "id": "donic-acuda-s2-all",
+      "id": "tt-don-168-donic-acuda-s2-all",
       "name": "Donic Acuda S2",
       "brand": "DONIC",
       "price": "₹3,005 · 47% OFF (MRP ₹5,679)",
@@ -1069,13 +1102,14 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 21-019 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-don-168"
     },
     {
-      "id": "butterfly-rozena-all",
-      "name": "Butterfly Rozena",
+      "id": "tt-but-032-butterfly-rozena-all",
+      "name": "Butterfly ROZENA",
       "brand": "BUTTERFLY",
-      "price": "₹2,905 · 47% OFF (MRP ₹5,490)",
+      "price": "₹3,702 · 47% OFF (MRP ₹6,995)",
       "image": "/images/products/tt-but-032-butterfly-rozena.webp",
       "desc": "Spring Sponge technology designed to absorb opponents aggressive spin while maintaining high offensive quality.",
       "summary": "Forgiving tournament tensor for consistent all-round play.",
@@ -1100,20 +1134,21 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG 14-025 CERTIFIED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-but-032"
     },
     {
-      "id": "tibhar-hybrid-k1-all",
-      "name": "Tibhar Hybrid K1",
+      "id": "tt-tib-245-tibhar-hybrid-k1-all",
+      "name": "Tibhar HYBRID K3",
       "brand": "TIBHAR",
-      "price": "₹2,858 · 47% OFF (MRP ₹5,400)",
-      "image": "/images/tibhar-rubber.webp",
-      "desc": "Sticky surface paired with responsive sponge allows quick transition from passive defense to offensive counter.",
-      "summary": "Tacky hybrid tensor for versatile attacking and control rallies.",
+      "price": "₹4,631 · 47% OFF (MRP ₹8,750)",
+      "image": "/images/products/tt-tib-245-tibhar-hybrid-k3.webp",
+      "desc": "Official Tibhar HYBRID K3 engineered for high-level competitive play and precision table tennis performance.",
+      "summary": "Pro hybrid sticky-tensor rubber. Heavy spin & power.",
       "profile": {
         "sponge": {
           "label": "SPONGE",
-          "sub": "2.0mm BALANCED HYBRID",
+          "sub": "53° HARD HYBRID SPONGE",
           "val": 82
         },
         "topsheet": {
@@ -1131,7 +1166,8 @@ export const CATEGORY_RUBBERS = {
           "sub": "REG TIB-15 APPROVED",
           "val": 100
         }
-      }
+      },
+      "catalogId": "tt-tib-245"
     }
   ]
 };
