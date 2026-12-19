@@ -99,7 +99,23 @@ export function getRubberColorOptions(product) {
     return ['Black', 'Red'];
   }
 
-  // Butterfly and Nittaku rubbers in this catalog ship strictly in Black & Red
+  // Victas rubbers
+  if (brand === 'victas') {
+    if (name.includes('v>15 extra') || name.includes('v>22 double extra')) {
+      return ['Black', 'Red', 'Blue'];
+    }
+    return ['Black', 'Red'];
+  }
+
+  // Joola Dynaryz rubbers
+  if (brand === 'joola') {
+    if (name.includes('dynaryz acc') || name.includes('dynaryz agr') || name.includes('dynaryz inferno')) {
+      return ['Black', 'Red', 'Violet'];
+    }
+    return ['Black', 'Red'];
+  }
+
+  // Butterfly, Nittaku, Yasaka & Dr. Neubauer rubbers ship in Black & Red
   return ['Black', 'Red'];
 }
 

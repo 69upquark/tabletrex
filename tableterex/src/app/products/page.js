@@ -227,6 +227,27 @@ const BRAND_SUBGROUPS = {
     { label: '1-Star 40+ Balls', keywords: ['1 star', '1-star'] },
     { label: 'Ripple 9C Blade', keywords: ['ripple'] },
   ],
+  Yasaka: [
+    { label: 'Rakza Series', keywords: ['rakza'] },
+    { label: 'Mark V & Classic', keywords: ['mark v', 'original', 'anti power'] },
+    { label: 'Phantom Long Pips', keywords: ['phantom'] },
+    { label: 'Sweden & Myth Blades', keywords: ['sweden', 'myth'] },
+  ],
+  Victas: [
+    { label: 'V>15 / V>20 / V>22', keywords: ['v>15', 'v>20', 'v>22', 'ventus'] },
+    { label: 'Curl Long Pips', keywords: ['curl'] },
+    { label: 'Spectol & Spinpips', keywords: ['spectol', 'spinpips', 'vo>'] },
+    { label: 'VS>402 Tacky', keywords: ['vs>402'] },
+    { label: 'Koji Matsushita Blades', keywords: ['koji matsushita'] },
+  ],
+  Joola: [
+    { label: 'Dynaryz Series', keywords: ['dynaryz'] },
+  ],
+  'Dr. Neubauer': [
+    { label: 'Killer Series', keywords: ['killer'] },
+    { label: 'Viper, Desperado & Gorilla', keywords: ['viper', 'desperado', 'gorilla'] },
+    { label: 'Combination Carbon Blades', keywords: ['matador', 'world champion'] },
+  ],
 };
 
 function BrandPillButton({
@@ -319,6 +340,11 @@ const BRAND_ALIASES = {
   nittaku: 'Nittaku',
   tibhar: 'Tibhar',
   looop: 'Looop',
+  yasaka: 'Yasaka',
+  victas: 'Victas',
+  joola: 'Joola',
+  'dr neubauer': 'Dr. Neubauer',
+  'dr. neubauer': 'Dr. Neubauer',
 };
 
 const STYLE_ALIASES = {
@@ -889,7 +915,7 @@ export default function ProductsPage() {
 
           {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
-            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Looop'].map((b) => {
+            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Joola', 'Dr. Neubauer', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
               const isOpen = openBrandDropdown === b;
               const hasActiveBrand = activeBrand !== null;
@@ -922,7 +948,7 @@ export default function ProductsPage() {
 
                   {isOpen && (
                     <div
-                      className={`nl-brand-dropdown-menu ${b === 'Tibhar' || b === 'Looop' ? 'align-right' : ''}`}
+                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Joola', 'Dr. Neubauer', 'Looop'].includes(b) ? 'align-right' : ''}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="nl-bdd-cats">
