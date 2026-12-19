@@ -261,6 +261,7 @@ const BRAND_SUBGROUPS = {
   ],
   '729': [
     { label: '802 Mystery III', keywords: ['802'] },
+    { label: 'Bloom & Cross', keywords: ['bloom', 'cross'] },
   ],
   'Double Fish': [
     { label: '1615 Long Pips', keywords: ['1615'] },
@@ -291,6 +292,9 @@ const BRAND_SUBGROUPS = {
   ],
   Dawei: [
     { label: '388 Series Pips', keywords: ['388'] },
+  ],
+  'Pips Kingdom': [
+    { label: 'B-1 & C-1 OX', keywords: ['b-1', 'c-1'] },
   ],
 };
 
@@ -402,6 +406,7 @@ const BRAND_ALIASES = {
   tsp: 'TSP',
   saviga: 'Saviga',
   dawei: 'Dawei',
+  'pips kingdom': 'Pips Kingdom',
 };
 
 const STYLE_ALIASES = {
@@ -972,7 +977,7 @@ export default function ProductsPage() {
 
           {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
-            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', '729', 'Double Fish', 'Looop'].map((b) => {
+            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom', '729', 'Double Fish', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
               const isOpen = openBrandDropdown === b;
               const hasActiveBrand = activeBrand !== null;
@@ -1005,7 +1010,7 @@ export default function ProductsPage() {
 
                   {isOpen && (
                     <div
-                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
+                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="nl-bdd-cats">

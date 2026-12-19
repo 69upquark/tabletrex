@@ -560,6 +560,14 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p7-yinhe-moxa-955': 'tt-yin-474',
   'rub-p7-yinhe-9000-training': 'tt-yin-476',
   'rub-p7-yinhe-qing-07': 'tt-yin-475',
+  // Final batch: 729, Pips Kingdom, DHS Hurricane 2 & XIOM Pro X2
+  'rub-p6-729-cross': 'tt-729-487',
+  'rub-p6-729-power': 'tt-729-488',
+  'rub-p6-729-spin': 'tt-729-489',
+  'rub-p6-pips-kingdom-c1': 'tt-pkd-490',
+  'rub-p6-pips-kingdom-b1': 'tt-pkd-491',
+  'rub-p5-dhs-hurricane-2-side-cat': 'tt-dhs-492',
+  'rub-p7-xiom-pro-x2': 'tt-xio-493',
   // Blades
   'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
   'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
@@ -640,6 +648,10 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p10-yin-05-balsa-t11s': 'tt-yin-481',
   'bld-p10-yin-07-mex01': 'tt-yin-482',
   'bld-p10-yin-08-excellent-volcaic-5': 'tt-yin-483',
+  // Butterfly Timo Boll ZLF, Korbel SK7 & Zhang Jike ALC
+  'bld-p8-bf-07-timo-boll-zlf': 'tt-but-484',
+  'bld-p9-bf-23-korbel-sk7': 'tt-but-485',
+  'bld-p9-bf-36-zhang-jike-alc': 'tt-but-486',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));
