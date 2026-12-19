@@ -118,6 +118,7 @@ const BUDGET_TIERS = [
 /* ─── Sort Options ─── */
 const SORT_OPTIONS = [
   { value: 'featured', label: 'Featured' },
+  { value: 'newest', label: 'Newest Arrivals' },
   { value: 'bestsellers', label: 'Bestsellers (Most Reviewed)' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
@@ -179,12 +180,12 @@ const BRAND_SUBGROUPS = {
     { label: 'Viscaria', keywords: ['viscaria'] },
     { label: 'Fan Zhendong', keywords: ['fan zhendong'] },
     { label: 'Innerforce & Harimoto', keywords: ['innerforce', 'innerforace', 'harimoto', 'franziska'] },
-    { label: 'Primorac & Korbel', keywords: ['primorac', 'korbel', 'konglin'] },
+    { label: 'Primorac & Korbel', keywords: ['primorac', 'korbel', 'kong linghui', 'konglin', 'falcima'] },
     { label: 'Mizutani Jun', keywords: ['mizutani'] },
     { label: 'RDJ & Addoy Bats', keywords: ['rdj', 'addoy', 'wakaba', 'stayer', 'logo racket', 'outdoor racket'] },
-    { label: 'Sriver & Flextra', keywords: ['sriver', 'flextra', 'tackiness', 'tackness', 'fient', 'super anti'] },
+    { label: 'Sriver & Flextra', keywords: ['sriver', 'flextra', 'tackiness', 'tackness', 'feint', 'fient', 'super anti', 'orthodox'] },
     { label: 'Rozena & Glayzer', keywords: ['rozena', 'glayzer', 'bryce', 'impartial', 'bugller', 'bugler', 'challenger', 'zyre'] },
-    { label: 'Pro Carbon Blades', keywords: ['outerforce', 'outerfforce', 'sardius', 'hadraw', 'diode', 'divode', 'ovtcharov', 'tiago apolonia', 'zhang jike', 'lin yun-ju', 'revolida', 'freitas'] },
+    { label: 'Pro Carbon Blades', keywords: ['outerforce', 'outerfforce', 'sardius', 'hadraw', 'diode', 'divode', 'ovtcharov', 'tiago apolonia', 'zhang jike', 'lin yun-ju', 'revoldia', 'revolida', 'freitas'] },
     { label: 'Balls & Care Gear', keywords: ['ball', 'chack', 'cleaner', 'protector', 'sheet', 'cure water', 'glue free'] },
   ],
   Nittaku: [
@@ -194,7 +195,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Violin Series', keywords: ['violin'] },
     { label: 'Genextion & Hammond', keywords: ['genextion', 'hammond'] },
     { label: 'Moristo Pips', keywords: ['moristo'] },
-    { label: 'Flyatt & Septear', keywords: ['flyatt', 'magic carbon', 'septear'] },
+    { label: 'Flyatt, Septear & Classic', keywords: ['flyatt', 'magic carbon', 'septear', 'best anti', 'renanos'] },
     { label: '3-Star Premium Balls', keywords: ['3-star', '3 star', 'ball'] },
     { label: 'Accessories & Care', keywords: ['tape', 'protect'] },
   ],
@@ -217,7 +218,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Lebrun Series', keywords: ['lebrun'] },
     { label: 'Samsonov Series', keywords: ['samsonov'] },
     { label: 'Grass & Speedy Soft', keywords: ['grass', 'speedy'] },
-    { label: 'Quantum & Aurus', keywords: ['quantum', 'aurus', 'genius'] },
+    { label: 'Quantum, Aurus & Classic', keywords: ['quantum', 'aurus', 'genius', 'volcano', '5q', 'sinus'] },
     { label: 'Gravity & Carbon Blades', keywords: ['gravity', 'carbon shot', 'velociti', 'kratos', 'cca', 'krypto', 'libra', 'champ', 'game'] },
     { label: 'Ready Match Bats', keywords: ['samsonov powergrip', 'xxx'] },
     { label: 'Balls & Table Tennis Care', keywords: ['pack of', 'clean', 'glue', 'cleaner', 'tape', 'spin', 'blade', 'ball', 'rolling pin'] },
@@ -255,7 +256,8 @@ const BRAND_SUBGROUPS = {
     { label: 'Treiber Carbon Blades', keywords: ['treiber'] },
   ],
   DHS: [
-    { label: 'Hurricane & Pro Blades', keywords: ['hurricane long', 'hurricane 301', 'fang bo', 'pg7'] },
+    { label: 'Hurricane Rubbers', keywords: ['hurricane 2', 'hurricane 3', 'hurricane neo'] },
+    { label: 'Pro Carbon & Wood Blades', keywords: ['hurricane long', 'hurricane 301', 'fang bo', 'pg7', 'cw-c', 'w1030'] },
     { label: 'PF4 Classic Series', keywords: ['pf4'] },
     { label: 'Long & Short Pips', keywords: ['c7', 'c8', '652', '6512', 'cloud', 'dragonow'] },
   ],
@@ -267,22 +269,23 @@ const BRAND_SUBGROUPS = {
     { label: '1615 Long Pips', keywords: ['1615'] },
   ],
   Stiga: [
-    { label: 'DNA Series', keywords: ['dna'] },
+    { label: 'DNA & Mantra Series', keywords: ['dna', 'mantra', 'genesis', 'airoc'] },
     { label: 'Calibra & Innova', keywords: ['calibra', 'innova'] },
-    { label: 'Allround Classic Blade', keywords: ['allround'] },
+    { label: 'Classic Blades', keywords: ['allround', 'clipper'] },
   ],
   Materialspezialist: [
     { label: 'Kamikaze & Spinfire', keywords: ['kamikaze', 'spinfire'] },
   ],
   XIOM: [
     { label: 'Omega VII & VIII', keywords: ['omega'] },
-    { label: 'Vega Series', keywords: ['vega'] },
-    { label: 'Allround S Blade', keywords: ['allround'] },
+    { label: 'Vega & Jekyll & Hyde', keywords: ['vega', 'jekyll'] },
+    { label: 'Allround & Carbon Blades', keywords: ['allround', 'stradivarius', 'solo'] },
   ],
   Yinhe: [
     { label: 'Big Dipper & Moon Pro', keywords: ['big dipper', 'moon', 'apollo'] },
-    { label: 'Pips & Training', keywords: ['pluto', 'uranus', 'moxa', 'qing', '9000'] },
-    { label: 'Balsa & Carbon Blades', keywords: ['t-1s', 't-2s', 'balsa', '40+', 'max-01', 'volcanic'] },
+    { label: 'Pips & Training', keywords: ['pluto', 'uranus', 'moxa', 'qing', '9000', 'aquatic'] },
+    { label: 'Balsa & Carbon Blades', keywords: ['t-1s', 't-2s', 'balsa', 'max-01', 'volcanic', 'm101'] },
+    { label: '3-Star Balls', keywords: ['y40+', '40+'] },
   ],
   TSP: [
     { label: 'Curl & Spectol', keywords: ['curl', 'spectol', 'regalis'] },
@@ -424,7 +427,7 @@ const STYLE_ALIASES = {
   allwood: 'all-wood',
 };
 
-const VALID_SORTS = new Set(['featured', 'bestsellers', 'price-asc', 'price-desc', 'savings']);
+const VALID_SORTS = new Set(['featured', 'newest', 'bestsellers', 'price-asc', 'price-desc', 'savings']);
 
 function normalizeCategoryParam(raw) {
   if (!raw) return null;
@@ -692,7 +695,9 @@ export default function ProductsPage() {
     }
 
     const sorted = [...matched];
-    if (sortBy === 'bestsellers') {
+    if (sortBy === 'newest') {
+      sorted.reverse();
+    } else if (sortBy === 'bestsellers') {
       sorted.sort((a, b) => (Number(b.reviews) || 0) - (Number(a.reviews) || 0));
     } else if (sortBy === 'price-asc') {
       sorted.sort((a, b) => (Number(a.numericPrice) || 0) - (Number(b.numericPrice) || 0));

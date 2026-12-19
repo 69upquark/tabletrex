@@ -47,7 +47,7 @@ const dealsItemList = [...topSavingsProGear, ...readyBatsUnder2k];
 export const metadata = {
   title: 'Table Tennis Deals & Biggest Rupee Savings India (Up to 47% OFF)',
   description:
-    'Save up to ₹25,800+ off MRP on genuine Butterfly, Nittaku, Donic & Tibhar pro blades, rubbers, Ready Bats under ₹2,000, and custom assembled bat kits with Insured Pan-India Express Shipping.',
+    'Save up to ₹25,800+ off MRP on genuine pro blades, rubbers, Ready Bats under ₹2,000, and custom assembled bat kits across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, XIOM, DHS & more) with Insured Pan-India Express Shipping.',
   keywords: [
     'table tennis deals india',
     'butterfly racket discount india',
@@ -65,7 +65,7 @@ export const metadata = {
     url: absoluteUrl('/deals'),
     title: 'TableTrex Pro Deals & Biggest Rupee Savings India',
     description:
-      'Top MRP-discounted Butterfly, Nittaku, Donic & Tibhar blades, rubbers, sub-₹2,000 rackets, and custom bat kits with Free VOC-Free Assembly.',
+      'Top MRP-discounted blades, rubbers, sub-₹2,000 rackets, and custom bat kits across 21 global brands with Free VOC-Free Assembly.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,

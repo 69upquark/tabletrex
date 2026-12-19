@@ -46,7 +46,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-tagline">
-          Official Butterfly, Nittaku, Donic &amp; Tibhar gear. Insured Pan-India shipping &amp; free assembly.
+          Official gear across 21 global brands — Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, XIOM, DHS &amp; more. Insured Pan-India shipping &amp; free assembly.
         </p>
 
         <div className="hero-cta-group" style={{ flexWrap: 'wrap' }}>

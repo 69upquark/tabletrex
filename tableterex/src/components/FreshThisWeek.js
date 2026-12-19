@@ -7,38 +7,62 @@ import { usePersistentCart } from '@/utils/storeStorage';
 const WEEK_DROPS = [
   {
     id: 'w1',
-    catalogId: 'tt-don-193',
-    name: 'Waldner Black Devil',
-    brand: 'DONIC',
-    badge: 'FRESH STOCK',
-    img: '/images/products/tt-don-193-donic-waldner-black-devil.webp',
+    catalogId: 'tt-xio-512',
+    name: 'XIOM Solo',
+    brand: 'XIOM',
+    badge: 'NEW ARRIVAL',
+    img: '/images/products/tt-xio-512-xiom-solo.webp',
   },
   {
     id: 'w2',
-    catalogId: 'tt-nit-123',
-    name: 'Fastarc G-1',
-    brand: 'NITTAKU',
-    badge: 'NEW BATCH',
-    img: '/images/products/tt-nit-123-nittaku-fastarc-g1.webp',
+    catalogId: 'tt-dhs-513',
+    name: 'DHS Hurricane 3 NEO',
+    brand: 'DHS',
+    badge: 'NEW ARRIVAL',
+    img: '/images/products/tt-dhs-513-dhs-hurricane-3-neo.webp',
   },
   {
     id: 'w3',
-    catalogId: 'tt-tib-251',
-    name: 'Evolution MX-P',
-    brand: 'TIBHAR',
-    badge: 'RESTOCK',
-    img: '/images/products/tt-tib-251-tibhar-evolution-mx-p.webp',
+    catalogId: 'tt-but-047',
+    name: 'Butterfly TB5 ALFA FL',
+    brand: 'BUTTERFLY',
+    badge: 'FRESH STOCK',
+    img: '/images/products/tt-but-047-butterfly-tb5-alfa-fl.webp',
   },
   {
     id: 'w4',
-    catalogId: 'tt-but-065',
-    name: 'Timo Boll ALC',
-    brand: 'BUTTERFLY',
-    badge: 'PRO SERIES',
-    img: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp',
+    catalogId: 'tt-sti-500',
+    name: 'Stiga DNA Pro S',
+    brand: 'STIGA',
+    badge: 'NEW BATCH',
+    img: '/images/products/tt-sti-500-stiga-dna-pro-s.webp',
   },
   {
     id: 'w5',
+    catalogId: 'tt-nit-124',
+    name: 'Nittaku Fastarc C-1',
+    brand: 'NITTAKU',
+    badge: 'RESTOCK',
+    img: '/images/products/tt-nit-124-nittaku-fastarc-c1.webp',
+  },
+  {
+    id: 'w6',
+    catalogId: 'tt-but-486',
+    name: 'Butterfly Zhang Jike ALC',
+    brand: 'BUTTERFLY',
+    badge: 'PRO SERIES',
+    img: '/images/products/tt-but-486-butterfly-zhang-jike-alc.webp',
+  },
+  {
+    id: 'w7',
+    catalogId: 'tt-but-484',
+    name: 'Butterfly Timo Boll ZLF',
+    brand: 'BUTTERFLY',
+    badge: 'PRO SERIES',
+    img: '/images/products/tt-but-484-butterfly-timo-boll-zlf-fl.webp',
+  },
+  {
+    id: 'w8',
     catalogId: 'tt-but-045',
     name: 'Dignics 09C',
     brand: 'BUTTERFLY',
@@ -327,7 +351,7 @@ export default function FreshThisWeek() {
 
       {/* ── Bottom Section CTA ── */}
       <div className="fresh-cta-row">
-        <Link href="/products?sort=bestsellers" className="btn-primary" id="fresh-shop-drop-btn">
+        <Link href="/products?sort=newest" className="btn-primary" id="fresh-shop-drop-btn">
           VIEW NEW ARRIVALS →
         </Link>
       </div>
