@@ -46,6 +46,7 @@ export async function GET() {
       : '';
     const brand = escapeXml(p.brand);
     const mpn = escapeXml(p.mpn);
+    const material = escapeXml(p.material);
     const productType = escapeXml(p.category);
     const googleCategory = GOOGLE_PRODUCT_CATEGORY_MAP[p.category] || '1008';
 
@@ -59,7 +60,14 @@ export async function GET() {
       <g:availability>in_stock</g:availability>
       <g:price>${basePrice}</g:price>${salePriceTag}
       <g:brand>${brand}</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
       ${mpn ? `<g:mpn>${mpn}</g:mpn>` : ''}
+      ${material ? `<g:material>${material}</g:material>` : ''}
+      <g:product_highlight>100% authentic with pre-dispatch WhatsApp hologram photo proof</g:product_highlight>
+      <g:product_highlight>GST-inclusive INR price with official GST tax invoice</g:product_highlight>
+      <g:product_highlight>Insured Pan-India express shipping from Pune workshop</g:product_highlight>
+      <g:custom_label_0>${brand}</g:custom_label_0>
+      <g:custom_label_1>${productType}</g:custom_label_1>
       <g:google_product_category>${googleCategory}</g:google_product_category>
       <g:product_type>${productType}</g:product_type>
     </item>`;
@@ -70,7 +78,7 @@ export async function GET() {
   <channel>
     <title>TableTrex India Official Table Tennis Equipment Catalog</title>
     <link>${SITE_URL}</link>
-    <description>Official TableTrex India store for Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, ready bats, and 3-star balls.</description>
+    <description>Official TableTrex India store for 389+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish &amp; Looop table tennis blades, rubbers, ready bats, and 3-star balls.</description>
 ${itemsXml}
   </channel>
 </rss>

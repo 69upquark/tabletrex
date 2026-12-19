@@ -144,9 +144,9 @@ export function getSiteJsonLd() {
         logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
-          'Official TableTrex India store for Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free assembly.',
+          'Official TableTrex India store for 15 authentic table tennis brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop — blades, rubbers, rackets, 3-star balls, and free VOC-free assembly.',
         disambiguatingDescription:
-          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, and Tibhar rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — sporting goods ecommerce, unrelated to pharmaceuticals.',
+          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — sporting goods ecommerce, unrelated to pharmaceuticals.',
         knowsAbout: [
           'Table Tennis',
           'Table Tennis Rackets',
@@ -155,10 +155,24 @@ export function getSiteJsonLd() {
           'ITTF 40+ Plastic Balls',
           'VOC-Free Racket Assembly',
           'Butterfly Tenergy',
+          'Butterfly Dignics',
           'Butterfly Viscaria',
           'Nittaku Fastarc G-1',
           'Donic Waldner',
           'Tibhar Evolution MX-P',
+          'Yasaka Rakza 7',
+          'Yasaka Mark V',
+          'Victas V>15 Extra',
+          'Victas Curl P1V',
+          'Andro Rasanter',
+          'Stiga Allround Classic',
+          'Stiga DNA Dragon Grip',
+          'DHS Hurricane Long 5',
+          'Joola Dynaryz',
+          'Dr. Neubauer Killer',
+          'Materialspezialist Kamikaze',
+          '729 Mystery III',
+          'Double Fish 1615',
         ],
         telephone: STORE_PHONE,
         email: STORE_EMAIL,
@@ -220,7 +234,7 @@ export function getSiteJsonLd() {
         name: SITE_NAME,
         alternateName: [SITE_ALT_NAME, 'TableTrex Store'],
         description:
-          'Official TableTrex India (tabletrex.in) sporting goods store for genuine Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and ITTF 3-star balls.',
+          'Official TableTrex India (tabletrex.in) sporting goods store for 389+ genuine Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop table tennis products.',
         publisher: {
           '@id': `${SITE_URL}/#organization`,
         },
@@ -266,7 +280,7 @@ export function getHomePageJsonLd() {
             name: 'Is TableTrex India (tabletrex.in) a genuine table tennis store?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 291+ Butterfly, Nittaku, Donic, Tibhar, and LOOOP blades, rubbers, rackets, and 3-star balls across India with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
+              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 389+ authentic blades, rubbers, rackets, and 3-star balls across 15 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish, and Looop) with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
             },
           },
           {
@@ -296,10 +310,20 @@ const BRAND_COLLECTION_MAP = {
   Donic: { name: 'Donic India Store', path: '/collections/donic-table-tennis-india' },
   Nittaku: { name: 'Nittaku India Store', path: '/collections/nittaku-table-tennis-india' },
   Tibhar: { name: 'Tibhar India Store', path: '/collections/tibhar-table-tennis-india' },
+  Yasaka: { name: 'Yasaka India Store', path: '/collections/yasaka-table-tennis-india' },
+  Victas: { name: 'Victas India Store', path: '/collections/victas-table-tennis-india' },
+  Andro: { name: 'Andro India Store', path: '/collections/andro-table-tennis-india' },
+  Stiga: { name: 'Stiga India Store', path: '/collections/stiga-table-tennis-india' },
+  DHS: { name: 'DHS India Store', path: '/collections/dhs-table-tennis-india' },
+  Joola: { name: 'Joola India Store', path: '/collections/joola-table-tennis-india' },
+  'Dr. Neubauer': { name: 'Dr. Neubauer India Store', path: '/collections/dr-neubauer-table-tennis-india' },
+  Materialspezialist: { name: 'Materialspezialist India Store', path: '/collections/materialspezialist-table-tennis-india' },
+  '729': { name: '729 & Double Fish India', path: '/collections/729-double-fish-table-tennis-india' },
+  'Double Fish': { name: '729 & Double Fish India', path: '/collections/729-double-fish-table-tennis-india' },
 };
 
 /**
- * Generate factual, product-specific FAQs for rich results & AI answers on all 291 SKUs.
+ * Generate factual, product-specific FAQs for rich results & AI answers on all SKUs.
  */
 export function getProductFaqs(product) {
   const cleanName = String(product?.name || '').replace(/\s+/g, ' ').trim();
@@ -346,17 +370,35 @@ export function getProductJsonLd(product) {
     Number.isFinite(reviewCount) &&
     reviewCount > 0;
 
+  const imageObjects = imageUrls.map((src) => ({
+    '@type': 'ImageObject',
+    url: src,
+    contentUrl: src,
+    name: `${product.name} — ${product.brand} ${product.category}`,
+    caption: `${product.name} by ${product.brand} available in India at TableTrex (${product.price || ''})`,
+  }));
+
+  const additionalProperty = [
+    product.origin ? { '@type': 'PropertyValue', name: 'Origin', value: product.origin } : null,
+    product.material ? { '@type': 'PropertyValue', name: 'Material', value: product.material } : null,
+    product.specs ? { '@type': 'PropertyValue', name: 'Specifications', value: product.specs } : null,
+    { '@type': 'PropertyValue', name: 'Authenticity Verification', value: 'Pre-dispatch WhatsApp hologram & importer MRP photo proof' },
+  ].filter(Boolean);
+
   const productNode = {
     '@type': 'Product',
     '@id': `${url}#product`,
     name: product.name,
-    image: imageUrls,
+    image: imageObjects.length === 1 ? imageObjects[0] : imageObjects,
+    keywords: `${product.name}, ${product.brand} ${product.category} India, buy ${product.name} online India, ${product.name} price India, TableTrex`,
     description:
       product.desc ||
       `${product.name} by ${product.brand} — ${product.specs || product.category}`,
     sku: product.id,
     ...(product.mpn ? { mpn: product.mpn } : {}),
     category: product.category,
+    ...(product.material ? { material: product.material } : {}),
+    additionalProperty,
     brand: {
       '@type': 'Brand',
       name: product.brand,

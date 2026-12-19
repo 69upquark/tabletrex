@@ -46,7 +46,7 @@ const CITY_SLUGS = [
 ];
 
 export default function sitemap() {
-  const lastModified = new Date('2026-12-18T12:00:00.000Z');
+  const lastModified = new Date('2026-12-20T12:00:00.000Z');
 
   const staticRoutes = [
     {

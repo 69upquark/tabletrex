@@ -32,14 +32,31 @@ export async function GET() {
       currency: 'INR',
       inStock: true,
       specs: p.specs || '',
+      material: p.material || '',
       origin: p.origin || '',
+      description: p.desc || '',
       url: `${SITE_URL}/products/${p.id}`,
       image: absoluteUrl(p.image || '/images/hero-action.webp'),
     };
   });
 
+  const brandMap = new Map();
+  for (const p of products) {
+    const entry = brandMap.get(p.brand) || { brand: p.brand, count: 0, minPriceInr: Infinity, maxPriceInr: 0 };
+    entry.count += 1;
+    entry.minPriceInr = Math.min(entry.minPriceInr, p.priceInr);
+    entry.maxPriceInr = Math.max(entry.maxPriceInr, p.priceInr);
+    brandMap.set(p.brand, entry);
+  }
+  const brands = Array.from(brandMap.values())
+    .map((b) => ({
+      ...b,
+      minPriceInr: Number.isFinite(b.minPriceInr) ? b.minPriceInr : 0,
+    }))
+    .sort((a, b) => b.count - a.count);
+
   const payload = {
-    generatedAt: '2026-12-18T00:00:00.000Z',
+    generatedAt: new Date().toISOString(),
     store: {
       name: SITE_NAME,
       altName: SITE_ALT_NAME,
@@ -93,6 +110,8 @@ export async function GET() {
       title: col.h1,
       url: `${SITE_URL}/collections/${col.slug}`,
     })),
+    totalBrands: brands.length,
+    brands,
     totalProducts: products.length,
     products,
   };

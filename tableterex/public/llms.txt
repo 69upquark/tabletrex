@@ -20,7 +20,7 @@
 - **Machine-Readable JSON Catalog (389 SKUs):** https://tabletrex.in/catalog.json
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
-- **XML Sitemap (386 URLs, 310 product/blog images):** https://tabletrex.in/sitemap.xml
+- **XML Sitemap (490+ URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
 
 ## Core Tools & Store Pages
 - **Full Product Catalog (389+ products):** https://tabletrex.in/products
@@ -68,6 +68,15 @@
 - [Donic Table Tennis India](https://tabletrex.in/collections/donic-table-tennis-india)
 - [Nittaku Table Tennis India](https://tabletrex.in/collections/nittaku-table-tennis-india)
 - [Tibhar Table Tennis India](https://tabletrex.in/collections/tibhar-table-tennis-india)
+- [Yasaka Table Tennis India](https://tabletrex.in/collections/yasaka-table-tennis-india)
+- [Victas Table Tennis India](https://tabletrex.in/collections/victas-table-tennis-india)
+- [Andro Table Tennis India](https://tabletrex.in/collections/andro-table-tennis-india)
+- [Stiga Table Tennis India](https://tabletrex.in/collections/stiga-table-tennis-india)
+- [DHS Table Tennis India](https://tabletrex.in/collections/dhs-table-tennis-india)
+- [Joola Table Tennis India](https://tabletrex.in/collections/joola-table-tennis-india)
+- [Dr. Neubauer Table Tennis India](https://tabletrex.in/collections/dr-neubauer-table-tennis-india)
+- [Materialspezialist Table Tennis India](https://tabletrex.in/collections/materialspezialist-table-tennis-india)
+- [729 & Double Fish Table Tennis India](https://tabletrex.in/collections/729-double-fish-table-tennis-india)
 
 ## Side-by-Side Gear Comparisons
 - [Butterfly Tenergy 05 vs. Dignics 09C](https://tabletrex.in/compare/tenergy-05-vs-dignics-09c)

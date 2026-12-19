@@ -973,6 +973,246 @@ export const SEO_COLLECTIONS = [
           (p.category === 'Rubbers' && Number(p.numericPrice) <= 4500)
       ),
   },
+  {
+    slug: 'yasaka-table-tennis-india',
+    title: 'Yasaka Table Tennis India Price — 47% OFF',
+    h1: 'Yasaka Table Tennis Blades & Rubbers Online in India',
+    description:
+      'Buy 100% genuine Yasaka Rakza 7, Rakza 7 Soft, Rakza X, Rakza Z, Rakza 9, Mark V, Anti Power, Sweden Extra & Myth Carbon in India at 47% OFF MRP with GST invoice and Pune workshop gluing.',
+    keywords: [
+      'yasaka table tennis india',
+      'yasaka rakza 7 price india',
+      'yasaka mark v price india',
+      'yasaka sweden extra india',
+      'yasaka myth carbon india',
+      'yasaka anti power india',
+    ],
+    intro: [
+      'Yasaka blends legendary Swedish wood craftsmanship with high-grip Japanese and German rubber engineering. Shop TableTrex India’s genuine Yasaka lineup—from best-selling Rakza 7, Rakza 7 Soft, Rakza X, Rakza Z, Rakza Z Extra Hard, Rakza 9, and Rakza PO sheets to classic Mark V, Anti Power, Original Soft, Phantom 008/0012 long pips, Sweden Extra/Classic, and Myth Carbon/Extra Offensive blades.',
+      'Every Yasaka sheet and blade ships insured across India from Pune with pre-dispatch WhatsApp hologram photo proof, GST tax invoices, and complimentary VOC-free latex assembly when you buy a blade and rubbers together.',
+    ],
+    faqs: [
+      {
+        question: 'Which Yasaka rubber is best for intermediate and club players in India?',
+        answer:
+          'Yasaka Rakza 7 (₹3,704) and Rakza 7 Soft (₹3,704) are top choices for developing heavy topspin with long sheet durability, while Yasaka Mark V (₹1,958) remains the classic control benchmark for learning clean stroke mechanics.',
+      },
+      {
+        question: 'What is the difference between Yasaka Sweden Extra and Myth Carbon?',
+        answer:
+          'Sweden Extra (₹3,704) is a forgiving 5-ply all-wood blade ideal for feel and topspin progression, whereas Myth Carbon (₹5,821) adds thin carbon layers for faster offensive drive speed and extra stability.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Yasaka'),
+  },
+  {
+    slug: 'victas-table-tennis-india',
+    title: 'Victas Table Tennis India Price — 47% OFF',
+    h1: 'Victas Table Tennis Rubbers & Blades Online in India',
+    description:
+      'Shop authentic Victas V>15 Extra, V>15 Sticky, V>20/V>22 Double Extra, Curl P1V/P4V, Spectol S1/S2/S3, Spinpips D1/D3, VO>101-103, VS>402 & Koji Matsushita blades in India at 47% OFF MRP.',
+    keywords: [
+      'victas table tennis india',
+      'victas v15 extra price india',
+      'victas curl p1v india',
+      'victas spectol s1 india',
+      'victas koji matsushita blade india',
+      'victas v22 double extra india',
+    ],
+    intro: [
+      'Victas unites Japan’s iconic defensive and short-pips heritage (formerly TSP) with explosive modern German tension rubbers. TableTrex India stocks the complete tour range: V>15 Extra, V>15 Sticky, V>20/V>22 Double Extra, Ventus Limber, Curl P1V/P4V, Spectol S1/S2/S3, Spinpips D1/D3, VO>101–103, VS>402 Limber/Double Extra, and handmade Koji Matsushita defensive blades.',
+      'All Victas gear dispatches from Pune with GST tax invoices, live hologram photo verification, and free VOC-free workshop assembly on custom blade + rubber combos.',
+    ],
+    faqs: [
+      {
+        question: 'Which Victas long-pips rubber is best for modern defenders?',
+        answer:
+          'Victas Curl P1V (₹3,122) delivers maximum backspin variation for choppers away from the table, while Curl P4V (₹3,122) adds a softer cushion sponge for higher control.',
+      },
+      {
+        question: 'Is Victas V>15 Extra good for offensive looping in India?',
+        answer:
+          'Yes—V>15 Extra (₹3,704) uses a dynamic 47.5° sponge favored by tour attackers for heavy rotation, fast counter-topspins, and strong durability at nearly half the cost of flagship Japanese sheets.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Victas'),
+  },
+  {
+    slug: 'andro-table-tennis-india',
+    title: 'Andro Table Tennis India Price — 47% OFF',
+    h1: 'Andro Table Tennis Rubbers & Blades Online in India',
+    description:
+      'Buy genuine Andro NUZN 50/55, Rasanter R48/R53, Hexer Grip/Powergrip/Duro, Chintac 52S/57S, Good!, HY-Q 48 & Treiber CO/CI carbon blades in India at 47% OFF MRP.',
+    keywords: [
+      'andro table tennis india',
+      'andro rasanter r48 price india',
+      'andro nuzn 50 55 india',
+      'andro hexer grip duro india',
+      'andro treiber ci co blade india',
+    ],
+    intro: [
+      'German innovation drives Andro’s Energy Cell and NUZN rubber series alongside KVL-Carbon Treiber blades. Explore NUZN 50/55, Rasanter R48/R53, Hexer Grip/Powergrip/SFX/Duro, Chintac 52 S/57 S, Good!, HY-Q 48, and Treiber CO OFF/S & CI OFF blades—priced ~47% below Indian MRP with GST invoices.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between Andro Rasanter R48 and NUZN 50?',
+        answer:
+          'Rasanter R48 (₹3,704) offers lively 48° Energy Cell catapult ideal for versatile offensive players, whereas NUZN 50 (₹4,869) steps up topsheet grip and sponge energy for heavier modern tour spin.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Andro'),
+  },
+  {
+    slug: 'stiga-table-tennis-india',
+    title: 'Stiga Table Tennis India Price — 47% OFF',
+    h1: 'Stiga Table Tennis Rubbers & Blades Online in India',
+    description:
+      'Shop genuine Stiga DNA Dragon Grip 55, DNA Pro H, DNA Future M, Calibra LT, Calibra Tour M/S, Innova Ultra Light & Allround Classic blades in India at 47% OFF MRP.',
+    keywords: [
+      'stiga table tennis india',
+      'stiga allround classic price india',
+      'stiga dna dragon grip india',
+      'stiga dna pro h india',
+      'stiga calibra tour india',
+    ],
+    intro: [
+      'Sweden’s heritage table tennis powerhouse delivers world-champion feel from the timeless 5-ply Stiga Allround Classic blade to modern sticky-hybrid DNA Dragon Grip 55, DNA Pro H, DNA Future M, Calibra Tour M/S, Calibra LT, and lightweight Innova Ultra Light sheets—all genuine, GST-billed, and shipped insured from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'Is Stiga Allround Classic good for beginners and intermediate players?',
+        answer:
+          'Yes—Stiga Allround Classic (₹3,969) is widely recommended by coaches across India for developing consistent loops, pushes, and touch control before moving to faster carbon blades.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Stiga'),
+  },
+  {
+    slug: 'dhs-table-tennis-india',
+    title: 'DHS Table Tennis India Price — 47% OFF',
+    h1: 'DHS Table Tennis Blades & Rubbers Online in India',
+    description:
+      'Buy authentic DHS Hurricane Long 5, Hurricane 301, Fang Bo B2X FL, PG7, PF4, PF4-50, C7, C8, Cloud & Fog III, 652, 6512 & Dragonow in India at 47% OFF MRP.',
+    keywords: [
+      'dhs table tennis india',
+      'dhs hurricane long 5 price india',
+      'dhs hurricane 301 price india',
+      'dhs fang bo b2x india',
+      'dhs pg7 blade india',
+      'dhs pf4 c8 india',
+    ],
+    intro: [
+      'DHS (Double Happiness) powers world champions with unmatched inner-carbon looping frames and classic tacky Chinese rubbers. Browse authentic Hurricane Long 5, Hurricane 301, Fang Bo B2X FL, and PG7 blades alongside PF4, PF4-50, C7, C8 long pips, Cloud & Fog III, 652, 6512, and Dragonow sheets—verified with pre-dispatch photos from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'How do DHS Hurricane Long 5 and Hurricane 301 compare?',
+        answer:
+          'Both use inner Arylate-Carbon construction for plush touch and explosive looping gears. Hurricane Long 5 (₹13,229) is softer and holds the ball longer on heavy loops, while Hurricane 301 (₹6,350) feels crisper and faster at roughly half the price.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'DHS'),
+  },
+  {
+    slug: 'joola-table-tennis-india',
+    title: 'Joola Dynaryz Rubbers India Price — 47% OFF',
+    h1: 'Joola Dynaryz Table Tennis Rubbers Online in India',
+    description:
+      'Shop genuine Joola Dynaryz ACC, AGR, Inferno & ZGR high-tension Hyper Bounce rubbers in India at 47% OFF MRP with GST invoice and Pune assembly.',
+    keywords: [
+      'joola table tennis india',
+      'joola dynaryz acc price india',
+      'joola dynaryz agr india',
+      'joola dynaryz zgr india',
+      'joola dynaryz inferno india',
+    ],
+    intro: [
+      'Joola’s flagship Dynaryz lineup pairs its signature purple Hyper Bounce sponge with advanced traction and tacky hybrid topsheets. Compare ACC, AGR, Inferno, and ZGR directly in INR at ~47% below printed Indian retail MRP.',
+    ],
+    faqs: [
+      {
+        question: 'Which Joola Dynaryz rubber produces the most spin?',
+        answer:
+          'Joola Dynaryz ZGR (₹3,862) features a tacky hybrid topsheet for maximum serve and opening-loop spin, while Dynaryz ACC (₹3,439) balances control and acceleration cleanly for two-wing play.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Joola'),
+  },
+  {
+    slug: 'dr-neubauer-table-tennis-india',
+    title: 'Dr. Neubauer India Price — Pips, Anti & Blades',
+    h1: 'Dr. Neubauer Disruptive Rubbers & Combination Blades in India',
+    description:
+      'Buy authentic Dr. Neubauer Killer, Killer Pro, Killer Extreme, Viper Soft, Desperado, Gorilla Anti-Spin, Matador Texa Carbon & World Champion Carbon in India at 47% OFF MRP.',
+    keywords: [
+      'dr neubauer india',
+      'dr neubauer killer price india',
+      'dr neubauer gorilla anti spin india',
+      'dr neubauer desperado india',
+      'dr neubauer matador texa carbon india',
+    ],
+    intro: [
+      'Dr. Neubauer is Germany’s leading specialist in disruptive short/medium/long pimples, frictionless anti-spin rubbers, and low-bounce combination blades. Stock up on genuine Killer, Killer Pro, Killer Extreme, Viper Soft, Desperado, Gorilla, Matador Texa Carbon, and World Champion Carbon—dispatched insured from Pune with GST invoices.',
+    ],
+    faqs: [
+      {
+        question: 'Which Dr. Neubauer blade pairs best with Killer or Gorilla rubbers?',
+        answer:
+          'Matador Texa Carbon (₹7,937) and World Champion Carbon (₹6,350) are engineered with stiff composite plies to keep blocks low, disruptive, and dangerous against heavy topspin loops.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Dr. Neubauer'),
+  },
+  {
+    slug: 'materialspezialist-table-tennis-india',
+    title: 'Materialspezialist India Price — Kamikaze & Spinfire',
+    h1: 'der-materialspezialist Table Tennis Rubbers in India',
+    description:
+      'Buy genuine der-materialspezialist Kamikaze long pips and Spinfire short pips table tennis rubbers in India at 47% OFF MRP with GST invoice.',
+    keywords: [
+      'materialspezialist india',
+      'kamikaze long pips india',
+      'spinfire short pips india',
+      'der materialspezialist rubber price india',
+    ],
+    intro: [
+      'German specialist der-materialspezialist crafts high-disruption pips favored by close-to-the-table blockers and modern combination players. Shop genuine Kamikaze long pips and Spinfire short pips at wholesale-direct Indian INR pricing with pre-dispatch hologram photo verification.',
+    ],
+    faqs: [
+      {
+        question: 'Is Kamikaze a long-pip or short-pip rubber?',
+        answer:
+          'Kamikaze (₹3,493) is a disruptive long-pips rubber built for wobbling spin reversal, while Spinfire (₹4,657) is a fast tension short-pips rubber with deceptive diving block effect.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => p.brand === 'Materialspezialist'),
+  },
+  {
+    slug: '729-double-fish-table-tennis-india',
+    title: '729 & Double Fish Rubbers India — Value Pips',
+    h1: '729 Friendship & Double Fish Table Tennis Rubbers in India',
+    description:
+      'Shop genuine 729 802 Mystery III, 729 802-40 Mystery III short pips, and Double Fish 1615 long pips in India at 47% OFF MRP with GST invoice.',
+    keywords: [
+      '729 802 mystery iii india',
+      '729 802-40 price india',
+      'double fish 1615 long pips india',
+      'chinese short pips rubber india',
+    ],
+    intro: [
+      'Classic Chinese pimple rubbers deliver tournament disruption at unmatched value. Explore authentic 729 Friendship 802 Mystery III, 729 802-40 Mystery III short pips, and Double Fish 1615 long pips shipped insured across India from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'What is the difference between 729 802 and 802-40 Mystery III?',
+        answer:
+          '729 802 Mystery III (₹1,164) produces crisp classic flat drives and knuckling blocks, while 802-40 Mystery III (₹1,270) uses wider pips tuned for extra spin and speed on 40+ plastic balls.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => p.brand === '729' || p.brand === 'Double Fish'),
+  },
 ];
 
 /**

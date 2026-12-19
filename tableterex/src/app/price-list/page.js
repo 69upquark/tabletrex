@@ -25,7 +25,7 @@ const PRICE_LIST_FAQS = [
   {
     question: 'How does the 47% OFF MRP wholesale pricing structure work?',
     answer:
-      'TableTrex sources directly from authorized Indian and international table tennis distributors across Butterfly, Nittaku, Donic, Tibhar, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we pass a flat ~47% OFF MRP wholesale structure directly to individual players, coaches, and clubs.',
+      'TableTrex sources directly from authorized Indian and international table tennis distributors across 15 brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we pass a flat ~47% OFF MRP wholesale structure directly to individual players, coaches, and clubs.',
   },
   {
     question: 'What is the shipping cost for orders placed from this wholesale price list?',
@@ -44,7 +44,7 @@ export const metadata = {
     absolute: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
   },
   description:
-    'Live 2026 wholesale price list for all 291 genuine Butterfly, Nittaku, Donic, Tibhar & Looop table tennis blades, rubbers, ready bats, and 3-star balls in India at 47% OFF MRP with GST invoice, Free VOC-free gluing, and Insured Pan-India Express Shipping.',
+    `Live 2026 wholesale price list for all ${ALL_PRODUCTS.length} genuine table tennis blades, rubbers, ready bats, and 3-star balls in India across 15 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop) at 47% OFF MRP with GST invoice and free VOC-free gluing.`,
   keywords: [
     'table tennis price list india',
     'table tennis blades rubbers price list',
@@ -52,6 +52,11 @@ export const metadata = {
     'donic rubber price list india',
     'nittaku blade price india',
     'tibhar table tennis price india',
+    'yasaka rakza 7 price list india',
+    'victas v15 extra price india',
+    'andro rasanter price india',
+    'dhs hurricane long 5 price india',
+    'dr neubauer killer price india',
     'table tennis wholesale price list india',
     'TableTrex price list',
   ],
@@ -65,7 +70,7 @@ export const metadata = {
     url: absoluteUrl('/price-list'),
     title: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
     description:
-      'Printable & searchable wholesale price sheet for 291 Butterfly, Nittaku, Donic, Tibhar & Looop SKUs at 47% OFF MRP with GST invoice and Insured Pan-India shipping.',
+      `Printable & searchable wholesale price sheet for ${ALL_PRODUCTS.length} genuine SKUs across 15 brands at 47% OFF MRP with GST invoice and Insured Pan-India shipping.`,
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -77,7 +82,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
     description:
-      '291 genuine Butterfly, Nittaku, Donic, Tibhar & Looop SKUs at 47% OFF MRP with GST invoice, Free VOC-free gluing & Insured Pan-India shipping.',
+      `${ALL_PRODUCTS.length} genuine SKUs across 15 table tennis brands at 47% OFF MRP with GST invoice, Free VOC-free gluing & Insured Pan-India shipping.`,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -106,7 +111,7 @@ function getPriceListJsonLd() {
       {
         '@type': 'ItemList',
         '@id': `${pageUrl}#itemlist`,
-        name: 'TableTrex India Wholesale Table Tennis Price List (291 Verified SKUs)',
+        name: `TableTrex India Wholesale Table Tennis Price List (${ALL_PRODUCTS.length} Verified SKUs)`,
         url: pageUrl,
         numberOfItems: ALL_PRODUCTS.length,
         itemListElement: ALL_PRODUCTS.map((product, index) => {

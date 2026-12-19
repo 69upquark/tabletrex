@@ -13,7 +13,7 @@ function escapeXml(value) {
 }
 
 export async function GET() {
-  const buildDate = new Date('2026-12-18T12:00:00.000Z').toUTCString();
+  const buildDate = new Date('2026-12-20T12:00:00.000Z').toUTCString();
 
   const flagshipItems = [
     {
@@ -24,7 +24,7 @@ export async function GET() {
       category: 'PRO DEALS',
       author: `${STORE_EMAIL} (TableTrex India)`,
       description:
-        'Shop wholesale-direct discounts across 291+ Butterfly, Nittaku, Donic, and Tibhar blades, rubbers, ready bats, and 3-star balls with insured Pan-India express shipping (standard courier rates apply).',
+        'Shop wholesale-direct discounts across 389+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop blades, rubbers, ready bats, and 3-star balls with insured Pan-India express shipping.',
     },
     {
       title: 'TableTrex Gear Comparison Lab — Side-by-Side Rubber & Blade Benchmarks',
