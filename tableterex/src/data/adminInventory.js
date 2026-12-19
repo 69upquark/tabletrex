@@ -479,6 +479,33 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p4-dr-neubauer-killer-20': 'tt-drn-391',
   'rub-p4-dr-neubauer-killer-pro-20': 'tt-drn-394',
   'rub-p4-dr-neubauer-killer-extreme-20': 'tt-drn-392',
+  // Andro Rubbers
+  'rub-p4-andro-nuzn-50': 'tt-and-395',
+  'rub-p4-andro-nuzn-55': 'tt-and-396',
+  'rub-p4-andro-hexer-grip-21': 'tt-and-399',
+  'rub-p4-andro-hexer-power-grip-21': 'tt-and-400',
+  'rub-p5-andro-hexer-power-grip-sfx-21': 'tt-and-401',
+  'rub-p5-andro-hexer-duro-21': 'tt-and-402',
+  'rub-p5-andro-r48': 'tt-and-397',
+  'rub-p5-andro-r53': 'tt-and-398',
+  'rub-p5-andro-chintac-52s': 'tt-and-403',
+  'rub-p5-andro-chintac-57s': 'tt-and-404',
+  'rub-p5-andro-good': 'tt-and-405',
+  'rub-p5-andro-hyq48-21': 'tt-and-406',
+  // DHS Rubbers
+  'rub-p5-dhs-c7': 'tt-dhs-413',
+  'rub-p5-dhs-c8': 'tt-dhs-414',
+  'rub-p5-dhs-652': 'tt-dhs-411',
+  'rub-p5-dhs-cloud-fog-3': 'tt-dhs-415',
+  'rub-p5-dhs-dragonow': 'tt-dhs-416',
+  'rub-p5-dhs-pf4-50': 'tt-dhs-410',
+  'rub-p5-dhs-pf4': 'tt-dhs-409',
+  'rub-p5-dhs-6512': 'tt-dhs-412',
+  // 729, Double Fish & Nittaku Best Anti
+  'rub-p6-729-802-mystery': 'tt-729-421',
+  'rub-p6-729-802-40-mystery-3': 'tt-729-422',
+  'rub-p7-double-fish-1615': 'tt-dbf-423',
+  'rub-p4-nittaku-best-anti': 'tt-nit-424',
   // Blades
   'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
   'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
@@ -535,6 +562,14 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p10-vic-02-koji-matsushita': 'tt-vic-364',
   'bld-p10-drn-01-matador-texa-carbon': 'tt-drn-388',
   'bld-p10-drn-02-world-champion-carbon': 'tt-drn-387',
+  // Andro, DHS & Donic Blades
+  'bld-p9-and-01-treiber-co-offs': 'tt-and-407',
+  'bld-p9-and-02-treiber-ci-off': 'tt-and-408',
+  'bld-p10-dhs-01-pg7': 'tt-dhs-417',
+  'bld-p10-dhs-04-hurricane-long-5': 'tt-dhs-420',
+  'bld-p10-dhs-05-h301': 'tt-dhs-419',
+  'bld-p10-dhs-06-b2x-fl': 'tt-dhs-418',
+  'bld-p11-don-01-carbon-speed': 'tt-don-188',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));

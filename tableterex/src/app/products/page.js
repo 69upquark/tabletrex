@@ -248,6 +248,23 @@ const BRAND_SUBGROUPS = {
     { label: 'Viper, Desperado & Gorilla', keywords: ['viper', 'desperado', 'gorilla'] },
     { label: 'Combination Carbon Blades', keywords: ['matador', 'world champion'] },
   ],
+  Andro: [
+    { label: 'NUZN & Rasanter', keywords: ['nuzn', 'rasanter'] },
+    { label: 'Hexer Series', keywords: ['hexer'] },
+    { label: 'Chintac, Good & HY-Q', keywords: ['chintac', 'good', 'hy-q'] },
+    { label: 'Treiber Carbon Blades', keywords: ['treiber'] },
+  ],
+  DHS: [
+    { label: 'Hurricane & Pro Blades', keywords: ['hurricane long', 'hurricane 301', 'fang bo', 'pg7'] },
+    { label: 'PF4 Classic Series', keywords: ['pf4'] },
+    { label: 'Long & Short Pips', keywords: ['c7', 'c8', '652', '6512', 'cloud', 'dragonow'] },
+  ],
+  '729': [
+    { label: '802 Mystery III', keywords: ['802'] },
+  ],
+  'Double Fish': [
+    { label: '1615 Long Pips', keywords: ['1615'] },
+  ],
 };
 
 function BrandPillButton({
@@ -345,6 +362,10 @@ const BRAND_ALIASES = {
   joola: 'Joola',
   'dr neubauer': 'Dr. Neubauer',
   'dr. neubauer': 'Dr. Neubauer',
+  andro: 'Andro',
+  dhs: 'DHS',
+  '729': '729',
+  'double fish': 'Double Fish',
 };
 
 const STYLE_ALIASES = {
@@ -915,7 +936,7 @@ export default function ProductsPage() {
 
           {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
-            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Joola', 'Dr. Neubauer', 'Looop'].map((b) => {
+            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'DHS', 'Joola', 'Dr. Neubauer', '729', 'Double Fish', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
               const isOpen = openBrandDropdown === b;
               const hasActiveBrand = activeBrand !== null;
@@ -948,7 +969,7 @@ export default function ProductsPage() {
 
                   {isOpen && (
                     <div
-                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Joola', 'Dr. Neubauer', 'Looop'].includes(b) ? 'align-right' : ''}`}
+                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'DHS', 'Joola', 'Dr. Neubauer', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="nl-bdd-cats">

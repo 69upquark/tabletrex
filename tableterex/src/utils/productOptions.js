@@ -115,7 +115,15 @@ export function getRubberColorOptions(product) {
     return ['Black', 'Red'];
   }
 
-  // Butterfly, Nittaku, Yasaka & Dr. Neubauer rubbers ship in Black & Red
+  // Andro rubbers (selected models ship in Green or Blue per stock sheet)
+  if (brand === 'andro') {
+    if (name.includes('hexer grip') || name.includes('r48')) return ['Black', 'Red', 'Green'];
+    if (name.includes('hexer duro')) return ['Black', 'Red', 'Blue'];
+    if (name.includes('good')) return ['Black', 'Red', 'Green'];
+    return ['Black', 'Red'];
+  }
+
+  // Butterfly, Nittaku, Yasaka, DHS, 729, Double Fish & Dr. Neubauer rubbers ship in Black & Red
   return ['Black', 'Red'];
 }
 
