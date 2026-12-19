@@ -506,6 +506,27 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p6-729-802-40-mystery-3': 'tt-729-422',
   'rub-p7-double-fish-1615': 'tt-dbf-423',
   'rub-p4-nittaku-best-anti': 'tt-nit-424',
+  // Newly added Tibhar Rubbers
+  'rub-p3-tibhar-infinity-mxp': 'tt-tib-426',
+  'rub-p3-tibhar-k3-pro': 'tt-tib-429',
+  'rub-p3-tibhar-aurus-21': 'tt-tib-427',
+  'rub-p3-tibhar-mk-pro': 'tt-tib-431',
+  'rub-p3-tibhar-volcano-max': 'tt-tib-425',
+  'rub-p4-tibhar-aurus-select': 'tt-tib-428',
+  'rub-p4-tibhar-5q-sound-19': 'tt-tib-430',
+  // Stiga Rubbers
+  'rub-p4-stiga-calibra-lt': 'tt-sti-438',
+  'rub-p6-stiga-calibra-lt': 'tt-sti-438',
+  'rub-p5-stiga-dna-future-21': 'tt-sti-433',
+  'rub-p5-stiga-dna-dragon-grip-23': 'tt-sti-437',
+  'rub-p6-stiga-dna-pro-h-21': 'tt-sti-436',
+  'rub-p6-stiga-calibra-tour-m': 'tt-sti-434',
+  'rub-p6-stiga-calibra-tour-s': 'tt-sti-435',
+  'rub-p6-stiga-innova-ultra-light': 'tt-sti-432',
+  // Materialspezialist Rubbers
+  'rub-p7-materialspezialist-kamikaze': 'tt-mat-440',
+  'rub-p7-materialspezialist-spinfire-21': 'tt-mat-441',
+  'rub-p7-materialspezialist-spinfire-18': 'tt-mat-441',
   // Blades
   'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
   'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
@@ -570,6 +591,8 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p10-dhs-05-h301': 'tt-dhs-419',
   'bld-p10-dhs-06-b2x-fl': 'tt-dhs-418',
   'bld-p11-don-01-carbon-speed': 'tt-don-188',
+  // Stiga Blade
+  'bld-p10-sti-02-allround-classic': 'tt-sti-439',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));

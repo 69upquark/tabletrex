@@ -265,6 +265,14 @@ const BRAND_SUBGROUPS = {
   'Double Fish': [
     { label: '1615 Long Pips', keywords: ['1615'] },
   ],
+  Stiga: [
+    { label: 'DNA Series', keywords: ['dna'] },
+    { label: 'Calibra & Innova', keywords: ['calibra', 'innova'] },
+    { label: 'Allround Classic Blade', keywords: ['allround'] },
+  ],
+  Materialspezialist: [
+    { label: 'Kamikaze & Spinfire', keywords: ['kamikaze', 'spinfire'] },
+  ],
 };
 
 function BrandPillButton({
@@ -366,6 +374,10 @@ const BRAND_ALIASES = {
   dhs: 'DHS',
   '729': '729',
   'double fish': 'Double Fish',
+  stiga: 'Stiga',
+  materialspezialist: 'Materialspezialist',
+  'der materialspezialist': 'Materialspezialist',
+  'der-materialspezialist': 'Materialspezialist',
 };
 
 const STYLE_ALIASES = {
@@ -936,7 +948,7 @@ export default function ProductsPage() {
 
           {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
-            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'DHS', 'Joola', 'Dr. Neubauer', '729', 'Double Fish', 'Looop'].map((b) => {
+            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'DHS', 'Joola', 'Dr. Neubauer', 'Materialspezialist', '729', 'Double Fish', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
               const isOpen = openBrandDropdown === b;
               const hasActiveBrand = activeBrand !== null;
@@ -969,7 +981,7 @@ export default function ProductsPage() {
 
                   {isOpen && (
                     <div
-                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'DHS', 'Joola', 'Dr. Neubauer', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
+                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'DHS', 'Joola', 'Dr. Neubauer', 'Materialspezialist', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="nl-bdd-cats">

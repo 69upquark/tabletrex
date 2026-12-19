@@ -123,7 +123,14 @@ export function getRubberColorOptions(product) {
     return ['Black', 'Red'];
   }
 
-  // Butterfly, Nittaku, Yasaka, DHS, 729, Double Fish & Dr. Neubauer rubbers ship in Black & Red
+  // Materialspezialist rubbers (per stock sheet colors)
+  if (brand === 'materialspezialist') {
+    if (name.includes('kamikaze')) return ['Black', 'Red', 'Green'];
+    if (name.includes('spinfire')) return ['Black', 'Red', 'Green', 'Violet'];
+    return ['Black', 'Red'];
+  }
+
+  // Butterfly, Nittaku, Yasaka, Stiga, DHS, 729, Double Fish & Dr. Neubauer rubbers ship in Black & Red
   return ['Black', 'Red'];
 }
 
