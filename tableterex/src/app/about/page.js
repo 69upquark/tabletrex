@@ -1,8 +1,10 @@
 'use client';
 
+import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
+import { SITE_URL, serializeJsonLd } from '@/utils/seo';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
 import './about.css';
 
@@ -78,9 +80,56 @@ const BULK_WA_URL = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(
   'Hi TableTrex! We are inquiring for an Academy / School / Club Bulk Order (with GST Tax Invoice). Please share MOQ pricing and stock availability.'
 )}`;
 
+const ABOUT_FAQS = [
+  {
+    id: 'what-is-tabletrex',
+    question: 'What is TableTrex (tabletrex.in)?',
+    answer:
+      'TableTrex (tabletrex.in) is an Indian specialist table tennis equipment store and assembly workshop headquartered in Pune, Maharashtra. Dedicated exclusively to competitive table tennis sporting goods (unrelated to pharmaceuticals), TableTrex supplies Butterfly, Nittaku, Donic, Tibhar, and Looop rackets, blades, rubbers, and ITTF 40+ 3-star balls across India.',
+  },
+  {
+    id: 'genuine-products',
+    question: 'Are TableTrex Butterfly, Nittaku, Donic & Tibhar products 100% genuine?',
+    answer:
+      'Yes. Every blade, rubber sheet, and pre-assembled racket is sourced through official manufacturer and authorized Indian importer channels. Before your parcel leaves our Pune workshop, we send live WhatsApp photo verification of the brand security hologram and official importer MRP sticker, backed by a GST tax invoice.',
+  },
+  {
+    id: 'wholesale-mrp-pricing',
+    question: 'How does TableTrex offer ~47% OFF Indian MRP prices?',
+    answer:
+      'TableTrex operates wholesale-direct from its Pune workshop without multi-tier retail showroom markups. By sourcing directly at distributor volume and fulfilling online across India, we pass ~47% OFF Indian MRP savings directly to club players, coaches, schools, and academies.',
+  },
+  {
+    id: 'custom-racket-assembly',
+    question: 'Does TableTrex assemble custom blades and rubbers?',
+    answer:
+      'Yes. When you order a blade and rubber sheets together, our Pune workshop hand-assembles your custom table tennis racket at ₹0 using tournament-grade VOC-free latex water glue, digital gram-scale matching, weighted pressure rolling, 0.2 mm flush surgical cutting, and branded protective edge tape.',
+  },
+];
+
+const aboutFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  '@id': `${SITE_URL}/about#faq`,
+  mainEntity: ABOUT_FAQS.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer,
+    },
+  })),
+};
+
 export default function AboutPage() {
+  const [openFaqId, setOpenFaqId] = useState(ABOUT_FAQS[0].id);
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutFaqJsonLd) }}
+      />
       <Navbar />
 
       <main className="about-page">
@@ -234,6 +283,94 @@ export default function AboutPage() {
               >
                 CALL WORKSHOP: +91 72498 21567
               </a>
+            </div>
+          </section>
+
+          {/* ── 4C. Quick Facts FAQ Accordion ── */}
+          <section className="about-workshop-section" id="quick-facts" aria-labelledby="quick-facts-heading">
+            <span className="about-section-tag">[ QUICK FACTS // BRAND &amp; WORKSHOP FAQ ]</span>
+            <h2 className="about-workshop-title" id="quick-facts-heading">
+              QUICK FACTS
+            </h2>
+            <p className="about-workshop-sub">
+              Essential answers on TableTrex (tabletrex.in) authenticity, wholesale-direct Indian MRP pricing, and Pune VOC-free racket assembly.
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              {ABOUT_FAQS.map((faq, idx) => {
+                const isOpen = openFaqId === faq.id;
+                const panelId = `faq-panel-${faq.id}`;
+                return (
+                  <div
+                    key={faq.id}
+                    style={{
+                      border: `1px solid ${isOpen ? 'rgba(255, 90, 31, 0.55)' : 'rgba(232, 224, 208, 0.14)'}`,
+                      borderRadius: '8px',
+                      background: isOpen ? 'rgba(255, 90, 31, 0.04)' : 'rgba(255, 255, 255, 0.015)',
+                      transition: 'border-color 0.2s ease, background 0.2s ease',
+                    }}
+                  >
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenFaqId(isOpen ? '' : faq.id)}
+                      style={{
+                        width: '100%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '16px',
+                        padding: '18px 20px',
+                        background: 'transparent',
+                        border: 'none',
+                        color: 'var(--cream, #E8E0D0)',
+                        textAlign: 'left',
+                        cursor: 'pointer',
+                        fontSize: '1rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      <span style={{ display: 'flex', alignItems: 'baseline', gap: '12px' }}>
+                        <span
+                          style={{
+                            fontFamily: 'var(--font-mono, monospace)',
+                            fontSize: '0.75rem',
+                            color: 'var(--orange, #FF5A1F)',
+                            flexShrink: 0,
+                          }}
+                        >
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                        <span>{faq.question}</span>
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          fontFamily: 'var(--font-mono, monospace)',
+                          fontSize: '1.1rem',
+                          color: 'var(--orange, #FF5A1F)',
+                          flexShrink: 0,
+                        }}
+                      >
+                        {isOpen ? '−' : '+'}
+                      </span>
+                    </button>
+                    <div
+                      id={panelId}
+                      hidden={!isOpen}
+                      style={{
+                        padding: '0 20px 18px 50px',
+                        fontSize: '0.92rem',
+                        lineHeight: 1.65,
+                        color: 'rgba(232, 224, 208, 0.75)',
+                      }}
+                    >
+                      {faq.answer}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </section>
 

@@ -24,6 +24,10 @@ const COMPARISON_SLUGS = [
   'butterfly-glayzer-vs-rozena',
   'butterfly-glayzer-09c-vs-dignics-09c',
   'tibhar-hybrid-k3-vs-dignics-09c',
+  'nittaku-fastarc-g1-vs-tibhar-evolution-mx-p',
+  'donic-barracudda-vs-nittaku-fastarc-g1',
+  'tibhar-hybrid-k3-vs-butterfly-tenergy-05',
+  'donic-waldner-600-vs-top-team-400',
 ];
 
 const CITY_SLUGS = [

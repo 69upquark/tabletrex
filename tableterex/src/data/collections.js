@@ -798,6 +798,181 @@ export const SEO_COLLECTIONS = [
     getProducts: (products = ALL_PRODUCTS) =>
       products.filter((p) => p.category === 'Blades' && p.numericPrice <= 5000),
   },
+  {
+    slug: 'table-tennis-rackets-under-1500-india',
+    title: 'Table Tennis Rackets Under ₹1,500 India — 47% OFF',
+    h1: 'Table Tennis Rackets Under ₹1,500',
+    description:
+      'Shop genuine Butterfly RDJ S1/S2/S3, Addoy 1000–3000, Donic Waldner & Top Team bats, and entry wood blades under ₹1,500 in India with Insured Pan-India Express Shipping.',
+    keywords: [
+      'table tennis racket under 1500 india',
+      'best table tennis bat under 1500',
+      'butterfly addoy 1000 price india',
+      'donic waldner 800 bat india',
+      'tibhar samsonov powergrip india',
+      'tibhar champ blade price',
+    ],
+    maxPrice: 1500,
+    allowedCategories: ['Ready Bats', 'Blades'],
+    intro: [
+      'For Indian school athletes, hostel tables, and weekend club players seeking authentic ITTF-approved equipment under ₹1,500, TableTrex curates every genuine Butterfly, Donic, and Tibhar ready bat and entry wood blade in this budget tier. Popular picks include Butterfly RDJ S1 (₹810), Butterfly ADDOY 3000 (₹1,334), Donic Waldner 800 Bat (₹1,322), and Tibhar SAMSONOV POWERGRIP (₹1,469).',
+      'Players who prefer building an affordable starter custom setup can also pick up entry-level blades like Tibhar CHAMP (₹1,217) or Donic Testra Off (₹1,444) and pair them with control rubbers for Free VOC-Free Workshop Assembly. Every order ships from Pune via Insured Pan-India Express Shipping with transparent courier rates confirmed at checkout.',
+    ],
+    faqs: [
+      {
+        question: 'Which is the best table tennis racket under ₹1,500 in India?',
+        answer:
+          'For beginners and students, Butterfly ADDOY 3000 (₹1,334) and Donic Waldner 800 Bat (₹1,322) provide high control and durable topsheets, while Tibhar SAMSONOV POWERGRIP (₹1,469) offers extra spin grip near the top of the ₹1,500 bracket.',
+      },
+      {
+        question: 'Are blades under ₹1,500 also available for custom builds?',
+        answer:
+          'Yes. Blades like Tibhar CHAMP (₹1,217) and Donic Testra Off (₹1,444) let academy beginners start with a replaceable-rubber custom frame and receive Free VOC-Free Workshop Assembly when paired with two rubbers.',
+      },
+      {
+        question: 'How does TableTrex ship sub-₹1,500 rackets across India?',
+        answer:
+          'Every catalog order dispatches from our Pune workshop via Insured Pan-India Express Shipping with GST invoicing and protective packaging.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          Number(p.numericPrice) <= 1500 &&
+          (p.category === 'Ready Bats' || p.category === 'Blades')
+      ),
+  },
+  {
+    slug: 'table-tennis-rackets-under-3000-india',
+    title: 'Table Tennis Rackets Under ₹3,000 India — 47% OFF',
+    h1: 'Table Tennis Rackets Under ₹3,000',
+    description:
+      'Buy authentic Butterfly Timo Boll 1000–3000 & CF 2000, Donic Waldner 3000 & Carbotec 900 bats, and intermediate wood blades under ₹3,000 in India at wholesale-direct prices.',
+    keywords: [
+      'table tennis racket under 3000 india',
+      'best table tennis bat under 3000',
+      'donic waldner 3000 bat price india',
+      'butterfly timo boll 3000 price',
+      'donic waldner allplay blade india',
+      'table tennis blade under 3000',
+    ],
+    maxPrice: 3000,
+    allowedCategories: ['Ready Bats', 'Blades'],
+    intro: [
+      'Between ₹1,500 and ₹3,000, Indian club and college players unlock noticeably thicker sponges, faster carbon-reinforced ready rackets, and tournament-grade 5-ply all-wood blades. Standout ready-to-play bats include Butterfly TIMO BOLL 3000 (₹1,921), Butterfly TIMO BOLL CF 2000 (₹2,614), Donic Waldner 3000 Bat (₹2,857), and Donic Carbotec 900 Bat (₹2,588).',
+      'If you are stepping into custom setups, this tier also features acclaimed standalone blades such as Donic Waldner Allplay (₹2,693), Donic Persson Exclusive (₹1,682), and Tibhar GRAVITY OFFENSIVE (₹2,717). Pair any blade with rubbers for Free VOC-Free Workshop Assembly and Insured Pan-India Express Shipping from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'Which pre-assembled table tennis bat under ₹3,000 gives the best spin?',
+        answer:
+          'Donic Waldner 3000 Bat (₹2,857) and Butterfly TIMO BOLL CF 2000 (₹2,614) deliver strong sponge catapult and reliable topsheet grip for aggressive office, college, and club rallies.',
+      },
+      {
+        question: 'Is Donic Waldner Allplay (₹2,693) better than buying a ready bat around ₹2,800?',
+        answer:
+          'If you train regularly with a coach and plan to refresh rubbers as you improve, starting with Donic Waldner Allplay (₹2,693) and replaceable rubbers gives far superior spin feel and long-term value.',
+      },
+      {
+        question: 'Does TableTrex verify product authenticity for rackets under ₹3,000?',
+        answer:
+          'Yes. Every Butterfly, Donic, and Tibhar racket and blade is sourced through authorized Indian channels with GST billing and Insured Pan-India Express Shipping.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          Number(p.numericPrice) <= 3000 &&
+          (p.category === 'Ready Bats' || p.category === 'Blades')
+      ),
+  },
+  {
+    slug: 'table-tennis-rackets-under-5000-india',
+    title: 'Table Tennis Rackets Under ₹5,000 India — 47% OFF',
+    h1: 'Table Tennis Rackets Under ₹5,000',
+    description:
+      'Explore genuine Butterfly Primorac FL & Mizutani Jun Major, Donic Carbotec 7000 & Waldner 5000 bats, and Tibhar Stratus Powerwood blades under ₹5,000 in India.',
+    keywords: [
+      'table tennis racket under 5000 india',
+      'best table tennis bat under 5000',
+      'donic waldner 5000 bat price india',
+      'donic carbotec 7000 india',
+      'butterfly primorac fl price india',
+      'tibhar stratus powerwood price',
+    ],
+    maxPrice: 5000,
+    allowedCategories: ['Ready Bats', 'Blades'],
+    intro: [
+      'At under ₹5,000, TableTrex brings together flagship pre-assembled rackets alongside elite 5-ply wood and carbon custom blades discounted ~47% below Indian retail MRP. Top ready-made rackets in this bracket include Donic Waldner 5000 Bat (₹3,175), Donic Carbotec 3000 Bat (₹3,333), and the full-carbon Donic Carbotec 7000 Bat (₹3,699).',
+      'For serious academy and district-level players, this range also houses legendary tournament blades like Butterfly PRIMORAC FL (₹3,879), Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625), Donic Waldner Legend Carbon (₹4,281), and Nittaku Flyatt Carbon (₹3,492)—all eligible for Free VOC-Free Workshop Assembly when ordered with rubbers and Insured Pan-India Express Shipping.',
+    ],
+    faqs: [
+      {
+        question: 'What is the fastest ready-made table tennis racket under ₹5,000?',
+        answer:
+          'Donic Carbotec 7000 Bat (₹3,699) and Donic Waldner 5000 Bat (₹3,175) sit at the top of the pre-assembled range, offering thick attacking sponges and high drive speed out of the box.',
+      },
+      {
+        question: 'Which custom blades under ₹5,000 are recommended by Indian coaches?',
+        answer:
+          'Butterfly PRIMORAC FL (₹3,879) and Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) are two of India’s most trusted 5-ply offensive wood blades, while Nittaku Flyatt Carbon (₹3,492) and Donic Waldner Legend Carbon (₹4,281) offer crisp carbon pace.',
+      },
+      {
+        question: 'Do custom blades under ₹5,000 include assembly if I add rubbers?',
+        answer:
+          'Yes. Combine any blade in this collection with two rubbers and our Pune technicians provide Free VOC-Free Workshop Assembly, roller bonding, and edge tape before Insured Pan-India Express Shipping.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          Number(p.numericPrice) <= 5000 &&
+          (p.category === 'Ready Bats' || p.category === 'Blades')
+      ),
+  },
+  {
+    slug: 'custom-table-tennis-bat-india',
+    title: 'Custom Table Tennis Bat Components India — 47% OFF',
+    h1: 'Custom Table Tennis Bat Components',
+    description:
+      'Build a custom table tennis bat in India with genuine beginner-to-pro blades & rubbers from Butterfly, Nittaku, Donic & Tibhar. Includes Free VOC-Free Workshop Assembly.',
+    keywords: [
+      'custom table tennis bat india',
+      'build custom table tennis racket india',
+      'table tennis blade and rubber combo india',
+      'custom tt bat builder india',
+      'butterfly primorac fastarc g1 combo',
+      'voc free racket assembly india',
+    ],
+    allowedCategories: ['Blades', 'Rubbers'],
+    intro: [
+      'Stepping up to a custom blade-and-rubber combination lets you match wood flex, sponge hardness, and handle grip (FL or ST) to your exact forehand and backhand strokes—while allowing effortless rubber replacements later. This curated Custom Bat Gear collection highlights our highest-value beginner, intermediate, and club-pro blades (up to ₹6,000) and rubbers (up to ₹4,500).',
+      'Popular Indian club builds include Donic Persson Exclusive (₹1,682) + 2× Butterfly FLEXTRA (₹1,233) for ₹4,148 total, or Butterfly PRIMORAC FL (₹3,879) + Nittaku Fastarc G1 (₹3,095) + Butterfly ROZENA (₹3,702). Every 3-piece blade-and-rubbers order receives Free VOC-Free Workshop Assembly, flush blade trimming, protective edge tape, and Insured Pan-India Express Shipping from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'What is the cheapest genuine custom table tennis bat I can build on TableTrex?',
+        answer:
+          'Pairing a Donic Testra Off (₹1,444) or Donic Persson Exclusive (₹1,682) blade with two sheets of Donic Liga (₹1,204) or Butterfly FLEXTRA (₹1,233) builds a complete custom ITTF-approved bat starting around ₹3,850–₹4,150 with Free VOC-Free Workshop Assembly.',
+      },
+      {
+        question: 'What is included in TableTrex’s Free VOC-Free Workshop Assembly?',
+        answer:
+          'Our Pune technicians seal the blade surface if needed, bond both rubbers using tournament-compliant VOC-free water-based latex glue, pressure-roll evenly, contour-trim the edges flush, and apply protective side edge tape.',
+      },
+      {
+        question: 'Can I choose different rubbers for forehand and backhand?',
+        answer:
+          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,095) or Tibhar EVOLUTION MX-P (₹3,818) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,702) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          (p.category === 'Blades' && Number(p.numericPrice) <= 6000) ||
+          (p.category === 'Rubbers' && Number(p.numericPrice) <= 4500)
+      ),
+  },
 ];
 
 /**

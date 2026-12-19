@@ -15,37 +15,91 @@ jobs:
           curl -fsSI https://tabletrex.in/merchant-feed.xml > /dev/null
           curl -fsSI https://tabletrex.in/llms-full.txt > /dev/null
 
-      - name: Ping IndexNow with priority URLs
+      - name: Ping IndexNow with all sitemap URLs (with priority fallback)
         run: |
-          curl -fsS -X POST https://api.indexnow.org/indexnow \
-            -H "Content-Type: application/json" \
-            -d '{
-              "host": "tabletrex.in",
-              "key": "8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e",
-              "keyLocation": "https://tabletrex.in/8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e.txt",
-              "urlList": [
-                "https://tabletrex.in/",
-                "https://tabletrex.in/products",
-                "https://tabletrex.in/builder",
-                "https://tabletrex.in/compare",
-                "https://tabletrex.in/price-list",
-                "https://tabletrex.in/tools",
-                "https://tabletrex.in/deals",
-                "https://tabletrex.in/academy",
-                "https://tabletrex.in/authenticity",
-                "https://tabletrex.in/blog",
-                "https://tabletrex.in/collections/table-tennis-rackets-best-price-india",
-                "https://tabletrex.in/collections/table-tennis-rubbers-india",
-                "https://tabletrex.in/collections/table-tennis-blades-india",
-                "https://tabletrex.in/collections/butterfly-tenergy-rubbers-india",
-                "https://tabletrex.in/collections/butterfly-viscaria-timo-boll-blades-india",
-                "https://tabletrex.in/collections/long-pips-short-pips-anti-spin-rubbers-india",
-                "https://tabletrex.in/compare/tenergy-05-vs-dignics-09c",
-                "https://tabletrex.in/compare/timo-boll-alc-vs-viscaria",
-                "https://tabletrex.in/india/pune",
-                "https://tabletrex.in/india/mumbai",
-                "https://tabletrex.in/india/bangalore",
-                "https://tabletrex.in/india/delhi",
-                "https://tabletrex.in/sitemap.xml"
-              ]
-            }'
+          node -e '
+            const KEY = "8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e";
+            const FALLBACK_URLS = [
+              "https://tabletrex.in/",
+              "https://tabletrex.in/products",
+              "https://tabletrex.in/builder",
+              "https://tabletrex.in/compare",
+              "https://tabletrex.in/price-list",
+              "https://tabletrex.in/tools",
+              "https://tabletrex.in/deals",
+              "https://tabletrex.in/academy",
+              "https://tabletrex.in/authenticity",
+              "https://tabletrex.in/blog",
+              "https://tabletrex.in/collections/table-tennis-rackets-best-price-india",
+              "https://tabletrex.in/collections/table-tennis-rubbers-india",
+              "https://tabletrex.in/collections/table-tennis-blades-india",
+              "https://tabletrex.in/collections/butterfly-tenergy-rubbers-india",
+              "https://tabletrex.in/collections/butterfly-viscaria-timo-boll-blades-india",
+              "https://tabletrex.in/collections/long-pips-short-pips-anti-spin-rubbers-india",
+              "https://tabletrex.in/compare/tenergy-05-vs-dignics-09c",
+              "https://tabletrex.in/compare/timo-boll-alc-vs-viscaria",
+              "https://tabletrex.in/india/pune",
+              "https://tabletrex.in/india/mumbai",
+              "https://tabletrex.in/india/bangalore",
+              "https://tabletrex.in/india/delhi",
+              "https://tabletrex.in/sitemap.xml"
+            ];
+
+            const decodeXml = (s) =>
+              s
+                .replace(/&amp;/g, "&")
+                .replace(/&lt;/g, "<")
+                .replace(/&gt;/g, ">")
+                .replace(/&quot;/g, "\"")
+                .replace(/&apos;/g, "\x27");
+
+            async function getUrlList() {
+              try {
+                const res = await fetch("https://tabletrex.in/sitemap.xml", {
+                  headers: { "User-Agent": "TableTrex-IndexNow-Bot" },
+                  signal: AbortSignal.timeout(15000),
+                });
+                if (!res.ok) throw new Error(`Sitemap HTTP ${res.status}`);
+                const xml = await res.text();
+                const urls = [];
+                const seen = new Set();
+                for (const match of xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/gi)) {
+                  const url = decodeXml(match[1].trim());
+                  if (url.startsWith("https://tabletrex.in/") && !seen.has(url)) {
+                    seen.add(url);
+                    urls.push(url);
+                    if (urls.length >= 10000) break;
+                  }
+                }
+                if (urls.length > 0) {
+                  console.log(`Extracted ${urls.length} URLs from sitemap.xml`);
+                  return urls;
+                }
+                console.warn("No URLs extracted from sitemap.xml, falling back to priority URLs");
+              } catch (err) {
+                console.warn(`Sitemap fetch failed (${err.message}), falling back to priority URLs`);
+              }
+              return FALLBACK_URLS;
+            }
+
+            (async () => {
+              const urlList = await getUrlList();
+              const res = await fetch("https://api.indexnow.org/indexnow", {
+                method: "POST",
+                headers: { "Content-Type": "application/json; charset=utf-8" },
+                body: JSON.stringify({
+                  host: "tabletrex.in",
+                  key: KEY,
+                  keyLocation: `https://tabletrex.in/${KEY}.txt`,
+                  urlList,
+                }),
+                signal: AbortSignal.timeout(15000),
+              });
+              const body = await res.text();
+              console.log(`IndexNow response: HTTP ${res.status} (${urlList.length} URLs) ${body}`);
+              if (!res.ok) process.exit(1);
+            })().catch((err) => {
+              console.error(err);
+              process.exit(1);
+            });
+          '

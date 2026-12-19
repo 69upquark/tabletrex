@@ -17,6 +17,8 @@ const ALLOWED_ORDER_STATUSES = new Set(['initiated', 'confirmed', 'shipped', 'ca
 
 const INDEXNOW_KEY = '8f4c2b9a7e1d40c59b3e6a1f2d8c4b0e';
 const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow';
+const INDEXNOW_SITEMAP_URL = 'https://tabletrex.in/sitemap.xml';
+const INDEXNOW_MAX_BATCH_SIZE = 10000;
 const INDEXNOW_PRIORITY_URLS = [
   'https://tabletrex.in/',
   'https://tabletrex.in/deals',
@@ -857,29 +859,94 @@ async function handlePatchStats(request, env) {
 }
 
 /**
- * Submit priority TableTrex URLs to IndexNow, warm edge cache for key feeds,
- * and log the run cleanly into D1 events.
+ * Extract unique TableTrex URLs from sitemap XML `<loc>` elements.
+ */
+function extractSitemapUrls(xmlText) {
+  const urls = [];
+  const seen = new Set();
+  const locRegex = /<loc>\s*([^<]+?)\s*<\/loc>/gi;
+
+  for (const match of xmlText.matchAll(locRegex)) {
+    const rawUrl = match[1]
+      .trim()
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&quot;/g, '"')
+      .replace(/&apos;/g, "'");
+
+    if (rawUrl.startsWith('https://tabletrex.in/') && !seen.has(rawUrl)) {
+      seen.add(rawUrl);
+      urls.push(rawUrl);
+    }
+  }
+
+  return urls;
+}
+
+/**
+ * Fetch live sitemap.xml and return all extracted URLs, falling back to
+ * INDEXNOW_PRIORITY_URLS if fetching or XML parsing produces no URLs.
+ */
+async function getIndexNowUrlList() {
+  try {
+    const res = await fetch(INDEXNOW_SITEMAP_URL, {
+      method: 'GET',
+      headers: { 'User-Agent': 'TableTrex-IndexNowBot' },
+      signal: AbortSignal.timeout(8000),
+    });
+
+    if (res.ok) {
+      const xmlText = await res.text();
+      const sitemapUrls = extractSitemapUrls(xmlText);
+      if (sitemapUrls.length > 0) {
+        return { urlList: sitemapUrls, source: 'sitemap' };
+      }
+    } else {
+      await res.body?.cancel();
+    }
+  } catch (sitemapError) {
+    console.error(
+      JSON.stringify({
+        level: 'warn',
+        route: '/api/index-ping',
+        message: 'Sitemap fetch failed; falling back to priority URLs',
+        error: sitemapError instanceof Error ? sitemapError.message : String(sitemapError),
+      })
+    );
+  }
+
+  return { urlList: INDEXNOW_PRIORITY_URLS, source: 'fallback' };
+}
+
+/**
+ * Submit all TableTrex sitemap URLs (with priority fallback) to IndexNow,
+ * warm edge cache for key feeds, and log the run cleanly into D1 events.
  */
 async function runIndexNowAndCacheWarm(env) {
   const nowMs = Date.now();
   const dayIst = getIstDay(nowMs);
-  const urlsCount = INDEXNOW_PRIORITY_URLS.length;
+  const { urlList, source } = await getIndexNowUrlList();
+  const urlsCount = urlList.length;
   let status = 0;
 
   try {
-    const indexRes = await fetch(INDEXNOW_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json; charset=utf-8' },
-      body: JSON.stringify({
-        host: 'tabletrex.in',
-        key: INDEXNOW_KEY,
-        keyLocation: `https://tabletrex.in/${INDEXNOW_KEY}.txt`,
-        urlList: INDEXNOW_PRIORITY_URLS,
-      }),
-      signal: AbortSignal.timeout(8000),
-    });
-    status = indexRes.status;
-    await indexRes.body?.cancel();
+    for (let i = 0; i < urlList.length; i += INDEXNOW_MAX_BATCH_SIZE) {
+      const batch = urlList.slice(i, i + INDEXNOW_MAX_BATCH_SIZE);
+      const indexRes = await fetch(INDEXNOW_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify({
+          host: 'tabletrex.in',
+          key: INDEXNOW_KEY,
+          keyLocation: `https://tabletrex.in/${INDEXNOW_KEY}.txt`,
+          urlList: batch,
+        }),
+        signal: AbortSignal.timeout(8000),
+      });
+      status = indexRes.status;
+      await indexRes.body?.cancel();
+    }
   } catch (indexError) {
     console.error(
       JSON.stringify({
@@ -910,7 +977,7 @@ async function runIndexNowAndCacheWarm(env) {
             ts, day_ist, event_type, path, meta_json
           ) VALUES (?1, ?2, 'cron_index_run', '/api/index-ping', ?3)`
         )
-        .bind(nowMs, dayIst, JSON.stringify({ status, urlsCount }))
+        .bind(nowMs, dayIst, JSON.stringify({ status, urlsCount, source }))
         .run();
     } catch (dbError) {
       console.error(
@@ -927,6 +994,7 @@ async function runIndexNowAndCacheWarm(env) {
   return {
     status,
     urlsCount,
+    source,
     timestamp: nowMs,
   };
 }

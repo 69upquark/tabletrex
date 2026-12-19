@@ -173,6 +173,10 @@ const COLLECTION_PILL_LABELS = {
   'donic-waldner-series-rackets-blades-india': 'Donic Waldner',
   'all-wood-control-table-tennis-blades-india': 'All-Wood Blades',
   'table-tennis-blades-under-5000-india': 'Blades Under ₹5,000',
+  'table-tennis-rackets-under-1500-india': 'Under ₹1,500',
+  'table-tennis-rackets-under-3000-india': 'Under ₹3,000',
+  'table-tennis-rackets-under-5000-india': 'Under ₹5,000',
+  'custom-table-tennis-bat-india': 'Custom Bat Gear',
 };
 
 export default async function CollectionPage({ params }) {

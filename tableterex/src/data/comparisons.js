@@ -978,6 +978,218 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
   },
+  {
+    slug: 'nittaku-fastarc-g1-vs-tibhar-evolution-mx-p',
+    shortTitle: 'Fastarc G1 vs Evolution MX-P',
+    seoDescription:
+      'Compare Nittaku Fastarc G1 (₹3,095) vs Tibhar Evolution MX-P (₹3,818). High-arc Japanese spin durability vs explosive German ESN catapult speed—save ₹723.',
+    category: 'Rubbers',
+    leftId: 'tt-nit-123',
+    rightId: 'tt-tib-251',
+    specsLeft: {
+      speed: 88,
+      spin: 96,
+      control: 88,
+      hardness: '47.5° ESN (Grip-Focused Japanese Spec)',
+    },
+    specsRight: {
+      speed: 93,
+      spin: 94,
+      control: 83,
+      hardness: '46.5°–47.5° ESN Power Sponge (Explosive)',
+    },
+    verdictLeft:
+      'Best for players wanting maximum arc consistency, topsheet lifespan, and ₹723 savings per sheet.',
+    verdictRight:
+      'Best for aggressive counter-loopers wanting sharper flat-hit speed and mid-distance punch.',
+    chooseLeftBullets: [
+      'You play heavy opening loops and want a forgiving, high-clearance net arc.',
+      'You value a grippy topsheet that lasts months longer under humid Indian academy play.',
+      'You save ₹723 per sheet (₹1,446 on a pair) compared to Evolution MX-P.',
+    ],
+    chooseRightBullets: [
+      'You want immediate German tensor catapult when counter-attacking mid-distance.',
+      'You finish points with fast forehand smashes and active blocks.',
+      'You already have confident swing speed and want a livelier rebound.',
+    ],
+    priceNote: 'Save ₹723 with Nittaku Fastarc G1',
+    faqs: [
+      {
+        question: 'Which lasts longer in humid Indian halls: Fastarc G1 or Evolution MX-P?',
+        answer:
+          'Nittaku Fastarc G1 is widely praised for retaining surface grip and elasticity longer across regular club sessions.',
+      },
+      {
+        question: 'Which works better on the backhand wing?',
+        answer:
+          'Fastarc G1 feels steadier and more predictable for developing backhand flicks and blocks, while MX-P rewards fast compact strokes.',
+      },
+      {
+        question: 'Can TableTrex glue Fastarc G1 and MX-P onto one custom blade?',
+        answer:
+          'Yes—pair either sheet inside the Custom Bat Builder for complimentary VOC-free workshop assembly and insured Pan-India express shipping.',
+      },
+    ],
+  },
+  {
+    slug: 'donic-barracudda-vs-nittaku-fastarc-g1',
+    shortTitle: 'Barracudda vs Fastarc G1',
+    seoDescription:
+      'Compare Donic Barracudda (₹3,005) vs Nittaku Fastarc G1 (₹3,095). Both near ₹3,000 in India—spin dwell vs linear tournament power.',
+    category: 'Rubbers',
+    leftId: 'tt-don-170',
+    rightId: 'tt-nit-123',
+    specsLeft: {
+      speed: 85,
+      spin: 95,
+      control: 89,
+      hardness: '45°–47° Medium Tensor (High Arc)',
+    },
+    specsRight: {
+      speed: 88,
+      spin: 96,
+      control: 88,
+      hardness: '47.5° Medium-Hard ESN (Linear)',
+    },
+    verdictLeft:
+      'Best for club players upgrading from classic rubbers who love plush spin dwell and safer blocking.',
+    verdictRight:
+      'Best for competitive tournament loopers seeking higher top-end pace and sharper counter-drive stability.',
+    chooseLeftBullets: [
+      'You want effortless spin on serves and slow brush loops without hard swing effort.',
+      'You prefer slightly softer dwell feedback on push-to-loop transitions.',
+      'You want the lowest entry price around ₹3,005 for a genuine German spin tensor.',
+    ],
+    chooseRightBullets: [
+      'You hit hard against heavy topspin and want zero bottoming-out mushiness.',
+      'You want a slightly flatter, more penetrating trajectory on third-ball attacks.',
+      'You prioritize long-term topsheet durability for daily academy practice.',
+    ],
+    priceNote: 'Only ₹90 apart — compare feel & spin style',
+    faqs: [
+      {
+        question: 'Is Donic Barracudda easier to control than Nittaku Fastarc G1?',
+        answer:
+          'Yes—Barracudda offers slightly more cushion on light touches and serves, making it forgiving on developing strokes.',
+      },
+      {
+        question: 'Which is better for an all-wood 5-ply blade like Butterfly Primorac?',
+        answer:
+          'Both pair brilliantly on 5-ply wood frames; pick Barracudda for extra arc forgiveness or Fastarc G1 for sharper finishing speed.',
+      },
+      {
+        question: 'Do both qualify for complimentary workshop gluing?',
+        answer:
+          'Yes—ordering any blade with two rubbers includes free VOC-free assembly and edge tape before insured Pan-India express dispatch.',
+      },
+    ],
+  },
+  {
+    slug: 'tibhar-hybrid-k3-vs-butterfly-tenergy-05',
+    shortTitle: 'Hybrid K3 vs Tenergy 05',
+    seoDescription:
+      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Tenergy 05 (₹5,610). Sticky European spin control vs iconic Japanese Spring Sponge bounce—save ₹979.',
+    category: 'Rubbers',
+    leftId: 'tt-tib-245',
+    rightId: 'tt-but-039',
+    specsLeft: {
+      speed: 90,
+      spin: 95,
+      control: 83,
+      hardness: '53° ESN Sticky-Hybrid',
+    },
+    specsRight: {
+      speed: 91,
+      spin: 96,
+      control: 82,
+      hardness: '36° Butterfly Spring Sponge',
+    },
+    verdictLeft:
+      'Best for players who want heavy tacky serves, low controlled pushes, and ₹979 savings per sheet.',
+    verdictRight:
+      'Best for attackers who prefer effortless non-tacky catapult and the unmistakable Spring Sponge arc.',
+    chooseLeftBullets: [
+      'You rely on short, spinny serves and tight touch returns over the net.',
+      'You like brushing thin topspins with a slightly tacky topsheet grip.',
+      'You save ₹979 per sheet compared to Butterfly Tenergy 05.',
+    ],
+    chooseRightBullets: [
+      'You want instant automatic bounce from mid-distance rallies.',
+      'You prefer a classic non-tacky Japanese topsheet that needs minimal babying.',
+      'You are already dialed in on the Spring Sponge timing and arc.',
+    ],
+    priceNote: 'Save ₹979 with Tibhar HYBRID K3 (NEW)',
+    faqs: [
+      {
+        question: 'Is Tibhar Hybrid K3 stickier than Tenergy 05?',
+        answer:
+          'Yes—Hybrid K3 uses a mildly tacky topsheet engineered for heavier serve grip and lower short pushes than non-tacky Tenergy 05.',
+      },
+      {
+        question: 'Which generates more effortless speed away from the table?',
+        answer:
+          'Butterfly Tenergy 05 provides higher automatic catapult at half-swing effort, while Hybrid K3 rewards accelerating forward through the ball.',
+      },
+      {
+        question: 'Can I verify authenticity before dispatch?',
+        answer:
+          'Yes—TableTrex shares pre-dispatch hologram and official importer MRP sticker photos over WhatsApp before insured Pan-India express shipping.',
+      },
+    ],
+  },
+  {
+    slug: 'donic-waldner-600-vs-top-team-400',
+    shortTitle: 'Waldner 600 vs Top Team 400',
+    seoDescription:
+      'Compare Donic Waldner 600 Bat (₹767) vs Donic Top Team 400 Bat (₹836). Best genuine entry-level Donic rackets under ₹1,000 in India.',
+    category: 'Ready Bats',
+    leftId: 'tt-don-220',
+    rightId: 'tt-don-230',
+    specsLeft: {
+      speed: 70,
+      spin: 68,
+      control: 86,
+      hardness: '1.8mm Entry Allround Sponge',
+    },
+    specsRight: {
+      speed: 62,
+      spin: 60,
+      control: 92,
+      hardness: '1.5mm Control Sponge',
+    },
+    verdictLeft:
+      'Best for beginners and office/college players wanting slightly more attack speed at ₹767.',
+    verdictRight:
+      'Best for first-time learners and school PE players prioritizing maximum rally control.',
+    chooseLeftBullets: [
+      'You already return rallies reliably and want slightly livelier forehand drives.',
+      'You want an authentic Donic Schildkröt bat priced lower at ₹767.',
+      'You enjoy an ergonomic flared grip balanced for basic topspin learning.',
+    ],
+    chooseRightBullets: [
+      'You are just starting out and want forgiving control on blocks and serves.',
+      'You are buying durable bats for school, hostel, or family recreation tables.',
+      'You prefer slightly softer impact feel with predictable ball bounce.',
+    ],
+    priceNote: 'Save ₹69 with Donic Waldner 600 Bat',
+    faqs: [
+      {
+        question: 'Are Donic Waldner 600 and Top Team 400 authentic Donic Schildkröt bats?',
+        answer:
+          'Yes—both are genuine factory-sealed Donic Schildkröt pre-assembled rackets stocked at wholesale-direct INR pricing on TableTrex.',
+      },
+      {
+        question: 'Which is better for a school student starting coaching?',
+        answer:
+          'Top Team 400 (₹836) is forgiving for week-one ball control; Waldner 600 (₹767) gives slightly more sponge bounce once basic rallies feel comfortable.',
+      },
+      {
+        question: 'How fast do entry-level bats ship in India?',
+        answer:
+          'Both ship via Insured Pan-India Express Shipping from Pune with same-day dispatch before 2 PM IST and transparent courier rates confirmed at checkout.',
+      },
+    ],
+  },
 ];
 
 function getProductMap() {

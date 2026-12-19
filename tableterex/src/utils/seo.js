@@ -130,12 +130,27 @@ export function getSiteJsonLd() {
         '@type': 'SportingGoodsStore',
         '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: [SITE_ALT_NAME],
+        alternateName: [SITE_ALT_NAME, 'TableTrex Store', 'TableTrex Table Tennis India', 'tabletrex.in'],
         url: SITE_URL,
         logo: absoluteUrl('/logo.webp'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
           'Official TableTrex India store for Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free assembly.',
+        disambiguatingDescription:
+          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, and Tibhar rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — sporting goods ecommerce, unrelated to pharmaceuticals.',
+        knowsAbout: [
+          'Table Tennis',
+          'Table Tennis Rackets',
+          'Table Tennis Rubbers',
+          'Table Tennis Blades',
+          'ITTF 40+ Plastic Balls',
+          'VOC-Free Racket Assembly',
+          'Butterfly Tenergy',
+          'Butterfly Viscaria',
+          'Nittaku Fastarc G-1',
+          'Donic Waldner',
+          'Tibhar Evolution MX-P',
+        ],
         telephone: STORE_PHONE,
         email: STORE_EMAIL,
         address: STORE_ADDRESS,
@@ -160,6 +175,9 @@ export function getSiteJsonLd() {
         '@id': `${SITE_URL}/#website`,
         url: SITE_URL,
         name: SITE_NAME,
+        alternateName: [SITE_ALT_NAME, 'TableTrex Store'],
+        description:
+          'Official TableTrex India (tabletrex.in) sporting goods store for genuine Butterfly, Nittaku, Donic, and Tibhar table tennis rackets, blades, rubbers, and ITTF 3-star balls.',
         publisher: {
           '@id': `${SITE_URL}/#organization`,
         },
