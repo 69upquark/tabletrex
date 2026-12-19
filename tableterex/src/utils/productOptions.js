@@ -35,7 +35,7 @@ export function getRubberThicknessOptions(product) {
 
   // Tibhar rubbers
   if (product.brand?.toLowerCase() === 'tibhar') {
-    if (name.includes('grass d.techs')) return ['OX (No Sponge)', '0.5mm', '1.2mm'];
+    if (name.includes('grass d.tecs') || name.includes('grass d.techs')) return ['OX (No Sponge)', '0.5mm', '1.2mm'];
     if (name.includes('speedy soft')) return ['1.5mm', '2.0mm'];
     if (name.includes('game')) return ['1.8mm', '2.0mm'];
     return ['2.0mm', 'Max'];
@@ -70,7 +70,7 @@ export function getRubberColorOptions(product) {
 
   if (brand === 'tibhar') {
     if (name.includes('quantum x pro')) return ['Black', 'Red', 'Blue', 'Pink', 'Violet'];
-    if (name.includes('grass d.techs')) return ['Black', 'Red', 'Green'];
+    if (name.includes('grass d.tecs') || name.includes('grass d.techs')) return ['Black', 'Red', 'Green'];
     if (name.includes('tibhar game')) return ['Black', 'Red', 'Blue', 'Green', 'Pink', 'Violet'];
     return ['Black', 'Red'];
   }

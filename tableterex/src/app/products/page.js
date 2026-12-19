@@ -183,7 +183,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Mizutani Jun', keywords: ['mizutani'] },
     { label: 'RDJ & Addoy Bats', keywords: ['rdj', 'addoy', 'wakaba', 'stayer', 'logo racket', 'outdoor racket'] },
     { label: 'Sriver & Flextra', keywords: ['sriver', 'flextra', 'tackiness', 'tackness', 'fient', 'super anti'] },
-    { label: 'Rozena & Glayzer', keywords: ['rozena', 'glayzer', 'bryce', 'impartial', 'bugler', 'challenger', 'zyre'] },
+    { label: 'Rozena & Glayzer', keywords: ['rozena', 'glayzer', 'bryce', 'impartial', 'bugller', 'bugler', 'challenger', 'zyre'] },
     { label: 'Pro Carbon Blades', keywords: ['outerforce', 'outerfforce', 'sardius', 'hadraw', 'diode', 'divode', 'ovtcharov', 'tiago apolonia', 'zhang jike', 'lin yun-ju', 'revolida', 'freitas'] },
     { label: 'Balls & Care Gear', keywords: ['ball', 'chack', 'cleaner', 'protector', 'sheet', 'cure water', 'glue free'] },
   ],
@@ -201,7 +201,7 @@ const BRAND_SUBGROUPS = {
   Donic: [
     { label: 'Waldner Series', keywords: ['waldner'] },
     { label: 'Bluestorm & Bluestar', keywords: ['bluestorm', 'bluestrorm', 'bluestar'] },
-    { label: 'Bluegrip & Bluefire', keywords: ['bluegrip', 'blue fire'] },
+    { label: 'Bluegrip & Bluefire', keywords: ['bluegrip', 'bluefire', 'blue fire'] },
     { label: 'Carbotec Carbon Bats', keywords: ['carbotec'] },
     { label: 'Acuda Series', keywords: ['acuda'] },
     { label: 'Baracuda Series', keywords: ['barracudda', 'baracuda'] },
@@ -209,7 +209,7 @@ const BRAND_SUBGROUPS = {
     { label: 'Coppa & Desto', keywords: ['coppa', 'desto', 'spike', 'piranja', 'sonex', 'vario', 'liga', 'twingo'] },
     { label: 'Original Carbon Blades', keywords: ['zhang jike', 'original', 'balsa', 'testra', 'anders lind', 'defplay', 'whiper'] },
     { label: 'Legend & Sensation Bats', keywords: ['legend', 'top team', 'sensation', 'young champ'] },
-    { label: 'Balls, Cleaners & Care', keywords: ['schildkrot', '40+', '40 +', 'elite', 'clean', 'formula', 'tape'] },
+    { label: 'Balls, Cleaners & Care', keywords: ['schildkröt', 'schildkrot', '40+', '40 +', 'elite', 'clean', 'formula', 'tape'] },
   ],
   Tibhar: [
     { label: 'Hybrid Series', keywords: ['hybrid'] },

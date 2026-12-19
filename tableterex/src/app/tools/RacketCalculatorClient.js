@@ -117,7 +117,7 @@ function estimateRubberCutWeightRange(rubber, cutMultiplier = 1.0) {
   let classLabel = 'Standard Inverted Cut Sheet (43–50g)';
 
   if (
-    text.includes('grass d.techs') ||
+    text.includes('grass d.tecs') || text.includes('grass d.techs') ||
     text.includes('fient') ||
     text.includes('feint') ||
     text.includes('spike p') ||

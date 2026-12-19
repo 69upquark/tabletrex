@@ -248,7 +248,7 @@ export const INDIA_CITIES = [
       {
         question: 'Do you stock long-pips and defensive choppers’ gear for Kolkata club players?',
         answer:
-          'Yes. We carry Butterfly Tackiness Chop, Feint Long II, Tibhar Grass D.Techs, Donic Spike P2, and Nittaku Flyatt Carbon / Butterfly Diode frames.',
+          'Yes. We carry Butterfly Tackiness Chop, Feint Long II, Tibhar Grass D.TecS, Donic Spike P2, and Nittaku Flyatt Carbon / Butterfly Diode frames.',
       },
       {
         question: 'How should I maintain rubber tackiness during Kolkata monsoons?',

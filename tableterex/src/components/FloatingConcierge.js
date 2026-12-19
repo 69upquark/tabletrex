@@ -47,7 +47,7 @@ function scoreProductForFinder(product, style, budgetId) {
       score -= 45;
     }
   } else if (style === 'Speed') {
-    if (/viscaria|super alc|super zlc|mizutani|carbospeed|primorac carbon|sardius|tenergy 64|dignics 64|blue fire m1|bluestorm z1|zyre|speed|off\+/.test(text)) {
+    if (/viscaria|super alc|super zlc|mizutani|carbospeed|primorac carbon|sardius|tenergy 64|dignics 64|bluefire m1|blue fire m1|bluestorm z1|zyre|speed|off\+/.test(text)) {
       score += 52;
     }
     if (/alc|zlc|carbon|mx-p|powergrip|power grip|velociti|violin/.test(text)) {
@@ -67,7 +67,7 @@ function scoreProductForFinder(product, style, budgetId) {
       score -= 30;
     }
   } else if (style === 'Long Pips') {
-    if (/spike p1|spike p2|grass d\.techs|fient long|feint long|super anti/.test(text)) {
+    if (/spike p1|spike p2|grass d\.tecs|grass d\.techs|fient long|feint long|super anti/.test(text)) {
       score += 85;
     } else if (/diode|divode|defplay|tackiness chop|tackness chop/.test(text)) {
       score += 65;

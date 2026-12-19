@@ -346,7 +346,7 @@ export const BLOG_POSTS = [
           rows: [
             ['Butterfly VISCARIA FL', 'Butterfly ALC Blade', '₹23,600.00', '₹12,489.00', 'Pro offensive two-wing topspin'],
             ['Nittaku Acoustic FL', 'Nittaku 5-Ply Wood Blade', 'Original Studio Spec', '₹8,985.00', 'Supreme feel & arc control'],
-            ['Butterfly DIGNICS 09 C', 'Hybrid Sticky Tensor', '₹13,000.00', '₹6,880.00', 'Heavy spin & short-game dominance'],
+            ['Butterfly DIGNICS 09C', 'Hybrid Sticky Tensor', '₹13,000.00', '₹6,880.00', 'Heavy spin & short-game dominance'],
             ['Butterfly TENERGY 05', 'High-Tension Rubber', '₹10,600.00', '₹5,610.00', 'Explosive mid-table looping'],
             ['Tibhar EVOLUTION MX-P', 'Pro Tension Rubber', '₹7,215.00', '₹3,818.00', 'Fast European power loops'],
             ['Donic BLUESTORM Z2', 'Large-Pore Tension', '₹6,169.00', '₹3,265.00', 'Spin-elastic balanced attack'],
@@ -410,7 +410,7 @@ export const BLOG_POSTS = [
           headers: ['Rubber', 'TableTrex Price', 'Feel / Sponge', 'Arc Height', 'Ideal Placement'],
           rows: [
             ['Butterfly TENERGY 05', '₹5,610.00', 'Medium Spring Sponge (36°)', 'High', 'Forehand or Backhand'],
-            ['Butterfly DIGNICS 09 C', '₹6,880.00', 'Hard Hybrid Sticky (44°)', 'High-Dipping', 'Forehand Power Loop'],
+            ['Butterfly DIGNICS 09C', '₹6,880.00', 'Hard Hybrid Sticky (44°)', 'High-Dipping', 'Forehand Power Loop'],
             ['Tibhar EVOLUTION MX-P', '₹3,818.00', 'Medium-Hard Red Power (47.5°)', 'Medium-High', 'Forehand / Mid-Table'],
             ['Nittaku Fastarc G1', '₹3,095.00', 'Medium-Hard Direct (47.5°)', 'Medium-High', 'Forehand & Durable BH'],
           ],
@@ -525,7 +525,7 @@ export const BLOG_POSTS = [
     relatedCollections: ['butterfly-table-tennis-india', 'table-tennis-blades-india', 'table-tennis-rubbers-india'],
     takeaways: [
       'Butterfly Viscaria FL sells at ₹12,489 (47% below its ₹23,600 Indian MRP), making flagship ALC engineering accessible for serious competitors.',
-      'Butterfly Tenergy 05 and Tenergy 05 FX are priced at ₹5,610 each (MRP ₹10,600), while Dignics 05 and Dignics 09 C are ₹6,880 (MRP ₹13,000).',
+      'Butterfly Tenergy 05 and Tenergy 05 FX are priced at ₹5,610 each (MRP ₹10,600), while Dignics 05 and Dignics 09C are ₹6,880 (MRP ₹13,000).',
       'Players stepping up from ready bats can pair Butterfly PRIMORAC FL (₹3,879) with Butterfly ROZENA (₹3,702) for forgiving Spring Sponge control.',
     ],
     content: [
@@ -546,7 +546,7 @@ export const BLOG_POSTS = [
             ['Butterfly KORBEL (tt-but-053)', 'Blade · 5-Ply Wood', '₹11,030.00', '₹5,837.00', 'Classic European topspin feel'],
             ['Butterfly PRIMORAC CARBON FL (tt-but-057)', 'Blade · Tamca 5000', '₹16,000.00', '₹8,467.00', 'Direct flat-hitters & blockers'],
             ['Butterfly VISCARIA FL (tt-but-063)', 'Blade · Outer ALC', '₹23,600.00', '₹12,489.00', 'Benchmark two-wing pro topspin'],
-            ['Butterfly TIMOBOLL ALC FL (tt-but-065)', 'Blade · Outer ALC', '₹24,200.00', '₹12,807.00', 'Crisp close-to-mid-table loops'],
+            ['Butterfly TIMO BOLL ALC FL (tt-but-065)', 'Blade · Outer ALC', '₹24,200.00', '₹12,807.00', 'Crisp close-to-mid-table loops'],
             ['Butterfly FAN ZHENDONG ALC FL (tt-but-067)', 'Blade · Outer ALC', '₹26,040.00', '₹13,780.00', 'Modern aggressive counters'],
             ['Butterfly VISCARIA SUPER ALC FL (tt-but-080)', 'Blade · Super ALC', '₹36,000.00', '₹19,051.00', 'Maximum ALC bounce & power'],
           ],
@@ -564,7 +564,7 @@ export const BLOG_POSTS = [
             ['Butterfly TENERGY 05 (tt-but-039)', 'High-Tension Spring', '₹10,600.00', '₹5,610.00', 'Explosive topspin & spin arc'],
             ['Butterfly TENERGY 05 FX (tt-but-119)', 'Soft Spring Sponge', '₹10,600.00', '₹5,610.00', 'Backhand flicks & blocking'],
             ['Butterfly DIGNICS 05 (tt-but-043)', 'Spring Sponge X', '₹13,000.00', '₹6,880.00', 'High-speed close-table looping'],
-            ['Butterfly DIGNICS 09 C (tt-but-045)', 'Sticky Spring Sponge X', '₹13,000.00', '₹6,880.00', 'Heavy serve-receive & tacky spin'],
+            ['Butterfly DIGNICS 09C (tt-but-045)', 'Sticky Spring Sponge X', '₹13,000.00', '₹6,880.00', 'Heavy serve-receive & tacky spin'],
           ],
         },
       },
@@ -627,7 +627,7 @@ export const BLOG_POSTS = [
             ['Donic Top Team 300 Bat (tt-don-223)', 'Ready Bat · Beginner', '₹699.00', '₹370.00', 'School & summer-camp batch kits'],
             ['Butterfly RDJ S1 (tt-but-001)', 'Ready Bat · ITTF Rubber', '₹1,530.00', '₹810.00', 'Academy foundation batch rackets'],
             ['Donic Vario Clean ( 500 ML) (tt-don-238)', 'Care & Glue · 500 ml', '₹6,729.00', '₹3,561.00', 'VOC-free latex glue for club re-gluing'],
-            ['Butterfly GLUE FREE CHECK 500 ML (tt-but-103)', 'Care & Glue · 500 ml', '₹7,560.00', '₹4,001.00', 'Pro workshop rubber assembly'],
+            ['Butterfly GLUE FREE CHACK 500 ML (tt-but-103)', 'Care & Glue · 500 ml', '₹7,560.00', '₹4,001.00', 'Pro workshop rubber assembly'],
             ['Tibhar CLEAN FIX 500 GMS (tt-tib-287)', 'Care & Glue · 500 g', '₹5,080.00', '₹2,688.00', 'High-volume academy glue bottle'],
             ['Donic Edge tape 10mm/50m Blue (tt-don-243)', 'Care & Glue · 50m Roll', '₹3,639.00', '₹1,926.00', 'Protects 100+ academy bats'],
             ['Tibhar EDGE TAPE 50m (Blue, Red) (tt-tib-330)', 'Care & Glue · 50m Roll', '₹5,830.00', '₹3,085.00', 'Durable club edge finishing'],
@@ -647,7 +647,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'What is the best water-based glue in bulk for clubs and academies?',
-        answer: 'Academies re-gluing multiple rackets weekly should choose 500ml/500g bottles such as Tibhar CLEAN FIX 500 GMS (₹2,688), Donic Vario Clean 500 ML (₹3,561), or Butterfly GLUE FREE CHECK 500 ML (₹4,001), all VOC-free and ITTF compliant.',
+        answer: 'Academies re-gluing multiple rackets weekly should choose 500ml/500g bottles such as Tibhar CLEAN FIX 500 GMS (₹2,688), Donic Vario Clean 500 ML (₹3,561), or Butterfly GLUE FREE CHACK 500 ML (₹4,001), all VOC-free and ITTF compliant.',
       },
       {
         question: 'Which ready bats last well for school and academy beginner batches?',
@@ -857,7 +857,7 @@ export const BLOG_POSTS = [
       'tibhar-table-tennis-india',
     ],
     takeaways: [
-      'Butterfly leads tournament adoption with Viscaria FL (₹12,489), Tenergy 05 (₹5,610), and Dignics 09 C (₹6,880)—plus top entry bats like RDJ S1 (₹810).',
+      'Butterfly leads tournament adoption with Viscaria FL (₹12,489), Tenergy 05 (₹5,610), and Dignics 09C (₹6,880)—plus top entry bats like RDJ S1 (₹810).',
       'Nittaku offers supreme Japanese wood resonance (Acoustic FL at ₹8,985) and the best humidity-resistant rubber value in India (Fastarc G1 at ₹3,095).',
       'Donic and Tibhar deliver German FD3/RED Power tensor speed—such as Donic BLUESTORM Z2 (₹3,265) and Tibhar EVOLUTION MX-P (₹3,818)—at roughly 30–40% lower cost than flagship Japanese sheets.',
     ],
@@ -957,7 +957,7 @@ export const BLOG_POSTS = [
             ['~₹4.1k – ₹5k Starter', 'Donic Persson Exclusive (₹1,682)', '2× Butterfly FLEXTRA (₹1,233 each)', '₹4,148.00', 'Academy beginners & school athletes'],
             ['~₹10k – ₹11k Club Control', 'Butterfly PRIMORAC FL (₹3,879)', '2× Butterfly ROZENA (₹3,702 each)', '₹11,283.00', 'Intermediate two-wing loopers'],
             ['~₹10k – ₹12k Spin Attack', 'Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625)', 'Tibhar EVOLUTION MX-P (₹3,818) + Nittaku Fastarc G1 (₹3,095)', '₹10,538.00', 'District & state offensive attackers'],
-            ['~₹23k – ₹25k Pro ALC', 'Butterfly VISCARIA FL (₹12,489)', 'Butterfly DIGNICS 09 C (₹6,880) + Butterfly TENERGY 05 FX (₹5,610)', '₹24,979.00', 'National & tournament competitors'],
+            ['~₹23k – ₹25k Pro ALC', 'Butterfly VISCARIA FL (₹12,489)', 'Butterfly DIGNICS 09C (₹6,880) + Butterfly TENERGY 05 FX (₹5,610)', '₹24,979.00', 'National & tournament competitors'],
           ],
         },
       },
@@ -973,7 +973,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'What is the best pro setup under ₹25,000 in India?',
-        answer: 'Butterfly VISCARIA FL (₹12,489) paired with Butterfly DIGNICS 09 C (₹6,880) on forehand and Butterfly TENERGY 05 FX (₹5,610) on backhand totals ₹24,979.00—matching World Tour specifications with massive savings off Indian MRP.',
+        answer: 'Butterfly VISCARIA FL (₹12,489) paired with Butterfly DIGNICS 09C (₹6,880) on forehand and Butterfly TENERGY 05 FX (₹5,610) on backhand totals ₹24,979.00—matching World Tour specifications with massive savings off Indian MRP.',
       },
       {
         question: 'Can I put the same rubber on both forehand and backhand?',
@@ -1022,7 +1022,7 @@ export const BLOG_POSTS = [
       },
       {
         heading: '2. Rubber Topsheet, Spring Sponge & ITTF Stamp Inspection',
-        text: 'When unsealing Butterfly TENERGY 05 (₹5,610) or Butterfly DIGNICS 09 C (₹6,880), check both the cardboard sleeve and the uncut square sheet:\n\n• ITTF Embossed Code & Topsheet Clarity: Every genuine Tenergy 05 sheet shows clean, uniform matte-grip pimple geometry beneath the topsheet and a crisp ITTF number stamp (14-001 series) above the Butterfly logo. Counterfeits have overly glossy, greasy, or powdery topsheets with blurred rubber lettering.\n\n• Spring Sponge Pore Signature & Backing Serial: Authentic Tenergy 05 uses open-cell orange-red Spring Sponge, while Dignics 09 C uses denser Spring Sponge X. Flip the uncut sheet over—genuine Butterfly sheets carry an individual laser-printed batch code on the sponge backing and cleanly die-cut edges without frayed foam.\n\n• Packaging & Seal Precision: Real Japanese sleeves have sharp typography, an intact tamper seal, and an internal white protective paper backing printed with Butterfly care instructions.',
+        text: 'When unsealing Butterfly TENERGY 05 (₹5,610) or Butterfly DIGNICS 09C (₹6,880), check both the cardboard sleeve and the uncut square sheet:\n\n• ITTF Embossed Code & Topsheet Clarity: Every genuine Tenergy 05 sheet shows clean, uniform matte-grip pimple geometry beneath the topsheet and a crisp ITTF number stamp (14-001 series) above the Butterfly logo. Counterfeits have overly glossy, greasy, or powdery topsheets with blurred rubber lettering.\n\n• Spring Sponge Pore Signature & Backing Serial: Authentic Tenergy 05 uses open-cell orange-red Spring Sponge, while Dignics 09C uses denser Spring Sponge X. Flip the uncut sheet over—genuine Butterfly sheets carry an individual laser-printed batch code on the sponge backing and cleanly die-cut edges without frayed foam.\n\n• Packaging & Seal Precision: Real Japanese sleeves have sharp typography, an intact tamper seal, and an internal white protective paper backing printed with Butterfly care instructions.',
       },
       {
         heading: 'Authentic Butterfly Gear vs. Counterfeit Red Flags (India Guide)',
@@ -1030,9 +1030,9 @@ export const BLOG_POSTS = [
           headers: ['Model', 'TableTrex Verified Price', 'Indian MRP', 'Authentic Marker to Verify', 'Common Fake Red Flag'],
           rows: [
             ['Butterfly TENERGY 05', '₹5,610.00', '₹10,600.00', '14-001 ITTF stamp, porous orange Spring Sponge, sponge batch serial', '₹1,200–₹1,800 price, plastic-smelling dead sponge, glossy topsheet'],
-            ['Butterfly DIGNICS 09 C', '₹6,880.00', '₹13,000.00', 'Tacky-grippy hybrid topsheet, Spring Sponge X density, tamper seal', 'Zero natural tackiness, soft mushy foam, blurry sleeve print'],
+            ['Butterfly DIGNICS 09C', '₹6,880.00', '₹13,000.00', 'Tacky-grippy hybrid topsheet, Spring Sponge X density, tamper seal', 'Zero natural tackiness, soft mushy foam, blurry sleeve print'],
             ['Butterfly VISCARIA FL', '₹12,489.00', '₹23,600.00', 'Flush silver lens butt-cap, uniform blue-black ALC weave, wing serial', 'Hollow knock sound, cloudy handle badge, rough dyed core ply'],
-            ['Butterfly TIMOBOLL ALC FL', '₹12,807.00', '₹24,200.00', 'Crisp Koto outer ply, precise J.T.T.A.A. burn, hologram box label', 'Oversized head shape, uneven handle stripes, missing box serial'],
+            ['Butterfly TIMO BOLL ALC FL', '₹12,807.00', '₹24,200.00', 'Crisp Koto outer ply, precise J.T.T.A.A. burn, hologram box label', 'Oversized head shape, uneven handle stripes, missing box serial'],
           ],
         },
       },
@@ -1082,7 +1082,7 @@ export const BLOG_POSTS = [
     ],
     takeaways: [
       'Choose OX (no sponge) long pips for maximum spin reversal and disruptive wobble on close-to-the-table punch-blocks, or 0.5mm–1.3mm sponge for safer mid-distance chopping and active backhand attacks.',
-      'Butterfly FIENT LONG II (₹2,149) and Tibhar GRASS D.TECHS (₹3,487) shine for deceptive blocking and push variation, while Butterfly FIENT LONG III (₹2,149) excels at heavy away-from-table underspin chopping.',
+      'Butterfly FEINT LONG II (₹2,149) and Tibhar GRASS D.TecS (₹3,487) shine for deceptive blocking and push variation, while Butterfly FEINT LONG III (₹2,149) excels at heavy away-from-table underspin chopping.',
       'Pair long pips or Butterfly SUPER ANTI (₹2,164) with a stable all-wood or controlled defensive blade—like Butterfly PRIMORAC FL (₹3,879) or Donic Defplay Inner Carbon (₹4,328)—for predictable touch.',
     ],
     content: [
@@ -1092,16 +1092,16 @@ export const BLOG_POSTS = [
       },
       {
         heading: 'Classic Defenders vs. Modern Close-Table Twiddlers & Anti-Spin Players',
-        text: '1. Classic Away-From-Table Defenders: If you love stepping back to chop heavy forehand loops with deep underspin, Butterfly FIENT LONG III (₹2,149) and Donic Spike P1 (₹1,926) feature softer pip structures with a grippy surface that lets you load heavy backspin variation rather than relying purely on opponent spin.\n\n2. Close-Table Disruptors & Twiddlers: If you stay tight over the table, push aggressively, and flip your racket (twiddle) to surprise opponents with an inverted forehand smash, Tibhar GRASS D.TECHS (₹3,487) and Butterfly FIENT LONG II (₹2,149) deliver awkward trajectory dips and fast punch-blocks.\n\n3. Anti-Spin Tacticians: Unlike long pips that wobble and invert spin unpredictably, Butterfly SUPER ANTI (₹2,164) uses a slick, frictionless-feel inverted topsheet over a dead dampening sponge. It virtually ignores your opponent’s heavy side-topspin serves—returning a flat, low-arc ball that drops sharply on the second bounce and frustrates spin-dependent loopers.',
+        text: '1. Classic Away-From-Table Defenders: If you love stepping back to chop heavy forehand loops with deep underspin, Butterfly FEINT LONG III (₹2,149) and Donic Spike P1 (₹1,926) feature softer pip structures with a grippy surface that lets you load heavy backspin variation rather than relying purely on opponent spin.\n\n2. Close-Table Disruptors & Twiddlers: If you stay tight over the table, push aggressively, and flip your racket (twiddle) to surprise opponents with an inverted forehand smash, Tibhar GRASS D.TecS (₹3,487) and Butterfly FEINT LONG II (₹2,149) deliver awkward trajectory dips and fast punch-blocks.\n\n3. Anti-Spin Tacticians: Unlike long pips that wobble and invert spin unpredictably, Butterfly SUPER ANTI (₹2,164) uses a slick, frictionless-feel inverted topsheet over a dead dampening sponge. It virtually ignores your opponent’s heavy side-topspin serves—returning a flat, low-arc ball that drops sharply on the second bounce and frustrates spin-dependent loopers.',
       },
       {
         heading: 'Verified Long Pips & Anti-Spin Rubbers in India (2026 Price Table)',
         table: {
           headers: ['Rubber Model', 'Type', 'TableTrex Price', 'Indian MRP', 'Best Playstyle & Role'],
           rows: [
-            ['Butterfly FIENT LONG II', 'Long Pips', '₹2,149.00', '₹4,060.00', 'All-round chopping, crisp close-table blocks & consistent attack'],
-            ['Butterfly FIENT LONG III', 'Long Pips', '₹2,149.00', '₹4,060.00', 'Classical mid/far-distance defenders generating heavy chop variation'],
-            ['Tibhar GRASS D.TECHS', 'Long Pips (Tension)', '₹3,487.00', '₹6,590.00', 'Maximum wobble, sharp spin reversal & aggressive OX push-blocking'],
+            ['Butterfly FEINT LONG II', 'Long Pips', '₹2,149.00', '₹4,060.00', 'All-round chopping, crisp close-table blocks & consistent attack'],
+            ['Butterfly FEINT LONG III', 'Long Pips', '₹2,149.00', '₹4,060.00', 'Classical mid/far-distance defenders generating heavy chop variation'],
+            ['Tibhar GRASS D.TecS', 'Long Pips (Tension)', '₹3,487.00', '₹6,590.00', 'Maximum wobble, sharp spin reversal & aggressive OX push-blocking'],
             ['Donic Spike P1', 'Long Pips', '₹1,926.00', '₹3,639.00', 'Value defensive chopping with controlled low-trajectory returns'],
             ['Butterfly SUPER ANTI', 'Anti-Spin', '₹2,164.00', '₹4,090.00', 'Neutralizing heavy spin serves, safe flat blocks & pace-change control'],
           ],
@@ -1115,11 +1115,11 @@ export const BLOG_POSTS = [
     faqs: [
       {
         question: 'Should I choose OX (no sponge) or a thin sponge on my first long pips rubber?',
-        answer: 'If you stand close to the table and rely on punch-blocking and deceptive pushes, OX gives maximum spin reversal. If you chop from mid-distance or want easier serve receive and flat-hitting control, start with a thin sponge (0.5mm–1.1mm) on Butterfly FIENT LONG II or III.',
+        answer: 'If you stand close to the table and rely on punch-blocking and deceptive pushes, OX gives maximum spin reversal. If you chop from mid-distance or want easier serve receive and flat-hitting control, start with a thin sponge (0.5mm–1.1mm) on Butterfly FEINT LONG II or III.',
       },
       {
-        question: 'What is the main difference between Butterfly FIENT LONG II, FIENT LONG III, and Tibhar GRASS D.TECHS?',
-        answer: 'Butterfly FIENT LONG II (₹2,149) is the versatile all-rounder for both close-table blocks and chopping; FIENT LONG III (₹2,149) has softer pips and sponge engineered for heavy away-from-table underspin; and Tibhar GRASS D.TECHS (₹3,487) adds built-in tension for maximum wobble and deceptive spin reversal.',
+        question: 'What is the main difference between Butterfly FEINT LONG II, FEINT LONG III, and Tibhar GRASS D.TecS?',
+        answer: 'Butterfly FEINT LONG II (₹2,149) is the versatile all-rounder for both close-table blocks and chopping; FEINT LONG III (₹2,149) has softer pips and sponge engineered for heavy away-from-table underspin; and Tibhar GRASS D.TecS (₹3,487) adds built-in tension for maximum wobble and deceptive spin reversal.',
       },
       {
         question: 'Is Butterfly SUPER ANTI legal in TTFI and ITTF tournaments in India?',
@@ -1228,7 +1228,7 @@ export const BLOG_POSTS = [
     content: [
       {
         heading: 'The Core Difference: Spin, Sponge & Replaceability',
-        text: 'Factory-assembled rackets bond rubbers permanently with industrial glue so they cannot be cleanly peeled off. Once the topsheet oxidizes after 8–12 months, you must replace the entire racket.\n\nA custom racket separates the blade from the two rubbers. You choose your own forehand and backhand grip—for example, a spin-heavy Nittaku Fastarc G1 (₹3,095) or Donic Barracudda (₹3,005)—and simply swap sheets whenever they wear down.',
+        text: 'Factory-assembled rackets bond rubbers permanently with industrial glue so they cannot be cleanly peeled off. Once the topsheet oxidizes after 8–12 months, you must replace the entire racket.\n\nA custom racket separates the blade from the two rubbers. You choose your own forehand and backhand grip—for example, a spin-heavy Nittaku Fastarc G1 (₹3,095) or Donic Baracuda (₹3,005)—and simply swap sheets whenever they wear down.',
       },
       {
         heading: 'Cost Comparison Over 3 Years of Club Play',
@@ -1245,7 +1245,7 @@ export const BLOG_POSTS = [
       },
       {
         heading: 'Recommended First Custom Setups in India',
-        text: '• All-Round Control Setup: Donic Waldner Allplay (₹2,693) paired with two softer Euro rubbers.\n• Offensive Club Upgrade: Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) paired with Donic Barracudda (₹3,005) or Nittaku Fastarc G1 (₹3,095).\n\nUse the TableTrex Custom Bat Builder to compare live combo totals, estimated weight, and speed/spin balance—dispatched from Pune via Insured Pan-India Express Shipping.',
+        text: '• All-Round Control Setup: Donic Waldner Allplay (₹2,693) paired with two softer Euro rubbers.\n• Offensive Club Upgrade: Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) paired with Donic Baracuda (₹3,005) or Nittaku Fastarc G1 (₹3,095).\n\nUse the TableTrex Custom Bat Builder to compare live combo totals, estimated weight, and speed/spin balance—dispatched from Pune via Insured Pan-India Express Shipping.',
       },
     ],
     faqs: [

@@ -56,13 +56,13 @@ function findMatchingRubbersForBlade(blade) {
     'tt-but-039', // Butterfly TENERGY 05
     'tt-nit-123', // Nittaku Fastarc G1
     'tt-tib-251', // Tibhar EVOLUTION MX-P
-    'tt-don-170', // Donic Barracudda
+    'tt-don-170', // Donic Baracuda
   ];
 
   const brandMatches = allRubbers.filter(
     (r) =>
       r.brand === blade.brand &&
-      /tenergy|dignics|fastarc|evolution|barracudda|bluestorm|sriver/i.test(r.name)
+      /tenergy|dignics|fastarc|evolution|baracuda|barracudda|bluestorm|sriver/i.test(r.name)
   );
   const globalPicks = preferredIds
     .map((id) => allRubbers.find((r) => r.id === id))

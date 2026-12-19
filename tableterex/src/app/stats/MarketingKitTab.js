@@ -6,8 +6,8 @@ import { calcDiscountPercent, formatINR, inferMrpFromSale } from '@/utils/pricin
 
 const FEATURED_POSTER_NAMES = [
   'Butterfly TENERGY 05',
-  'Butterfly TIMOBOLL ALC FL',
-  'Butterfly DIGNICS 09 C',
+  'Butterfly TIMO BOLL ALC FL',
+  'Butterfly DIGNICS 09C',
   'Nittaku Fastarc G1',
   'Tibhar EVOLUTION MX-P',
   'Donic Waldner 5000 Bat',

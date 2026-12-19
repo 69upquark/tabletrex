@@ -137,7 +137,7 @@ export const SEO_COLLECTIONS = [
     ],
     filterCategory: 'Plastic Balls',
     intro: [
-      'Modern ABS 40+ plastic balls require uniform roundness, seam consistency, and crisp bounce to match official tournament conditions. TableTrex carries ITTF-approved 3-star match balls including Nittaku 3-Star Premium 40+ (Made in Japan), Butterfly 3-Star R40+, Donic Schildkrot 3* 40+, and Tibhar competition balls.',
+      'Modern ABS 40+ plastic balls require uniform roundness, seam consistency, and crisp bounce to match official tournament conditions. TableTrex carries ITTF-approved 3-star match balls including Nittaku 3-Star Premium 40+ (Made in Japan), Butterfly 3-Star R40+, Donic Schildkröt 3* 40+, and Tibhar competition balls.',
       'For coaching academies, schools, and robot multi-ball drills across India, we also stock cost-effective 1-star and training coach packs from Donic and Butterfly that maintain predictable spin response session after session without cracking prematurely.',
     ],
     faqs: [
@@ -199,17 +199,17 @@ export const SEO_COLLECTIONS = [
     title: 'Donic Table Tennis India Price — 47% OFF',
     h1: 'Donic Table Tennis Rubbers, Blades, Bats & Balls in India',
     description:
-      'Buy authentic German-engineered Donic table tennis rubbers (Bluestorm Z1/Z2/Z3/Pro), Waldner & Persson blades, Schildkrot bats, and 3-star balls in India at best prices.',
+      'Buy authentic German-engineered Donic table tennis rubbers (Bluestorm Z1/Z2/Z3/Pro), Waldner & Persson blades, Schildkröt bats, and 3-star balls in India at best prices.',
     keywords: [
       'donic table tennis india',
       'donic bluestorm price india',
       'donic table tennis bat india',
       'donic waldner blade',
-      'donic schildkrot 3 star balls',
+      'donic schildkröt 3 star balls',
     ],
     filterBrand: 'Donic',
     intro: [
-      'German powerhouse Donic combines legendary European feel—shaped by icons like Jan-Ove Waldner and Jörgen Persson—with modern FD3 tensor rubber technology. On TableTrex, browse nearly 100 Donic products across Bluestorm (Z1, Z2, Z3, Pro, Pro AM), Persson & Waldner blades, Zhang Jike Original Carbon frames, and pre-assembled Donic Schildkrot bats.',
+      'German powerhouse Donic combines legendary European feel—shaped by icons like Jan-Ove Waldner and Jörgen Persson—with modern FD3 tensor rubber technology. On TableTrex, browse nearly 100 Donic products across Bluestorm (Z1, Z2, Z3, Pro, Pro AM), Persson & Waldner blades, Zhang Jike Original Carbon frames, and pre-assembled Donic Schildkröt bats.',
       'Donic gear is hugely popular across Indian university circuits and club leagues because it delivers high dynamic spin and German topsheet longevity at accessible rupee price points, including sub-₹2,000 Exclusive wood blades and academy-grade 3-star balls.',
     ],
     faqs: [
@@ -366,7 +366,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'What is the most affordable authentic table tennis bat on TableTrex?',
         answer:
-          'The Donic Top Team 300 Bat (₹370) and Donic Waldner 400 Bat (₹423) provide genuine Donic Schildkrot build quality under ₹500 with insured Pan-India express shipping from Pune.',
+          'The Donic Top Team 300 Bat (₹370) and Donic Waldner 400 Bat (₹423) provide genuine Donic Schildkröt build quality under ₹500 with insured Pan-India express shipping from Pune.',
       },
       {
         question: 'Are sub-₹1,000 orders eligible for insured Pan-India express shipping?',
@@ -727,7 +727,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Blades',
     intro: [
       'Coaches across Pune, Mumbai, Bengaluru, and Delhi overwhelmingly recommend all-wood blades for developing clean stroke mechanics, crisp spin generation, and predictable short-game touch. Unlike stiff outer-carbon frames, 5-ply and 7-ply all-wood blades flex slightly upon impact, giving players longer dwell time to brush the ball and feel subtle spin variations.',
-      'Our curated All-Wood & Control collection brings together iconic tournament benchmarks—Butterfly Primorac FL (₹3,879), Butterfly Korbel (₹5,837), Nittaku Acoustic FL (₹8,985), Nittaku Violin FL (₹7,488), Donic Waldner Allplay (₹2,693), and Tibhar Samsonov Stratus Powerwood (₹3,625)—alongside budget club favorites like Donic Appelgreen Exclusive (₹1,682).',
+      'Our curated All-Wood & Control collection brings together iconic tournament benchmarks—Butterfly Primorac FL (₹3,879), Butterfly Korbel (₹5,837), Nittaku Acoustic FL (₹8,985), Nittaku Violin FL (₹7,488), Donic Waldner Allplay (₹2,693), and Tibhar Samsonov Stratus Powerwood (₹3,625)—alongside budget club favorites like Donic Appelgren Exclusive (₹1,682).',
     ],
     faqs: [
       {
@@ -743,7 +743,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'What is a great affordable all-wood blade under ₹2,000?',
         answer:
-          'Donic Appelgreen Exclusive (₹1,682), Donic Waldner Exclusive (₹1,682), and Donic Testra Off (₹1,444) give beginners and academy trainees true custom-blade control well under ₹2,000.',
+          'Donic Appelgren Exclusive (₹1,682), Donic Waldner Exclusive (₹1,682), and Donic Testra Off (₹1,444) give beginners and academy trainees true custom-blade control well under ₹2,000.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>

@@ -9,6 +9,14 @@ const SPELLING_ALIASES = [
   ['bluestrorm', 'bluestorm'],
   ['appelgreen', 'appelgren'],
   ['divode', 'diode'],
+  ['bugler', 'bugller'],
+  ['revolida', 'revoldia'],
+  ['tokozama', 'tomokazu'],
+  ['konglin', 'kong linghui'],
+  ['d.techs', 'd.tecs'],
+  ['check sheet', 'chack sheet'],
+  ['free check', 'free chack'],
+  ['side tap', 'side tape'],
   ['person', 'persson'],
 ];
 

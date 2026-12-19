@@ -905,7 +905,7 @@ export const COMPARISON_MATCHUPS = [
       'You want maximum topsheet tackiness and lethal spin kick off the bounce.',
       'You pair a stiff ALC/ZLC blade and demand zero bottoming-out at full power.',
     ],
-    priceNote: 'Save ₹3,022 with Butterfly GLAYZER 09 C',
+    priceNote: 'Save ₹3,022 with Butterfly GLAYZER 09C',
     faqs: [
       {
         question: 'How close is Butterfly Glayzer 09C to Dignics 09C?',
@@ -1033,9 +1033,9 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'donic-barracudda-vs-nittaku-fastarc-g1',
-    shortTitle: 'Barracudda vs Fastarc G1',
+    shortTitle: 'Baracuda vs Fastarc G1',
     seoDescription:
-      'Compare Donic Barracudda (₹3,005) vs Nittaku Fastarc G1 (₹3,095). Both near ₹3,000 in India—spin dwell vs linear tournament power.',
+      'Compare Donic Baracuda (₹3,005) vs Nittaku Fastarc G1 (₹3,095). Both near ₹3,000 in India—spin dwell vs linear tournament power.',
     category: 'Rubbers',
     leftId: 'tt-don-170',
     rightId: 'tt-nit-123',
@@ -1068,14 +1068,14 @@ export const COMPARISON_MATCHUPS = [
     priceNote: 'Only ₹90 apart — compare feel & spin style',
     faqs: [
       {
-        question: 'Is Donic Barracudda easier to control than Nittaku Fastarc G1?',
+        question: 'Is Donic Baracuda easier to control than Nittaku Fastarc G1?',
         answer:
-          'Yes—Barracudda offers slightly more cushion on light touches and serves, making it forgiving on developing strokes.',
+          'Yes—Baracuda offers slightly more cushion on light touches and serves, making it forgiving on developing strokes.',
       },
       {
         question: 'Which is better for an all-wood 5-ply blade like Butterfly Primorac?',
         answer:
-          'Both pair brilliantly on 5-ply wood frames; pick Barracudda for extra arc forgiveness or Fastarc G1 for sharper finishing speed.',
+          'Both pair brilliantly on 5-ply wood frames; pick Baracuda for extra arc forgiveness or Fastarc G1 for sharper finishing speed.',
       },
       {
         question: 'Do both qualify for complimentary workshop gluing?',
@@ -1341,7 +1341,7 @@ export function estimateProductMetrics(product) {
         name.includes('long') ||
         name.includes('pips') ||
         name.includes('feint') ||
-        name.includes('fient') ||
+        name.includes('feint') || name.includes('fient') ||
         name.includes('grass') ||
         name.includes('anti');
       const isPro = price >= 4500 || name.includes('dignics') || name.includes('tenergy') || name.includes('k3');

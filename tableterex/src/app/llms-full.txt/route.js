@@ -66,7 +66,7 @@ export async function GET() {
   const comparisonLines = COMPARISON_SLUGS.map((slug) => {
     const label = slug
       .split('-')
-      .map((part) => (part === 'vs' ? 'vs.' : part.toUpperCase()))
+      .map((part) => (part === 'vs' ? 'vs.' : part === 'barracudda' ? 'BARACUDA' : part.toUpperCase()))
       .join(' ');
     return `- [${label}](${SITE_URL}/compare/${slug})`;
   }).join('\n');

@@ -10,8 +10,10 @@ export const HANDLE_GRIPS = [
 
 const NON_BLADE_PATTERNS = [
   'protector',
+  'side tape',
   'side tap',
   'ball',
+  'chack sheet',
   'check sheet',
   'free chack',
   'cure water',
