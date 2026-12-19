@@ -132,7 +132,7 @@ export function getSiteJsonLd() {
         name: SITE_NAME,
         alternateName: [SITE_ALT_NAME, 'TableTrex Store', 'TableTrex Table Tennis India', 'tabletrex.in'],
         url: SITE_URL,
-        logo: absoluteUrl('/logo.webp'),
+        logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
           'Official TableTrex India store for Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and VOC-free assembly.',
