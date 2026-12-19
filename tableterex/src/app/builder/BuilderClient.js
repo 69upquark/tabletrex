@@ -1908,15 +1908,20 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           color: #ff5a27;
         }
 
+        :global(a.tt-sum-name),
+        :global(a.tt-sum-name:visited),
         .tt-sum-name {
           font-family: var(--font-sans);
           font-size: 0.8rem;
+          font-weight: 500;
           color: #f5f0e8;
           text-decoration: none;
           line-height: 1.25;
         }
 
+        :global(a.tt-sum-name:hover),
         .tt-sum-name:hover {
+          color: #ff5a27;
           text-decoration: underline;
         }
 
