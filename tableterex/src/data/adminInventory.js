@@ -568,6 +568,21 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p6-pips-kingdom-b1': 'tt-pkd-491',
   'rub-p5-dhs-hurricane-2-side-cat': 'tt-dhs-492',
   'rub-p7-xiom-pro-x2': 'tt-xio-493',
+  // Final completion batch
+  'rub-p1-orthodox-dx': 'tt-but-494',
+  'rub-p4-nittaku-renanos-22': 'tt-nit-495',
+  'rub-p5-dhs-hurricane-3-4-side-cat': 'tt-dhs-496',
+  'rub-p5-dhs-hurricane-bargany': 'tt-dhs-497',
+  'rub-p5-dhs-white': 'tt-dhs-498',
+  'rub-p5-stiga-dna-pro': 'tt-sti-499',
+  'rub-p5-stiga-pro-21': 'tt-sti-501',
+  'rub-p6-stiga-asto-21': 'tt-sti-502',
+  'rub-p6-stiga-genesis-22': 'tt-sti-503',
+  'rub-p7-xiom-jekyll-hyde': 'tt-xio-505',
+  'rub-p7-xiom-vega': 'tt-xio-506',
+  'rub-p7-dawei-15': 'tt-daw-508',
+  'rub-p7-dawei-18': 'tt-daw-509',
+  'rub-p7-inn-ox': 'tt-yin-511',
   // Blades
   'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
   'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
@@ -652,6 +667,12 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p8-bf-07-timo-boll-zlf': 'tt-but-484',
   'bld-p9-bf-23-korbel-sk7': 'tt-but-485',
   'bld-p9-bf-36-zhang-jike-alc': 'tt-but-486',
+  // Remaining matched blades
+  'bld-p8-bf-06-timo-boll-af-fl': 'tt-but-051',
+  'bld-p10-sti-01-professional-blade': 'tt-sti-504',
+  'bld-p10-tib-04-blade-som-car': 'tt-tib-269',
+  'bld-p10-yin-06-houter-fiber-plc': 'tt-yin-510',
+  'bld-p11-xio-01-5plus2-ply-carbon': 'tt-xio-507',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));
