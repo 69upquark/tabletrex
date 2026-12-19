@@ -527,6 +527,39 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p7-materialspezialist-kamikaze': 'tt-mat-440',
   'rub-p7-materialspezialist-spinfire-21': 'tt-mat-441',
   'rub-p7-materialspezialist-spinfire-18': 'tt-mat-441',
+  // Tibhar Genius+ Optimum & Sinus
+  'rub-p3-tibhar-genius-optimum-max': 'tt-tib-442',
+  'rub-p3-tibhar-sinus': 'tt-tib-443',
+  // TSP Rubbers
+  'rub-p7-tsp-curl-p3': 'tt-tsp-448',
+  'rub-p7-tsp-regalis-blue': 'tt-tsp-449',
+  'rub-p7-tsp-spectol': 'tt-tsp-450',
+  'rub-p7-tsp-spectol-red': 'tt-tsp-451',
+  // XIOM Rubbers
+  'rub-p7-xiom-vega-spo': 'tt-xio-457',
+  'rub-p7-xiom-vii-pro': 'tt-xio-452',
+  'rub-p7-xiom-vii-euro': 'tt-xio-453',
+  'rub-p7-xiom-viii-pro': 'tt-xio-454',
+  'rub-p7-xiom-vega-korea': 'tt-xio-455',
+  'rub-p7-xiom-europe-lifetime': 'tt-xio-456',
+  // Saviga / Pips Kingdom / Dawei
+  'rub-p6-saviga-388d-ox': 'tt-sav-459',
+  'rub-p6-saviga-388d-05': 'tt-sav-460',
+  'rub-p6-saviga-388d-10': 'tt-sav-461',
+  'rub-p6-saviga-v-ox': 'tt-sav-462',
+  'rub-p6-saviga-v-05': 'tt-sav-463',
+  'rub-p6-saviga-v-10': 'tt-sav-464',
+  'rub-p6-pips-kingdom-ox-388d1': 'tt-daw-467',
+  // Yinhe Rubbers
+  'rub-p6-yinhe-big-dipper-v': 'tt-yin-468',
+  'rub-p6-yinhe-big-dipper-max-tense': 'tt-yin-469',
+  'rub-p6-yinhe-moon-pro': 'tt-yin-470',
+  'rub-p7-yinhe-apollo-5-h39': 'tt-yin-471',
+  'rub-p7-yinhe-pluto-out': 'tt-yin-472',
+  'rub-p7-yinhe-uranus': 'tt-yin-473',
+  'rub-p7-yinhe-moxa-955': 'tt-yin-474',
+  'rub-p7-yinhe-9000-training': 'tt-yin-476',
+  'rub-p7-yinhe-qing-07': 'tt-yin-475',
   // Blades
   'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
   'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
@@ -593,6 +626,20 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p11-don-01-carbon-speed': 'tt-don-188',
   // Stiga Blade
   'bld-p10-sti-02-allround-classic': 'tt-sti-439',
+  // Tibhar, DHS, XIOM & Yinhe Blades
+  'bld-p10-tib-06-alexis-lebrun': 'tt-tib-444',
+  'bld-p11-tib-10-drinkhall-powerspin-carbon': 'tt-tib-445',
+  'bld-p11-tib-12-alexis-lebrun-carbon': 'tt-tib-277',
+  'bld-p10-dhs-02-cw-c': 'tt-dhs-446',
+  'bld-p10-dhs-03-w1030': 'tt-dhs-447',
+  'bld-p11-xio-03-allround-all': 'tt-xio-458',
+  'bld-p10-yin-01-t1s': 'tt-yin-478',
+  'bld-p10-yin-02-t2s': 'tt-yin-479',
+  'bld-p10-yin-03-40plus': 'tt-yin-477',
+  'bld-p10-yin-04-balsa-t9': 'tt-yin-480',
+  'bld-p10-yin-05-balsa-t11s': 'tt-yin-481',
+  'bld-p10-yin-07-mex01': 'tt-yin-482',
+  'bld-p10-yin-08-excellent-volcaic-5': 'tt-yin-483',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));

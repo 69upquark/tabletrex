@@ -130,7 +130,11 @@ export function getRubberColorOptions(product) {
     return ['Black', 'Red'];
   }
 
-  // Butterfly, Nittaku, Yasaka, Stiga, DHS, 729, Double Fish & Dr. Neubauer rubbers ship in Black & Red
+  // Yinhe & Dawei (per stock sheet colors)
+  if (brand === 'yinhe' && name.includes('moxa')) return ['Black', 'Red', 'Green', 'Blue'];
+  if (brand === 'dawei') return ['Black', 'Red', 'Green'];
+
+  // Other brands ship in Black & Red
   return ['Black', 'Red'];
 }
 

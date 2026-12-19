@@ -273,6 +273,25 @@ const BRAND_SUBGROUPS = {
   Materialspezialist: [
     { label: 'Kamikaze & Spinfire', keywords: ['kamikaze', 'spinfire'] },
   ],
+  XIOM: [
+    { label: 'Omega VII & VIII', keywords: ['omega'] },
+    { label: 'Vega Series', keywords: ['vega'] },
+    { label: 'Allround S Blade', keywords: ['allround'] },
+  ],
+  Yinhe: [
+    { label: 'Big Dipper & Moon Pro', keywords: ['big dipper', 'moon', 'apollo'] },
+    { label: 'Pips & Training', keywords: ['pluto', 'uranus', 'moxa', 'qing', '9000'] },
+    { label: 'Balsa & Carbon Blades', keywords: ['t-1s', 't-2s', 'balsa', '40+', 'max-01', 'volcanic'] },
+  ],
+  TSP: [
+    { label: 'Curl & Spectol', keywords: ['curl', 'spectol', 'regalis'] },
+  ],
+  Saviga: [
+    { label: '388D & Saviga V', keywords: ['388d', 'saviga v'] },
+  ],
+  Dawei: [
+    { label: '388 Series Pips', keywords: ['388'] },
+  ],
 };
 
 function BrandPillButton({
@@ -378,6 +397,11 @@ const BRAND_ALIASES = {
   materialspezialist: 'Materialspezialist',
   'der materialspezialist': 'Materialspezialist',
   'der-materialspezialist': 'Materialspezialist',
+  xiom: 'XIOM',
+  yinhe: 'Yinhe',
+  tsp: 'TSP',
+  saviga: 'Saviga',
+  dawei: 'Dawei',
 };
 
 const STYLE_ALIASES = {
@@ -948,7 +972,7 @@ export default function ProductsPage() {
 
           {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
-            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'DHS', 'Joola', 'Dr. Neubauer', 'Materialspezialist', '729', 'Double Fish', 'Looop'].map((b) => {
+            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', '729', 'Double Fish', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
               const isOpen = openBrandDropdown === b;
               const hasActiveBrand = activeBrand !== null;
@@ -981,7 +1005,7 @@ export default function ProductsPage() {
 
                   {isOpen && (
                     <div
-                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'DHS', 'Joola', 'Dr. Neubauer', 'Materialspezialist', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
+                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="nl-bdd-cats">
