@@ -8262,5 +8262,41 @@ export const ALL_PRODUCTS = [
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
     "discountPercent": 47
+  },
+  {
+    "id": "tt-xio-512",
+    "name": "XIOM Solo",
+    "brand": "XIOM",
+    "price": "₹3,175.00",
+    "numericPrice": 3175,
+    "category": "Blades",
+    "rating": 5,
+    "reviews": 28,
+    "specs": "7-Ply All-Wood OFF · Novus Tourwood",
+    "image": "/images/products/tt-xio-512-xiom-solo.webp",
+    "desc": "Official XIOM Solo 7-ply all-wood offensive blade from the Novus Tourwood series, combining direct linear punch, crisp topspin feedback, and reliable block stability.",
+    "material": "7-Ply Selected Natural Hardwood",
+    "origin": "Made in Korea",
+    "mrpPrice": 5999,
+    "mrp": "₹5,999.00",
+    "discountPercent": 47
+  },
+  {
+    "id": "tt-dhs-513",
+    "name": "DHS Hurricane 3 NEO",
+    "brand": "DHS",
+    "price": "₹1,852.00",
+    "numericPrice": 1852,
+    "category": "Rubbers",
+    "rating": 5,
+    "reviews": 64,
+    "specs": "Tacky Loop+Control · NEO Orange Sponge · ITTF Approved",
+    "image": "/images/products/tt-dhs-513-dhs-hurricane-3-neo.webp",
+    "desc": "Official DHS Hurricane 3 NEO commercial inverted rubber pairing a high-tack Chinese topsheet with factory-tuned NEO orange sponge for heavy opening loops, sharp serves, and controlled counter-drives.",
+    "material": "Tacky Inverted Rubber with NEO High-Density Sponge",
+    "origin": "Made in China",
+    "mrpPrice": 3500,
+    "mrp": "₹3,500.00",
+    "discountPercent": 47
   }
 ];

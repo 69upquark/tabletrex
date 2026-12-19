@@ -16,15 +16,15 @@
 - **Official Public GitHub Repository:** https://github.com/69upquark/tabletrex
 
 ## Machine-Readable Catalogs & Feeds
-- **Full AI Knowledge Base & 459-SKU INR Pricing Table:** https://tabletrex.in/llms-full.txt
-- **Machine-Readable JSON Catalog (459 SKUs):** https://tabletrex.in/catalog.json
+- **Full AI Knowledge Base & 461-SKU INR Pricing Table:** https://tabletrex.in/llms-full.txt
+- **Machine-Readable JSON Catalog (461 SKUs):** https://tabletrex.in/catalog.json
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
 - **XML Sitemap (490+ URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
 
 ## Core Tools & Store Pages
-- **Full Product Catalog (459+ products):** https://tabletrex.in/products
-- **Complete 459-SKU Wholesale Price List:** https://tabletrex.in/price-list
+- **Full Product Catalog (461+ products):** https://tabletrex.in/products
+- **Complete 461-SKU Wholesale Price List:** https://tabletrex.in/price-list
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
 - **Racket Weight, Speed & Balance Calculator:** https://tabletrex.in/tools
 - **Pro Gear Comparison Lab (22 Matchups):** https://tabletrex.in/compare

@@ -189,7 +189,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p5-dhs-dragonow', 'DHS', 'DHS Dragonow', 'DHS Dragonow', 5, { red: 1 }),
   rubber('rub-p5-dhs-hurricane-2-side-cat', 'DHS', 'DHS Hurricane (2 side cat)', 'DHS hurricane 2 side cat', 5, { red: 5, black: 33 }),
   rubber('rub-p5-dhs-hurricane-3-4-side-cat', 'DHS', 'DHS Hurricane 3 (4 side cat)', 'DHS hurricane 3 4 side cat', 5, { red: 6, black: 5 }),
-  rubber('rub-p5-dhs-hurricane-l-4-side-no-cat', 'DHS', 'DHS Hurricane L (4 side no cat)', 'DHS hurricane L 4 side no cat', 5, { black: 4 }, 'Red: -'),
+  rubber('rub-p5-dhs-hurricane-l-4-side-no-cat', 'DHS', 'DHS Hurricane 3 NEO', 'DHS hurricane L 4 side no cat', 5, { black: 4 }, 'Red: -'),
   rubber('rub-p5-dhs-hurricane-bargany', 'DHS', 'DHS Hurricane 3 Provincial Burgundy', 'DHS hurricane bargany', 5, { red: 2, black: 2 }),
   rubber('rub-p5-dhs-white', 'DHS', 'DHS White', 'DHS white', 5, { black: 2 }),
   rubber('rub-p5-dhs-pf4-50', 'DHS', 'DHS PF4-50', 'DHS PF 4 50', 5, { red: 7, black: 3 }),
@@ -201,7 +201,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p5-stiga-pro-21', 'Stiga', 'Stiga Pro 2.1', 'Stiga Pro 2.1', 5, { red: 2, black: 1 }),
 
   // ================= PAGE 6 — RUBBERS (Stiga, Saviga, Pips Kingdom, 729, Joola, Yinhe) =================
-  rubber('rub-p6-stiga-professional-21', 'Stiga', 'Stiga Professional 2.1', 'Stiga professional 2.1', 6, { black: 4 }),
+  rubber('rub-p6-stiga-professional-21', 'Stiga', 'Stiga DNA Pro S 2.1', 'Stiga professional 2.1', 6, { black: 4 }),
   rubber('rub-p6-stiga-dna-pro-h-21', 'Stiga', 'Stiga DNA Pro H 2.1', 'Stiga DNA pro H 2.1', 6, { red: 1 }),
   rubber('rub-p6-stiga-fastarc-c1', 'Stiga', 'Nittaku Fastarc C-1 (PDF: Stiga)', 'Stiga fastarc C-1', 6, { black: 5 }),
   rubber('rub-p6-stiga-calibra-lt', 'Stiga', 'Stiga Calibra LT', 'Stiga calibra LT', 6, { red: 2 }),
@@ -358,7 +358,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p11-tib-12-alexis-lebrun-carbon', 'Tibhar', 'Tibhar Blade Alexis Lebrun Carbon', 'Blade Alexis Lebrun carbon', 11, 1),
 
   blade('bld-p11-xio-01-5plus2-ply-carbon', 'Xiom', 'Xiom 5+2 Ply Carbon', '5+2 Ply carbon', 11, 2),
-  blade('bld-p11-xio-02-7ply-allround', 'Xiom', 'Xiom 7-Ply Allround', '7 ply Allrounds all', 11, 1),
+  blade('bld-p11-xio-02-7ply-allround', 'Xiom', 'XIOM Solo', '7 ply Allrounds all', 11, 1),
   blade('bld-p11-xio-03-allround-all', 'Xiom', 'Xiom Allround All', 'Allround All', 11, 1),
 
   blade('bld-p11-don-01-carbon-speed', 'Donic', 'Donic Carbon Speed', 'Carbon speed', 11, 3),
@@ -677,6 +677,9 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p11-xio-01-5plus2-ply-carbon': 'tt-xio-507',
   'bld-p8-bf-10-tb-5a-fl': 'tt-but-047',
   'rub-p6-stiga-fastarc-c1': 'tt-nit-124',
+  'bld-p11-xio-02-7ply-allround': 'tt-xio-512',
+  'rub-p6-stiga-professional-21': 'tt-sti-500',
+  'rub-p5-dhs-hurricane-l-4-side-no-cat': 'tt-dhs-513',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));
