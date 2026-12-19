@@ -332,7 +332,7 @@ export const INITIAL_PDF_INVENTORY = [
 
   blade('bld-p10-yin-01-t1s', 'Yinhe', 'Yinhe T-1S', 'T-1S', 10, 1),
   blade('bld-p10-yin-02-t2s', 'Yinhe', 'Yinhe T-2S', 'T-2S', 10, 1),
-  blade('bld-p10-yin-03-40plus', 'Yinhe', 'Yinhe 40+', '40+', 10, 5),
+  blade('bld-p10-yin-03-40plus', 'Yinhe', 'Yinhe Y40+ 3-Star Balls (6 Pcs)', '40+', 10, 5, 'Plastic Balls (listed on PDF p10)'),
   blade('bld-p10-yin-04-balsa-t9', 'Yinhe', 'Yinhe Balsa T-9', 'Balsa T-9', 10, 2),
   blade('bld-p10-yin-05-balsa-t11s', 'Yinhe', 'Yinhe Balsa T-11S', 'Balsa T-11S', 10, 0, 'Empty in sheet'),
   blade('bld-p10-yin-06-houter-fiber-plc', 'Yinhe', 'Yinhe Outer Fiber PLC', 'Houter fiber PLC', 10, 1),
