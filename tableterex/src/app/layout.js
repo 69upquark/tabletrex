@@ -143,6 +143,10 @@ export default function RootLayout({ children }) {
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Bebas+Neue&family=Anton&family=Syne:wght@800&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+        <link rel="alternate" type="application/rss+xml" title="TableTrex India Guides & Pro Deals" href="/rss.xml" />
+        <link rel="alternate" type="text/plain" title="TableTrex India LLMs.txt" href="/llms.txt" />
+        <link rel="alternate" type="text/plain" title="TableTrex India Full AI Catalog" href="/llms-full.txt" />
+        <link rel="search" type="application/opensearchdescription+xml" title="TableTrex India" href="/opensearch.xml" />
         <script
           id="extension-cleaner-head"
           dangerouslySetInnerHTML={{ __html: extensionCleanScript }}

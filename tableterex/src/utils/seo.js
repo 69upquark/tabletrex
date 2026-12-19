@@ -160,6 +160,9 @@ export function getSiteJsonLd() {
           '@type': 'Country',
           name: 'India',
         },
+        sameAs: [
+          'https://github.com/69upquark/tabletrex',
+        ],
         hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
         contactPoint: {
           '@type': 'ContactPoint',

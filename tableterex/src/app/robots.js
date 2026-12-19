@@ -6,13 +6,20 @@ export default function robots() {
   const allowedCrawlers = [
     '*',
     'Googlebot',
+    'Google-Extended',
     'Bingbot',
     'OAI-SearchBot',
     'ChatGPT-User',
     'GPTBot',
     'PerplexityBot',
+    'Perplexity-User',
     'ClaudeBot',
+    'Claude-Web',
     'Applebot',
+    'DuckAssistBot',
+    'Meta-ExternalAgent',
+    'Amazonbot',
+    'BraveBot',
   ];
 
   return {

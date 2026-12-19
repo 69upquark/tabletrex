@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>TableTrex</ShortName>
+  <Description>Search authentic Butterfly, Nittaku, Donic, Tibhar &amp; LOOOP table tennis blades, rubbers &amp; rackets in India.</Description>
+  <Tags>table tennis india blades rubbers rackets butterfly nittaku donic tibhar</Tags>
+  <Contact>hello@tabletrex.in</Contact>
+  <Image width="48" height="48" type="image/png">https://tabletrex.in/icon-48.png</Image>
+  <Url type="text/html" method="get" template="https://tabletrex.in/products?q={searchTerms}" />
+  <Developer>TableTrex India</Developer>
+  <Language>en-IN</Language>
+</OpenSearchDescription>
