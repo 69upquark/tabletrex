@@ -887,14 +887,13 @@ export default function PriceListClient() {
         {/* Hero & Action Toolbar */}
         <section className="pl-hero pl-no-print" aria-labelledby="pl-heading">
           <span className="pl-eyebrow">
-            2026 Verified Catalog · 291 Official SKUs · GST Invoice Ready
+            2026 Verified Catalog · 461 Official SKUs · 21 Brands · GST Invoice Ready
           </span>
           <h1 id="pl-heading" className="pl-h1">
             Table Tennis Blades &amp; Rubbers Price List India (47% OFF MRP)
           </h1>
           <p className="pl-hero-copy">
-            Transparent dealer &amp; player wholesale sheet across Butterfly, Nittaku, Donic,
-            Tibhar, and Looop. Every SKU includes GST tax invoicing, complimentary VOC-free
+            Transparent dealer &amp; player wholesale sheet across 21 global brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola &amp; more. Every SKU includes GST tax invoicing, complimentary VOC-free
             rubber gluing on blade+rubber combos, and Insured Pan-India Express Shipping
             from Pune, Maharashtra.
           </p>

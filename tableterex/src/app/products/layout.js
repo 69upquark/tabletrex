@@ -11,10 +11,10 @@ import {
 
 const title = 'All Table Tennis Blades, Rubbers, Rackets & Balls';
 const description =
-  `Browse ${ALL_PRODUCTS.length}+ authentic table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India across 15 brands: Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop.`;
+  `Browse ${ALL_PRODUCTS.length}+ authentic table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India across 21 brands: Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop.`;
 const ogTitle = 'Shop Authentic Table Tennis Gear Online India | TableTrex';
 const ogDescription =
-  `Compare ${ALL_PRODUCTS.length}+ blades, rubbers, match bats & 3-star balls across 15 pro brands in India at ~47% OFF MRP with GST invoice.`;
+  `Compare ${ALL_PRODUCTS.length}+ blades, rubbers, match bats & 3-star balls across 21 pro brands in India at ~47% OFF MRP with GST invoice.`;
 
 export const metadata = {
   title,

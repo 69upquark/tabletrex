@@ -78,7 +78,7 @@ export async function GET() {
   <channel>
     <title>TableTrex India Official Table Tennis Equipment Catalog</title>
     <link>${SITE_URL}</link>
-    <description>Official TableTrex India store for 389+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish &amp; Looop table tennis blades, rubbers, ready bats, and 3-star balls.</description>
+    <description>Official TableTrex India store for 461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish &amp; Looop table tennis blades, rubbers, ready bats, and 3-star balls.</description>
 ${itemsXml}
   </channel>
 </rss>

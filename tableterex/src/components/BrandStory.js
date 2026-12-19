@@ -43,7 +43,7 @@ export default function BrandStory() {
             TABLETREX WAS BORN FROM A SIMPLE BELIEF —<br />
             EVERY PLAYER DESERVES WORLD-CLASS EQUIPMENT.<br /><br />
             WE STOCK ONLY THE FINEST BLADES, RUBBERS &amp; ACCESSORIES<br />
-            FROM BUTTERFLY, NITTAKU, DONIC, TIBHAR &amp; LOOOP.<br /><br />
+            FROM 21 GLOBAL BRANDS — BUTTERFLY, NITTAKU, DONIC, TIBHAR, YASAKA, VICTAS, XIOM, DHS &amp; MORE.<br /><br />
             SAME-DAY DISPATCH ON IN-STOCK GEAR; 24H FOR CUSTOM-GLUED BATS ACROSS INDIA.
           </p>
         </div>
@@ -58,7 +58,7 @@ export default function BrandStory() {
             />
           </div>
           <div className="brand-story-badge">
-            <span className="brand-story-badge-num">291+</span>
+            <span className="brand-story-badge-num">461+</span>
             <span className="brand-story-badge-text">PRO SKUS<br />IN STOCK</span>
           </div>
         </div>

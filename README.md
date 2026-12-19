@@ -1,11 +1,11 @@
 # TableTrex India (`tabletrex.in`)
 
-**TableTrex India** is a specialist **table tennis equipment store & custom assembly workshop** headquartered in **Pune, Maharashtra, India** — supplying 100% authentic **ITTF-approved Butterfly, Nittaku, Donic, Tibhar, and LOOOP** table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and care accessories at wholesale-direct INR pricing (~47% below Indian retail MRP).
+**TableTrex India** is a specialist **table tennis equipment store & custom assembly workshop** headquartered in **Pune, Maharashtra, India** — supplying 100% authentic **ITTF-approved gear across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & LOOOP)** table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and care accessories at wholesale-direct INR pricing (~47% below Indian retail MRP).
 
 > **Note:** TableTrex (`tabletrex.in`) is strictly a **sporting goods / table tennis e-commerce business** and is unrelated to any pharmaceutical products or medications.
 
 - **Official Store:** https://tabletrex.in
-- **Complete 291-SKU INR Price List:** https://tabletrex.in/price-list
+- **Complete 461-SKU INR Price List:** https://tabletrex.in/price-list
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
 - **Pro Gear Comparison Lab (22 Matchups):** https://tabletrex.in/compare
 - **Technical Buying Guides (19 Guides):** https://tabletrex.in/blog
@@ -24,8 +24,8 @@
 
 ## Machine-Readable Catalogs & AI Discovery
 - **LLM Summary (`llms.txt`):** https://tabletrex.in/llms.txt
-- **Full AI Knowledge Base & 291-SKU Table (`llms-full.txt`):** https://tabletrex.in/llms-full.txt
-- **JSON Catalog (291 SKUs):** https://tabletrex.in/catalog.json
+- **Full AI Knowledge Base & 461-SKU Table (`llms-full.txt`):** https://tabletrex.in/llms-full.txt
+- **JSON Catalog (461 SKUs):** https://tabletrex.in/catalog.json
 - **Google Merchant Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Deals Feed:** https://tabletrex.in/rss.xml
 - **XML Sitemap:** https://tabletrex.in/sitemap.xml

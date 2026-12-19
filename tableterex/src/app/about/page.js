@@ -151,8 +151,8 @@ export default function AboutPage() {
 
             <div className="about-hero-badges">
               <div className="about-hero-stat">
-                <span className="about-hero-stat-num">291+</span>
-                <span className="about-hero-stat-label">Pro SKUs Across 5 Global Brands</span>
+                <span className="about-hero-stat-num">461+</span>
+                <span className="about-hero-stat-label">Pro SKUs Across 21 Global Brands</span>
               </div>
               <div className="about-hero-stat">
                 <span className="about-hero-stat-num">₹0</span>
@@ -182,8 +182,8 @@ export default function AboutPage() {
                 weeks of import delay when ordering tournament blades and rubbers.
               </p>
               <p className="about-story-para">
-                From our workshop in Pune, Maharashtra, TableTrex brings together 291+ pro SKUs across 5
-                authorized global brands—Butterfly, Nittaku, Donic, Tibhar, and Looop. Every order includes
+                From our workshop in Pune, Maharashtra, TableTrex brings together 461+ pro SKUs across 21
+                global brands—Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. Every order includes
                 pre-dispatch hologram photo verification, free VOC-free gluing &amp; edge taping, GST tax
                 invoices, and insured pan-India express delivery.
               </p>
@@ -381,7 +381,7 @@ export default function AboutPage() {
               READY TO UPGRADE YOUR <span>GAME?</span>
             </h2>
             <p className="about-cta-sub">
-              Browse our 291+ pro SKUs across Butterfly, Nittaku, Donic, Tibhar, and Looop, or message our Pune
+              Browse our 461+ pro SKUs across 21 global brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM & DHS, or message our Pune
               workshop directly for setup advice.
             </p>
             <div className="about-cta-btns">

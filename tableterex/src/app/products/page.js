@@ -1384,7 +1384,7 @@ export default function ProductsPage() {
               </div>
             )}
 
-            {/* Complete 291+ SKU Crawlable Catalog Directory for Search Bots & Quick Jump */}
+            {/* Complete 461+ SKU Crawlable Catalog Directory for Search Bots & Quick Jump */}
             <details
               style={{
                 marginTop: '44px',

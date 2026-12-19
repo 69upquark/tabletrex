@@ -16,7 +16,7 @@ export const metadata = {
     template: '%s | TableTrex India',
   },
   description:
-    'Shop 389+ authentic table tennis blades, rubbers, rackets & 3-star balls in India across 15 brands: Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer & more — ~47% OFF MRP with GST invoice & free VOC-free assembly.',
+    'Shop 461+ authentic table tennis blades, rubbers, rackets & 3-star balls in India across 21 brands: Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer & more — ~47% OFF MRP with GST invoice & free VOC-free assembly.',
   keywords: [
     'table tennis equipment india',
     'buy table tennis racket india',
@@ -65,7 +65,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'TableTrex India — Pro Table Tennis Blades, Rubbers & Custom Rackets',
     description:
-      '389+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola & Dr. Neubauer table tennis products at ~47% OFF MRP in India. Free VOC-free assembly & GST invoice.',
+      '461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola & Dr. Neubauer table tennis products at ~47% OFF MRP in India. Free VOC-free assembly & GST invoice.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -79,7 +79,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'TableTrex India — Pro Table Tennis Equipment Store',
     description:
-      '389+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola & Dr. Neubauer blades, rubbers & rackets in India with free VOC-free assembly.',
+      '461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola & Dr. Neubauer blades, rubbers & rackets in India with free VOC-free assembly.',
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

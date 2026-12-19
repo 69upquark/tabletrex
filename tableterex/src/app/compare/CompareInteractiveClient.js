@@ -767,11 +767,11 @@ export default function CompareInteractiveClient() {
 
         <header className="cmp-hero">
           <span className="cmp-eyebrow">
-            [ TABLETREX EQUIPMENT LAB · {ALL_PRODUCTS.length} VERIFIED SKUS · 18 PRO GUIDES ]
+            [ TABLETREX EQUIPMENT LAB · {ALL_PRODUCTS.length} VERIFIED SKUS · 22 PRO GUIDES ]
           </span>
           <h1 className="cmp-h1">Compare Any Two Blades, Rubbers or Ready Bats</h1>
           <p className="cmp-lead">
-            Put any two products from our 291-SKU Butterfly, Nittaku, Donic, and Tibhar catalog
+            Put any two products from our 461-SKU catalog across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more)
             side-by-side. Compare live Indian TableTrex sale prices, 47% OFF MRP savings, speed,
             spin, control, and origin—then add directly to bag or pair them in our Custom Bat Builder
             with free VOC-free workshop gluing and insured pan-India shipping.

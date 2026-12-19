@@ -144,9 +144,9 @@ export function getSiteJsonLd() {
         logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
-          'Official TableTrex India store for 15 authentic table tennis brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop — blades, rubbers, rackets, 3-star balls, and free VOC-free assembly.',
+          'Official TableTrex India store for 21 authentic table tennis brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop — blades, rubbers, rackets, 3-star balls, and free VOC-free assembly.',
         disambiguatingDescription:
-          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — sporting goods ecommerce, unrelated to pharmaceuticals.',
+          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — sporting goods ecommerce, unrelated to pharmaceuticals.',
         knowsAbout: [
           'Table Tennis',
           'Table Tennis Rackets',
@@ -173,6 +173,12 @@ export function getSiteJsonLd() {
           'Materialspezialist Kamikaze',
           '729 Mystery III',
           'Double Fish 1615',
+          'XIOM Vega & Omega',
+          'Yinhe Big Dipper',
+          'TSP Curl P-3 & Spectol',
+          'Saviga 388D',
+          'Dawei 388C-1',
+          'Pips Kingdom',
         ],
         telephone: STORE_PHONE,
         email: STORE_EMAIL,
@@ -234,7 +240,7 @@ export function getSiteJsonLd() {
         name: SITE_NAME,
         alternateName: [SITE_ALT_NAME, 'TableTrex Store'],
         description:
-          'Official TableTrex India (tabletrex.in) sporting goods store for 389+ genuine Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop table tennis products.',
+          'Official TableTrex India (tabletrex.in) sporting goods store for 461+ genuine Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop table tennis products.',
         publisher: {
           '@id': `${SITE_URL}/#organization`,
         },
@@ -265,7 +271,7 @@ export function getHomePageJsonLd() {
         url: SITE_URL,
         name: 'TableTrex India — Buy Table Tennis Blades, Rubbers & Rackets Online',
         description:
-          'Official TableTrex India store in Pune, Maharashtra for genuine Butterfly, Nittaku, Donic, and Tibhar table tennis blades, rubbers, match rackets, and 3-star balls.',
+          'Official TableTrex India store in Pune, Maharashtra for 461+ genuine table tennis blades, rubbers, match rackets, and 3-star balls across 21 global brands.',
         inLanguage: 'en-IN',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
@@ -280,7 +286,7 @@ export function getHomePageJsonLd() {
             name: 'Is TableTrex India (tabletrex.in) a genuine table tennis store?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 389+ authentic blades, rubbers, rackets, and 3-star balls across 15 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish, and Looop) with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
+              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 461+ authentic blades, rubbers, rackets, and 3-star balls across 21 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop) with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
             },
           },
           {

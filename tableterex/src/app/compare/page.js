@@ -15,7 +15,7 @@ import CompareInteractiveClient from './CompareInteractiveClient';
 export const metadata = {
   title: 'Compare Table Tennis Blades, Rubbers & Rackets Side-by-Side India',
   description:
-    'Compare any two Butterfly, Nittaku, Donic, or Tibhar table tennis blades, rubbers, or ready bats side-by-side at TableTrex India. Check live prices, 47% OFF MRP savings, speed, spin, control & expert verdicts.',
+    'Compare any two table tennis blades, rubbers, or ready bats across 21 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more) side-by-side at TableTrex India. Check live prices, 47% OFF MRP savings, speed, spin, control & expert verdicts.',
   keywords: [
     'compare table tennis rubbers india',
     'tenergy 05 vs dignics 09c',
@@ -34,7 +34,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Interactive 291-SKU comparison tool plus 18 expert head-to-head guides covering Butterfly Tenergy 05, Dignics 09C, Viscaria, Fastarc G1, Korbel & more.',
+      'Interactive 461-SKU comparison tool plus 22 expert head-to-head guides covering Butterfly Tenergy 05, Dignics 09C, Viscaria, Fastarc G1, Korbel & more.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -48,7 +48,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Compare Butterfly, Nittaku, Donic & Tibhar blades, rubbers, and ready bats with live INR pricing & insured pan-India shipping.',
+      'Compare 461+ blades, rubbers, and ready bats across 21 pro brands with live INR pricing & insured pan-India shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };

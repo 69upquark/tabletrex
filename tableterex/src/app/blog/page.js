@@ -283,7 +283,7 @@ export default function BlogPage() {
                     border: '1.5px solid rgba(17, 17, 16, 0.22)',
                   }}
                 >
-                  All 291+ Products
+                  All 461+ Products
                 </Link>
                 <Link
                   href="/collections/table-tennis-rackets-under-2000-india"

@@ -738,7 +738,7 @@ export default async function ComparisonDetailPage({ params }) {
                 {comparison.savingsLabel} · {comparison.priceNote}
               </div>
               <Link href="/compare" className="cmpd-summary-link">
-                Compare Any 291 SKUs →
+                Compare Any 461 SKUs →
               </Link>
             </div>
           </header>

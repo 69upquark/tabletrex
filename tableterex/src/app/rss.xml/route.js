@@ -24,7 +24,7 @@ export async function GET() {
       category: 'PRO DEALS',
       author: `${STORE_EMAIL} (TableTrex India)`,
       description:
-        'Shop wholesale-direct discounts across 389+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, DHS, Joola, Dr. Neubauer, Materialspezialist, 729, Double Fish & Looop blades, rubbers, ready bats, and 3-star balls with insured Pan-India express shipping.',
+        'Shop wholesale-direct discounts across 461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop blades, rubbers, ready bats, and 3-star balls with insured Pan-India express shipping.',
     },
     {
       title: 'TableTrex Gear Comparison Lab — Side-by-Side Rubber & Blade Benchmarks',
@@ -34,7 +34,7 @@ export async function GET() {
       category: 'COMPARISON LAB',
       author: `${STORE_EMAIL} (TableTrex Lab)`,
       description:
-        'Compare Butterfly Tenergy 05 vs Dignics 09C, Viscaria vs Timo Boll ALC, Fastarc G-1 vs Evolution MX-P, and 18+ tournament matchups with live Indian pricing.',
+        'Compare Butterfly Tenergy 05 vs Dignics 09C, Viscaria vs Timo Boll ALC, Fastarc G-1 vs Evolution MX-P, and 22 tournament matchups with live Indian pricing.',
     },
   ];
 

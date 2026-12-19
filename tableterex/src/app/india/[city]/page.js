@@ -635,7 +635,7 @@ export default async function IndiaCityHubPage({ params }) {
                 Top Curated Gear for {city.name} Players (Starter to Pro)
               </h2>
               <Link href="/products" className="city-sublink">
-                Browse All 291+ Products →
+                Browse All 461+ Products →
               </Link>
             </div>
 

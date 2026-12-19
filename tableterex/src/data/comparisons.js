@@ -1281,7 +1281,7 @@ export function getAllResolvedComparisons() {
 /**
  * Deterministic performance profile estimator for ANY product in ALL_PRODUCTS
  * so the interactive /compare picker displays meaningful Speed / Spin / Control bars
- * for all 291 SKUs (while curated matchups use their exact specsLeft / specsRight).
+ * for all 461 SKUs (while curated matchups use their exact specsLeft / specsRight).
  */
 export function estimateProductMetrics(product) {
   if (!product) {

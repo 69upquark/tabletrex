@@ -246,7 +246,7 @@ export default function AuthenticityPage() {
                 border: '1px solid rgba(255,255,255,0.18)',
               }}
             >
-              Browse 291+ Verified SKUs →
+              Browse 461+ Verified SKUs →
             </Link>
             <Link
               href="/price-list"
@@ -579,7 +579,7 @@ export default function AuthenticityPage() {
                 textDecoration: 'none',
               }}
             >
-              Browse 291+ Verified SKUs →
+              Browse 461+ Verified SKUs →
             </Link>
             <Link
               href="/price-list"
