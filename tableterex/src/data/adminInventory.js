@@ -364,48 +364,120 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p11-don-01-carbon-speed', 'Donic', 'Donic Carbon Speed', 'Carbon speed', 11, 3),
 ];
 
-function normalizeTokens(str) {
-  return String(str || '')
-    .toLowerCase()
-    .replace(/['’`]/g, '')
-    .replace(/[^a-z0-9+]+/g, ' ')
-    .trim()
-    .split(/\s+/)
-    .filter((t) => t && !['fl', 'st', 'blade', 'row', 'sheet', 'ox', 'mm', 'mex', 'max'].includes(t));
-}
+// Explicit verified overrides where allProducts.js has spacing or spelling quirks
+const EXACT_STORE_PRODUCT_IDS = {
+  // Rubbers
+  'rub-p1-tenergy-05': 'tt-but-039',
+  'rub-p1-tenergy-05fx': 'tt-but-119',
+  'rub-p1-tenergy-64': 'tt-but-040',
+  'rub-p1-tenergy-80': 'tt-but-041',
+  'rub-p1-tenergy-19': 'tt-but-042',
+  'rub-p1-feint-long-2': 'tt-but-025',
+  'rub-p1-feint-long-3': 'tt-but-026',
+  'rub-p1-bugler': 'tt-but-037',
+  'rub-p1-impartial-xs': 'tt-but-036',
+  'rub-p1-impartial-xb': 'tt-but-035',
+  'rub-p1-super-anti': 'tt-but-027',
+  'rub-p1-glayzer': 'tt-but-033',
+  'rub-p1-glayzer-09c': 'tt-but-034',
+  'rub-p1-challenger-attack': 'tt-but-031',
+  'rub-p1-flextra': 'tt-but-022',
+  'rub-p1-rozena': 'tt-but-032',
+  'rub-p1-dignics-05': 'tt-but-043',
+  'rub-p1-dignics-09c': 'tt-but-045',
+  'rub-p1-dignics-64': 'tt-but-044',
+  'rub-p1-zyre-03-25': 'tt-but-046',
+  'rub-p1-zyre-03-27': 'tt-but-046',
+  'rub-p1-sriver': 'tt-but-028',
+  'rub-p1-sriver-el': 'tt-but-029',
+  'rub-p1-sriver-fx': 'tt-but-030',
+  'rub-p1-tackiness-chop': 'tt-but-023',
+  'rub-p1-tackiness-chop-2': 'tt-but-024',
+  'rub-p5-bryce-high-speed': 'tt-but-038',
+  'rub-p5-bugler-repeat': 'tt-but-037',
+  'rub-p2-donic-sonex-jp-gold': 'tt-don-180',
+  'rub-p2-donic-bluestar-a1': 'tt-don-154',
+  'rub-p2-donic-baracuda': 'tt-don-170',
+  'rub-p2-donic-bluefire-m1': 'tt-don-162',
+  'rub-p2-donic-bluefire-m2': 'tt-don-163',
+  'rub-p2-donic-bluegrip-j1': 'tt-don-158',
+  'rub-p2-donic-bluegrip-j2': 'tt-don-159',
+  'rub-p2-donic-bluegrip-j3': 'tt-don-160',
+  'rub-p2-donic-bluegrip-c2': 'tt-don-156',
+  'rub-p2-donic-bluestorm-z1': 'tt-don-151',
+  'rub-p2-donic-bluestorm-z2': 'tt-don-152',
+  'rub-p2-coppa-jo-gold-max': 'tt-don-175',
+  'rub-p3-tibhar-mx-d': 'tt-tib-249',
+  'rub-p3-tibhar-mx-p': 'tt-tib-251',
+  'rub-p3-tibhar-mx-s': 'tt-tib-252',
+  'rub-p3-tibhar-k3': 'tt-tib-245',
+  'rub-p3-tibhar-aurus-supreme': 'tt-tib-255',
+  'rub-p3-tibhar-genius-supreme': 'tt-tib-254',
+  'rub-p3-tibhar-quantum-pro': 'tt-tib-253',
+  'rub-p3-tibhar-grass-ox': 'tt-tib-257',
+  'rub-p3-tibhar-grass-05': 'tt-tib-257',
+  'rub-p3-tibhar-grass-06': 'tt-tib-257',
+  'rub-p3-tibhar-grass-09': 'tt-tib-257',
+  'rub-p3-tibhar-grass-12': 'tt-tib-257',
+  'rub-p4-nittaku-fastarc-g1': 'tt-nit-123',
+  'rub-p4-nittaku-moristo-sp': 'tt-nit-125',
+  'rub-p4-nittaku-hammond-z2': 'tt-nit-121',
+  'rub-p4-nittaku-pro-3-turbo': 'tt-nit-122',
+  // Blades
+  'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
+  'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
+  'bld-p8-bf-03-timo-boll-alc': 'tt-but-065',
+  'bld-p8-bf-04-timo-boll-spirit-fl': 'tt-but-060',
+  'bld-p8-bf-05-timo-boll-tj-fl': 'tt-but-054',
+  'bld-p8-bf-08-timo-boll-zlc': 'tt-but-077',
+  'bld-p8-bf-09-timo-boll-j-fl': 'tt-but-048',
+  'bld-p8-bf-11-sardius-fl': 'tt-but-061',
+  'bld-p8-bf-12-innerforce-zlf': 'tt-but-068',
+  'bld-p8-bf-14-innerforce-zlc': 'tt-but-071',
+  'bld-p8-bf-15-primorac-carbon-fl': 'tt-but-057',
+  'bld-p8-bf-16-primorac-fl': 'tt-but-049',
+  'bld-p8-bf-17-diode-pro-fl': 'tt-but-056',
+  'bld-p8-bf-18-diode-v-fl': 'tt-but-052',
+  'bld-p9-bf-20-outerforce-alc-fl': 'tt-but-062',
+  'bld-p9-bf-21-outerforce-alc-st': 'tt-but-062',
+  'bld-p9-bf-22-outerforce-caf': 'tt-but-059',
+  'bld-p9-bf-24-korbel-fl-24': 'tt-but-053',
+  'bld-p9-bf-25-mj-zlc-fl': 'tt-but-072',
+  'bld-p9-bf-26-mizutani-major-fl': 'tt-but-050',
+  'bld-p9-bf-27-fan-zhendong-zlc': 'tt-but-079',
+  'bld-p9-bf-28-fan-zhendong-super-alc': 'tt-but-082',
+  'bld-p9-bf-29-harimoto-innerforce-super-zlc': 'tt-but-087',
+  'bld-p9-bf-30-harimoto-innerforce-zlc': 'tt-but-081',
+  'bld-p9-bf-31-harimoto-innerforce-alc': 'tt-but-070',
+  'bld-p9-bf-32-korbel-fl-32': 'tt-but-053',
+  'bld-p9-bf-33-mizutani-jun-zlc-fl': 'tt-but-072',
+  'bld-p9-bf-34-marcos-freitas-alc': 'tt-but-066',
+  'bld-p9-bf-35-lin-yun-ju-super-zlc': 'tt-but-084',
+  'bld-p9-bf-37-zhang-jike-zlc': 'tt-but-078',
+  'bld-p9-bf-38-dimitrij-ovtcharov-alc': 'tt-but-064',
+  'bld-p9-bf-39-franziska-innerforce-zlc': 'tt-but-074',
+  'bld-p9-bf-40-tiago-apolonia-zlc': 'tt-but-076',
+  'bld-p9-nit-01-acoustic-carbon-g-rev-fl': 'tt-nit-130',
+  'bld-p9-nit-02-acoustic-carbon-fl': 'tt-nit-132',
+  'bld-p9-nit-03-septear-fl': 'tt-nit-136',
+  'bld-p10-tib-01-carbon-shot': 'tt-tib-262',
+  'bld-p10-tib-02-stratus-power-wood': 'tt-tib-265',
+  'bld-p10-tib-03-force-pro-black-3': 'tt-tib-267',
+  'bld-p10-tib-05-sams-stratus-carbon': 'tt-tib-272',
+  'bld-p10-tib-07-alexis-lebrun-all': 'tt-tib-268',
+  'bld-p10-tib-08-felix-lebrun-all': 'tt-tib-266',
+  'bld-p11-tib-09-force-pro-black-9': 'tt-tib-267',
+  'bld-p11-tib-11-samsonov-carbon': 'tt-tib-269',
+};
+
+const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));
 
 function findMatchingStoreProduct(item) {
-  const targetBrand = item.brand.toLowerCase();
-  const wantCategory = item.category === 'Rubber' ? 'Rubbers' : 'Blades';
-  const itemTokens = normalizeTokens(`${item.brand} ${item.name}`);
-
-  let bestMatch = null;
-  let bestScore = 0;
-
-  for (const prod of ALL_PRODUCTS) {
-    if (prod.category !== wantCategory) continue;
-    const prodBrand = (prod.brand || '').toLowerCase();
-    const brandMatches =
-      prodBrand === targetBrand ||
-      (targetBrand === 'materialspezialist' && prodBrand.includes('material')) ||
-      (targetBrand === 'dr neubauer' && prodBrand.includes('neubauer')) ||
-      (targetBrand === '729' && (prodBrand.includes('729') || prodBrand.includes('friendship')));
-    if (!brandMatches) continue;
-
-    const prodTokens = normalizeTokens(prod.name);
-    let overlap = 0;
-    for (const t of itemTokens) {
-      if (prodTokens.includes(t)) overlap += 1;
-    }
-    const union = new Set([...itemTokens, ...prodTokens]).size || 1;
-    const score = overlap / union;
-    if (overlap >= 2 && score > bestScore) {
-      bestScore = score;
-      bestMatch = prod;
-    }
+  const overrideId = EXACT_STORE_PRODUCT_IDS[item.id];
+  if (overrideId) {
+    return STORE_PRODUCT_BY_ID.get(overrideId) || null;
   }
-
-  return bestScore >= 0.45 ? bestMatch : null;
+  return null;
 }
 
 export function getDefaultCategoryImage(category) {

@@ -94,6 +94,7 @@ function hydrateSavedInventory(savedList) {
       storeProductId: item.storeProductId ?? seed?.storeProductId ?? null,
       storeProductName: item.storeProductName ?? seed?.storeProductName ?? null,
       mrpPrice: item.mrpPrice ?? seed?.mrpPrice ?? 0,
+      archived: Boolean(item.archived),
     };
   });
 }
@@ -321,20 +322,30 @@ export default function AdminStockClient() {
   };
 
   const allBrands = useMemo(() => {
-    const set = new Set(inventory.map((i) => i.brand).filter(Boolean));
+    const set = new Set(inventory.filter((i) => !i.archived).map((i) => i.brand).filter(Boolean));
     return ['All', ...Array.from(set).sort((a, b) => a.localeCompare(b))];
   }, [inventory]);
 
   const kpis = useMemo(() => {
+    let activeSkus = 0;
+    let archivedCount = 0;
     let totalRubberSheets = 0;
     let totalBlades = 0;
     let totalCostVal = 0;
     let totalRetailVal = 0;
+    let expectedProfitVal = 0;
+    let bothPricedSkus = 0;
     let missingCostCount = 0;
+    let missingSellCount = 0;
     let lowStockCount = 0;
     let outStockCount = 0;
 
     for (const item of inventory) {
+      if (item.archived) {
+        archivedCount += 1;
+        continue;
+      }
+      activeSkus += 1;
       const total = getItemTotalStock(item);
       if (item.category === 'Rubber') totalRubberSheets += total;
       else totalBlades += total;
@@ -343,8 +354,13 @@ export default function AdminStockClient() {
       const sell = Number(item.sellPrice) || 0;
       totalCostVal += total * cost;
       totalRetailVal += total * sell;
+      if (cost > 0 && sell > 0) {
+        bothPricedSkus += 1;
+        expectedProfitVal += total * (sell - cost);
+      }
 
       if (total > 0 && cost <= 0) missingCostCount += 1;
+      if (total > 0 && sell <= 0) missingSellCount += 1;
       if (total === 0) outStockCount += 1;
       else if (total <= 3) lowStockCount += 1;
     }
@@ -356,13 +372,17 @@ export default function AdminStockClient() {
     const marginPct = totalRevenue > 0 ? Math.round((totalProfit / totalRevenue) * 100) : 0;
 
     return {
-      totalSkus: inventory.length,
+      totalSkus: activeSkus,
+      archivedCount,
       totalUnits: totalRubberSheets + totalBlades,
       totalRubberSheets,
       totalBlades,
       totalCostVal,
       totalRetailVal,
+      expectedProfitVal,
+      bothPricedSkus,
       missingCostCount,
+      missingSellCount,
       lowStockCount,
       outStockCount,
       salesCount: activeSales.length,
@@ -376,6 +396,11 @@ export default function AdminStockClient() {
   const filteredInventory = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = inventory.filter((item) => {
+      if (stockFilter === 'archived') {
+        if (!item.archived) return false;
+      } else if (item.archived) {
+        return false;
+      }
       if (categoryFilter !== 'All' && item.category !== categoryFilter) return false;
       if (brandFilter !== 'All' && item.brand !== brandFilter) return false;
 
@@ -384,6 +409,9 @@ export default function AdminStockClient() {
       if (stockFilter === 'low' && (total <= 0 || total > 3)) return false;
       if (stockFilter === 'out' && total !== 0) return false;
       if (stockFilter === 'nocost' && (total === 0 || (Number(item.costPrice) || 0) > 0)) {
+        return false;
+      }
+      if (stockFilter === 'nosell' && (total === 0 || (Number(item.sellPrice) || 0) > 0)) {
         return false;
       }
 
@@ -441,6 +469,94 @@ export default function AdminStockClient() {
       })
       .sort((a, b) => new Date(b.soldAt).getTime() - new Date(a.soldAt).getTime());
   }, [sales, salesSearch, salesRange, dateFrom, dateTo]);
+
+  // Cost & Profit Analytics Report (uses active inventory + filteredSales)
+  const reportData = useMemo(() => {
+    const stockByBrandMap = new Map();
+    for (const item of inventory) {
+      if (item.archived) continue;
+      const units = getItemTotalStock(item);
+      const cost = Number(item.costPrice) || 0;
+      const sell = Number(item.sellPrice) || 0;
+      const entry = stockByBrandMap.get(item.brand) || {
+        brand: item.brand,
+        skus: 0,
+        units: 0,
+        costVal: 0,
+        sellVal: 0,
+        expectedProfit: 0,
+        missingCost: 0,
+      };
+      entry.skus += 1;
+      entry.units += units;
+      entry.costVal += units * cost;
+      entry.sellVal += units * sell;
+      if (cost > 0 && sell > 0) entry.expectedProfit += units * (sell - cost);
+      if (units > 0 && cost <= 0) entry.missingCost += 1;
+      stockByBrandMap.set(item.brand, entry);
+    }
+    const stockByBrand = Array.from(stockByBrandMap.values()).sort(
+      (a, b) => b.units - a.units || b.sellVal - a.sellVal
+    );
+
+    const accumulate = (map, key, s) => {
+      const row = map.get(key) || { key, orders: 0, units: 0, revenue: 0, cost: 0, profit: 0 };
+      row.orders += 1;
+      row.units += Number(s.qty) || 0;
+      row.revenue += Number(s.totalRevenue) || 0;
+      row.cost += Number(s.totalCost) || 0;
+      row.profit += Number(s.profit) || 0;
+      map.set(key, row);
+    };
+
+    const byBrand = new Map();
+    const byChannel = new Map();
+    const byActor = new Map();
+    const byDay = new Map();
+    const bySku = new Map();
+
+    let totalRev = 0;
+    let totalCost = 0;
+    let totalProf = 0;
+    let totalUnits = 0;
+
+    for (const s of filteredSales) {
+      totalRev += Number(s.totalRevenue) || 0;
+      totalCost += Number(s.totalCost) || 0;
+      totalProf += Number(s.profit) || 0;
+      totalUnits += Number(s.qty) || 0;
+
+      accumulate(byBrand, s.brand || 'Other', s);
+      accumulate(byChannel, s.channel || 'Other', s);
+      accumulate(byActor, s.soldBy || 'Owner', s);
+      const dayKey = new Date(s.soldAt).toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' });
+      accumulate(byDay, dayKey, s);
+      accumulate(bySku, `${s.brand} — ${s.itemName}`, s);
+    }
+
+    const toSortedList = (map, sortField = 'profit') =>
+      Array.from(map.values())
+        .map((r) => ({ ...r, marginPct: r.revenue > 0 ? Math.round((r.profit / r.revenue) * 100) : 0 }))
+        .sort((a, b) => b[sortField] - a[sortField]);
+
+    return {
+      stockByBrand,
+      totalRev,
+      totalCost,
+      totalProf,
+      totalUnits,
+      orders: filteredSales.length,
+      marginPct: totalRev > 0 ? Math.round((totalProf / totalRev) * 100) : 0,
+      salesByBrand: toSortedList(byBrand, 'profit'),
+      salesByChannel: toSortedList(byChannel, 'revenue'),
+      salesByActor: toSortedList(byActor, 'revenue'),
+      salesByDay: Array.from(byDay.values())
+        .map((r) => ({ ...r, marginPct: r.revenue > 0 ? Math.round((r.profit / r.revenue) * 100) : 0 }))
+        .sort((a, b) => b.key.localeCompare(a.key))
+        .slice(0, 14),
+      topSkus: toSortedList(bySku, 'profit').slice(0, 12),
+    };
+  }, [inventory, filteredSales]);
 
   // PIN Auth
   const handleUnlock = async (e) => {
@@ -801,7 +917,118 @@ export default function AdminStockClient() {
     showToast(`Added ${cleanName} to stock.`);
   };
 
+  // Archive / Unarchive or Permanently Delete an SKU
+  const handleToggleArchiveItem = async (item) => {
+    const nextArchived = !item.archived;
+    if (cloudSynced && activePin) {
+      try {
+        const res = await fetch('/api/admin/item', {
+          method: 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'X-Admin-Pin': activePin,
+          },
+          body: JSON.stringify({
+            id: item.id,
+            field: 'archived',
+            value: nextArchived,
+            updatedBy: actor,
+          }),
+        });
+        if (!res.ok) {
+          showToast('Could not update archive status on cloud.');
+          return;
+        }
+      } catch {
+        // Fall through to local update if offline
+      }
+    }
+    setInventory((prev) =>
+      prev.map((i) => (i.id === item.id ? { ...i, archived: nextArchived } : i))
+    );
+    showToast(nextArchived ? `Archived ${item.name}` : `Restored ${item.name} to active stock`);
+  };
+
+  const handleDeleteItem = async (item) => {
+    if (
+      !window.confirm(
+        `Permanently delete "${item.name}" from stock? (Past sales records stay safe.)`
+      )
+    ) {
+      return;
+    }
+    if (cloudSynced && activePin) {
+      try {
+        const res = await fetch(`/api/admin/item?id=${encodeURIComponent(item.id)}`, {
+          method: 'DELETE',
+          headers: { 'X-Admin-Pin': activePin },
+        });
+        if (!res.ok) {
+          showToast('Could not delete item on cloud.');
+          return;
+        }
+      } catch {
+        // Fall through to local removal if offline
+      }
+    }
+    setInventory((prev) => prev.filter((i) => i.id !== item.id));
+    showToast(`Deleted ${item.name}`);
+  };
+
   // CSV & Backup Exports
+  const handleExportProfitReportCsv = () => {
+    const header = ['Section', 'Label', 'Orders/SKUs', 'Units', 'Revenue / Sell ₹', 'Cost ₹', 'Profit ₹', 'Margin %'];
+    const rows = [
+      ...reportData.stockByBrand.map((b) => [
+        'Stock Valuation',
+        b.brand,
+        b.skus,
+        b.units,
+        b.sellVal,
+        b.costVal,
+        b.expectedProfit,
+        b.sellVal > 0 ? Math.round((b.expectedProfit / b.sellVal) * 100) : 0,
+      ]),
+      ...reportData.salesByBrand.map((b) => [
+        'Sales by Brand',
+        b.key,
+        b.orders,
+        b.units,
+        b.revenue,
+        b.cost,
+        b.profit,
+        b.marginPct,
+      ]),
+      ...reportData.salesByChannel.map((c) => [
+        'Sales by Channel',
+        c.key,
+        c.orders,
+        c.units,
+        c.revenue,
+        c.cost,
+        c.profit,
+        c.marginPct,
+      ]),
+      ...reportData.salesByDay.map((d) => [
+        'Daily Sales',
+        d.key,
+        d.orders,
+        d.units,
+        d.revenue,
+        d.cost,
+        d.profit,
+        d.marginPct,
+      ]),
+    ];
+    const csv = [header, ...rows].map((r) => r.map(escapeCsvCell).join(',')).join('\n');
+    downloadTextFile(
+      `tabletrex-profit-report-${new Date().toISOString().slice(0, 10)}.csv`,
+      csv,
+      'text/csv;charset=utf-8'
+    );
+    showToast('Profit report CSV downloaded!');
+  };
+
   const handleExportStockCsv = () => {
     const header = [
       'Category',
@@ -1175,7 +1402,7 @@ export default function AdminStockClient() {
           </div>
         </section>
 
-        {/* Simple 3-Tab Switcher */}
+        {/* Simple 4-Tab Switcher */}
         <div className="tt-tabs-bar">
           <div className="tt-tabs-list">
             <button
@@ -1190,14 +1417,21 @@ export default function AdminStockClient() {
               onClick={() => setActiveTab('sales')}
               className={`tt-tab-btn ${activeTab === 'sales' ? 'active' : ''}`}
             >
-              2. Sold History &amp; Profit ({kpis.salesCount})
+              2. Sold History ({kpis.salesCount})
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('reports')}
+              className={`tt-tab-btn ${activeTab === 'reports' ? 'active' : ''}`}
+            >
+              3. Reports
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('settings')}
               className={`tt-tab-btn ${activeTab === 'settings' ? 'active' : ''}`}
             >
-              3. Export &amp; Settings
+              4. Settings
             </button>
           </div>
         </div>
@@ -1271,9 +1505,11 @@ export default function AdminStockClient() {
                   {[
                     { id: 'All', label: 'All Items' },
                     { id: 'in', label: 'In Stock' },
-                    { id: 'low', label: 'Low Stock (1–3)' },
-                    { id: 'out', label: 'Out of Stock (0)' },
-                    { id: 'nocost', label: 'Need Cost Price ₹' },
+                    { id: 'low', label: 'Low (1–3)' },
+                    { id: 'out', label: 'Out (0)' },
+                    { id: 'nocost', label: `Need Cost ₹ (${kpis.missingCostCount})` },
+                    { id: 'nosell', label: `Need Sell ₹ (${kpis.missingSellCount})` },
+                    { id: 'archived', label: `Archived (${kpis.archivedCount})` },
                   ].map((pill) => (
                     <button
                       key={pill.id}
@@ -1487,15 +1723,35 @@ export default function AdminStockClient() {
 
                         <div className="tt-card-footer">
                           <span style={{ fontSize: '0.72rem', color: '#6B6558' }}>
-                            Stock Worth: <strong>{formatInr(total * (sell || cost))}</strong>
+                            Worth: <strong>{formatInr(total * (sell || cost))}</strong>
                           </span>
-                          <button
-                            type="button"
-                            onClick={() => openSaleModalForItem(item)}
-                            className="tt-btn tt-btn-primary tt-btn-sm"
-                          >
-                            Record Sale →
-                          </button>
+                          <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleArchiveItem(item)}
+                              className="tt-btn tt-btn-sm"
+                              title={item.archived ? 'Restore SKU to active stock' : 'Hide/archive SKU'}
+                            >
+                              {item.archived ? 'Restore' : 'Archive'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteItem(item)}
+                              className="tt-btn tt-btn-danger-soft tt-btn-sm"
+                              title="Permanently delete SKU"
+                            >
+                              Del
+                            </button>
+                            {!item.archived && (
+                              <button
+                                type="button"
+                                onClick={() => openSaleModalForItem(item)}
+                                className="tt-btn tt-btn-primary tt-btn-sm"
+                              >
+                                Sell →
+                              </button>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </article>
@@ -1622,14 +1878,32 @@ export default function AdminStockClient() {
                             <td style={{ fontWeight: 800, color: profit >= 0 ? '#1B8A4B' : '#B42318' }}>
                               {profit !== null ? `${profit >= 0 ? '+' : ''}${formatInr(profit)}` : '—'}
                             </td>
-                            <td style={{ textAlign: 'right' }}>
-                              <button
-                                type="button"
-                                onClick={() => openSaleModalForItem(item)}
-                                className="tt-btn tt-btn-primary tt-btn-sm"
-                              >
-                                Sell
-                              </button>
+                            <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                              <div style={{ display: 'inline-flex', gap: '6px' }}>
+                                {!item.archived && (
+                                  <button
+                                    type="button"
+                                    onClick={() => openSaleModalForItem(item)}
+                                    className="tt-btn tt-btn-primary tt-btn-sm"
+                                  >
+                                    Sell
+                                  </button>
+                                )}
+                                <button
+                                  type="button"
+                                  onClick={() => handleToggleArchiveItem(item)}
+                                  className="tt-btn tt-btn-sm"
+                                >
+                                  {item.archived ? 'Restore' : 'Archive'}
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteItem(item)}
+                                  className="tt-btn tt-btn-danger-soft tt-btn-sm"
+                                >
+                                  Del
+                                </button>
+                              </div>
                             </td>
                           </tr>
                         );
@@ -1671,7 +1945,7 @@ export default function AdminStockClient() {
         {activeTab === 'sales' && (
           <>
             <section className="tt-toolbar">
-              <div className="tt-toolbar-row" style={{ gridTemplateColumns: '2fr 1fr auto auto' }}>
+              <div className="tt-sales-toolbar-row">
                 <input
                   type="text"
                   value={salesSearch}
@@ -1811,7 +2085,273 @@ export default function AdminStockClient() {
           </>
         )}
 
-        {/* ===================== TAB 3: EXPORT & SETTINGS ===================== */}
+        {/* ===================== TAB 3: COST & PROFIT REPORTS ===================== */}
+        {activeTab === 'reports' && (
+          <>
+            <section className="tt-toolbar">
+              <div className="tt-report-toolbar-row">
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111110', alignSelf: 'center' }}>
+                  Profit &amp; Cost Reports ({reportData.orders} orders • {reportData.totalUnits} units)
+                </div>
+                <select
+                  value={salesRange}
+                  onChange={(e) => setSalesRange(e.target.value)}
+                  className="tt-select"
+                >
+                  <option value="all">All Dates</option>
+                  <option value="today">Today</option>
+                  <option value="7d">Last 7 Days</option>
+                  <option value="month">This Month</option>
+                  <option value="custom">Custom Dates</option>
+                </select>
+                <button type="button" onClick={handleExportProfitReportCsv} className="tt-btn tt-btn-primary">
+                  Export Report CSV
+                </button>
+              </div>
+              {salesRange === 'custom' && (
+                <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+                  <label style={{ fontSize: '0.78rem' }}>
+                    From:{' '}
+                    <input
+                      type="date"
+                      value={dateFrom}
+                      onChange={(e) => setDateFrom(e.target.value)}
+                      className="tt-input"
+                      style={{ width: 'auto', marginLeft: '6px' }}
+                    />
+                  </label>
+                  <label style={{ fontSize: '0.78rem' }}>
+                    To:{' '}
+                    <input
+                      type="date"
+                      value={dateTo}
+                      onChange={(e) => setDateTo(e.target.value)}
+                      className="tt-input"
+                      style={{ width: 'auto', marginLeft: '6px' }}
+                    />
+                  </label>
+                </div>
+              )}
+            </section>
+
+            {/* Report Summary Cards */}
+            <section className="tt-kpi-grid">
+              <div className="tt-kpi-card">
+                <div className="tt-kpi-label">Stock Invested (Cost)</div>
+                <div className="tt-kpi-value">{formatInr(kpis.totalCostVal)}</div>
+                <div className="tt-kpi-meta">
+                  <span>{kpis.missingCostCount} active SKUs missing Cost ₹</span>
+                </div>
+              </div>
+              <div className="tt-kpi-card">
+                <div className="tt-kpi-label">Expected Gross Profit</div>
+                <div className="tt-kpi-value green">{formatInr(kpis.expectedProfitVal)}</div>
+                <div className="tt-kpi-meta">
+                  <span>Across {kpis.bothPricedSkus} SKUs with Cost + Sell ₹</span>
+                </div>
+              </div>
+              <div className="tt-kpi-card">
+                <div className="tt-kpi-label">Period Revenue</div>
+                <div className="tt-kpi-value orange">{formatInr(reportData.totalRev)}</div>
+                <div className="tt-kpi-meta">
+                  <span>Cost: {formatInr(reportData.totalCost)}</span>
+                </div>
+              </div>
+              <div className="tt-kpi-card">
+                <div className="tt-kpi-label">Period Net Profit</div>
+                <div className="tt-kpi-value green">{formatInr(reportData.totalProf)}</div>
+                <div className="tt-kpi-meta">
+                  <span>Margin: {reportData.marginPct}%</span>
+                </div>
+              </div>
+            </section>
+
+            {/* Breakdown Grid: By Channel & By Actor */}
+            <section className="tt-report-grid-2">
+              <div className="tt-table-card">
+                <div className="tt-report-card-head">Sales by Channel</div>
+                <div className="tt-table-scroll">
+                  <table className="tt-table tt-table-compact">
+                    <thead>
+                      <tr>
+                        <th>Channel</th>
+                        <th style={{ textAlign: 'right' }}>Orders</th>
+                        <th style={{ textAlign: 'right' }}>Revenue</th>
+                        <th style={{ textAlign: 'right' }}>Profit</th>
+                        <th style={{ textAlign: 'right' }}>Margin</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reportData.salesByChannel.map((row) => (
+                        <tr key={row.key}>
+                          <td style={{ fontWeight: 700 }}>{row.key}</td>
+                          <td style={{ textAlign: 'right' }}>{row.orders}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 700 }}>{formatInr(row.revenue)}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 800, color: row.profit >= 0 ? '#1B8A4B' : '#B42318' }}>
+                            {formatInr(row.profit)}
+                          </td>
+                          <td style={{ textAlign: 'right' }}>{row.marginPct}%</td>
+                        </tr>
+                      ))}
+                      {reportData.salesByChannel.length === 0 && (
+                        <tr>
+                          <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: '#6B6558' }}>
+                            No sales in this date range.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="tt-table-card">
+                <div className="tt-report-card-head">Sales by Person (You vs Dad)</div>
+                <div className="tt-table-scroll">
+                  <table className="tt-table tt-table-compact">
+                    <thead>
+                      <tr>
+                        <th>Who Sold</th>
+                        <th style={{ textAlign: 'right' }}>Orders</th>
+                        <th style={{ textAlign: 'right' }}>Units</th>
+                        <th style={{ textAlign: 'right' }}>Revenue</th>
+                        <th style={{ textAlign: 'right' }}>Profit</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reportData.salesByActor.map((row) => (
+                        <tr key={row.key}>
+                          <td style={{ fontWeight: 700 }}>{row.key}</td>
+                          <td style={{ textAlign: 'right' }}>{row.orders}</td>
+                          <td style={{ textAlign: 'right' }}>{row.units}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 700 }}>{formatInr(row.revenue)}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 800, color: row.profit >= 0 ? '#1B8A4B' : '#B42318' }}>
+                            {formatInr(row.profit)}
+                          </td>
+                        </tr>
+                      ))}
+                      {reportData.salesByActor.length === 0 && (
+                        <tr>
+                          <td colSpan={5} style={{ textAlign: 'center', padding: '24px', color: '#6B6558' }}>
+                            No sales recorded yet.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            {/* Stock Valuation by Brand */}
+            <section className="tt-table-card">
+              <div className="tt-report-card-head">Stock Valuation &amp; Cost Coverage by Brand</div>
+              <div className="tt-table-scroll">
+                <table className="tt-table tt-table-compact">
+                  <thead>
+                    <tr>
+                      <th>Brand</th>
+                      <th style={{ textAlign: 'right' }}>SKUs</th>
+                      <th style={{ textAlign: 'right' }}>Units</th>
+                      <th style={{ textAlign: 'right' }}>Cost Value</th>
+                      <th style={{ textAlign: 'right' }}>Retail Value</th>
+                      <th style={{ textAlign: 'right' }}>Missing Cost</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {reportData.stockByBrand.map((b) => (
+                      <tr key={b.brand}>
+                        <td style={{ fontWeight: 800 }}>{b.brand}</td>
+                        <td style={{ textAlign: 'right' }}>{b.skus}</td>
+                        <td style={{ textAlign: 'right', fontWeight: 700 }}>{b.units}</td>
+                        <td style={{ textAlign: 'right' }}>{formatInr(b.costVal)}</td>
+                        <td style={{ textAlign: 'right', fontWeight: 700 }}>{formatInr(b.sellVal)}</td>
+                        <td style={{ textAlign: 'right', color: b.missingCost > 0 ? '#C9561E' : '#1B8A4B', fontWeight: 700 }}>
+                          {b.missingCost > 0 ? `${b.missingCost} SKUs` : 'OK'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            {/* Top Profitable SKUs & Daily Breakdown */}
+            <section className="tt-report-grid-2">
+              <div className="tt-table-card">
+                <div className="tt-report-card-head">Top Profitable Products</div>
+                <div className="tt-table-scroll">
+                  <table className="tt-table tt-table-compact">
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th style={{ textAlign: 'right' }}>Units</th>
+                        <th style={{ textAlign: 'right' }}>Profit</th>
+                        <th style={{ textAlign: 'right' }}>Margin</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reportData.topSkus.map((s) => (
+                        <tr key={s.key}>
+                          <td style={{ fontWeight: 700 }}>{s.key}</td>
+                          <td style={{ textAlign: 'right' }}>{s.units}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 800, color: s.profit >= 0 ? '#1B8A4B' : '#B42318' }}>
+                            {formatInr(s.profit)}
+                          </td>
+                          <td style={{ textAlign: 'right' }}>{s.marginPct}%</td>
+                        </tr>
+                      ))}
+                      {reportData.topSkus.length === 0 && (
+                        <tr>
+                          <td colSpan={4} style={{ textAlign: 'center', padding: '24px', color: '#6B6558' }}>
+                            Record sales to see top products.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div className="tt-table-card">
+                <div className="tt-report-card-head">Daily Profit Summary (Last 14 Active Days)</div>
+                <div className="tt-table-scroll">
+                  <table className="tt-table tt-table-compact">
+                    <thead>
+                      <tr>
+                        <th>Date (IST)</th>
+                        <th style={{ textAlign: 'right' }}>Orders</th>
+                        <th style={{ textAlign: 'right' }}>Revenue</th>
+                        <th style={{ textAlign: 'right' }}>Profit</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {reportData.salesByDay.map((d) => (
+                        <tr key={d.key}>
+                          <td style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{d.key}</td>
+                          <td style={{ textAlign: 'right' }}>{d.orders}</td>
+                          <td style={{ textAlign: 'right' }}>{formatInr(d.revenue)}</td>
+                          <td style={{ textAlign: 'right', fontWeight: 800, color: d.profit >= 0 ? '#1B8A4B' : '#B42318' }}>
+                            {formatInr(d.profit)}
+                          </td>
+                        </tr>
+                      ))}
+                      {reportData.salesByDay.length === 0 && (
+                        <tr>
+                          <td colSpan={4} style={{ textAlign: 'center', padding: '24px', color: '#6B6558' }}>
+                            No daily sales yet.
+                          </td>
+                        </tr>
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </>
+        )}
+
+        {/* ===================== TAB 4: EXPORT & SETTINGS ===================== */}
         {activeTab === 'settings' && (
           <section className="tt-form-grid-2" style={{ gap: '18px' }}>
             <div className="tt-kpi-card" style={{ padding: '24px' }}>
@@ -1829,6 +2369,9 @@ export default function AdminStockClient() {
                 </button>
                 <button type="button" onClick={handleExportSalesCsv} className="tt-btn">
                   Download Sales CSV
+                </button>
+                <button type="button" onClick={handleExportProfitReportCsv} className="tt-btn">
+                  Download Profit Report CSV
                 </button>
                 <button type="button" onClick={handleExportJsonBackup} className="tt-btn tt-btn-primary">
                   Download Backup (.json)

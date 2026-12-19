@@ -82,6 +82,7 @@ CREATE TABLE IF NOT EXISTS admin_inventory (
   store_product_name TEXT,
   batch_raw TEXT,
   note TEXT,
+  archived INTEGER DEFAULT 0,
   updated_at INTEGER NOT NULL,
   updated_by TEXT
 );

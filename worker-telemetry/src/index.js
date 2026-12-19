@@ -1038,6 +1038,7 @@ function mapAdminInventoryRow(r) {
     storeProductName: r.store_product_name || null,
     batchRaw: r.batch_raw || '',
     note: r.note || '',
+    archived: Boolean(r.archived),
     updatedAt: Number(r.updated_at) || 0,
     updatedBy: r.updated_by || '',
   };
@@ -1282,14 +1283,15 @@ async function handleAdminRoute(request, env, pathname, method) {
     );
   }
 
-  // PATCH /api/admin/item — fast inline field edit (color, qty, costPrice, sellPrice)
+  // PATCH /api/admin/item — fast inline field edit (color, qty, costPrice, sellPrice, archived)
   if (pathname === '/api/admin/item' && method === 'PATCH') {
     const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
     if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
 
     const id = cleanStr(parsed.data?.id, 128);
     const field = cleanStr(parsed.data?.field, 32);
-    const value = Math.max(0, Number(parsed.data?.value) || 0);
+    const rawValue = parsed.data?.value;
+    const value = Math.max(0, Number(rawValue) || 0);
     const updatedBy = cleanStr(parsed.data?.updatedBy, 64) || 'Owner';
     const nowMs = Date.now();
 
@@ -1307,6 +1309,9 @@ async function handleAdminRoute(request, env, pathname, method) {
     } else if (field === 'sellPrice') {
       col = 'sell_price';
       bindVal = value;
+    } else if (field === 'archived') {
+      col = 'archived';
+      bindVal = rawValue ? 1 : 0;
     }
 
     if (!col) {
@@ -1319,9 +1324,35 @@ async function handleAdminRoute(request, env, pathname, method) {
       .bind(bindVal, nowMs, updatedBy, id)
       .run();
 
-    return jsonResponse({ ok: true, id, field, value: bindVal }, 200, request, {
-      'Cache-Control': 'no-store',
-    });
+    return jsonResponse(
+      { ok: true, id, field, value: field === 'archived' ? Boolean(bindVal) : bindVal },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
+  }
+
+  // DELETE /api/admin/item — permanently remove an SKU (preserves historical admin_sales rows)
+  if (pathname === '/api/admin/item' && method === 'DELETE') {
+    const reqUrl = new URL(request.url);
+    let id = cleanStr(reqUrl.searchParams.get('id'), 128);
+    if (!id) {
+      const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+      if (!parsed.error) {
+        id = cleanStr(parsed.data?.id, 128);
+      }
+    }
+    if (!id) {
+      return jsonResponse({ ok: false, error: 'Missing id' }, 400, request);
+    }
+
+    const res = await env.DB.prepare(`DELETE FROM admin_inventory WHERE id = ?1`).bind(id).run();
+    return jsonResponse(
+      { ok: true, id, deleted: Number(res?.meta?.changes || 0) > 0 },
+      200,
+      request,
+      { 'Cache-Control': 'no-store' }
+    );
   }
 
   // POST /api/admin/sale — atomic sale record + stock deduction
