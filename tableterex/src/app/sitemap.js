@@ -66,7 +66,7 @@ export default function sitemap() {
 
   const staticRoutes = [
     {
-      url: SITE_URL,
+      url: `${SITE_URL}/`,
       lastModified,
       changeFrequency: 'weekly',
       priority: 1.0,
