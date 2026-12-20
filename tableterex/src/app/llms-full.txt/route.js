@@ -111,16 +111,39 @@ export async function GET() {
   const brandStats = new Map();
   for (const p of ALL_PRODUCTS) {
     const price = Number(p.numericPrice) || 0;
-    const entry = brandStats.get(p.brand) || { count: 0, min: Infinity, max: 0 };
+    const mrp = inferMrpFromSale(price, p.mrpPrice);
+    const entry = brandStats.get(p.brand) || {
+      count: 0,
+      min: Infinity,
+      max: 0,
+      prices: [],
+      cats: new Set(),
+      totalDisc: 0,
+    };
     entry.count += 1;
     entry.min = Math.min(entry.min, price);
     entry.max = Math.max(entry.max, price);
+    entry.prices.push(price);
+    entry.cats.add(p.category);
+    entry.totalDisc += mrp > price ? ((mrp - price) / mrp) * 100 : 0;
     brandStats.set(p.brand, entry);
   }
-  const brandLines = Array.from(brandStats.entries())
-    .sort((a, b) => b[1].count - a[1].count)
-    .map(([b, s]) => `- **${b}:** ${s.count} SKUs (${formatINR(s.min)} – ${formatINR(s.max)})`)
-    .join('\n');
+  const brandLines = [
+    '| Brand | SKUs | Min Price | Max Price | Median Price | Avg Off MRP | Categories |',
+    '|---|---:|---:|---:|---:|---:|---|',
+    ...Array.from(brandStats.entries())
+      .sort((a, b) => b[1].count - a[1].count)
+      .map(([b, s]) => {
+        const sorted = [...s.prices].sort((a, b) => a - b);
+        const mid = Math.floor(sorted.length / 2);
+        const median =
+          sorted.length % 2 === 0
+            ? Math.round((sorted[mid - 1] + sorted[mid]) / 2)
+            : sorted[mid];
+        const avgDisc = Math.round(s.totalDisc / s.count);
+        return `| ${cleanCell(b)} | ${s.count} | ${formatINR(s.min)} | ${formatINR(s.max)} | ${formatINR(median)} | ${avgDisc}% OFF | ${cleanCell(Array.from(s.cats).join(', '))} |`;
+      }),
+  ].join('\n');
 
   const content = `# TableTrex India — Complete AI Knowledge Base & ${ALL_PRODUCTS.length}-SKU INR Catalog
 

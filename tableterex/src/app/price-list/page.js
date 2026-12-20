@@ -141,8 +141,52 @@ function getPriceListJsonLd() {
   };
 }
 
+function getBrandBenchmarkRows() {
+  const map = new Map();
+  for (const p of ALL_PRODUCTS) {
+    const sale = Number(p.numericPrice) || 0;
+    const mrp = inferMrpFromSale(sale, p.mrpPrice);
+    const cur = map.get(p.brand) || {
+      brand: p.brand,
+      count: 0,
+      min: Infinity,
+      max: 0,
+      prices: [],
+      cats: new Set(),
+      totalDisc: 0,
+    };
+    cur.count += 1;
+    cur.min = Math.min(cur.min, sale);
+    cur.max = Math.max(cur.max, sale);
+    cur.prices.push(sale);
+    cur.cats.add(p.category);
+    cur.totalDisc += mrp > sale ? ((mrp - sale) / mrp) * 100 : 0;
+    map.set(p.brand, cur);
+  }
+  return Array.from(map.values())
+    .map((r) => {
+      const sorted = [...r.prices].sort((a, b) => a - b);
+      const mid = Math.floor(sorted.length / 2);
+      const median =
+        sorted.length % 2 === 0
+          ? Math.round((sorted[mid - 1] + sorted[mid]) / 2)
+          : sorted[mid];
+      return {
+        brand: r.brand,
+        count: r.count,
+        min: r.min,
+        max: r.max,
+        median,
+        avgDisc: Math.round(r.totalDisc / r.count),
+        categories: Array.from(r.cats).join(', '),
+      };
+    })
+    .sort((a, b) => b.count - a.count);
+}
+
 export default function PriceListPage() {
   const jsonLd = getPriceListJsonLd();
+  const brandRows = getBrandBenchmarkRows();
 
   return (
     <>
@@ -152,6 +196,78 @@ export default function PriceListPage() {
       />
       <Navbar solid />
       <PriceListClient />
+      <section
+        id="brand-price-benchmark"
+        aria-labelledby="benchmark-heading"
+        style={{
+          background: '#111110',
+          color: '#f5f0e6',
+          padding: '48px 20px 60px',
+          borderTop: '1px solid rgba(255,255,255,0.08)',
+        }}
+      >
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <h2
+            id="benchmark-heading"
+            style={{
+              fontFamily: "var(--font-display, 'Bebas Neue', sans-serif)",
+              fontSize: 'clamp(1.75rem, 3.6vw, 2.5rem)',
+              margin: '0 0 10px',
+              letterSpacing: '0.02em',
+              color: '#ffffff',
+            }}
+          >
+            2026 India Table Tennis Brand &amp; Price Benchmark ({ALL_PRODUCTS.length} SKUs · {brandRows.length} Brands)
+          </h2>
+          <p
+            style={{
+              fontSize: '0.92rem',
+              lineHeight: 1.6,
+              color: 'rgba(245, 240, 230, 0.8)',
+              maxWidth: '820px',
+              margin: '0 0 22px',
+            }}
+          >
+            TableTrex tracks live wholesale-direct INR pricing across {brandRows.length} international table tennis brands in India. Every SKU averages ~47% below printed Indian retail MRP with GST tax invoice, WhatsApp hologram photo proof, and free VOC-free assembly on custom blade+rubber setups.
+          </p>
+          <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)' }}>
+            <table
+              style={{
+                width: '100%',
+                borderCollapse: 'collapse',
+                fontSize: '0.86rem',
+                textAlign: 'left',
+                minWidth: '680px',
+              }}
+            >
+              <thead>
+                <tr style={{ background: 'rgba(224,104,48,0.16)', color: '#fff' }}>
+                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Brand</th>
+                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>SKUs</th>
+                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Price Range (INR)</th>
+                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Median Price</th>
+                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Avg Off MRP</th>
+                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Categories</th>
+                </tr>
+              </thead>
+              <tbody>
+                {brandRows.map((row) => (
+                  <tr key={row.brand} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+                    <td style={{ padding: '10px 14px', fontWeight: 700, color: '#fff' }}>{row.brand}</td>
+                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>{row.count}</td>
+                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>
+                      {formatINR(row.min)} – {formatINR(row.max)}
+                    </td>
+                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>{formatINR(row.median)}</td>
+                    <td style={{ padding: '10px 14px', color: '#ff8a50', fontWeight: 700 }}>{row.avgDisc}% OFF</td>
+                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.72)' }}>{row.categories}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
       <Footer />
     </>
   );
