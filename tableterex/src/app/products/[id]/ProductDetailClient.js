@@ -536,9 +536,23 @@ export default function ProductDetailClient({ productId }) {
             </div>
 
             {/* Short Description */}
-            <p className="pd-short-desc">
+            <p className="pd-short-desc pd-aeo-answer">
               {product.desc ||
                 `Original ${product.brand} equipment distributed by TableTrex India. Sourced directly through authorized importers to guarantee fresh weekly batch quality and authentic manufacturer packaging.`}
+            </p>
+            <p
+              className="pd-aeo-answer"
+              style={{
+                fontSize: '0.8rem',
+                lineHeight: 1.5,
+                color: 'rgba(17, 17, 16, 0.74)',
+                margin: '-14px 0 22px',
+              }}
+            >
+              <strong>Quick Answer:</strong> Authentic {product.name} is{' '}
+              <strong>{product.price}</strong>
+              {product.mrp ? ` (MRP ${product.mrp}${product.discountPercent ? `, ${product.discountPercent}% OFF` : ''})` : ''}{' '}
+              at TableTrex India (Pune) — includes GST tax invoice, WhatsApp hologram photo proof &amp; insured Pan-India shipping.
             </p>
 
             {/* ── Option Selectors ── */}

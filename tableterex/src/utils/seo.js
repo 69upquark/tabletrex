@@ -137,6 +137,7 @@ export function getSiteJsonLd() {
       {
         '@type': 'SportingGoodsStore',
         '@id': `${SITE_URL}/#organization`,
+        additionalType: 'https://schema.org/OnlineStore',
         name: SITE_NAME,
         legalName: SITE_ALT_NAME,
         alternateName: [SITE_ALT_NAME, 'TableTrex Store', 'TableTrex Table Tennis India', 'tabletrex.in'],
@@ -207,8 +208,10 @@ export function getSiteJsonLd() {
           itemListElement: [
             { '@type': 'OfferCatalog', name: 'Table Tennis Blades', url: absoluteUrl('/collections/table-tennis-blades-india') },
             { '@type': 'OfferCatalog', name: 'Table Tennis Rubbers', url: absoluteUrl('/collections/table-tennis-rubbers-india') },
+            { '@type': 'OfferCatalog', name: 'Long Pips, Short Pips & Anti-Spin Rubbers', url: absoluteUrl('/collections/long-pips-short-pips-anti-spin-rubbers-india') },
             { '@type': 'OfferCatalog', name: 'Ready-Made Table Tennis Rackets', url: absoluteUrl('/collections/table-tennis-rackets-best-price-india') },
             { '@type': 'OfferCatalog', name: 'ITTF 3-Star Plastic Balls', url: absoluteUrl('/collections/table-tennis-balls-3-star-india') },
+            { '@type': 'OfferCatalog', name: 'Custom VOC-Free Bat Assembly', url: absoluteUrl('/builder') },
           ],
         },
         hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
@@ -273,9 +276,14 @@ export function getHomePageJsonLd() {
         description:
           'Official TableTrex India store in Pune, Maharashtra for 461+ genuine table tennis blades, rubbers, match rackets, and 3-star balls across 21 global brands.',
         inLanguage: 'en-IN',
+        dateModified: '2026-12-20T12:00:00.000Z',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
         primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(DEFAULT_OG_IMAGE) },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.hero-tagline', '.about-hero-sub'],
+        },
       },
       {
         '@type': 'FAQPage',
@@ -505,6 +513,20 @@ export function getProductJsonLd(product) {
           },
         })),
       },
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: `${product.name} — ${product.price} | ${SITE_NAME}`,
+        inLanguage: 'en-IN',
+        dateModified: '2026-12-20T12:00:00.000Z',
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${url}#product` },
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: ['h1', '.pd-aeo-answer'],
+        },
+      },
     ],
   };
 }
@@ -527,6 +549,11 @@ export function getBlogPostJsonLd(post) {
       datePublished: isoDate,
       dateModified: isoDate,
       mainEntityOfPage: url,
+      inLanguage: 'en-IN',
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.blog-takeaways'],
+      },
       articleSection: post.category,
       keywords: Array.isArray(post.tags) ? post.tags.join(', ') : post.category,
       author: {

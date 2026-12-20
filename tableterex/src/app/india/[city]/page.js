@@ -46,10 +46,34 @@ function getCityJsonLd(city, products) {
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: `Table Tennis Equipment in ${city.name}, ${city.state} | ${SITE_NAME}`,
-      description: `Buy genuine Butterfly, Nittaku, Donic & Tibhar table tennis blades, rubbers & rackets in ${city.name} with ${city.deliveryEta} delivery and insured express shipping from Pune.`,
+      description: `Buy genuine table tennis blades, rubbers & rackets across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe & more) in ${city.name} with ${city.deliveryEta} delivery and insured express shipping from Pune.`,
       inLanguage: 'en-IN',
+      dateModified: '2026-12-20T12:00:00.000Z',
       isPartOf: { '@id': `${SITE_URL}/#website` },
       about: { '@id': `${SITE_URL}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', '.city-lead'],
+      },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${pageUrl}#service`,
+      name: `Table Tennis Equipment Delivery & Custom Assembly in ${city.name}`,
+      serviceType: 'Sporting Goods Retail & Custom Racket Assembly',
+      provider: { '@id': `${SITE_URL}/#organization` },
+      areaServed: {
+        '@type': 'City',
+        name: city.name,
+        containedInPlace: {
+          '@type': 'State',
+          name: city.state,
+          containedInPlace: {
+            '@type': 'Country',
+            name: 'India',
+          },
+        },
+      },
     },
     buildBreadcrumbListNode([
       { name: 'Home', url: '/' },
