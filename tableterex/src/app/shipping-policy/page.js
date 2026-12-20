@@ -57,7 +57,7 @@ export default function ShippingPolicyPage() {
               In-stock gear dispatches <strong>same-day</strong> for orders confirmed before <strong>2:00 PM IST (Mon–Sat)</strong>. Custom blade + rubber orders requesting free VOC-free workshop assembly (flush cut + branded edge tape) ship within <strong>24 hours</strong> so water-based latex adhesive cures evenly.
             </p>
             <p style={{ margin: 0 }}>
-              <strong>Free Pre-Dispatch Hologram &amp; Gluing Photo Proof:</strong> Before sealing your parcel in Pune, we send WhatsApp photos of your product’s security hologram, official importer MRP sticker, gram-scale check, and finished glued edges.
+              <strong>Free Pre-Dispatch Hologram &amp; Gluing Photo Proof:</strong> Before sealing your parcel in Pune, we send WhatsApp photos of your product’s security hologram, sealed packaging &amp; MRP sticker, gram-scale check, and finished glued edges.
             </p>
           </section>
 

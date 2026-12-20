@@ -129,18 +129,6 @@ const BEST_SELLERS = [
   },
 ];
 
-function Stars({ rating }) {
-  return (
-    <span className="bs-stars" aria-label={`${rating} stars`}>
-      {[1, 2, 3, 4, 5].map((i) => (
-        <span key={i} className={i <= rating ? 'star filled' : 'star'}>
-          ★
-        </span>
-      ))}
-    </span>
-  );
-}
-
 function SpecBar({ label, value }) {
   return (
     <div className="bs-spec-row">
@@ -351,12 +339,9 @@ export default function BestSellers() {
               </Link>
             </h3>
 
-            {/* Metadata Line (Rating | Price) */}
+            {/* Metadata Line (Brand | Price) */}
             <div className="bs-meta-line" style={{ flexWrap: 'wrap', gap: '10px' }}>
-              <div className="bs-meta-rating">
-                <Stars rating={activeProduct.rating} />
-                <span className="bs-reviews-count">({activeProduct.reviews})</span>
-              </div>
+              <span className="bs-reviews-count">{activeProduct.brand} · {activeProduct.season}</span>
               <span className="bs-meta-sep">•</span>
               <span className="bs-meta-price">{activeProduct.price}</span>
             </div>

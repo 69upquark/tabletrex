@@ -729,7 +729,7 @@ export default async function ComparisonDetailPage({ params }) {
             <span className="cmpd-eyebrow">
               [ TABLETREX HEAD-TO-HEAD · {comparison.category.toUpperCase()} MATCHUP ]
             </span>
-            <h1 className="cmpd-h1">{comparison.title}</h1>
+            <h1 className="cmpd-h1">{comparison.title || `${leftName} vs ${rightName}`}</h1>
             <p className="cmpd-lead">{comparison.seoDescription}</p>
 
             <div className="cmpd-price-summary">
@@ -806,13 +806,11 @@ export default async function ComparisonDetailPage({ params }) {
                     </div>
                     <div>
                       <span className="cmpd-meta-k">Origin</span>
-                      <span className="cmpd-meta-v">{product.origin || 'Authorized Import'}</span>
+                      <span className="cmpd-meta-v">{product.origin || 'Imported Stock'}</span>
                     </div>
                     <div>
-                      <span className="cmpd-meta-k">Player Rating</span>
-                      <span className="cmpd-meta-v">
-                        ★ {Number(product.rating || 5).toFixed(1)} ({product.reviews || 50} reviews)
-                      </span>
+                      <span className="cmpd-meta-k">Availability</span>
+                      <span className="cmpd-meta-v">In Stock · Ships from Pune</span>
                     </div>
                     <div>
                       <span className="cmpd-meta-k">India Dispatch</span>
@@ -906,8 +904,8 @@ export default async function ComparisonDetailPage({ params }) {
                   </tr>
                   <tr>
                     <td>Origin</td>
-                    <td>{leftProduct.origin || 'Authorized Import'}</td>
-                    <td>{rightProduct.origin || 'Authorized Import'}</td>
+                    <td>{leftProduct.origin || 'Imported Stock'}</td>
+                    <td>{rightProduct.origin || 'Imported Stock'}</td>
                   </tr>
                   <tr>
                     <td>Shipping Policy</td>

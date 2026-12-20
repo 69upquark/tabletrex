@@ -142,21 +142,26 @@ export default function BuilderPage() {
       />
       <Suspense
         fallback={
-          <div
+          <main
             style={{
               minHeight: '100vh',
               background: '#111110',
               color: '#E8E0D0',
               display: 'flex',
+              flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              fontFamily: 'var(--font-mono), monospace',
-              letterSpacing: '0.12em',
-              fontSize: '0.8rem',
+              padding: '32px 20px',
+              textAlign: 'center',
             }}
           >
-            LOADING CUSTOM BAT BUILDER...
-          </div>
+            <h1 style={{ fontFamily: "var(--font-display, 'Bebas Neue', sans-serif)", fontSize: 'clamp(2rem, 5vw, 3.2rem)', margin: '0 0 10px', color: '#fff' }}>
+              Custom Table Tennis Racket Builder &amp; Setup Quiz
+            </h1>
+            <p style={{ fontFamily: 'var(--font-mono), monospace', letterSpacing: '0.12em', fontSize: '0.8rem', opacity: 0.78 }}>
+              LOADING CUSTOM BAT BUILDER...
+            </p>
+          </main>
         }
       >
         <BuilderClient faqs={BUILDER_FAQS} />

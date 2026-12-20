@@ -32,7 +32,7 @@ function normalizeName(value) {
 }
 
 function formatShortOrigin(origin) {
-  if (!origin) return 'Authorized Import';
+  if (!origin) return 'Imported Stock';
   return String(origin).replace(/^Made in\s+/i, '');
 }
 
@@ -954,10 +954,8 @@ export default function CompareInteractiveClient() {
 
                   <div className="cmp-meta-list">
                     <div>
-                      <span className="cmp-meta-k">Rating</span>
-                      <span className="cmp-meta-v">
-                        ★ {Number(product.rating || 5).toFixed(1)} ({product.reviews || 40} reviews)
-                      </span>
+                      <span className="cmp-meta-k">Availability</span>
+                      <span className="cmp-meta-v">In Stock · Pune</span>
                     </div>
                     <div>
                       <span className="cmp-meta-k">Origin</span>

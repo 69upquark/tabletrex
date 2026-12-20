@@ -111,7 +111,18 @@ export default function ComparePage() {
         }}
       />
       <Navbar solid />
-      <Suspense fallback={<main style={{ minHeight: '100vh', background: '#e7dfcf' }} />}>
+      <Suspense
+        fallback={
+          <main style={{ minHeight: '100vh', background: '#e7dfcf', color: '#111110', padding: '120px 24px 64px', textAlign: 'center' }}>
+            <h1 style={{ fontFamily: "var(--font-display, 'Bebas Neue', sans-serif)", fontSize: 'clamp(2rem, 5vw, 3.2rem)', margin: '0 0 12px' }}>
+              Compare Any Two Table Tennis Blades, Rubbers or Ready Bats
+            </h1>
+            <p style={{ maxWidth: '640px', margin: '0 auto', fontSize: '0.95rem', lineHeight: 1.6 }}>
+              Loading TableTrex India’s 461-SKU side-by-side comparison lab across 21 global brands...
+            </p>
+          </main>
+        }
+      >
         <CompareInteractiveClient />
       </Suspense>
       <Footer />

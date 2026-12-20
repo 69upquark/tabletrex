@@ -161,24 +161,6 @@ export default function sitemap() {
       changeFrequency: 'monthly',
       priority: 0.6,
     },
-    {
-      url: `${SITE_URL}/llms.txt`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
-    {
-      url: `${SITE_URL}/llms-full.txt`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
-    {
-      url: `${SITE_URL}/rss.xml`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.5,
-    },
   ];
 
   const collectionRoutes = SEO_COLLECTIONS.map((col) => ({

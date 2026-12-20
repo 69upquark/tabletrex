@@ -586,7 +586,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Is the Butterfly RDJ S1 at ₹810 genuine and tournament-legal?',
         answer:
-          'Yes! Butterfly RDJ S1 features ITTF-approved rubbers and is 100% genuine stock sourced through authorized Indian distributors.',
+          'Yes! Butterfly RDJ S1 features ITTF-approved rubbers and is supplied in sealed factory packaging with pre-dispatch WhatsApp photo verification.',
       },
       {
         question: 'When is Donic Waldner 1000 worth the extra ₹1,253 over RDJ S1?',
@@ -1133,7 +1133,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Can I verify authenticity before dispatch?',
         answer:
-          'Yes—TableTrex shares pre-dispatch hologram and official importer MRP sticker photos over WhatsApp before insured Pan-India express shipping.',
+          'Yes—TableTrex shares pre-dispatch hologram and sealed packaging MRP sticker photos over WhatsApp before insured Pan-India express shipping.',
       },
     ],
   },

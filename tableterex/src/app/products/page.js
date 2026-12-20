@@ -30,7 +30,7 @@ const VALUE_PROPS = [
       </svg>
     ),
     title: '100% Genuine Gear',
-    desc: 'Authorized Indian Distributors',
+    desc: 'Sealed Factory Packaging',
   },
   {
     icon: (
@@ -135,39 +135,35 @@ const PLAY_STYLES = [
   { value: 'all-wood', label: 'All-Wood' },
 ];
 
-/* ─── 4 Verified Customer Testimonials (Auto-Rotates in 1 Clean Card) ─── */
+/* ─── 4 Recommended Player Setup Examples (Auto-Rotates in 1 Clean Card) ─── */
 const REVIEWS = [
   {
-    name: 'Coach Rajesh M.',
-    initials: 'RM',
-    badge: 'National Level Coach · Pune TT Academy',
+    name: 'Attacking Spin Loop',
+    initials: 'SL',
+    badge: 'Pro Carbon Blade · Tournament Setup',
     setup: 'Butterfly Dignics 09C + Timo Boll ALC',
-    rating: 5,
-    quote: '“Factory-sealed blades and rubbers with crisp spin and control for our academy players.”',
+    quote: '“Crisp ALC dwell paired with tacky Dignics 09C topsheet for heavy opening loops and sharp counter-spins.”',
   },
   {
-    name: 'Vikram S.',
-    initials: 'VS',
-    badge: 'Tournament Player · Maharashtra State Ranking',
-    setup: 'Nittaku Fastarc G-1 + Donic Waldner 909',
-    rating: 5,
-    quote: '“Authentic distributor stock with fast dispatch and reliable WhatsApp updates.”',
+    name: 'Controlled Offensive',
+    initials: 'CO',
+    badge: 'All-Wood Precision · Club Setup',
+    setup: 'Nittaku Fastarc G-1 + Nittaku Acoustic',
+    quote: '“Balanced mid-distance arc and forgiving control for players stepping up to competitive league play.”',
   },
   {
-    name: 'Ananya P.',
-    initials: 'AP',
-    badge: 'State Cadet Champion · All-India Junior Circuit',
-    setup: 'Tibhar Evolution MX-P + Free Chack II Assembly',
-    rating: 5,
-    quote: '“Flawless custom assembly with clean edge-tape alignment right out of the box.”',
+    name: 'Speed & Catapult',
+    initials: 'SC',
+    badge: 'Power Forehand · Upgrade Setup',
+    setup: 'Tibhar Evolution MX-P + Free VOC-Free Assembly',
+    quote: '“High-tension sponge catapult with clean flush cutting and branded protective edge tape from Pune.”',
   },
   {
-    name: 'Devendra K.',
-    initials: 'DK',
-    badge: 'Club Captain · Mumbai Suburban TT League',
-    setup: 'Stiga Pro Carbon Blade + Butterfly Rozena',
-    rating: 5,
-    quote: '“Genuine ITTF-approved gear delivered within 48 hours with matching batch codes.”',
+    name: 'All-Round Academy',
+    initials: 'AR',
+    badge: 'Reliable Transition · Training Setup',
+    setup: 'Donic Waldner Senso Carbon + Butterfly Rozena',
+    quote: '“Consistent feel for daily multiball drills, serve-receive control, and tournament match consistency.”',
   },
 ];
 
@@ -1345,9 +1341,6 @@ export default function ProductsPage() {
                     {/* Bottom Info & Cart Action */}
                     <div className="nl-card-bottom">
                       <div className="nl-card-text">
-                        <div className="nl-card-rating">
-                          ★ {ratingVal}.0 <span>({reviewsCount})</span>
-                        </div>
                         <h3 className="nl-card-title">{prod.name}</h3>
                         <div className="nl-card-subtitle">{prod.brand}</div>
                         <div className="nl-card-price-row">
@@ -1447,20 +1440,20 @@ export default function ProductsPage() {
         )}
       </section>
 
-      {/* ── 8. SINGLE CLEAN AUTO-ROTATING TESTIMONIAL CARD ── */}
+      {/* ── 8. SINGLE CLEAN AUTO-ROTATING SETUP GUIDE CARD ── */}
       <section className="nl-reviews-section" id="reviews">
         <div className="nl-reviews-header">
-          <span className="nl-mono-label">PLAYER REVIEWS</span>
-          <h2 className="nl-section-title nl-serif">Trusted by Players &amp; Academies</h2>
+          <span className="nl-mono-label">EXAMPLE SETUPS</span>
+          <h2 className="nl-section-title nl-serif">Popular Playing Combinations</h2>
         </div>
 
         <div className="nl-single-review-card">
           <div key={reviewIdx} className="nl-single-review-body">
             <div className="nl-single-review-top">
               <div className="nl-single-rating-wrap">
-                <div className="nl-single-stars" aria-label="5 out of 5 stars">
-                  ★★★★★
-                </div>
+                <span className="nl-mono-label" style={{ opacity: 0.7 }}>
+                  {REVIEWS[reviewIdx].setup}
+                </span>
               </div>
               <div className="nl-single-quote-mark" aria-hidden="true">
                 “
@@ -1477,7 +1470,6 @@ export default function ProductsPage() {
                   <div className="nl-single-avatar-initials" aria-hidden="true">
                     {REVIEWS[reviewIdx].initials}
                   </div>
-                  <span className="nl-single-avatar-check" title="Verified Customer">✓</span>
                 </div>
                 <div>
                   <h4 className="nl-single-author-name">{REVIEWS[reviewIdx].name}</h4>
@@ -1553,15 +1545,6 @@ export default function ProductsPage() {
                     </>
                   ) : null;
                 })()}
-              </div>
-
-              <div className="nl-product-rating" style={{ marginBottom: '4px' }}>
-                <span className="nl-stars" style={{ color: 'var(--orange)' }}>
-                  {'★'.repeat(Number(selectedProduct.rating) || 5)}
-                </span>{' '}
-                <span className="nl-reviews-count" style={{ fontSize: '0.8rem', opacity: 0.75 }}>
-                  {Number(selectedProduct.rating) || 5}.0 ({selectedProduct.reviews} verified reviews)
-                </span>
               </div>
 
               <p className="nl-modal-desc" style={{ fontSize: '0.85rem', lineHeight: 1.55, opacity: 0.8 }}>

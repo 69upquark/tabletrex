@@ -12,7 +12,7 @@ const PILLARS = [
   {
     num: '01',
     title: 'PRE-DISPATCH HOLOGRAM PHOTO PROOF',
-    desc: 'Every blade, rubber sheet, and accessory is sourced through official manufacturer channels. Before your parcel leaves Pune, we send live WhatsApp photos of the security hologram and official importer MRP sticker.',
+    desc: 'Every blade, rubber sheet, and accessory is supplied in sealed factory packaging through verified distributor channels. Before your parcel leaves Pune, we send live WhatsApp photos of the security hologram and MRP sticker.',
   },
   {
     num: '02',
@@ -91,7 +91,7 @@ const ABOUT_FAQS = [
     id: 'genuine-products',
     question: 'Are TableTrex Butterfly, Nittaku, Donic & Tibhar products 100% genuine?',
     answer:
-      'Yes. Every blade, rubber sheet, and pre-assembled racket is sourced through official manufacturer and authorized Indian importer channels. Before your parcel leaves our Pune workshop, we send live WhatsApp photo verification of the brand security hologram and official importer MRP sticker, backed by a GST tax invoice.',
+      'Yes. Every blade, rubber sheet, and pre-assembled racket is supplied in sealed factory packaging through verified distributor channels. Before your parcel leaves our Pune workshop, we send live WhatsApp photo verification of the brand security hologram and MRP sticker, backed by a GST tax invoice.',
   },
   {
     id: 'wholesale-mrp-pricing',

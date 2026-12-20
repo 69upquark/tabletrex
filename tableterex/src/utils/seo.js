@@ -359,7 +359,7 @@ export function getProductFaqs(product) {
     },
     {
       question: `Is ${cleanName} at TableTrex 100% genuine?`,
-      answer: `Yes. Every ${brand} ${category.toLowerCase()} unit is sourced through official manufacturer/authorized Indian importer channels (${product?.origin || 'Factory Imported'}). Before shipping from our Pune workshop, we send unedited WhatsApp photos (+91 72498 21567) of the security hologram, barcode, and importer MRP sticker.`,
+      answer: `Yes. Every ${brand} ${category.toLowerCase()} unit is supplied in sealed factory packaging through verified distributor channels (${product?.origin || 'Imported Stock'}). Before shipping from our Pune workshop, we send unedited WhatsApp photos (+91 72498 21567) of the security hologram, barcode, and MRP sticker.`,
     },
     {
       question: isCustomGear
@@ -373,7 +373,8 @@ export function getProductFaqs(product) {
 }
 
 /**
- * Product + Offer + optional AggregateRating + FAQPage + BreadcrumbList schema for product detail pages.
+ * Product + Offer + FAQPage + BreadcrumbList schema for product detail pages.
+ * Note: aggregateRating is intentionally omitted until verified customer reviews are collected.
  */
 export function getProductJsonLd(product) {
   const url = absoluteUrl(`/products/${product.id}`);
@@ -382,13 +383,6 @@ export function getProductJsonLd(product) {
   ).map((src) => absoluteUrl(src));
   const price = Number(product.numericPrice) || 0;
   const mrpPrice = Number(product.mrpPrice) || 0;
-  const ratingValue = Number(product.rating);
-  const reviewCount = Number(product.reviews);
-  const hasVerifiedRating =
-    Number.isFinite(ratingValue) &&
-    ratingValue > 0 &&
-    Number.isFinite(reviewCount) &&
-    reviewCount > 0;
 
   const imageObjects = imageUrls.map((src) => ({
     '@type': 'ImageObject',
@@ -402,7 +396,7 @@ export function getProductJsonLd(product) {
     product.origin ? { '@type': 'PropertyValue', name: 'Origin', value: product.origin } : null,
     product.material ? { '@type': 'PropertyValue', name: 'Material', value: product.material } : null,
     product.specs ? { '@type': 'PropertyValue', name: 'Specifications', value: product.specs } : null,
-    { '@type': 'PropertyValue', name: 'Authenticity Verification', value: 'Pre-dispatch WhatsApp hologram & importer MRP photo proof' },
+    { '@type': 'PropertyValue', name: 'Authenticity Verification', value: 'Pre-dispatch WhatsApp hologram & sealed packaging photo proof' },
   ].filter(Boolean);
 
   const productNode = {
@@ -468,17 +462,6 @@ export function getProductJsonLd(product) {
       },
       hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
     },
-    ...(hasVerifiedRating
-      ? {
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: String(ratingValue),
-            bestRating: '5',
-            worstRating: '1',
-            reviewCount: String(reviewCount),
-          },
-        }
-      : {}),
   };
 
   const categoryCollection = CATEGORY_COLLECTION_MAP[product.category];
@@ -557,8 +540,9 @@ export function getBlogPostJsonLd(post) {
       articleSection: post.category,
       keywords: Array.isArray(post.tags) ? post.tags.join(', ') : post.category,
       author: {
-        '@type': 'Person',
-        name: post.author || 'TableTrex Equipment Lab',
+        '@type': 'Organization',
+        name: post.author || 'TableTrex Equipment Desk',
+        url: `${SITE_URL}/about`,
       },
       publisher: {
         '@id': `${SITE_URL}/#organization`,

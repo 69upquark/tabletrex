@@ -12,7 +12,7 @@ import {
   usePersistentCart,
   usePersistentWishlist,
 } from '@/utils/storeStorage';
-import { getWhatsAppProductUrl } from '@/utils/whatsapp';
+import { getWhatsAppProductUrl, WHATSAPP_PHONE } from '@/utils/whatsapp';
 import { getRubberColorOptions } from '@/utils/productOptions';
 import { getProductFaqs } from '@/utils/seo';
 import './product-detail.css';
@@ -359,8 +359,6 @@ export default function ProductDetailClient({ productId }) {
   const showIttfBadge = isIttfApprovedProduct(product);
   const showWorkshopGluing = isBladeOrRubberProduct(product);
   const performanceMetrics = computePerformanceMetrics(product);
-  const ratingFormatted = formatRating(product.rating);
-  const reviewCount = product.reviews || 0;
 
   const bundleTotalPrice =
     product.category === 'Blades' && bladeBundleRubbers.length >= 2
@@ -500,22 +498,6 @@ export default function ProductDetailClient({ productId }) {
 
             <h1 className="pd-title">{product.name}</h1>
 
-            <div className="pd-rating-strip">
-              <div className="pd-stars" aria-label={`Rated ${ratingFormatted} out of 5`}>
-                ★★★★★
-              </div>
-              <span className="pd-rating-text">
-                {ratingFormatted} / 5.0 ({reviewCount} ratings)
-              </span>
-              <button
-                type="button"
-                className="pd-reviews-link"
-                onClick={handleOpenReviews}
-              >
-                View ratings
-              </button>
-            </div>
-
             {/* Price Box */}
             <div className="pd-price-box">
               <div className="pd-price-row">
@@ -538,7 +520,7 @@ export default function ProductDetailClient({ productId }) {
             {/* Short Description */}
             <p className="pd-short-desc pd-aeo-answer">
               {product.desc ||
-                `Original ${product.brand} equipment distributed by TableTrex India. Sourced directly through authorized importers to guarantee fresh weekly batch quality and authentic manufacturer packaging.`}
+                `Original ${product.brand} equipment from TableTrex India. Supplied in sealed factory packaging with pre-dispatch WhatsApp hologram photo proof.`}
             </p>
             <p
               className="pd-aeo-answer"
@@ -745,7 +727,7 @@ export default function ProductDetailClient({ productId }) {
               className={`pd-tab-btn${activeTab === 'reviews' ? ' active' : ''}`}
               onClick={() => setActiveTab('reviews')}
             >
-              Ratings ({reviewCount})
+              Reviews
             </button>
           </div>
 
@@ -767,7 +749,7 @@ export default function ProductDetailClient({ productId }) {
                 <h3>About {product.name}</h3>
                 <p>
                   {product.desc ||
-                    `Official ${product.brand} ${product.category.toLowerCase()} sourced through authorized Indian distributors.`}
+                    `Original ${product.brand} ${product.category.toLowerCase()} supplied in sealed factory packaging.`}
                 </p>
 
                 <ul className="pd-features-list">
@@ -861,8 +843,8 @@ export default function ProductDetailClient({ productId }) {
                       </td>
                     </tr>
                     <tr>
-                      <td className="pd-specs-k">Distributor Authorization</td>
-                      <td className="pd-specs-v">Official Indian Authorized Stockist (TableTrex, Pune)</td>
+                      <td className="pd-specs-k">Fulfillment &amp; Seller</td>
+                      <td className="pd-specs-v">Independent Specialist Retailer (TableTrex, Pune)</td>
                     </tr>
                   </tbody>
                 </table>
@@ -940,20 +922,21 @@ export default function ProductDetailClient({ productId }) {
               hidden={activeTab !== 'reviews'}
               style={activeTab === 'reviews' ? undefined : { display: 'none' }}
             >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '20px', marginBottom: '32px' }}>
-                <div style={{ fontSize: '3rem', fontWeight: 800, fontFamily: 'var(--font-mono)' }}>
-                  {ratingFormatted}
-                </div>
-                <div>
-                  <div className="pd-stars" style={{ fontSize: '1.3rem' }}>★★★★★</div>
-                  <span style={{ fontSize: '0.8rem', color: 'var(--gray)' }}>
-                    Based on {reviewCount} catalog ratings
-                  </span>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-
+              <div style={{ maxWidth: '640px', background: 'var(--cream)', padding: '24px', borderRadius: '14px' }}>
+                <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.3rem', marginBottom: '8px' }}>
+                  No verified customer reviews yet
+                </h3>
+                <p style={{ fontSize: '0.88rem', lineHeight: 1.6, color: 'rgba(17, 17, 16, 0.78)', margin: '0 0 14px' }}>
+                  We only publish genuine feedback from verified buyers. Ordered this {product.brand} gear from TableTrex? Share your honest feedback on WhatsApp after delivery.
+                </p>
+                <a
+                  href={`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(`Hi TableTrex! I'd like to share a review for ${product.name}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--orange)', textDecoration: 'none' }}
+                >
+                  Share buyer feedback on WhatsApp (+91 72498 21567) →
+                </a>
               </div>
             </div>
           </div>
