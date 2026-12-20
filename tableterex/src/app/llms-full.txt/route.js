@@ -53,6 +53,14 @@ const CITY_HUBS = [
   { slug: 'nagpur', name: 'Nagpur' },
   { slug: 'jaipur', name: 'Jaipur' },
   { slug: 'surat', name: 'Surat' },
+  { slug: 'guwahati', name: 'Guwahati (Assam · Northeast)' },
+  { slug: 'shillong', name: 'Shillong (Meghalaya · Northeast)' },
+  { slug: 'aizawl', name: 'Aizawl (Mizoram · Northeast)' },
+  { slug: 'imphal', name: 'Imphal (Manipur · Northeast)' },
+  { slug: 'agartala', name: 'Agartala (Tripura · Northeast)' },
+  { slug: 'kochi', name: 'Kochi (Kerala)' },
+  { slug: 'lucknow', name: 'Lucknow (Uttar Pradesh)' },
+  { slug: 'indore', name: 'Indore (Madhya Pradesh)' },
 ];
 
 function cleanCell(value) {

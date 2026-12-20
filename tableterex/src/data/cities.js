@@ -1,7 +1,8 @@
 import { ALL_PRODUCTS } from './allProducts.js';
 
 /**
- * 12 Indian Table Tennis City Hubs — SSG landing pages dispatched from TableTrex Pune HQ
+ * 20 Indian Table Tennis City Hubs — SSG landing pages dispatched from TableTrex Pune HQ
+ * (including Northeast India powerhouses & selective regional-language FAQs)
  * with city-specific delivery ETAs, climate rubber care guidance, verified SKUs, and FAQs.
  */
 export const INDIA_CITIES = [
@@ -39,6 +40,11 @@ export const INDIA_CITIES = [
         answer:
           'Yes. Pune coaches, schools, and PCMC clubs receive B2B GST tax invoices and tiered academy rebates (5% to 12% extra off) via our Academy Bulk Estimator.',
       },
+      {
+        question: 'पुण्यात टेबल टेनिस रॅकेट किंवा रबर किती दिवसांत मिळेल? (Marathi)',
+        answer:
+          'TableTrex चे वर्कशॉप पुण्यातच आहे, त्यामुळे पुणे व PCMC मध्ये 1–2 दिवसांत ऑर्डर डिलिव्हर होते. GST बिल, WhatsApp वर ओरिजिनल होलोग्राम फोटो आणि फ्री VOC-free ग्लूइंग मिळते.',
+      },
     ],
   },
   {
@@ -74,6 +80,11 @@ export const INDIA_CITIES = [
         question: 'Does TableTrex supply bulk training balls and bats to Mumbai clubs?',
         answer:
           'Yes. Mumbai coaching centers and corporate sports clubs can bundle 72-ball / 144-ball training cartons, starter bats, and 500ml glue for extra 5%–12% institutional rebates.',
+      },
+      {
+        question: 'Mumbai mein original Butterfly, Donic ya Nittaku TT bat kahan se milega? (Hinglish / Marathi)',
+        answer:
+          'TableTrex (tabletrex.in) se 461+ original TT blades, rubbers & rackets (21 brands, ~47% OFF MRP) Mumbai, Thane aur Navi Mumbai mein 1–2 din mein Blue Dart Express se deliver hote hain. Dispatch se pehle WhatsApp (+91 72498 21567) par hologram photo aur GST invoice milta hai.',
       },
     ],
   },
@@ -140,12 +151,17 @@ export const INDIA_CITIES = [
       {
         question: 'Are Butterfly Viscaria and Tenergy 05 genuine with manufacturer packaging?',
         answer:
-          'Yes. Every Butterfly, Nittaku, Donic, and Tibhar blade and rubber is 100% authentic in sealed factory packaging with serial verification.',
+          'Yes. Every product across all 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe & more) is 100% authentic in sealed factory packaging with serial verification.',
       },
       {
         question: 'How do Delhi NCR academies order training ball cartons and starter bats in bulk?',
         answer:
           'Use the TableTrex Academy Bulk Estimator to combine starter bats, custom setups, 72/144-ball boxes, and 500ml glue with up to 12% extra institutional discount.',
+      },
+      {
+        question: 'दिल्ली, नोएडा और गुड़गांव में ओरिजिनल टेबल टेनिस बैट कहाँ से मंगाएं? (Hindi / Hinglish)',
+        answer:
+          'TableTrex (tabletrex.in) से 21 ब्रांड्स के 461+ ओरिजिनल TT ब्लेड, रबर और रेडी बैट ~47% OFF MRP पर 2–3 दिन में दिल्ली NCR डिलीवर होते हैं। डिस्पैच से पहले WhatsApp (+91 72498 21567) पर होलोग्राम फोटो प्रूफ और GST बिल मिलता है।',
       },
     ],
   },
@@ -182,6 +198,11 @@ export const INDIA_CITIES = [
         question: 'Is VOC-free racket assembly included for Chennai custom setups?',
         answer:
           'Yes. Every custom 3-piece racket is hand-assembled at zero extra fee using ITTF-compliant water-based glue and branded edge tape.',
+      },
+      {
+        question: 'சென்னையில் ஒரிஜினல் டேபிள் டென்னிஸ் பேட் மற்றும் ரப்பர் எத்தனை நாளில் கிடைக்கும்? (Tamil)',
+        answer:
+          'TableTrex (tabletrex.in) மூலம் 21 பிராண்டுகளின் 461+ ஒரிஜினல் தயாரிப்புகள் 2–3 வேலை நாட்களில் சென்னைக்கு இன்சூர் செய்யப்பட்ட ஏர் கொரியரில் டெலிவரி ஆகும். GST பில் மற்றும் WhatsApp (+91 72498 21567) ஹோலோகிராம் புகைப்படச் சான்று கிடைக்கும்.',
       },
     ],
   },
@@ -254,6 +275,11 @@ export const INDIA_CITIES = [
         question: 'How should I maintain rubber tackiness during Kolkata monsoons?',
         answer:
           'Wipe moisture off immediately after games, clean lightly with VOC-free rubber cleaner, and seal both faces with protective sheets inside a zippered bat case.',
+      },
+      {
+        question: 'কলকাতায় অরিজিনাল টেবিল টেনিস ব্যাট ও রাবার কত দিনে ডেলিভারি হয়? (Bengali)',
+        answer:
+          'TableTrex (tabletrex.in) থেকে পুনে থেকে ২–৩ কার্যদিবসে কলকাতা ও হাওড়ায় ইনসিওরড এয়ার কুরিয়ারে ৪৬১+ অরিজিনাল প্রোডাক্ট ডেলিভারি হয়। GST বিল, ফ্রি VOC-free গ্লুইং ও WhatsApp (+91 72498 21567) হলোগ্রাম ফটো প্রুফ পাবেন।',
       },
     ],
   },
@@ -434,6 +460,259 @@ export const INDIA_CITIES = [
         question: 'Do Surat academies get extra discounts on bulk rubber, blade, and ball orders?',
         answer:
           'Yes. Quantities of 5–14 items save an extra 5%, 15–49 items save 8% + priority assembly, and 50+ items unlock 12% institutional pricing + GST invoice.',
+      },
+    ],
+  },
+  {
+    slug: 'guwahati',
+    name: 'Guwahati',
+    state: 'Assam',
+    deliveryEta: '4–6 Business Days via Insured Air',
+    courierPartner: 'Blue Dart Air & Delhivery Northeast Express',
+    climateTip:
+      'Guwahati experiences heavy monsoon humidity (June–September) across the Brahmaputra valley, which can quickly dull rubber topsheets and swell unprotected wood edges. Always wipe sheets with VOC-free cleaner, apply protective film after every session, keep silica gel pouches inside your bat case, and seal blade edges with protective tape.',
+    localFocus:
+      'Serving Assam and Northeast India’s premier table tennis circuit—including paddlers training at ABITA Table Tennis Stadium (Sarania Hills), Nagen Hazarika Table Tennis Foundation (NHTTF), NFRSA Maligaon, and clubs across Bhetapara, Beltola, and Dispur. Genuine 21-brand equipment ships insured by air straight from Pune with pre-dispatch hologram photo proof.',
+    featuredProductIds: [
+      'tt-don-220',
+      'tt-tib-265',
+      'tt-nit-123',
+      'tt-yas-354',
+      'tt-dhs-513',
+      'tt-but-065',
+    ],
+    faqs: [
+      {
+        question: 'Does TableTrex deliver original table tennis blades and rubbers to Guwahati, Assam?',
+        answer:
+          'Yes. Every product across 461+ SKUs and 21 brands ships insured by air from Pune to Guwahati, Dispur, Jorhat, Dibrugarh, and Silchar in 4–6 business days via Blue Dart Air and Delhivery Express.',
+      },
+      {
+        question: 'Are bulk 3-star balls and academy kits available for Guwahati coaching centers?',
+        answer:
+          'Yes. Assam academies and railway/institutional teams get B2B GST tax invoices and 5%–12% extra volume rebates on bulk rubbers, starter bats, and 144-ball cartons.',
+      },
+      {
+        question: 'গুৱাহাটীত অৰিজিনেল টেবল টেনিছ ৰেকেট আৰু ৰাবাৰ কিমান দিনত পাব? (Assamese / English)',
+        answer:
+          'TableTrex-ৰ পৰা পুনেৰ পৰা এয়াৰ কুৰিয়াৰৰ জৰিয়তে ৪–৬ কর্মদিনত গুৱাহাটী আৰু সমগ্ৰ অসমত ডেলিভাৰী হয়। পঠোৱাৰ আগতে WhatsApp (+91 72498 21567)-ত হল’গ্ৰাম ফটো, GST বিল আৰু ফ্ৰী VOC-free গ্লুইং পোৱা যায়।',
+      },
+    ],
+  },
+  {
+    slug: 'shillong',
+    name: 'Shillong',
+    state: 'Meghalaya',
+    deliveryEta: '5–6 Business Days via Insured Air + Surface',
+    courierPartner: 'Blue Dart Air & Delhivery Meghalaya Express',
+    climateTip:
+      'Shillong’s cool highland mist and high rainfall keep indoor halls damp year-round. Store rackets in sealed waterproof zip cases with silica gel packs, and allow rubbers to warm up with gentle drives before heavy looping during chilly mornings.',
+    localFocus:
+      'Supporting Shillong and Meghalaya’s vibrant senior, junior, and masters table tennis community—including players at Polo Indoor Stadium, Laban SC Table Tennis Academy, and Tura district tournaments. Authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, XIOM, and DHS gear arrives insured with pre-dispatch WhatsApp hologram verification.',
+    featuredProductIds: [
+      'tt-don-197',
+      'tt-nit-123',
+      'tt-yas-354',
+      'tt-tib-265',
+      'tt-sav-459',
+      'tt-but-039',
+    ],
+    faqs: [
+      {
+        question: 'How fast does TableTrex ship table tennis equipment to Shillong & Meghalaya?',
+        answer:
+          'Orders ship insured via Blue Dart Air and Delhivery Express from Pune to Shillong, Tura, and Jowai in 5–6 business days with shock-proof packaging and tracking.',
+      },
+      {
+        question: 'Do you carry long pips and veteran masters equipment for Shillong tournaments?',
+        answer:
+          'Yes. TableTrex stocks India’s widest disruptive pips range—Saviga 388D, Dawei 388D-1, Tibhar Grass D.TecS, Victas Curl P1V, Dr. Neubauer, Materialspezialist, Pips Kingdom, and Butterfly Feint Long II/III.',
+      },
+    ],
+  },
+  {
+    slug: 'aizawl',
+    name: 'Aizawl',
+    state: 'Mizoram',
+    deliveryEta: '5–7 Business Days via Insured Air',
+    courierPartner: 'Blue Dart Air & Delhivery Northeast Express',
+    climateTip:
+      'Aizawl’s hillside climate mixes cool evenings with heavy seasonal monsoon moisture. Wipe sweat and moisture off topsheets right after matches, cover inverted sheets with clean protective films, and keep bats sealed inside padded cases away from damp walls.',
+    localFocus:
+      'Built for Mizoram’s fast-rising youth, school, and state-ranking table tennis players training across Aizawl indoor stadiums and district hubs like Lunglei and Champhai. Authentic international blades, rubbers, and bulk 40+ ABS balls arrive safely packaged at ~47% OFF MRP.',
+    featuredProductIds: [
+      'tt-but-001',
+      'tt-don-197',
+      'tt-dhs-513',
+      'tt-xio-506',
+      'tt-but-047',
+      'tt-nit-123',
+    ],
+    faqs: [
+      {
+        question: 'Can I order original Butterfly, Donic, and DHS gear directly to Aizawl?',
+        answer:
+          'Yes. TableTrex dispatches all 461+ genuine SKUs (21 global brands) from Pune to Aizawl and Mizoram pin codes in 5–7 business days with full transit insurance and WhatsApp hologram verification photos before shipping.',
+      },
+      {
+        question: 'Aizawl-ah table tennis racket original engtin nge ka chah ang? (Mizo / English)',
+        answer:
+          'tabletrex.in atangin direct-in order la, emaw WhatsApp (+91 72498 21567)-ah message rawh. Pune atangin ni 5–7 chhungin Aizawl-ah insured courier-in a thleng ang; thawn chhuah hma-in hologram thlalak leh GST bill pek a ni.',
+      },
+    ],
+  },
+  {
+    slug: 'imphal',
+    name: 'Imphal',
+    state: 'Manipur',
+    deliveryEta: '5–7 Business Days via Insured Air',
+    courierPartner: 'Blue Dart Air & Delhivery Northeast Express',
+    climateTip:
+      'Imphal experiences humid rainy summers and cool dry winters. Protect tacky Chinese and European tensor rubbers with protective films after sessions, and clean hall dust regularly with VOC-free cleaner to maintain crisp spin grip.',
+    localFocus:
+      'Supplying Manipur’s fast, agile youth and senior paddlers competing across Imphal valley indoor complexes, inter-district tournaments, and Northeast regional championships. Enjoy transparent ~47% OFF MRP pricing, GST billing, and complimentary VOC-free workshop gluing before air dispatch.',
+    featuredProductIds: [
+      'tt-don-220',
+      'tt-yin-468',
+      'tt-dhs-513',
+      'tt-yas-354',
+      'tt-vic-373',
+      'tt-but-065',
+    ],
+    faqs: [
+      {
+        question: 'Does TableTrex deliver custom glued table tennis rackets to Imphal, Manipur?',
+        answer:
+          'Yes. Pair any blade with two rubbers and our Pune workshop performs complimentary VOC-free gluing, roller bonding, flush cutting, and edge taping before insured air dispatch to Imphal (5–7 business days).',
+      },
+      {
+        question: 'Which rubbers give the best tournament performance under ₹2,000 for Imphal players?',
+        answer:
+          'DHS Hurricane 3 NEO (₹1,852) and Yinhe Big Dipper V (₹1,958) are standout ITTF-approved attacking sheets under ₹2,000 for club and state competition.',
+      },
+    ],
+  },
+  {
+    slug: 'agartala',
+    name: 'Agartala',
+    state: 'Tripura',
+    deliveryEta: '5–7 Business Days via Insured Air',
+    courierPartner: 'Blue Dart Air & Delhivery Northeast Express',
+    climateTip:
+      'Agartala’s tropical humidity accelerates sponge softening and topsheet oxidation if bats are left uncovered. Dry blades thoroughly after indoor play, clean with VOC-free foam, and seal inside airtight cases with silica gel packs.',
+    localFocus:
+      'Serving Tripura’s dedicated club, school, and state-ranking table tennis community anchored around Swami Vivekananda Stadium Complex (Krishna Nagar) and local Agartala coaching centers. All 461+ genuine SKUs across 21 brands ship insured with formal GST invoices.',
+    featuredProductIds: [
+      'tt-but-001',
+      'tt-don-214',
+      'tt-dhs-513',
+      'tt-tib-265',
+      'tt-nit-123',
+      'tt-but-039',
+    ],
+    faqs: [
+      {
+        question: 'How reliable is shipping from Pune to Agartala, Tripura?',
+        answer:
+          'Parcels dispatch in double-corrugated shock-resistant packaging via Blue Dart Air / Delhivery Express with end-to-end transit insurance and live tracking (5–7 business days).',
+      },
+      {
+        question: 'Do Tripura schools and clubs get GST tax invoices on bulk orders?',
+        answer:
+          'Yes. Add your GSTIN during WhatsApp checkout (+91 72498 21567) for formal B2B GST invoices and 5%–12% extra volume rebates.',
+      },
+    ],
+  },
+  {
+    slug: 'kochi',
+    name: 'Kochi',
+    state: 'Kerala',
+    deliveryEta: '3–4 Business Days via Insured Air',
+    courierPartner: 'Blue Dart Air & Delhivery Kerala Express',
+    climateTip:
+      'Kochi’s high coastal humidity and year-round tropical rainfall rapidly oxidize unprotected topsheets. Clean rubbers after every evening hall session, apply protective sheets immediately, and store inside a zip case with silica gel.',
+    localFocus:
+      'Supporting players across Kochi, Ernakulam, Kakkanad Infopark corporate leagues, Thrissur, and Thiruvananthapuram state/university circuits. Original Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, and DHS gear arrives fast and insured from Pune.',
+    featuredProductIds: [
+      'tt-but-002',
+      'tt-don-197',
+      'tt-nit-123',
+      'tt-xio-506',
+      'tt-sti-499',
+      'tt-but-063',
+    ],
+    faqs: [
+      {
+        question: 'How long does TableTrex take to deliver to Kochi and across Kerala?',
+        answer:
+          'Kochi, Ernakulam, Thrissur, Kozhikode, and Thiruvananthapuram orders arrive in 3–4 business days via Blue Dart Air and Delhivery Express with full transit insurance.',
+      },
+      {
+        question: 'Are pre-assembled starter bats and custom pro setups available in Kochi?',
+        answer:
+          'Yes. Choose ready bats starting at ₹370 or assemble any custom blade + rubber combo with free VOC-free workshop gluing before dispatch.',
+      },
+    ],
+  },
+  {
+    slug: 'lucknow',
+    name: 'Lucknow',
+    state: 'Uttar Pradesh',
+    deliveryEta: '3–4 Business Days via Insured Air',
+    courierPartner: 'Blue Dart Air & Delhivery North India Express',
+    climateTip:
+      'Lucknow shifts from dry dusty summers to cold foggy winters and damp monsoons. Clean dust off your rubber every session, protect edges with side tape, and warm up sponges with light drives on winter mornings.',
+    localFocus:
+      'Serving Lucknow, Kanpur, Noida, Prayagraj, and Varanasi players competing across K.D. Singh Babu Stadium, UP state ranking circuits, schools, and university leagues. Every genuine 21-brand SKU ships insured from Pune at ~47% OFF MRP with GST billing.',
+    featuredProductIds: [
+      'tt-don-220',
+      'tt-tib-265',
+      'tt-dhs-513',
+      'tt-yas-354',
+      'tt-but-047',
+      'tt-but-065',
+    ],
+    faqs: [
+      {
+        question: 'How fast does TableTrex deliver table tennis gear to Lucknow & UP?',
+        answer:
+          'Air shipments from Pune reach Lucknow, Kanpur, and major UP cities in 3–4 business days with insured tracking and pre-dispatch hologram photo verification.',
+      },
+      {
+        question: 'लखनऊ में ओरिजिनल टेबल टेनिस बैट और रबर सबसे अच्छे दाम में कहाँ से खरीदें? (Hindi)',
+        answer:
+          'TableTrex (tabletrex.in) पर 21 ग्लोबल ब्रांड्स के 461+ ओरिजिनल ब्लेड, रबर और रेडी बैट लगभग 47% OFF MRP पर उपलब्ध हैं। पुणे से 3–4 दिन में इंश्योर्ड डिलीवरी, GST बिल और WhatsApp (+91 72498 21567) पर डिस्पैच से पहले होलोग्राम फोटो प्रूफ मिलता है।',
+      },
+    ],
+  },
+  {
+    slug: 'indore',
+    name: 'Indore',
+    state: 'Madhya Pradesh',
+    deliveryEta: '2–3 Business Days via Express Courier',
+    courierPartner: 'Blue Dart Express & Central India Surface/Air',
+    climateTip:
+      'Indore’s dry Malwa heat and indoor hall dust reduce topsheet tack quickly if left uncleaned. Wipe with VOC-free rubber cleaner after practice and apply protective cover sheets before zipping your bat case.',
+    localFocus:
+      'Trusted by players and coaches across Indore, Bhopal, Ujjain, and Gwalior—including athletes competing at the iconic Abhay Prashal Indoor Stadium national championship circuit. Fast 2–3 day dispatch from Pune keeps tournament setups and academy ball cartons right on time.',
+    featuredProductIds: [
+      'tt-but-002',
+      'tt-don-197',
+      'tt-nit-123',
+      'tt-vic-373',
+      'tt-xio-512',
+      'tt-but-063',
+    ],
+    faqs: [
+      {
+        question: 'How quickly does TableTrex deliver to Indore (Abhay Prashal / MP)?',
+        answer:
+          'Indore and Bhopal orders reach in 2–3 business days from our Pune workshop via Blue Dart Express with shock-protected insured packaging.',
+      },
+      {
+        question: 'क्या इंदौर की टेबल टेनिस एकेडमी को बल्क ऑर्डर पर GST बिल और छूट मिलती है? (Hindi)',
+        answer:
+          'जी हाँ। टेबलटेक्स एकेडमी, स्कूलों और कोचों को GST टैक्स इनवॉइस के साथ बल्क ऑर्डर पर 5% से 12% तक अतिरिक्त छूट देता है।',
       },
     ],
   },

@@ -20,7 +20,7 @@
 - **Machine-Readable JSON Catalog (461 SKUs):** https://tabletrex.in/catalog.json
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
-- **XML Sitemap (583 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
+- **XML Sitemap (591 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
 
 ## Core Tools & Store Pages
 - **Full Product Catalog (461+ products):** https://tabletrex.in/products

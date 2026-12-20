@@ -786,7 +786,7 @@ export default async function IndiaCityHubPage({ params }) {
             </div>
           </section>
 
-          <section className="city-hubs-wrap" aria-label="All 12 Indian City Delivery Hubs">
+          <section className="city-hubs-wrap" aria-label="All 20 Indian City Delivery Hubs">
             <h2 className="city-h2">All 12 Pan-India City Delivery Hubs</h2>
             <div className="city-hub-pills">
               {INDIA_CITIES.map((hub) => {

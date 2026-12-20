@@ -51,6 +51,14 @@ const CITY_SLUGS = [
   'nagpur',
   'jaipur',
   'surat',
+  'guwahati',
+  'shillong',
+  'aizawl',
+  'imphal',
+  'agartala',
+  'kochi',
+  'lucknow',
+  'indore',
 ];
 
 export default function sitemap() {
