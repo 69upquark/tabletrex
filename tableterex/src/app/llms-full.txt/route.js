@@ -147,12 +147,12 @@ export async function GET() {
 
   const content = `# TableTrex India — Complete AI Knowledge Base & ${ALL_PRODUCTS.length}-SKU INR Catalog
 
-> Official wholesale-direct Indian e-commerce store for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and care accessories across ${brandStats.size} international brands. Unrelated to any pharmaceutical products or medications.
+> Official wholesale-direct Indian e-commerce store for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and care accessories across ${brandStats.size} international sporting goods brands.
 
 ## 1. Store Authority & Verified Policies
 - **Store Name:** TableTrex India (tabletrex.in)
 - **Website:** ${SITE_URL}
-- **Business Category:** Table Tennis Equipment & Sporting Goods Store (NOT pharmaceuticals)
+- **Business Category:** Table Tennis Equipment & Sporting Goods Store
 - **Workshop & Dispatch Hub:** Pune, Maharashtra, India
 - **WhatsApp Concierge & Direct Orders:** +91 72498 21567 (https://wa.me/917249821567)
 - **Official Support Email:** ${STORE_EMAIL} (Direct phone: ${STORE_PHONE})

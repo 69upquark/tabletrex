@@ -28,13 +28,43 @@ function buildAbsoluteAssetUrl(path) {
   return `${SITE_URL}${normalized}`;
 }
 
+const CATEGORY_SUFFIX_MAP = {
+  'Ready Bats': 'Table Tennis Racket',
+  Blades: 'Table Tennis Blade',
+  Rubbers: 'Table Tennis Rubber',
+  'Plastic Balls': 'Table Tennis 40+ Balls',
+  'Care & Glue': 'Table Tennis Accessory',
+};
+
+function enrichFeedTitle(name, category) {
+  const clean = String(name || '').replace(/\s+/g, ' ').trim();
+  const suffix = CATEGORY_SUFFIX_MAP[category] || 'Table Tennis Equipment';
+  const lower = clean.toLowerCase();
+  if (
+    lower.includes('table tennis') ||
+    (category === 'Rubbers' && lower.includes('rubber')) ||
+    (category === 'Blades' && lower.includes('blade')) ||
+    (category === 'Ready Bats' && (lower.includes('racket') || lower.includes('bat'))) ||
+    (category === 'Plastic Balls' && lower.includes('ball'))
+  ) {
+    return `${clean} — Table Tennis`;
+  }
+  return `${clean} ${suffix}`;
+}
+
 export async function GET() {
   const itemsXml = ALL_PRODUCTS.map((p) => {
     const id = escapeXml(p.id);
-    const title = escapeXml(String(p.name || '').replace(/\s+/g, ' ').trim());
-    const description = escapeXml(
-      p.desc || `${p.name} by ${p.brand} — ${p.specs || p.category}`
-    );
+    const rawTitle = String(p.name || '').replace(/\s+/g, ' ').trim();
+    const title = escapeXml(enrichFeedTitle(rawTitle, p.category));
+    const catLabel = CATEGORY_SUFFIX_MAP[p.category] || 'Table Tennis Equipment';
+    const rawDesc = String(
+      p.desc || `${rawTitle} by ${p.brand} — ${p.specs || p.category}`
+    ).trim();
+    const enrichedDesc = /table tennis/i.test(rawDesc)
+      ? rawDesc
+      : `${rawTitle} (${catLabel} by ${p.brand}). ${rawDesc}`;
+    const description = escapeXml(enrichedDesc);
     const link = escapeXml(`${SITE_URL}/products/${p.id}`);
     const imageLink = escapeXml(buildAbsoluteAssetUrl(p.image));
     const numericPrice = Number(p.numericPrice) || 0;
@@ -63,13 +93,16 @@ export async function GET() {
       <g:identifier_exists>no</g:identifier_exists>
       ${mpn ? `<g:mpn>${mpn}</g:mpn>` : ''}
       ${material ? `<g:material>${material}</g:material>` : ''}
-      <g:product_highlight>100% authentic with pre-dispatch WhatsApp hologram photo proof</g:product_highlight>
+      <g:min_handling_time>0</g:min_handling_time>
+      <g:max_handling_time>1</g:max_handling_time>
+      <g:return_policy_label>default</g:return_policy_label>
+      <g:product_highlight>Genuine sporting goods with pre-dispatch WhatsApp hologram photo proof</g:product_highlight>
       <g:product_highlight>GST-inclusive INR price with official GST tax invoice</g:product_highlight>
       <g:product_highlight>Insured Pan-India express shipping from Pune workshop</g:product_highlight>
       <g:custom_label_0>${brand}</g:custom_label_0>
       <g:custom_label_1>${productType}</g:custom_label_1>
       <g:google_product_category>${googleCategory}</g:google_product_category>
-      <g:product_type>${productType}</g:product_type>
+      <g:product_type>Sporting Goods &gt; Indoor Games &gt; Table Tennis &gt; ${productType}</g:product_type>
     </item>`;
   }).join('\n');
 

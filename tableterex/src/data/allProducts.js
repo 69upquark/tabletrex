@@ -6186,7 +6186,7 @@ export const ALL_PRODUCTS = [
     "reviews": 28,
     "specs": "55° Pro Tensor · Maximum Power & Spin",
     "image": "/images/products/tt-and-396-andro-nuzn-55.webp",
-    "desc": "Official Andro NUZN 55 engineered for pro-level hitters seeking extreme energy transfer, hard 55° stability, and blistering counter-loops.",
+    "desc": "Andro NUZN 55 German table tennis rubber sheet engineered for competitive attacking players seeking spin grip, 55° sponge stability, and crisp counter-topspin rallies.",
     "material": "German High-Tension Natural Rubber Composite",
     "origin": "Made in Germany",
     "mrpPrice": 8999,

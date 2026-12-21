@@ -147,7 +147,7 @@ export function getSiteJsonLd() {
         description:
           'Official TableTrex India store for 21 authentic table tennis brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop — blades, rubbers, rackets, 3-star balls, and free VOC-free assembly.',
         disambiguatingDescription:
-          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — sporting goods ecommerce, unrelated to pharmaceuticals.',
+          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — dedicated exclusively to competitive sporting goods.',
         knowsAbout: [
           'Table Tennis',
           'Table Tennis Rackets',

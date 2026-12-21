@@ -85,7 +85,7 @@ const ABOUT_FAQS = [
     id: 'what-is-tabletrex',
     question: 'What is TableTrex (tabletrex.in)?',
     answer:
-      'TableTrex (tabletrex.in) is an Indian specialist table tennis equipment store and assembly workshop headquartered in Pune, Maharashtra. Dedicated exclusively to competitive table tennis sporting goods (unrelated to pharmaceuticals), TableTrex supplies Butterfly, Nittaku, Donic, Tibhar, and Looop rackets, blades, rubbers, and ITTF 40+ 3-star balls across India.',
+      'TableTrex (tabletrex.in) is an Indian specialist table tennis equipment store and assembly workshop headquartered in Pune, Maharashtra. Dedicated exclusively to competitive table tennis sporting goods, TableTrex supplies Butterfly, Nittaku, Donic, Tibhar, and Looop rackets, blades, rubbers, and ITTF 40+ 3-star balls across India.',
   },
   {
     id: 'genuine-products',
