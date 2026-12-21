@@ -2053,6 +2053,7 @@ export default function AdminStockClient() {
                         <div style={{ fontSize: '0.82rem', color: '#2B2823', lineHeight: 1.45 }}>
                           <strong>{ord.customerName || 'Guest'}</strong>
                           {ord.customerPhone ? ` · ${ord.customerPhone}` : ''}
+                          {ord.customerEmail ? ` · ${ord.customerEmail}` : ''}
                           {ord.cityPincode ? ` · ${ord.cityPincode}` : ''}
                         </div>
 
@@ -2087,6 +2088,15 @@ export default function AdminStockClient() {
                                 style={{ padding: '6px 12px', fontSize: '0.74rem', background: '#25D366', color: '#fff', textDecoration: 'none' }}
                               >
                                 WhatsApp Buyer
+                              </a>
+                            )}
+                            {ord.customerEmail && (
+                              <a
+                                href={`mailto:${ord.customerEmail}?subject=${encodeURIComponent(`TableTrex Order ${ord.orderRef} Confirmation`)}&body=${encodeURIComponent(waConfirmMsg)}`}
+                                className="tt-btn tt-btn-ghost"
+                                style={{ padding: '6px 12px', fontSize: '0.74rem', textDecoration: 'none' }}
+                              >
+                                Email Buyer
                               </a>
                             )}
                           </div>

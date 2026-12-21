@@ -260,10 +260,11 @@ function formatNotifyText(notifySummary) {
     const orderRef = notifySummary.order_ref || 'NEW';
     const customer = notifySummary.customer_name || 'Guest';
     const phone = notifySummary.customer_phone ? ` (${notifySummary.customer_phone})` : '';
+    const email = notifySummary.customer_email ? ` · ${notifySummary.customer_email}` : '';
     const city = notifySummary.city_pincode || 'India';
     const mode = notifySummary.payment_method ? ` · ${notifySummary.payment_method}` : '';
     const total = Number(notifySummary.total_inr || 0).toLocaleString('en-IN');
-    return `TableTrex Order ${orderRef}: ₹${total} · ${customer}${phone} · ${city}${mode} [${notifySummary.source}]`;
+    return `TableTrex Order ${orderRef}: ₹${total} · ${customer}${phone}${email} · ${city}${mode} [${notifySummary.source}]`;
   }
   const leadLabel = notifySummary.type || 'lead';
   const name = notifySummary.name || 'Visitor';
@@ -415,6 +416,7 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
       const orderRef = cleanStr(payload.order_ref ?? payload.orderRef ?? meta.order_ref, 64);
       const customerName = cleanStr(payload.customer_name ?? payload.customerName ?? payload.name ?? meta.customer_name, 128);
       const customerPhone = cleanStr(payload.customer_phone ?? payload.customerPhone ?? payload.phone ?? meta.customer_phone, 32);
+      const customerEmail = cleanStr(payload.customer_email ?? payload.customerEmail ?? payload.email ?? meta.customer_email, 160);
       const cityPincode = cleanStr(payload.city_pincode ?? payload.cityPincode ?? payload.pincode ?? meta.city_pincode, 128);
       const paymentMethod = cleanStr(payload.payment_method ?? payload.paymentMethod ?? meta.payment_method, 64);
       const freeAssembly = payload.free_assembly ?? payload.freeAssembly ?? meta.free_assembly ? 1 : 0;
@@ -426,10 +428,10 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
         db
           .prepare(
             `INSERT INTO orders (
-              ts, day_ist, order_ref, customer_name, customer_phone, city_pincode,
+              ts, day_ist, order_ref, customer_name, customer_phone, customer_email, city_pincode,
               payment_method, free_assembly, promo_code, total_inr, items_json,
               source, campaign, ref, status
-            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, 'initiated')`
+            ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 'initiated')`
           )
           .bind(
             nowMs,
@@ -437,6 +439,7 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
             orderRef,
             customerName,
             customerPhone,
+            customerEmail,
             cityPincode,
             paymentMethod,
             freeAssembly,
@@ -455,6 +458,7 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
         order_ref: orderRef,
         customer_name: customerName,
         customer_phone: customerPhone,
+        customer_email: customerEmail,
         city_pincode: cityPincode,
         payment_method: paymentMethod,
         total_inr: totalInr,
@@ -1177,6 +1181,7 @@ async function handleAdminRoute(request, env, pathname, method) {
             orderRef: o.order_ref || `TTX-${o.id}`,
             customerName: o.customer_name || 'Guest',
             customerPhone: o.customer_phone || '',
+            customerEmail: o.customer_email || '',
             cityPincode: o.city_pincode || '',
             paymentMethod: o.payment_method || 'UPI',
             freeAssembly: Boolean(o.free_assembly),

@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS orders (
   order_ref TEXT,
   customer_name TEXT,
   customer_phone TEXT,
+  customer_email TEXT,
   city_pincode TEXT,
   payment_method TEXT,
   free_assembly INTEGER DEFAULT 0,

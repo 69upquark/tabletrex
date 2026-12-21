@@ -244,6 +244,9 @@ export default function StoreDrawer({
 
   const phoneDigits = (customer.phone || '').replace(/\D/g, '');
   const showPhoneHint = Boolean(customer.phone?.trim()) && phoneDigits.length < 10;
+  const emailTrimmed = (customer.email || '').trim();
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed);
+  const showEmailHint = Boolean(emailTrimmed) && !isEmailValid;
 
   const whatsAppUrl = getWhatsAppCartUrl(cart, cartTotal, {
     customer,
@@ -283,6 +286,7 @@ export default function StoreDrawer({
         order_ref: orderRef,
         customer_name: (customer.name || '').trim(),
         customer_phone: (customer.phone || '').trim(),
+        customer_email: (customer.email || '').trim(),
         city_pincode: (customer.cityPincode || '').trim(),
         address: (customer.address || '').trim(),
         payment_method: paymentLabel,
@@ -320,8 +324,12 @@ export default function StoreDrawer({
   const handleDirectOrderSubmit = () => {
     const cleanName = (customer.name || '').trim();
     const digits = (customer.phone || '').replace(/\D/g, '');
-    if (!cleanName || digits.length < 10) {
-      setDirectOrderError('Please enter your Full Name and 10-digit mobile number in Delivery & Payment above.');
+    const cleanEmail = (customer.email || '').trim();
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
+    if (!cleanName || digits.length < 10 || !validEmail) {
+      setDirectOrderError(
+        'Please enter your Full Name, 10-digit Mobile Number, and valid Email Address above so we can confirm your order.'
+      );
       return;
     }
     setDirectOrderError('');
@@ -1006,14 +1014,27 @@ export default function StoreDrawer({
                       type="tel"
                       value={customer.phone || ''}
                       onChange={(e) => setCustomer({ phone: e.target.value })}
-                      placeholder="10-digit Mobile / WhatsApp"
+                      placeholder="10-digit Mobile / WhatsApp *"
                       aria-label="10-digit Mobile or WhatsApp Number"
                       style={inputStyle}
                     />
                   </div>
+                  <input
+                    type="email"
+                    value={customer.email || ''}
+                    onChange={(e) => setCustomer({ email: e.target.value })}
+                    placeholder="Email Address *"
+                    aria-label="Email Address"
+                    style={inputStyle}
+                  />
                   {showPhoneHint && (
                     <div style={{ fontSize: '0.68rem', color: '#b42318', fontWeight: 600 }}>
                       Enter 10-digit mobile number
+                    </div>
+                  )}
+                  {showEmailHint && (
+                    <div style={{ fontSize: '0.68rem', color: '#b42318', fontWeight: 600 }}>
+                      Enter a valid email address
                     </div>
                   )}
 
@@ -1429,7 +1450,7 @@ export default function StoreDrawer({
                   ✓ Order Received — {directOrderSnapshot.orderRef}
                 </div>
                 <p style={{ margin: '0 0 10px', fontSize: '0.72rem', color: '#111110', lineHeight: 1.45 }}>
-                  Saved for <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong>. Our Pune desk will call or SMS <strong>{directOrderSnapshot.phone}</strong> shortly to confirm stock &amp; UPI/payment details.
+                  Saved for <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong>. Our Pune desk will contact you on <strong>{directOrderSnapshot.phone}</strong>{customer.email?.trim() ? <> / <strong>{customer.email.trim()}</strong></> : null} shortly to confirm stock &amp; payment details.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   <button

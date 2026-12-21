@@ -11,6 +11,7 @@ const EMPTY_LIST = [];
 export const DEFAULT_CUSTOMER_DETAILS = Object.freeze({
   name: '',
   phone: '',
+  email: '',
   cityPincode: '',
   address: '',
   paymentMethod: 'UPI',
