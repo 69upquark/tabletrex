@@ -626,6 +626,34 @@ export default function AdminStockClient() {
     }
   };
 
+  const handleDeleteOrder = async (orderId, orderRef) => {
+    if (!cloudSynced || !activePin) return;
+    if (!window.confirm(`Delete enquiry ${orderRef || orderId}? This cannot be undone.`)) {
+      return;
+    }
+    setUpdatingOrderId(orderId);
+    try {
+      const res = await fetch('/api/admin/order', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify({ id: orderId }),
+      });
+      if (res.ok) {
+        setOrders((prev) => prev.filter((o) => o.id !== orderId));
+        showToast(`Deleted enquiry ${orderRef || orderId}`);
+      } else {
+        showToast('Could not delete enquiry');
+      }
+    } catch {
+      showToast('Network error deleting enquiry');
+    } finally {
+      setUpdatingOrderId(null);
+    }
+  };
+
   const handleLock = () => {
     setUnlocked(false);
     setActivePin('');
@@ -2120,19 +2148,30 @@ export default function AdminStockClient() {
                             )}
                           </div>
 
-                          <select
-                            aria-label={`Order status for ${ord.orderRef}`}
-                            value={ord.status}
-                            disabled={updatingOrderId === ord.id}
-                            onChange={(e) => handleUpdateOrderStatus(ord.id, e.target.value)}
-                            className="tt-input"
-                            style={{ width: 'auto', minWidth: '140px', padding: '6px 10px', fontSize: '0.76rem' }}
-                          >
-                            <option value="initiated">Enquiry (Not Confirmed)</option>
-                            <option value="confirmed">Confirmed</option>
-                            <option value="shipped">Shipped</option>
-                            <option value="cancelled">Cancelled</option>
-                          </select>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                            <select
+                              aria-label={`Order status for ${ord.orderRef}`}
+                              value={ord.status}
+                              disabled={updatingOrderId === ord.id}
+                              onChange={(e) => handleUpdateOrderStatus(ord.id, e.target.value)}
+                              className="tt-input"
+                              style={{ width: 'auto', minWidth: '140px', padding: '6px 10px', fontSize: '0.76rem' }}
+                            >
+                              <option value="initiated">Enquiry (Not Confirmed)</option>
+                              <option value="confirmed">Confirmed</option>
+                              <option value="shipped">Shipped</option>
+                              <option value="cancelled">Cancelled</option>
+                            </select>
+                            <button
+                              type="button"
+                              disabled={updatingOrderId === ord.id}
+                              onClick={() => handleDeleteOrder(ord.id, ord.orderRef)}
+                              className="tt-btn tt-btn-ghost"
+                              style={{ padding: '6px 12px', fontSize: '0.74rem', color: '#B42318', borderColor: 'rgba(180,35,24,0.28)' }}
+                            >
+                              Delete
+                            </button>
+                          </div>
                         </div>
                       </div>
                     );

@@ -1465,7 +1465,11 @@ export default function StoreDrawer({
                   </div>
                 )}
                 <p style={{ margin: '0 0 10px', fontSize: '0.72rem', color: '#111110', lineHeight: 1.45 }}>
-                  Estimated total: <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong>. This is an <strong>order enquiry (not confirmed or paid yet)</strong> — our Pune desk will contact you on <strong>{directOrderSnapshot.phone}</strong>{customer.email?.trim() ? <> / <strong>{customer.email.trim()}</strong></> : null} to confirm stock &amp; payment details.
+                  Thanks for placing an order query. Our team will contact you and get other details to fulfill your order or queries.
+                  <br />
+                  <span style={{ opacity: 0.75 }}>
+                    Estimated total: <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong> · Contact: <strong>{directOrderSnapshot.phone}</strong>{customer.email?.trim() ? <> / <strong>{customer.email.trim()}</strong></> : null}
+                  </span>
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   <button

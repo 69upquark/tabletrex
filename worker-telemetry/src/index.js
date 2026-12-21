@@ -1227,6 +1227,22 @@ async function handleAdminRoute(request, env, pathname, method) {
     return jsonResponse({ ok: true, id, status }, 200, request, { 'Cache-Control': 'no-store' });
   }
 
+  // DELETE /api/admin/order — permanently delete an order/enquiry from /admin
+  if (pathname === '/api/admin/order' && method === 'DELETE') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const id = Number(parsed.data?.id);
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return jsonResponse({ ok: false, error: 'Valid positive order id is required' }, 400, request);
+    }
+    const delRes = await env.DB.prepare(`DELETE FROM orders WHERE id = ?1`).bind(id).run();
+    if (!delRes.meta || delRes.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Order not found' }, 404, request);
+    }
+    return jsonResponse({ ok: true, deletedId: id }, 200, request, { 'Cache-Control': 'no-store' });
+  }
+
   // POST /api/admin/seed — seed initial inventory only if D1 table is empty (or force=true on reset)
   if (pathname === '/api/admin/seed' && method === 'POST') {
     const parsed = await readBoundedJson(request, MAX_ADMIN_BODY_CHARS);
