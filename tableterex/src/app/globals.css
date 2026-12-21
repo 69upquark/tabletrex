@@ -3218,26 +3218,43 @@ body::before {
 /* Dots */
 .fresh-arc-dots {
   display: flex;
-  gap: 8px;
+  gap: 0;
   justify-content: center;
   align-items: center;
-  margin-top: 14px;
+  margin-top: 8px;
   position: relative;
   z-index: 5;
 }
 
 .fresh-arc-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.3s;
+}
+
+.fresh-arc-dot::before {
+  content: '';
+  display: block;
   width: 8px;
   height: 8px;
   border-radius: 4px;
-  background: rgba(255, 255, 255, 0.2);
-  border: none;
-  cursor: pointer;
+  background: rgba(255, 255, 255, 0.28);
   transition: width 0.3s, background 0.3s;
-  padding: 0;
 }
 
 .fresh-arc-dot.is-active {
+  width: 40px;
+}
+
+.fresh-arc-dot.is-active::before {
   width: 28px;
   background: var(--orange);
 }

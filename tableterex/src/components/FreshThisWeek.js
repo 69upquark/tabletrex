@@ -235,7 +235,6 @@ export default function FreshThisWeek() {
                 id={`fresh-arc-card-${p.id}`}
                 role={isCenter ? undefined : 'button'}
                 tabIndex={isCenter ? undefined : 0}
-                aria-label={isCenter ? undefined : `Select ${p.name}`}
               >
                 {isCenter ? (
                   <div className="fresh-arc-card-inner">
