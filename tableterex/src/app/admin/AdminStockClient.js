@@ -113,6 +113,9 @@ export default function AdminStockClient() {
 
   const [inventory, setInventory] = useState([]);
   const [sales, setSales] = useState([]);
+  const [orders, setOrders] = useState([]);
+  const [orderStatusFilter, setOrderStatusFilter] = useState('All');
+  const [updatingOrderId, setUpdatingOrderId] = useState(null);
   const [activeTab, setActiveTab] = useState('stock');
 
   // Stock View & Filters
@@ -221,6 +224,7 @@ export default function AdminStockClient() {
         const hydrated = hydrateSavedInventory(data.inventory || []);
         setInventory(hydrated);
         setSales(Array.isArray(data.sales) ? data.sales : []);
+        setOrders(Array.isArray(data.orders) ? data.orders : []);
         setCloudSynced(true);
         return { mode: 'cloud', inventory: hydrated };
       } catch {
@@ -593,6 +597,33 @@ export default function AdminStockClient() {
       setPinError('Wrong PIN. Check the PIN and try again.');
     }
     setUnlocking(false);
+  };
+
+  const handleUpdateOrderStatus = async (orderId, nextStatus) => {
+    if (!cloudSynced || !activePin) return;
+    setUpdatingOrderId(orderId);
+    try {
+      const res = await fetch('/api/admin/order', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify({ id: orderId, status: nextStatus }),
+      });
+      if (res.ok) {
+        setOrders((prev) =>
+          prev.map((o) => (o.id === orderId ? { ...o, status: nextStatus } : o))
+        );
+        showToast(`Order status updated to ${nextStatus}`);
+      } else {
+        showToast('Could not update order status');
+      }
+    } catch {
+      showToast('Network error updating order');
+    } finally {
+      setUpdatingOrderId(null);
+    }
   };
 
   const handleLock = () => {
@@ -1402,7 +1433,7 @@ export default function AdminStockClient() {
           </div>
         </section>
 
-        {/* Simple 4-Tab Switcher */}
+        {/* Simple 5-Tab Switcher */}
         <div className="tt-tabs-bar">
           <div className="tt-tabs-list">
             <button
@@ -1414,24 +1445,31 @@ export default function AdminStockClient() {
             </button>
             <button
               type="button"
+              onClick={() => setActiveTab('orders')}
+              className={`tt-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
+            >
+              2. Web Orders ({orders.filter((o) => o.status === 'initiated').length} new)
+            </button>
+            <button
+              type="button"
               onClick={() => setActiveTab('sales')}
               className={`tt-tab-btn ${activeTab === 'sales' ? 'active' : ''}`}
             >
-              2. Sold History ({kpis.salesCount})
+              3. Sold History ({kpis.salesCount})
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('reports')}
               className={`tt-tab-btn ${activeTab === 'reports' ? 'active' : ''}`}
             >
-              3. Reports
+              4. Reports
             </button>
             <button
               type="button"
               onClick={() => setActiveTab('settings')}
               className={`tt-tab-btn ${activeTab === 'settings' ? 'active' : ''}`}
             >
-              4. Settings
+              5. Settings
             </button>
           </div>
         </div>
@@ -1941,7 +1979,142 @@ export default function AdminStockClient() {
           </>
         )}
 
-        {/* ===================== TAB 2: SOLD HISTORY & PROFIT ===================== */}
+        {/* ===================== TAB 2: INCOMING WEB ORDERS ===================== */}
+        {activeTab === 'orders' && (() => {
+          const filteredOrders =
+            orderStatusFilter === 'All'
+              ? orders
+              : orders.filter((o) => o.status === orderStatusFilter);
+          const statusColors = {
+            initiated: { bg: '#FFF1EB', fg: '#C9561E', label: 'New' },
+            confirmed: { bg: '#EAF4FF', fg: '#1D4ED8', label: 'Confirmed' },
+            shipped: { bg: '#ECFDF3', fg: '#15803D', label: 'Shipped' },
+            cancelled: { bg: '#F4F3F0', fg: '#6B6558', label: 'Cancelled' },
+          };
+          return (
+            <section className="tt-toolbar">
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '12px' }}>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  {[
+                    { id: 'All', label: `All (${orders.length})` },
+                    { id: 'initiated', label: `New (${orders.filter((o) => o.status === 'initiated').length})` },
+                    { id: 'confirmed', label: `Confirmed (${orders.filter((o) => o.status === 'confirmed').length})` },
+                    { id: 'shipped', label: `Shipped (${orders.filter((o) => o.status === 'shipped').length})` },
+                    { id: 'cancelled', label: `Cancelled (${orders.filter((o) => o.status === 'cancelled').length})` },
+                  ].map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setOrderStatusFilter(f.id)}
+                      className={`tt-pill-btn ${orderStatusFilter === f.id ? 'active' : ''}`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                <button
+                  type="button"
+                  onClick={() => fetchCloudState(activePin)}
+                  className="tt-btn tt-btn-ghost"
+                  style={{ padding: '7px 14px', fontSize: '0.76rem' }}
+                >
+                  {syncing ? 'Refreshing…' : '↻ Refresh Orders'}
+                </button>
+              </div>
+
+              {filteredOrders.length === 0 ? (
+                <div className="tt-kpi-card" style={{ padding: '28px', textAlign: 'center', color: '#6B6558' }}>
+                  No {orderStatusFilter === 'All' ? '' : orderStatusFilter + ' '}website orders yet. Both Direct Web orders and WhatsApp checkout orders appear here automatically.
+                </div>
+              ) : (
+                <div style={{ display: 'grid', gap: '12px' }}>
+                  {filteredOrders.map((ord) => {
+                    const badge = statusColors[ord.status] || statusColors.initiated;
+                    const rawDigits = String(ord.customerPhone || '').replace(/\D/g, '');
+                    const waDigits = rawDigits.length === 10 ? `91${rawDigits}` : rawDigits;
+                    const waConfirmMsg = `Hi ${ord.customerName || ''}! We received your TableTrex order ${ord.orderRef} (₹${Number(ord.totalInr || 0).toLocaleString('en-IN')}). Confirming stock & payment details now.`;
+                    return (
+                      <div key={ord.id} className="tt-kpi-card" style={{ padding: '16px', display: 'grid', gap: '10px' }}>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
+                          <div>
+                            <span style={{ fontWeight: 800, fontSize: '0.92rem', marginRight: '8px' }}>{ord.orderRef}</span>
+                            <span style={{ fontSize: '0.72rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: badge.bg, color: badge.fg }}>
+                              {badge.label}
+                            </span>
+                            <div style={{ fontSize: '0.74rem', color: '#6B6558', marginTop: '2px' }}>
+                              {ord.dayIst || '—'} · {ord.paymentMethod || 'UPI'}{ord.freeAssembly ? ' · Free Assembly' : ''}{ord.promoCode ? ` · Promo: ${ord.promoCode}` : ''}
+                            </div>
+                          </div>
+                          <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#111110' }}>
+                            ₹{Number(ord.totalInr || 0).toLocaleString('en-IN')}
+                          </div>
+                        </div>
+
+                        <div style={{ fontSize: '0.82rem', color: '#2B2823', lineHeight: 1.45 }}>
+                          <strong>{ord.customerName || 'Guest'}</strong>
+                          {ord.customerPhone ? ` · ${ord.customerPhone}` : ''}
+                          {ord.cityPincode ? ` · ${ord.cityPincode}` : ''}
+                        </div>
+
+                        {Array.isArray(ord.items) && ord.items.length > 0 && (
+                          <div style={{ background: '#FAF7F2', borderRadius: '10px', padding: '8px 10px', fontSize: '0.76rem', display: 'grid', gap: '3px' }}>
+                            {ord.items.map((it, idx) => (
+                              <div key={`${ord.id}-${idx}`} style={{ display: 'flex', justifyContent: 'space-between', gap: '8px' }}>
+                                <span>{it.name || it.id} × {Number(it.qty) || 1}</span>
+                                <span style={{ fontWeight: 700 }}>₹{(Number(it.price || 0) * (Number(it.qty) || 1)).toLocaleString('en-IN')}</span>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center', justifyContent: 'space-between' }}>
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                            {rawDigits.length >= 10 && (
+                              <a
+                                href={`tel:${rawDigits}`}
+                                className="tt-btn tt-btn-ghost"
+                                style={{ padding: '6px 12px', fontSize: '0.74rem', textDecoration: 'none' }}
+                              >
+                                Call Buyer
+                              </a>
+                            )}
+                            {waDigits.length >= 10 && (
+                              <a
+                                href={`https://wa.me/${waDigits}?text=${encodeURIComponent(waConfirmMsg)}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="tt-btn"
+                                style={{ padding: '6px 12px', fontSize: '0.74rem', background: '#25D366', color: '#fff', textDecoration: 'none' }}
+                              >
+                                WhatsApp Buyer
+                              </a>
+                            )}
+                          </div>
+
+                          <select
+                            aria-label={`Order status for ${ord.orderRef}`}
+                            value={ord.status}
+                            disabled={updatingOrderId === ord.id}
+                            onChange={(e) => handleUpdateOrderStatus(ord.id, e.target.value)}
+                            className="tt-input"
+                            style={{ width: 'auto', minWidth: '140px', padding: '6px 10px', fontSize: '0.76rem' }}
+                          >
+                            <option value="initiated">New (Initiated)</option>
+                            <option value="confirmed">Confirmed</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="cancelled">Cancelled</option>
+                          </select>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </section>
+          );
+        })()}
+
+        {/* ===================== TAB 3: SOLD HISTORY & PROFIT ===================== */}
         {activeTab === 'sales' && (
           <>
             <section className="tt-toolbar">

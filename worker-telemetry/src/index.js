@@ -259,9 +259,11 @@ function formatNotifyText(notifySummary) {
   if (notifySummary.type === 'whatsapp_order') {
     const orderRef = notifySummary.order_ref || 'NEW';
     const customer = notifySummary.customer_name || 'Guest';
+    const phone = notifySummary.customer_phone ? ` (${notifySummary.customer_phone})` : '';
     const city = notifySummary.city_pincode || 'India';
+    const mode = notifySummary.payment_method ? ` · ${notifySummary.payment_method}` : '';
     const total = Number(notifySummary.total_inr || 0).toLocaleString('en-IN');
-    return `TableTrex Order ${orderRef}: ₹${total} · ${customer} (${city}) [${notifySummary.source}]`;
+    return `TableTrex Order ${orderRef}: ₹${total} · ${customer}${phone} · ${city}${mode} [${notifySummary.source}]`;
   }
   const leadLabel = notifySummary.type || 'lead';
   const name = notifySummary.name || 'Visitor';
@@ -271,38 +273,88 @@ function formatNotifyText(notifySummary) {
 }
 
 /**
- * Send Slack/Discord-compatible webhook notification when NOTIFY_WEBHOOK_URL is configured.
- * Invoked inside ctx.waitUntil(...) via persistTelemetryAndNotify.
+ * Send instant notification when NOTIFY_WEBHOOK_URL (ntfy.sh, Slack, Discord, Zapier)
+ * or Telegram (TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID) is configured.
  */
 async function notifyWebhookIfConfigured(env, notifySummary, nowMs) {
-  if (!notifySummary || typeof env?.NOTIFY_WEBHOOK_URL !== 'string' || !env.NOTIFY_WEBHOOK_URL.startsWith('https://')) {
-    return;
-  }
+  if (!notifySummary) return;
 
   const messageText = formatNotifyText(notifySummary);
+  const titleText =
+    notifySummary.type === 'whatsapp_order'
+      ? `New Order ${notifySummary.order_ref || ''} — ₹${Number(notifySummary.total_inr || 0).toLocaleString('en-IN')}`
+      : `New TableTrex Lead (${notifySummary.type || 'lead'})`;
 
-  try {
-    await fetch(env.NOTIFY_WEBHOOK_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        text: messageText,
-        content: messageText,
-        service: 'tabletrex',
-        ts: nowMs,
-        ...notifySummary,
-      }),
-      signal: AbortSignal.timeout(5000),
-    });
-  } catch (webhookError) {
-    console.error(
-      JSON.stringify({
-        level: 'error',
-        route: '/api/track',
-        message: 'Notify webhook failed',
-        error: webhookError instanceof Error ? webhookError.message : String(webhookError),
+  const tasks = [];
+
+  if (typeof env?.NOTIFY_WEBHOOK_URL === 'string' && env.NOTIFY_WEBHOOK_URL.startsWith('https://')) {
+    const isNtfy = /^https:\/\/ntfy\.sh\//i.test(env.NOTIFY_WEBHOOK_URL);
+    tasks.push(
+      fetch(
+        env.NOTIFY_WEBHOOK_URL,
+        isNtfy
+          ? {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'text/plain; charset=utf-8',
+                Title: titleText,
+                Priority: notifySummary.type === 'whatsapp_order' ? 'high' : 'default',
+                Tags: notifySummary.type === 'whatsapp_order' ? 'package,moneybag' : 'inbox_tray',
+                Click: 'https://tabletrex.in/admin',
+              },
+              body: messageText,
+              signal: AbortSignal.timeout(5000),
+            }
+          : {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                text: messageText,
+                content: messageText,
+                service: 'tabletrex',
+                ts: nowMs,
+                ...notifySummary,
+              }),
+              signal: AbortSignal.timeout(5000),
+            }
+      ).catch((webhookError) => {
+        console.error(
+          JSON.stringify({
+            level: 'error',
+            route: '/api/track',
+            message: 'Notify webhook failed',
+            error: webhookError instanceof Error ? webhookError.message : String(webhookError),
+          })
+        );
       })
     );
+  }
+
+  if (env?.TELEGRAM_BOT_TOKEN && env?.TELEGRAM_CHAT_ID) {
+    tasks.push(
+      fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          chat_id: String(env.TELEGRAM_CHAT_ID),
+          text: `${titleText}\n${messageText}\nhttps://tabletrex.in/admin`,
+        }),
+        signal: AbortSignal.timeout(5000),
+      }).catch((tgError) => {
+        console.error(
+          JSON.stringify({
+            level: 'error',
+            route: '/api/track',
+            message: 'Telegram notify failed',
+            error: tgError instanceof Error ? tgError.message : String(tgError),
+          })
+        );
+      })
+    );
+  }
+
+  if (tasks.length > 0) {
+    await Promise.all(tasks);
   }
 }
 
@@ -402,7 +454,9 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
         day_ist: dayIst,
         order_ref: orderRef,
         customer_name: customerName,
+        customer_phone: customerPhone,
         city_pincode: cityPincode,
+        payment_method: paymentMethod,
         total_inr: totalInr,
         source: source || 'direct',
       };
@@ -1092,26 +1146,80 @@ async function handleAdminRoute(request, env, pathname, method) {
     return jsonResponse({ ok: false, error: 'Invalid admin PIN' }, 401, request);
   }
 
-  // GET /api/admin — fetch full shared inventory + sales
+  // GET /api/admin — fetch full shared inventory + sales + incoming web orders
   if (pathname === '/api/admin' && method === 'GET') {
-    const [invRes, salesRes] = await Promise.all([
+    const [invRes, salesRes, ordersRes] = await Promise.all([
       env.DB.prepare(`SELECT * FROM admin_inventory ORDER BY sort_order ASC, brand ASC, name ASC`).all(),
       env.DB.prepare(`SELECT * FROM admin_sales ORDER BY sold_at DESC LIMIT 2000`).all(),
+      env.DB.prepare(`SELECT * FROM orders ORDER BY ts DESC LIMIT 200`).all(),
     ]);
     const invRows = Array.isArray(invRes?.results) ? invRes.results : [];
     const saleRows = Array.isArray(salesRes?.results) ? salesRes.results : [];
+    const orderRows = Array.isArray(ordersRes?.results) ? ordersRes.results : [];
     return jsonResponse(
       {
         ok: true,
         seeded: invRows.length > 0,
         inventory: invRows.map(mapAdminInventoryRow),
         sales: saleRows.map(mapAdminSaleRow),
+        orders: orderRows.map((o) => {
+          let parsedItems = [];
+          try {
+            const raw = JSON.parse(o.items_json || '[]');
+            parsedItems = Array.isArray(raw) ? raw : [];
+          } catch {
+            parsedItems = [];
+          }
+          return {
+            id: Number(o.id),
+            ts: Number(o.ts) || 0,
+            dayIst: o.day_ist || '',
+            orderRef: o.order_ref || `TTX-${o.id}`,
+            customerName: o.customer_name || 'Guest',
+            customerPhone: o.customer_phone || '',
+            cityPincode: o.city_pincode || '',
+            paymentMethod: o.payment_method || 'UPI',
+            freeAssembly: Boolean(o.free_assembly),
+            promoCode: o.promo_code || '',
+            totalInr: Number(o.total_inr) || 0,
+            items: parsedItems,
+            source: o.source || 'direct',
+            status: o.status || 'initiated',
+          };
+        }),
         serverTime: Date.now(),
       },
       200,
       request,
       { 'Cache-Control': 'no-store' }
     );
+  }
+
+  // PATCH /api/admin/order — update incoming web order status from /admin
+  if (pathname === '/api/admin/order' && method === 'PATCH') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+    const id = Number(parsed.data?.id);
+    const status = cleanStr(parsed.data?.status, 32)?.toLowerCase() || '';
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return jsonResponse({ ok: false, error: 'Valid positive order id is required' }, 400, request);
+    }
+    if (!ALLOWED_ORDER_STATUSES.has(status)) {
+      return jsonResponse(
+        { ok: false, error: 'Status must be one of: initiated, confirmed, shipped, cancelled' },
+        400,
+        request
+      );
+    }
+    const updateRes = await env.DB
+      .prepare(`UPDATE orders SET status = ?1 WHERE id = ?2`)
+      .bind(status, id)
+      .run();
+    if (!updateRes.meta || updateRes.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Order not found' }, 404, request);
+    }
+    return jsonResponse({ ok: true, id, status }, 200, request, { 'Cache-Control': 'no-store' });
   }
 
   // POST /api/admin/seed — seed initial inventory only if D1 table is empty (or force=true on reset)
