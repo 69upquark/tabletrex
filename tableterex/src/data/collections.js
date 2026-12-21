@@ -552,7 +552,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Tenergy 05 / 64 / 80 India Price | TableTrex',
     h1: 'Butterfly Tenergy 05, 64, 80 & 19 Table Tennis Rubbers in India',
     description:
-      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,400 (49% OFF MRP) with hologram verification and insured Pan-India shipping.',
+      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,450 (48% OFF MRP) with hologram verification and insured Pan-India shipping.',
     keywords: [
       'butterfly tenergy 05 price india',
       'butterfly tenergy 05 fx india',
@@ -565,7 +565,7 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Butterfly',
     intro: [
       'Butterfly Tenergy remains the gold-standard High Tension Spring Sponge rubber line on Indian state, national, and academy circuits. Our complete Tenergy range covers Tenergy 05 and 05 FX for maximum spin and high-arc topspin loops, Tenergy 80 and 80 FX for all-round balance, Tenergy 64 and 64 FX for blinding mid-distance speed, and Tenergy 19 for extra topsheet dwell and tight short-game grip.',
-      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,400 (49% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, insured Pan-India express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
+      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,450 (48% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, insured Pan-India express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
     ],
     faqs: [
       {
@@ -592,7 +592,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Dignics 09C & Glayzer India Price | TableTrex',
     h1: 'Butterfly Dignics 05, 64, 09C & Glayzer Series Rubbers in India',
     description:
-      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,650) and Butterfly Glayzer / Glayzer 09C (₹3,750) in India. Spring Sponge X performance with 49% OFF & insured Pan-India shipping.',
+      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,700) and Butterfly Glayzer / Glayzer 09C (₹3,750) in India. Spring Sponge X performance with 48% OFF & insured Pan-India shipping.',
     keywords: [
       'butterfly dignics 09c price india',
       'butterfly dignics 05 india',
@@ -611,7 +611,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Is Butterfly Glayzer 09C a good budget alternative to Dignics 09C?',
         answer:
-          'Yes. Butterfly Glayzer 09C (₹3,750) uses the same tacky-hybrid topsheet concept paired with a slightly softer grey Spring Sponge X than Dignics 09C (₹6,650), giving intermediate players forgiving arc and strong spin at a much lower price.',
+          'Yes. Butterfly Glayzer 09C (₹3,750) uses the same tacky-hybrid topsheet concept paired with a slightly softer grey Spring Sponge X than Dignics 09C (₹6,700), giving intermediate players forgiving arc and strong spin at a much lower price.',
       },
       {
         question: 'How does Dignics 05 differ from Dignics 09C?',
@@ -644,14 +644,14 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Blades',
     filterBrand: 'Butterfly',
     intro: [
-      'Butterfly’s Arylate-Carbon (ALC) and Zylon-Carbon (ZLC) blades define modern offensive table tennis worldwide and across Indian national ranking tournaments. This flagship collection brings together the legendary Butterfly Viscaria FL (₹12,050), Viscaria Super ALC (₹19,051), Timo Boll ALC (₹12,400), Timo Boll ZLC (₹17,726), and Timo Boll Spirit (₹9,393) alongside Harimoto Innerforce ALC, Super ALC, and ZLC frames.',
+      'Butterfly’s Arylate-Carbon (ALC) and Zylon-Carbon (ZLC) blades define modern offensive table tennis worldwide and across Indian national ranking tournaments. This flagship collection brings together the legendary Butterfly Viscaria FL (₹12,200), Viscaria Super ALC (₹19,051), Timo Boll ALC (₹12,500), Timo Boll ZLC (₹17,726), and Timo Boll Spirit (₹9,393) alongside Harimoto Innerforce ALC, Super ALC, and ZLC frames.',
       'We also stock accessible stepping-stone models like Timo Boll J FL (₹3,614) and Timo Boll CAF FL (₹5,084) for junior academy players. Every blade is factory-boxed with serial & hologram verification in Pune and ships via insured Pan-India express delivery.',
     ],
     faqs: [
       {
         question: 'Should I buy Butterfly Viscaria FL or Timo Boll ALC FL?',
         answer:
-          'Both share the iconic 5-ply wood + 2-ply outer Arylate-Carbon Koto outer construction. Viscaria (₹12,050) has a slightly fuller flared handle and marginally softer, rounder dwell for backhand loops, while Timo Boll ALC (₹12,400) feels slightly crisper and more direct on forehand drives.',
+          'Both share the iconic 5-ply wood + 2-ply outer Arylate-Carbon Koto outer construction. Viscaria (₹12,200) has a slightly fuller flared handle and marginally softer, rounder dwell for backhand loops, while Timo Boll ALC (₹12,500) feels slightly crisper and more direct on forehand drives.',
       },
       {
         question: 'How does Harimoto Innerforce ALC compare to Viscaria?',

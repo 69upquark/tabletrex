@@ -203,8 +203,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-012",
     "name": "Butterfly WAKABA 1000",
     "brand": "Butterfly",
-    "price": "₹1,650.00",
-    "numericPrice": 1650,
+    "price": "₹1,700.00",
+    "numericPrice": 1700,
     "category": "Ready Bats",
     "rating": 5,
     "reviews": 109,
@@ -215,14 +215,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3270,
     "mrp": "₹3,270.00",
-    "discountPercent": 50
+    "discountPercent": 48
   },
   {
     "id": "tt-but-013",
     "name": "Butterfly WAKABA 2000",
     "brand": "Butterfly",
-    "price": "₹1,650.00",
-    "numericPrice": 1650,
+    "price": "₹1,700.00",
+    "numericPrice": 1700,
     "category": "Ready Bats",
     "rating": 5,
     "reviews": 116,
@@ -233,7 +233,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3270,
     "mrp": "₹3,270.00",
-    "discountPercent": 50
+    "discountPercent": 48
   },
   {
     "id": "tt-but-014",
@@ -257,8 +257,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-015",
     "name": "Butterfly STAYER 1800",
     "brand": "Butterfly",
-    "price": "₹1,750.00",
-    "numericPrice": 1750,
+    "price": "₹1,800.00",
+    "numericPrice": 1800,
     "category": "Ready Bats",
     "rating": 4,
     "reviews": 130,
@@ -269,7 +269,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3450,
     "mrp": "₹3,450.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-016",
@@ -401,8 +401,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-023",
     "name": "Butterfly TACKINESS CHOP",
     "brand": "Butterfly",
-    "price": "₹1,900.00",
-    "numericPrice": 1900,
+    "price": "₹1,950.00",
+    "numericPrice": 1950,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 186,
@@ -413,14 +413,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3760,
     "mrp": "₹3,760.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-024",
     "name": "Butterfly TACKINESS CHOP II",
     "brand": "Butterfly",
-    "price": "₹1,900.00",
-    "numericPrice": 1900,
+    "price": "₹1,950.00",
+    "numericPrice": 1950,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 193,
@@ -431,7 +431,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3760,
     "mrp": "₹3,760.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-025",
@@ -491,8 +491,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-028",
     "name": "Butterfly SRIVER",
     "brand": "Butterfly",
-    "price": "₹2,150.00",
-    "numericPrice": 2150,
+    "price": "₹2,200.00",
+    "numericPrice": 2200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -503,14 +503,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4250,
     "mrp": "₹4,250.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-029",
     "name": "Butterfly SRIVER EL",
     "brand": "Butterfly",
-    "price": "₹2,150.00",
-    "numericPrice": 2150,
+    "price": "₹2,200.00",
+    "numericPrice": 2200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 38,
@@ -521,14 +521,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4250,
     "mrp": "₹4,250.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-030",
     "name": "Butterfly SRIVER FX",
     "brand": "Butterfly",
-    "price": "₹2,150.00",
-    "numericPrice": 2150,
+    "price": "₹2,200.00",
+    "numericPrice": 2200,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 45,
@@ -539,14 +539,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4250,
     "mrp": "₹4,250.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-031",
     "name": "Butterfly CHALLENGER ATTACK",
     "brand": "Butterfly",
-    "price": "₹2,600.00",
-    "numericPrice": 2600,
+    "price": "₹2,650.00",
+    "numericPrice": 2650,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 52,
@@ -557,7 +557,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5130,
     "mrp": "₹5,130.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-032",
@@ -635,8 +635,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-036",
     "name": "Butterfly IMPARTIAL XS",
     "brand": "Butterfly",
-    "price": "₹3,650.00",
-    "numericPrice": 3650,
+    "price": "₹3,700.00",
+    "numericPrice": 3700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 87,
@@ -647,14 +647,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7180,
     "mrp": "₹7,180.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-037",
     "name": "Butterfly BUGLLER",
     "brand": "Butterfly",
-    "price": "₹3,950.00",
-    "numericPrice": 3950,
+    "price": "₹4,000.00",
+    "numericPrice": 4000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 94,
@@ -689,8 +689,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-039",
     "name": "Butterfly TENERGY 05",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 108,
@@ -707,8 +707,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-119",
     "name": "Butterfly TENERGY 05 FX",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 94,
@@ -725,8 +725,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-040",
     "name": "Butterfly TENERGY 64",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 115,
@@ -743,8 +743,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-120",
     "name": "Butterfly TENERGY 64 FX",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 88,
@@ -761,8 +761,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-041",
     "name": "Butterfly TENERGY 80",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 122,
@@ -779,8 +779,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-121",
     "name": "Butterfly TENERGY 80 FX",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 91,
@@ -797,8 +797,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-042",
     "name": "Butterfly TENERGY 19",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 129,
@@ -815,8 +815,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-043",
     "name": "Butterfly DIGNICS 05",
     "brand": "Butterfly",
-    "price": "₹6,650.00",
-    "numericPrice": 6650,
+    "price": "₹6,700.00",
+    "numericPrice": 6700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 136,
@@ -827,14 +827,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-044",
     "name": "Butterfly DIGNICS 64",
     "brand": "Butterfly",
-    "price": "₹6,650.00",
-    "numericPrice": 6650,
+    "price": "₹6,700.00",
+    "numericPrice": 6700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 143,
@@ -845,14 +845,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-045",
     "name": "Butterfly DIGNICS 09C",
     "brand": "Butterfly",
-    "price": "₹6,650.00",
-    "numericPrice": 6650,
+    "price": "₹6,700.00",
+    "numericPrice": 6700,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 150,
@@ -863,14 +863,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-046",
     "name": "Butterfly ZYRE 03",
     "brand": "Butterfly",
-    "price": "₹9,950.00",
-    "numericPrice": 9950,
+    "price": "₹10,050.00",
+    "numericPrice": 10050,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 157,
@@ -881,14 +881,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 19450,
     "mrp": "₹19,450.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-047",
     "name": "Butterfly TB5 ALFA FL",
     "brand": "Butterfly",
-    "price": "₹3,150.00",
-    "numericPrice": 3150,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Blades",
     "rating": 5,
     "reviews": 164,
@@ -899,7 +899,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6195,
     "mrp": "₹6,195.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-048",
@@ -923,8 +923,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-049",
     "name": "Butterfly PRIMORAC FL",
     "brand": "Butterfly",
-    "price": "₹3,750.00",
-    "numericPrice": 3750,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Blades",
     "rating": 5,
     "reviews": 178,
@@ -935,14 +935,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7330,
     "mrp": "₹7,330.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-050",
     "name": "Butterfly MIZUTANI JUN MAJOR FL",
     "brand": "Butterfly",
-    "price": "₹4,650.00",
-    "numericPrice": 4650,
+    "price": "₹4,700.00",
+    "numericPrice": 4700,
     "category": "Blades",
     "rating": 4,
     "reviews": 185,
@@ -959,8 +959,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-051",
     "name": "Butterfly TIMO BOLL CAF FL",
     "brand": "Butterfly",
-    "price": "₹4,900.00",
-    "numericPrice": 4900,
+    "price": "₹4,950.00",
+    "numericPrice": 4950,
     "category": "Blades",
     "rating": 5,
     "reviews": 192,
@@ -971,7 +971,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 9607,
     "mrp": "₹9,607.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-052",
@@ -995,8 +995,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-053",
     "name": "Butterfly KORBEL",
     "brand": "Butterfly",
-    "price": "₹5,650.00",
-    "numericPrice": 5650,
+    "price": "₹5,700.00",
+    "numericPrice": 5700,
     "category": "Blades",
     "rating": 5,
     "reviews": 206,
@@ -1007,14 +1007,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11030,
     "mrp": "₹11,030.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-054",
     "name": "Butterfly TIMO BOLL TJ FL",
     "brand": "Butterfly",
-    "price": "₹5,800.00",
-    "numericPrice": 5800,
+    "price": "₹5,850.00",
+    "numericPrice": 5850,
     "category": "Blades",
     "rating": 5,
     "reviews": 213,
@@ -1025,14 +1025,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11340,
     "mrp": "₹11,340.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-055",
     "name": "Butterfly KONG LINGHUI",
     "brand": "Butterfly",
-    "price": "₹6,000.00",
-    "numericPrice": 6000,
+    "price": "₹6,050.00",
+    "numericPrice": 6050,
     "category": "Blades",
     "rating": 4,
     "reviews": 30,
@@ -1049,8 +1049,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-056",
     "name": "Butterfly DIODE PRO FL/ST",
     "brand": "Butterfly",
-    "price": "₹6,200.00",
-    "numericPrice": 6200,
+    "price": "₹6,250.00",
+    "numericPrice": 6250,
     "category": "Blades",
     "rating": 5,
     "reviews": 37,
@@ -1061,14 +1061,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 12075,
     "mrp": "₹12,075.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-057",
     "name": "Butterfly PRIMORAC CARBON FL",
     "brand": "Butterfly",
-    "price": "₹8,200.00",
-    "numericPrice": 8200,
+    "price": "₹8,250.00",
+    "numericPrice": 8250,
     "category": "Blades",
     "rating": 5,
     "reviews": 44,
@@ -1079,14 +1079,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16000,
     "mrp": "₹16,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-058",
     "name": "Butterfly HADRAW SR FL",
     "brand": "Butterfly",
-    "price": "₹8,250.00",
-    "numericPrice": 8250,
+    "price": "₹8,350.00",
+    "numericPrice": 8350,
     "category": "Blades",
     "rating": 5,
     "reviews": 51,
@@ -1097,14 +1097,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16170,
     "mrp": "₹16,170.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-059",
     "name": "Butterfly OUTERFORCE CAF FL",
     "brand": "Butterfly",
-    "price": "₹8,550.00",
-    "numericPrice": 8550,
+    "price": "₹8,600.00",
+    "numericPrice": 8600,
     "category": "Blades",
     "rating": 5,
     "reviews": 58,
@@ -1115,14 +1115,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16695,
     "mrp": "₹16,695.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-060",
     "name": "Butterfly TIMO BOLL SPIRIT FL",
     "brand": "Butterfly",
-    "price": "₹9,100.00",
-    "numericPrice": 9100,
+    "price": "₹9,150.00",
+    "numericPrice": 9150,
     "category": "Blades",
     "rating": 4,
     "reviews": 65,
@@ -1133,14 +1133,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 17750,
     "mrp": "₹17,750.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-061",
     "name": "Butterfly SARDIUS FL",
     "brand": "Butterfly",
-    "price": "₹9,600.00",
-    "numericPrice": 9600,
+    "price": "₹9,650.00",
+    "numericPrice": 9650,
     "category": "Blades",
     "rating": 5,
     "reviews": 72,
@@ -1157,8 +1157,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-062",
     "name": "Butterfly OUTERFORCE ALC FL/ST",
     "brand": "Butterfly",
-    "price": "₹11,000.00",
-    "numericPrice": 11000,
+    "price": "₹11,100.00",
+    "numericPrice": 11100,
     "category": "Blades",
     "rating": 5,
     "reviews": 79,
@@ -1169,14 +1169,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 21525,
     "mrp": "₹21,525.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-063",
     "name": "Butterfly VISCARIA FL",
     "brand": "Butterfly",
-    "price": "₹12,050.00",
-    "numericPrice": 12050,
+    "price": "₹12,200.00",
+    "numericPrice": 12200,
     "category": "Blades",
     "rating": 5,
     "reviews": 86,
@@ -1187,14 +1187,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 23600,
     "mrp": "₹23,600.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-064",
     "name": "Butterfly DIMITRIJ OVTCHAROV INNERFORCE ALC FL",
     "brand": "Butterfly",
-    "price": "₹12,050.00",
-    "numericPrice": 12050,
+    "price": "₹12,150.00",
+    "numericPrice": 12150,
     "category": "Blades",
     "rating": 5,
     "reviews": 93,
@@ -1205,14 +1205,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 23572,
     "mrp": "₹23,572.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-065",
     "name": "Butterfly TIMO BOLL ALC FL",
     "brand": "Butterfly",
-    "price": "₹12,400.00",
-    "numericPrice": 12400,
+    "price": "₹12,500.00",
+    "numericPrice": 12500,
     "category": "Blades",
     "rating": 4,
     "reviews": 100,
@@ -1223,14 +1223,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 24200,
     "mrp": "₹24,200.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-066",
     "name": "Butterfly MARCOS FREITAS ALC FL",
     "brand": "Butterfly",
-    "price": "₹12,800.00",
-    "numericPrice": 12800,
+    "price": "₹12,900.00",
+    "numericPrice": 12900,
     "category": "Blades",
     "rating": 5,
     "reviews": 107,
@@ -1241,14 +1241,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 24990,
     "mrp": "₹24,990.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-067",
     "name": "Butterfly FAN ZHENDONG ALC FL",
     "brand": "Butterfly",
-    "price": "₹13,300.00",
-    "numericPrice": 13300,
+    "price": "₹13,450.00",
+    "numericPrice": 13450,
     "category": "Blades",
     "rating": 5,
     "reviews": 114,
@@ -1259,14 +1259,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 26040,
     "mrp": "₹26,040.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-068",
     "name": "Butterfly INNERFORCE LAYER ZLF FL",
     "brand": "Butterfly",
-    "price": "₹14,600.00",
-    "numericPrice": 14600,
+    "price": "₹14,700.00",
+    "numericPrice": 14700,
     "category": "Blades",
     "rating": 5,
     "reviews": 121,
@@ -1277,14 +1277,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 28500,
     "mrp": "₹28,500.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-069",
     "name": "Butterfly OUTERFORCE ZLC/ZLF FL",
     "brand": "Butterfly",
-    "price": "₹15,150.00",
-    "numericPrice": 15150,
+    "price": "₹15,250.00",
+    "numericPrice": 15250,
     "category": "Blades",
     "rating": 5,
     "reviews": 128,
@@ -1295,14 +1295,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 29600,
     "mrp": "₹29,600.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-070",
     "name": "Butterfly HARIMOTO TOMOKAZU INNERFORCE ALC FL",
     "brand": "Butterfly",
-    "price": "₹15,400.00",
-    "numericPrice": 15400,
+    "price": "₹15,550.00",
+    "numericPrice": 15550,
     "category": "Blades",
     "rating": 4,
     "reviews": 135,
@@ -1313,14 +1313,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 30100,
     "mrp": "₹30,100.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-071",
     "name": "Butterfly INNERFORCE LAYER ZLC FL",
     "brand": "Butterfly",
-    "price": "₹15,500.00",
-    "numericPrice": 15500,
+    "price": "₹15,650.00",
+    "numericPrice": 15650,
     "category": "Blades",
     "rating": 5,
     "reviews": 142,
@@ -1331,14 +1331,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 30345,
     "mrp": "₹30,345.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-072",
     "name": "Butterfly MIZUTANI JUN ZLC FL",
     "brand": "Butterfly",
-    "price": "₹16,050.00",
-    "numericPrice": 16050,
+    "price": "₹16,200.00",
+    "numericPrice": 16200,
     "category": "Blades",
     "rating": 5,
     "reviews": 149,
@@ -1349,14 +1349,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 31400,
     "mrp": "₹31,400.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-073",
     "name": "Butterfly FRANZISKA INNERFORCE ZLC AN",
     "brand": "Butterfly",
-    "price": "₹16,350.00",
-    "numericPrice": 16350,
+    "price": "₹16,500.00",
+    "numericPrice": 16500,
     "category": "Blades",
     "rating": 5,
     "reviews": 156,
@@ -1367,14 +1367,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32000,
     "mrp": "₹32,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-074",
     "name": "Butterfly FRANZISKA INNERFORCE ZLC FL",
     "brand": "Butterfly",
-    "price": "₹16,400.00",
-    "numericPrice": 16400,
+    "price": "₹16,500.00",
+    "numericPrice": 16500,
     "category": "Blades",
     "rating": 5,
     "reviews": 163,
@@ -1385,14 +1385,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32025,
     "mrp": "₹32,025.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-075",
     "name": "Butterfly HARIMOTO TOMOKAZU INNERFORCE SUPER ALC FL",
     "brand": "Butterfly",
-    "price": "₹16,550.00",
-    "numericPrice": 16550,
+    "price": "₹16,700.00",
+    "numericPrice": 16700,
     "category": "Blades",
     "rating": 4,
     "reviews": 170,
@@ -1403,14 +1403,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32340,
     "mrp": "₹32,340.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-076",
     "name": "Butterfly TIAGO APOLONIA ZLC FL",
     "brand": "Butterfly",
-    "price": "₹16,750.00",
-    "numericPrice": 16750,
+    "price": "₹16,900.00",
+    "numericPrice": 16900,
     "category": "Blades",
     "rating": 5,
     "reviews": 177,
@@ -1421,14 +1421,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32760,
     "mrp": "₹32,760.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-077",
     "name": "Butterfly TIMO BOLL ZLC FL",
     "brand": "Butterfly",
-    "price": "₹17,150.00",
-    "numericPrice": 17150,
+    "price": "₹17,300.00",
+    "numericPrice": 17300,
     "category": "Blades",
     "rating": 5,
     "reviews": 184,
@@ -1439,14 +1439,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 33495,
     "mrp": "₹33,495.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-078",
     "name": "Butterfly ZHANG JIKE ZLC FL",
     "brand": "Butterfly",
-    "price": "₹17,650.00",
-    "numericPrice": 17650,
+    "price": "₹17,800.00",
+    "numericPrice": 17800,
     "category": "Blades",
     "rating": 5,
     "reviews": 191,
@@ -1457,14 +1457,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 34490,
     "mrp": "₹34,490.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-079",
     "name": "Butterfly FAN ZHENDONG ZLC FL",
     "brand": "Butterfly",
-    "price": "₹18,150.00",
-    "numericPrice": 18150,
+    "price": "₹18,300.00",
+    "numericPrice": 18300,
     "category": "Blades",
     "rating": 5,
     "reviews": 198,
@@ -1475,14 +1475,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 35500,
     "mrp": "₹35,500.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-080",
     "name": "Butterfly VISCARIA SUPER ALC FL",
     "brand": "Butterfly",
-    "price": "₹18,400.00",
-    "numericPrice": 18400,
+    "price": "₹18,550.00",
+    "numericPrice": 18550,
     "category": "Blades",
     "rating": 4,
     "reviews": 205,
@@ -1493,14 +1493,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 36000,
     "mrp": "₹36,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-081",
     "name": "Butterfly HARIMOTO TOMOKAZU INNERFORCE ZLC FL",
     "brand": "Butterfly",
-    "price": "₹18,800.00",
-    "numericPrice": 18800,
+    "price": "₹18,950.00",
+    "numericPrice": 18950,
     "category": "Blades",
     "rating": 5,
     "reviews": 212,
@@ -1511,14 +1511,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 36750,
     "mrp": "₹36,750.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-082",
     "name": "Butterfly FAN ZHENDONG SUPER ALC FL",
     "brand": "Butterfly",
-    "price": "₹19,000.00",
-    "numericPrice": 19000,
+    "price": "₹19,150.00",
+    "numericPrice": 19150,
     "category": "Blades",
     "rating": 5,
     "reviews": 29,
@@ -1529,14 +1529,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 37100,
     "mrp": "₹37,100.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-083",
     "name": "Butterfly MIZUTANI JUN ZLC SUPER ZLC FL",
     "brand": "Butterfly",
-    "price": "₹21,900.00",
-    "numericPrice": 21900,
+    "price": "₹22,100.00",
+    "numericPrice": 22100,
     "category": "Blades",
     "rating": 5,
     "reviews": 36,
@@ -1547,14 +1547,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 42840,
     "mrp": "₹42,840.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-084",
     "name": "Butterfly LIN YUN-JU SUPER ZLC FL",
     "brand": "Butterfly",
-    "price": "₹25,500.00",
-    "numericPrice": 25500,
+    "price": "₹25,750.00",
+    "numericPrice": 25750,
     "category": "Blades",
     "rating": 5,
     "reviews": 43,
@@ -1565,14 +1565,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 49875,
     "mrp": "₹49,875.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-085",
     "name": "Butterfly REVOLDIA CNF FL",
     "brand": "Butterfly",
-    "price": "₹26,100.00",
-    "numericPrice": 26100,
+    "price": "₹26,300.00",
+    "numericPrice": 26300,
     "category": "Blades",
     "rating": 4,
     "reviews": 50,
@@ -1583,14 +1583,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 51000,
     "mrp": "₹51,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-086",
     "name": "Butterfly FAN ZHENDONG SUPER ZLC FL/ST",
     "brand": "Butterfly",
-    "price": "₹26,750.00",
-    "numericPrice": 26750,
+    "price": "₹27,000.00",
+    "numericPrice": 27000,
     "category": "Blades",
     "rating": 5,
     "reviews": 57,
@@ -1601,14 +1601,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 52290,
     "mrp": "₹52,290.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-087",
     "name": "Butterfly HARIMOTO TOMOKAZU INNERFORCE SUPER ZLC FL",
     "brand": "Butterfly",
-    "price": "₹27,150.00",
-    "numericPrice": 27150,
+    "price": "₹27,350.00",
+    "numericPrice": 27350,
     "category": "Blades",
     "rating": 5,
     "reviews": 64,
@@ -1619,14 +1619,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 53025,
     "mrp": "₹53,025.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-088",
     "name": "Butterfly TIMO BOLL 30TH ANNIVERSARY EDITION FL",
     "brand": "Butterfly",
-    "price": "₹28,050.00",
-    "numericPrice": 28050,
+    "price": "₹28,300.00",
+    "numericPrice": 28300,
     "category": "Blades",
     "rating": 5,
     "reviews": 71,
@@ -1637,7 +1637,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 54860,
     "mrp": "₹54,860.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-089",
@@ -1841,8 +1841,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-102",
     "name": "Butterfly 3 STAR BALL R40+ (12 Pcs Pack)",
     "brand": "Butterfly",
-    "price": "₹2,650.00",
-    "numericPrice": 2650,
+    "price": "₹2,700.00",
+    "numericPrice": 2700,
     "category": "Plastic Balls",
     "rating": 5,
     "reviews": 169,
@@ -1853,14 +1853,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5200,
     "mrp": "₹5,200.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-103",
     "name": "Butterfly GLUE FREE CHACK 500 ML",
     "brand": "Butterfly",
-    "price": "₹3,850.00",
-    "numericPrice": 3850,
+    "price": "₹3,900.00",
+    "numericPrice": 3900,
     "category": "Care & Glue",
     "rating": 5,
     "reviews": 176,
@@ -1871,7 +1871,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7560,
     "mrp": "₹7,560.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-nit-119",
@@ -5243,8 +5243,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-344",
     "name": "Butterfly DIGNICS 80",
     "brand": "Butterfly",
-    "price": "₹6,650.00",
-    "numericPrice": 6650,
+    "price": "₹6,700.00",
+    "numericPrice": 6700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 64,
@@ -5255,14 +5255,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-345",
     "name": "Butterfly TENERGY 05 HARD",
     "brand": "Butterfly",
-    "price": "₹5,400.00",
-    "numericPrice": 5400,
+    "price": "₹5,450.00",
+    "numericPrice": 5450,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 72,
@@ -5279,8 +5279,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-346",
     "name": "Butterfly INNERFORCE LAYER ALC",
     "brand": "Butterfly",
-    "price": "₹10,750.00",
-    "numericPrice": 10750,
+    "price": "₹10,850.00",
+    "numericPrice": 10850,
     "category": "Blades",
     "rating": 5,
     "reviews": 58,
@@ -5291,14 +5291,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 21000,
     "mrp": "₹21,000.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-347",
     "name": "Butterfly FALCIMA FL",
     "brand": "Butterfly",
-    "price": "₹2,800.00",
-    "numericPrice": 2800,
+    "price": "₹2,850.00",
+    "numericPrice": 2850,
     "category": "Blades",
     "rating": 5,
     "reviews": 29,
@@ -5309,7 +5309,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-yas-348",
@@ -7763,8 +7763,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-484",
     "name": "Butterfly TIMO BOLL ZLF FL",
     "brand": "Butterfly",
-    "price": "₹14,400.00",
-    "numericPrice": 14400,
+    "price": "₹14,500.00",
+    "numericPrice": 14500,
     "category": "Blades",
     "rating": 5,
     "reviews": 44,
@@ -7775,14 +7775,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 28100,
     "mrp": "₹28,100.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-485",
     "name": "Butterfly KORBEL SK7",
     "brand": "Butterfly",
-    "price": "₹5,700.00",
-    "numericPrice": 5700,
+    "price": "₹5,750.00",
+    "numericPrice": 5750,
     "category": "Blades",
     "rating": 5,
     "reviews": 63,
@@ -7793,14 +7793,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11100,
     "mrp": "₹11,100.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-but-486",
     "name": "Butterfly ZHANG JIKE ALC",
     "brand": "Butterfly",
-    "price": "₹11,900.00",
-    "numericPrice": 11900,
+    "price": "₹12,000.00",
+    "numericPrice": 12000,
     "category": "Blades",
     "rating": 5,
     "reviews": 78,
@@ -7811,7 +7811,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 23300,
     "mrp": "₹23,300.00",
-    "discountPercent": 49
+    "discountPercent": 48
   },
   {
     "id": "tt-729-487",

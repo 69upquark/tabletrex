@@ -344,10 +344,10 @@ export const BLOG_POSTS = [
         table: {
           headers: ['Model', 'Brand & Type', 'MRP (India)', 'TableTrex Price', 'Best For'],
           rows: [
-            ['Butterfly VISCARIA FL', 'Butterfly ALC Blade', '₹23,600.00', '₹12,050.00', 'Pro offensive two-wing topspin'],
+            ['Butterfly VISCARIA FL', 'Butterfly ALC Blade', '₹23,600.00', '₹12,200.00', 'Pro offensive two-wing topspin'],
             ['Nittaku Acoustic FL', 'Nittaku 5-Ply Wood Blade', 'Original Studio Spec', '₹8,985.00', 'Supreme feel & arc control'],
-            ['Butterfly DIGNICS 09C', 'Hybrid Sticky Tensor', '₹13,000.00', '₹6,650.00', 'Heavy spin & short-game dominance'],
-            ['Butterfly TENERGY 05', 'High-Tension Rubber', '₹10,600.00', '₹5,400.00', 'Explosive mid-table looping'],
+            ['Butterfly DIGNICS 09C', 'Hybrid Sticky Tensor', '₹13,000.00', '₹6,700.00', 'Heavy spin & short-game dominance'],
+            ['Butterfly TENERGY 05', 'High-Tension Rubber', '₹10,600.00', '₹5,450.00', 'Explosive mid-table looping'],
             ['Tibhar EVOLUTION MX-P', 'Pro Tension Rubber', '₹7,215.00', '₹3,818.00', 'Fast European power loops'],
             ['Donic BLUESTORM Z2', 'Large-Pore Tension', '₹6,169.00', '₹3,265.00', 'Spin-elastic balanced attack'],
             ['Nittaku Fastarc G1', 'Made-in-Japan Tensor', '₹5,849.00', '₹3,095.00', 'High durability & crisp trajectory'],
@@ -395,8 +395,8 @@ export const BLOG_POSTS = [
     relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-tib-251', 'tt-nit-123', 'tt-but-119', 'tt-don-152'],
     relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'tibhar-table-tennis-india'],
     takeaways: [
-      'Butterfly Tenergy 05 (₹5,400) gives the easiest automatic arc over the net for compact looping swings.',
-      'Butterfly Dignics 09C (₹6,650) leads in short-game spin and tacky grip against heavy backspin serves.',
+      'Butterfly Tenergy 05 (₹5,450) gives the easiest automatic arc over the net for compact looping swings.',
+      'Butterfly Dignics 09C (₹6,700) leads in short-game spin and tacky grip against heavy backspin serves.',
       'Nittaku Fastarc G1 (₹3,095) lasts the longest per rupee spent while Tibhar Evolution MX-P (₹3,818) delivers explosive linear speed.',
     ],
     content: [
@@ -409,8 +409,8 @@ export const BLOG_POSTS = [
         table: {
           headers: ['Rubber', 'TableTrex Price', 'Feel / Sponge', 'Arc Height', 'Ideal Placement'],
           rows: [
-            ['Butterfly TENERGY 05', '₹5,400.00', 'Medium Spring Sponge (36°)', 'High', 'Forehand or Backhand'],
-            ['Butterfly DIGNICS 09C', '₹6,650.00', 'Hard Hybrid Sticky (44°)', 'High-Dipping', 'Forehand Power Loop'],
+            ['Butterfly TENERGY 05', '₹5,450.00', 'Medium Spring Sponge (36°)', 'High', 'Forehand or Backhand'],
+            ['Butterfly DIGNICS 09C', '₹6,700.00', 'Hard Hybrid Sticky (44°)', 'High-Dipping', 'Forehand Power Loop'],
             ['Tibhar EVOLUTION MX-P', '₹3,818.00', 'Medium-Hard Red Power (47.5°)', 'Medium-High', 'Forehand / Mid-Table'],
             ['Nittaku Fastarc G1', '₹3,095.00', 'Medium-Hard Direct (47.5°)', 'Medium-High', 'Forehand & Durable BH'],
           ],
@@ -424,7 +424,7 @@ export const BLOG_POSTS = [
     faqs: [
       {
         question: 'Is Nittaku Fastarc G1 a good budget alternative to Butterfly Tenergy 05 in India?',
-        answer: 'Yes. At ₹3,095 on TableTrex compared to ₹5,400 for Tenergy 05, Fastarc G1 gives slightly less bouncy catapult on soft touches but offers outstanding topsheet grip, linear accuracy, and noticeably longer topsheet lifespan.',
+        answer: 'Yes. At ₹3,095 on TableTrex compared to ₹5,450 for Tenergy 05, Fastarc G1 gives slightly less bouncy catapult on soft touches but offers outstanding topsheet grip, linear accuracy, and noticeably longer topsheet lifespan.',
       },
       {
         question: 'Should I put Dignics 09C on forehand and Tenergy 05 FX on backhand?',
@@ -524,8 +524,8 @@ export const BLOG_POSTS = [
     relatedProductIds: ['tt-but-063', 'tt-but-065', 'tt-but-039', 'tt-but-045', 'tt-but-032', 'tt-but-049'],
     relatedCollections: ['butterfly-table-tennis-india', 'table-tennis-blades-india', 'table-tennis-rubbers-india'],
     takeaways: [
-      'Butterfly Viscaria FL sells at ₹12,050 (47% below its ₹23,600 Indian MRP), making flagship ALC engineering accessible for serious competitors.',
-      'Butterfly Tenergy 05 and Tenergy 05 FX are priced at ₹5,400 each (MRP ₹10,600), while Dignics 05 and Dignics 09C are ₹6,650 (MRP ₹13,000).',
+      'Butterfly Viscaria FL sells at ₹12,200 (47% below its ₹23,600 Indian MRP), making flagship ALC engineering accessible for serious competitors.',
+      'Butterfly Tenergy 05 and Tenergy 05 FX are priced at ₹5,450 each (MRP ₹10,600), while Dignics 05 and Dignics 09C are ₹6,700 (MRP ₹13,000).',
       'Players stepping up from ready bats can pair Butterfly PRIMORAC FL (₹3,879) with Butterfly ROZENA (₹3,600) for forgiving Spring Sponge control.',
     ],
     content: [
@@ -545,8 +545,8 @@ export const BLOG_POSTS = [
             ['Butterfly PRIMORAC FL (tt-but-049)', 'Blade · 5-Ply Wood', '₹7,330.00', '₹3,879.00', 'All-round offensive development'],
             ['Butterfly KORBEL (tt-but-053)', 'Blade · 5-Ply Wood', '₹11,030.00', '₹5,837.00', 'Classic European topspin feel'],
             ['Butterfly PRIMORAC CARBON FL (tt-but-057)', 'Blade · Tamca 5000', '₹16,000.00', '₹8,467.00', 'Direct flat-hitters & blockers'],
-            ['Butterfly VISCARIA FL (tt-but-063)', 'Blade · Outer ALC', '₹23,600.00', '₹12,050.00', 'Benchmark two-wing pro topspin'],
-            ['Butterfly TIMO BOLL ALC FL (tt-but-065)', 'Blade · Outer ALC', '₹24,200.00', '₹12,400.00', 'Crisp close-to-mid-table loops'],
+            ['Butterfly VISCARIA FL (tt-but-063)', 'Blade · Outer ALC', '₹23,600.00', '₹12,200.00', 'Benchmark two-wing pro topspin'],
+            ['Butterfly TIMO BOLL ALC FL (tt-but-065)', 'Blade · Outer ALC', '₹24,200.00', '₹12,500.00', 'Crisp close-to-mid-table loops'],
             ['Butterfly FAN ZHENDONG ALC FL (tt-but-067)', 'Blade · Outer ALC', '₹26,040.00', '₹13,780.00', 'Modern aggressive counters'],
             ['Butterfly VISCARIA SUPER ALC FL (tt-but-080)', 'Blade · Super ALC', '₹36,000.00', '₹19,051.00', 'Maximum ALC bounce & power'],
           ],
@@ -561,10 +561,10 @@ export const BLOG_POSTS = [
             ['Butterfly SRIVER (tt-but-028)', 'Classic All-Round', '₹4,250.00', '₹2,249.00', 'Controlled stroke mechanics'],
             ['Butterfly ROZENA (tt-but-032)', 'Spring Sponge', '₹6,995.00', '₹3,600.00', 'Forgiving High-Tension transition'],
             ['Butterfly GLAYZER (tt-but-033)', 'Spring Sponge X', '₹7,290.00', '₹3,750.00', 'Controlled Dignics-style arc'],
-            ['Butterfly TENERGY 05 (tt-but-039)', 'High-Tension Spring', '₹10,600.00', '₹5,400.00', 'Explosive topspin & spin arc'],
-            ['Butterfly TENERGY 05 FX (tt-but-119)', 'Soft Spring Sponge', '₹10,600.00', '₹5,400.00', 'Backhand flicks & blocking'],
-            ['Butterfly DIGNICS 05 (tt-but-043)', 'Spring Sponge X', '₹13,000.00', '₹6,650.00', 'High-speed close-table looping'],
-            ['Butterfly DIGNICS 09C (tt-but-045)', 'Sticky Spring Sponge X', '₹13,000.00', '₹6,650.00', 'Heavy serve-receive & tacky spin'],
+            ['Butterfly TENERGY 05 (tt-but-039)', 'High-Tension Spring', '₹10,600.00', '₹5,450.00', 'Explosive topspin & spin arc'],
+            ['Butterfly TENERGY 05 FX (tt-but-119)', 'Soft Spring Sponge', '₹10,600.00', '₹5,450.00', 'Backhand flicks & blocking'],
+            ['Butterfly DIGNICS 05 (tt-but-043)', 'Spring Sponge X', '₹13,000.00', '₹6,700.00', 'High-speed close-table looping'],
+            ['Butterfly DIGNICS 09C (tt-but-045)', 'Sticky Spring Sponge X', '₹13,000.00', '₹6,700.00', 'Heavy serve-receive & tacky spin'],
           ],
         },
       },
@@ -572,11 +572,11 @@ export const BLOG_POSTS = [
     faqs: [
       {
         question: 'What is the Butterfly Viscaria price in India in 2026?',
-        answer: 'Butterfly VISCARIA FL (tt-but-063) carries an Indian MRP of ₹23,600.00 and is available at ₹12,050.00 on TableTrex, while the upgraded Butterfly VISCARIA SUPER ALC FL (tt-but-080) is ₹19,051.00 (MRP ₹36,000.00).',
+        answer: 'Butterfly VISCARIA FL (tt-but-063) carries an Indian MRP of ₹23,600.00 and is available at ₹12,200.00 on TableTrex, while the upgraded Butterfly VISCARIA SUPER ALC FL (tt-but-080) is ₹19,051.00 (MRP ₹36,000.00).',
       },
       {
         question: 'What is the Butterfly Tenergy 05 price in India?',
-        answer: 'Butterfly TENERGY 05 (tt-but-039) and TENERGY 05 FX (tt-but-119) retail at an MRP of ₹10,600.00 per sheet in India and are priced at ₹5,400.00 on TableTrex with free racket assembly when ordered alongside a blade.',
+        answer: 'Butterfly TENERGY 05 (tt-but-039) and TENERGY 05 FX (tt-but-119) retail at an MRP of ₹10,600.00 per sheet in India and are priced at ₹5,450.00 on TableTrex with free racket assembly when ordered alongside a blade.',
       },
       {
         question: 'Which Butterfly rubber should I buy if Tenergy 05 feels too bouncy?',
@@ -857,7 +857,7 @@ export const BLOG_POSTS = [
       'tibhar-table-tennis-india',
     ],
     takeaways: [
-      'Butterfly leads tournament adoption with Viscaria FL (₹12,050), Tenergy 05 (₹5,400), and Dignics 09C (₹6,650)—plus top entry bats like RDJ S1 (₹810).',
+      'Butterfly leads tournament adoption with Viscaria FL (₹12,200), Tenergy 05 (₹5,450), and Dignics 09C (₹6,700)—plus top entry bats like RDJ S1 (₹810).',
       'Nittaku offers supreme Japanese wood resonance (Acoustic FL at ₹8,985) and the best humidity-resistant rubber value in India (Fastarc G1 at ₹3,095).',
       'Donic and Tibhar deliver German FD3/RED Power tensor speed—such as Donic BLUESTORM Z2 (₹3,265) and Tibhar EVOLUTION MX-P (₹3,818)—at roughly 30–40% lower cost than flagship Japanese sheets.',
     ],
@@ -871,7 +871,7 @@ export const BLOG_POSTS = [
         table: {
           headers: ['Brand', 'Engineering Strength', 'Flagship Blade (Price)', 'Top Rubber (Price)', 'Best Value Pick'],
           rows: [
-            ['Butterfly (Japan)', 'ALC/ZLC composites & Spring Sponge X', 'Butterfly VISCARIA FL (₹12,050)', 'Butterfly TENERGY 05 (₹5,400)', 'Butterfly RDJ S1 (₹810) / ROZENA (₹3,600)'],
+            ['Butterfly (Japan)', 'ALC/ZLC composites & Spring Sponge X', 'Butterfly VISCARIA FL (₹12,200)', 'Butterfly TENERGY 05 (₹5,450)', 'Butterfly RDJ S1 (₹810) / ROZENA (₹3,600)'],
             ['Nittaku (Japan)', 'Acoustic wood lamination & durable grip', 'Nittaku Acoustic FL (₹8,985)', 'Nittaku Fastarc G1 (₹3,095)', 'Nittaku Fastarc G1 (₹3,095) / 3-Star Balls'],
             ['Donic (Germany)', 'Classic European touch & FD3 tensors', 'Donic Original True Carbon (₹7,890)', 'Donic BLUESTORM Z2 (₹3,265)', 'Donic Persson Exclusive (₹1,682) / Waldner Bats'],
             ['Tibhar (Germany)', 'Explosive Evolution spin & value powerwood', 'Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625)', 'Tibhar EVOLUTION MX-P (₹3,818)', 'Tibhar STRATUS POWERWOOD (₹3,625) / 72-Pack Balls'],
@@ -880,13 +880,13 @@ export const BLOG_POSTS = [
       },
       {
         heading: 'Can You Mix Brands on One Custom Racket?',
-        text: 'Yes—and many top coaches recommend it. One of the smartest mid-to-pro setups in India pairs a Butterfly blade like PRIMORAC FL (₹3,879) or VISCARIA FL (₹12,050) with Nittaku Fastarc G1 (₹3,095) on the forehand and Donic BLUESTORM Z2 (₹3,265) or Butterfly TENERGY 05 FX (₹5,400) on the backhand.\n\nIf you prioritize maximum durability during monsoon humidity, Japanese topsheets from Nittaku and Butterfly hold grip slightly longer; if you want loud, effortless catapult speed at a sharp price, German sheets from Donic and Tibhar stand out.',
+        text: 'Yes—and many top coaches recommend it. One of the smartest mid-to-pro setups in India pairs a Butterfly blade like PRIMORAC FL (₹3,879) or VISCARIA FL (₹12,200) with Nittaku Fastarc G1 (₹3,095) on the forehand and Donic BLUESTORM Z2 (₹3,265) or Butterfly TENERGY 05 FX (₹5,450) on the backhand.\n\nIf you prioritize maximum durability during monsoon humidity, Japanese topsheets from Nittaku and Butterfly hold grip slightly longer; if you want loud, effortless catapult speed at a sharp price, German sheets from Donic and Tibhar stand out.',
       },
     ],
     faqs: [
       {
         question: 'Is Butterfly worth the extra price over Donic, Nittaku, and Tibhar in India?',
-        answer: 'Butterfly Viscaria FL (₹12,050) and Tenergy 05 / Dignics 09C set the global tournament standard for automatic arc and topsheet consistency. However, Nittaku Fastarc G1 (₹3,095), Donic Bluestorm Z2 (₹3,265), and Tibhar Evolution MX-P (₹3,818) give 90–95% of flagship performance at nearly half the rubber replacement cost.',
+        answer: 'Butterfly Viscaria FL (₹12,200) and Tenergy 05 / Dignics 09C set the global tournament standard for automatic arc and topsheet consistency. However, Nittaku Fastarc G1 (₹3,095), Donic Bluestorm Z2 (₹3,265), and Tibhar Evolution MX-P (₹3,818) give 90–95% of flagship performance at nearly half the rubber replacement cost.',
       },
       {
         question: 'Which brand makes the best all-wood blade for feel and topspin?',
@@ -957,7 +957,7 @@ export const BLOG_POSTS = [
             ['~₹4.1k – ₹5k Starter', 'Donic Persson Exclusive (₹1,682)', '2× Butterfly FLEXTRA (₹1,233 each)', '₹4,148.00', 'Academy beginners & school athletes'],
             ['~₹10k – ₹11k Club Control', 'Butterfly PRIMORAC FL (₹3,879)', '2× Butterfly ROZENA (₹3,600 each)', '₹11,283.00', 'Intermediate two-wing loopers'],
             ['~₹10k – ₹12k Spin Attack', 'Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625)', 'Tibhar EVOLUTION MX-P (₹3,818) + Nittaku Fastarc G1 (₹3,095)', '₹10,538.00', 'District & state offensive attackers'],
-            ['~₹23k – ₹25k Pro ALC', 'Butterfly VISCARIA FL (₹12,050)', 'Butterfly DIGNICS 09C (₹6,650) + Butterfly TENERGY 05 FX (₹5,400)', '₹24,979.00', 'National & tournament competitors'],
+            ['~₹23k – ₹25k Pro ALC', 'Butterfly VISCARIA FL (₹12,200)', 'Butterfly DIGNICS 09C (₹6,700) + Butterfly TENERGY 05 FX (₹5,450)', '₹24,979.00', 'National & tournament competitors'],
           ],
         },
       },
@@ -973,7 +973,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'What is the best pro setup under ₹25,000 in India?',
-        answer: 'Butterfly VISCARIA FL (₹12,050) paired with Butterfly DIGNICS 09C (₹6,650) on forehand and Butterfly TENERGY 05 FX (₹5,400) on backhand totals ₹24,979.00—matching World Tour specifications with massive savings off Indian MRP.',
+        answer: 'Butterfly VISCARIA FL (₹12,200) paired with Butterfly DIGNICS 09C (₹6,700) on forehand and Butterfly TENERGY 05 FX (₹5,450) on backhand totals ₹24,979.00—matching World Tour specifications with massive savings off Indian MRP.',
       },
       {
         question: 'Can I put the same rubber on both forehand and backhand?',
@@ -996,7 +996,7 @@ export const BLOG_POSTS = [
     image: '/images/products/tt-but-063-butterfly-viscaria-fl.webp',
     featured: false,
     excerpt:
-      'Spot counterfeit Butterfly Tenergy 05, Dignics 09C, and Viscaria FL gear in India. Learn serial, hologram, and Spring Sponge checks—plus why ₹1,500 listings are fake vs. TableTrex’s ₹5,400 GST-billed price.',
+      'Spot counterfeit Butterfly Tenergy 05, Dignics 09C, and Viscaria FL gear in India. Learn serial, hologram, and Spring Sponge checks—plus why ₹1,500 listings are fake vs. TableTrex’s ₹5,450 GST-billed price.',
     tags: [
       'Original vs Fake Butterfly Tenergy India',
       'How to Check Original Butterfly Viscaria',
@@ -1013,38 +1013,38 @@ export const BLOG_POSTS = [
     takeaways: [
       'Genuine Butterfly Viscaria FL and Timo Boll ALC FL blades carry a precision laser-etched serial number on the forehand wing, a crisp 3D silver lens badge at the handle base, and clean Koto/Arylate-Carbon ply seams.',
       'Authentic Tenergy 05 and Dignics 09C sheets feature distinct micro-cellular Spring Sponge / Spring Sponge X pores, a crisp ITTF stamp, and an individual factory serial stamped on the sponge backing.',
-      'Any ₹1,500 "Tenergy" listing on open marketplaces is guaranteed counterfeit; TableTrex supplies verified authentic Butterfly TENERGY 05 at ₹5,400 with a GST invoice and a WhatsApp pre-dispatch hologram photo.',
+      'Any ₹1,500 "Tenergy" listing on open marketplaces is guaranteed counterfeit; TableTrex supplies verified authentic Butterfly TENERGY 05 at ₹5,450 with a GST invoice and a WhatsApp pre-dispatch hologram photo.',
     ],
     content: [
       {
         heading: '1. Physical Serial Number, Barcode & Hologram Checks on Blades',
-        text: 'Butterfly Viscaria FL (₹12,050) and Timo Boll ALC FL (₹12,400) are the two most counterfeited blades in India. Before gluing rubbers onto any flagship Butterfly blade, inspect four physical markers:\n\n• Laser-Etched Wing Serial & J.T.T.A.A. Stamp: Original Butterfly Japan blades feature a sharp, fine-line laser serial number on the lower forehand wing beside the handle and a clean "J.T.T.A.A." stamp near the base. Fakes often use thick laser burns, uneven font spacing, or duplicated serial numbers across multiple boxes.\n\n• Box Hologram & Silver Seal: Official Butterfly packaging carries a reflective Tamasu security hologram sticker and an intact barcode label matching the blade handle type (FL/ST) and production batch.\n\n• Base Silver Lens Badge: Look directly at the butt-cap silver Butterfly metal/acrylic lens. On genuine Japanese blades, the silver ring sits flush in the wood with zero glue overflow and razor-sharp wing engraving. Counterfeits frequently have a cloudy plastic cap or slightly tilted logo.\n\n• Arylate-Carbon Ply Architecture: Inspect the blade edge under bright light. Authentic Viscaria and Timo Boll ALC display crisp outer Koto grain over tight, uniform blue-black Arylate-Carbon weave—not dyed cotton thread or rough sawdust-filled core layers.',
+        text: 'Butterfly Viscaria FL (₹12,200) and Timo Boll ALC FL (₹12,500) are the two most counterfeited blades in India. Before gluing rubbers onto any flagship Butterfly blade, inspect four physical markers:\n\n• Laser-Etched Wing Serial & J.T.T.A.A. Stamp: Original Butterfly Japan blades feature a sharp, fine-line laser serial number on the lower forehand wing beside the handle and a clean "J.T.T.A.A." stamp near the base. Fakes often use thick laser burns, uneven font spacing, or duplicated serial numbers across multiple boxes.\n\n• Box Hologram & Silver Seal: Official Butterfly packaging carries a reflective Tamasu security hologram sticker and an intact barcode label matching the blade handle type (FL/ST) and production batch.\n\n• Base Silver Lens Badge: Look directly at the butt-cap silver Butterfly metal/acrylic lens. On genuine Japanese blades, the silver ring sits flush in the wood with zero glue overflow and razor-sharp wing engraving. Counterfeits frequently have a cloudy plastic cap or slightly tilted logo.\n\n• Arylate-Carbon Ply Architecture: Inspect the blade edge under bright light. Authentic Viscaria and Timo Boll ALC display crisp outer Koto grain over tight, uniform blue-black Arylate-Carbon weave—not dyed cotton thread or rough sawdust-filled core layers.',
       },
       {
         heading: '2. Rubber Topsheet, Spring Sponge & ITTF Stamp Inspection',
-        text: 'When unsealing Butterfly TENERGY 05 (₹5,400) or Butterfly DIGNICS 09C (₹6,650), check both the cardboard sleeve and the uncut square sheet:\n\n• ITTF Embossed Code & Topsheet Clarity: Every genuine Tenergy 05 sheet shows clean, uniform matte-grip pimple geometry beneath the topsheet and a crisp ITTF number stamp (14-001 series) above the Butterfly logo. Counterfeits have overly glossy, greasy, or powdery topsheets with blurred rubber lettering.\n\n• Spring Sponge Pore Signature & Backing Serial: Authentic Tenergy 05 uses open-cell orange-red Spring Sponge, while Dignics 09C uses denser Spring Sponge X. Flip the uncut sheet over—genuine Butterfly sheets carry an individual laser-printed batch code on the sponge backing and cleanly die-cut edges without frayed foam.\n\n• Packaging & Seal Precision: Real Japanese sleeves have sharp typography, an intact tamper seal, and an internal white protective paper backing printed with Butterfly care instructions.',
+        text: 'When unsealing Butterfly TENERGY 05 (₹5,450) or Butterfly DIGNICS 09C (₹6,700), check both the cardboard sleeve and the uncut square sheet:\n\n• ITTF Embossed Code & Topsheet Clarity: Every genuine Tenergy 05 sheet shows clean, uniform matte-grip pimple geometry beneath the topsheet and a crisp ITTF number stamp (14-001 series) above the Butterfly logo. Counterfeits have overly glossy, greasy, or powdery topsheets with blurred rubber lettering.\n\n• Spring Sponge Pore Signature & Backing Serial: Authentic Tenergy 05 uses open-cell orange-red Spring Sponge, while Dignics 09C uses denser Spring Sponge X. Flip the uncut sheet over—genuine Butterfly sheets carry an individual laser-printed batch code on the sponge backing and cleanly die-cut edges without frayed foam.\n\n• Packaging & Seal Precision: Real Japanese sleeves have sharp typography, an intact tamper seal, and an internal white protective paper backing printed with Butterfly care instructions.',
       },
       {
         heading: 'Authentic Butterfly Gear vs. Counterfeit Red Flags (India Guide)',
         table: {
           headers: ['Model', 'TableTrex Verified Price', 'Indian MRP', 'Authentic Marker to Verify', 'Common Fake Red Flag'],
           rows: [
-            ['Butterfly TENERGY 05', '₹5,400.00', '₹10,600.00', '14-001 ITTF stamp, porous orange Spring Sponge, sponge batch serial', '₹1,200–₹1,800 price, plastic-smelling dead sponge, glossy topsheet'],
-            ['Butterfly DIGNICS 09C', '₹6,650.00', '₹13,000.00', 'Tacky-grippy hybrid topsheet, Spring Sponge X density, tamper seal', 'Zero natural tackiness, soft mushy foam, blurry sleeve print'],
-            ['Butterfly VISCARIA FL', '₹12,050.00', '₹23,600.00', 'Flush silver lens butt-cap, uniform blue-black ALC weave, wing serial', 'Hollow knock sound, cloudy handle badge, rough dyed core ply'],
-            ['Butterfly TIMO BOLL ALC FL', '₹12,400.00', '₹24,200.00', 'Crisp Koto outer ply, precise J.T.T.A.A. burn, hologram box label', 'Oversized head shape, uneven handle stripes, missing box serial'],
+            ['Butterfly TENERGY 05', '₹5,450.00', '₹10,600.00', '14-001 ITTF stamp, porous orange Spring Sponge, sponge batch serial', '₹1,200–₹1,800 price, plastic-smelling dead sponge, glossy topsheet'],
+            ['Butterfly DIGNICS 09C', '₹6,700.00', '₹13,000.00', 'Tacky-grippy hybrid topsheet, Spring Sponge X density, tamper seal', 'Zero natural tackiness, soft mushy foam, blurry sleeve print'],
+            ['Butterfly VISCARIA FL', '₹12,200.00', '₹23,600.00', 'Flush silver lens butt-cap, uniform blue-black ALC weave, wing serial', 'Hollow knock sound, cloudy handle badge, rough dyed core ply'],
+            ['Butterfly TIMO BOLL ALC FL', '₹12,500.00', '₹24,200.00', 'Crisp Koto outer ply, precise J.T.T.A.A. burn, hologram box label', 'Oversized head shape, uneven handle stripes, missing box serial'],
           ],
         },
       },
       {
-        heading: '3. Why ₹1,500 "Tenergy" Listings Are Fake vs. TableTrex’s ₹5,400 Direct Price',
-        text: 'Indian players frequently see "Butterfly Tenergy 05" listed for ₹1,400–₹1,800 on open e-commerce marketplaces or unverified social pages. Economically, it is impossible for an authentic Japanese Tamasu Co. Spring Sponge sheet to sell at ₹1,500 anywhere in the world after Japanese manufacturing costs, international freight, and Indian customs duties.\n\nThose ₹1,500 sheets are third-party replicas with hard, non-catapult rubber that plays worse than an entry-level training bat and fails ITTF tournament inspection.\n\nAt TableTrex, our direct wholesale-to-player sourcing bypasses multi-tier retail markups so you get 100% genuine Butterfly TENERGY 05 at ₹5,400.00 (47% off ₹10,600 MRP) and Butterfly VISCARIA FL at ₹12,050.00 (47% off ₹23,600 MRP)—complete with an official GST invoice, a WhatsApp pre-dispatch photo of your exact box hologram and serial number before shipping, and Insured Pan-India Express Shipping.',
+        heading: '3. Why ₹1,500 "Tenergy" Listings Are Fake vs. TableTrex’s ₹5,450 Direct Price',
+        text: 'Indian players frequently see "Butterfly Tenergy 05" listed for ₹1,400–₹1,800 on open e-commerce marketplaces or unverified social pages. Economically, it is impossible for an authentic Japanese Tamasu Co. Spring Sponge sheet to sell at ₹1,500 anywhere in the world after Japanese manufacturing costs, international freight, and Indian customs duties.\n\nThose ₹1,500 sheets are third-party replicas with hard, non-catapult rubber that plays worse than an entry-level training bat and fails ITTF tournament inspection.\n\nAt TableTrex, our direct wholesale-to-player sourcing bypasses multi-tier retail markups so you get 100% genuine Butterfly TENERGY 05 at ₹5,450.00 (47% off ₹10,600 MRP) and Butterfly VISCARIA FL at ₹12,200.00 (47% off ₹23,600 MRP)—complete with an official GST invoice, a WhatsApp pre-dispatch photo of your exact box hologram and serial number before shipping, and Insured Pan-India Express Shipping.',
       },
     ],
     faqs: [
       {
         question: 'Why are ₹1,500 Butterfly Tenergy 05 rubbers sold on open marketplaces always fake?',
-        answer: 'Genuine Butterfly Tenergy 05 is manufactured exclusively in Japan using proprietary High-Tension Spring Sponge technology. After factory cost, air freight, and Indian import duties, no legitimate seller can retail an authentic sheet for ₹1,500. TableTrex’s direct wholesale-to-player price of ₹5,400.00 (with GST invoice) represents real authentic savings off the ₹10,600 Indian MRP.',
+        answer: 'Genuine Butterfly Tenergy 05 is manufactured exclusively in Japan using proprietary High-Tension Spring Sponge technology. After factory cost, air freight, and Indian import duties, no legitimate seller can retail an authentic sheet for ₹1,500. TableTrex’s direct wholesale-to-player price of ₹5,450.00 (with GST invoice) represents real authentic savings off the ₹10,600 Indian MRP.',
       },
       {
         question: 'How can I verify my Butterfly Viscaria FL or Timo Boll ALC FL before it ships?',

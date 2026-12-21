@@ -18,7 +18,7 @@ const STORAGE_KEYS = {
   actor: 'tabletrex_admin_actor_v1',
 };
 
-const DEFAULT_PIN = '2026';
+const DEFAULT_PIN = '';
 
 const SALES_CHANNELS = [
   'WhatsApp',
@@ -576,8 +576,8 @@ export default function AdminStockClient() {
         // Ignore
       }
     } else if (result.mode === 'local-fallback') {
-      const localPin = window.localStorage.getItem(STORAGE_KEYS.pin) || DEFAULT_PIN;
-      if (pin === localPin) {
+      const localPin = window.localStorage.getItem(STORAGE_KEYS.pin) || '';
+      if (localPin && pin === localPin) {
         setActivePin(pin);
         setUnlocked(true);
         setCloudSynced(false);
@@ -587,7 +587,7 @@ export default function AdminStockClient() {
           // Ignore
         }
       } else {
-        setPinError('Wrong PIN. Default PIN is 2026.');
+        setPinError('Wrong PIN. Please try again.');
       }
     } else {
       setPinError('Wrong PIN. Check the PIN and try again.');
@@ -1238,7 +1238,7 @@ export default function AdminStockClient() {
                 autoFocus
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
-                placeholder="Default PIN: 2026"
+                placeholder="Enter PIN"
                 className="tt-input"
               />
               {pinError && (
@@ -2395,7 +2395,7 @@ export default function AdminStockClient() {
                 Change Shared Admin PIN
               </h2>
               <p style={{ fontSize: '0.8rem', color: '#6B6558', fontWeight: 500, marginBottom: '16px' }}>
-                Default PIN is <strong>2026</strong>. Both you and your dad use the same PIN to access the live stock panel.
+                Both you and your dad use the same shared PIN to access the live stock panel.
               </p>
               <form onSubmit={handleChangePin} className="tt-form-stack">
                 <div>

@@ -142,7 +142,7 @@ export default function WhyTableTrex() {
               <div className="why-lineup-info">
                 <span className="why-lineup-brand text-label" style={{ color: 'var(--orange)', fontSize: '0.65rem' }}>BUTTERFLY</span>
                 <span className="why-lineup-title">TIMO BOLL ALC</span>
-                <span className="why-lineup-sub text-label">₹12,400 · 49% OFF</span>
+                <span className="why-lineup-sub text-label">₹12,500 · 48% OFF</span>
                 <span className="why-lineup-dash">—</span>
               </div>
             </Link>
@@ -160,7 +160,7 @@ export default function WhyTableTrex() {
               <div className="why-lineup-info">
                 <span className="why-lineup-brand text-label" style={{ color: 'var(--orange)', fontSize: '0.65rem' }}>BUTTERFLY</span>
                 <span className="why-lineup-title">TENERGY 05</span>
-                <span className="why-lineup-sub text-label">₹5,400 · 49% OFF</span>
+                <span className="why-lineup-sub text-label">₹5,450 · 48% OFF</span>
                 <span className="why-lineup-dash">—</span>
               </div>
             </Link>

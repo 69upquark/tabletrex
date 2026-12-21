@@ -95,10 +95,10 @@ https://tabletrex.in/academy?utm_source=whatsapp&utm_medium=coach_outreach&utm_c
     body: `NEW STOCK DROP AT TABLETREX.IN
 Upgrade before your next club ladder or ranking match:
 
-• Butterfly Tenergy 05 — ₹5,400 (MRP ₹10,600 · 49% OFF)
+• Butterfly Tenergy 05 — ₹5,450 (MRP ₹10,600 · 48% OFF)
 • Nittaku Fastarc G1 — ₹3,095 (MRP ₹5,849 · 47% OFF)
 • Tibhar Evolution MX-P — ₹3,818 (MRP ₹7,215 · 47% OFF)
-• Butterfly Timo Boll ALC FL — ₹12,400 (MRP ₹24,200 · 49% OFF)
+• Butterfly Timo Boll ALC FL — ₹12,500 (MRP ₹24,200 · 48% OFF)
 
 100% Authentic · Insured Pan-India Shipping · Free Pro VOC Assembly
 Order directly on WhatsApp or explore live deals:
