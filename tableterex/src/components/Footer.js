@@ -10,6 +10,7 @@ const NAV_LINKS = [
   { label: 'Home', href: '/' },
   { label: 'Store', href: '/products' },
   { label: 'Price List', href: '/price-list' },
+  { label: 'Price Comparison', href: '/price-comparison' },
   { label: 'Weight Tool', href: '/tools' },
   { label: 'Compare Gear', href: '/compare' },
   { label: 'Pro Deals', href: '/deals' },

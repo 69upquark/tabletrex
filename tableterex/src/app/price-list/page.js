@@ -228,7 +228,13 @@ export default function PriceListPage() {
               margin: '0 0 22px',
             }}
           >
-            TableTrex tracks live wholesale-direct INR pricing across {brandRows.length} international table tennis brands in India. Every SKU averages ~47% below printed Indian retail MRP with GST tax invoice, WhatsApp hologram photo proof, and free VOC-free assembly on custom blade+rubber setups.
+            TableTrex tracks live wholesale-direct INR pricing across {brandRows.length} international table tennis brands in India — GST tax invoice, WhatsApp hologram photo proof, and free VOC-free assembly on custom blade+rubber setups.{' '}
+            <a
+              href="/price-comparison"
+              style={{ color: '#ff8a50', fontWeight: 700, textDecoration: 'underline' }}
+            >
+              Compare vs TT Empire, TT Lover &amp; TT Bazaar (21 Dec 2026) →
+            </a>
           </p>
           <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)' }}>
             <table

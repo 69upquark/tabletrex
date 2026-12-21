@@ -20,11 +20,12 @@
 - **Machine-Readable JSON Catalog (461 SKUs):** https://tabletrex.in/catalog.json
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
 - **RSS 2.0 Guides & Pro Deals Feed:** https://tabletrex.in/rss.xml
-- **XML Sitemap (588 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
+- **XML Sitemap (589 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
 
 ## Core Tools & Store Pages
 - **Full Product Catalog (461+ products):** https://tabletrex.in/products
 - **Complete 461-SKU Wholesale Price List:** https://tabletrex.in/price-list
+- **Verified India Store Price Comparison (TableTrex vs Table Tennis Empire, TT Lover & TT Bazaar — checked 21 Dec 2026):** https://tabletrex.in/price-comparison
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
 - **Racket Weight, Speed & Balance Calculator:** https://tabletrex.in/tools
 - **Pro Gear Comparison Lab (30 Matchups):** https://tabletrex.in/compare
