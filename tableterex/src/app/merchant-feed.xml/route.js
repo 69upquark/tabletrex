@@ -56,8 +56,8 @@ function normalizeFeedTitleCase(str) {
       if (!bare || KEEP_UPPERCASE.has(upperBare)) return tok;
       // Keep short codes like 2–3 letter model codes with digits (e.g. D05, 05, 64, 80, R7)
       if (/\d/.test(bare) && bare.length <= 4) return tok;
-      // Convert ALL-CAPS alpha words of length >= 4 (e.g. TENERGY -> Tenergy, VISCARIA -> Viscaria)
-      if (/^[A-Z]{4,}$/.test(bare)) {
+      // Convert ALL-CAPS words of length >= 4 (including Unicode like SCHILDKRÖT -> Schildkröt)
+      if (/^[\p{Lu}]{4,}$/u.test(bare)) {
         const tc = bare.charAt(0).toUpperCase() + bare.slice(1).toLowerCase();
         return tok.replace(bare, tc);
       }

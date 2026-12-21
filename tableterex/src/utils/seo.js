@@ -433,6 +433,7 @@ export function getProductJsonLd(product) {
           }
         : {}),
       priceValidUntil: '2027-12-31',
+      validFrom: '2026-12-17',
       availability: 'https://schema.org/InStock',
       itemCondition: 'https://schema.org/NewCondition',
       seller: {
