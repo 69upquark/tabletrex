@@ -244,6 +244,7 @@ export default function Footer() {
                 }}
                 required
                 id="newsletter-email-input"
+                aria-label="Email address for newsletter"
                 autoComplete="email"
                 data-lpignore="true"
                 suppressHydrationWarning

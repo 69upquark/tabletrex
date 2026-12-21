@@ -1309,7 +1309,7 @@ function Carousel({
         </div>
       </div>
 
-      <div className="crc-dots" role="tablist" aria-label="Rubber carousel pagination">
+      <div className="crc-dots" role="group" aria-label="Rubber carousel pagination">
         {rubbers.map((card, i) => (
           <button
             key={card.id}
@@ -1317,6 +1317,7 @@ function Carousel({
             className={`crc-dot${i === activeIndex ? ' active' : ''}`}
             onClick={() => handleSelectIndex(i)}
             aria-label={`Go to ${card.name}`}
+            aria-current={i === activeIndex ? 'true' : undefined}
           />
         ))}
       </div>

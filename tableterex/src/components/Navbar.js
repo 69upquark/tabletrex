@@ -234,6 +234,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
       <div
         className={`nav-mobile-drawer ${mobileOpen ? 'open' : ''}`}
         aria-hidden={!mobileOpen}
+        inert={!mobileOpen}
       >
         <div className="nav-mobile-drawer-inner">
           <div className="nav-mobile-header">

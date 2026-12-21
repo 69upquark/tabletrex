@@ -107,13 +107,9 @@ export default function BuildYourSetup() {
           const isAdded = addedId === s.id;
 
           return (
-            <div
+            <article
               key={s.id}
-              role="button"
-              tabIndex={0}
-              aria-pressed={isSelected}
               onClick={() => setSelectedId(s.id)}
-              onKeyDown={(e) => handleCardKeyDown(e, s.id)}
               className={`neo-card neo-card--${cardColor} setup-card setup-card--${cardColor}`}
               id={`setup-${s.id}`}
               style={{ cursor: 'pointer' }}
@@ -135,7 +131,25 @@ export default function BuildYourSetup() {
                         />
                       </div>
                       <div className="neo-card-title-col">
-                        <h3 className="neo-card-title">{s.name}</h3>
+                        <h3 className="neo-card-title">
+                          <button
+                            type="button"
+                            aria-pressed={isSelected}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedId(s.id);
+                            }}
+                            onKeyDown={(e) => handleCardKeyDown(e, s.id)}
+                            style={{
+                              all: 'unset',
+                              cursor: 'pointer',
+                              display: 'block',
+                              width: '100%',
+                            }}
+                          >
+                            {s.name}
+                          </button>
+                        </h3>
                       </div>
                     </div>
                   </div>
@@ -235,7 +249,7 @@ export default function BuildYourSetup() {
                   </div>
                 </div>
               </div>
-            </div>
+            </article>
           );
         })}
       </div>

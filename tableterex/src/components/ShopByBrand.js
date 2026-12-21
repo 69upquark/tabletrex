@@ -211,6 +211,7 @@ export default function ShopByBrand() {
               }}
               role="button"
               tabIndex={0}
+              aria-pressed={activeBrand === b.id}
               id={`brand-card-${b.id}`}
             >
               <div className="brand-card">
