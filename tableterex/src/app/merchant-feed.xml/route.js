@@ -36,8 +36,38 @@ const CATEGORY_SUFFIX_MAP = {
   'Care & Glue': 'Table Tennis Accessory',
 };
 
+const KEEP_UPPERCASE = new Set([
+  'FL', 'ST', 'AN', 'CS', 'CP', 'JP', 'ALC', 'ZLC', 'FX', 'ABS', 'ITTF',
+  'DHS', 'TSP', 'XIOM', 'PVC', 'VOC', 'RDJ', 'TB5', 'MX-P', 'MX-S', 'MX-D',
+  'EL-P', 'EL-S', 'FX-P', 'FX-S', 'PRO', 'MAX', 'OFF', 'OFF+', 'OFF-', 'ALL',
+  'ALL+', 'DEF', 'OX', '3D', 'UV', 'XL', 'II', 'III', 'IV', 'XX', 'XXX',
+  'NUZN', 'ZLF', 'CNF', 'SALC', 'SZLC', 'HL5', 'H3', 'Y40+', 'H40+', 'S40+',
+  '09C', 'Z1', 'Z2', 'Z3', 'C1', 'G1', 'S1', 'S2', 'S3', 'R48', 'R53', 'R42',
+  'K1', 'K2', 'K3', 'V15', 'V20', 'V22', '5Q', '729', 'LOOOP',
+]);
+
+function normalizeFeedTitleCase(str) {
+  return String(str || '')
+    .split(/(\s+)/)
+    .map((tok) => {
+      if (/^\s+$/.test(tok)) return tok;
+      const bare = tok.replace(/^[^A-Za-z0-9]+|[^A-Za-z0-9+]+$/g, '');
+      const upperBare = bare.toUpperCase();
+      if (!bare || KEEP_UPPERCASE.has(upperBare)) return tok;
+      // Keep short codes like 2–3 letter model codes with digits (e.g. D05, 05, 64, 80, R7)
+      if (/\d/.test(bare) && bare.length <= 4) return tok;
+      // Convert ALL-CAPS alpha words of length >= 4 (e.g. TENERGY -> Tenergy, VISCARIA -> Viscaria)
+      if (/^[A-Z]{4,}$/.test(bare)) {
+        const tc = bare.charAt(0).toUpperCase() + bare.slice(1).toLowerCase();
+        return tok.replace(bare, tc);
+      }
+      return tok;
+    })
+    .join('');
+}
+
 function enrichFeedTitle(name, category) {
-  const clean = String(name || '').replace(/\s+/g, ' ').trim();
+  const clean = normalizeFeedTitleCase(String(name || '').replace(/\s+/g, ' ').trim());
   const suffix = CATEGORY_SUFFIX_MAP[category] || 'Table Tennis Equipment';
   const lower = clean.toLowerCase();
   if (
