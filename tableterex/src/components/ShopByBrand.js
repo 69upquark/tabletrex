@@ -12,9 +12,9 @@ const BRANDS = [
     theme: 'theme-cream',
     desc: 'Explore Butterfly blades, rubbers and table tennis equipment across premium and performance-focused ranges.',
     flagship: [
-      { name: 'Timo Boll ALC', price: '₹12,594 (48% OFF)', type: 'Arylate-Carbon Blade' },
-      { name: 'Tenergy 05', price: '₹5,517 (48% OFF)', type: 'Spring Sponge Rubber' },
-      { name: 'Tenergy 64', price: '₹5,517 (48% OFF)', type: 'High Catapult Attack' },
+      { name: 'Timo Boll ALC', price: '₹12,400 (49% OFF)', type: 'Arylate-Carbon Blade' },
+      { name: 'Tenergy 05', price: '₹5,400 (49% OFF)', type: 'Spring Sponge Rubber' },
+      { name: 'Tenergy 64', price: '₹5,400 (49% OFF)', type: 'High Catapult Attack' },
     ],
     accent: '#ff3b30',
     link: '/products?brand=Butterfly',

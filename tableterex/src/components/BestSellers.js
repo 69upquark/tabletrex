@@ -17,7 +17,7 @@ const BEST_SELLERS = [
     season: 'PRO TOUR',
     year: '2026',
     badge: 'COMMUNITY #1',
-    price: '₹5,517 · 48% OFF (MRP ₹10,600)',
+    price: '₹5,400 · 49% OFF (MRP ₹10,600)',
     style: 'OFFENSIVE',
     rating: 5,
     reviews: 248,
