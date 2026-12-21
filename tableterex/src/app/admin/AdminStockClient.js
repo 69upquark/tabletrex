@@ -1448,7 +1448,7 @@ export default function AdminStockClient() {
               onClick={() => setActiveTab('orders')}
               className={`tt-tab-btn ${activeTab === 'orders' ? 'active' : ''}`}
             >
-              2. Web Orders ({orders.filter((o) => o.status === 'initiated').length} new)
+              2. Enquiries ({orders.filter((o) => o.status === 'initiated').length} pending)
             </button>
             <button
               type="button"
@@ -1985,8 +1985,27 @@ export default function AdminStockClient() {
             orderStatusFilter === 'All'
               ? orders
               : orders.filter((o) => o.status === orderStatusFilter);
+          const formatOrderTime = (ts, fallbackDay) => {
+            const num = Number(ts);
+            if (!Number.isFinite(num) || num <= 0) return fallbackDay || '—';
+            try {
+              return (
+                new Date(num).toLocaleString('en-IN', {
+                  timeZone: 'Asia/Kolkata',
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit',
+                  hour12: true,
+                }) + ' IST'
+              );
+            } catch {
+              return fallbackDay || '—';
+            }
+          };
           const statusColors = {
-            initiated: { bg: '#FFF1EB', fg: '#C9561E', label: 'New' },
+            initiated: { bg: '#FFF1EB', fg: '#C9561E', label: 'Enquiry (Not Confirmed)' },
             confirmed: { bg: '#EAF4FF', fg: '#1D4ED8', label: 'Confirmed' },
             shipped: { bg: '#ECFDF3', fg: '#15803D', label: 'Shipped' },
             cancelled: { bg: '#F4F3F0', fg: '#6B6558', label: 'Cancelled' },
@@ -1997,7 +2016,7 @@ export default function AdminStockClient() {
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   {[
                     { id: 'All', label: `All (${orders.length})` },
-                    { id: 'initiated', label: `New (${orders.filter((o) => o.status === 'initiated').length})` },
+                    { id: 'initiated', label: `Enquiry (${orders.filter((o) => o.status === 'initiated').length})` },
                     { id: 'confirmed', label: `Confirmed (${orders.filter((o) => o.status === 'confirmed').length})` },
                     { id: 'shipped', label: `Shipped (${orders.filter((o) => o.status === 'shipped').length})` },
                     { id: 'cancelled', label: `Cancelled (${orders.filter((o) => o.status === 'cancelled').length})` },
@@ -2042,7 +2061,7 @@ export default function AdminStockClient() {
                               {badge.label}
                             </span>
                             <div style={{ fontSize: '0.74rem', color: '#6B6558', marginTop: '2px' }}>
-                              {ord.dayIst || '—'} · {ord.paymentMethod || 'UPI'}{ord.freeAssembly ? ' · Free Assembly' : ''}{ord.promoCode ? ` · Promo: ${ord.promoCode}` : ''}
+                              Initiated: <strong>{formatOrderTime(ord.ts, ord.dayIst)}</strong> · {ord.paymentMethod || 'UPI'}{ord.freeAssembly ? ' · Free Assembly' : ''}{ord.promoCode ? ` · Promo: ${ord.promoCode}` : ''}
                             </div>
                           </div>
                           <div style={{ fontWeight: 800, fontSize: '1.15rem', color: '#111110' }}>
@@ -2109,7 +2128,7 @@ export default function AdminStockClient() {
                             className="tt-input"
                             style={{ width: 'auto', minWidth: '140px', padding: '6px 10px', fontSize: '0.76rem' }}
                           >
-                            <option value="initiated">New (Initiated)</option>
+                            <option value="initiated">Enquiry (Not Confirmed)</option>
                             <option value="confirmed">Confirmed</option>
                             <option value="shipped">Shipped</option>
                             <option value="cancelled">Cancelled</option>

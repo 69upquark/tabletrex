@@ -328,13 +328,22 @@ export default function StoreDrawer({
     const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail);
     if (!cleanName || digits.length < 10 || !validEmail) {
       setDirectOrderError(
-        'Please enter your Full Name, 10-digit Mobile Number, and valid Email Address above so we can confirm your order.'
+        'Please enter your Full Name, 10-digit Mobile Number, and valid Email Address above so we can confirm your enquiry.'
       );
       return;
     }
     setDirectOrderError('');
     const orderRef = buildOrderRef();
-    const { orderItems, payload } = buildOrderPayload(orderRef, 'Direct Web');
+    const submittedAtIst = new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true,
+    });
+    const { orderItems, payload } = buildOrderPayload(orderRef, 'Enquiry (Web)');
     const summaryText = getCartOrderText(cart, cartTotal, {
       customer,
       freeAssembly: Boolean(customer.freeAssembly),
@@ -361,6 +370,7 @@ export default function StoreDrawer({
     setDirectOrderRef(orderRef);
     setDirectOrderSnapshot({
       orderRef,
+      submittedAtIst,
       total: finalPayable,
       phone: customer.phone.trim(),
       summaryText,
@@ -1447,10 +1457,15 @@ export default function StoreDrawer({
                 }}
               >
                 <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#1b8a4b', marginBottom: '4px' }}>
-                  ✓ Order Received — {directOrderSnapshot.orderRef}
+                  ✓ Enquiry Saved — {directOrderSnapshot.orderRef}
                 </div>
+                {directOrderSnapshot.submittedAtIst && (
+                  <div style={{ fontSize: '0.68rem', color: '#55524d', fontWeight: 600, marginBottom: '5px' }}>
+                    Initiated: {directOrderSnapshot.submittedAtIst} IST
+                  </div>
+                )}
                 <p style={{ margin: '0 0 10px', fontSize: '0.72rem', color: '#111110', lineHeight: 1.45 }}>
-                  Saved for <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong>. Our Pune desk will contact you on <strong>{directOrderSnapshot.phone}</strong>{customer.email?.trim() ? <> / <strong>{customer.email.trim()}</strong></> : null} shortly to confirm stock &amp; payment details.
+                  Estimated total: <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong>. This is an <strong>order enquiry (not confirmed or paid yet)</strong> — our Pune desk will contact you on <strong>{directOrderSnapshot.phone}</strong>{customer.email?.trim() ? <> / <strong>{customer.email.trim()}</strong></> : null} to confirm stock &amp; payment details.
                 </p>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
                   <button
@@ -1572,7 +1587,7 @@ export default function StoreDrawer({
                     cursor: 'pointer',
                   }}
                 >
-                  Place Order Without WhatsApp →
+                  Send Order Enquiry (No WhatsApp) →
                 </button>
 
                 {directOrderError && (
