@@ -3,7 +3,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/allProducts';
-import { getWhatsAppCartUrl } from '@/utils/whatsapp';
+import {
+  getWhatsAppCartUrl,
+  getCartOrderText,
+  getCartMailtoUrl,
+  isDesktopBrowser,
+  toWhatsAppWebUrl,
+} from '@/utils/whatsapp';
 import { inferMrpFromSale, calcDiscountPercent } from '@/utils/pricing';
 import { sendTelemetry, trackEvent } from '@/utils/analytics';
 import {
@@ -48,6 +54,15 @@ export default function StoreDrawer({
   const [promoInput, setPromoInput] = useState('');
   const [appliedPromo, setAppliedPromo] = useState('');
   const [promoFeedback, setPromoFeedback] = useState('');
+  const [directOrderRef, setDirectOrderRef] = useState('');
+  const [directOrderError, setDirectOrderError] = useState('');
+  const [directOrderSnapshot, setDirectOrderSnapshot] = useState(null);
+  const [copiedOrder, setCopiedOrder] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    setIsDesktop(isDesktopBrowser());
+  }, []);
 
   const cart = Array.isArray(cartProp) ? cartProp : fallbackCart;
   const wishlistIds = Array.isArray(wishlistProp) ? wishlistProp : fallbackWishlist;
@@ -238,8 +253,18 @@ export default function StoreDrawer({
     discountAmount,
   });
 
-  const handleWhatsAppCheckout = () => {
-    const orderRef = buildOrderRef();
+  const resolvedWhatsAppUrl = isDesktop ? toWhatsAppWebUrl(whatsAppUrl) : whatsAppUrl;
+
+  const orderMailtoUrl = getCartMailtoUrl(cart, cartTotal, {
+    customer,
+    freeAssembly: Boolean(customer.freeAssembly),
+    assemblyNote: customer.assemblyNote,
+    promoCode: appliedPromo,
+    discountAmount,
+    orderRef: directOrderRef || undefined,
+  });
+
+  const buildOrderPayload = (orderRef, modeSuffix = '') => {
     const orderItems = cart.map((item) => ({
       id: item.id,
       name: item.name,
@@ -249,6 +274,32 @@ export default function StoreDrawer({
       price: Number(item.numericPrice) || 0,
       selectedOptions: item.selectedOptions || {},
     }));
+    const basePayment = customer.paymentMethod || 'UPI';
+    const paymentLabel = modeSuffix ? `${basePayment} · ${modeSuffix}` : basePayment;
+    return {
+      orderItems,
+      payload: {
+        event_type: 'whatsapp_order',
+        order_ref: orderRef,
+        customer_name: (customer.name || '').trim(),
+        customer_phone: (customer.phone || '').trim(),
+        city_pincode: (customer.cityPincode || '').trim(),
+        address: (customer.address || '').trim(),
+        payment_method: paymentLabel,
+        free_assembly: Boolean(customer.freeAssembly),
+        assembly_note: (customer.assemblyNote || '').trim(),
+        gstin: (customer.gstin || '').trim(),
+        promo_code: appliedPromo || '',
+        discount_inr: discountAmount,
+        total_inr: finalPayable,
+        items: orderItems,
+      },
+    };
+  };
+
+  const handleWhatsAppCheckout = () => {
+    const orderRef = buildOrderRef();
+    const { orderItems, payload } = buildOrderPayload(orderRef, isDesktop ? 'WA Web' : '');
 
     trackEvent('begin_checkout', {
       currency: 'INR',
@@ -263,22 +314,78 @@ export default function StoreDrawer({
       })),
     });
 
-    sendTelemetry({
-      event_type: 'whatsapp_order',
-      order_ref: orderRef,
-      customer_name: (customer.name || '').trim(),
-      customer_phone: (customer.phone || '').trim(),
-      city_pincode: (customer.cityPincode || '').trim(),
-      address: (customer.address || '').trim(),
-      payment_method: customer.paymentMethod || 'UPI',
-      free_assembly: Boolean(customer.freeAssembly),
-      assembly_note: (customer.assemblyNote || '').trim(),
-      gstin: (customer.gstin || '').trim(),
-      promo_code: appliedPromo || '',
-      discount_inr: discountAmount,
-      total_inr: finalPayable,
-      items: orderItems,
+    sendTelemetry(payload);
+  };
+
+  const handleDirectOrderSubmit = () => {
+    const cleanName = (customer.name || '').trim();
+    const digits = (customer.phone || '').replace(/\D/g, '');
+    if (!cleanName || digits.length < 10) {
+      setDirectOrderError('Please enter your Full Name and 10-digit mobile number in Delivery & Payment above.');
+      return;
+    }
+    setDirectOrderError('');
+    const orderRef = buildOrderRef();
+    const { orderItems, payload } = buildOrderPayload(orderRef, 'Direct Web');
+    const summaryText = getCartOrderText(cart, cartTotal, {
+      customer,
+      freeAssembly: Boolean(customer.freeAssembly),
+      assemblyNote: customer.assemblyNote,
+      promoCode: appliedPromo,
+      discountAmount,
+      orderRef,
     });
+
+    trackEvent('begin_checkout', {
+      currency: 'INR',
+      value: finalPayable,
+      items: orderItems.map((item) => ({
+        item_id: item.id,
+        item_name: item.name,
+        item_brand: item.brand,
+        item_category: item.category,
+        price: item.price,
+        quantity: item.qty,
+      })),
+    });
+
+    sendTelemetry(payload);
+    setDirectOrderRef(orderRef);
+    setDirectOrderSnapshot({
+      orderRef,
+      total: finalPayable,
+      phone: customer.phone.trim(),
+      summaryText,
+      waUrl: resolvedWhatsAppUrl,
+      mailtoUrl: getCartMailtoUrl(cart, cartTotal, {
+        customer,
+        freeAssembly: Boolean(customer.freeAssembly),
+        assemblyNote: customer.assemblyNote,
+        promoCode: appliedPromo,
+        discountAmount,
+        orderRef,
+      }),
+    });
+  };
+
+  const handleCopyOrder = async (customText) => {
+    const text =
+      customText ||
+      getCartOrderText(cart, cartTotal, {
+        customer,
+        freeAssembly: Boolean(customer.freeAssembly),
+        assemblyNote: customer.assemblyNote,
+        promoCode: appliedPromo,
+        discountAmount,
+        orderRef: directOrderRef || undefined,
+      });
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedOrder(true);
+      setTimeout(() => setCopiedOrder(false), 2200);
+    } catch {
+      setCopiedOrder(false);
+    }
   };
 
   const inputStyle = {
@@ -899,14 +1006,14 @@ export default function StoreDrawer({
                       type="tel"
                       value={customer.phone || ''}
                       onChange={(e) => setCustomer({ phone: e.target.value })}
-                      placeholder="10-digit WhatsApp"
+                      placeholder="10-digit Mobile / WhatsApp"
                       aria-label="10-digit Mobile or WhatsApp Number"
                       style={inputStyle}
                     />
                   </div>
                   {showPhoneHint && (
                     <div style={{ fontSize: '0.68rem', color: '#b42318', fontWeight: 600 }}>
-                      Enter 10-digit WhatsApp number
+                      Enter 10-digit mobile number
                     </div>
                   )}
 
@@ -1308,46 +1415,192 @@ export default function StoreDrawer({
               </span>
             </div>
 
-            <a
-              id="drawer-whatsapp-checkout-btn"
-              href={whatsAppUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={handleWhatsAppCheckout}
-              style={{
-                width: '100%',
-                padding: '13px 18px',
-                borderRadius: '12px',
-                background: '#25D366',
-                color: '#ffffff',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '10px',
-                textDecoration: 'none',
-                fontSize: '0.84rem',
-                fontWeight: 800,
-                letterSpacing: '0.07em',
-                textTransform: 'uppercase',
-                boxShadow: '0 8px 20px rgba(37, 211, 102, 0.25)',
-              }}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.12c-.24.68-1.39 1.31-1.92 1.39-.5.08-1.14.12-3.69-.93-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.32-1.76-1.32-3.36s.84-2.39 1.14-2.72c.3-.33.66-.41.88-.41.22 0 .44 0 .63.01.2.01.47-.08.74.56.27.66.93 2.27 1.01 2.44.08.16.14.36.03.58-.11.22-.16.36-.33.56-.16.2-.35.45-.5.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.96 1.04-1.29.22-.33.44-.27.74-.16.3.11 1.92.9 2.25 1.06.33.16.55.25.63.39.08.14.08.82-.16 1.5z" />
-              </svg>
-              <span>ORDER VIA WHATSAPP →</span>
-            </a>
+            {directOrderSnapshot ? (
+              <div
+                style={{
+                  padding: '12px',
+                  borderRadius: '12px',
+                  background: '#f0fbf4',
+                  border: '1px solid rgba(27, 138, 75, 0.25)',
+                  marginBottom: '10px',
+                }}
+              >
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#1b8a4b', marginBottom: '4px' }}>
+                  ✓ Order Received — {directOrderSnapshot.orderRef}
+                </div>
+                <p style={{ margin: '0 0 10px', fontSize: '0.72rem', color: '#111110', lineHeight: 1.45 }}>
+                  Saved for <strong>₹{directOrderSnapshot.total.toLocaleString('en-IN')}</strong>. Our Pune desk will call or SMS <strong>{directOrderSnapshot.phone}</strong> shortly to confirm stock &amp; UPI/payment details.
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyOrder(directOrderSnapshot.summaryText)}
+                    style={{
+                      padding: '7px 11px',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(17,17,16,0.16)',
+                      background: '#ffffff',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    {copiedOrder ? '✓ Copied!' : 'Copy Summary'}
+                  </button>
+                  <a
+                    href={directOrderSnapshot.mailtoUrl}
+                    style={{
+                      padding: '7px 11px',
+                      borderRadius: '8px',
+                      border: '1px solid rgba(17,17,16,0.16)',
+                      background: '#ffffff',
+                      color: '#111110',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Email Copy
+                  </a>
+                  <a
+                    href={directOrderSnapshot.waUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      padding: '7px 11px',
+                      borderRadius: '8px',
+                      background: '#25D366',
+                      color: '#ffffff',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {isDesktop ? 'WhatsApp Web' : 'WhatsApp'}
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDirectOrderSnapshot(null);
+                      setDirectOrderRef('');
+                      handleClear();
+                    }}
+                    style={{
+                      padding: '7px 11px',
+                      borderRadius: '8px',
+                      border: 'none',
+                      background: '#111110',
+                      color: '#ffffff',
+                      fontSize: '0.7rem',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                    }}
+                  >
+                    Done &amp; Clear Bag
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <a
+                  id="drawer-whatsapp-checkout-btn"
+                  href={resolvedWhatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleWhatsAppCheckout}
+                  style={{
+                    width: '100%',
+                    padding: '13px 18px',
+                    borderRadius: '12px',
+                    background: '#25D366',
+                    color: '#ffffff',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    gap: '10px',
+                    textDecoration: 'none',
+                    fontSize: '0.84rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.07em',
+                    textTransform: 'uppercase',
+                    boxShadow: '0 8px 20px rgba(37, 211, 102, 0.25)',
+                  }}
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.12c-.24.68-1.39 1.31-1.92 1.39-.5.08-1.14.12-3.69-.93-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.32-1.76-1.32-3.36s.84-2.39 1.14-2.72c.3-.33.66-.41.88-.41.22 0 .44 0 .63.01.2.01.47-.08.74.56.27.66.93 2.27 1.01 2.44.08.16.14.36.03.58-.11.22-.16.36-.33.56-.16.2-.35.45-.5.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.96 1.04-1.29.22-.33.44-.27.74-.16.3.11 1.92.9 2.25 1.06.33.16.55.25.63.39.08.14.08.82-.16 1.5z" />
+                  </svg>
+                  <span>{isDesktop ? 'ORDER ON WHATSAPP WEB →' : 'ORDER VIA WHATSAPP →'}</span>
+                </a>
+
+                <button
+                  id="drawer-direct-order-btn"
+                  type="button"
+                  onClick={handleDirectOrderSubmit}
+                  style={{
+                    width: '100%',
+                    marginTop: '8px',
+                    padding: '11px 16px',
+                    borderRadius: '12px',
+                    border: '1px solid rgba(17,17,16,0.18)',
+                    background: '#111110',
+                    color: '#ffffff',
+                    fontSize: '0.78rem',
+                    fontWeight: 800,
+                    letterSpacing: '0.07em',
+                    textTransform: 'uppercase',
+                    cursor: 'pointer',
+                  }}
+                >
+                  Place Order Without WhatsApp →
+                </button>
+
+                {directOrderError && (
+                  <div style={{ marginTop: '6px', fontSize: '0.7rem', color: '#b42318', fontWeight: 600 }}>
+                    {directOrderError}
+                  </div>
+                )}
+              </>
+            )}
 
             <div
               style={{
                 display: 'flex',
-                justifyContent: 'flex-end',
+                justifyContent: 'space-between',
                 alignItems: 'center',
+                gap: '10px',
+                flexWrap: 'wrap',
                 marginTop: '9px',
                 fontSize: '0.7rem',
                 color: '#6b655c',
               }}
             >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                <button
+                  type="button"
+                  onClick={() => handleCopyOrder()}
+                  style={{
+                    border: 'none',
+                    background: 'transparent',
+                    color: '#55524d',
+                    textDecoration: 'underline',
+                    fontSize: '0.7rem',
+                    cursor: 'pointer',
+                    padding: 0,
+                  }}
+                >
+                  {copiedOrder ? '✓ Copied Order' : 'Copy Order'}
+                </button>
+                <a
+                  href={orderMailtoUrl}
+                  style={{
+                    color: '#55524d',
+                    textDecoration: 'underline',
+                    fontSize: '0.7rem',
+                  }}
+                >
+                  Email Order
+                </a>
+              </div>
               <button
                 type="button"
                 onClick={handleClear}

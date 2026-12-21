@@ -11,6 +11,7 @@ import {
   sendTelemetry,
   trackEvent,
 } from '@/utils/analytics';
+import { isDesktopBrowser, toWhatsAppWebUrl } from '@/utils/whatsapp';
 
 const GA4_ID = (process.env.NEXT_PUBLIC_GA4_ID || '').trim();
 const GADS_ID = (process.env.NEXT_PUBLIC_GADS_ID || '').trim();
@@ -48,17 +49,25 @@ export default function Analytics() {
       if (!anchor) return;
 
       const href = anchor.getAttribute('href') || '';
-      if (!href.includes('wa.me')) return;
+      const isWaMe = href.includes('wa.me');
+      const isWaWeb = href.includes('web.whatsapp.com');
+      if (!isWaMe && !isWaWeb) return;
 
       trackEvent('generate_lead', {
         event_category: 'outbound',
         event_label: 'whatsapp_concierge',
         // Order URLs can contain names, addresses and phone numbers.
-        link_url: 'https://wa.me/',
+        link_url: isWaWeb ? 'https://web.whatsapp.com/' : 'https://wa.me/',
         link_text: (anchor.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80) || 'WhatsApp',
         page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
         fbEvent: 'Contact',
       });
+
+      // On desktop browsers, open WhatsApp Web directly so visitors don't get stuck on app-launch prompts.
+      if (isWaMe && isDesktopBrowser()) {
+        event.preventDefault();
+        window.open(toWhatsAppWebUrl(href), '_blank', 'noopener,noreferrer');
+      }
     };
 
     document.addEventListener('click', handleDocumentClick, true);
