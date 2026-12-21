@@ -93,8 +93,15 @@ export async function GET() {
       <g:identifier_exists>no</g:identifier_exists>
       ${mpn ? `<g:mpn>${mpn}</g:mpn>` : ''}
       ${material ? `<g:material>${material}</g:material>` : ''}
-      <g:min_handling_time>0</g:min_handling_time>
-      <g:max_handling_time>1</g:max_handling_time>
+      <g:shipping>
+        <g:country>IN</g:country>
+        <g:service>Insured Pan-India Express Courier</g:service>
+        <g:price>150.00 INR</g:price>
+        <g:min_handling_time>0</g:min_handling_time>
+        <g:max_handling_time>1</g:max_handling_time>
+        <g:min_transit_time>2</g:min_transit_time>
+        <g:max_transit_time>5</g:max_transit_time>
+      </g:shipping>
       <g:return_policy_label>default</g:return_policy_label>
       <g:product_highlight>Genuine sporting goods with pre-dispatch WhatsApp hologram photo proof</g:product_highlight>
       <g:product_highlight>GST-inclusive INR price with official GST tax invoice</g:product_highlight>

@@ -83,7 +83,7 @@ export const ALL_PRODUCTS = [
     "rating": 4,
     "reviews": 60,
     "specs": "Pre-assembled Match Racket · ITTF Approved Rubbers",
-    "image": "/images/hero-athlete.webp",
+    "image": "/images/products/tt-but-005-butterfly-logo-racket-rose.webp",
     "desc": "Official Butterfly LOGO RACKET ROSE engineered for high-level competitive play and precision table tennis performance.",
     "material": "Premium Grade Materials",
     "origin": "Made in Japan",

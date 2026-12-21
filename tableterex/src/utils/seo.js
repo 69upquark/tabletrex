@@ -440,6 +440,11 @@ export function getProductJsonLd(product) {
       },
       shippingDetails: {
         '@type': 'OfferShippingDetails',
+        shippingRate: {
+          '@type': 'MonetaryAmount',
+          value: '150.00',
+          currency: 'INR',
+        },
         shippingDestination: {
           '@type': 'DefinedRegion',
           addressCountry: 'IN',

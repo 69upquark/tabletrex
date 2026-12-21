@@ -47,7 +47,7 @@ export default function ShippingPolicyPage() {
           <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
             <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>1. Shipping Rates &amp; Insured Courier Partners</h2>
             <p style={{ margin: 0 }}>
-              <strong>Standard insured courier rates apply across India</strong> and are confirmed transparently on WhatsApp before dispatch. Parcels are shipped via <strong>Bluedart / Delhivery / DTDC Insured Air</strong> (and insured surface freight for bulky institutional table/carton orders) inside rigid crush-proof boxes with multi-layer cushioning to protect blade plies and sponge corners.
+              <strong>Standard flat insured courier rate: ₹150 across India</strong> (typical range ₹100–₹200 depending on parcel weight &amp; pin code; exact final charge confirmed transparently on WhatsApp before dispatch). Parcels are shipped via <strong>Bluedart / Delhivery / DTDC Insured Air</strong> (and insured surface freight for bulky institutional table/carton orders) inside rigid crush-proof boxes with multi-layer cushioning to protect blade plies and sponge corners.
             </p>
           </section>
 
