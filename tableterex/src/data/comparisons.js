@@ -11,7 +11,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Tenergy 05 vs Dignics 09C: Which Pro Rubber Should You Buy in India?',
     shortTitle: 'Tenergy 05 vs Dignics 09C',
     seoDescription:
-      'Compare Butterfly Tenergy 05 (₹5,610) vs Dignics 09C (₹6,880) in India. Side-by-side speed, spin, sponge hardness, tacky-hybrid vs classic spring sponge breakdown & buyer verdict.',
+      'Compare Butterfly Tenergy 05 (₹5,517) vs Dignics 09C (₹6,765) in India. Side-by-side speed, spin, sponge hardness, tacky-hybrid vs classic spring sponge breakdown & buyer verdict.',
     category: 'Rubbers',
     leftId: 'tt-but-039',
     rightId: 'tt-but-045',
@@ -65,7 +65,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Timo Boll ALC vs Viscaria FL: Flagship ALC Blade Comparison India',
     shortTitle: 'Timo Boll ALC vs Viscaria FL',
     seoDescription:
-      'Butterfly Timo Boll ALC FL (₹12,807) vs Viscaria FL (₹12,489) compared. Analyze Koto outer ply feel, handle ergonomics, dwell time, speed & price in India.',
+      'Butterfly Timo Boll ALC FL (₹12,594) vs Viscaria FL (₹12,281) compared. Analyze Koto outer ply feel, handle ergonomics, dwell time, speed & price in India.',
     category: 'Blades',
     leftId: 'tt-but-065',
     rightId: 'tt-but-063',
@@ -119,7 +119,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Nittaku Fastarc G1 vs Butterfly Tenergy 05: High-Value Spin vs Tour Benchmark',
     shortTitle: 'Fastarc G1 vs Tenergy 05',
     seoDescription:
-      'Compare Nittaku Fastarc G1 (₹3,095) vs Butterfly Tenergy 05 (₹5,610). See speed, spin, sponge durability, and save ₹2,515 per sheet in India.',
+      'Compare Nittaku Fastarc G1 (₹3,095) vs Butterfly Tenergy 05 (₹5,517). See speed, spin, sponge durability, and save ₹2,422 per sheet in India.',
     category: 'Rubbers',
     leftId: 'tt-nit-123',
     rightId: 'tt-but-039',
@@ -142,14 +142,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You want predictable, linear trajectory without unwanted bounce on serve receive.',
       'You value exceptional topsheet durability for daily academy training.',
-      'You save ₹2,515 on a single sheet—or ₹5,030 across a full two-rubber setup.',
+      'You save ₹2,422 on a single sheet—or ₹4,844 across a full two-rubber setup.',
     ],
     chooseRightBullets: [
       'You want instant Spring Sponge pop even on compact half-strokes.',
       'You rely on steep, diving topspin arcs from mid-distance.',
       'You want the tour standard that pairs effortlessly with ALC and 5-ply blades.',
     ],
-    priceNote: 'Save ₹2,515 with Nittaku Fastarc G1',
+    priceNote: 'Save ₹2,422 with Nittaku Fastarc G1',
     faqs: [
       {
         question: 'Can Nittaku Fastarc G1 really replace Butterfly Tenergy 05?',
@@ -173,7 +173,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Tibhar Evolution MX-P vs Butterfly Tenergy 05: German Power vs Japanese Spin',
     shortTitle: 'Evolution MX-P vs Tenergy 05',
     seoDescription:
-      'Tibhar Evolution MX-P (₹3,818) vs Butterfly Tenergy 05 (₹5,610) head-to-head. Compare catapult, arc height, flat-hit power, and save ₹1,792 per sheet.',
+      'Tibhar Evolution MX-P (₹3,818) vs Butterfly Tenergy 05 (₹5,517) head-to-head. Compare catapult, arc height, flat-hit power, and save ₹1,699 per sheet.',
     category: 'Rubbers',
     leftId: 'tt-tib-251',
     rightId: 'tt-but-039',
@@ -203,7 +203,7 @@ export const COMPARISON_MATCHUPS = [
       'You want a slightly higher arc and longer topsheet longevity.',
       'You prefer Butterfly Spring Sponge consistency across varying humidity.',
     ],
-    priceNote: 'Save ₹1,792 with Tibhar EVOLUTION MX-P',
+    priceNote: 'Save ₹1,699 with Tibhar EVOLUTION MX-P',
     faqs: [
       {
         question: 'Is Tibhar Evolution MX-P faster than Butterfly Tenergy 05?',
@@ -227,7 +227,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Dignics 09C vs Tibhar Evolution MX-P: Hybrid Grip vs Pure Speed',
     shortTitle: 'Dignics 09C vs Evolution MX-P',
     seoDescription:
-      'Compare Butterfly Dignics 09C (₹6,880) vs Tibhar Evolution MX-P (₹3,818). Tacky-hybrid spin control vs explosive German tensor speed — save ₹3,062.',
+      'Compare Butterfly Dignics 09C (₹6,765) vs Tibhar Evolution MX-P (₹3,818). Tacky-hybrid spin control vs explosive German tensor speed — save ₹2,947.',
     category: 'Rubbers',
     leftId: 'tt-but-045',
     rightId: 'tt-tib-251',
@@ -255,9 +255,9 @@ export const COMPARISON_MATCHUPS = [
     chooseRightBullets: [
       'You want instant German catapult for fast blocks, drives, and mid-distance smashes.',
       'You prefer a classic non-tacky topsheet feel with effortless speed.',
-      'You save ₹3,062 per sheet—nearly enough for a complete extra rubber.',
+      'You save ₹2,947 per sheet—nearly enough for a complete extra rubber.',
     ],
-    priceNote: 'Save ₹3,062 with Tibhar EVOLUTION MX-P',
+    priceNote: 'Save ₹2,947 with Tibhar EVOLUTION MX-P',
     faqs: [
       {
         question: 'Why does Dignics 09C feel slower than Evolution MX-P on soft hits?',
@@ -281,7 +281,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Viscaria FL vs Harimoto Innerforce ALC FL: Outer vs Inner ALC Guide',
     shortTitle: 'Viscaria FL vs Harimoto Innerforce ALC',
     seoDescription:
-      'Butterfly Viscaria FL (₹12,489) vs Harimoto Innerforce ALC FL (₹15,929). Outer-ALC direct speed vs Inner-ALC Limba dwell & control compared in India.',
+      'Butterfly Viscaria FL (₹12,281) vs Harimoto Innerforce ALC FL (₹15,929). Outer-ALC direct speed vs Inner-ALC Limba dwell & control compared in India.',
     category: 'Blades',
     leftId: 'tt-but-063',
     rightId: 'tt-but-070',
@@ -605,7 +605,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Nittaku Acoustic FL vs Butterfly Viscaria FL: Pure Wood Feel vs ALC Carbon',
     shortTitle: 'Nittaku Acoustic vs Viscaria FL',
     seoDescription:
-      'Compare Nittaku Acoustic FL (₹8,985) vs Butterfly Viscaria FL (₹12,489). Violin-crafted 5-ply wood dwell vs Arylate-Carbon speed—save ₹3,504.',
+      'Compare Nittaku Acoustic FL (₹8,985) vs Butterfly Viscaria FL (₹12,281). Violin-crafted 5-ply wood dwell vs Arylate-Carbon speed—save ₹3,296.',
     category: 'Blades',
     leftId: 'tt-nit-131',
     rightId: 'tt-but-063',
@@ -628,14 +628,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You value crisp acoustic ball feedback crafted with Nittaku instrument gluing.',
       'You build points with heavy, spinny opening loops and tricky serves.',
-      'You save ₹3,504 while owning one of Japan’s finest all-wood blades.',
+      'You save ₹3,296 while owning one of Japan’s finest all-wood blades.',
     ],
     chooseRightBullets: [
       'You play fast third-ball attacks and rapid counter-looping exchanges.',
       'You want carbon stability across the entire blade face on off-center blocks.',
       'You pair hard modern rubbers and need instant outer-ply penetration.',
     ],
-    priceNote: 'Save ₹3,504 with Nittaku Acoustic FL',
+    priceNote: 'Save ₹3,296 with Nittaku Acoustic FL',
     faqs: [
       {
         question: 'Can Nittaku Acoustic keep up with carbon blades in modern 40+ plastic ball play?',
@@ -659,7 +659,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Tenergy 05 vs Tenergy 05 FX: Standard 36° vs Soft 32° Sponge Guide',
     shortTitle: 'Tenergy 05 vs Tenergy 05 FX',
     seoDescription:
-      'Butterfly Tenergy 05 (₹5,610) vs Tenergy 05 FX (₹5,610) compared. Same ₹5,610 price—discover 36° power & counter-looping vs 32° FX dwell & backhand control.',
+      'Butterfly Tenergy 05 (₹5,517) vs Tenergy 05 FX (₹5,517) compared. Same ₹5,517 price—discover 36° power & counter-looping vs 32° FX dwell & backhand control.',
     category: 'Rubbers',
     leftId: 'tt-but-039',
     rightId: 'tt-but-119',
@@ -689,7 +689,7 @@ export const COMPARISON_MATCHUPS = [
       'You play a stiff carbon blade (like Viscaria) and want more dwell time.',
       'You want identical 94-rated topsheet spin with noticeably higher control.',
     ],
-    priceNote: 'Same ₹5,610 price — choose by 36° power vs 32° FX control',
+    priceNote: 'Same ₹5,517 price — choose by 36° power vs 32° FX control',
     faqs: [
       {
         question: 'Do Tenergy 05 and Tenergy 05 FX use the same topsheet?',
@@ -713,7 +713,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Dignics 05 vs Dignics 09C: Speed-Arc Tensor vs Tacky-Hybrid Spin',
     shortTitle: 'Dignics 05 vs Dignics 09C',
     seoDescription:
-      'Compare Butterfly Dignics 05 (₹6,880) vs Dignics 09C (₹6,880). Both ₹6,880 with Spring Sponge X—compare non-tacky explosive rebound vs tacky-hybrid spin.',
+      'Compare Butterfly Dignics 05 (₹6,765) vs Dignics 09C (₹6,765). Both ₹6,765 with Spring Sponge X—compare non-tacky explosive rebound vs tacky-hybrid spin.',
     category: 'Rubbers',
     leftId: 'tt-but-043',
     rightId: 'tt-but-045',
@@ -743,7 +743,7 @@ export const COMPARISON_MATCHUPS = [
       'You swing through the ball on forehand and want the highest spin ceiling.',
       'You want less passive bounce on serve receive against tricky opponents.',
     ],
-    priceNote: 'Same ₹6,880 price — choose explosive 40° speed vs tacky 44° spin',
+    priceNote: 'Same ₹6,765 price — choose explosive 40° speed vs tacky 44° spin',
     faqs: [
       {
         question: 'Which Dignics rubber is better on backhand: Dignics 05 or Dignics 09C?',
@@ -821,7 +821,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Glayzer vs Rozena: Which Mid-Priced Butterfly Rubber Fits Your Game?',
     shortTitle: 'Glayzer vs Rozena',
     seoDescription:
-      'Compare Butterfly Glayzer (₹3,858) vs Butterfly Rozena (₹3,702). Spring Sponge X durability & higher spin arc vs forgiving High-Tension Spring Sponge control.',
+      'Compare Butterfly Glayzer (₹3,794) vs Butterfly Rozena (₹3,640). Spring Sponge X durability & higher spin arc vs forgiving High-Tension Spring Sponge control.',
     category: 'Rubbers',
     leftId: 'tt-but-033',
     rightId: 'tt-but-032',
@@ -875,7 +875,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Glayzer 09C vs Dignics 09C: Accessible Hybrid vs Pro Tour Flagship',
     shortTitle: 'Glayzer 09C vs Dignics 09C',
     seoDescription:
-      'Compare Butterfly Glayzer 09C (₹3,858) vs Dignics 09C (₹6,880). Both tacky-hybrid Spring Sponge X rubbers—see if saving ₹3,022 with Glayzer 09C fits your level.',
+      'Compare Butterfly Glayzer 09C (₹3,794) vs Dignics 09C (₹6,765). Both tacky-hybrid Spring Sponge X rubbers—see if saving ₹3,022 with Glayzer 09C fits your level.',
     category: 'Rubbers',
     leftId: 'tt-but-034',
     rightId: 'tt-but-045',
@@ -898,14 +898,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You want tacky-hybrid short-game control without needing pro-level arm speed.',
       'You get a slightly softer 42° sponge that activates more easily on 5-ply wood.',
-      'You save ₹3,022 per sheet—over ₹6,000 saved on a two-rubber refresh.',
+      'You save ₹2,971 per sheet—over ₹5,940 saved on a two-rubber refresh.',
     ],
     chooseRightBullets: [
       'You play state/national-level counter-loops and swing aggressively every rally.',
       'You want maximum topsheet tackiness and lethal spin kick off the bounce.',
       'You pair a stiff ALC/ZLC blade and demand zero bottoming-out at full power.',
     ],
-    priceNote: 'Save ₹3,022 with Butterfly GLAYZER 09C',
+    priceNote: 'Save ₹2,971 with Butterfly GLAYZER 09C',
     faqs: [
       {
         question: 'How close is Butterfly Glayzer 09C to Dignics 09C?',
@@ -929,7 +929,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Tibhar Hybrid K3 vs Butterfly Dignics 09C: Hybrid Spin Battle in India',
     shortTitle: 'Hybrid K3 vs Dignics 09C',
     seoDescription:
-      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Dignics 09C (₹6,880). German sticky-catapult speed vs Japanese Spring Sponge X spin longevity—save ₹2,249.',
+      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Dignics 09C (₹6,765). German sticky-catapult speed vs Japanese Spring Sponge X spin longevity—save ₹2,134.',
     category: 'Rubbers',
     leftId: 'tt-tib-245',
     rightId: 'tt-but-045',
@@ -952,14 +952,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You want tacky topspin grip with faster, livelier German rebound on blocks and drives.',
       'You prefer an easier-feeling catapult when forced away from the table.',
-      'You save ₹2,249 per sheet compared to Dignics 09C.',
+      'You save ₹2,134 per sheet compared to Dignics 09C.',
     ],
     chooseRightBullets: [
       'You value ultra-precise short touches that stay low over the net.',
       'You want Butterfly Spring Sponge X topsheet durability over months of play.',
       'You want maximum heavy spin kick on serves and forehand third-ball loops.',
     ],
-    priceNote: 'Save ₹2,249 with Tibhar HYBRID K3 (NEW)',
+    priceNote: 'Save ₹2,134 with Tibhar HYBRID K3 (NEW)',
     faqs: [
       {
         question: 'Why does Tibhar Hybrid K3 feel faster than Dignics 09C despite a 53° ESN rating?',
@@ -1088,7 +1088,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'tibhar-hybrid-k3-vs-butterfly-tenergy-05',
     shortTitle: 'Hybrid K3 vs Tenergy 05',
     seoDescription:
-      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Tenergy 05 (₹5,610). Sticky European spin control vs iconic Japanese Spring Sponge bounce—save ₹979.',
+      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Tenergy 05 (₹5,517). Sticky European spin control vs iconic Japanese Spring Sponge bounce—save ₹886.',
     category: 'Rubbers',
     leftId: 'tt-tib-245',
     rightId: 'tt-but-039',
@@ -1111,14 +1111,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You rely on short, spinny serves and tight touch returns over the net.',
       'You like brushing thin topspins with a slightly tacky topsheet grip.',
-      'You save ₹979 per sheet compared to Butterfly Tenergy 05.',
+      'You save ₹886 per sheet compared to Butterfly Tenergy 05.',
     ],
     chooseRightBullets: [
       'You want instant automatic bounce from mid-distance rallies.',
       'You prefer a classic non-tacky Japanese topsheet that needs minimal babying.',
       'You are already dialed in on the Spring Sponge timing and arc.',
     ],
-    priceNote: 'Save ₹979 with Tibhar HYBRID K3',
+    priceNote: 'Save ₹886 with Tibhar HYBRID K3',
     faqs: [
       {
         question: 'Is Tibhar Hybrid K3 stickier than Tenergy 05?',
@@ -1194,7 +1194,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'yasaka-rakza-7-vs-butterfly-rozena',
     shortTitle: 'Rakza 7 vs Rozena',
     seoDescription:
-      'Compare Yasaka Rakza 7 (₹3,704) vs Butterfly Rozena (₹3,702). Best ~₹3,700 upgrade rubbers in India—natural spin grip vs Spring Sponge tolerance.',
+      'Compare Yasaka Rakza 7 (₹3,704) vs Butterfly Rozena (₹3,640). Best ~₹3,700 upgrade rubbers in India—natural spin grip vs Spring Sponge tolerance.',
     category: 'Rubbers',
     leftId: 'tt-yas-354',
     rightId: 'tt-but-032',
@@ -1213,7 +1213,7 @@ export const COMPARISON_MATCHUPS = [
     verdictLeft:
       'Best for natural-rubber grip, long topsheet durability, and heavy spin-arc openings at ₹3,704.',
     verdictRight:
-      'Best for Tenergy-style forgiving catapult and easy backhand blocking at ₹3,702.',
+      'Best for Tenergy-style forgiving catapult and easy backhand blocking at ₹3,640.',
     chooseLeftBullets: [
       'You want maximum natural-rubber bite and strong durability over 6–12 months.',
       'You rely on spinny forehand loops and crisp short-table pushes.',
@@ -1415,7 +1415,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'xiom-vega-europe-vs-butterfly-rozena',
     shortTitle: 'Vega Europe vs Rozena',
     seoDescription:
-      'Compare XIOM Vega Europe (₹2,804) vs Butterfly Rozena (₹3,702). Best intermediate backhand rubbers in India—soft arc value vs Spring Sponge.',
+      'Compare XIOM Vega Europe (₹2,804) vs Butterfly Rozena (₹3,640). Best intermediate backhand rubbers in India—soft arc value vs Spring Sponge.',
     category: 'Rubbers',
     leftId: 'tt-xio-506',
     rightId: 'tt-but-032',
@@ -1434,7 +1434,7 @@ export const COMPARISON_MATCHUPS = [
     verdictLeft:
       'Best for effortless high-arc consistency, gentle touch, and saving ₹898 at ₹2,804.',
     verdictRight:
-      'Best for higher top-end pace and stepping into Butterfly’s Spring Sponge ecosystem at ₹3,702.',
+      'Best for higher top-end pace and stepping into Butterfly’s Spring Sponge ecosystem at ₹3,640.',
     chooseLeftBullets: [
       'You want an ultra-forgiving backhand rubber with effortless sound and arc.',
       'You want to save ₹898 without sacrificing authentic German-made quality.',

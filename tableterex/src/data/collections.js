@@ -552,7 +552,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Tenergy 05 / 64 / 80 India Price | TableTrex',
     h1: 'Butterfly Tenergy 05, 64, 80 & 19 Table Tennis Rubbers in India',
     description:
-      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,610 (47% OFF MRP) with hologram verification and insured Pan-India shipping.',
+      'Buy 100% authentic Made-in-Japan Butterfly Tenergy 05, 05 FX, 64, 64 FX, 80, 80 FX & Tenergy 19 rubbers in India at ₹5,517 (48% OFF MRP) with hologram verification and insured Pan-India shipping.',
     keywords: [
       'butterfly tenergy 05 price india',
       'butterfly tenergy 05 fx india',
@@ -565,7 +565,7 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Butterfly',
     intro: [
       'Butterfly Tenergy remains the gold-standard High Tension Spring Sponge rubber line on Indian state, national, and academy circuits. Our complete Tenergy range covers Tenergy 05 and 05 FX for maximum spin and high-arc topspin loops, Tenergy 80 and 80 FX for all-round balance, Tenergy 64 and 64 FX for blinding mid-distance speed, and Tenergy 19 for extra topsheet dwell and tight short-game grip.',
-      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,610 (47% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, insured Pan-India express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
+      'All seven genuine Made-in-Japan Tenergy variants on TableTrex are priced at ₹5,517 (48% OFF ₹10,600 MRP) with pre-dispatch hologram photo verification from our Pune workshop, insured Pan-India express delivery, and free VOC-free water-based assembly when ordered alongside any blade.',
     ],
     faqs: [
       {
@@ -592,7 +592,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Dignics 09C & Glayzer India Price | TableTrex',
     h1: 'Butterfly Dignics 05, 64, 09C & Glayzer Series Rubbers in India',
     description:
-      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,880) and Butterfly Glayzer / Glayzer 09C (₹3,858) in India. Spring Sponge X performance with 47% OFF & insured Pan-India shipping.',
+      'Shop genuine Butterfly Dignics 09C, Dignics 05, Dignics 64 (₹6,765) and Butterfly Glayzer / Glayzer 09C (₹3,794) in India. Spring Sponge X performance with 48% OFF & insured Pan-India shipping.',
     keywords: [
       'butterfly dignics 09c price india',
       'butterfly dignics 05 india',
@@ -605,13 +605,13 @@ export const SEO_COLLECTIONS = [
     filterBrand: 'Butterfly',
     intro: [
       'Built around Butterfly’s next-generation Spring Sponge X and abrasion-resistant topsheets, the Dignics and Glayzer families deliver higher spin ceilings and longer sheet durability for the modern 40+ ABS ball. Dignics 09C pairs a slightly tacky topsheet with hard Spring Sponge X for lethal heavy loops and razor-sharp short pushes, while Dignics 05 and 64 maximize explosive counter-topspin pace.',
-      'For developing tournament players seeking Spring Sponge X feel at nearly half the cost, Butterfly Glayzer and Glayzer 09C (₹3,858) deliver accessible dwell time, predictable bounce, and crisp spin control. Every sheet ships from Pune with insured Pan-India express shipping, with courier rates confirmed at checkout.',
+      'For developing tournament players seeking Spring Sponge X feel at nearly half the cost, Butterfly Glayzer and Glayzer 09C (₹3,794) deliver accessible dwell time, predictable bounce, and crisp spin control. Every sheet ships from Pune with insured Pan-India express shipping, with courier rates confirmed at checkout.',
     ],
     faqs: [
       {
         question: 'Is Butterfly Glayzer 09C a good budget alternative to Dignics 09C?',
         answer:
-          'Yes. Butterfly Glayzer 09C (₹3,858) uses the same tacky-hybrid topsheet concept paired with a slightly softer grey Spring Sponge X than Dignics 09C (₹6,880), giving intermediate players forgiving arc and strong spin at a much lower price.',
+          'Yes. Butterfly Glayzer 09C (₹3,794) uses the same tacky-hybrid topsheet concept paired with a slightly softer grey Spring Sponge X than Dignics 09C (₹6,765), giving intermediate players forgiving arc and strong spin at a much lower price.',
       },
       {
         question: 'How does Dignics 05 differ from Dignics 09C?',
@@ -644,14 +644,14 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Blades',
     filterBrand: 'Butterfly',
     intro: [
-      'Butterfly’s Arylate-Carbon (ALC) and Zylon-Carbon (ZLC) blades define modern offensive table tennis worldwide and across Indian national ranking tournaments. This flagship collection brings together the legendary Butterfly Viscaria FL (₹12,489), Viscaria Super ALC (₹19,051), Timo Boll ALC (₹12,807), Timo Boll ZLC (₹17,726), and Timo Boll Spirit (₹9,393) alongside Harimoto Innerforce ALC, Super ALC, and ZLC frames.',
+      'Butterfly’s Arylate-Carbon (ALC) and Zylon-Carbon (ZLC) blades define modern offensive table tennis worldwide and across Indian national ranking tournaments. This flagship collection brings together the legendary Butterfly Viscaria FL (₹12,281), Viscaria Super ALC (₹19,051), Timo Boll ALC (₹12,594), Timo Boll ZLC (₹17,726), and Timo Boll Spirit (₹9,393) alongside Harimoto Innerforce ALC, Super ALC, and ZLC frames.',
       'We also stock accessible stepping-stone models like Timo Boll J FL (₹3,614) and Timo Boll CAF FL (₹5,084) for junior academy players. Every blade is factory-boxed with serial & hologram verification in Pune and ships via insured Pan-India express delivery.',
     ],
     faqs: [
       {
         question: 'Should I buy Butterfly Viscaria FL or Timo Boll ALC FL?',
         answer:
-          'Both share the iconic 5-ply wood + 2-ply outer Arylate-Carbon Koto outer construction. Viscaria (₹12,489) has a slightly fuller flared handle and marginally softer, rounder dwell for backhand loops, while Timo Boll ALC (₹12,807) feels slightly crisper and more direct on forehand drives.',
+          'Both share the iconic 5-ply wood + 2-ply outer Arylate-Carbon Koto outer construction. Viscaria (₹12,281) has a slightly fuller flared handle and marginally softer, rounder dwell for backhand loops, while Timo Boll ALC (₹12,594) feels slightly crisper and more direct on forehand drives.',
       },
       {
         question: 'How does Harimoto Innerforce ALC compare to Viscaria?',
@@ -947,7 +947,7 @@ export const SEO_COLLECTIONS = [
     allowedCategories: ['Blades', 'Rubbers'],
     intro: [
       'Stepping up to a custom blade-and-rubber combination lets you match wood flex, sponge hardness, and handle grip (FL or ST) to your exact forehand and backhand strokes—while allowing effortless rubber replacements later. This curated Custom Bat Gear collection highlights our highest-value beginner, intermediate, and club-pro blades (up to ₹6,000) and rubbers (up to ₹4,500).',
-      'Popular Indian club builds include Donic Persson Exclusive (₹1,682) + 2× Butterfly FLEXTRA (₹1,233) for ₹4,148 total, or Butterfly PRIMORAC FL (₹3,879) + Nittaku Fastarc G1 (₹3,095) + Butterfly ROZENA (₹3,702). Every 3-piece blade-and-rubbers order receives Free VOC-Free Workshop Assembly, flush blade trimming, protective edge tape, and Insured Pan-India Express Shipping from Pune.',
+      'Popular Indian club builds include Donic Persson Exclusive (₹1,682) + 2× Butterfly FLEXTRA (₹1,233) for ₹4,148 total, or Butterfly PRIMORAC FL (₹3,879) + Nittaku Fastarc G1 (₹3,095) + Butterfly ROZENA (₹3,640). Every 3-piece blade-and-rubbers order receives Free VOC-Free Workshop Assembly, flush blade trimming, protective edge tape, and Insured Pan-India Express Shipping from Pune.',
     ],
     faqs: [
       {
@@ -963,7 +963,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Can I choose different rubbers for forehand and backhand?',
         answer:
-          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,095) or Tibhar EVOLUTION MX-P (₹3,818) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,702) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
+          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,095) or Tibhar EVOLUTION MX-P (₹3,818) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,640) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
