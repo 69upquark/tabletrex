@@ -51,7 +51,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p1-tenergy-80', 'Butterfly', 'Tenergy 80', 'Tenergy 80', 1, { red: 2, black: 3 }),
   rubber('rub-p1-tenergy-80-apex', 'Butterfly', 'Tenergy 80 FX', 'Tenergy 80 Apex', 1, {}, '', 'Empty in sheet'),
   rubber('rub-p1-tenergy-19', 'Butterfly', 'Tenergy 19', 'Tenergy 19', 1, { red: 3, black: 3 }),
-  rubber('rub-p1-tenergy-05-hard', 'Butterfly', 'Tenergy 05 Hard', 'Tenergy 05 Hard', 1, { red: 12, black: 9 }),
+  rubber('rub-p1-tenergy-05-hard', 'Butterfly', 'Tenergy 05 Hard', 'Tenergy 05 Hard', 1, { red: 11, black: 9 }),
   rubber('rub-p1-feint-long-2', 'Butterfly', 'Feint Long II', 'Fient long ||', 1, { red: 1, black: 3 }),
   rubber('rub-p1-feint-long-3', 'Butterfly', 'Feint Long III', 'Fient long |||', 1, { red: 2, black: 2 }, 'Black: 1+1'),
   rubber('rub-p1-bugler', 'Butterfly', 'Bugller', 'Bugller', 1, { red: 2, black: 2 }),
@@ -118,7 +118,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p3-victas-d1-20', 'Victas', 'Victas D1 2.0', 'Victac D1. 2. 0', 3, { red: 1, black: 1 }),
   rubber('rub-p3-victas-d3-20', 'Victas', 'Victas D3 2.0', 'Victac D3 2.0', 3, { black: 1 }),
   rubber('rub-p3-victas-101', 'Victas', 'Victas 101', 'Victac 101', 3, { red: 5, black: 5 }, 'Red: 2+3 | Black: 2+3'),
-  rubber('rub-p3-victas-102', 'Victas', 'Victas 102', 'Victac 102', 3, { red: 4, black: 5 }, 'Red: 2+2 | Black: 1+4'),
+  rubber('rub-p3-victas-102', 'Victas', 'Victas 102', 'Victac 102', 3, { red: 2, black: 5 }, 'Black: 1+4'),
   rubber('rub-p3-victas-103', 'Victas', 'Victas 103', 'Victac 103', 3, { red: 4, black: 3 }, 'Black: 2+1'),
   rubber('rub-p3-victas-15-extra', 'Victas', 'Victas V>15 Extra', 'Victac 15 extra', 3, { red: 10, black: 8, blue: 9 }),
   rubber('rub-p3-victas-22-double-extra', 'Victas', 'Victas V>22 Double Extra', 'Victac 22 double extra', 3, { red: 9, black: 5, blue: 6 }),
@@ -167,7 +167,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p4-dr-neubauer-killer-pro-20', 'Dr. Neubauer', 'Dr Neubauer Killer Pro 2.0', 'Dr Neubauer killer PRO 2.0', 4, { red: 2, black: 2 }),
   rubber('rub-p4-dr-neubauer-killer-extreme-20', 'Dr. Neubauer', 'Dr Neubauer Killer Extreme 2.0', 'Dr Neubauer killer Extreme 2.0', 4, { red: 1, black: 1 }),
   rubber('rub-p4-andro-nuzn-50', 'Andro', 'Andro Nuzn 50', 'Andro Nuzn 50', 4, {}, '', 'Empty in sheet'),
-  rubber('rub-p4-andro-nuzn-55', 'Andro', 'Andro Nuzn 55', 'Andro Nuzn 55', 4, { red: 2, black: 2 }),
+  rubber('rub-p4-andro-nuzn-55', 'Andro', 'Andro Nuzn 55', 'Andro Nuzn 55', 4, { red: 1, black: 2 }),
   rubber('rub-p4-andro-hexer-grip-21', 'Andro', 'Andro Hexer Grip 2.1', 'Andro Hexer grip 2.1', 4, { red: 5, black: 4, green: 1 }),
   rubber('rub-p4-andro-hexer-power-grip-21', 'Andro', 'Andro Hexer Power Grip 2.1', 'Andro Hexer power grip 2.1', 4, { red: 4, black: 5 }),
 
@@ -277,7 +277,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p8-bf-13-innerforce-alc', 'Butterfly', 'Innerforce Layer ALC', 'Inner layer ALC', 8, 5),
   blade('bld-p8-bf-14-innerforce-zlc', 'Butterfly', 'Innerforce Layer ZLC', 'Inner layer ZLC', 8, 2),
   blade('bld-p8-bf-15-primorac-carbon-fl', 'Butterfly', 'Primorac Carbon FL', 'Primorac Carban FL', 8, 10),
-  blade('bld-p8-bf-16-primorac-fl', 'Butterfly', 'Primorac FL', 'Primorac FL', 8, 17),
+  blade('bld-p8-bf-16-primorac-fl', 'Butterfly', 'Primorac FL', 'Primorac FL', 8, 14),
   blade('bld-p8-bf-17-diode-pro-fl', 'Butterfly', 'Diode Pro FL', 'DIODE Pro FL', 8, 2),
   blade('bld-p8-bf-18-diode-v-fl', 'Butterfly', 'Diode V FL', 'DIODE V FL', 8, 2),
   blade('bld-p8-bf-19-famcima-fl', 'Butterfly', 'Falcima FL', 'Famcima FL', 8, 1),
@@ -287,7 +287,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p9-bf-21-outerforce-alc-st', 'Butterfly', 'Outerforce ALC ST', 'Outer force ALC ST', 9, 1),
   blade('bld-p9-bf-22-outerforce-caf', 'Butterfly', 'Outerforce CAF', 'Outer force CAF', 9, 1),
   blade('bld-p9-bf-23-korbel-sk7', 'Butterfly', 'Korbel SK7', 'Karbel SK7', 9, 3),
-  blade('bld-p9-bf-24-korbel-fl-24', 'Butterfly', 'Korbel FL (Row 24)', 'Karbel FL', 9, 3),
+  blade('bld-p9-bf-24-korbel-fl-24', 'Butterfly', 'Korbel FL (Row 24)', 'Karbel FL', 9, 0),
   blade('bld-p9-bf-25-mj-zlc-fl', 'Butterfly', 'Mizutani Jun ZLC FL (MJ)', 'MJ ZLC FL', 9, 10),
   blade('bld-p9-bf-26-mizutani-major-fl', 'Butterfly', 'Mizutani Major FL', 'Mizutani Major FL', 9, 6),
   blade('bld-p9-bf-27-fan-zhendong-zlc', 'Butterfly', 'Fan Zhendong ZLC', 'Fanzhedong ZLC', 9, 1),
@@ -295,7 +295,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p9-bf-29-harimoto-innerforce-super-zlc', 'Butterfly', 'Harimoto Innerforce Super ZLC', 'Harimoto innerforce super ZLC', 9, 1),
   blade('bld-p9-bf-30-harimoto-innerforce-zlc', 'Butterfly', 'Harimoto Innerforce ZLC', 'Harimoto innerforce ZLC', 9, 2),
   blade('bld-p9-bf-31-harimoto-innerforce-alc', 'Butterfly', 'Harimoto Innerforce ALC', 'Harimoto innerforce ALC', 9, 6),
-  blade('bld-p9-bf-32-korbel-fl-32', 'Butterfly', 'Korbel FL (Row 32)', 'Korbel FL', 9, 5),
+  blade('bld-p9-bf-32-korbel-fl-32', 'Butterfly', 'Korbel FL (Row 32)', 'Korbel FL', 9, 6),
   blade('bld-p9-bf-33-mizutani-jun-zlc-fl', 'Butterfly', 'Mizutani Jun ZLC FL', 'Mizutani Jun ZLC FL', 9, 2),
   blade('bld-p9-bf-34-marcos-freitas-alc', 'Butterfly', 'Marcos Freitas ALC', 'Marcos foritrs ALC', 9, 1),
   blade('bld-p9-bf-35-lin-yun-ju-super-zlc', 'Butterfly', 'Lin Yun-Ju Super ZLC', 'Linyun ju super ZLC', 9, 1),
@@ -305,7 +305,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p9-bf-39-franziska-innerforce-zlc', 'Butterfly', 'Franziska Innerforce ZLC', 'Franziska inner ZLC', 9, 1),
   blade('bld-p9-bf-40-tiago-apolonia-zlc', 'Butterfly', 'Tiago Apolonia ZLC', 'Tiago Apolonia ZLC', 9, 2),
 
-  blade('bld-p9-yas-01-sweden-extra', 'Yasaka', 'Yasaka Sweden Extra', 'Sweden extra', 9, 6),
+  blade('bld-p9-yas-01-sweden-extra', 'Yasaka', 'Yasaka Sweden Extra', 'Sweden extra', 9, 5),
   blade('bld-p9-yas-02-sweden-classic', 'Yasaka', 'Yasaka Sweden Classic', 'Sweden classic', 9, 1),
   blade('bld-p9-yas-03-myth-extra-offensive', 'Yasaka', 'Yasaka MYTH Extra Offensive', 'MYTH extra offensive', 9, 3),
   blade('bld-p9-yas-04-myth-carbon', 'Yasaka', 'Yasaka MYTH Carbon', 'MYTH carbon', 9, 1),
@@ -343,7 +343,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p10-drn-01-matador-texa-carbon', 'Dr. Neubauer', 'Dr Neubauer Matador Texa Carbon', 'Matador texa carbon', 10, 1),
   blade('bld-p10-drn-02-world-champion-carbon', 'Dr. Neubauer', 'Dr Neubauer World Champion Carbon', 'Word champion carbon', 10, 1),
 
-  blade('bld-p10-tib-01-carbon-shot', 'Tibhar', 'Tibhar Carbon Shot', 'Carbon shot', 10, 20),
+  blade('bld-p10-tib-01-carbon-shot', 'Tibhar', 'Tibhar Carbon Shot', 'Carbon shot', 10, 19),
   blade('bld-p10-tib-02-stratus-power-wood', 'Tibhar', 'Tibhar Stratus Power Wood', 'Stratus Power wood', 10, 17),
   blade('bld-p10-tib-03-force-pro-black-3', 'Tibhar', "Tibhar Force' Pro Black (Row 3)", "Force’ Pro Black", 10, 4),
   blade('bld-p10-tib-04-blade-som-car', 'Tibhar', 'Tibhar Samsonov Carbon', 'Blade som car', 10, 3),
@@ -362,7 +362,7 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p11-xio-02-7ply-allround', 'XIOM', 'XIOM Solo', '7 ply Allrounds all', 11, 1),
   blade('bld-p11-xio-03-allround-all', 'XIOM', 'XIOM Allround All', 'Allround All', 11, 1),
 
-  blade('bld-p11-don-01-carbon-speed', 'Donic', 'Donic Carbon Speed', 'Carbon speed', 11, 3),
+  blade('bld-p11-don-01-carbon-speed', 'Donic', 'Donic Carbon Speed', 'Carbon speed', 11, 4),
 ];
 
 // Explicit verified overrides where allProducts.js has spacing or spelling quirks
