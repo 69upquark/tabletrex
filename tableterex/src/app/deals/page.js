@@ -30,24 +30,25 @@ const topSavingsProGear = [...ALL_PRODUCTS]
   .filter(
     (p) =>
       (p.category === 'Blades' || p.category === 'Rubbers') &&
+      p.inStock !== false &&
       getRupeeSavings(p) > 0
   )
-  .sort((a, b) => getRupeeSavings(b) - getRupeeSavings(a))
+  .sort((a, b) => (Number(b.stockQty) || 0) - (Number(a.stockQty) || 0) || getRupeeSavings(b) - getRupeeSavings(a))
   .slice(0, 8);
 
 const readyBatsUnder2k = [...ALL_PRODUCTS]
   .filter(
     (p) => p.category === 'Ready Bats' && Number(p.numericPrice) <= 2000
   )
-  .sort((a, b) => getRupeeSavings(b) - getRupeeSavings(a))
+  .sort((a, b) => Number(Boolean(b.inStock)) - Number(Boolean(a.inStock)) || getRupeeSavings(b) - getRupeeSavings(a))
   .slice(0, 6);
 
 const dealsItemList = [...topSavingsProGear, ...readyBatsUnder2k];
 
 export const metadata = {
-  title: 'Table Tennis Deals & Biggest Rupee Savings India (Up to 47% OFF)',
+  title: 'Ready-Stock Table Tennis Deals India — Code TTXCLUB5 (5% Off ₹10K+)',
   description:
-    'Save up to ₹25,800+ off MRP on genuine pro blades, rubbers, Ready Bats under ₹2,000, and custom assembled bat kits across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, XIOM, DHS & more) with Insured Pan-India Express Shipping.',
+    'Ready-to-ship table tennis deals in India from Pune: Butterfly Tenergy 05 ₹5,450, Dignics 09C ₹6,800, TSP Curl P-3 ₹1,800, Dawei 388D OX ₹1,200, Yinhe Qing OX ₹900. Extra 5% off ₹10,000+ with TTXCLUB5.',
   keywords: [
     'table tennis deals india',
     'butterfly racket discount india',
