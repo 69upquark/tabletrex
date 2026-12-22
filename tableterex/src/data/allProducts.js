@@ -8298,5 +8298,23 @@ export const ALL_PRODUCTS = [
     "mrpPrice": 3500,
     "mrp": "₹3,500.00",
     "discountPercent": 47
+  },
+  {
+    "id": "tt-daw-514",
+    "name": "Dawei 388D-2",
+    "brand": "Dawei",
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
+    "category": "Rubbers",
+    "rating": 5,
+    "reviews": 0,
+    "specs": "Long Pips · 40+ ABS Ball Optimized · ITTF Approved",
+    "image": "/images/categories/rubber.webp",
+    "desc": "Dawei 388D-2 ITTF-approved long pips table tennis rubber engineered for modern 40+ ABS balls, delivering deceptive wobble blocks, steady chopping control, and strong spin reversal.",
+    "material": "Long-Pimple Elastic Natural Rubber Compound",
+    "origin": "Made in China",
+    "mrpPrice": 2268,
+    "mrp": "₹2,268.00",
+    "discountPercent": 47
   }
 ];

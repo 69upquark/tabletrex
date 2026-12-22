@@ -245,6 +245,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p7-double-fish-1615', 'Double Fish', 'Double Fish 1615', 'Double fish 1615', 7, { red: 3, black: 3 }),
   rubber('rub-p7-dawei-18', 'Dawei', 'Dawei 1.8', 'Dawei 1.8', 7, { red: 3, black: 1, green: 1 }),
   rubber('rub-p7-dawei-15', 'Dawei', 'Dawei 1.5', 'Dawei 1.5', 7, { red: 1, black: 1 }),
+  rubber('rub-p7-dawei-388d2', 'Dawei', 'Dawei 388D-2', 'Dawei 388D-2', 7, {}),
   rubber('rub-p7-xiom-vega-spo', 'XIOM', 'XIOM Vega Spo', 'XIOM VEGA SPO', 7, { black: 6 }),
   rubber('rub-p7-xiom-vii-pro', 'XIOM', 'XIOM VII Pro', 'XIOM VII PRO', 7, { red: 8, black: 6 }),
   rubber('rub-p7-xiom-vii-euro', 'XIOM', 'XIOM VII Euro', 'XIOM VII EURO', 7, { red: 2, black: 2 }),
@@ -680,6 +681,7 @@ const EXACT_STORE_PRODUCT_IDS = {
   'bld-p11-xio-02-7ply-allround': 'tt-xio-512',
   'rub-p6-stiga-professional-21': 'tt-sti-500',
   'rub-p5-dhs-hurricane-l-4-side-no-cat': 'tt-dhs-513',
+  'rub-p7-dawei-388d2': 'tt-daw-514',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));
