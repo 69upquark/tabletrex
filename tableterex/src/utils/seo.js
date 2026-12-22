@@ -125,6 +125,7 @@ export function getBreadcrumbJsonLd(items = []) {
 export function getSiteJsonLd() {
   const verifiedProfiles = [
     'https://github.com/69upquark/tabletrex',
+    'https://www.youtube.com/@MrTabletrex',
     process.env.NEXT_PUBLIC_GBP_URL,
     process.env.NEXT_PUBLIC_INSTAGRAM_URL,
     process.env.NEXT_PUBLIC_YOUTUBE_URL,

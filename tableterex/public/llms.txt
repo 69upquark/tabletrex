@@ -13,6 +13,7 @@
 - **Shipping Policy:** Insured Pan-India Express Shipping via Bluedart / Delhivery / DTDC from Pune (0–1 day dispatch before 2 PM IST; 2–5 day transit; standard insured courier charges confirmed at WhatsApp checkout) — https://tabletrex.in/shipping-policy
 - **Return & Exchange Policy:** 7-day return/exchange window — https://tabletrex.in/return-policy
 - **Authenticity Proof:** Pre-dispatch WhatsApp photo verification of security hologram, sealed packaging MRP sticker, gram-scale weight, and finished glued edges — https://tabletrex.in/authenticity
+- **Official YouTube Channel:** https://www.youtube.com/@MrTabletrex
 - **Official Public GitHub Repository:** https://github.com/69upquark/tabletrex
 
 ## Machine-Readable Catalogs & Feeds

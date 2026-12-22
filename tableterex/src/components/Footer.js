@@ -175,6 +175,11 @@ export default function Footer() {
                 +91 72498 21567
               </a>
             </li>
+            <li>
+              <a href="https://www.youtube.com/@MrTabletrex" target="_blank" rel="noopener noreferrer">
+                YouTube (@MrTabletrex)
+              </a>
+            </li>
             <li><Link href="/contact">Pune Workshop &amp; Support</Link></li>
             <li><span style={contactMetaStyle}>Pune, MH · Mon–Sat 10 AM–8 PM · GST Invoice</span></li>
           </ul>
