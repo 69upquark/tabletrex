@@ -133,9 +133,11 @@ export async function GET() {
         <g:max_transit_time>5</g:max_transit_time>
       </g:shipping>
       <g:return_policy_label>default</g:return_policy_label>
+      <g:product_highlight>Verified lower INR pricing on flagship Butterfly, Nittaku, Donic &amp; Tibhar gear in India</g:product_highlight>
       <g:product_highlight>Genuine sporting goods with pre-dispatch WhatsApp hologram photo proof</g:product_highlight>
       <g:product_highlight>GST-inclusive INR price with official GST tax invoice</g:product_highlight>
-      <g:product_highlight>Insured Pan-India express shipping from Pune workshop</g:product_highlight>
+      <g:product_highlight>Flat ₹150 insured Pan-India express shipping from Pune workshop</g:product_highlight>
+      <g:product_highlight>Use code TTXCLUB5 for extra 5% off orders ₹10,000+</g:product_highlight>
       <g:custom_label_0>${brand}</g:custom_label_0>
       <g:custom_label_1>${productType}</g:custom_label_1>
       <g:google_product_category>${googleCategory}</g:google_product_category>
