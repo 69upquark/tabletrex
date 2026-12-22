@@ -16,7 +16,7 @@ const WEEK_DROPS = [
   {
     id: 'w2',
     catalogId: 'tt-dhs-513',
-    name: 'DHS Hurricane 3 NEO',
+    name: 'DHS Hurricane 3 NEO National Blue Sponge',
     brand: 'DHS',
     badge: 'NEW ARRIVAL',
     img: '/images/products/tt-dhs-513-dhs-hurricane-3-neo.webp',
