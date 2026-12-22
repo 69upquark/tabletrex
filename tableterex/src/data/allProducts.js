@@ -383,8 +383,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-022",
     "name": "Butterfly FLEXTRA",
     "brand": "Butterfly",
-    "price": "₹1,200.00",
-    "numericPrice": 1200,
+    "price": "₹1,400.00",
+    "numericPrice": 1400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 179,
@@ -395,14 +395,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2330,
     "mrp": "₹2,330.00",
-    "discountPercent": 48
+    "discountPercent": 40
   },
   {
     "id": "tt-but-023",
     "name": "Butterfly TACKINESS CHOP",
     "brand": "Butterfly",
-    "price": "₹1,950.00",
-    "numericPrice": 1950,
+    "price": "₹2,000.00",
+    "numericPrice": 2000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 186,
@@ -413,14 +413,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3760,
     "mrp": "₹3,760.00",
-    "discountPercent": 48
+    "discountPercent": 47
   },
   {
     "id": "tt-but-024",
     "name": "Butterfly TACKINESS CHOP II",
     "brand": "Butterfly",
-    "price": "₹1,950.00",
-    "numericPrice": 1950,
+    "price": "₹2,000.00",
+    "numericPrice": 2000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 193,
@@ -431,7 +431,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3760,
     "mrp": "₹3,760.00",
-    "discountPercent": 48
+    "discountPercent": 47
   },
   {
     "id": "tt-but-025",
@@ -815,8 +815,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-043",
     "name": "Butterfly DIGNICS 05",
     "brand": "Butterfly",
-    "price": "₹6,700.00",
-    "numericPrice": 6700,
+    "price": "₹6,800.00",
+    "numericPrice": 6800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 136,
@@ -833,8 +833,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-044",
     "name": "Butterfly DIGNICS 64",
     "brand": "Butterfly",
-    "price": "₹6,700.00",
-    "numericPrice": 6700,
+    "price": "₹6,800.00",
+    "numericPrice": 6800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 143,
@@ -851,8 +851,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-045",
     "name": "Butterfly DIGNICS 09C",
     "brand": "Butterfly",
-    "price": "₹6,700.00",
-    "numericPrice": 6700,
+    "price": "₹6,800.00",
+    "numericPrice": 6800,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 150,
@@ -869,8 +869,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-046",
     "name": "Butterfly ZYRE 03",
     "brand": "Butterfly",
-    "price": "₹10,050.00",
-    "numericPrice": 10050,
+    "price": "₹9,500.00",
+    "numericPrice": 9500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 157,
@@ -881,7 +881,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 19450,
     "mrp": "₹19,450.00",
-    "discountPercent": 48
+    "discountPercent": 51
   },
   {
     "id": "tt-but-047",
@@ -1913,8 +1913,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-nit-121",
     "name": "Nittaku Hammond Z2",
     "brand": "Nittaku",
-    "price": "₹3,243.00",
-    "numericPrice": 3243,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 112,
@@ -1925,14 +1925,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6129,
     "mrp": "₹6,129.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-nit-122",
     "name": "Nittaku Hurricane Pro 3 Turbo",
     "brand": "Nittaku",
-    "price": "₹3,243.00",
-    "numericPrice": 3243,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 119,
@@ -1943,14 +1943,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6129,
     "mrp": "₹6,129.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-nit-123",
     "name": "Nittaku Fastarc G1",
     "brand": "Nittaku",
-    "price": "₹3,095.00",
-    "numericPrice": 3095,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 126,
@@ -1961,14 +1961,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5849,
     "mrp": "₹5,849.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-nit-124",
     "name": "Nittaku Fastarc C1",
     "brand": "Nittaku",
-    "price": "₹2,995.00",
-    "numericPrice": 2995,
+    "price": "₹3,500.00",
+    "numericPrice": 3500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 133,
@@ -1979,14 +1979,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5659,
     "mrp": "₹5,659.00",
-    "discountPercent": 47
+    "discountPercent": 38
   },
   {
     "id": "tt-nit-125",
     "name": "Nittaku Moristo SP",
     "brand": "Nittaku",
-    "price": "₹2,471.00",
-    "numericPrice": 2471,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 140,
@@ -1997,7 +1997,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4669,
     "mrp": "₹4,669.00",
-    "discountPercent": 47
+    "discountPercent": 36
   },
   {
     "id": "tt-nit-126",
@@ -2345,8 +2345,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-151",
     "name": "Donic BLUESTORM Z1",
     "brand": "Donic",
-    "price": "₹3,265.00",
-    "numericPrice": 3265,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 132,
@@ -2357,14 +2357,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6169,
     "mrp": "₹6,169.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-don-152",
     "name": "Donic BLUESTORM Z2",
     "brand": "Donic",
-    "price": "₹3,265.00",
-    "numericPrice": 3265,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 139,
@@ -2375,7 +2375,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6169,
     "mrp": "₹6,169.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-don-153",
@@ -2399,8 +2399,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-154",
     "name": "Donic BLUESTAR A1",
     "brand": "Donic",
-    "price": "₹4,185.00",
-    "numericPrice": 4185,
+    "price": "₹4,500.00",
+    "numericPrice": 4500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 153,
@@ -2411,7 +2411,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7909,
     "mrp": "₹7,909.00",
-    "discountPercent": 47
+    "discountPercent": 43
   },
   {
     "id": "tt-don-155",
@@ -2435,8 +2435,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-156",
     "name": "Donic BLUEGRIP C2",
     "brand": "Donic",
-    "price": "₹3,321.00",
-    "numericPrice": 3321,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 167,
@@ -2447,7 +2447,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6275,
     "mrp": "₹6,275.00",
-    "discountPercent": 47
+    "discountPercent": 43
   },
   {
     "id": "tt-don-157",
@@ -2471,8 +2471,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-158",
     "name": "Donic BLUEGRIP J1",
     "brand": "Donic",
-    "price": "₹3,455.00",
-    "numericPrice": 3455,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 181,
@@ -2483,14 +2483,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6529,
     "mrp": "₹6,529.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-don-159",
     "name": "Donic BLUEGRIP J2",
     "brand": "Donic",
-    "price": "₹3,455.00",
-    "numericPrice": 3455,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 188,
@@ -2501,14 +2501,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6529,
     "mrp": "₹6,529.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-don-160",
     "name": "Donic BLUEGRIP J3",
     "brand": "Donic",
-    "price": "₹3,513.00",
-    "numericPrice": 3513,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 195,
@@ -2519,7 +2519,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6639,
     "mrp": "₹6,639.00",
-    "discountPercent": 47
+    "discountPercent": 43
   },
   {
     "id": "tt-don-161",
@@ -2543,8 +2543,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-162",
     "name": "Donic BLUEFIRE M1",
     "brand": "Donic",
-    "price": "₹3,032.00",
-    "numericPrice": 3032,
+    "price": "₹3,300.00",
+    "numericPrice": 3300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 209,
@@ -2555,14 +2555,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-don-163",
     "name": "Donic BLUEFIRE M2",
     "brand": "Donic",
-    "price": "₹3,032.00",
-    "numericPrice": 3032,
+    "price": "₹3,300.00",
+    "numericPrice": 3300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -2573,7 +2573,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-don-164",
@@ -2687,8 +2687,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-170",
     "name": "Donic Baracuda",
     "brand": "Donic",
-    "price": "₹3,005.00",
-    "numericPrice": 3005,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 75,
@@ -2699,7 +2699,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5679,
     "mrp": "₹5,679.00",
-    "discountPercent": 47
+    "discountPercent": 40
   },
   {
     "id": "tt-don-171",
@@ -2777,8 +2777,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-175",
     "name": "Donic Coppa JO Gold",
     "brand": "Donic",
-    "price": "₹2,862.00",
-    "numericPrice": 2862,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 110,
@@ -2789,7 +2789,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5409,
     "mrp": "₹5,409.00",
-    "discountPercent": 47
+    "discountPercent": 41
   },
   {
     "id": "tt-don-176",
@@ -2867,8 +2867,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-don-180",
     "name": "Donic Sonex JP Gold",
     "brand": "Donic",
-    "price": "₹2,862.00",
-    "numericPrice": 2862,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 145,
@@ -2879,7 +2879,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5409,
     "mrp": "₹5,409.00",
-    "discountPercent": 47
+    "discountPercent": 41
   },
   {
     "id": "tt-don-181",
@@ -4019,8 +4019,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-tib-245",
     "name": "Tibhar HYBRID K3",
     "brand": "Tibhar",
-    "price": "₹4,631.00",
-    "numericPrice": 4631,
+    "price": "₹4,600.00",
+    "numericPrice": 4600,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 30,
@@ -4091,8 +4091,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-tib-249",
     "name": "Tibhar EVOLUTION MX-D",
     "brand": "Tibhar",
-    "price": "₹4,128.00",
-    "numericPrice": 4128,
+    "price": "₹4,000.00",
+    "numericPrice": 4000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 58,
@@ -4103,7 +4103,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7800,
     "mrp": "₹7,800.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-tib-250",
@@ -4127,8 +4127,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-tib-251",
     "name": "Tibhar EVOLUTION MX-P",
     "brand": "Tibhar",
-    "price": "₹3,818.00",
-    "numericPrice": 3818,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 72,
@@ -4139,14 +4139,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7215,
     "mrp": "₹7,215.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-tib-252",
     "name": "Tibhar EVOLUTION MX-S",
     "brand": "Tibhar",
-    "price": "₹3,818.00",
-    "numericPrice": 3818,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 79,
@@ -4157,14 +4157,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7215,
     "mrp": "₹7,215.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-tib-253",
     "name": "Tibhar QUANTUM X PRO",
     "brand": "Tibhar",
-    "price": "₹3,625.00",
-    "numericPrice": 3625,
+    "price": "₹3,900.00",
+    "numericPrice": 3900,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 86,
@@ -4175,14 +4175,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6850,
     "mrp": "₹6,850.00",
-    "discountPercent": 47
+    "discountPercent": 43
   },
   {
     "id": "tt-tib-254",
     "name": "Tibhar GENIUS SUPREME",
     "brand": "Tibhar",
-    "price": "₹3,281.00",
-    "numericPrice": 3281,
+    "price": "₹3,100.00",
+    "numericPrice": 3100,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 93,
@@ -4193,14 +4193,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6200,
     "mrp": "₹6,200.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-tib-255",
     "name": "Tibhar AURUS SUPREME",
     "brand": "Tibhar",
-    "price": "₹3,001.00",
-    "numericPrice": 3001,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 4,
     "reviews": 100,
@@ -4211,7 +4211,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5670,
     "mrp": "₹5,670.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-tib-256",
@@ -4235,8 +4235,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-tib-257",
     "name": "Tibhar GRASS D.TecS",
     "brand": "Tibhar",
-    "price": "₹3,487.00",
-    "numericPrice": 3487,
+    "price": "₹3,500.00",
+    "numericPrice": 3500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 114,
@@ -5243,8 +5243,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-but-344",
     "name": "Butterfly DIGNICS 80",
     "brand": "Butterfly",
-    "price": "₹6,700.00",
-    "numericPrice": 6700,
+    "price": "₹6,800.00",
+    "numericPrice": 6800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 64,
@@ -5315,8 +5315,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-yas-348",
     "name": "Yasaka Rakza PO",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 34,
@@ -5327,14 +5327,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-yas-349",
     "name": "Yasaka Anti Power",
     "brand": "Yasaka",
-    "price": "₹2,275.00",
-    "numericPrice": 2275,
+    "price": "₹2,100.00",
+    "numericPrice": 2100,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 41,
@@ -5345,14 +5345,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4299,
     "mrp": "₹4,299.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-yas-350",
     "name": "Yasaka Mark V",
     "brand": "Yasaka",
-    "price": "₹1,958.00",
-    "numericPrice": 1958,
+    "price": "₹2,100.00",
+    "numericPrice": 2100,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 95,
@@ -5363,14 +5363,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3699,
     "mrp": "₹3,699.00",
-    "discountPercent": 47
+    "discountPercent": 43
   },
   {
     "id": "tt-yas-351",
     "name": "Yasaka Phantom 0012",
     "brand": "Yasaka",
-    "price": "₹2,222.00",
-    "numericPrice": 2222,
+    "price": "₹2,100.00",
+    "numericPrice": 2100,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 27,
@@ -5381,14 +5381,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4199,
     "mrp": "₹4,199.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-yas-352",
     "name": "Yasaka Rakza X",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 49,
@@ -5399,14 +5399,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-yas-353",
     "name": "Yasaka Rakza Z Extra Hard",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 36,
@@ -5417,14 +5417,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-yas-354",
     "name": "Yasaka Rakza 7",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,700.00",
+    "numericPrice": 3700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 112,
@@ -5441,8 +5441,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-yas-355",
     "name": "Yasaka Rakza 7 Soft",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,700.00",
+    "numericPrice": 3700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 68,
@@ -5459,8 +5459,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-yas-356",
     "name": "Yasaka Rakza Z",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 54,
@@ -5471,14 +5471,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-yas-357",
     "name": "Yasaka Rakza 9",
     "brand": "Yasaka",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,700.00",
+    "numericPrice": 3700,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 44,
@@ -5567,8 +5567,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-yas-362",
     "name": "Yasaka Original Soft",
     "brand": "Yasaka",
-    "price": "₹1,587.00",
-    "numericPrice": 1587,
+    "price": "₹1,800.00",
+    "numericPrice": 1800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 22,
@@ -5579,14 +5579,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 47
+    "discountPercent": 40
   },
   {
     "id": "tt-yas-363",
     "name": "Yasaka Phantom 008",
     "brand": "Yasaka",
-    "price": "₹2,116.00",
-    "numericPrice": 2116,
+    "price": "₹2,100.00",
+    "numericPrice": 2100,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -5621,8 +5621,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-vic-365",
     "name": "Victas Curl P1V",
     "brand": "Victas",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 57,
@@ -5633,14 +5633,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-vic-366",
     "name": "Victas Spectol S1",
     "brand": "Victas",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 43,
@@ -5651,14 +5651,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-vic-367",
     "name": "Victas Spinpips D3",
     "brand": "Victas",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 25,
@@ -5669,14 +5669,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-vic-368",
     "name": "Victas Spinpips D1",
     "brand": "Victas",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 32,
@@ -5687,14 +5687,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-vic-369",
     "name": "Victas VO>102",
     "brand": "Victas",
-    "price": "₹3,088.00",
-    "numericPrice": 3088,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -5705,14 +5705,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5835,
     "mrp": "₹5,835.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-vic-370",
     "name": "Victas VS>402 Limber",
     "brand": "Victas",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 27,
@@ -5723,14 +5723,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-vic-371",
     "name": "Victas VS>402 Double Extra",
     "brand": "Victas",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 30,
@@ -5741,14 +5741,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-vic-372",
     "name": "Victas VO>103",
     "brand": "Victas",
-    "price": "₹3,088.00",
-    "numericPrice": 3088,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -5759,14 +5759,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5835,
     "mrp": "₹5,835.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-vic-373",
     "name": "Victas V>15 Extra",
     "brand": "Victas",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 74,
@@ -5777,14 +5777,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-vic-374",
     "name": "Victas Ventus Limber",
     "brand": "Victas",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -5795,7 +5795,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-vic-375",
@@ -5819,8 +5819,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-vic-376",
     "name": "Victas VO>101",
     "brand": "Victas",
-    "price": "₹3,088.00",
-    "numericPrice": 3088,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -5831,14 +5831,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5835,
     "mrp": "₹5,835.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-vic-377",
     "name": "Victas V>22 Double Extra",
     "brand": "Victas",
-    "price": "₹4,392.00",
-    "numericPrice": 4392,
+    "price": "₹4,500.00",
+    "numericPrice": 4500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 45,
@@ -5849,14 +5849,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8299,
     "mrp": "₹8,299.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-vic-378",
     "name": "Victas V>20 Double Extra",
     "brand": "Victas",
-    "price": "₹3,968.00",
-    "numericPrice": 3968,
+    "price": "₹4,000.00",
+    "numericPrice": 4000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 33,
@@ -5873,8 +5873,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-vic-379",
     "name": "Victas Spectol S3",
     "brand": "Victas",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -5885,14 +5885,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-vic-380",
     "name": "Victas V>15 Sticky",
     "brand": "Victas",
-    "price": "₹4,233.00",
-    "numericPrice": 4233,
+    "price": "₹4,500.00",
+    "numericPrice": 4500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 38,
@@ -5903,14 +5903,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7999,
     "mrp": "₹7,999.00",
-    "discountPercent": 47
+    "discountPercent": 44
   },
   {
     "id": "tt-vic-381",
     "name": "Victas Spectol S2",
     "brand": "Victas",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -5921,14 +5921,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-vic-382",
     "name": "Victas Curl P4V",
     "brand": "Victas",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -5939,14 +5939,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-joo-383",
     "name": "Joola Dynaryz ACC",
     "brand": "Joola",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 37,
@@ -5957,14 +5957,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-joo-384",
     "name": "Joola Dynaryz AGR",
     "brand": "Joola",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 35,
@@ -5975,14 +5975,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-joo-385",
     "name": "Joola Dynaryz Inferno",
     "brand": "Joola",
-    "price": "₹3,810.00",
-    "numericPrice": 3810,
+    "price": "₹4,200.00",
+    "numericPrice": 4200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -5993,14 +5993,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7200,
     "mrp": "₹7,200.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-joo-386",
     "name": "Joola Dynaryz ZGR",
     "brand": "Joola",
-    "price": "₹3,863.00",
-    "numericPrice": 3863,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 32,
@@ -6011,7 +6011,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-drn-387",
@@ -6053,8 +6053,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-drn-389",
     "name": "Dr. Neubauer Viper Soft",
     "brand": "Dr. Neubauer",
-    "price": "₹3,968.00",
-    "numericPrice": 3968,
+    "price": "₹3,500.00",
+    "numericPrice": 3500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -6065,14 +6065,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 47
+    "discountPercent": 53
   },
   {
     "id": "tt-drn-390",
     "name": "Dr. Neubauer Desperado",
     "brand": "Dr. Neubauer",
-    "price": "₹3,175.00",
-    "numericPrice": 3175,
+    "price": "₹3,500.00",
+    "numericPrice": 3500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -6083,14 +6083,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 47
+    "discountPercent": 42
   },
   {
     "id": "tt-drn-391",
     "name": "Dr. Neubauer Killer",
     "brand": "Dr. Neubauer",
-    "price": "₹3,651.00",
-    "numericPrice": 3651,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 42,
@@ -6101,14 +6101,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6899,
     "mrp": "₹6,899.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-drn-392",
     "name": "Dr. Neubauer Killer Extreme",
     "brand": "Dr. Neubauer",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 27,
@@ -6119,14 +6119,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-drn-393",
     "name": "Dr. Neubauer Gorilla",
     "brand": "Dr. Neubauer",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹4,000.00",
+    "numericPrice": 4000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -6137,14 +6137,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 38
   },
   {
     "id": "tt-drn-394",
     "name": "Dr. Neubauer Killer Pro",
     "brand": "Dr. Neubauer",
-    "price": "₹4,101.00",
-    "numericPrice": 4101,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 33,
@@ -6155,14 +6155,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7750,
     "mrp": "₹7,750.00",
-    "discountPercent": 47
+    "discountPercent": 54
   },
   {
     "id": "tt-and-395",
     "name": "Andro NUZN 50",
     "brand": "Andro",
-    "price": "₹4,869.00",
-    "numericPrice": 4869,
+    "price": "₹4,800.00",
+    "numericPrice": 4800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 34,
@@ -6173,14 +6173,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9200,
     "mrp": "₹9,200.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-and-396",
     "name": "Andro NUZN 55",
     "brand": "Andro",
-    "price": "₹4,762.00",
-    "numericPrice": 4762,
+    "price": "₹800.00",
+    "numericPrice": 800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -6191,14 +6191,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 47
+    "discountPercent": 91
   },
   {
     "id": "tt-and-397",
     "name": "Andro Rasanter R48",
     "brand": "Andro",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 52,
@@ -6209,14 +6209,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-and-398",
     "name": "Andro Rasanter R53",
     "brand": "Andro",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 41,
@@ -6227,14 +6227,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-and-399",
     "name": "Andro Hexer Grip",
     "brand": "Andro",
-    "price": "₹3,175.00",
-    "numericPrice": 3175,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 39,
@@ -6245,14 +6245,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 47
+    "discountPercent": 53
   },
   {
     "id": "tt-and-400",
     "name": "Andro Hexer Powergrip",
     "brand": "Andro",
-    "price": "₹3,333.00",
-    "numericPrice": 3333,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 33,
@@ -6263,14 +6263,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6299,
     "mrp": "₹6,299.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-and-401",
     "name": "Andro Hexer Powergrip SFX",
     "brand": "Andro",
-    "price": "₹3,333.00",
-    "numericPrice": 3333,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -6281,14 +6281,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6299,
     "mrp": "₹6,299.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-and-402",
     "name": "Andro Hexer Duro",
     "brand": "Andro",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 47,
@@ -6299,14 +6299,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-and-403",
     "name": "Andro Chintac 52 S",
     "brand": "Andro",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 19,
@@ -6317,14 +6317,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-and-404",
     "name": "Andro Chintac 57 S",
     "brand": "Andro",
-    "price": "₹3,863.00",
-    "numericPrice": 3863,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 18,
@@ -6335,14 +6335,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-and-405",
     "name": "Andro Good!",
     "brand": "Andro",
-    "price": "₹1,587.00",
-    "numericPrice": 1587,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -6353,14 +6353,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-and-406",
     "name": "Andro HY-Q 48",
     "brand": "Andro",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -6371,7 +6371,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 54
   },
   {
     "id": "tt-and-407",
@@ -6413,8 +6413,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-dhs-409",
     "name": "DHS PF4",
     "brand": "DHS",
-    "price": "₹1,005.00",
-    "numericPrice": 1005,
+    "price": "₹1,050.00",
+    "numericPrice": 1050,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 62,
@@ -6425,14 +6425,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1899,
     "mrp": "₹1,899.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-dhs-410",
     "name": "DHS PF4-50",
     "brand": "DHS",
-    "price": "₹1,217.00",
-    "numericPrice": 1217,
+    "price": "₹1,050.00",
+    "numericPrice": 1050,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 38,
@@ -6443,14 +6443,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2299,
     "mrp": "₹2,299.00",
-    "discountPercent": 47
+    "discountPercent": 54
   },
   {
     "id": "tt-dhs-411",
     "name": "DHS 652",
     "brand": "DHS",
-    "price": "₹1,058.00",
-    "numericPrice": 1058,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 23,
@@ -6461,14 +6461,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 47
+    "discountPercent": 40
   },
   {
     "id": "tt-dhs-412",
     "name": "DHS 6512",
     "brand": "DHS",
-    "price": "₹1,058.00",
-    "numericPrice": 1058,
+    "price": "₹900.00",
+    "numericPrice": 900,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 19,
@@ -6479,14 +6479,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 47
+    "discountPercent": 55
   },
   {
     "id": "tt-dhs-413",
     "name": "DHS C7",
     "brand": "DHS",
-    "price": "₹1,111.00",
-    "numericPrice": 1111,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -6497,14 +6497,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2099,
     "mrp": "₹2,099.00",
-    "discountPercent": 47
+    "discountPercent": 43
   },
   {
     "id": "tt-dhs-414",
     "name": "DHS C8 Long Pips",
     "brand": "DHS",
-    "price": "₹1,164.00",
-    "numericPrice": 1164,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 44,
@@ -6515,14 +6515,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2199,
     "mrp": "₹2,199.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-dhs-415",
     "name": "DHS Cloud & Fog III",
     "brand": "DHS",
-    "price": "₹1,217.00",
-    "numericPrice": 1217,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -6533,14 +6533,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2299,
     "mrp": "₹2,299.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-dhs-416",
     "name": "DHS Dragonow",
     "brand": "DHS",
-    "price": "₹1,322.00",
-    "numericPrice": 1322,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -6551,7 +6551,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 47
+    "discountPercent": 40
   },
   {
     "id": "tt-dhs-417",
@@ -6629,8 +6629,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-729-421",
     "name": "729 802 Mystery III",
     "brand": "729",
-    "price": "₹1,164.00",
-    "numericPrice": 1164,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 27,
@@ -6641,14 +6641,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2199,
     "mrp": "₹2,199.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-729-422",
     "name": "729 802-40 Mystery III",
     "brand": "729",
-    "price": "₹1,270.00",
-    "numericPrice": 1270,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -6659,14 +6659,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2399,
     "mrp": "₹2,399.00",
-    "discountPercent": 47
+    "discountPercent": 37
   },
   {
     "id": "tt-dbf-423",
     "name": "Double Fish 1615",
     "brand": "Double Fish",
-    "price": "₹1,322.00",
-    "numericPrice": 1322,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -6677,14 +6677,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 47
+    "discountPercent": 52
   },
   {
     "id": "tt-nit-424",
     "name": "Nittaku Best Anti",
     "brand": "Nittaku",
-    "price": "₹2,381.00",
-    "numericPrice": 2381,
+    "price": "₹2,400.00",
+    "numericPrice": 2400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 35,
@@ -6701,8 +6701,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-tib-425",
     "name": "Tibhar Volcano+",
     "brand": "Tibhar",
-    "price": "₹1,587.00",
-    "numericPrice": 1587,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -6713,14 +6713,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-tib-426",
     "name": "Tibhar Evolution Infinity MX-P",
     "brand": "Tibhar",
-    "price": "₹5,027.00",
-    "numericPrice": 5027,
+    "price": "₹5,200.00",
+    "numericPrice": 5200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 36,
@@ -6731,14 +6731,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9499,
     "mrp": "₹9,499.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-tib-427",
     "name": "Tibhar Aurus",
     "brand": "Tibhar",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 44,
@@ -6749,14 +6749,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-tib-428",
     "name": "Tibhar Aurus Select",
     "brand": "Tibhar",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 39,
@@ -6767,14 +6767,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-tib-429",
     "name": "Tibhar Hybrid K3 Pro",
     "brand": "Tibhar",
-    "price": "₹5,265.00",
-    "numericPrice": 5265,
+    "price": "₹4,600.00",
+    "numericPrice": 4600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 47,
@@ -6785,14 +6785,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9949,
     "mrp": "₹9,949.00",
-    "discountPercent": 47
+    "discountPercent": 54
   },
   {
     "id": "tt-tib-430",
     "name": "Tibhar 5Q Sound",
     "brand": "Tibhar",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 33,
@@ -6803,14 +6803,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-tib-431",
     "name": "Tibhar Hybrid MK Pro",
     "brand": "Tibhar",
-    "price": "₹4,762.00",
-    "numericPrice": 4762,
+    "price": "₹4,600.00",
+    "numericPrice": 4600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 35,
@@ -6821,14 +6821,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-sti-432",
     "name": "Stiga Innova Ultra Light",
     "brand": "Stiga",
-    "price": "₹2,381.00",
-    "numericPrice": 2381,
+    "price": "₹2,300.00",
+    "numericPrice": 2300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -6839,14 +6839,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4499,
     "mrp": "₹4,499.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-sti-433",
     "name": "Stiga DNA Future M",
     "brand": "Stiga",
-    "price": "₹2,645.00",
-    "numericPrice": 2645,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 34,
@@ -6857,14 +6857,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4999,
     "mrp": "₹4,999.00",
-    "discountPercent": 47
+    "discountPercent": 28
   },
   {
     "id": "tt-sti-434",
     "name": "Stiga Calibra Tour M",
     "brand": "Stiga",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹2,600.00",
+    "numericPrice": 2600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -6875,14 +6875,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 63
   },
   {
     "id": "tt-sti-435",
     "name": "Stiga Calibra Tour S",
     "brand": "Stiga",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹2,600.00",
+    "numericPrice": 2600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -6893,14 +6893,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 63
   },
   {
     "id": "tt-sti-436",
     "name": "Stiga DNA Pro H",
     "brand": "Stiga",
-    "price": "₹3,968.00",
-    "numericPrice": 3968,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 38,
@@ -6911,14 +6911,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-sti-437",
     "name": "Stiga DNA Dragon Grip 55",
     "brand": "Stiga",
-    "price": "₹4,762.00",
-    "numericPrice": 4762,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 41,
@@ -6929,14 +6929,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-sti-438",
     "name": "Stiga Calibra LT",
     "brand": "Stiga",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹2,600.00",
+    "numericPrice": 2600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 32,
@@ -6947,7 +6947,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-sti-439",
@@ -6971,8 +6971,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-mat-440",
     "name": "Materialspezialist Kamikaze",
     "brand": "Materialspezialist",
-    "price": "₹3,493.00",
-    "numericPrice": 3493,
+    "price": "₹4,500.00",
+    "numericPrice": 4500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 27,
@@ -6983,14 +6983,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6600,
     "mrp": "₹6,600.00",
-    "discountPercent": 47
+    "discountPercent": 32
   },
   {
     "id": "tt-mat-441",
     "name": "Materialspezialist Spinfire",
     "brand": "Materialspezialist",
-    "price": "₹4,657.00",
-    "numericPrice": 4657,
+    "price": "₹4,500.00",
+    "numericPrice": 4500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -7001,14 +7001,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8800,
     "mrp": "₹8,800.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-tib-442",
     "name": "Tibhar Genius+ Optimum",
     "brand": "Tibhar",
-    "price": "₹3,281.00",
-    "numericPrice": 3281,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 27,
@@ -7019,14 +7019,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6200,
     "mrp": "₹6,200.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-tib-443",
     "name": "Tibhar Sinus",
     "brand": "Tibhar",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹3,000.00",
+    "numericPrice": 3000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -7037,7 +7037,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-tib-444",
@@ -7115,8 +7115,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-tsp-448",
     "name": "TSP Curl P-3",
     "brand": "TSP",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹1,800.00",
+    "numericPrice": 1800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -7127,14 +7127,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 67
   },
   {
     "id": "tt-tsp-449",
     "name": "TSP Regalis Blue",
     "brand": "TSP",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -7145,14 +7145,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 53
   },
   {
     "id": "tt-tsp-450",
     "name": "TSP Spectol",
     "brand": "TSP",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 41,
@@ -7163,14 +7163,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-tsp-451",
     "name": "TSP Spectol Red",
     "brand": "TSP",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 26,
@@ -7181,14 +7181,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 53
   },
   {
     "id": "tt-xio-452",
     "name": "XIOM Omega VII Pro",
     "brand": "XIOM",
-    "price": "₹3,863.00",
-    "numericPrice": 3863,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 54,
@@ -7199,14 +7199,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 47
+    "discountPercent": 53
   },
   {
     "id": "tt-xio-453",
     "name": "XIOM Omega VII Euro",
     "brand": "XIOM",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,400.00",
+    "numericPrice": 3400,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 49,
@@ -7217,14 +7217,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-xio-454",
     "name": "XIOM Omega VIII Pro",
     "brand": "XIOM",
-    "price": "₹4,233.00",
-    "numericPrice": 4233,
+    "price": "₹4,000.00",
+    "numericPrice": 4000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 32,
@@ -7235,14 +7235,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7999,
     "mrp": "₹7,999.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-xio-455",
     "name": "XIOM Vega Korea",
     "brand": "XIOM",
-    "price": "₹3,016.00",
-    "numericPrice": 3016,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 37,
@@ -7253,14 +7253,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5699,
     "mrp": "₹5,699.00",
-    "discountPercent": 47
+    "discountPercent": 37
   },
   {
     "id": "tt-xio-456",
     "name": "XIOM Vega Europe",
     "brand": "XIOM",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 44,
@@ -7271,14 +7271,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-xio-457",
     "name": "XIOM Vega SPO",
     "brand": "XIOM",
-    "price": "₹3,016.00",
-    "numericPrice": 3016,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 23,
@@ -7289,7 +7289,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5699,
     "mrp": "₹5,699.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-xio-458",
@@ -7313,8 +7313,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-sav-459",
     "name": "Dawei 388D OX",
     "brand": "Dawei",
-    "price": "₹1,534.00",
-    "numericPrice": 1534,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 34,
@@ -7325,14 +7325,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2899,
     "mrp": "₹2,899.00",
-    "discountPercent": 47
+    "discountPercent": 59
   },
   {
     "id": "tt-sav-460",
     "name": "Dawei 388D 0.5mm",
     "brand": "Dawei",
-    "price": "₹1,587.00",
-    "numericPrice": 1587,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 22,
@@ -7343,14 +7343,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-sav-461",
     "name": "Dawei 388D 1.0mm",
     "brand": "Dawei",
-    "price": "₹1,587.00",
-    "numericPrice": 1587,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -7361,14 +7361,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-sav-462",
     "name": "Saviga V OX",
     "brand": "Saviga",
-    "price": "₹1,428.00",
-    "numericPrice": 1428,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 38,
@@ -7379,14 +7379,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 47
+    "discountPercent": 44
   },
   {
     "id": "tt-sav-463",
     "name": "Saviga V 0.5mm",
     "brand": "Saviga",
-    "price": "₹1,481.00",
-    "numericPrice": 1481,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 25,
@@ -7397,14 +7397,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2799,
     "mrp": "₹2,799.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-sav-464",
     "name": "Saviga V 1.0mm",
     "brand": "Saviga",
-    "price": "₹1,481.00",
-    "numericPrice": 1481,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -7415,7 +7415,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2799,
     "mrp": "₹2,799.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-daw-465",
@@ -7457,8 +7457,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-daw-467",
     "name": "Dawei 388D-1 OX",
     "brand": "Dawei",
-    "price": "₹1,428.00",
-    "numericPrice": 1428,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 43,
@@ -7469,14 +7469,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-yin-468",
     "name": "Yinhe Big Dipper V",
     "brand": "Yinhe",
-    "price": "₹1,958.00",
-    "numericPrice": 1958,
+    "price": "₹1,800.00",
+    "numericPrice": 1800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 45,
@@ -7487,14 +7487,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3699,
     "mrp": "₹3,699.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-yin-469",
     "name": "Yinhe Big Dipper Max Tense",
     "brand": "Yinhe",
-    "price": "₹2,063.00",
-    "numericPrice": 2063,
+    "price": "₹2,000.00",
+    "numericPrice": 2000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -7505,14 +7505,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3899,
     "mrp": "₹3,899.00",
-    "discountPercent": 47
+    "discountPercent": 49
   },
   {
     "id": "tt-yin-470",
     "name": "Yinhe Moon Pro",
     "brand": "Yinhe",
-    "price": "₹1,746.00",
-    "numericPrice": 1746,
+    "price": "₹1,800.00",
+    "numericPrice": 1800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 34,
@@ -7523,14 +7523,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3299,
     "mrp": "₹3,299.00",
-    "discountPercent": 47
+    "discountPercent": 45
   },
   {
     "id": "tt-yin-471",
     "name": "Yinhe Apollo 5 H39",
     "brand": "Yinhe",
-    "price": "₹1,852.00",
-    "numericPrice": 1852,
+    "price": "₹2,200.00",
+    "numericPrice": 2200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -7541,14 +7541,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3499,
     "mrp": "₹3,499.00",
-    "discountPercent": 47
+    "discountPercent": 37
   },
   {
     "id": "tt-yin-472",
     "name": "Yinhe Pluto",
     "brand": "Yinhe",
-    "price": "₹952.00",
-    "numericPrice": 952,
+    "price": "₹900.00",
+    "numericPrice": 900,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 32,
@@ -7559,14 +7559,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1799,
     "mrp": "₹1,799.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-yin-473",
     "name": "Yinhe Uranus Poly",
     "brand": "Yinhe",
-    "price": "₹1,058.00",
-    "numericPrice": 1058,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -7577,14 +7577,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 47
+    "discountPercent": 40
   },
   {
     "id": "tt-yin-474",
     "name": "Yinhe Moxa 955",
     "brand": "Yinhe",
-    "price": "₹2,910.00",
-    "numericPrice": 2910,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 19,
@@ -7595,14 +7595,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 73
   },
   {
     "id": "tt-yin-475",
     "name": "Yinhe Qing 0.7mm",
     "brand": "Yinhe",
-    "price": "₹952.00",
-    "numericPrice": 952,
+    "price": "₹800.00",
+    "numericPrice": 800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 22,
@@ -7613,14 +7613,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1799,
     "mrp": "₹1,799.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-yin-476",
     "name": "Yinhe 9000 Training",
     "brand": "Yinhe",
-    "price": "₹793.00",
-    "numericPrice": 793,
+    "price": "₹600.00",
+    "numericPrice": 600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 39,
@@ -7631,7 +7631,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1499,
     "mrp": "₹1,499.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-yin-477",
@@ -7817,8 +7817,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-729-487",
     "name": "729 Cross",
     "brand": "729",
-    "price": "₹1,322.00",
-    "numericPrice": 1322,
+    "price": "₹900.00",
+    "numericPrice": 900,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -7829,14 +7829,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 47
+    "discountPercent": 64
   },
   {
     "id": "tt-729-488",
     "name": "729 Bloom Power",
     "brand": "729",
-    "price": "₹1,587.00",
-    "numericPrice": 1587,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 33,
@@ -7847,14 +7847,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-729-489",
     "name": "729 Bloom Spin",
     "brand": "729",
-    "price": "₹1,428.00",
-    "numericPrice": 1428,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -7865,14 +7865,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 47
+    "discountPercent": 44
   },
   {
     "id": "tt-pkd-490",
     "name": "Dawei Pips Kingdom C-1 OX",
     "brand": "Dawei",
-    "price": "₹1,428.00",
-    "numericPrice": 1428,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 19,
@@ -7883,14 +7883,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-pkd-491",
     "name": "Dawei Pips Kingdom B-1 OX",
     "brand": "Dawei",
-    "price": "₹1,428.00",
-    "numericPrice": 1428,
+    "price": "₹1,200.00",
+    "numericPrice": 1200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -7901,14 +7901,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-dhs-492",
     "name": "DHS Hurricane 2",
     "brand": "DHS",
-    "price": "₹1,958.00",
-    "numericPrice": 1958,
+    "price": "₹1,500.00",
+    "numericPrice": 1500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 57,
@@ -7919,14 +7919,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3699,
     "mrp": "₹3,699.00",
-    "discountPercent": 47
+    "discountPercent": 59
   },
   {
     "id": "tt-xio-493",
     "name": "XIOM Vega X2",
     "brand": "XIOM",
-    "price": "₹3,122.00",
-    "numericPrice": 3122,
+    "price": "₹2,600.00",
+    "numericPrice": 2600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 36,
@@ -7937,7 +7937,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 47
+    "discountPercent": 56
   },
   {
     "id": "tt-but-494",
@@ -7961,8 +7961,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-nit-495",
     "name": "Nittaku Renanos Hold",
     "brand": "Nittaku",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 24,
@@ -7973,14 +7973,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 60
   },
   {
     "id": "tt-dhs-496",
     "name": "DHS Hurricane 3 Provincial Orange Sponge",
     "brand": "DHS",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹3,500.00",
+    "numericPrice": 3500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 51,
@@ -7991,14 +7991,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-dhs-497",
     "name": "DHS Hurricane 3 Provincial",
     "brand": "DHS",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹3,500.00",
+    "numericPrice": 3500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 33,
@@ -8009,14 +8009,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 46
   },
   {
     "id": "tt-dhs-498",
     "name": "DHS Hurricane 3 National Blue Sponge",
     "brand": "DHS",
-    "price": "₹6,879.00",
-    "numericPrice": 6879,
+    "price": "₹5,500.00",
+    "numericPrice": 5500,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 66,
@@ -8027,14 +8027,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 12999,
     "mrp": "₹12,999.00",
-    "discountPercent": 47
+    "discountPercent": 58
   },
   {
     "id": "tt-sti-499",
     "name": "Stiga DNA Pro M",
     "brand": "Stiga",
-    "price": "₹3,863.00",
-    "numericPrice": 3863,
+    "price": "₹3,600.00",
+    "numericPrice": 3600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 42,
@@ -8045,14 +8045,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-sti-500",
     "name": "Stiga DNA Pro S",
     "brand": "Stiga",
-    "price": "₹3,863.00",
-    "numericPrice": 3863,
+    "price": "₹3,800.00",
+    "numericPrice": 3800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 35,
@@ -8063,14 +8063,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-sti-501",
     "name": "Stiga Mantra Pro",
     "brand": "Stiga",
-    "price": "₹3,968.00",
-    "numericPrice": 3968,
+    "price": "₹2,800.00",
+    "numericPrice": 2800,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 31,
@@ -8081,14 +8081,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 47
+    "discountPercent": 63
   },
   {
     "id": "tt-sti-502",
     "name": "Stiga Airoc Astro M",
     "brand": "Stiga",
-    "price": "₹3,704.00",
-    "numericPrice": 3704,
+    "price": "₹2,300.00",
+    "numericPrice": 2300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 28,
@@ -8099,14 +8099,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 67
   },
   {
     "id": "tt-sti-503",
     "name": "Stiga Genesis S",
     "brand": "Stiga",
-    "price": "₹3,439.00",
-    "numericPrice": 3439,
+    "price": "₹2,300.00",
+    "numericPrice": 2300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 29,
@@ -8117,7 +8117,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 65
   },
   {
     "id": "tt-sti-504",
@@ -8141,8 +8141,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-xio-505",
     "name": "XIOM Jekyll & Hyde C",
     "brand": "XIOM",
-    "price": "₹4,762.00",
-    "numericPrice": 4762,
+    "price": "₹3,200.00",
+    "numericPrice": 3200,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 34,
@@ -8153,14 +8153,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 47
+    "discountPercent": 64
   },
   {
     "id": "tt-xio-506",
     "name": "XIOM Vega Pro",
     "brand": "XIOM",
-    "price": "₹2,804.00",
-    "numericPrice": 2804,
+    "price": "₹2,600.00",
+    "numericPrice": 2600,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 74,
@@ -8171,7 +8171,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5299,
     "mrp": "₹5,299.00",
-    "discountPercent": 47
+    "discountPercent": 51
   },
   {
     "id": "tt-xio-507",
@@ -8195,8 +8195,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-daw-508",
     "name": "Dawei 388C-1 1.5mm",
     "brand": "Dawei",
-    "price": "₹1,322.00",
-    "numericPrice": 1322,
+    "price": "₹1,300.00",
+    "numericPrice": 1300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 23,
@@ -8207,14 +8207,14 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 47
+    "discountPercent": 48
   },
   {
     "id": "tt-daw-509",
     "name": "Dawei 388C-2",
     "brand": "Dawei",
-    "price": "₹1,375.00",
-    "numericPrice": 1375,
+    "price": "₹1,300.00",
+    "numericPrice": 1300,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 21,
@@ -8225,7 +8225,7 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2599,
     "mrp": "₹2,599.00",
-    "discountPercent": 47
+    "discountPercent": 50
   },
   {
     "id": "tt-yin-510",
@@ -8285,8 +8285,8 @@ export const ALL_PRODUCTS = [
     "id": "tt-dhs-513",
     "name": "DHS Hurricane 3 NEO National Blue Sponge",
     "brand": "DHS",
-    "price": "₹1,852.00",
-    "numericPrice": 1852,
+    "price": "₹6,000.00",
+    "numericPrice": 6000,
     "category": "Rubbers",
     "rating": 5,
     "reviews": 64,
@@ -8295,9 +8295,9 @@ export const ALL_PRODUCTS = [
     "desc": "DHS Hurricane 3 NEO National Blue Sponge table tennis rubber pairing a high-tack Chinese topsheet with factory-tuned NEO blue sponge for heavy opening loops, sharp serves, and controlled counter-drives.",
     "material": "Tacky Inverted Rubber with NEO Blue Sponge",
     "origin": "Made in China",
-    "mrpPrice": 3500,
-    "mrp": "₹3,500.00",
-    "discountPercent": 47
+    "mrpPrice": 7050,
+    "mrp": "₹7,050.00",
+    "discountPercent": 15
   },
   {
     "id": "tt-daw-514",
