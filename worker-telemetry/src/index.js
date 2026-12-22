@@ -1723,6 +1723,28 @@ export default {
         return await handleIndexPing(request, env);
       }
 
+      if (pathname === '/api/stock') {
+        if (method !== 'GET') {
+          return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, request, { Allow: 'GET, OPTIONS' });
+        }
+        const { results } = await env.DB.prepare(
+          `SELECT store_product_id, category, red, black, green, blue, violet, qty
+           FROM admin_inventory
+           WHERE archived = 0 AND store_product_id IS NOT NULL`
+        ).all();
+        const stock = {};
+        for (const r of results || []) {
+          const sid = r.store_product_id;
+          const total = r.category === 'Rubber'
+            ? (Number(r.red) || 0) + (Number(r.black) || 0) + (Number(r.green) || 0) + (Number(r.blue) || 0) + (Number(r.violet) || 0)
+            : (Number(r.qty) || 0);
+          stock[sid] = (stock[sid] || 0) + Math.max(0, total);
+        }
+        return jsonResponse({ ok: true, stock }, 200, request, {
+          'Cache-Control': 'public, max-age=60',
+        });
+      }
+
       if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) {
         return await handleAdminRoute(request, env, pathname, method);
       }

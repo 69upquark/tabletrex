@@ -163,6 +163,34 @@ export default function ProductDetailClient({ productId }) {
   const [addedNotice, setAddedNotice] = useState(false);
   const [bundleAddedNotice, setBundleAddedNotice] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
+  const [liveStock, setLiveStock] = useState(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || !product?.id) return undefined;
+    const apply = (map) => {
+      if (map && Object.prototype.hasOwnProperty.call(map, product.id)) {
+        setLiveStock(Number(map[product.id]) || 0);
+      }
+    };
+    if (window.__ttStockMap) {
+      apply(window.__ttStockMap);
+      return undefined;
+    }
+    let cancelled = false;
+    fetch('/api/stock')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.ok || !d?.stock) return;
+        window.__ttStockMap = d.stock;
+        apply(d.stock);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [product?.id]);
+
+  const isOutOfStock = liveStock === 0;
 
   // Listen to global drawer open events
   useEffect(() => {
@@ -511,9 +539,25 @@ export default function ProductDetailClient({ productId }) {
                 Inclusive of GST
               </span>
 
-              <div className="pd-stock-status">
-                <span className="pd-pulse-dot" />
-                <span>In Stock · Ships Today</span>
+              <div
+                className="pd-stock-status"
+                style={
+                  isOutOfStock
+                    ? { background: 'rgba(180, 83, 9, 0.1)', color: '#92400e', borderColor: 'rgba(180, 83, 9, 0.28)' }
+                    : undefined
+                }
+              >
+                <span
+                  className="pd-pulse-dot"
+                  style={isOutOfStock ? { background: '#d97706', animation: 'none' } : undefined}
+                />
+                <span>
+                  {isOutOfStock
+                    ? 'Out of Stock · Reserve for Later'
+                    : liveStock !== null && liveStock <= 5
+                      ? `Only ${liveStock} left · Ships Today`
+                      : 'In Stock · Ships Today'}
+                </span>
               </div>
             </div>
 
@@ -603,8 +647,12 @@ export default function ProductDetailClient({ productId }) {
                     <path d="M16 10a4 4 0 0 1-8 0" />
                   </svg>
                   {addedNotice
-                    ? '✓ ADDED TO BAG'
-                    : `ADD TO BAG — ₹${liveLineTotal.toLocaleString('en-IN')}`}
+                    ? isOutOfStock
+                      ? '✓ RESERVED IN BAG'
+                      : '✓ ADDED TO BAG'
+                    : isOutOfStock
+                      ? `RESERVE FOR LATER — ₹${liveLineTotal.toLocaleString('en-IN')}`
+                      : `ADD TO BAG — ₹${liveLineTotal.toLocaleString('en-IN')}`}
                 </button>
               </div>
 
@@ -614,7 +662,7 @@ export default function ProductDetailClient({ productId }) {
                 className="pd-buy-now-btn"
                 onClick={handleBuyNow}
               >
-                <span>Buy Now</span>
+                <span>{isOutOfStock ? 'Reserve Now' : 'Buy Now'}</span>
                 <span aria-hidden="true">→</span>
               </button>
 
@@ -629,7 +677,7 @@ export default function ProductDetailClient({ productId }) {
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm5.78 14.12c-.24.68-1.39 1.31-1.92 1.39-.5.08-1.14.12-3.69-.93-3.26-1.35-5.36-4.66-5.52-4.88-.16-.22-1.32-1.76-1.32-3.36s.84-2.39 1.14-2.72c.3-.33.66-.41.88-.41.22 0 .44 0 .63.01.2.01.47-.08.74.56.27.66.93 2.27 1.01 2.44.08.16.14.36.03.58-.11.22-.16.36-.33.56-.16.2-.35.45-.5.6-.16.16-.33.34-.14.67.19.33.84 1.39 1.8 2.25 1.24 1.1 2.28 1.44 2.61 1.6.33.16.52.14.71-.08.19-.22.82-.96 1.04-1.29.22-.33.44-.27.74-.16.3.11 1.92.9 2.25 1.06.33.16.55.25.63.39.08.14.08.82-.16 1.5z" />
                 </svg>
-                <span>Order on WhatsApp</span>
+                <span>{isOutOfStock ? 'Reserve on WhatsApp' : 'Order on WhatsApp'}</span>
               </a>
             </div>
 

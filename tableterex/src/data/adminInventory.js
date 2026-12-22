@@ -157,15 +157,15 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p4-nittaku-pro-3-turbo', 'Nittaku', 'Nittaku Hurricane Pro III Turbo', 'Nittaku Pro ||| Turbo', 4, { red: 1 }),
   rubber('rub-p4-nittaku-renanos-22', 'Nittaku', 'Nittaku Renanos 2.2', 'Nittaku Renanos 2.2', 4, { black: 2 }, 'Red: -'),
   rubber('rub-p4-stiga-calibra-lt', 'Stiga', 'Stiga Calibra LT (Sheet 4)', 'Stiga calibra LT', 4, {}, '', 'Blank row on p4; stock listed on p6'),
-  rubber('rub-p4-dr-neubauer-viper-soft-ox', 'Dr Neubauer', 'Dr Neubauer Viper Soft OX', 'Dr Neubauer viper soft OX', 4, { red: 3, black: 3 }),
-  rubber('rub-p4-dr-neubauer-desperado-ox', 'Dr Neubauer', 'Dr Neubauer Desperado OX', 'Dr Neubauer Desperado ox', 4, { black: 1 }),
-  rubber('rub-p4-dr-neubauer-desperado-05', 'Dr Neubauer', 'Dr Neubauer Desperado 0.5mm', 'Dr Neubauer Desperado 0.5mm', 4, { black: 1 }, 'Red: -'),
-  rubber('rub-p4-dr-neubauer-gorilla-13', 'Dr Neubauer', 'Dr Neubauer Gorilla 1.3', 'Dr Neubauer Gorilla 1.3', 4, { black: 2 }, 'Red: -'),
-  rubber('rub-p4-dr-neubauer-killer-15', 'Dr Neubauer', 'Dr Neubauer Killer 1.5', 'Dr Neubauer killer 1.5', 4, { red: 1, black: 1 }),
-  rubber('rub-p4-dr-neubauer-killer-18', 'Dr Neubauer', 'Dr Neubauer Killer 1.8', 'Dr Neubauer killer 1.8', 4, { red: 2, black: 2 }),
-  rubber('rub-p4-dr-neubauer-killer-20', 'Dr Neubauer', 'Dr Neubauer Killer 2.0', 'Dr Neubauer killer 2.0', 4, { red: 7, black: 6 }),
-  rubber('rub-p4-dr-neubauer-killer-pro-20', 'Dr Neubauer', 'Dr Neubauer Killer Pro 2.0', 'Dr Neubauer killer PRO 2.0', 4, { red: 2, black: 2 }),
-  rubber('rub-p4-dr-neubauer-killer-extreme-20', 'Dr Neubauer', 'Dr Neubauer Killer Extreme 2.0', 'Dr Neubauer killer Extreme 2.0', 4, { red: 1, black: 1 }),
+  rubber('rub-p4-dr-neubauer-viper-soft-ox', 'Dr. Neubauer', 'Dr Neubauer Viper Soft OX', 'Dr Neubauer viper soft OX', 4, { red: 3, black: 3 }),
+  rubber('rub-p4-dr-neubauer-desperado-ox', 'Dr. Neubauer', 'Dr Neubauer Desperado OX', 'Dr Neubauer Desperado ox', 4, { black: 1 }),
+  rubber('rub-p4-dr-neubauer-desperado-05', 'Dr. Neubauer', 'Dr Neubauer Desperado 0.5mm', 'Dr Neubauer Desperado 0.5mm', 4, { black: 1 }, 'Red: -'),
+  rubber('rub-p4-dr-neubauer-gorilla-13', 'Dr. Neubauer', 'Dr Neubauer Gorilla 1.3', 'Dr Neubauer Gorilla 1.3', 4, { black: 2 }, 'Red: -'),
+  rubber('rub-p4-dr-neubauer-killer-15', 'Dr. Neubauer', 'Dr Neubauer Killer 1.5', 'Dr Neubauer killer 1.5', 4, { red: 1, black: 1 }),
+  rubber('rub-p4-dr-neubauer-killer-18', 'Dr. Neubauer', 'Dr Neubauer Killer 1.8', 'Dr Neubauer killer 1.8', 4, { red: 2, black: 2 }),
+  rubber('rub-p4-dr-neubauer-killer-20', 'Dr. Neubauer', 'Dr Neubauer Killer 2.0', 'Dr Neubauer killer 2.0', 4, { red: 7, black: 6 }),
+  rubber('rub-p4-dr-neubauer-killer-pro-20', 'Dr. Neubauer', 'Dr Neubauer Killer Pro 2.0', 'Dr Neubauer killer PRO 2.0', 4, { red: 2, black: 2 }),
+  rubber('rub-p4-dr-neubauer-killer-extreme-20', 'Dr. Neubauer', 'Dr Neubauer Killer Extreme 2.0', 'Dr Neubauer killer Extreme 2.0', 4, { red: 1, black: 1 }),
   rubber('rub-p4-andro-nuzn-50', 'Andro', 'Andro Nuzn 50', 'Andro Nuzn 50', 4, {}, '', 'Empty in sheet'),
   rubber('rub-p4-andro-nuzn-55', 'Andro', 'Andro Nuzn 55', 'Andro Nuzn 55', 4, { red: 2, black: 2 }),
   rubber('rub-p4-andro-hexer-grip-21', 'Andro', 'Andro Hexer Grip 2.1', 'Andro Hexer grip 2.1', 4, { red: 5, black: 4, green: 1 }),
@@ -340,8 +340,8 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p10-yin-07-mex01', 'Yinhe', 'Yinhe MAX-01', 'Mex- 01', 10, 1),
   blade('bld-p10-yin-08-excellent-volcaic-5', 'Yinhe', 'Yinhe Excellent Volcanic 5', 'Excellent volcaic 5', 10, 1),
 
-  blade('bld-p10-drn-01-matador-texa-carbon', 'Dr Neubauer', 'Dr Neubauer Matador Texa Carbon', 'Matador texa carbon', 10, 1),
-  blade('bld-p10-drn-02-world-champion-carbon', 'Dr Neubauer', 'Dr Neubauer World Champion Carbon', 'Word champion carbon', 10, 1),
+  blade('bld-p10-drn-01-matador-texa-carbon', 'Dr. Neubauer', 'Dr Neubauer Matador Texa Carbon', 'Matador texa carbon', 10, 1),
+  blade('bld-p10-drn-02-world-champion-carbon', 'Dr. Neubauer', 'Dr Neubauer World Champion Carbon', 'Word champion carbon', 10, 1),
 
   blade('bld-p10-tib-01-carbon-shot', 'Tibhar', 'Tibhar Carbon Shot', 'Carbon shot', 10, 20),
   blade('bld-p10-tib-02-stratus-power-wood', 'Tibhar', 'Tibhar Stratus Power Wood', 'Stratus Power wood', 10, 17),
@@ -681,6 +681,7 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p6-stiga-professional-21': 'tt-sti-500',
   'rub-p5-dhs-hurricane-l-4-side-no-cat': 'tt-dhs-513',
   'rub-p7-dawei-388d2': 'tt-daw-514',
+  'rub-p7-inn-ox': 'tt-yin-515',
 };
 
 const STORE_PRODUCT_BY_ID = new Map(ALL_PRODUCTS.map((p) => [p.id, p]));

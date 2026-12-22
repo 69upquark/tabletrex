@@ -8316,5 +8316,23 @@ export const ALL_PRODUCTS = [
     "mrpPrice": 2268,
     "mrp": "₹2,268.00",
     "discountPercent": 47
+  },
+  {
+    "id": "tt-yin-515",
+    "name": "Yinhe Qing OX",
+    "brand": "Yinhe",
+    "price": "₹900.00",
+    "numericPrice": 900,
+    "category": "Rubbers",
+    "rating": 5,
+    "reviews": 0,
+    "specs": "Long Pips OX (No Sponge) · Chen Qing Signature",
+    "image": "/images/products/yinhe-qing-ox.webp",
+    "desc": "Yinhe Qing OX no-sponge long pips table tennis rubber co-developed with Chen Qing for predictable defensive control, low close-table blocks, and deceptive knuckle returns.",
+    "material": "No-Sponge (OX) Long-Pips Rubber Sheet",
+    "origin": "Made in China",
+    "mrpPrice": 1799,
+    "mrp": "₹1,799.00",
+    "discountPercent": 50
   }
 ];
