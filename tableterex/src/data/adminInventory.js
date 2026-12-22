@@ -234,7 +234,7 @@ export const INITIAL_PDF_INVENTORY = [
 
   // ================= PAGE 7 — RUBBERS (Yinhe, Materialspezialist, Double Fish, Dawei, XIOM, TSP, Inn) =================
   rubber('rub-p7-yinhe-apollo-5-h39', 'Yinhe', 'Yinhe Apollo 5 H39', 'Yinhe Apollo 5 H39', 7, { red: 2, black: 2 }),
-  rubber('rub-p7-yinhe-pluto-out', 'Yinhe', 'Yinhe Pluto Out', 'Yinhe Pluto out', 7, { red: 1, black: 1 }),
+  rubber('rub-p7-yinhe-pluto-out', 'Yinhe', 'Yinhe Pluto', 'Yinhe Pluto out', 7, { red: 1, black: 1 }),
   rubber('rub-p7-yinhe-uranus', 'Yinhe', 'Yinhe Uranus', 'Yinhe Uranus', 7, { red: 1, black: 1 }),
   rubber('rub-p7-yinhe-moxa-955', 'Yinhe', 'Yinhe Moxa 955', 'Yinhe Moxa 955', 7, { green: 1 }),
   rubber('rub-p7-yinhe-9000-training', 'Yinhe', 'Yinhe 9000 Training', 'Yinhe 9000 Training', 7, { red: 1 }, 'Red: 1 per'),
