@@ -1280,9 +1280,20 @@ export default function ProductsPage() {
 
                     <div className="nl-product-card-overlay" />
 
-                    {/* Top-Left Fulfillment / Bestseller Badge */}
-                    <span className={`nl-card-top-badge ${isBestseller ? 'is-bestseller' : ''}`}>
-                      {isBestseller ? 'Bestseller' : 'Ships 24h'}
+                    {/* Top-Left Fulfillment / Stock Badge */}
+                    <span
+                      className={`nl-card-top-badge ${prod.inStock === false ? 'is-oos' : isBestseller ? 'is-bestseller' : ''}`}
+                      style={
+                        prod.inStock === false
+                          ? { background: '#92400e', color: '#fef3c7', border: '1px solid rgba(251, 191, 36, 0.45)' }
+                          : undefined
+                      }
+                    >
+                      {prod.inStock === false
+                        ? 'Out of Stock'
+                        : isBestseller
+                          ? 'Bestseller'
+                          : 'Ships 24h'}
                     </span>
 
                     {/* Top-Right Quick View + Wishlist */}
@@ -1576,7 +1587,9 @@ export default function ProductsPage() {
                     setSelectedProduct(null);
                   }}
                 >
-                  ADD TO BAG ({selectedProduct.price})
+                  {selectedProduct.inStock === false
+                    ? `RESERVE FOR LATER (${selectedProduct.price})`
+                    : `ADD TO BAG (${selectedProduct.price})`}
                 </button>
                 <Link
                   href={`/products/${selectedProduct.id}`}

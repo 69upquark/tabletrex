@@ -163,7 +163,9 @@ export default function ProductDetailClient({ productId }) {
   const [addedNotice, setAddedNotice] = useState(false);
   const [bundleAddedNotice, setBundleAddedNotice] = useState(false);
   const [activeTab, setActiveTab] = useState('overview');
-  const [liveStock, setLiveStock] = useState(null);
+  const [liveStock, setLiveStock] = useState(
+    product?.inStock === false ? 0 : typeof product?.stockQty === 'number' ? product.stockQty : null
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined' || !product?.id) return undefined;

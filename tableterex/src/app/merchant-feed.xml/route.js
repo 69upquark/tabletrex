@@ -117,7 +117,7 @@ export async function GET() {
       <g:link>${link}</g:link>
       <g:image_link>${imageLink}</g:image_link>
       <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
+      <g:availability>${p.inStock === false ? 'out_of_stock' : 'in_stock'}</g:availability>
       <g:price>${basePrice}</g:price>${salePriceTag}
       <g:brand>${brand}</g:brand>
       <g:identifier_exists>no</g:identifier_exists>

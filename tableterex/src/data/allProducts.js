@@ -17,7 +17,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1530,
     "mrp": "₹1,530.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-002",
@@ -35,7 +37,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1650,
     "mrp": "₹1,650.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-003",
@@ -53,7 +57,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1740,
     "mrp": "₹1,740.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-004",
@@ -71,7 +77,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1940,
     "mrp": "₹1,940.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-005",
@@ -89,7 +97,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1940,
     "mrp": "₹1,940.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-006",
@@ -107,7 +117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1940,
     "mrp": "₹1,940.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-007",
@@ -125,7 +137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3720,
     "mrp": "₹3,720.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-008",
@@ -143,7 +157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3720,
     "mrp": "₹3,720.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-009",
@@ -161,7 +177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2310,
     "mrp": "₹2,310.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-010",
@@ -179,7 +197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2310,
     "mrp": "₹2,310.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-011",
@@ -197,7 +217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2520,
     "mrp": "₹2,520.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-012",
@@ -215,7 +237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3270,
     "mrp": "₹3,270.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-013",
@@ -233,7 +257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3270,
     "mrp": "₹3,270.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-014",
@@ -251,7 +277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3400,
     "mrp": "₹3,400.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-015",
@@ -269,7 +297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3450,
     "mrp": "₹3,450.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-016",
@@ -287,7 +317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3510,
     "mrp": "₹3,510.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-017",
@@ -305,7 +337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3510,
     "mrp": "₹3,510.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-018",
@@ -323,7 +357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3630,
     "mrp": "₹3,630.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-019",
@@ -341,7 +377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3820,
     "mrp": "₹3,820.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-020",
@@ -359,7 +397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4940,
     "mrp": "₹4,940.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-021",
@@ -377,7 +417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4940,
     "mrp": "₹4,940.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-022",
@@ -395,7 +437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2330,
     "mrp": "₹2,330.00",
-    "discountPercent": 40
+    "discountPercent": 40,
+    "inStock": true,
+    "stockQty": 38
   },
   {
     "id": "tt-but-023",
@@ -413,7 +457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3760,
     "mrp": "₹3,760.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-024",
@@ -431,7 +477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3760,
     "mrp": "₹3,760.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-but-025",
@@ -449,7 +497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4060,
     "mrp": "₹4,060.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-but-026",
@@ -467,7 +517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4060,
     "mrp": "₹4,060.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-but-027",
@@ -485,7 +537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4090,
     "mrp": "₹4,090.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 11
   },
   {
     "id": "tt-but-028",
@@ -503,7 +557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4250,
     "mrp": "₹4,250.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-029",
@@ -521,7 +577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4250,
     "mrp": "₹4,250.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-030",
@@ -539,7 +597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4250,
     "mrp": "₹4,250.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-but-031",
@@ -557,7 +617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5130,
     "mrp": "₹5,130.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-but-032",
@@ -575,7 +637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6995,
     "mrp": "₹6,995.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 52
   },
   {
     "id": "tt-but-033",
@@ -593,7 +657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7290,
     "mrp": "₹7,290.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 32
   },
   {
     "id": "tt-but-034",
@@ -611,7 +677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7290,
     "mrp": "₹7,290.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 38
   },
   {
     "id": "tt-but-035",
@@ -629,7 +697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7290,
     "mrp": "₹7,290.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-but-036",
@@ -647,7 +717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7180,
     "mrp": "₹7,180.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-but-037",
@@ -665,7 +737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7770,
     "mrp": "₹7,770.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-but-038",
@@ -683,7 +757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 8274,
     "mrp": "₹8,274.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-039",
@@ -701,7 +777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 103
   },
   {
     "id": "tt-but-119",
@@ -719,7 +797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 19
   },
   {
     "id": "tt-but-040",
@@ -737,7 +817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 18
   },
   {
     "id": "tt-but-120",
@@ -755,7 +837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-041",
@@ -773,7 +857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-but-121",
@@ -791,7 +877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-042",
@@ -809,7 +897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-but-043",
@@ -827,7 +917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 15
   },
   {
     "id": "tt-but-044",
@@ -845,7 +937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-but-045",
@@ -863,7 +957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-but-046",
@@ -881,7 +977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 19450,
     "mrp": "₹19,450.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 14
   },
   {
     "id": "tt-but-047",
@@ -899,7 +997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6195,
     "mrp": "₹6,195.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 16
   },
   {
     "id": "tt-but-048",
@@ -917,7 +1017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6830,
     "mrp": "₹6,830.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-but-049",
@@ -935,7 +1037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7330,
     "mrp": "₹7,330.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 17
   },
   {
     "id": "tt-but-050",
@@ -953,7 +1057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 9135,
     "mrp": "₹9,135.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-but-051",
@@ -971,7 +1077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 9607,
     "mrp": "₹9,607.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-but-052",
@@ -989,7 +1097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 9630,
     "mrp": "₹9,630.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-053",
@@ -1007,7 +1117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11030,
     "mrp": "₹11,030.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-but-054",
@@ -1025,7 +1137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11340,
     "mrp": "₹11,340.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-but-055",
@@ -1043,7 +1157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11760,
     "mrp": "₹11,760.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-056",
@@ -1061,7 +1177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 12075,
     "mrp": "₹12,075.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-057",
@@ -1079,7 +1197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16000,
     "mrp": "₹16,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 10
   },
   {
     "id": "tt-but-058",
@@ -1097,7 +1217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16170,
     "mrp": "₹16,170.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-059",
@@ -1115,7 +1237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16695,
     "mrp": "₹16,695.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-060",
@@ -1133,7 +1257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 17750,
     "mrp": "₹17,750.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-but-061",
@@ -1151,7 +1277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 18750,
     "mrp": "₹18,750.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-but-062",
@@ -1169,7 +1297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 21525,
     "mrp": "₹21,525.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-063",
@@ -1187,7 +1317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 23600,
     "mrp": "₹23,600.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 17
   },
   {
     "id": "tt-but-064",
@@ -1205,7 +1337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 23572,
     "mrp": "₹23,572.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-but-065",
@@ -1223,7 +1357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 24200,
     "mrp": "₹24,200.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 13
   },
   {
     "id": "tt-but-066",
@@ -1241,7 +1377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 24990,
     "mrp": "₹24,990.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-067",
@@ -1259,7 +1397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 26040,
     "mrp": "₹26,040.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-068",
@@ -1277,7 +1417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 28500,
     "mrp": "₹28,500.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-069",
@@ -1295,7 +1437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 29600,
     "mrp": "₹29,600.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-070",
@@ -1313,7 +1457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 30100,
     "mrp": "₹30,100.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-but-071",
@@ -1331,7 +1477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 30345,
     "mrp": "₹30,345.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-072",
@@ -1349,7 +1497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 31400,
     "mrp": "₹31,400.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 12
   },
   {
     "id": "tt-but-073",
@@ -1367,7 +1517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32000,
     "mrp": "₹32,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-074",
@@ -1385,7 +1537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32025,
     "mrp": "₹32,025.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-075",
@@ -1403,7 +1557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32340,
     "mrp": "₹32,340.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-076",
@@ -1421,7 +1577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 32760,
     "mrp": "₹32,760.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-077",
@@ -1439,7 +1597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 33495,
     "mrp": "₹33,495.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-078",
@@ -1457,7 +1617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 34490,
     "mrp": "₹34,490.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-but-079",
@@ -1475,7 +1637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 35500,
     "mrp": "₹35,500.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-080",
@@ -1493,7 +1657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 36000,
     "mrp": "₹36,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-081",
@@ -1511,7 +1677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 36750,
     "mrp": "₹36,750.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-but-082",
@@ -1529,7 +1697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 37100,
     "mrp": "₹37,100.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-but-083",
@@ -1547,7 +1717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 42840,
     "mrp": "₹42,840.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-084",
@@ -1565,7 +1737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 49875,
     "mrp": "₹49,875.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-085",
@@ -1583,7 +1757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 51000,
     "mrp": "₹51,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-086",
@@ -1601,7 +1777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 52290,
     "mrp": "₹52,290.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-087",
@@ -1619,7 +1797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 53025,
     "mrp": "₹53,025.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-088",
@@ -1637,7 +1817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 54860,
     "mrp": "₹54,860.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-089",
@@ -1655,7 +1837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 480,
     "mrp": "₹480.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-090",
@@ -1673,7 +1857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 495,
     "mrp": "₹495.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-091",
@@ -1691,7 +1877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 530,
     "mrp": "₹530.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-092",
@@ -1709,7 +1897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 530,
     "mrp": "₹530.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-093",
@@ -1727,7 +1917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 550,
     "mrp": "₹550.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-094",
@@ -1745,7 +1937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 570,
     "mrp": "₹570.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-095",
@@ -1763,7 +1957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 580,
     "mrp": "₹580.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-096",
@@ -1781,7 +1977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 800,
     "mrp": "₹800.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-097",
@@ -1799,7 +1997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1050,
     "mrp": "₹1,050.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-098",
@@ -1817,7 +2017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1320,
     "mrp": "₹1,320.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-099",
@@ -1835,7 +2037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1950,
     "mrp": "₹1,950.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-102",
@@ -1853,7 +2057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5200,
     "mrp": "₹5,200.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-103",
@@ -1871,7 +2077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7560,
     "mrp": "₹7,560.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-119",
@@ -1889,7 +2097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7549,
     "mrp": "₹7,549.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-120",
@@ -1907,7 +2117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6129,
     "mrp": "₹6,129.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-121",
@@ -1925,7 +2137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6129,
     "mrp": "₹6,129.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-nit-122",
@@ -1943,7 +2157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6129,
     "mrp": "₹6,129.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-nit-123",
@@ -1961,7 +2177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5849,
     "mrp": "₹5,849.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 16
   },
   {
     "id": "tt-nit-124",
@@ -1979,7 +2197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5659,
     "mrp": "₹5,659.00",
-    "discountPercent": 38
+    "discountPercent": 38,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-nit-125",
@@ -1997,7 +2217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4669,
     "mrp": "₹4,669.00",
-    "discountPercent": 36
+    "discountPercent": 36,
+    "inStock": true,
+    "stockQty": 12
   },
   {
     "id": "tt-nit-126",
@@ -2015,7 +2237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4629,
     "mrp": "₹4,629.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-127",
@@ -2033,7 +2257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4249,
     "mrp": "₹4,249.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-128",
@@ -2051,7 +2277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3399,
     "mrp": "₹3,399.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-129",
@@ -2069,7 +2297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2639,
     "mrp": "₹2,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-130",
@@ -2087,7 +2317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 17929,
     "mrp": "₹17,929.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-nit-131",
@@ -2105,7 +2337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16979,
     "mrp": "₹16,979.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-132",
@@ -2123,7 +2357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16979,
     "mrp": "₹16,979.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-nit-133",
@@ -2141,7 +2377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 16979,
     "mrp": "₹16,979.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-134",
@@ -2159,7 +2397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 15099,
     "mrp": "₹15,099.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-135",
@@ -2177,7 +2417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 14149,
     "mrp": "₹14,149.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-136",
@@ -2195,7 +2437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10379,
     "mrp": "₹10,379.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-nit-137",
@@ -2213,7 +2457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6599,
     "mrp": "₹6,599.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-138",
@@ -2231,7 +2477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3019,
     "mrp": "₹3,019.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-139",
@@ -2249,7 +2497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 1369,
     "mrp": "₹1,369.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-140",
@@ -2267,7 +2517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 249,
     "mrp": "₹249.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-nit-141",
@@ -2285,7 +2537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 285,
     "mrp": "₹285.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-148",
@@ -2303,7 +2557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7639,
     "mrp": "₹7,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-149",
@@ -2321,7 +2577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7639,
     "mrp": "₹7,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-150",
@@ -2339,7 +2597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6169,
     "mrp": "₹6,169.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-151",
@@ -2357,7 +2617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6169,
     "mrp": "₹6,169.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-don-152",
@@ -2375,7 +2637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6169,
     "mrp": "₹6,169.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-don-153",
@@ -2393,7 +2657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6169,
     "mrp": "₹6,169.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-154",
@@ -2411,7 +2677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7909,
     "mrp": "₹7,909.00",
-    "discountPercent": 43
+    "discountPercent": 43,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-don-155",
@@ -2429,7 +2697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7909,
     "mrp": "₹7,909.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-156",
@@ -2447,7 +2717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6275,
     "mrp": "₹6,275.00",
-    "discountPercent": 43
+    "discountPercent": 43,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-don-157",
@@ -2465,7 +2737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-158",
@@ -2483,7 +2757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6529,
     "mrp": "₹6,529.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-don-159",
@@ -2501,7 +2777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6529,
     "mrp": "₹6,529.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-don-160",
@@ -2519,7 +2797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6639,
     "mrp": "₹6,639.00",
-    "discountPercent": 43
+    "discountPercent": 43,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-don-161",
@@ -2537,7 +2817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6275,
     "mrp": "₹6,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-162",
@@ -2555,7 +2837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-don-163",
@@ -2573,7 +2857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-don-164",
@@ -2591,7 +2877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-165",
@@ -2609,7 +2897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-166",
@@ -2627,7 +2917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5819,
     "mrp": "₹5,819.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-167",
@@ -2645,7 +2937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5679,
     "mrp": "₹5,679.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-168",
@@ -2663,7 +2957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5679,
     "mrp": "₹5,679.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-169",
@@ -2681,7 +2977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5679,
     "mrp": "₹5,679.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-170",
@@ -2699,7 +2997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5679,
     "mrp": "₹5,679.00",
-    "discountPercent": 40
+    "discountPercent": 40,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-don-171",
@@ -2717,7 +3017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5729,
     "mrp": "₹5,729.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-172",
@@ -2735,7 +3037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6275,
     "mrp": "₹6,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-173",
@@ -2753,7 +3057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6275,
     "mrp": "₹6,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-174",
@@ -2771,7 +3077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6275,
     "mrp": "₹6,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-175",
@@ -2789,7 +3097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5409,
     "mrp": "₹5,409.00",
-    "discountPercent": 41
+    "discountPercent": 41,
+    "inStock": true,
+    "stockQty": 40
   },
   {
     "id": "tt-don-176",
@@ -2807,7 +3117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5549,
     "mrp": "₹5,549.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-177",
@@ -2825,7 +3137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3639,
     "mrp": "₹3,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-178",
@@ -2843,7 +3157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3639,
     "mrp": "₹3,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-179",
@@ -2861,7 +3177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5639,
     "mrp": "₹5,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-180",
@@ -2879,7 +3197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5409,
     "mrp": "₹5,409.00",
-    "discountPercent": 41
+    "discountPercent": 41,
+    "inStock": true,
+    "stockQty": 12
   },
   {
     "id": "tt-don-181",
@@ -2897,7 +3217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4909,
     "mrp": "₹4,909.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-182",
@@ -2915,7 +3237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4349,
     "mrp": "₹4,349.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-183",
@@ -2933,7 +3257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2275,
     "mrp": "₹2,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-184",
@@ -2951,7 +3277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2239,
     "mrp": "₹2,239.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-185",
@@ -2969,7 +3297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 16275,
     "mrp": "₹16,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-186",
@@ -2987,7 +3317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 15639,
     "mrp": "₹15,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-187",
@@ -3005,7 +3337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 14909,
     "mrp": "₹14,909.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-188",
@@ -3023,7 +3357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8639,
     "mrp": "₹8,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-don-189",
@@ -3041,7 +3377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 15459,
     "mrp": "₹15,459.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-190",
@@ -3059,7 +3397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7275,
     "mrp": "₹7,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-191",
@@ -3077,7 +3417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3179,
     "mrp": "₹3,179.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-192",
@@ -3095,7 +3437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 14549,
     "mrp": "₹14,549.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-193",
@@ -3113,7 +3457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 10639,
     "mrp": "₹10,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-194",
@@ -3131,7 +3477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 10275,
     "mrp": "₹10,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-195",
@@ -3149,7 +3497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8089,
     "mrp": "₹8,089.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-196",
@@ -3167,7 +3517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6819,
     "mrp": "₹6,819.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-197",
@@ -3185,7 +3537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5089,
     "mrp": "₹5,089.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-198",
@@ -3203,7 +3557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3179,
     "mrp": "₹3,179.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-199",
@@ -3221,7 +3577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9999,
     "mrp": "₹9,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-200",
@@ -3239,7 +3597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9549,
     "mrp": "₹9,549.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-201",
@@ -3257,7 +3617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3999,
     "mrp": "₹3,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-202",
@@ -3275,7 +3637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2729,
     "mrp": "₹2,729.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-203",
@@ -3293,7 +3657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9819,
     "mrp": "₹9,819.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-204",
@@ -3311,7 +3677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8179,
     "mrp": "₹8,179.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-205",
@@ -3329,7 +3697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8179,
     "mrp": "₹8,179.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-206",
@@ -3347,7 +3717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8179,
     "mrp": "₹8,179.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-207",
@@ -3365,7 +3737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3179,
     "mrp": "₹3,179.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-208",
@@ -3383,7 +3757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6990,
     "mrp": "₹6,990.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-209",
@@ -3401,7 +3777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6299,
     "mrp": "₹6,299.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-210",
@@ -3419,7 +3797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4890,
     "mrp": "₹4,890.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-211",
@@ -3437,7 +3817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4899,
     "mrp": "₹4,899.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-212",
@@ -3455,7 +3837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4599,
     "mrp": "₹4,599.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-213",
@@ -3473,7 +3857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3099,
     "mrp": "₹3,099.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-214",
@@ -3491,7 +3877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-215",
@@ -3509,7 +3897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5399,
     "mrp": "₹5,399.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-216",
@@ -3527,7 +3917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3899,
     "mrp": "₹3,899.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-217",
@@ -3545,7 +3937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3499,
     "mrp": "₹3,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-218",
@@ -3563,7 +3957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-219",
@@ -3581,7 +3977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-220",
@@ -3599,7 +3997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1449,
     "mrp": "₹1,449.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-221",
@@ -3617,7 +4017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 999,
     "mrp": "₹999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-222",
@@ -3635,7 +4037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 799,
     "mrp": "₹799.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-223",
@@ -3653,7 +4057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 699,
     "mrp": "₹699.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-224",
@@ -3671,7 +4077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1449,
     "mrp": "₹1,449.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-225",
@@ -3689,7 +4097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1149,
     "mrp": "₹1,149.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-226",
@@ -3707,7 +4117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 999,
     "mrp": "₹999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-227",
@@ -3725,7 +4137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1199,
     "mrp": "₹1,199.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-228",
@@ -3743,7 +4157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 990,
     "mrp": "₹990.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-229",
@@ -3761,7 +4177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1619,
     "mrp": "₹1,619.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-230",
@@ -3779,7 +4197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1579,
     "mrp": "₹1,579.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-231",
@@ -3797,7 +4217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 829,
     "mrp": "₹829.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-232",
@@ -3815,7 +4237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1419,
     "mrp": "₹1,419.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-233",
@@ -3833,7 +4257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 959,
     "mrp": "₹959.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-234",
@@ -3851,7 +4277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 769,
     "mrp": "₹769.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-235",
@@ -3869,7 +4297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 489,
     "mrp": "₹489.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-236",
@@ -3887,7 +4317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 569,
     "mrp": "₹569.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-237",
@@ -3905,7 +4337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 439,
     "mrp": "₹439.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-238",
@@ -3923,7 +4357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6729,
     "mrp": "₹6,729.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-239",
@@ -3941,7 +4377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1499,
     "mrp": "₹1,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-240",
@@ -3959,7 +4397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 999,
     "mrp": "₹999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-241",
@@ -3977,7 +4417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 899,
     "mrp": "₹899.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-242",
@@ -3995,7 +4437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 889,
     "mrp": "₹889.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-don-243",
@@ -4013,7 +4457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3639,
     "mrp": "₹3,639.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-245",
@@ -4031,7 +4477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8750,
     "mrp": "₹8,750.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 22
   },
   {
     "id": "tt-tib-246",
@@ -4049,7 +4497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8750,
     "mrp": "₹8,750.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-247",
@@ -4067,7 +4517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8750,
     "mrp": "₹8,750.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-248",
@@ -4085,7 +4537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8750,
     "mrp": "₹8,750.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-249",
@@ -4103,7 +4557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7800,
     "mrp": "₹7,800.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 13
   },
   {
     "id": "tt-tib-250",
@@ -4121,7 +4577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7800,
     "mrp": "₹7,800.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-251",
@@ -4139,7 +4597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7215,
     "mrp": "₹7,215.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 45
   },
   {
     "id": "tt-tib-252",
@@ -4157,7 +4617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7215,
     "mrp": "₹7,215.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-tib-253",
@@ -4175,7 +4637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6850,
     "mrp": "₹6,850.00",
-    "discountPercent": 43
+    "discountPercent": 43,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tib-254",
@@ -4193,7 +4657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6200,
     "mrp": "₹6,200.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-tib-255",
@@ -4211,7 +4677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5670,
     "mrp": "₹5,670.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 20
   },
   {
     "id": "tt-tib-256",
@@ -4229,7 +4697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6870,
     "mrp": "₹6,870.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-257",
@@ -4247,7 +4717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6590,
     "mrp": "₹6,590.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 70
   },
   {
     "id": "tt-tib-258",
@@ -4265,7 +4737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6700,
     "mrp": "₹6,700.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-259",
@@ -4283,7 +4757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2985,
     "mrp": "₹2,985.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-260",
@@ -4301,7 +4777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2300,
     "mrp": "₹2,300.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-261",
@@ -4319,7 +4797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3850,
     "mrp": "₹3,850.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-262",
@@ -4337,7 +4817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4550,
     "mrp": "₹4,550.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 20
   },
   {
     "id": "tt-tib-263",
@@ -4355,7 +4837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4375,
     "mrp": "₹4,375.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-264",
@@ -4373,7 +4857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5135,
     "mrp": "₹5,135.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-265",
@@ -4391,7 +4877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6850,
     "mrp": "₹6,850.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 17
   },
   {
     "id": "tt-tib-266",
@@ -4409,7 +4897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6995,
     "mrp": "₹6,995.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tib-267",
@@ -4427,7 +4917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8275,
     "mrp": "₹8,275.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-tib-268",
@@ -4445,7 +4937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8320,
     "mrp": "₹8,320.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-tib-269",
@@ -4463,7 +4957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9165,
     "mrp": "₹9,165.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-tib-270",
@@ -4481,7 +4977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9750,
     "mrp": "₹9,750.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-271",
@@ -4499,7 +4997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 12425,
     "mrp": "₹12,425.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-272",
@@ -4517,7 +5017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 13045,
     "mrp": "₹13,045.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-tib-273",
@@ -4535,7 +5037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 17100,
     "mrp": "₹17,100.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-274",
@@ -4553,7 +5057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 18090,
     "mrp": "₹18,090.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-275",
@@ -4571,7 +5077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 19352,
     "mrp": "₹19,352.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-276",
@@ -4589,7 +5097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 22438,
     "mrp": "₹22,438.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-277",
@@ -4607,7 +5117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 19352,
     "mrp": "₹19,352.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-tib-278",
@@ -4625,7 +5137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 18245,
     "mrp": "₹18,245.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-279",
@@ -4643,7 +5157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2090,
     "mrp": "₹2,090.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-280",
@@ -4661,7 +5177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1990,
     "mrp": "₹1,990.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-281",
@@ -4679,7 +5197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2350,
     "mrp": "₹2,350.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-282",
@@ -4697,7 +5217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 990,
     "mrp": "₹990.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-283",
@@ -4715,7 +5237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2775,
     "mrp": "₹2,775.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-284",
@@ -4733,7 +5257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3010,
     "mrp": "₹3,010.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-285",
@@ -4751,7 +5277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3285,
     "mrp": "₹3,285.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-286",
@@ -4769,7 +5297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1145,
     "mrp": "₹1,145.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-287",
@@ -4787,7 +5317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5080,
     "mrp": "₹5,080.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-288",
@@ -4805,7 +5337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2095,
     "mrp": "₹2,095.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-289",
@@ -4823,7 +5357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 3030,
     "mrp": "₹3,030.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-290",
@@ -4841,7 +5377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 910,
     "mrp": "₹910.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-291",
@@ -4859,7 +5397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1045,
     "mrp": "₹1,045.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-292",
@@ -4877,7 +5417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 765,
     "mrp": "₹765.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-293",
@@ -4895,7 +5437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 310,
     "mrp": "₹310.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-323",
@@ -4913,7 +5457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 590,
     "mrp": "₹590.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-324",
@@ -4931,7 +5477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 930,
     "mrp": "₹930.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-325",
@@ -4949,7 +5497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 325,
     "mrp": "₹325.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-326",
@@ -4967,7 +5517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1020,
     "mrp": "₹1,020.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-327",
@@ -4985,7 +5537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1020,
     "mrp": "₹1,020.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-328",
@@ -5003,7 +5557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1020,
     "mrp": "₹1,020.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-329",
@@ -5021,7 +5577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1020,
     "mrp": "₹1,020.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-330",
@@ -5039,7 +5597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5830,
     "mrp": "₹5,830.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-331",
@@ -5057,7 +5617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5830,
     "mrp": "₹5,830.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-332",
@@ -5075,7 +5637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5830,
     "mrp": "₹5,830.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-333",
@@ -5093,7 +5657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4855,
     "mrp": "₹4,855.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-334",
@@ -5111,7 +5677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 1000,
     "mrp": "₹1,000.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-335",
@@ -5129,7 +5697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 815,
     "mrp": "₹815.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-tib-336",
@@ -5147,7 +5717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 110,
     "mrp": "₹110.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-loo-339",
@@ -5165,7 +5737,9 @@ export const ALL_PRODUCTS = [
     "origin": "International",
     "mrpPrice": 290,
     "mrp": "₹290.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-loo-340",
@@ -5183,7 +5757,9 @@ export const ALL_PRODUCTS = [
     "origin": "International",
     "mrpPrice": 6500,
     "mrp": "₹6,500.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-loo-341",
@@ -5201,7 +5777,9 @@ export const ALL_PRODUCTS = [
     "origin": "International",
     "mrpPrice": 470,
     "mrp": "₹470.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-loo-342",
@@ -5219,7 +5797,9 @@ export const ALL_PRODUCTS = [
     "origin": "International",
     "mrpPrice": 12800,
     "mrp": "₹12,800.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-loo-343",
@@ -5237,7 +5817,9 @@ export const ALL_PRODUCTS = [
     "origin": "International",
     "mrpPrice": 3360,
     "mrp": "₹3,360.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-but-344",
@@ -5255,7 +5837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 13000,
     "mrp": "₹13,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-but-345",
@@ -5273,7 +5857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 10600,
     "mrp": "₹10,600.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 21
   },
   {
     "id": "tt-but-346",
@@ -5291,7 +5877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 21000,
     "mrp": "₹21,000.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-but-347",
@@ -5309,7 +5897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yas-348",
@@ -5327,7 +5917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-yas-349",
@@ -5345,7 +5937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4299,
     "mrp": "₹4,299.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 36
   },
   {
     "id": "tt-yas-350",
@@ -5363,7 +5957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3699,
     "mrp": "₹3,699.00",
-    "discountPercent": 43
+    "discountPercent": 43,
+    "inStock": true,
+    "stockQty": 120
   },
   {
     "id": "tt-yas-351",
@@ -5381,7 +5977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4199,
     "mrp": "₹4,199.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-yas-352",
@@ -5399,7 +5997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 14
   },
   {
     "id": "tt-yas-353",
@@ -5417,7 +6017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 14
   },
   {
     "id": "tt-yas-354",
@@ -5435,7 +6037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 105
   },
   {
     "id": "tt-yas-355",
@@ -5453,7 +6057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 25
   },
   {
     "id": "tt-yas-356",
@@ -5471,7 +6077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-yas-357",
@@ -5489,7 +6097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 16
   },
   {
     "id": "tt-yas-358",
@@ -5507,7 +6117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Sweden",
     "mrpPrice": 10999,
     "mrp": "₹10,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yas-359",
@@ -5525,7 +6137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Sweden",
     "mrpPrice": 9499,
     "mrp": "₹9,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-yas-360",
@@ -5543,7 +6157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Sweden",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-yas-361",
@@ -5561,7 +6177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Sweden",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yas-362",
@@ -5579,7 +6197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 40
+    "discountPercent": 40,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-yas-363",
@@ -5597,7 +6217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 3999,
     "mrp": "₹3,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-vic-364",
@@ -5615,7 +6237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 14999,
     "mrp": "₹14,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-vic-365",
@@ -5633,7 +6257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 45
   },
   {
     "id": "tt-vic-366",
@@ -5651,7 +6277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 13
   },
   {
     "id": "tt-vic-367",
@@ -5669,7 +6297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-vic-368",
@@ -5687,7 +6317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-vic-369",
@@ -5705,7 +6337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5835,
     "mrp": "₹5,835.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-vic-370",
@@ -5723,7 +6357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-vic-371",
@@ -5741,7 +6377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-vic-372",
@@ -5759,7 +6397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5835,
     "mrp": "₹5,835.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-vic-373",
@@ -5777,7 +6417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 27
   },
   {
     "id": "tt-vic-374",
@@ -5795,7 +6437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-vic-375",
@@ -5813,7 +6457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 17999,
     "mrp": "₹17,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-vic-376",
@@ -5831,7 +6477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5835,
     "mrp": "₹5,835.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 10
   },
   {
     "id": "tt-vic-377",
@@ -5849,7 +6497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8299,
     "mrp": "₹8,299.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 20
   },
   {
     "id": "tt-vic-378",
@@ -5867,7 +6517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-vic-379",
@@ -5885,7 +6537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 21
   },
   {
     "id": "tt-vic-380",
@@ -5903,7 +6557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7999,
     "mrp": "₹7,999.00",
-    "discountPercent": 44
+    "discountPercent": 44,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-vic-381",
@@ -5921,7 +6577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 27
   },
   {
     "id": "tt-vic-382",
@@ -5939,7 +6597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 10
   },
   {
     "id": "tt-joo-383",
@@ -5957,7 +6617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-joo-384",
@@ -5975,7 +6637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-joo-385",
@@ -5993,7 +6657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7200,
     "mrp": "₹7,200.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-joo-386",
@@ -6011,7 +6677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-drn-387",
@@ -6029,7 +6697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 11999,
     "mrp": "₹11,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-drn-388",
@@ -6047,7 +6717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 14999,
     "mrp": "₹14,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-drn-389",
@@ -6065,7 +6737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-drn-390",
@@ -6083,7 +6757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 42
+    "discountPercent": 42,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-drn-391",
@@ -6101,7 +6777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6899,
     "mrp": "₹6,899.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 19
   },
   {
     "id": "tt-drn-392",
@@ -6119,7 +6797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-drn-393",
@@ -6137,7 +6817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 38
+    "discountPercent": 38,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-drn-394",
@@ -6155,7 +6837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7750,
     "mrp": "₹7,750.00",
-    "discountPercent": 54
+    "discountPercent": 54,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-and-395",
@@ -6173,7 +6857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9200,
     "mrp": "₹9,200.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-and-396",
@@ -6191,7 +6877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 91
+    "discountPercent": 91,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-and-397",
@@ -6209,7 +6897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-and-398",
@@ -6227,7 +6917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-and-399",
@@ -6245,7 +6937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": true,
+    "stockQty": 10
   },
   {
     "id": "tt-and-400",
@@ -6263,7 +6957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6299,
     "mrp": "₹6,299.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-and-401",
@@ -6281,7 +6977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6299,
     "mrp": "₹6,299.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-and-402",
@@ -6299,7 +6997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 9
   },
   {
     "id": "tt-and-403",
@@ -6317,7 +7017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-and-404",
@@ -6335,7 +7037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-and-405",
@@ -6353,7 +7057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-and-406",
@@ -6371,7 +7077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 54
+    "discountPercent": 54,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-and-407",
@@ -6389,7 +7097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9600,
     "mrp": "₹9,600.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-and-408",
@@ -6407,7 +7117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 12000,
     "mrp": "₹12,000.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-dhs-409",
@@ -6425,7 +7137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1899,
     "mrp": "₹1,899.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-dhs-410",
@@ -6443,7 +7157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2299,
     "mrp": "₹2,299.00",
-    "discountPercent": 54
+    "discountPercent": 54,
+    "inStock": true,
+    "stockQty": 10
   },
   {
     "id": "tt-dhs-411",
@@ -6461,7 +7177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 40
+    "discountPercent": 40,
+    "inStock": true,
+    "stockQty": 16
   },
   {
     "id": "tt-dhs-412",
@@ -6479,7 +7197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 55
+    "discountPercent": 55,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-dhs-413",
@@ -6497,7 +7217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2099,
     "mrp": "₹2,099.00",
-    "discountPercent": 43
+    "discountPercent": 43,
+    "inStock": true,
+    "stockQty": 14
   },
   {
     "id": "tt-dhs-414",
@@ -6515,7 +7237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2199,
     "mrp": "₹2,199.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 16
   },
   {
     "id": "tt-dhs-415",
@@ -6533,7 +7257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2299,
     "mrp": "₹2,299.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-dhs-416",
@@ -6551,7 +7277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 40
+    "discountPercent": 40,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-dhs-417",
@@ -6569,7 +7297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 4999,
     "mrp": "₹4,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-dhs-418",
@@ -6587,7 +7317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 9999,
     "mrp": "₹9,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-dhs-419",
@@ -6605,7 +7337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 11999,
     "mrp": "₹11,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 11
   },
   {
     "id": "tt-dhs-420",
@@ -6623,7 +7357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 24999,
     "mrp": "₹24,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-729-421",
@@ -6641,7 +7377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2199,
     "mrp": "₹2,199.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-729-422",
@@ -6659,7 +7397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2399,
     "mrp": "₹2,399.00",
-    "discountPercent": 37
+    "discountPercent": 37,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-dbf-423",
@@ -6677,7 +7417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 52
+    "discountPercent": 52,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-nit-424",
@@ -6695,7 +7437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4499,
     "mrp": "₹4,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-tib-425",
@@ -6713,7 +7457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-tib-426",
@@ -6731,7 +7477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9499,
     "mrp": "₹9,499.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-tib-427",
@@ -6749,7 +7497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tib-428",
@@ -6767,7 +7517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tib-429",
@@ -6785,7 +7537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 9949,
     "mrp": "₹9,949.00",
-    "discountPercent": 54
+    "discountPercent": 54,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-tib-430",
@@ -6803,7 +7557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tib-431",
@@ -6821,7 +7577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sti-432",
@@ -6839,7 +7597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 4499,
     "mrp": "₹4,499.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sti-433",
@@ -6857,7 +7617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 4999,
     "mrp": "₹4,999.00",
-    "discountPercent": 28
+    "discountPercent": 28,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-sti-434",
@@ -6875,7 +7637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 63
+    "discountPercent": 63,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sti-435",
@@ -6893,7 +7657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 63
+    "discountPercent": 63,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sti-436",
@@ -6911,7 +7677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sti-437",
@@ -6929,7 +7697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-sti-438",
@@ -6947,7 +7717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-sti-439",
@@ -6965,7 +7737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Sweden",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-mat-440",
@@ -6983,7 +7757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6600,
     "mrp": "₹6,600.00",
-    "discountPercent": 32
+    "discountPercent": 32,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-mat-441",
@@ -7001,7 +7777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8800,
     "mrp": "₹8,800.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-tib-442",
@@ -7019,7 +7797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6200,
     "mrp": "₹6,200.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-tib-443",
@@ -7037,7 +7817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-tib-444",
@@ -7055,7 +7837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tib-445",
@@ -7073,7 +7857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 11999,
     "mrp": "₹11,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-dhs-446",
@@ -7091,7 +7877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 4999,
     "mrp": "₹4,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-dhs-447",
@@ -7109,7 +7897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3999,
     "mrp": "₹3,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-tsp-448",
@@ -7127,7 +7917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 67
+    "discountPercent": 67,
+    "inStock": true,
+    "stockQty": 16
   },
   {
     "id": "tt-tsp-449",
@@ -7145,7 +7937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-tsp-450",
@@ -7163,7 +7957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-tsp-451",
@@ -7181,7 +7977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-xio-452",
@@ -7199,7 +7997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 53
+    "discountPercent": 53,
+    "inStock": true,
+    "stockQty": 14
   },
   {
     "id": "tt-xio-453",
@@ -7217,7 +8017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-xio-454",
@@ -7235,7 +8037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7999,
     "mrp": "₹7,999.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-xio-455",
@@ -7253,7 +8057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5699,
     "mrp": "₹5,699.00",
-    "discountPercent": 37
+    "discountPercent": 37,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-xio-456",
@@ -7271,7 +8077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-xio-457",
@@ -7289,7 +8097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5699,
     "mrp": "₹5,699.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-xio-458",
@@ -7307,7 +8117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Korea",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sav-459",
@@ -7325,7 +8137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2899,
     "mrp": "₹2,899.00",
-    "discountPercent": 59
+    "discountPercent": 59,
+    "inStock": true,
+    "stockQty": 40
   },
   {
     "id": "tt-sav-460",
@@ -7343,7 +8157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-sav-461",
@@ -7361,7 +8177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 8
   },
   {
     "id": "tt-sav-462",
@@ -7379,7 +8197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 44
+    "discountPercent": 44,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-sav-463",
@@ -7397,7 +8217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2799,
     "mrp": "₹2,799.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sav-464",
@@ -7415,7 +8237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2799,
     "mrp": "₹2,799.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-daw-465",
@@ -7433,7 +8257,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2399,
     "mrp": "₹2,399.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-daw-466",
@@ -7451,7 +8277,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-daw-467",
@@ -7469,7 +8297,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 12
   },
   {
     "id": "tt-yin-468",
@@ -7487,7 +8317,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3699,
     "mrp": "₹3,699.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 19
   },
   {
     "id": "tt-yin-469",
@@ -7505,7 +8337,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3899,
     "mrp": "₹3,899.00",
-    "discountPercent": 49
+    "discountPercent": 49,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-470",
@@ -7523,7 +8357,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3299,
     "mrp": "₹3,299.00",
-    "discountPercent": 45
+    "discountPercent": 45,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-yin-471",
@@ -7541,7 +8377,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3499,
     "mrp": "₹3,499.00",
-    "discountPercent": 37
+    "discountPercent": 37,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-yin-472",
@@ -7559,7 +8397,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1799,
     "mrp": "₹1,799.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-yin-473",
@@ -7577,7 +8417,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 40
+    "discountPercent": 40,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-yin-474",
@@ -7595,7 +8437,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 73
+    "discountPercent": 73,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-475",
@@ -7613,7 +8457,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1799,
     "mrp": "₹1,799.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-yin-476",
@@ -7631,7 +8477,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1499,
     "mrp": "₹1,499.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-477",
@@ -7649,7 +8497,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1099,
     "mrp": "₹1,099.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-yin-478",
@@ -7667,7 +8517,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-479",
@@ -7685,7 +8537,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 4999,
     "mrp": "₹4,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-480",
@@ -7703,7 +8557,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-yin-481",
@@ -7721,7 +8577,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 4699,
     "mrp": "₹4,699.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-yin-482",
@@ -7739,7 +8597,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 4299,
     "mrp": "₹4,299.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-483",
@@ -7757,7 +8617,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 4499,
     "mrp": "₹4,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-484",
@@ -7775,7 +8637,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 28100,
     "mrp": "₹28,100.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-but-485",
@@ -7793,7 +8657,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 11100,
     "mrp": "₹11,100.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-but-486",
@@ -7811,7 +8677,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 23300,
     "mrp": "₹23,300.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-729-487",
@@ -7829,7 +8697,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 64
+    "discountPercent": 64,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-729-488",
@@ -7847,7 +8717,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-729-489",
@@ -7865,7 +8737,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 44
+    "discountPercent": 44,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-pkd-490",
@@ -7883,7 +8757,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-pkd-491",
@@ -7901,7 +8777,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2699,
     "mrp": "₹2,699.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-dhs-492",
@@ -7919,7 +8797,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 3699,
     "mrp": "₹3,699.00",
-    "discountPercent": 59
+    "discountPercent": 59,
+    "inStock": true,
+    "stockQty": 38
   },
   {
     "id": "tt-xio-493",
@@ -7937,7 +8817,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5899,
     "mrp": "₹5,899.00",
-    "discountPercent": 56
+    "discountPercent": 56,
+    "inStock": true,
+    "stockQty": 13
   },
   {
     "id": "tt-but-494",
@@ -7955,7 +8837,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 2999,
     "mrp": "₹2,999.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 7
   },
   {
     "id": "tt-nit-495",
@@ -7973,7 +8857,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 60
+    "discountPercent": 60,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-dhs-496",
@@ -7991,7 +8877,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 11
   },
   {
     "id": "tt-dhs-497",
@@ -8009,7 +8897,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 46
+    "discountPercent": 46,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-dhs-498",
@@ -8027,7 +8917,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 12999,
     "mrp": "₹12,999.00",
-    "discountPercent": 58
+    "discountPercent": 58,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-sti-499",
@@ -8045,7 +8937,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-sti-500",
@@ -8063,7 +8957,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 7299,
     "mrp": "₹7,299.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-sti-501",
@@ -8081,7 +8977,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 7499,
     "mrp": "₹7,499.00",
-    "discountPercent": 63
+    "discountPercent": 63,
+    "inStock": true,
+    "stockQty": 3
   },
   {
     "id": "tt-sti-502",
@@ -8099,7 +8997,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6999,
     "mrp": "₹6,999.00",
-    "discountPercent": 67
+    "discountPercent": 67,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-sti-503",
@@ -8117,7 +9017,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Japan",
     "mrpPrice": 6499,
     "mrp": "₹6,499.00",
-    "discountPercent": 65
+    "discountPercent": 65,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-sti-504",
@@ -8135,7 +9037,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Sweden",
     "mrpPrice": 11499,
     "mrp": "₹11,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-xio-505",
@@ -8153,7 +9057,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 8999,
     "mrp": "₹8,999.00",
-    "discountPercent": 64
+    "discountPercent": 64,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-xio-506",
@@ -8171,7 +9077,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Germany",
     "mrpPrice": 5299,
     "mrp": "₹5,299.00",
-    "discountPercent": 51
+    "discountPercent": 51,
+    "inStock": true,
+    "stockQty": 6
   },
   {
     "id": "tt-xio-507",
@@ -8189,7 +9097,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Korea",
     "mrpPrice": 9999,
     "mrp": "₹9,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-daw-508",
@@ -8207,7 +9117,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2499,
     "mrp": "₹2,499.00",
-    "discountPercent": 48
+    "discountPercent": 48,
+    "inStock": true,
+    "stockQty": 2
   },
   {
     "id": "tt-daw-509",
@@ -8225,7 +9137,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2599,
     "mrp": "₹2,599.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 5
   },
   {
     "id": "tt-yin-510",
@@ -8243,7 +9157,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 5499,
     "mrp": "₹5,499.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-yin-511",
@@ -8261,7 +9177,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1999,
     "mrp": "₹1,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-xio-512",
@@ -8279,7 +9197,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in Korea",
     "mrpPrice": 5999,
     "mrp": "₹5,999.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": true,
+    "stockQty": 1
   },
   {
     "id": "tt-dhs-513",
@@ -8297,7 +9217,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 7050,
     "mrp": "₹7,050.00",
-    "discountPercent": 15
+    "discountPercent": 15,
+    "inStock": true,
+    "stockQty": 4
   },
   {
     "id": "tt-daw-514",
@@ -8315,7 +9237,9 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 2268,
     "mrp": "₹2,268.00",
-    "discountPercent": 47
+    "discountPercent": 47,
+    "inStock": false,
+    "stockQty": 0
   },
   {
     "id": "tt-yin-515",
@@ -8333,6 +9257,8 @@ export const ALL_PRODUCTS = [
     "origin": "Made in China",
     "mrpPrice": 1799,
     "mrp": "₹1,799.00",
-    "discountPercent": 50
+    "discountPercent": 50,
+    "inStock": true,
+    "stockQty": 5
   }
 ];

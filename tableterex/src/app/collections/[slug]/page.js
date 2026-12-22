@@ -564,6 +564,25 @@ export default async function CollectionPage({ params }) {
                         alt={`${cleanName} — ${product.brand} ${product.category}`}
                         loading="lazy"
                       />
+                      {product.inStock === false && (
+                        <span
+                          style={{
+                            position: 'absolute',
+                            top: '10px',
+                            left: '10px',
+                            background: '#92400e',
+                            color: '#fef3c7',
+                            fontSize: '0.68rem',
+                            fontWeight: 700,
+                            letterSpacing: '0.04em',
+                            padding: '4px 8px',
+                            borderRadius: '999px',
+                            textTransform: 'uppercase',
+                          }}
+                        >
+                          Out of Stock
+                        </span>
+                      )}
                       {hasDiscount && (
                         <span className="col-discount">
                           {product.discountPercent}% OFF
@@ -584,7 +603,11 @@ export default async function CollectionPage({ params }) {
                         )}
                       </div>
 
-                      <span className="col-cta">Order / View Specs →</span>
+                      <span className="col-cta">
+                        {product.inStock === false
+                          ? 'Out of Stock · Reserve →'
+                          : 'Order / View Specs →'}
+                      </span>
                     </div>
                   </Link>
                 );
