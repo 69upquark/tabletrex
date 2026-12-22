@@ -203,7 +203,7 @@ export const INITIAL_PDF_INVENTORY = [
   // ================= PAGE 6 — RUBBERS (Stiga, Saviga, Pips Kingdom, 729, Joola, Yinhe) =================
   rubber('rub-p6-stiga-professional-21', 'Stiga', 'Stiga DNA Pro S 2.1', 'Stiga professional 2.1', 6, { black: 4 }),
   rubber('rub-p6-stiga-dna-pro-h-21', 'Stiga', 'Stiga DNA Pro H 2.1', 'Stiga DNA pro H 2.1', 6, { red: 1 }),
-  rubber('rub-p6-stiga-fastarc-c1', 'Stiga', 'Nittaku Fastarc C-1 (PDF: Stiga)', 'Stiga fastarc C-1', 6, { black: 5 }),
+  rubber('rub-p6-stiga-fastarc-c1', 'Nittaku', 'Nittaku Fastarc C-1', 'Stiga fastarc C-1', 6, { black: 5 }),
   rubber('rub-p6-stiga-calibra-lt', 'Stiga', 'Stiga Calibra LT', 'Stiga calibra LT', 6, { red: 2 }),
   rubber('rub-p6-stiga-calibra-tour-m', 'Stiga', 'Stiga Calibra Tour M', 'Stiga calibra tour M', 6, { red: 1 }),
   rubber('rub-p6-stiga-calibra-tour-s', 'Stiga', 'Stiga Calibra Tour S', 'Stiga calibra tour S', 6, { red: 1 }),
