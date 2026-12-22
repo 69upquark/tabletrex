@@ -862,17 +862,20 @@ body::before {
 .hero-line-1,
 .hero-line-2 {
   display: block;
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 8vw, 9.5rem);
-  line-height: 0.88;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
+  font-size: clamp(2.8rem, 7.6vw, 7.4rem);
+  line-height: 0.95;
   color: var(--cream);
-  letter-spacing: 0.01em;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
 }
 
 .hero-line-2 {
   color: var(--orange) !important;
-  font-family: 'Syne', sans-serif !important;
-  font-weight: 800;
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+  font-weight: 800 !important;
 }
 
 .hero-accent {
@@ -2203,8 +2206,9 @@ body::before {
 
   .hero-line-1,
   .hero-line-2 {
-    font-size: clamp(2.55rem, 11.5vw, 4.4rem);
-    line-height: 0.92;
+    font-size: clamp(2.35rem, 10.8vw, 3.9rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
   }
 
   .hero-text-badge {
