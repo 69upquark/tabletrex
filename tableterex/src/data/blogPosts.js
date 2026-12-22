@@ -1067,7 +1067,7 @@ export const BLOG_POSTS = [
     image: '/images/products/tt-but-025-butterfly-fient-long-ii.webp',
     featured: false,
     excerpt:
-      'Complete Indian guide to Long Pips and Anti-Spin rubbers in 2026. Compare OX vs. thin sponge, classic defenders vs. close-table twiddlers, verified SKU pricing, and all-wood blade pairings.',
+      'Best long pips & anti-spin rubbers in India (2026) with live prices: Yinhe Qing OX ₹900, Dawei 388D-2 ₹1,200, Saviga V OX ₹1,500, TSP Curl P-3 ₹1,800 & Butterfly Feint Long.',
     tags: [
       'Best Long Pips Rubber India',
       'Anti Spin Table Tennis Rubber India',

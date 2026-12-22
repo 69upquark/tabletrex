@@ -144,10 +144,9 @@ const FAQS = [
 
 export const metadata = {
   title: {
-    absolute:
-      'TableTrex vs Table Tennis Empire, TT Lover & TT Bazaar — Price Check (Dec 2026)',
+    absolute: 'TT Empire, TT Lover & TT Bazaar Price Check — Save Up to ₹899',
   },
-  description: `Side-by-side India table tennis price check (${CHECKED_DATE}): compare TableTrex vs Table Tennis Empire, Table Tennis Lover & Table Tennis Bazaar on Butterfly Tenergy 05, Dignics 09C, Viscaria, Rozena, Fastarc G1, Bluestorm Z1 & Evolution MX-P.`,
+  description: `Compare TT Empire vs TableTrex India prices (${CHECKED_DATE}): Tenergy 05 ₹5,450 vs ₹5,499, Dignics 09C ₹6,700 vs ₹6,999, Fastarc G1 ₹3,095 vs ₹3,499, Viscaria ₹12,200.`,
   alternates: {
     canonical: '/price-comparison',
   },
