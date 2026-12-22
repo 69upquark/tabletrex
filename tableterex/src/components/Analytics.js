@@ -14,7 +14,8 @@ import {
 import { isDesktopBrowser, toWhatsAppWebUrl } from '@/utils/whatsapp';
 
 const GA4_ID = (process.env.NEXT_PUBLIC_GA4_ID || '').trim();
-const GADS_ID = (process.env.NEXT_PUBLIC_GADS_ID || '').trim();
+const GADS_ID = (process.env.NEXT_PUBLIC_GADS_ID || 'AW-18650754113').trim();
+const GADS_CONTACT_SEND_TO = (process.env.NEXT_PUBLIC_GADS_CONTACT_SEND_TO || 'AW-18650754113/vrhoCPb5qdIdEMHYr71F').trim();
 const META_PIXEL_ID = (process.env.NEXT_PUBLIC_META_PIXEL_ID || '').trim();
 const CLARITY_ID = (process.env.NEXT_PUBLIC_CLARITY_ID || '').trim();
 
@@ -36,6 +37,19 @@ export default function Analytics() {
       title: typeof document !== 'undefined' ? document.title || '' : '',
       source_label: inferSourceLabel(attrib),
     });
+
+    if (
+      pathname === '/contact' &&
+      GADS_CONTACT_SEND_TO &&
+      typeof window !== 'undefined' &&
+      typeof window.gtag === 'function'
+    ) {
+      window.gtag('event', 'conversion', {
+        send_to: GADS_CONTACT_SEND_TO,
+        value: 1.0,
+        currency: 'INR',
+      });
+    }
   }, [pathname]);
 
   useEffect(() => {
@@ -62,6 +76,18 @@ export default function Analytics() {
         page_path: typeof window !== 'undefined' ? window.location.pathname : '/',
         fbEvent: 'Contact',
       });
+
+      if (
+        GADS_CONTACT_SEND_TO &&
+        typeof window !== 'undefined' &&
+        typeof window.gtag === 'function'
+      ) {
+        window.gtag('event', 'conversion', {
+          send_to: GADS_CONTACT_SEND_TO,
+          value: 1.0,
+          currency: 'INR',
+        });
+      }
 
       // On desktop browsers, open WhatsApp Web directly so visitors don't get stuck on app-launch prompts.
       if (isWaMe && isDesktopBrowser()) {
