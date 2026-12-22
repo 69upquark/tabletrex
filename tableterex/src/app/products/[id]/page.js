@@ -36,18 +36,15 @@ export async function generateMetadata({ params }) {
   const savingsAmount = mrpNum > numericSale ? Math.round(mrpNum - numericSale) : 0;
   const mrpShort = mrpNum > 0 ? `₹${Math.round(mrpNum).toLocaleString('en-IN')}` : '';
 
-  const withPctTitle =
-    pct > 0
-      ? `${cleanName} — ${inrShort} (${pct}% OFF) | ${SITE_NAME}`
-      : `${cleanName} — ${inrShort} | ${SITE_NAME}`;
-  const fallbackTitle = `${cleanName} ${inrShort} | ${SITE_NAME}`;
-  const absoluteTitle = withPctTitle.length <= 64 ? withPctTitle : fallbackTitle;
+  const withPriceIndiaTitle = `${cleanName} Price India — ${inrShort} | ${SITE_NAME}`;
+  const fallbackTitle = `${cleanName} — ${inrShort} | ${SITE_NAME}`;
+  const absoluteTitle =
+    withPriceIndiaTitle.length <= 66 ? withPriceIndiaTitle : fallbackTitle;
 
+  const stockLabel = product.inStock === false ? 'Reserve / Pre-Order' : 'In Stock';
   const savingsNote =
-    pct > 0 && mrpShort
-      ? ` (${pct}% OFF MRP ${mrpShort}${savingsAmount > 0 ? `, Save ₹${savingsAmount.toLocaleString('en-IN')}` : ''})`
-      : '';
-  const description = `${cleanName} at ${inrShort}${savingsNote}. Insured India Shipping & Hologram Proof. Genuine ${product.brand} ${product.category} with VOC-free assembly at ${SITE_NAME}.`;
+    pct > 0 && mrpShort ? ` (MRP ${mrpShort})` : '';
+  const description = `${cleanName} — ${inrShort}${savingsNote} · ${stockLabel}. Genuine ${product.brand} table tennis gear with GST invoice, hologram proof & ₹150 India shipping at ${SITE_NAME}.`;
   const imagePath = product.image || DEFAULT_OG_IMAGE;
 
   return {
