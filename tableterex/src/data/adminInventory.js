@@ -358,9 +358,9 @@ export const INITIAL_PDF_INVENTORY = [
   blade('bld-p11-tib-11-samsonov-carbon', 'Tibhar', 'Tibhar Samsonov Carbon', 'Somson nov carbon', 11, 4),
   blade('bld-p11-tib-12-alexis-lebrun-carbon', 'Tibhar', 'Tibhar Blade Alexis Lebrun Carbon', 'Blade Alexis Lebrun carbon', 11, 1),
 
-  blade('bld-p11-xio-01-5plus2-ply-carbon', 'Xiom', 'Xiom 5+2 Ply Carbon', '5+2 Ply carbon', 11, 2),
-  blade('bld-p11-xio-02-7ply-allround', 'Xiom', 'XIOM Solo', '7 ply Allrounds all', 11, 1),
-  blade('bld-p11-xio-03-allround-all', 'Xiom', 'Xiom Allround All', 'Allround All', 11, 1),
+  blade('bld-p11-xio-01-5plus2-ply-carbon', 'XIOM', 'XIOM 5+2 Ply Carbon', '5+2 Ply carbon', 11, 2),
+  blade('bld-p11-xio-02-7ply-allround', 'XIOM', 'XIOM Solo', '7 ply Allrounds all', 11, 1),
+  blade('bld-p11-xio-03-allround-all', 'XIOM', 'XIOM Allround All', 'Allround All', 11, 1),
 
   blade('bld-p11-don-01-carbon-speed', 'Donic', 'Donic Carbon Speed', 'Carbon speed', 11, 3),
 ];
