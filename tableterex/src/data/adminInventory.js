@@ -259,7 +259,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p7-tsp-regalis-blue', 'TSP', 'TSP Regalis Blue', 'TPS Regalia blue', 7, { black: 1 }),
   rubber('rub-p7-tsp-spectol', 'TSP', 'TSP Spectol', 'TPS spectol', 7, { black: 2 }),
   rubber('rub-p7-tsp-spectol-red', 'TSP', 'TSP Spectol Red', 'TSP spectol Red', 7, { black: 1 }),
-  rubber('rub-p7-inn-ox', 'Other', 'Inn OX', 'Inn 0x', 7, { red: 2, black: 3 }),
+  rubber('rub-p7-inn-ox', 'Yinhe', 'Yinhe Qing OX', 'Inn 0x', 7, { red: 2, black: 3 }),
 
   // ================= PAGE 8 — BLADES (Butterfly #1..#19) =================
   blade('bld-p8-bf-01-viscaria-fl', 'Butterfly', 'Viscaria FL', 'Viscariya FL', 8, 17),
@@ -585,7 +585,6 @@ const EXACT_STORE_PRODUCT_IDS = {
   'rub-p7-xiom-vega': 'tt-xio-506',
   'rub-p7-dawei-15': 'tt-daw-508',
   'rub-p7-dawei-18': 'tt-daw-509',
-  'rub-p7-inn-ox': 'tt-yin-511',
   // Blades
   'bld-p8-bf-01-viscaria-fl': 'tt-but-063',
   'bld-p8-bf-02-viscaria-super-alc-fl': 'tt-but-080',
@@ -698,6 +697,10 @@ export function getDefaultCategoryImage(category) {
   return category === 'Blade' ? '/images/categories/blade.webp' : '/images/categories/rubber.webp';
 }
 
+const SEED_IMAGE_OVERRIDES = {
+  'rub-p7-inn-ox': '/images/products/yinhe-qing-ox.webp',
+};
+
 export function buildSeedInventory() {
   return INITIAL_PDF_INVENTORY.map((item) => {
     const matched = findMatchingStoreProduct(item);
@@ -706,7 +709,7 @@ export function buildSeedInventory() {
       costPrice: 0,
       sellPrice: matched?.numericPrice || 0,
       mrpPrice: matched?.mrpPrice || 0,
-      image: matched?.image || getDefaultCategoryImage(item.category),
+      image: SEED_IMAGE_OVERRIDES[item.id] || matched?.image || getDefaultCategoryImage(item.category),
       specs: matched?.specs || `${item.brand} • ${item.category}`,
       storeProductId: matched?.id || null,
       storeProductName: matched?.name || null,
