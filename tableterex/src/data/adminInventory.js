@@ -191,7 +191,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p5-dhs-hurricane-3-4-side-cat', 'DHS', 'DHS Hurricane 3 Provincial Orange Sponge', 'DHS hurricane 3 4 side cat', 5, { red: 6, black: 5 }),
   rubber('rub-p5-dhs-hurricane-l-4-side-no-cat', 'DHS', 'DHS Hurricane 3 NEO National Blue Sponge', 'DHS hurricane L 4 side no cat', 5, { black: 4 }, 'Red: -'),
   rubber('rub-p5-dhs-hurricane-bargany', 'DHS', 'DHS Hurricane 3 Provincial', 'DHS hurricane bargany', 5, { red: 2, black: 2 }),
-  rubber('rub-p5-dhs-white', 'DHS', 'DHS White', 'DHS white', 5, { black: 2 }),
+  rubber('rub-p5-dhs-white', 'DHS', 'DHS Hurricane 3 National Blue Sponge', 'DHS white', 5, { black: 2 }),
   rubber('rub-p5-dhs-pf4-50', 'DHS', 'DHS PF4-50', 'DHS PF 4 50', 5, { red: 7, black: 3 }),
   rubber('rub-p5-dhs-pf4', 'DHS', 'DHS PF4', 'DHS PF. 4', 5, { red: 1, black: 1 }),
   rubber('rub-p5-dhs-6512', 'DHS', 'DHS 6512', 'DHS 6512', 5, { red: 1, black: 1 }),
