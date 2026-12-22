@@ -1365,7 +1365,174 @@ export const SEO_COLLECTIONS = [
           'Yes—both are OX (no sponge) long-pips sheets priced at ₹1,428 (MRP ₹2,699), delivering crisp direct feedback and deceptive spin reversal.',
       },
     ],
-    getProducts: (products = ALL_PRODUCTS) => products.filter((p) => p.brand === 'Pips Kingdom'),
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter((p) => /pips kingdom/i.test(String(p.name || ''))),
+  },
+  {
+    slug: 'table-tennis-rubbers-under-1000-india',
+    title: 'Best Table Tennis Rubbers Under ₹1,000 in India — Budget Custom Build',
+    h1: 'Top Table Tennis Rubbers Under ₹1,000 in India',
+    description:
+      'Shop genuine ITTF-approved table tennis rubbers under ₹1,000 in India including Yinhe 9000 Training (₹793), Yinhe Pluto (₹952), and Yinhe Qing 0.7mm (₹952). Great for entry-level custom bat builds.',
+    keywords: [
+      'table tennis rubber under 1000 india',
+      'best tt rubber under 1000',
+      'cheap table tennis rubber india',
+      'yinhe 9000 training price india',
+      'budget custom tt racket india',
+    ],
+    filterCategory: 'Rubbers',
+    maxPrice: 1000,
+    intro: [
+      'You can start building a genuine custom table tennis bat in India for well under ₹3,000 total. This page lists every genuine ITTF-approved rubber sheet priced at or under ₹1,000—ideal for school players, beginners, club learners, and long/medium-pips experimenters.',
+      'Recommended starter custom build under ₹3,000: pair a Tibhar Champ blade (₹1,217) with two Yinhe 9000 Training rubbers (₹793 × 2) for ₹2,803 complete—assembled free at our Pune workshop with VOC-free water-based glue and edge tape.',
+    ],
+    faqs: [
+      {
+        question: 'Which are the best table tennis rubbers under ₹1,000 in India?',
+        answer:
+          'Yinhe 9000 Training (₹793) is the best inverted control rubber under ₹1,000 for beginners and learners. For pips players, Yinhe Pluto (₹952, medium pips) and Yinhe Qing 0.7mm (₹952, long pips) offer strong control and disruption under ₹1,000.',
+      },
+      {
+        question: 'Can I build a complete custom racket under ₹3,000 using rubbers under ₹1,000?',
+        answer:
+          'Yes. Tibhar Champ (₹1,217) + 2× Yinhe 9000 Training (₹793) equals ₹2,803 total with free workshop gluing, pressure-rolling, flush trimming, and edge tape.',
+      },
+      {
+        question: 'Are sub-₹1,000 rubbers genuine and ITTF approved?',
+        answer:
+          'Yes—every sheet listed here is genuine factory-sealed stock shipped from Pune with optional pre-dispatch WhatsApp hologram/packaging photo proof.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) => p.category === 'Rubbers' && Number(p.numericPrice) <= 1000
+      ),
+  },
+  {
+    slug: 'table-tennis-rubbers-under-2000-india',
+    title: 'Top Table Tennis Rubbers Under ₹2,000 in India (53+ Options)',
+    h1: 'Top Table Tennis Rubbers Under ₹2,000 in India',
+    description:
+      'Compare 53 genuine table tennis rubbers under ₹2,000 in India: Butterfly Flextra (₹1,200), Donic Liga (₹1,204), DHS PF4 (₹1,005), Dawei 388D-2 (₹1,200), 729 & long pips. Build a custom bat under ₹4,500.',
+    keywords: [
+      'table tennis rubber under 2000 india',
+      'best tt rubber under 2000',
+      'butterfly flextra price india',
+      'donic liga rubber india',
+      'custom table tennis bat under 4000 india',
+    ],
+    filterCategory: 'Rubbers',
+    maxPrice: 2000,
+    intro: [
+      'With 53+ genuine rubber sheets at or under ₹2,000, this is the sweet spot for Indian school, college, and club players upgrading from ready-made bats to a real custom setup.',
+      'Popular complete custom build around ₹4,082: pair a Donic Waldner Exclusive blade (₹1,682) with two Butterfly Flextra rubbers (₹1,200 × 2). You get consistent spin, control, and free VOC-free workshop assembly from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'What are the best inverted table tennis rubbers under ₹2,000 in India?',
+        answer:
+          'Top all-round and spin picks include Butterfly Flextra (₹1,200), Donic Liga (₹1,204), Donic Twingo Plus (₹1,185), and DHS PF4 (₹1,005). All are forgiving and easy to develop strong topspin strokes with.',
+      },
+      {
+        question: 'Are good long pips and short pips rubbers available under ₹2,000?',
+        answer:
+          'Yes. Dawei 388D-2 (₹1,200), DHS C8 Long Pips (₹1,164), DHS Cloud & Fog III (₹1,217), and 729 802 Mystery III (₹1,164) are all available under ₹2,000.',
+      },
+      {
+        question: 'How much does a complete custom racket with under-₹2,000 rubbers cost?',
+        answer:
+          'Typically ₹3,600 to ₹5,200 complete depending on blade choice (for example, Donic Waldner Exclusive ₹1,682 + 2× Butterfly Flextra ₹1,200 = ₹4,082 with free gluing and edge tape).',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) => p.category === 'Rubbers' && Number(p.numericPrice) <= 2000
+      ),
+  },
+  {
+    slug: 'table-tennis-rubbers-under-3000-india',
+    title: 'Top Table Tennis Rubbers Under ₹3,000 in India (88+ Options)',
+    h1: 'Top Table Tennis Rubbers Under ₹3,000 in India',
+    description:
+      'Compare 88 genuine tournament table tennis rubbers under ₹3,000 in India: Nittaku Fastarc C1 (₹2,995), XIOM Vega Europe (₹2,910), XIOM Vega Pro (₹2,804), Tibhar Aurus (₹2,910), Victas Ventus & TSP.',
+    keywords: [
+      'table tennis rubber under 3000 india',
+      'best tt rubber under 3000',
+      'xiom vega pro price india',
+      'nittaku fastarc c1 price india',
+      'tournament table tennis rubber under 3000',
+    ],
+    filterCategory: 'Rubbers',
+    maxPrice: 3000,
+    intro: [
+      'Under ₹3,000 per sheet unlocks true German and Japanese tensor rubbers trusted by state and national-level players in India. Browse 88+ verified options across Nittaku, XIOM, Tibhar, Victas, Donic, Butterfly, and TSP.',
+      'High-value tournament custom build around ₹7,400: Donic Waldner Exclusive (₹1,682) + XIOM Vega Pro forehand (₹2,804) + XIOM Vega Europe backhand (₹2,910) = ₹7,396 complete—with free VOC-free gluing and edge tape from Pune.',
+    ],
+    faqs: [
+      {
+        question: 'Which tournament rubbers under ₹3,000 offer the best spin and speed in India?',
+        answer:
+          'Nittaku Fastarc C1 (₹2,995), XIOM Vega Pro (₹2,804), XIOM Vega Europe (₹2,910), Tibhar Aurus & Aurus Select (₹2,910), and Victas Ventus Limber (₹2,910) are among the strongest value-for-money tensor sheets under ₹3,000.',
+      },
+      {
+        question: 'Are competitive short pips and long pips available under ₹3,000?',
+        answer:
+          'Yes—TSP Curl P-3 (₹2,910), TSP Spectol (₹2,910), Victas Spinpips D1/D3 (₹2,910), and Donic Piranja Formula Tec (₹2,984) are all under ₹3,000.',
+      },
+      {
+        question: 'Can I save more on a complete custom build with two sub-₹3,000 rubbers?',
+        answer:
+          'Orders of ₹10,000+ qualify for promo code TTXCLUB5 for an extra 5% off, and every 3-piece custom blade + rubber order receives free VOC-free workshop assembly.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) => p.category === 'Rubbers' && Number(p.numericPrice) <= 3000
+      ),
+  },
+  {
+    slug: 'budget-custom-table-tennis-racket-builds-india',
+    title: 'Budget Custom Table Tennis Racket Builds India (Under ₹3K, ₹5K & ₹8K)',
+    h1: 'Complete Budget Custom Table Tennis Racket Builds in India',
+    description:
+      'Build a genuine custom table tennis racket under ₹3,000, ₹5,000, or ₹8,000 in India. Browse value blades under ₹2,500 and rubbers under ₹2,000 with free VOC-free gluing from Pune.',
+    keywords: [
+      'budget custom table tennis racket india',
+      'custom tt bat under 3000 india',
+      'custom tt bat under 5000 india',
+      'best value table tennis combo india',
+      'cheap custom table tennis bat india',
+    ],
+    filterCategory: 'All',
+    maxPrice: 2500,
+    intro: [
+      'Every player in India should be able to build a true custom racket at their budget—without paying inflated retail MRPs. Here are three real component builds using live TableTrex prices (all assembled free with VOC-free water-based glue and edge tape):',
+      '• Under ₹3,000 Starter Build: Tibhar Champ (₹1,217) + 2× Yinhe 9000 Training (₹793) = ₹2,803. • Under ₹4,500 Club Control Build: Donic Waldner Exclusive (₹1,682) + 2× Butterfly Flextra (₹1,200) = ₹4,082. • Under ₹7,500 Intermediate Spin Build: Donic Waldner Exclusive (₹1,682) + XIOM Vega Pro (₹2,804) + XIOM Vega Europe (₹2,910) = ₹7,396.',
+    ],
+    faqs: [
+      {
+        question: 'What is the cheapest genuine custom table tennis bat I can build on TableTrex?',
+        answer:
+          'A complete beginner custom racket using Tibhar Champ (₹1,217) and two Yinhe 9000 Training rubbers (₹793 each) totals ₹2,803 with free assembly and edge tape.',
+      },
+      {
+        question: 'What is the best custom table tennis bat under ₹5,000 in India?',
+        answer:
+          'Donic Waldner Exclusive (₹1,682) paired with two Butterfly Flextra sheets (₹1,200 each) is ₹4,082 total—balanced, controllable, and easy to upgrade later.',
+      },
+      {
+        question: 'Do you charge extra for gluing blade and rubbers together?',
+        answer:
+          'No. Every 3-piece custom blade + two rubbers order includes complimentary VOC-free water-based latex gluing, pressure rolling, edge sealing, and flush contour trimming from our Pune workshop.',
+      },
+    ],
+    getProducts: (products = ALL_PRODUCTS) =>
+      products.filter(
+        (p) =>
+          (p.category === 'Blades' && Number(p.numericPrice) <= 2500) ||
+          (p.category === 'Rubbers' && Number(p.numericPrice) <= 2000)
+      ),
   },
 ];
 
