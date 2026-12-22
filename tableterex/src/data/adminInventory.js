@@ -198,7 +198,7 @@ export const INITIAL_PDF_INVENTORY = [
   rubber('rub-p5-stiga-dna-pro', 'Stiga', 'Stiga DNA Pro', 'Stiga DNA PRO', 5, { red: 2, black: 3 }),
   rubber('rub-p5-stiga-dna-future-21', 'Stiga', 'Stiga DNA Future 2.1', 'Stiga DNA future 2.1', 5, { black: 3 }),
   rubber('rub-p5-stiga-dna-dragon-grip-23', 'Stiga', 'Stiga DNA Dragon Grip 2.3', 'Stiga DNA Dragon grip 2.3', 5, { red: 5 }),
-  rubber('rub-p5-stiga-pro-21', 'Stiga', 'Stiga Pro 2.1', 'Stiga Pro 2.1', 5, { red: 2, black: 1 }),
+  rubber('rub-p5-stiga-pro-21', 'Stiga', 'Stiga Mantra Pro 2.1', 'Stiga Pro 2.1', 5, { red: 2, black: 1 }),
 
   // ================= PAGE 6 — RUBBERS (Stiga, Saviga, Pips Kingdom, 729, Joola, Yinhe) =================
   rubber('rub-p6-stiga-professional-21', 'Stiga', 'Stiga DNA Pro S 2.1', 'Stiga professional 2.1', 6, { black: 4 }),
