@@ -37,25 +37,40 @@ export default function Hero() {
       </div>
 
       <div className="hero-content">
+        <div className="hero-text-badge">
+          BEST PRICES IN INDIA · EXTRA 5% OFF ₹10K+: TTXCLUB5
+        </div>
+
         <h1 className="hero-headline-wrap" style={{ marginTop: 0, fontWeight: 'inherit' }}>
-          <span className="hero-line-1 text-display">PLAY BEYOND</span>
-          <span className="hero-line-2 text-display hero-accent">LIMITS</span>
+          <span className="hero-line-1 text-display">BEST PRICE</span>
+          <span className="hero-line-2 text-display hero-accent">IN INDIA</span>
           <span style={{ position: 'absolute', width: '1px', height: '1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap' }}>
             {' '}— TableTrex India Table Tennis Blades, Rubbers &amp; Custom Rackets
           </span>
         </h1>
 
         <p className="hero-tagline">
-          Official gear across 21 global brands — Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, XIOM, DHS &amp; more. Insured Pan-India shipping &amp; free assembly.
+          Verified lower than TT Empire, TT Lover &amp; TT Bazaar on flagship Butterfly, Tibhar, Nittaku &amp; Yasaka gear. Live hologram proof, GST invoice &amp; 4–5 day Pan-India shipping.
         </p>
 
         <div className="hero-cta-group" style={{ flexWrap: 'wrap' }}>
           <Link href="/products" className="btn-primary" id="hero-btn-rackets">
-            SHOP RACKETS
+            SHOP ALL GEAR
+          </Link>
+          <Link href="/price-comparison" className="btn-outline" id="hero-btn-compare">
+            COMPARE PRICES
           </Link>
           <Link href="/builder" className="btn-outline" id="hero-btn-builder">
             BUILD CUSTOM BAT
           </Link>
+        </div>
+
+        <div className="hero-proof-strip" aria-label="Verified flagship prices and guarantees">
+          <span className="hero-proof-pill">Tenergy 05 ₹5,450</span>
+          <span className="hero-proof-pill">Dignics 09C ₹6,800</span>
+          <span className="hero-proof-pill">Tibhar MX-P ₹3,600</span>
+          <span className="hero-proof-pill">Hologram Proof</span>
+          <span className="hero-proof-pill">Free Gluing</span>
         </div>
       </div>
 

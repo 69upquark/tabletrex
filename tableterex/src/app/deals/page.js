@@ -483,16 +483,15 @@ export default function DealsPage() {
 
           <header className="deals-hero">
             <span className="deals-eyebrow">
-              [ WHOLESALE-DIRECT INDIA PRICING · INSURED PAN-INDIA SHIPPING ]
+              [ BEST READY-STOCK PRICES IN INDIA · CODE: TTXCLUB5 · 5% OFF ₹10K+ ]
             </span>
             <h1 className="deals-h1">
-              Pro Table Tennis Deals &amp; Biggest Rupee Savings
+              Best-Price Ready Stock &amp; Biggest Rupee Savings
             </h1>
             <p className="deals-hero-copy">
-              Every Butterfly, Nittaku, Donic, and Tibhar blade, rubber, and racket on
-              TableTrex carries transparent MRP-to-offer savings — plus Free VOC-Free
-              Assembly &amp; Edge Tape on custom combos and Insured Pan-India Express
-              Shipping on every order.
+              Verified lower than TT Empire, TT Lover &amp; TT Bazaar on flagship
+              Butterfly, Tibhar, Nittaku &amp; Yasaka gear — with live hologram proof,
+              GST tax invoice, Free VOC-Free Assembly &amp; 4–5 day Pan-India shipping.
             </p>
             <div className="deals-hero-actions">
               <a href="#pro-savings" className="deals-btn deals-btn-orange">

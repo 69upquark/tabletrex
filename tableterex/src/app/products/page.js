@@ -789,11 +789,11 @@ export default function ProductsPage() {
           </h1>
 
           <div className="hero-text-badge">
-            WHOLESALE PRICES · GENUINE GEAR
+            BEST PRICES IN INDIA · CODE: TTXCLUB5 (5% OFF ₹10K+)
           </div>
 
           <p className="hero-tagline">
-            Shop genuine blades, rubbers, bats, and balls from authorized Indian batches.
+            463 genuine blades, rubbers &amp; bats — verified lower than TT Empire, TT Lover &amp; TT Bazaar. Live hologram proof, GST invoice &amp; 4–5 day Pan-India shipping.
           </p>
 
           <div className="hero-cta-group">
