@@ -212,17 +212,17 @@ export default function FloatingConcierge() {
     );
 
     const lines = [
-      'Hi TableTrex Coach! 👋 I used TrexBot Equipment Finder:',
+      'Hi TableTrex! I am ready to buy and would like to confirm stock & payment QR for:',
       '',
       `💰 Budget: ${activeBudget.label}`,
       `🏓 Play Style: ${style}`,
-      '✨ Top Verified Picks:',
+      '✨ Selected Picks:',
       ...pickLines,
       '',
       `🔗 Page: ${currentPath}`,
       sourceLabel && sourceLabel !== 'Direct' ? `📣 Source: ${sourceLabel}` : null,
       '',
-      'Can you confirm stock & best assembled setup under this budget?',
+      'Please share availability & payment QR to place this order.',
     ].filter(Boolean);
 
     return `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -388,7 +388,7 @@ export default function FloatingConcierge() {
               TrexBot · Gear Help
             </div>
             <div style={{ fontSize: '0.65rem', color: 'rgba(245, 240, 232, 0.65)' }}>
-              Ask for blade, rubber or budget recommendations.
+              Order enquiries only — message when ready to buy.
             </div>
           </div>
         </div>
@@ -608,32 +608,34 @@ export default function FloatingConcierge() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => handleAddToBag(product)}
-                  aria-label={`Add ${product.name} to bag`}
+                <Link
+                  href={`/products/${product.id}`}
+                  aria-label={`View ${product.name}`}
                   style={{
-                    padding: '6px 9px',
+                    padding: '6px 10px',
                     borderRadius: '6px',
                     border: 'none',
-                    background: isAdded ? '#1E7E34' : '#111110',
+                    background: '#111110',
                     color: '#F5F0E8',
                     fontSize: '0.67rem',
                     fontWeight: 800,
                     letterSpacing: '0.04em',
-                    cursor: 'pointer',
+                    textDecoration: 'none',
                     whiteSpace: 'nowrap',
                     flexShrink: 0,
                   }}
                 >
-                  {isAdded ? '✓ Added' : '+ Bag'}
-                </button>
+                  View →
+                </Link>
               </div>
             );
           })}
         </div>
 
         {/* WhatsApp & Builder Footer */}
+        <div style={{ fontSize: '0.64rem', color: '#7a6352', fontWeight: 600, marginBottom: '6px', textAlign: 'center' }}>
+          Please message on WhatsApp only if you are ready to place an order.
+        </div>
         <div style={{ display: 'flex', gap: '6px', alignItems: 'center' }}>
           <a
             href={buildCoachWhatsAppUrl()}
@@ -656,7 +658,7 @@ export default function FloatingConcierge() {
             }}
           >
             <WhatsAppIcon size={14} />
-            <span>Chat Coach on WhatsApp →</span>
+            <span>Ready to Buy? WhatsApp →</span>
           </a>
           <Link
             href="/builder"
