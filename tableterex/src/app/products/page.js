@@ -853,6 +853,61 @@ export default function ProductsPage() {
         </div>
       </section>
 
+      {/* ── 5. SHOP BY CATEGORY ── */}
+      <section className="nl-categories-section" id="categories">
+        <div className="nl-section-header">
+          <div>
+            <span className="nl-mono-label">EQUIPMENT CATEGORIES</span>
+            <h2 className="nl-section-title nl-serif">Find Equipment for Every Style</h2>
+          </div>
+          {hasAnyFilter ? (
+            <button
+              type="button"
+              className="nl-view-all-link"
+              style={{ background: 'none', border: 'none', cursor: 'pointer' }}
+              onClick={resetAllFilters}
+            >
+              Clear Filter {activeCategory ? `(${activeCategory})` : ''} ✕
+            </button>
+          ) : (
+            <a href="#bestsellers" className="nl-view-all-link">
+              View all →
+            </a>
+          )}
+        </div>
+
+        <div className="nl-categories-grid">
+          {CATEGORIES.map((cat) => {
+            const isSelected = activeCategory === cat.name;
+            return (
+              <button
+                key={cat.name}
+                type="button"
+                className={`nl-cat-feature-card nl-theme-${cat.theme}${isSelected ? ' is-selected' : ''}`}
+                onClick={() => {
+                  const nextCat = isSelected ? null : cat.name;
+                  setActiveCategory(nextCat);
+                  setVisibleCount(24);
+                  const el = document.getElementById('bestsellers');
+                  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+              >
+                <div className="nl-cat-content">
+                  <div className="nl-cat-titles">
+                    <span className="nl-cat-title-bold">{cat.titleBold}</span>
+                    <span className="nl-cat-title-light">{cat.titleLight}</span>
+                  </div>
+                </div>
+
+                <div className="nl-cat-img-wrapper">
+                  <img src={cat.img} alt={cat.name} className="nl-cat-hero-img" loading="lazy" />
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* ── 7. BESTSELLERS / PRODUCT CATALOG GRID ── */}
       <section className="nl-bestsellers-section" id="bestsellers">
         <div className="nl-section-header" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '18px' }}>
