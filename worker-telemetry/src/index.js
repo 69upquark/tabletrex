@@ -424,33 +424,36 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
       const totalInr = toFiniteNumber(payload.total_inr ?? payload.totalInr ?? payload.value_inr ?? payload.value ?? meta.total_inr, 0);
       const itemsJson = serializeJsonField(payload.items ?? payload.items_json ?? meta.items, 8192);
 
-      statements.push(
-        db
-          .prepare(
-            `INSERT INTO orders (
+      const phoneDigits = String(customerPhone || '').replace(/\D/g, '');
+      if (phoneDigits.length >= 10) {
+        statements.push(
+          db
+            .prepare(
+              `INSERT INTO orders (
               ts, day_ist, order_ref, customer_name, customer_phone, customer_email, city_pincode,
               payment_method, free_assembly, promo_code, total_inr, items_json,
               source, campaign, ref, status
             ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, ?12, ?13, ?14, ?15, 'initiated')`
-          )
-          .bind(
-            nowMs,
-            dayIst,
-            orderRef,
-            customerName,
-            customerPhone,
-            customerEmail,
-            cityPincode,
-            paymentMethod,
-            freeAssembly,
-            promoCode,
-            totalInr,
-            itemsJson,
-            source,
-            campaign,
-            ref
-          )
-      );
+            )
+            .bind(
+              nowMs,
+              dayIst,
+              orderRef,
+              customerName,
+              customerPhone,
+              customerEmail,
+              cityPincode,
+              paymentMethod,
+              freeAssembly,
+              promoCode,
+              totalInr,
+              itemsJson,
+              source,
+              campaign,
+              ref
+            )
+        );
+      }
 
       notifySummary = {
         type: 'whatsapp_order',

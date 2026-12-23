@@ -301,7 +301,19 @@ export default function StoreDrawer({
     };
   };
 
-  const handleWhatsAppCheckout = () => {
+  const handleWhatsAppCheckout = (event) => {
+    const cleanName = (customer.name || '').trim();
+    const digits = (customer.phone || '').replace(/\D/g, '');
+    if (!cleanName || digits.length < 10) {
+      if (event && typeof event.preventDefault === 'function') {
+        event.preventDefault();
+      }
+      setDirectOrderError(
+        'Please enter your Full Name and 10-digit Mobile Number above — we will call you, share the payment QR, and confirm your order enquiry.'
+      );
+      return;
+    }
+    setDirectOrderError('');
     const orderRef = buildOrderRef();
     const { orderItems, payload } = buildOrderPayload(orderRef, isDesktop ? 'WA Web' : '');
 
