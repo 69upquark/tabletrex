@@ -589,3 +589,5 @@
     right: 10px;
   }
 }
+
+.rl button:disabled { cursor: progress; opacity: 0.65; }

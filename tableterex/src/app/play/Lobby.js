@@ -81,6 +81,7 @@ export function Invite({ seed, score }) {
   );
 }
 export default function Lobby() {
+  const [ready, setReady] = useState(false);
   const [screen, show] = useState('home');
   const [options, setOptions] = useState(defaults);
   const [gear, setGear] = useState(null);
@@ -105,6 +106,7 @@ export default function Lobby() {
   }
   useEffect(() => {
     function init() {
+      setReady(true);
       try {
         const stored = JSON.parse(localStorage.getItem('rl-gear'));
         if (
@@ -169,7 +171,7 @@ export default function Lobby() {
             ) : (
               <button onClick={home}>← &nbsp; Lobby</button>
             )}
-            <button onClick={() => show('settings')} aria-label="Settings">
+            <button disabled={!ready} onClick={() => show('settings')} aria-label="Settings">
               <Icon name="settings" />
             </button>
           </div>
@@ -180,12 +182,13 @@ export default function Lobby() {
                   TABLETRE<span>X</span>
                   <small>RALLY LAB</small>
                 </h1>
-                <div className="rl-stack">
-                  <button className="rl-primary" onClick={() => show('bot')}>
+                <div className="rl-stack" aria-busy={!ready}>
+                  <button disabled={!ready} className="rl-primary" onClick={() => show('bot')}>
                     <Icon name="bot" />
                     Play bot
                   </button>
                   <button
+                    disabled={!ready}
                     onClick={() => {
                       setChallenge({ seed: Math.floor(Math.random() * 999999) + 1 });
                       show('invite');
@@ -194,16 +197,16 @@ export default function Lobby() {
                     <Icon name="invite" />
                     Invite friend
                   </button>
-                  <button onClick={() => start('practice', gear, true)}>
+                  <button disabled={!ready} onClick={() => start('practice', gear, true)}>
                     <Icon name="practice" />
                     Practice
                   </button>
-                  <button onClick={() => show('gear')}>
+                  <button disabled={!ready} onClick={() => show('gear')}>
                     <Icon name="gear" />
                     My racket
                   </button>
                 </div>
-                <button className="rl-text" onClick={() => show('training')}>
+                <button disabled={!ready} className="rl-text" onClick={() => show('training')}>
                   Training &amp; serve lessons &nbsp; →
                 </button>
                 <p>{gear?.items[0].name || 'Neutral practice racket'} · Generic</p>

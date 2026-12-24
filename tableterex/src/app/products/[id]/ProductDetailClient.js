@@ -671,7 +671,7 @@ export default function ProductDetailClient({ productId }) {
               {showWorkshopGluing && (
                 <Link prefetch={false} className="pd-lab-link"
                   href={'/play?sku=' + encodeURIComponent(product.id) + '&color=' + encodeURIComponent(selectedColor)}>
-                  Try in 3D &middot; Rally Lab &nearr;
+                  Try in 3D &middot; Rally Lab &#8599;
                 </Link>
               )}
 
