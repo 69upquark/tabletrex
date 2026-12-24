@@ -1,0 +1,18 @@
+{
+  "name": "tabletrex-rally",
+  "main": "index.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "tabletrex.in/rally-live/*", "zone_name": "tabletrex.in" },
+    { "pattern": "www.tabletrex.in/rally-live/*", "zone_name": "tabletrex.in" }
+  ],
+  "durable_objects": {
+    "bindings": [{ "name": "ROOMS", "class_name": "RallyRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["RallyRoom"] }],
+  "ratelimits": [
+    { "name": "OPENS", "namespace_id": "5521", "simple": { "limit": 60, "period": 60 } }
+  ]
+}

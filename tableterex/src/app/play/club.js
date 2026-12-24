@@ -386,3 +386,32 @@ export function replayPlayer(source, handedness) {
     },
   };
 }
+
+// The second opponent shares Kai's geometry. Its animation mixer is scoped
+// to its own skeleton so duplicate bone names never affect the first player.
+export function doublesPartner(source, club) {
+  const scene = clone(source.scene);
+  const find = name => scene.getObjectByName(name);
+  find('Kai_Rig').name = 'RallyRig';
+  const model = find('Kai');
+  model.frustumCulled = false;
+  model.material = model.material.clone();
+  model.material.onBeforeCompile = shader => {
+    shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>',
+      `#include <color_vertex>
+       if (vColor.g > vColor.r * 1.6 && vColor.b > vColor.r * 1.4) {
+         vColor.rgb = vec3(vColor.g * 2.4, vColor.g * 0.44, vColor.r);
+       }`);
+  };
+  const mixer = new T.AnimationMixer(scene);
+  mixer.clipAction(source.animations[0]).play();
+  const play = athlete({ scene, find, opponent: club.opponent.clone(), mixer, kai: true }, 'Kai');
+  club.scene.add(scene);
+  return {
+    play,
+    dispose() {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(scene);
+    },
+  };
+}

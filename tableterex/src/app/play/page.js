@@ -4,7 +4,7 @@ import './rally.css';
 export const metadata = {
   title: { absolute: 'Rally Lab | Play Table Tennis Online · TableTrex' },
   description:
-    'Play 3D table tennis in a Pune training hall. Practise serves, challenge a bot and review your returns for free.',
+    'Play 3D table tennis in a Pune training hall. Create a private 1v1 or 2v2 room, practise serves or challenge a bot for free.',
   alternates: { canonical: 'https://tabletrex.in/play' },
   openGraph: {
     title: 'TableTrex / Rally Lab',

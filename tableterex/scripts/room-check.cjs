@@ -1,0 +1,88 @@
+// Run against a local Wrangler instance or explicitly specify the public host.
+const WebSocket = require('next/dist/compiled/ws');
+const assert = require('node:assert/strict');
+const origin = process.argv[2] || 'http://127.0.0.1:8791';
+const peers = [];
+const sleep = n => new Promise(resolve => setTimeout(resolve, n));
+async function until(check, timeout = 9000) {
+  const end = Date.now() + timeout;
+  while (!check()) {
+    if (Date.now() > end) throw Error('Timeout: ' + check);
+    await sleep(30);
+  }
+}
+async function join(path, name) {
+  const socket = new WebSocket(origin.replace('http', 'ws') + '/rally-live/' + path, { origin });
+  const send = (type, data) => socket.send(JSON.stringify({ type, ...data }));
+  const peer = { send, socket };
+  peers.push(peer);
+  socket.onopen = () => send('join', { name, token: crypto.randomUUID() });
+  socket.onmessage = ({ data }) => {
+    const result = JSON.parse(data);
+    peer[result.type] = result;
+  };
+  socket.onerror = e => console.error(e.message);
+  await until(() => peer.room || peer.error);
+  return peer;
+}
+async function check() {
+  const a = await join('create/4/5', 'A');
+  const path = 'join/' + a.room.code;
+  const b = await join(path, 'B');
+  const c = await join(path, 'C');
+  const d = await join(path, 'D');
+  const extra = await join(path, 'Fifth');
+  assert.match(extra.error.error, /full/);
+  a.send('partner', { seat: 1 });
+  await until(() => b.room.me === 2 && c.room.me === 1);
+  const four = [a, b, c, d];
+  for (const p of four) p.send('ready', { ready: true });
+  await until(() => a.room.players.every(p => p.ready));
+  b.send('start');
+  await sleep(300);
+  assert.equal(a.room.game, null);
+  a.send('start');
+  await until(() => four.every(p => p.frame?.phase === 'serve'));
+  b.send('serve');
+  await sleep(250);
+  assert.equal(a.frame.phase, 'serve');
+  a.send('serve');
+  await until(() => four.every(p => p.frame?.score[0] === 1));
+  for (const p of four) p.send('leave');
+  console.log('Doubles passed. Teams, full room, host and serve permissions, synchronized scoring.');
+
+  const left = await join('create/2/5', 'Left');
+  const right = await join('join/' + left.room.code, 'Right');
+  const two = [left, right];
+  const ready = async () => {
+    for (const p of two) p.send('ready', { ready: true });
+    await until(() => left.room.players.every(p => p.ready));
+    left.send('start');
+    await until(() => left.frame?.phase === 'serve' && !left.frame.score.some(Boolean));
+  };
+  await ready();
+  for (let i = 0; i < 5; i++) {
+    await until(() => left.frame.phase === 'serve');
+    right.send('input', { x: 0.87 });
+    left.send('input', { x: 0 });
+    // On the right team's serve, aim centrally then pull away before the return.
+    const serving = left.frame.server;
+    if (serving === 1) right.send('input', { x: 0 });
+    two[serving].send('serve');
+    if (serving === 1) {
+      await until(() => right.frame.phase === 'live');
+      right.send('input', { x: 0.87 });
+    }
+    await until(() => two.every(p => p.frame.score[0] === i + 1));
+  }
+  await until(() => two.every(p => p.room.game?.phase === 'done'));
+  await ready();
+  assert.equal(left.frame.server, 1);
+  console.log('Singles passed. Finished 5–0 and restarted with the opposite server.');
+}
+check().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => {
+  for (const p of peers) if (p.socket.readyState === WebSocket.OPEN) {
+    p.send('leave');
+    p.socket.close();
+  }
+});

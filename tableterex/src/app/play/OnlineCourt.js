@@ -1,0 +1,172 @@
+import { useEffect, useRef, useState } from 'react';
+import { court } from './court';
+import { clamp } from './simulation.mjs';
+
+function displayFrame(frame, team, hand, input, me) {
+  const { pads, turn, phase, t, server, left } = frame;
+  const dir = team ? -1 : 1;
+  const ball = { x: dir * frame.ball[0], y: frame.ball[1], z: dir * frame.ball[2] };
+  const serving = phase === 'serve' || phase === 'toss';
+  const toss = phase === 'toss' ? clamp(1 - left / 0.83, 0, 1) : 0;
+  // Each team watches the player's end that is currently in rotation.
+  const near = turn % 2 === team ? turn : (turn + 1) % pads.length;
+  const far = turn % 2 !== team ? turn : (turn + 1) % pads.length;
+  const ownServe = serving && server === near;
+  const [, hit, swing] = pads[near];
+  const drive = Math.max(0, 1 - Math.abs(t - Math.max(hit, swing) - 0.07) / 0.21);
+  const contact = clamp((ball.z - 0.76) / 0.57, 0, 1);
+  const rest = ownServe ? 1 - Math.min(1, toss * 1.4) : phase === 'break' ? 1 : 0;
+  const player = {
+    x: ownServe ? ball.x + (0.44 * hand - ball.x) * rest :
+      rest ? 0.44 * hand : near === me ? input : pads[near][0],
+    y: ownServe ? 0.135 * rest + ball.y * (1 - rest) :
+      rest ? 0.135 : 0.23 + (Math.max(0.075, ball.y) - 0.23) * contact,
+    z: ownServe ? 1.507 + 0.074 * rest : 1.405 + rest * 0.176 - 0.05 * drive,
+    ready: ownServe ? Math.max(0, 1 - toss * 3) : 0, palmX: ball.x,
+    lift: ownServe ? Math.sin(Math.PI * Math.min(1, toss * 3)) : 0,
+    rest, drive, pitch: 0, yaw: 0, face: 1, turn: 1,
+  };
+  function opponent(i) {
+    const active = i === far;
+    const age = t - pads[i][1];
+    const service = server === i && serving;
+    // Give each opponent a stable shirt and a clear lane behind the hitter.
+    const bench = i < 2 ? 1 : -1;
+    const x = service ? ball.x : active ? -pads[i][0] : bench * 1.06;
+    const reach = clamp((-ball.z - 0.6) / 0.75, 0, 1);
+    return { x, stance: x, stride: 0, z: active ? -1.405 : -1.98, age,
+      y: active ? 0.24 + (Math.max(0.07, ball.y) - 0.24) * reach : 0.18,
+      prep: service ? toss : turn === i ? reach : 0, backhand: x > 0, service };
+  }
+  const bot = opponent(1 - team);
+  return { t, ball, player, bot, other: bot.age,
+    partner: pads.length === 4 ? opponent(3 - team) : null };
+}
+
+export default function OnlineCourt({ room, stream, source, options, send, onLeave, onError }) {
+  const canvas = useRef(null);
+  const [hud, setHud] = useState(room.game);
+  const me = room.me, team = me % 2;
+  const doubles = room.players.length === 4;
+  const control = useRef({ x: 0 });
+  const act = () => {
+    const state = stream.current;
+    if (state?.turn !== me) return;
+    if (state.phase === 'serve') send({ type: 'serve' });
+    if (state.phase === 'live') send({ type: 'input', x: control.current.x, swing: true });
+  };
+  function move(e) {
+    if (e.pointerType !== 'mouse' && !e.buttons) return;
+    const rect = canvas.current.getBoundingClientRect();
+    const scale = Math.min(rect.width * 0.85, rect.height * 1.5);
+    control.current.x = clamp((e.clientX - rect.left - rect.width / 2) * 1.525 / scale, -0.93, 0.93);
+  }
+  useEffect(() => {
+    let view;
+    try {
+      view = court(canvas.current, { ...options, mode: 'match', style: 'Kai', doubles }, source);
+    } catch {
+      onError('Court unavailable. Enable WebGL and reload.');
+      return;
+    }
+    const keys = new Set();
+    const down = e => {
+      if (e.target.tagName === 'BUTTON' && e.target.matches(':focus-visible')) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        if (!e.repeat) act();
+      }
+      keys.add(e.code);
+    };
+    const up = e => keys.delete(e.code);
+    const clear = () => keys.clear();
+    window.addEventListener('keydown', down);
+    window.addEventListener('keyup', up);
+    window.addEventListener('blur', clear);
+    let id, prev = performance.now(), lastSend = 0, lastX, lastHud, state;
+    const trail = [];
+    const c = control.current;
+    function draw(now) {
+      id = requestAnimationFrame(draw);
+      const frame = stream.current;
+      if (!frame) return;
+      const dt = clamp((now - prev) / 1000, 0, 0.1);
+      prev = now;
+      view.pace(dt);
+      const axis = Number(keys.has('ArrowRight') || keys.has('KeyD')) -
+        Number(keys.has('ArrowLeft') || keys.has('KeyA'));
+      c.x = clamp(c.x + axis * dt * 1.45 * options.sensitivity, -0.93, 0.93);
+      if (now - lastSend > 40 && c.x !== lastX) {
+        send({ type: 'input', x: c.x });
+        lastX = c.x;
+        lastSend = now;
+      }
+      const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left)].join('/');
+      if (tag !== lastHud) {
+        setHud(frame);
+        lastHud = tag;
+      }
+      const next = displayFrame(frame, team, options.hand, c.x, me);
+      if (state && frame.t > 0 && frame.t >= state.t) {
+        const follow = 1 - Math.exp(-dt * 32);
+        for (const key of ['ball', 'player', 'bot', 'partner']) {
+          if (!next[key]) continue;
+          const blend = key === 'bot' || key === 'partner' ? 1 - Math.exp(-dt * 13) : follow;
+          for (const k of ['x', 'y', 'z', 'stance', 'rest', 'ready']) {
+            if (Number.isFinite(next[key][k])) next[key][k] += (state[key][k] - next[key][k]) * (1 - blend);
+          }
+        }
+      }
+      state = next;
+      if (frame.phase !== 'live') trail.length = 0;
+      else if (trail.at(-1)?.t !== frame.t) {
+        trail.push({ t: frame.t, ball: next.ball });
+        if (trail.length > 9) trail.shift();
+      }
+      view.draw(next, false, trail);
+    }
+    id = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('keydown', down);
+      window.removeEventListener('keyup', up);
+      window.removeEventListener('blur', clear);
+      view.dispose();
+    };
+    // The room and assets stay fixed for the match. Frames flow through stream.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const yourTurn = hud.turn === me;
+  const serve = hud.phase === 'serve';
+  const label = i => room.players[i]?.name;
+  const title = hud.phase === 'break' ?
+    (hud.winner === null ? 'Let' : hud.winner === team ? 'Point won' : 'Point lost') :
+    yourTurn ? (serve ? 'Your serve' : hud.phase === 'toss' ? 'Serving' : 'Your return') :
+      label(hud.turn) + (serve ? ' serves' : ' to play');
+  return (
+    <>
+      <canvas ref={canvas} aria-label="Online table tennis" onPointerMove={move}
+        onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
+        onPointerUp={act} />
+      <div className="rl-score">
+        {[team, 1 - team].map(k => <div key={k}>
+          <span>{doubles ? 'Team ' + (k ? 'B' : 'A') : k === team ? 'You' : label(k)}
+            {k === hud.server % 2 && ' •'}</span><b>{hud.score[k]}</b>
+        </div>)}
+        <small>Room {room.code} · To {room.limit}</small>
+      </div>
+      <button className="rl-pause" onClick={onLeave}>Leave</button>
+      <div className="rl-cue" role="status">
+        {serve && yourTurn ?
+          <button className="rl-primary" onClick={e => { e.currentTarget.blur(); act(); }}>
+            Serve · {Math.ceil(hud.left)}
+          </button> :
+          <span className={'rl-remaining' + (yourTurn ? ' active' : '')}>
+            {title}{hud.phase === 'break' && hud.reason !== 'Let' && ' · ' + hud.reason}
+          </span>}
+        {doubles && <small>You · Team {team ? 'B' : 'A'} · Partner {label((me + 2) % 4)}</small>}
+      </div>
+    </>
+  );
+}

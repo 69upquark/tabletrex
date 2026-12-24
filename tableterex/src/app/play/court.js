@@ -1,7 +1,7 @@
 ﻿import * as T from 'three';
 
 const v = (...args) => new T.Vector3(...args);
-import { assemble, athlete, replayPlayer } from './club';
+import { assemble, athlete, replayPlayer, doublesPartner } from './club';
 function part(parent, geometry, color, x = 0, y = 0, z = 0) {
   const material = color.isMaterial ? color : new T.MeshStandardMaterial({ color, roughness: 0.78 });
   const m = new T.Mesh(geometry, material);
@@ -230,7 +230,7 @@ export function court(canvas, options, source, preview = false) {
     }
   }
   paint(1);
-  let draw, replay;
+  let draw, replay, partner;
   if (preview) {
     grip.visible = false;
     camera.position.set(0, 0, 0.62);
@@ -259,6 +259,8 @@ export function court(canvas, options, source, preview = false) {
       limb(scene, 0x17191c, v(0, 0.24, -1.69), v(0, 0.24, -1.49), 0.076, 0.064);
       oval(scene, 0x080808, 0.047, 0.047, 0.012, 0, 0.24, -1.48);
     }
+    if (options.doubles && source.kai) partner = doublesPartner(source.kai, club);
+    const partnerFeet = partner && softShadow(scene, 1.55, 1, 0.61);
     const ball = find('Ball');
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
     const nearFeet = softShadow(scene, 1.5, 0.92, 0.63);
@@ -316,6 +318,10 @@ export function court(canvas, options, source, preview = false) {
         camera.lookAt(0, 0.051, 0);
       }
       player?.(bot, other, b, t || 0);
+      if (partner && state.partner) {
+        partner.play(state.partner, state.partner.age, b, t);
+        partnerFeet.position.set(state.partner.stance, -0.756, state.partner.z - 0.55);
+      }
       feet.position.set(bot.stance || 0, -0.756, bot.z - 0.55);
       for (const { foot, shadow } of shoes) {
         shadow.visible = !!player;
@@ -343,7 +349,7 @@ export function court(canvas, options, source, preview = false) {
       // Centre of the palm is the launch point. Keep the follow-through clear of the falling ball.
       palm.visible = p.ready > 0;
       palm.position.set(
-        -h * (0.12 + 0.27 * release),
+        (p.palmX ?? -h * 0.12) - h * 0.27 * release,
         0.271 + 0.059 * p.lift - 0.4 * release,
         1.48 + 0.17 * release,
       );
@@ -449,6 +455,7 @@ export function court(canvas, options, source, preview = false) {
         m.material?.map?.dispose();
         m.material?.dispose();
       });
+      partner?.dispose();
       replay?.dispose();
       club.dispose();
       renderer.dispose();

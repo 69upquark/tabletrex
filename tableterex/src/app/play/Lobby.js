@@ -21,6 +21,7 @@ function withClub(load, kai = false) {
     { ssr: false, loading },
   );
 }
+const Multiplayer = dynamic(() => import('./Multiplayer'), { ssr: false, loading });
 const KaiMatch = withClub(() => import('./Game'), true);
 const StandardGame = withClub(() => import('./Game'));
 const Gear = withClub(() => import('./Gear'));
@@ -134,7 +135,8 @@ export default function Lobby() {
           update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast });
       } catch {}
       const link = location.hash.match(/^#drill=(\d{1,9})(?:-(10|[0-9]))?$/);
-      if (link) {
+      if (/^#(?:room=|multiplayer$)/i.test(location.hash)) show('online');
+      else if (link) {
         setChallenge({ seed: +link[1] || 42, target: link[2] === undefined ? null : +link[2] });
         show('invite');
       } else if (new URLSearchParams(location.search).has('sku')) show('gear');
@@ -143,7 +145,7 @@ export default function Lobby() {
   }, []);
   useEffect(() => {
     function key(e) {
-      if (e.key === 'Escape' && screen !== 'game') show('home');
+      if (e.key === 'Escape' && screen !== 'game' && screen !== 'online') show('home');
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -167,7 +169,9 @@ export default function Lobby() {
   };
   return (
     <main className={'rl rl-' + screen}>
-      {screen === 'game' ? (
+      {screen === 'online' ? (
+        <Multiplayer options={{ ...options, red: gear?.red !== false }} exit={home} />
+      ) : screen === 'game' ? (
         <Game
           key={round}
           options={options}
@@ -203,15 +207,12 @@ export default function Lobby() {
                     <Icon name="bot" />
                     Play bot
                   </button>
-                  <button
-                    disabled={!ready}
-                    onClick={() => {
-                      setChallenge({ seed: Math.floor(Math.random() * 999999) + 1 });
-                      show('invite');
-                    }}
-                  >
+                  <button disabled={!ready} aria-label="Multiplayer" onClick={() => {
+                    history.replaceState(history.state, '', '/play#multiplayer');
+                    show('online');
+                  }}>
                     <Icon name="invite" />
-                    Invite friend
+                    Multiplayer <small className="rl-formats">1v1 · 2v2</small>
                   </button>
                   <button disabled={!ready} onClick={() => start('practice', gear, true)}>
                     <Icon name="practice" />
@@ -288,6 +289,10 @@ export default function Lobby() {
                 {screen === 'training' && (
                   <>
                     <h2>Training</h2>
+                    <button onClick={() => {
+                      setChallenge({ seed: Math.floor(Math.random() * 999999) + 1 });
+                      show('invite');
+                    }}>Friend challenge · 10 balls</button>
                     {choose('Feed', 'feed', ['Flat', 'Topspin', 'Backspin'])}
                     {choose(
                       'Placement',
