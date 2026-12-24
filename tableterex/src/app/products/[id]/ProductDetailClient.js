@@ -884,14 +884,12 @@ export default function ProductDetailClient({ productId }) {
                         {originFlag} {product.origin || 'Imported'}
                       </td>
                     </tr>
-                    <tr>
-                      <td className="pd-specs-k">ITTF Approval Status</td>
-                      <td className="pd-specs-v">
-                        {showIttfBadge
-                          ? 'Official ITTF Tournament Certified Stamp'
-                          : 'Approval not specified'}
-                      </td>
-                    </tr>
+                    {showIttfBadge && (
+                      <tr>
+                        <td className="pd-specs-k">ITTF Approval Status</td>
+                        <td className="pd-specs-v">Official ITTF Tournament Certified Stamp</td>
+                      </tr>
+                    )}
                     <tr>
                       <td className="pd-specs-k">Fulfillment &amp; Seller</td>
                       <td className="pd-specs-v">Independent Specialist Retailer (TableTrex, Pune)</td>

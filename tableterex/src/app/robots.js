@@ -27,7 +27,7 @@ export default function robots() {
     rules: allowedCrawlers.map((userAgent) => ({
       userAgent,
       allow: '/',
-      disallow: ['/api/', '/stats', '/admin'],
+      disallow: ['/api/', '/stats', '/admin', '/*?sort=', '/*?filter='],
     })),
     sitemap: `${SITE_URL}/sitemap.xml`,
     host: 'tabletrex.in',

@@ -11,7 +11,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Tenergy 05 vs Dignics 09C: Which Pro Rubber Should You Buy in India?',
     shortTitle: 'Tenergy 05 vs Dignics 09C',
     seoDescription:
-      'Compare Butterfly Tenergy 05 (₹5,450) vs Dignics 09C (₹6,700) in India. Side-by-side speed, spin, sponge hardness, tacky-hybrid vs classic spring sponge breakdown & buyer verdict.',
+      'Compare Butterfly Tenergy 05 (₹5,450) vs Dignics 09C (₹6,800) in India. Side-by-side speed, spin, sponge hardness, tacky-hybrid vs classic spring sponge breakdown & buyer verdict.',
     category: 'Rubbers',
     leftId: 'tt-but-039',
     rightId: 'tt-but-045',
@@ -93,9 +93,9 @@ export const COMPARISON_MATCHUPS = [
     chooseRightBullets: [
       'You want the most proven World Tour blade architecture ever built.',
       'You prefer slightly softer wood dwell for heavy opening loops and tacky rubbers.',
-      'You save ₹318 while getting the iconic blue-black Viscaria flared handle.',
+      'You save ₹300 while getting the iconic blue-black Viscaria flared handle.',
     ],
-    priceNote: 'Save ₹318 with Butterfly VISCARIA FL',
+    priceNote: 'Save ₹300 with Butterfly VISCARIA FL',
     faqs: [
       {
         question: 'Do Butterfly Timo Boll ALC and Viscaria use the exact same wood and carbon plies?',
@@ -173,7 +173,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Tibhar Evolution MX-P vs Butterfly Tenergy 05: German Power vs Japanese Spin',
     shortTitle: 'Evolution MX-P vs Tenergy 05',
     seoDescription:
-      'Tibhar Evolution MX-P (₹3,818) vs Butterfly Tenergy 05 (₹5,450) head-to-head. Compare catapult, arc height, flat-hit power, and save ₹1,632 per sheet.',
+      'Tibhar Evolution MX-P (₹3,600) vs Butterfly Tenergy 05 (₹5,450) head-to-head. Compare catapult, arc height, flat-hit power, and save ₹1,850 per sheet.',
     category: 'Rubbers',
     leftId: 'tt-tib-251',
     rightId: 'tt-but-039',
@@ -190,20 +190,20 @@ export const COMPARISON_MATCHUPS = [
       hardness: '36° Spring Sponge (High-Arc Topspin)',
     },
     verdictLeft:
-      'Best for fast-attacking loop-drivers who hit flatter through the ball and want scorching speed for ₹1,792 less.',
+      'Best for fast-attacking loop-drivers who hit flatter through the ball and want scorching speed for ₹1,850 less.',
     verdictRight:
       'Best for spin-first loopers who open heavy against backspin and want maximum safety over the net.',
     chooseLeftBullets: [
       'You hit fast, penetrating drives and explosive third-ball finishes.',
       'You play slightly flatter backhand punches and aggressive counter-blocks.',
-      'You want pro-tour speed while saving ₹1,792 per rubber sheet.',
+      'You want pro-tour speed while saving ₹1,850 per rubber sheet.',
     ],
     chooseRightBullets: [
       'You brush the ball thinly for heavy topspin against heavy chop or push.',
       'You want a slightly higher arc and longer topsheet longevity.',
       'You prefer Butterfly Spring Sponge consistency across varying humidity.',
     ],
-    priceNote: 'Save ₹1,632 with Tibhar EVOLUTION MX-P',
+    priceNote: 'Save ₹1,850 with Tibhar EVOLUTION MX-P',
     faqs: [
       {
         question: 'Is Tibhar Evolution MX-P faster than Butterfly Tenergy 05?',
@@ -227,7 +227,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Dignics 09C vs Tibhar Evolution MX-P: Hybrid Grip vs Pure Speed',
     shortTitle: 'Dignics 09C vs Evolution MX-P',
     seoDescription:
-      'Compare Butterfly Dignics 09C (₹6,700) vs Tibhar Evolution MX-P (₹3,818). Tacky-hybrid spin control vs explosive German tensor speed — save ₹2,882.',
+      'Compare Butterfly Dignics 09C (₹6,800) vs Tibhar Evolution MX-P (₹3,600). Tacky-hybrid spin control vs explosive German tensor speed — save ₹3,200.',
     category: 'Rubbers',
     leftId: 'tt-but-045',
     rightId: 'tt-tib-251',
@@ -246,7 +246,7 @@ export const COMPARISON_MATCHUPS = [
     verdictLeft:
       'Best for high-level spin attackers who demand sticky serve grip, dead-short pushes, and ferocious counter-loops.',
     verdictRight:
-      'Best for direct power attackers wanting instant pace on half-swings and ₹3,062 savings per sheet.',
+      'Best for direct power attackers wanting instant pace on half-swings and ₹3,200 savings per sheet.',
     chooseLeftBullets: [
       'You want maximum serve spin and heavy, kicking topspin trajectory.',
       'You generate high racket head speed and hate uncontrollable tensor bounce.',
@@ -255,9 +255,9 @@ export const COMPARISON_MATCHUPS = [
     chooseRightBullets: [
       'You want instant German catapult for fast blocks, drives, and mid-distance smashes.',
       'You prefer a classic non-tacky topsheet feel with effortless speed.',
-      'You save ₹2,882 per sheet—nearly enough for a complete extra rubber.',
+      'You save ₹3,200 per sheet—nearly enough for a complete extra rubber.',
     ],
-    priceNote: 'Save ₹2,882 with Tibhar EVOLUTION MX-P',
+    priceNote: 'Save ₹3,200 with Tibhar EVOLUTION MX-P',
     faqs: [
       {
         question: 'Why does Dignics 09C feel slower than Evolution MX-P on soft hits?',
@@ -335,7 +335,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Donic Bluestorm Z1 vs Tibhar Evolution MX-P: German Tension Shootout India',
     shortTitle: 'Bluestorm Z1 vs Evolution MX-P',
     seoDescription:
-      'Compare Donic Bluestorm Z1 (₹3,265) vs Tibhar Evolution MX-P (₹3,818). Thin-topsheet 2.1/Max+ catapult vs classic 47.5° Red Power Sponge performance.',
+      'Compare Donic Bluestorm Z1 (₹3,265) vs Tibhar Evolution MX-P (₹3,600). Thin-topsheet 2.1/Max+ catapult vs classic 47.5° Red Power Sponge performance.',
     category: 'Rubbers',
     leftId: 'tt-don-151',
     rightId: 'tt-tib-251',
@@ -713,7 +713,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Dignics 05 vs Dignics 09C: Speed-Arc Tensor vs Tacky-Hybrid Spin',
     shortTitle: 'Dignics 05 vs Dignics 09C',
     seoDescription:
-      'Compare Butterfly Dignics 05 (₹6,700) vs Dignics 09C (₹6,700). Both ₹6,700 with Spring Sponge X—compare non-tacky explosive rebound vs tacky-hybrid spin.',
+      'Compare Butterfly Dignics 05 (₹6,800) vs Dignics 09C (₹6,800). Both ₹6,800 with Spring Sponge X—compare non-tacky explosive rebound vs tacky-hybrid spin.',
     category: 'Rubbers',
     leftId: 'tt-but-043',
     rightId: 'tt-but-045',
@@ -743,7 +743,7 @@ export const COMPARISON_MATCHUPS = [
       'You swing through the ball on forehand and want the highest spin ceiling.',
       'You want less passive bounce on serve receive against tricky opponents.',
     ],
-    priceNote: 'Same ₹6,700 price — choose explosive 40° speed vs tacky 44° spin',
+    priceNote: 'Same ₹6,800 price — choose explosive 40° speed vs tacky 44° spin',
     faqs: [
       {
         question: 'Which Dignics rubber is better on backhand: Dignics 05 or Dignics 09C?',
@@ -875,7 +875,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Butterfly Glayzer 09C vs Dignics 09C: Accessible Hybrid vs Pro Tour Flagship',
     shortTitle: 'Glayzer 09C vs Dignics 09C',
     seoDescription:
-      'Compare Butterfly Glayzer 09C (₹3,750) vs Dignics 09C (₹6,700). Both tacky-hybrid Spring Sponge X rubbers—see if saving ₹3,022 with Glayzer 09C fits your level.',
+      'Compare Butterfly Glayzer 09C (₹3,750) vs Dignics 09C (₹6,800). Both tacky-hybrid Spring Sponge X rubbers—see if saving ₹3,050 with Glayzer 09C fits your level.',
     category: 'Rubbers',
     leftId: 'tt-but-034',
     rightId: 'tt-but-045',
@@ -898,14 +898,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You want tacky-hybrid short-game control without needing pro-level arm speed.',
       'You get a slightly softer 42° sponge that activates more easily on 5-ply wood.',
-      'You save ₹2,950 per sheet—over ₹5,900 saved on a two-rubber refresh.',
+      'You save ₹3,050 per sheet—over ₹6,100 saved on a two-rubber refresh.',
     ],
     chooseRightBullets: [
       'You play state/national-level counter-loops and swing aggressively every rally.',
       'You want maximum topsheet tackiness and lethal spin kick off the bounce.',
       'You pair a stiff ALC/ZLC blade and demand zero bottoming-out at full power.',
     ],
-    priceNote: 'Save ₹2,950 with Butterfly GLAYZER 09C',
+    priceNote: 'Save ₹3,050 with Butterfly GLAYZER 09C',
     faqs: [
       {
         question: 'How close is Butterfly Glayzer 09C to Dignics 09C?',
@@ -929,7 +929,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Tibhar Hybrid K3 vs Butterfly Dignics 09C: Hybrid Spin Battle in India',
     shortTitle: 'Hybrid K3 vs Dignics 09C',
     seoDescription:
-      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Dignics 09C (₹6,700). German sticky-catapult speed vs Japanese Spring Sponge X spin longevity—save ₹2,069.',
+      'Compare Tibhar Hybrid K3 (₹4,631) vs Butterfly Dignics 09C (₹6,800). German sticky-catapult speed vs Japanese Spring Sponge X spin longevity—save ₹2,169.',
     category: 'Rubbers',
     leftId: 'tt-tib-245',
     rightId: 'tt-but-045',
@@ -952,14 +952,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You want tacky topspin grip with faster, livelier German rebound on blocks and drives.',
       'You prefer an easier-feeling catapult when forced away from the table.',
-      'You save ₹2,069 per sheet compared to Dignics 09C.',
+      'You save ₹2,169 per sheet compared to Dignics 09C.',
     ],
     chooseRightBullets: [
       'You value ultra-precise short touches that stay low over the net.',
       'You want Butterfly Spring Sponge X topsheet durability over months of play.',
       'You want maximum heavy spin kick on serves and forehand third-ball loops.',
     ],
-    priceNote: 'Save ₹2,069 with Tibhar HYBRID K3 (NEW)',
+    priceNote: 'Save ₹2,169 with Tibhar HYBRID K3 (NEW)',
     faqs: [
       {
         question: 'Why does Tibhar Hybrid K3 feel faster than Dignics 09C despite a 53° ESN rating?',
@@ -982,7 +982,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'nittaku-fastarc-g1-vs-tibhar-evolution-mx-p',
     shortTitle: 'Fastarc G1 vs Evolution MX-P',
     seoDescription:
-      'Compare Nittaku Fastarc G1 (₹3,095) vs Tibhar Evolution MX-P (₹3,818). High-arc Japanese spin durability vs explosive German ESN catapult speed—save ₹723.',
+      'Compare Nittaku Fastarc G1 (₹3,095) vs Tibhar Evolution MX-P (₹3,600). High-arc Japanese spin durability vs explosive German ESN catapult speed—save ₹505.',
     category: 'Rubbers',
     leftId: 'tt-nit-123',
     rightId: 'tt-tib-251',
@@ -999,20 +999,20 @@ export const COMPARISON_MATCHUPS = [
       hardness: '46.5°–47.5° ESN Power Sponge (Explosive)',
     },
     verdictLeft:
-      'Best for players wanting maximum arc consistency, topsheet lifespan, and ₹723 savings per sheet.',
+      'Best for players wanting maximum arc consistency, topsheet lifespan, and ₹505 savings per sheet.',
     verdictRight:
       'Best for aggressive counter-loopers wanting sharper flat-hit speed and mid-distance punch.',
     chooseLeftBullets: [
       'You play heavy opening loops and want a forgiving, high-clearance net arc.',
       'You value a grippy topsheet that lasts months longer under humid Indian academy play.',
-      'You save ₹723 per sheet (₹1,446 on a pair) compared to Evolution MX-P.',
+      'You save ₹505 per sheet (₹1,010 on a pair) compared to Evolution MX-P.',
     ],
     chooseRightBullets: [
       'You want immediate German tensor catapult when counter-attacking mid-distance.',
       'You finish points with fast forehand smashes and active blocks.',
       'You already have confident swing speed and want a livelier rebound.',
     ],
-    priceNote: 'Save ₹723 with Nittaku Fastarc G1',
+    priceNote: 'Save ₹505 with Nittaku Fastarc G1',
     faqs: [
       {
         question: 'Which lasts longer in humid Indian halls: Fastarc G1 or Evolution MX-P?',
@@ -1242,7 +1242,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'victas-v15-extra-vs-tibhar-evolution-mx-p',
     shortTitle: 'V>15 Extra vs MX-P',
     seoDescription:
-      'Compare Victas V>15 Extra (₹3,704) vs Tibhar Evolution MX-P (₹3,818). Top German pro-tour offensive rubbers in India—direct control vs raw catapult.',
+      'Compare Victas V>15 Extra (₹3,704) vs Tibhar Evolution MX-P (₹3,600). Top German pro-tour offensive rubbers in India—direct control vs raw catapult.',
     category: 'Rubbers',
     leftId: 'tt-vic-373',
     rightId: 'tt-tib-251',
@@ -1261,7 +1261,7 @@ export const COMPARISON_MATCHUPS = [
     verdictLeft:
       'Best for precise counter-loops, lower throw stability, and reliable blocking under pressure at ₹3,704.',
     verdictRight:
-      'Best for explosive catapult speed and heavy mid-distance power loops at ₹3,818.',
+      'Best for explosive catapult speed and heavy mid-distance power loops at ₹3,600.',
     chooseLeftBullets: [
       'You play aggressive close-to-table counter-topspins and want crisp stability.',
       'You prefer slightly lower throw and predictable energy transfer on blocks.',
