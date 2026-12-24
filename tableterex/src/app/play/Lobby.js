@@ -8,11 +8,11 @@ const loading = () => (
     Opening the court…
   </div>
 );
-function withClub(load) {
+function withClub(load, kai = false) {
   return dynamic(
     async () => {
       const [screen, assets] = await Promise.all([load(), import('./club')]);
-      const source = await assets.loadClub();
+      const source = await assets.loadClub(kai);
       const Screen = screen.default;
       return function CourtScreen(props) {
         return <Screen {...props} source={source} />;
@@ -21,7 +21,8 @@ function withClub(load) {
     { ssr: false, loading },
   );
 }
-const Game = withClub(() => import('./Game'));
+const KaiMatch = withClub(() => import('./Game'), true);
+const StandardGame = withClub(() => import('./Game'));
 const Gear = withClub(() => import('./Gear'));
 const defaults = {
   style: 'Kai',
@@ -146,6 +147,7 @@ export default function Lobby() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [screen]);
+  const Game = options.mode === 'match' && options.style === 'Kai' ? KaiMatch : StandardGame;
   const choose = (title, key, values, labels = values) => (
     <label>
       {title}

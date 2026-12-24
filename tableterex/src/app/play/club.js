@@ -3,13 +3,19 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
 const v = (...p) => new T.Vector3(...p);
-let archive;
-export async function loadClub() {
+let archive, kaiArchive;
+export async function loadClub(includeKai = false) {
   archive ||= new GLTFLoader().loadAsync('/rally/club.glb').catch(() => {
     archive = null;
     return null;
   });
-  return archive;
+  if (!includeKai) return archive;
+  kaiArchive ||= new GLTFLoader().loadAsync('/rally/kai-v2.glb').catch(() => {
+    kaiArchive = null;
+    return null;
+  });
+  const [court, kai] = await Promise.all([archive, kaiArchive]);
+  return court && kai ? { ...court, kai } : court;
 }
 function noise() {
   const pixels = new Uint8Array(256 * 256 * 4);
@@ -121,14 +127,27 @@ export function assemble(source, style) {
     m.material.onBeforeCompile = old.onBeforeCompile;
     m.material.customProgramCacheKey = old.customProgramCacheKey;
   });
+  // Kai includes his own hand and skin. Other opponents retain the original club rig.
+  if (source.kai) {
+    scene.remove(find('RallyRig'));
+    opponent.remove(opponent.getObjectByName('Grip'));
+    const actor = clone(source.kai.scene);
+    const model = actor.getObjectByName('Kai');
+    model.frustumCulled = false;
+    model.material = model.material.clone();
+    model.material.roughness = 0.84;
+    actor.getObjectByName('Kai_Rig').name = 'RallyRig';
+    scene.add(actor);
+  }
   const mixer = new T.AnimationMixer(scene);
-  const action = mixer.clipAction(source.animations[0]);
+  const action = mixer.clipAction((source.kai || source).animations[0]);
   action.play();
   return {
     scene,
     find,
     bat,
     opponent,
+    kai: !!source.kai,
     front,
     back,
     grip,
@@ -171,17 +190,50 @@ function chain(upper, lower, end, target, pole) {
   aim(upper, lower, elbow);
   aim(lower, end, target);
 }
+// The four knuckles run along the handle. Solve this transform once in the
+// keyed ready pose so the same grip follows the paddle in matches and replays.
+function gripTransform(find, hand) {
+  const local = (name) => hand.worldToLocal(find(name).getWorldPosition(v()));
+  const y = local('IndexR').sub(local('LittleR')).normalize();
+  const middle = local('MiddleR');
+  const x = v().crossVectors(y, middle).normalize();
+  const z = v().crossVectors(x, y);
+  const rotation = new T.Quaternion()
+    .setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z))
+    .invert();
+  const wrist = v(-0.027, -0.117, 0.027).sub(middle.applyQuaternion(rotation));
+  return { rotation, wrist };
+}
+
+// Only sample the playing range of the Blender action. Frame 1 is the reference pose.
+function kaiFrame(pre, age, time, backhand, service) {
+  const ready = 21 + 5 * (1 - Math.cos(time * 3.8));
+  const contact = service ? 49 : backhand ? 54 : 52;
+  if (age < 0.57) return T.MathUtils.lerp(contact, 72, Math.max(0, age / 0.57));
+  if (!pre) return ready;
+  const load = service ? 40 : backhand ? 33 : 44;
+  return pre < 0.7
+    ? T.MathUtils.lerp(ready, load, pre / 0.7)
+    : T.MathUtils.lerp(load, contact, (pre - 0.7) / 0.3);
+}
+
 export function athlete(club, style) {
-  const { scene, find, opponent, mixer } = club;
+  const { scene, find, opponent, mixer, kai } = club;
   scene.add(opponent);
   const root = find('RallyRig');
-  const upper = find('UpperR'),
-    fore = find('ForeR'),
+  const upper = find(kai ? 'UpperArmR' : 'UpperR'),
+    fore = find(kai ? 'ForearmR' : 'ForeR'),
     hand = find('HandR'),
     head = find('Head');
   const legs = ['L', 'R'].map((side) => ['Thigh', 'Shin', 'Foot'].map((part) => find(part + side)));
   const footRest = legs.map(([, , f]) => f.getWorldQuaternion(new T.Quaternion()));
-  const wrist = v(0, -0.141, 0);
+  if (kai) mixer.setTime(20 / 30);
+  const grip = kai && gripTransform(find, hand);
+  const wrist = kai ? grip.wrist : v(0, -0.141, 0);
+  const handRotation = new T.Quaternion();
+  const hips = kai && find('Hips');
+  const pelvis = kai && hips.position.clone();
+  const shoulder = v();
   const chest = find('Chest');
   let rest = head.quaternion.clone(),
     torso = chest.quaternion.clone();
@@ -190,16 +242,24 @@ export function athlete(club, style) {
     const follow = age < 0.57 ? Math.sin(Math.PI * (age / 0.57) * (1.85 - (0.85 * age) / 0.57)) : 0;
     const backhand = bot.backhand;
     const first = bot.service ? 154 : style === 'Noor' ? 123 : backhand ? 92 : 61;
-    const frame =
-      age < 0.57 ? first + 11 + (age * 19) / 0.57 : pre ? first + 11 * pre : 1 + ((t * 30) % 60);
+    const frame = kai
+      ? kaiFrame(pre, age, t, backhand, bot.service)
+      : age < 0.57
+        ? first + 11 + (age * 19) / 0.57
+        : pre ? first + 11 * pre : 1 + ((t * 30) % 60);
     head.quaternion.copy(rest);
     chest.quaternion.copy(torso);
+    if (kai) hips.position.copy(pelvis);
     mixer.setTime((frame - 1) / 30);
+    if (kai) {
+      pelvis.copy(hips.position);
+      hips.position.y -= 0.046 + Math.max(0, 0.24 - bot.y) * 0.35;
+    }
     rest.copy(head.quaternion);
     torso.copy(chest.quaternion);
     // Lean from the waist into a split step before setting the hitting arm.
     const parentQ = chest.parent.getWorldQuaternion(new T.Quaternion());
-    const load = 0.11 + 0.1 * pre - 0.07 * follow;
+    const load = (kai ? 0.25 : 0.11) + 0.1 * pre - 0.07 * follow;
     chest.quaternion.premultiply(
       parentQ
         .clone()
@@ -210,7 +270,10 @@ export function athlete(club, style) {
         .multiply(parentQ),
     );
     const stance = bot.stance ?? bot.x;
-    root.position.set(stance + 0.145, -0.084, bot.z - 0.56);
+    if (kai) {
+      const offset = T.MathUtils.clamp((bot.x - stance) * 0.68, -0.21, 0.21);
+      root.position.set(stance + offset + 0.035, -0.76, bot.z - 0.32);
+    } else root.position.set(stance + 0.145, -0.084, bot.z - 0.56);
     root.updateMatrixWorld(true);
     const reach = backhand ? -1 : 1;
     const lift = style === 'Noor' ? -1 : 1;
@@ -226,19 +289,39 @@ export function athlete(club, style) {
       -1.09 + 0.45 * lift * follow,
     );
     const target = wrist.clone().applyQuaternion(opponent.quaternion).add(opponent.position);
+    // For low balls bend through the hips, keeping the blade at the hit point.
+    // Foot IK below keeps the soles on the floor during the weight transfer.
+    if (kai) {
+      const delta = upper.getWorldPosition(shoulder).sub(target);
+      const extra = Math.min(0.16, delta.length() - fore.position.length() - hand.position.length() + 0.045);
+      if (extra > 0) {
+        hips.position.addScaledVector(delta.normalize(), -extra);
+        hips.updateWorldMatrix(true, true);
+      }
+    }
     chain(upper, fore, hand, target, v(-1, -0.94, -0.31));
+    if (kai) {
+      hand.quaternion
+        .copy(fore.getWorldQuaternion(handRotation).invert())
+        .multiply(opponent.quaternion)
+        .multiply(grip.rotation);
+    }
     // The wrist remains attached even during unreachable swings.
     opponent.position.add(hand.getWorldPosition(v()).sub(target));
     const stride = bot.stride || 0;
     legs.forEach(([a, l, f], i) => {
       const s = i ? -1 : 1;
-      const foot = root.position
-        .clone()
-        .add(v(0.452 * s - 0.042 * stride, -0.584 + 0.043 * Math.max(0, stride * s), -0.06));
+      const foot = root.position.clone().add(
+        v(
+          (kai ? 0.398 : 0.452) * s - 0.042 * stride,
+          (kai ? 0.163 : -0.584) + 0.043 * Math.max(0, stride * s),
+          -0.06,
+        ),
+      );
       chain(a, l, f, foot, v(0.38 * s, 0, 1));
       f.quaternion.copy(l.getWorldQuaternion(new T.Quaternion()).invert().multiply(footRest[i]));
     });
-    head.rotateY(0.12 + T.MathUtils.clamp((b.x - root.position.x) * 0.48, -0.48, 0.48));
-    head.rotateX(0.01 + 0.1 * Math.max(0, 0.36 - b.y));
+    head.rotateY((kai ? 0.18 : 0.12) + T.MathUtils.clamp((b.x - root.position.x) * 0.48, -0.48, 0.48));
+    head.rotateX((kai ? -0.105 : 0.01) + 0.1 * Math.max(0, 0.36 - b.y));
   };
 }
