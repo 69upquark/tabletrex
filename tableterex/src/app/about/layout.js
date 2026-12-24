@@ -1,13 +1,14 @@
 import { SITE_NAME, DEFAULT_OG_IMAGE, absoluteUrl } from '@/utils/seo';
 
-const ogTitle = 'About TableTrex — Workshop Assembly & Authentic Table Tennis Gear';
+const ogTitle = 'TableTrex India (Pune) — Lowest Price TT Store | Hologram Proof & GST';
 const ogDescription =
-  'Wholesale-direct pricing, genuine ITTF tournament equipment, and precision VOC-free rubber assembly in India.';
+  'Genuine Butterfly, Nittaku, Tibhar, Donic & DHS gear in India: Viscaria ₹12,200, Tenergy 05 ₹5,450, Rozena ₹3,600. Live hologram photo proof, free VOC-free assembly & GST invoice.';
 
 export const metadata = {
-  title: 'About TableTrex — Authentic Gear & Pro Racket Assembly Workshop',
-  description:
-    'Learn how TableTrex sources 100% genuine ITTF-approved table tennis equipment directly for Indian players, clubs, and academies with VOC-free latex racket assembly.',
+  title: {
+    absolute: 'TableTrex India (Pune) — Lowest Price TT Store | Hologram Proof & GST',
+  },
+  description: ogDescription,
   alternates: {
     canonical: '/about',
   },

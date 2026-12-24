@@ -4,9 +4,9 @@ import Footer from '@/components/Footer';
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, absoluteUrl } from '@/utils/seo';
 
 export const metadata = {
-  title: 'Return, Refund & Exchange Policy',
+  title: '7-Day Easy Return & Exchange Policy (Sealed & Defective Gear)',
   description:
-    'Official 7-day Return, Refund, and Exchange Policy for TableTrex India (tabletrex.in) covering defective items, unused sealed gear, and exchanges.',
+    'TableTrex India 7-day return, exchange & refund policy for genuine table tennis blades, rubbers & rackets. Free reverse pickup for defective or transit-damaged gear.',
   alternates: { canonical: '/return-policy' },
   openGraph: {
     type: 'website',

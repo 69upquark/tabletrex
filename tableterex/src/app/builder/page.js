@@ -10,10 +10,10 @@ import {
 
 export const metadata = {
   title: {
-    absolute: 'Custom Table Tennis Racket Builder & Setup Quiz India | TableTrex',
+    absolute: 'Custom TT Racket Builder India — Free Assembly from ₹2,200 | TableTrex',
   },
   description:
-    'Build your custom ITTF-approved table tennis racket online in India. Take the 4-step setup quiz or pair any Butterfly, Nittaku, Donic, or Tibhar blade with forehand & backhand rubbers—free VOC-free workshop assembly, flush cut, edge tape, and insured pan-India shipping.',
+    'Build your custom ITTF table tennis racket online in India. Pair Butterfly, Nittaku, Donic, Tibhar or Yinhe blades & rubbers with FREE VOC-free gluing, flush cut & edge tape. Code TTXCLUB5 gives 5% OFF ₹10K+ orders.',
   keywords: [
     'custom table tennis racket builder india',
     'table tennis setup quiz india',

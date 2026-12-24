@@ -4,9 +4,9 @@ import Footer from '@/components/Footer';
 import { SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, absoluteUrl } from '@/utils/seo';
 
 export const metadata = {
-  title: 'Shipping & Delivery Policy',
+  title: '₹150 Flat Insured 4–5 Day Pan-India Shipping Policy',
   description:
-    'Insured Pan-India express shipping details, dispatch timelines, custom racket assembly handling times, and order tracking at TableTrex India.',
+    'Flat ₹150 insured air shipping across India from Pune via Bluedart, Delhivery & DTDC. Same-day dispatch before 2 PM IST + live WhatsApp hologram photo proof.',
   alternates: { canonical: '/shipping-policy' },
   openGraph: {
     type: 'website',

@@ -12,11 +12,11 @@ import {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'TableTrex India — Buy Table Tennis Blades, Rubbers & Rackets Online',
+    default: 'TableTrex India — Lowest Price TT Blades, Rubbers & Bats (Pune)',
     template: '%s | TableTrex India',
   },
   description:
-    'Shop 461+ authentic table tennis blades, rubbers, rackets & 3-star balls in India across 21 brands: Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer & more — ~47% OFF MRP with GST invoice & free VOC-free assembly.',
+    'Buy 463 genuine table tennis blades, rubbers & bats in India: Viscaria ₹12,200, Tenergy 05 ₹5,450, Rozena ₹3,600, MX-P ₹3,600, Fastarc G1 ₹3,095. Free VOC-free assembly, hologram proof, GST invoice & 4–5 day pan-India shipping.',
   keywords: [
     'table tennis equipment india',
     'buy table tennis racket india',
@@ -36,6 +36,14 @@ export const metadata = {
     'dr neubauer killer india',
     'kamikaze long pips india',
     '729 802 mystery iii india',
+    '729 bloom power india',
+    'saviga v ox india',
+    'best long pimple rubber table tennis',
+    'anti spin rubber table tennis',
+    'butterfly chack sheet india',
+    'yinhe tt racket india',
+    'xiom vega x india',
+    'tibhar genius india',
     'double fish 1615 india',
     'TableTrex',
     'TableTrex India',

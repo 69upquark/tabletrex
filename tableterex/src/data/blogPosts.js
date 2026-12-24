@@ -310,7 +310,7 @@ export const BLOG_POSTS = [
   },
   {
     id: 'best-table-tennis-equipment-india-price-guide',
-    title: 'Best Table Tennis Blades & Rubbers in India (2026 Price & Buying Guide)',
+    title: 'Best Table Tennis Blades & Rubbers India (2026 Price List)',
     category: 'BUYING GUIDES',
     readTime: '7 MIN READ',
     publishDate: 'December 17, 2026',
@@ -332,7 +332,7 @@ export const BLOG_POSTS = [
     takeaways: [
       'Wholesale-direct sourcing at TableTrex saves players ~47% below printed Indian retail MRP on genuine Butterfly, Nittaku, Donic, and Tibhar gear.',
       'Beginners and recreational players can start with pre-assembled ITTF bats like Butterfly RDJ S1 (₹810) before upgrading to custom blades.',
-      'Intermediate and state-level loopers get pro spin-to-cost value from Nittaku Fastarc G1 (₹3,095) and Tibhar Evolution MX-P (₹3,818).',
+      'Intermediate and state-level loopers get pro spin-to-cost value from Nittaku Fastarc G1 (₹3,095) and Tibhar Evolution MX-P (₹3,600).',
     ],
     content: [
       {
@@ -987,7 +987,7 @@ export const BLOG_POSTS = [
   },
   {
     id: 'how-to-verify-original-butterfly-tenergy-blade-india',
-    title: 'How to Check Original vs Fake Butterfly Tenergy & Viscaria in India',
+    title: 'Original vs Fake Butterfly Tenergy & Viscaria (5-Point Check)',
     category: 'BUYING GUIDES',
     readTime: '7 MIN READ',
     publishDate: '2026-12-18',
@@ -1058,7 +1058,7 @@ export const BLOG_POSTS = [
   },
   {
     id: 'best-long-pips-anti-spin-rubbers-india',
-    title: 'Best Long Pips & Anti-Spin Table Tennis Rubbers in India (2026)',
+    title: 'Best Long Pips & Anti-Spin Rubbers India (From ₹900 · 2026)',
     category: 'BUYING GUIDES',
     readTime: '7 MIN READ',
     publishDate: '2026-12-18',
@@ -1342,7 +1342,7 @@ export const BLOG_POSTS = [
   },
   {
     id: 'dhs-hurricane-3-neo-vs-provincial-vs-national-guide',
-    title: 'DHS Hurricane 3 NEO vs Provincial Orange vs Provincial Burgundy vs National Blue Sponge',
+    title: 'DHS Hurricane 3 NEO vs Provincial vs National (India Prices)',
     category: 'EQUIPMENT GUIDES',
     readTime: '5 MIN READ',
     publishDate: '2026-12-20',

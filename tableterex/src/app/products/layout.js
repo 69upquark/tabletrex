@@ -9,12 +9,12 @@ import {
   serializeJsonLd,
 } from '@/utils/seo';
 
-const title = 'All Table Tennis Blades, Rubbers, Rackets & Balls';
+const title = 'Buy Table Tennis Rubbers, Blades & Bats India — From ₹600';
 const description =
-  `Browse ${ALL_PRODUCTS.length}+ authentic table tennis blades, high-tension rubbers, pre-assembled rackets, and 3-star balls in India across 21 brands: Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop.`;
-const ogTitle = 'Shop Authentic Table Tennis Gear Online India | TableTrex';
+  `Shop ${ALL_PRODUCTS.length} genuine table tennis rubbers, blades & rackets across 21 brands: Yinhe from ₹600, Fastarc G1 ₹3,095, Rozena ₹3,600, MX-P ₹3,600, Tenergy 05 ₹5,450 & Viscaria ₹12,200. GST invoice, hologram proof & free assembly.`;
+const ogTitle = 'Buy Table Tennis Rubbers, Blades & Bats India — From ₹600 | TableTrex';
 const ogDescription =
-  `Compare ${ALL_PRODUCTS.length}+ blades, rubbers, match bats & 3-star balls across 21 pro brands in India at ~47% OFF MRP with GST invoice.`;
+  `Compare ${ALL_PRODUCTS.length} genuine blades, rubbers & 3-star balls across 21 brands in India — lowest verified prices, GST invoice & 4–5 day pan-India shipping.`;
 
 export const metadata = {
   title,

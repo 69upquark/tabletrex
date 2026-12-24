@@ -149,7 +149,7 @@ const FAQS = [
 
 export const metadata = {
   title: {
-    absolute: 'TT Empire, TT Lover & TT Bazaar Price Check — Best India Deals',
+    absolute: 'TT Empire vs TableTrex vs TT Lover — Save ₹300–₹800 on Butterfly',
   },
   description: `Lowest verified TT prices in India (${CHECKED_DATE}) vs TT Empire, TT Lover & TT Bazaar: Tenergy 05 ₹5,450, Dignics 09C ₹6,800, Tibhar MX-P ₹3,600, Rozena ₹3,600, Viscaria ₹12,200.`,
   keywords: [
