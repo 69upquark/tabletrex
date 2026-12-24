@@ -293,10 +293,30 @@ export default function Game({ options, exit, restart, equipment }) {
           </button>
           <div className="rl-touch" aria-hidden="true">
             <span>
-              ?<small>Move</small>
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
+                <path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4" />
+              </svg>
+              <small>Move</small>
             </span>
             <span>
-              ?<small>Drag</small>
+              <svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="2"
+              >
+                <path d="M3 19Q6 5 21 5M15 1l6 4-5 6" />
+              </svg>
+              <small>Drag</small>
             </span>
           </div>
           <div className="rl-face">
@@ -361,7 +381,7 @@ export default function Game({ options, exit, restart, equipment }) {
                       : contact.brush > 0
                         ? 'Upward brush'
                         : 'Downward brush'}{' '}
-                    ? {Math.round(contact.y * 100)} cm high
+                    &middot; {Math.round(contact.y * 100)} cm high
                   </p>
                 )}
                 <button
