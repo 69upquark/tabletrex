@@ -1193,6 +1193,9 @@ async function handleAdminRoute(request, env, pathname, method) {
             items: parsedItems,
             source: o.source || 'direct',
             status: o.status || 'initiated',
+            courierName: o.courier_name || '',
+            trackingId: o.tracking_id || '',
+            trackingUrl: o.tracking_url || '',
           };
         }),
         serverTime: Date.now(),
@@ -1203,31 +1206,80 @@ async function handleAdminRoute(request, env, pathname, method) {
     );
   }
 
-  // PATCH /api/admin/order — update incoming web order status from /admin
+  // PATCH /api/admin/order — update incoming web order status and/or shipment tracking from /admin
   if (pathname === '/api/admin/order' && method === 'PATCH') {
     const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
     if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
 
     const id = Number(parsed.data?.id);
-    const status = cleanStr(parsed.data?.status, 32)?.toLowerCase() || '';
     if (!Number.isSafeInteger(id) || id <= 0) {
       return jsonResponse({ ok: false, error: 'Valid positive order id is required' }, 400, request);
     }
-    if (!ALLOWED_ORDER_STATUSES.has(status)) {
-      return jsonResponse(
-        { ok: false, error: 'Status must be one of: initiated, confirmed, shipped, cancelled' },
-        400,
-        request
-      );
+
+    const sets = [];
+    const binds = [];
+    const result = { ok: true, id };
+
+    if (parsed.data?.status !== undefined) {
+      const status = cleanStr(parsed.data.status, 32)?.toLowerCase() || '';
+      if (!ALLOWED_ORDER_STATUSES.has(status)) {
+        return jsonResponse(
+          { ok: false, error: 'Status must be one of: initiated, confirmed, shipped, cancelled' },
+          400,
+          request
+        );
+      }
+      sets.push(`status = ?${binds.length + 1}`);
+      binds.push(status);
+      result.status = status;
     }
+
+    if (parsed.data?.courierName !== undefined) {
+      const courierName = cleanStr(parsed.data.courierName, 80) || null;
+      sets.push(`courier_name = ?${binds.length + 1}`);
+      binds.push(courierName);
+      result.courierName = courierName || '';
+    }
+
+    if (parsed.data?.trackingId !== undefined) {
+      const trackingId = cleanStr(parsed.data.trackingId, 80) || null;
+      sets.push(`tracking_id = ?${binds.length + 1}`);
+      binds.push(trackingId);
+      result.trackingId = trackingId || '';
+    }
+
+    if (parsed.data?.trackingUrl !== undefined) {
+      const rawUrl = cleanStr(parsed.data.trackingUrl, 500) || '';
+      let safeUrl = null;
+      if (rawUrl) {
+        if (/^https?:\/\//i.test(rawUrl)) {
+          safeUrl = rawUrl;
+        } else {
+          return jsonResponse(
+            { ok: false, error: 'Tracking URL must start with https:// or http://' },
+            400,
+            request
+          );
+        }
+      }
+      sets.push(`tracking_url = ?${binds.length + 1}`);
+      binds.push(safeUrl);
+      result.trackingUrl = safeUrl || '';
+    }
+
+    if (sets.length === 0) {
+      return jsonResponse({ ok: false, error: 'No fields to update' }, 400, request);
+    }
+
+    binds.push(id);
     const updateRes = await env.DB
-      .prepare(`UPDATE orders SET status = ?1 WHERE id = ?2`)
-      .bind(status, id)
+      .prepare(`UPDATE orders SET ${sets.join(', ')} WHERE id = ?${binds.length}`)
+      .bind(...binds)
       .run();
     if (!updateRes.meta || updateRes.meta.changes === 0) {
       return jsonResponse({ ok: false, error: 'Order not found' }, 404, request);
     }
-    return jsonResponse({ ok: true, id, status }, 200, request, { 'Cache-Control': 'no-store' });
+    return jsonResponse(result, 200, request, { 'Cache-Control': 'no-store' });
   }
 
   // DELETE /api/admin/order — permanently delete an order/enquiry from /admin
@@ -1724,6 +1776,62 @@ export default {
           });
         }
         return await handleIndexPing(request, env);
+      }
+
+      if (pathname === '/api/track-order') {
+        if (method !== 'GET') {
+          return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, request, { Allow: 'GET, OPTIONS' });
+        }
+        const ref = String(url.searchParams.get('ref') || '').trim().toUpperCase().slice(0, 64);
+        if (!ref || ref.length < 5) {
+          return jsonResponse({ ok: false, error: 'Please enter a valid TableTrex order ID (e.g. TTX-...).' }, 400, request);
+        }
+        const row = await env.DB.prepare(
+          `SELECT order_ref, customer_name, city_pincode, day_ist, ts, status, free_assembly,
+                  items_json, courier_name, tracking_id, tracking_url
+           FROM orders
+           WHERE UPPER(order_ref) = ?1
+           LIMIT 1`
+        )
+          .bind(ref)
+          .first();
+        if (!row) {
+          return jsonResponse({ ok: false, error: 'Order ID not found. Please check the reference or message us on WhatsApp.' }, 404, request);
+        }
+        let safeItems = [];
+        try {
+          const parsed = JSON.parse(row.items_json || '[]');
+          if (Array.isArray(parsed)) {
+            safeItems = parsed.map((it) => ({
+              name: cleanStr(it?.name || it?.id, 120) || 'Item',
+              qty: Math.max(1, Number(it?.qty) || 1),
+            }));
+          }
+        } catch {
+          safeItems = [];
+        }
+        const firstName = String(row.customer_name || 'Customer').trim().split(/\s+/)[0] || 'Customer';
+        return jsonResponse(
+          {
+            ok: true,
+            order: {
+              orderRef: row.order_ref,
+              firstName,
+              city: row.city_pincode || 'India',
+              dayIst: row.day_ist || '',
+              ts: Number(row.ts) || 0,
+              status: row.status || 'initiated',
+              freeAssembly: Boolean(row.free_assembly),
+              items: safeItems,
+              courierName: row.courier_name || '',
+              trackingId: row.tracking_id || '',
+              trackingUrl: row.tracking_url || '',
+            },
+          },
+          200,
+          request,
+          { 'Cache-Control': 'no-store' }
+        );
       }
 
       if (pathname === '/api/stock') {

@@ -116,6 +116,7 @@ export default function AdminStockClient() {
   const [orders, setOrders] = useState([]);
   const [orderStatusFilter, setOrderStatusFilter] = useState('All');
   const [updatingOrderId, setUpdatingOrderId] = useState(null);
+  const [trackingDrafts, setTrackingDrafts] = useState({});
   const [activeTab, setActiveTab] = useState('stock');
 
   // Stock View & Filters
@@ -597,6 +598,78 @@ export default function AdminStockClient() {
       setPinError('Wrong PIN. Check the PIN and try again.');
     }
     setUnlocking(false);
+  };
+
+  const getTrackingDraft = (ord) => {
+    const existing = trackingDrafts[ord.id];
+    if (existing) return existing;
+    return {
+      courierName: ord.courierName || '',
+      trackingId: ord.trackingId || '',
+      trackingUrl: ord.trackingUrl || '',
+    };
+  };
+
+  const setTrackingField = (orderId, ord, field, value) => {
+    setTrackingDrafts((prev) => ({
+      ...prev,
+      [orderId]: {
+        ...getTrackingDraft(ord),
+        ...(prev[orderId] || {}),
+        [field]: value,
+      },
+    }));
+  };
+
+  const handleSaveOrderTracking = async (ord, markShipped = true) => {
+    if (!cloudSynced || !activePin) return;
+    const draft = getTrackingDraft(ord);
+    const trackingUrl = String(draft.trackingUrl || '').trim();
+    if (trackingUrl && !/^https?:\/\//i.test(trackingUrl)) {
+      showToast('Tracking link must start with https:// or http://');
+      return;
+    }
+    setUpdatingOrderId(ord.id);
+    try {
+      const payload = {
+        id: ord.id,
+        courierName: String(draft.courierName || '').trim(),
+        trackingId: String(draft.trackingId || '').trim(),
+        trackingUrl,
+        ...(markShipped ? { status: 'shipped' } : {}),
+      };
+      const res = await fetch('/api/admin/order', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok) {
+        setOrders((prev) =>
+          prev.map((o) =>
+            o.id === ord.id
+              ? {
+                  ...o,
+                  status: data.status || o.status,
+                  courierName: data.courierName ?? o.courierName,
+                  trackingId: data.trackingId ?? o.trackingId,
+                  trackingUrl: data.trackingUrl ?? o.trackingUrl,
+                }
+              : o
+          )
+        );
+        showToast(markShipped ? `Tracking saved & ${ord.orderRef} marked Shipped` : `Tracking saved for ${ord.orderRef}`);
+      } else {
+        showToast(data?.error || 'Could not save tracking');
+      }
+    } catch {
+      showToast('Network error saving tracking');
+    } finally {
+      setUpdatingOrderId(null);
+    }
   };
 
   const handleUpdateOrderStatus = async (orderId, nextStatus) => {
@@ -2173,6 +2246,101 @@ export default function AdminStockClient() {
                             </button>
                           </div>
                         </div>
+
+                        {(() => {
+                          const draft = getTrackingDraft(ord);
+                          const brandedTrackUrl = `https://tabletrex.in/track?ref=${encodeURIComponent(ord.orderRef)}`;
+                          const waShipMsg = `Hi ${ord.customerName || 'there'}! Your TableTrex order ${ord.orderRef} has been dispatched${draft.courierName ? ` via ${draft.courierName}` : ''}${draft.trackingId ? ` (AWB: ${draft.trackingId})` : ''}.\n\nTrack your live shipment here:\n${brandedTrackUrl}`;
+                          return (
+                            <div
+                              style={{
+                                marginTop: '4px',
+                                background: '#FAF7F2',
+                                border: '1px solid rgba(17,17,16,0.1)',
+                                borderRadius: '10px',
+                                padding: '10px',
+                                display: 'grid',
+                                gap: '8px',
+                              }}
+                            >
+                              <div style={{ fontSize: '0.68rem', fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#C9561E' }}>
+                                Shipment &amp; Live Tracking (Branded Link)
+                              </div>
+                              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: '8px' }}>
+                                <input
+                                  type="text"
+                                  value={draft.courierName}
+                                  onChange={(e) => setTrackingField(ord.id, ord, 'courierName', e.target.value)}
+                                  placeholder="Courier (e.g. Delhivery / Bluedart)"
+                                  className="tt-input"
+                                  style={{ padding: '6px 9px', fontSize: '0.74rem' }}
+                                />
+                                <input
+                                  type="text"
+                                  value={draft.trackingId}
+                                  onChange={(e) => setTrackingField(ord.id, ord, 'trackingId', e.target.value)}
+                                  placeholder="Tracking ID / AWB"
+                                  className="tt-input"
+                                  style={{ padding: '6px 9px', fontSize: '0.74rem' }}
+                                />
+                                <input
+                                  type="url"
+                                  value={draft.trackingUrl}
+                                  onChange={(e) => setTrackingField(ord.id, ord, 'trackingUrl', e.target.value)}
+                                  placeholder="Courier tracking link (https://...)"
+                                  className="tt-input"
+                                  style={{ padding: '6px 9px', fontSize: '0.74rem' }}
+                                />
+                              </div>
+                              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                                <button
+                                  type="button"
+                                  disabled={updatingOrderId === ord.id}
+                                  onClick={() => handleSaveOrderTracking(ord, true)}
+                                  className="tt-btn"
+                                  style={{ padding: '6px 12px', fontSize: '0.73rem', background: '#C9561E', color: '#fff' }}
+                                >
+                                  Save &amp; Mark Shipped
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={async () => {
+                                    try {
+                                      await navigator.clipboard.writeText(brandedTrackUrl);
+                                      showToast('Copied branded tracking link');
+                                    } catch {
+                                      showToast(brandedTrackUrl);
+                                    }
+                                  }}
+                                  className="tt-btn tt-btn-ghost"
+                                  style={{ padding: '6px 11px', fontSize: '0.73rem' }}
+                                >
+                                  Copy Track Link
+                                </button>
+                                <a
+                                  href={brandedTrackUrl}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="tt-btn tt-btn-ghost"
+                                  style={{ padding: '6px 11px', fontSize: '0.73rem', textDecoration: 'none' }}
+                                >
+                                  Preview ↗
+                                </a>
+                                {waDigits.length >= 10 && (
+                                  <a
+                                    href={`https://wa.me/${waDigits}?text=${encodeURIComponent(waShipMsg)}`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="tt-btn"
+                                    style={{ padding: '6px 12px', fontSize: '0.73rem', background: '#111110', color: '#FAF7F0', textDecoration: 'none' }}
+                                  >
+                                    Share Shipment on WhatsApp
+                                  </a>
+                                )}
+                              </div>
+                            </div>
+                          );
+                        })()}
                       </div>
                     );
                   })}
