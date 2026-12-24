@@ -36,15 +36,17 @@ export async function generateMetadata({ params }) {
   const savingsAmount = mrpNum > numericSale ? Math.round(mrpNum - numericSale) : 0;
   const mrpShort = mrpNum > 0 ? `₹${Math.round(mrpNum).toLocaleString('en-IN')}` : '';
 
-  const withPriceIndiaTitle = `${cleanName} Price India — ${inrShort} | ${SITE_NAME}`;
+  const mpnCode = product.mpn ? String(product.mpn).trim() : '';
+  const nameWithCode = mpnCode ? `${cleanName} (${mpnCode})` : cleanName;
+  const withPriceIndiaTitle = `${nameWithCode} Price India — ${inrShort} | ${SITE_NAME}`;
   const fallbackTitle = `${cleanName} — ${inrShort} | ${SITE_NAME}`;
   const absoluteTitle =
-    withPriceIndiaTitle.length <= 66 ? withPriceIndiaTitle : fallbackTitle;
+    withPriceIndiaTitle.length <= 68 ? withPriceIndiaTitle : fallbackTitle;
 
   const stockLabel = product.inStock === false ? 'Reserve / Pre-Order' : 'In Stock';
   const savingsNote =
     pct > 0 && mrpShort ? ` (MRP ${mrpShort})` : '';
-  const description = `${cleanName} — ${inrShort}${savingsNote} · ${stockLabel}. Genuine ${product.brand} table tennis gear with GST invoice, hologram proof & ₹150 India shipping at ${SITE_NAME}.`;
+  const description = `${nameWithCode} — ${inrShort}${savingsNote} · ${stockLabel}. Buy online at Pune table tennis shop ${SITE_NAME} with GST invoice, hologram proof & ₹150 India shipping.`;
   const imagePath = product.image || DEFAULT_OG_IMAGE;
 
   return {
@@ -54,10 +56,14 @@ export async function generateMetadata({ params }) {
     description,
     keywords: [
       cleanName,
+      ...(mpnCode ? [`${cleanName} ${mpnCode}`, mpnCode] : []),
       `${cleanName} price in india`,
+      `${cleanName} lowest price india`,
+      `${cleanName} pune`,
       `buy ${cleanName} online`,
       `${product.brand} ${product.category}`,
-      'table tennis equipment india',
+      'table tennis shop india',
+      'pune table tennis store',
       SITE_NAME,
     ],
     alternates: {
