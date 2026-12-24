@@ -80,8 +80,8 @@ const PROTOCOL_STEPS = [
     text: 'Before dispatch or custom VOC-free workshop gluing, we send unedited WhatsApp photos showing your sealed sheet packaging, blade serials, hologram foil, and live gram scale reading.',
   },
   {
-    step: 'Step 3 · Sealed & Insured Dispatch',
-    text: 'Once confirmed, your gear ships the same day (orders before 2 PM IST) via Insured Pan-India Express Air Courier with a GST Tax Invoice.',
+    step: 'Step 3 · Sealed Dispatch & Live Tracking',
+    text: 'Once confirmed, your gear ships the same day (orders before 2 PM IST) via Insured Pan-India Express Courier (4–5 days) with a GST Tax Invoice and your own branded live tracking link at tabletrex.in/track.',
   },
 ];
 
@@ -104,7 +104,12 @@ const AUTHENTICITY_FAQS = [
   {
     question: 'Do orders include GST Tax Invoices?',
     answer:
-      'Yes. Every TableTrex order includes a transparent GST Tax Invoice, insured Pan-India express shipping, free VOC-free custom workshop assembly on blade + rubber combos, and our 7-day return and exchange protection.',
+      'Yes. Every TableTrex order includes a transparent GST Tax Invoice, flat ₹150 insured Pan-India express shipping (4–5 days), free VOC-free custom workshop assembly on blade + rubber combos, branded live order tracking at tabletrex.in/track, and our 7-day return and exchange protection.',
+  },
+  {
+    question: 'Is TableTrex India safe and scam-free to order from online?',
+    answer:
+      'Yes. TableTrex India (tabletrex.in, Pune) verifies every order with unedited pre-dispatch WhatsApp photos of your exact sealed box, hologram seal, blade serial code, and digital gram-scale weight BEFORE shipping. Every shipment carries a GST tax invoice, a 7-day return policy (tabletrex.in/return-policy), and live courier tracking via our branded tracker (tabletrex.in/track).',
   },
 ];
 
