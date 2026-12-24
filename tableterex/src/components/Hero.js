@@ -1,10 +1,23 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 export default function Hero() {
+  const router = useRouter();
+  const [heroQuery, setHeroQuery] = useState('');
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault();
+    const q = heroQuery.trim();
+    if (!q) {
+      router.push('/products');
+      return;
+    }
+    router.push(`/products?q=${encodeURIComponent(q)}`);
+  };
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     const ctx = gsap.context(() => {
@@ -52,6 +65,56 @@ export default function Hero() {
         <p className="hero-tagline">
           Verified lower than TT Empire, TT Lover &amp; TT Bazaar on flagship Butterfly, Tibhar, Nittaku &amp; Yasaka gear. Live hologram proof, GST invoice &amp; 4–5 day Pan-India shipping.
         </p>
+
+        <form
+          onSubmit={handleHeroSearch}
+          role="search"
+          aria-label="Search TableTrex equipment"
+          style={{
+            display: 'flex',
+            gap: '8px',
+            width: '100%',
+            maxWidth: '520px',
+            margin: '18px 0 14px',
+          }}
+        >
+          <input
+            type="search"
+            value={heroQuery}
+            onChange={(e) => setHeroQuery(e.target.value)}
+            placeholder="Search model, brand or rubber (e.g. Viscaria FL, C-1, MX-P)..."
+            aria-label="Search model, brand or rubber"
+            style={{
+              flex: 1,
+              minWidth: 0,
+              padding: '12px 14px',
+              borderRadius: '10px',
+              border: '1px solid rgba(255,255,255,0.28)',
+              background: 'rgba(17,17,16,0.72)',
+              color: '#FAF7F0',
+              fontSize: '0.9rem',
+              outline: 'none',
+            }}
+          />
+          <button
+            type="submit"
+            style={{
+              padding: '12px 18px',
+              borderRadius: '10px',
+              border: 'none',
+              background: '#C9561E',
+              color: '#FAF7F0',
+              fontSize: '0.82rem',
+              fontWeight: 800,
+              letterSpacing: '0.06em',
+              textTransform: 'uppercase',
+              cursor: 'pointer',
+              whiteSpace: 'nowrap',
+            }}
+          >
+            Search
+          </button>
+        </form>
 
         <div className="hero-cta-group" style={{ flexWrap: 'wrap' }}>
           <Link href="/products" className="btn-primary" id="hero-btn-rackets">

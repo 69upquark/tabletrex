@@ -14,6 +14,7 @@ export default function robots() {
     'PerplexityBot',
     'Perplexity-User',
     'ClaudeBot',
+    'Claude-SearchBot',
     'Claude-Web',
     'Applebot',
     'DuckAssistBot',

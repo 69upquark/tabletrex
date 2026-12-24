@@ -171,8 +171,13 @@ export default function Footer() {
           <ul className="footer-links">
             <li><a href="mailto:hello@tabletrex.in">hello@tabletrex.in</a></li>
             <li>
+              <a href={`tel:+${WHATSAPP_PHONE}`}>
+                Call: +91 72498 21567
+              </a>
+            </li>
+            <li>
               <a href={`https://wa.me/${WHATSAPP_PHONE}`} target="_blank" rel="noopener noreferrer">
-                +91 72498 21567
+                WhatsApp Enquiry
               </a>
             </li>
             <li>

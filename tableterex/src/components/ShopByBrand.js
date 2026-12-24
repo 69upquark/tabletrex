@@ -59,7 +59,7 @@ const BRANDS = [
     flagship: [
       { name: 'Gravity Dyneema Carbon', price: '₹5,160 (47% OFF)', type: 'Dyneema Composite Blade' },
       { name: 'Gravity Offensive', price: '₹2,717 (47% OFF)', type: 'Direct Attack Frame' },
-      { name: 'Evolution MX-P', price: '₹3,818 (47% OFF)', type: 'Red Power Sponge Tensor' },
+      { name: 'Evolution MX-P', price: '₹3,600', type: 'Red Power Sponge Tensor' },
     ],
     accent: '#e06830',
     link: '/products?brand=Tibhar',
@@ -107,10 +107,10 @@ export default function ShopByBrand() {
             SHOP BY BRAND
           </span>
           <h2 className="brands-title text-display">
-            FIND YOUR BRAND
+            FEATURED BRANDS
           </h2>
           <p className="brands-subtitle">
-            Explore table tennis equipment from four established brands, with options across blades, rubbers, ready-made bats and more.
+            Browse 4 featured brands below — or jump straight to any of our 21 active pro table tennis brands in ready stock.
           </p>
         </div>
 
@@ -229,6 +229,47 @@ export default function ShopByBrand() {
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+
+        {/* Direct crawlable text links to all active brands (no carousel required) */}
+        <div
+          style={{
+            marginTop: '28px',
+            paddingTop: '20px',
+            borderTop: '1px solid rgba(17,17,16,0.12)',
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '8px 10px',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.12em', opacity: 0.7, textTransform: 'uppercase' }}>
+            All 21 Brands:
+          </span>
+          {[
+            'Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'XIOM', 'DHS',
+            'Stiga', 'Victas', 'Andro', 'Yinhe', 'Joola', 'Dr. Neubauer',
+            'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom',
+            '729', 'Double Fish', 'Looop',
+          ].map((brandName) => (
+            <Link
+              key={brandName}
+              href={`/products?brand=${encodeURIComponent(brandName)}`}
+              style={{
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                color: '#111110',
+                background: 'rgba(255,255,255,0.6)',
+                border: '1px solid rgba(17,17,16,0.14)',
+                borderRadius: '999px',
+                padding: '5px 12px',
+                textDecoration: 'none',
+              }}
+            >
+              {brandName}
+            </Link>
           ))}
         </div>
       </div>
