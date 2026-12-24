@@ -38,6 +38,7 @@ const defaults = {
   red: true,
 };
 const icons = {
+  target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 10v4m-2-2h4',
   bot: 'M6 4L20 12 6 20Z',
   invite:
     'M2 20v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2H2ZM8 3a4 4 0 1 0 .01 8A4 4 0 0 0 8 3M15 4a4 4 0 0 1 0 7m2 3a5 5 0 0 1 5 5h-5',
@@ -147,7 +148,7 @@ export default function Lobby() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [screen]);
-  const Game = options.mode === 'match' && options.style === 'Kai' ? KaiMatch : StandardGame;
+  const Game = ['match', 'run'].includes(options.mode) && options.style === 'Kai' ? KaiMatch : StandardGame;
   const choose = (title, key, values, labels = values) => (
     <label>
       {title}
@@ -216,6 +217,10 @@ export default function Lobby() {
                     <Icon name="practice" />
                     Practice
                   </button>
+                  <button disabled={!ready} onClick={() => show('run')}>
+                    <Icon name="target" />
+                    Target run
+                  </button>
                   <button disabled={!ready} onClick={() => show('gear')}>
                     <Icon name="gear" />
                     My racket
@@ -249,6 +254,19 @@ export default function Lobby() {
                     <button className="rl-primary" onClick={() => start('match')}>
                       Start match →
                     </button>
+                  </>
+                )}
+                {screen === 'run' && (
+                  <>
+                    <small>Arcade · 5 floors</small>
+                    <h2>Target run</h2>
+                    <p>You have three serves to reach 120 points. Land a return for 10, hit a gold ring for 30 extra and win a rally for 20. Every third return adds 10.</p>
+                    <p>Drag sideways or use the arrow keys to aim the white marker before you toss. Strike as the ball falls.</p>
+                    <p>Pick a reward after each floor. Miss the goal and lose one of two lives.</p>
+                    <button className="rl-primary" onClick={() => {
+                      update({ style: 'Kai', level: 0 });
+                      start('run');
+                    }}>Start run →</button>
                   </>
                 )}
                 {screen === 'invite' && (

@@ -594,3 +594,186 @@
   cursor: progress;
   opacity: 0.65;
 }
+
+/* Match feedback stays clear of the ball and the pause target. */
+.rl-signal, .rl-round, .rl-run-score > div, .rl-cue .rl-remaining {
+  pointer-events: none;
+  color: #fff3de;
+  border: 1px solid #ffead356;
+  background: linear-gradient(125deg, #2b2826f7, #141414f5);
+  box-shadow: inset 0 1px 0 #fff1, 0 5px 20px #110b0859;
+  text-shadow: 0 1px 3px #0008;
+}
+.rl-signal, .rl-round {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  border-radius: clamp(12px, 1.1vw, 20px);
+  animation: rl-pop .24s cubic-bezier(.17,.8,.22,1.19) both;
+}
+.rl-signal {
+  top: max(2.3vh, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  padding: clamp(8px, 1.4vh, 16px) clamp(14px, 1.8vw, 34px);
+  gap: clamp(11px, 1.3vw, 24px);
+  min-width: min(24vw, 375px);
+  max-width: 47vw;
+  line-height: 1.13;
+}
+.rl-signal svg {
+  width: clamp(32px, 3.9vw, 68px);
+  flex-shrink: 0;
+  color: #ff7356;
+}
+.rl-signal.positive svg, .rl-round b, .rl-run-score b {
+  color: #ff9b31;
+}
+.rl-signal div {
+  padding-left: clamp(12px, 1.4vw, 25px);
+  border-left: 2px solid #fff3dc65;
+}
+.rl-signal strong, .rl-round strong {
+  font-size: clamp(18px, 2.28vw, 42px);
+  font-weight: 800;
+  letter-spacing: .015em;
+  text-transform: uppercase;
+}
+.rl-signal span {
+  display: block;
+  margin-top: .12em;
+  font-size: clamp(13px, 1.4vw, 25px);
+  font-weight: 500;
+}
+.rl-cue .rl-remaining {
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-weight: 750;
+  font-size: clamp(13px, 1.35vw, 22px);
+  border-radius: 32px;
+  padding: .52em 1.4em;
+}
+.rl-round {
+  top: 49%;
+  translate: -50% -50%;
+  width: min(85vw, 380px);
+  text-align: center;
+  padding: clamp(12px, 2vw, 26px);
+  font-size: clamp(16px, 1.4vw, 24px);
+}
+.rl-round strong:after, .rl-run-result h2:after {
+  content: '';
+  display: block;
+  margin: 8px auto 15px;
+  width: 62px;
+  height: 3px;
+  border-radius: 5px;
+  background: var(--hot);
+}
+.rl-round > div {
+  display: flex;
+  justify-content: space-between;
+}
+.rl-round > div:last-child {
+  border-top: 1px solid #fff5;
+  margin-top: 8px;
+  padding-top: 8px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.rl-game > .rl-run-score {
+  position: absolute;
+  left: max(2vw, env(safe-area-inset-left));
+  top: max(2.3vh, env(safe-area-inset-top));
+}
+.rl-run-score > div {
+  border-radius: 9px;
+  padding: .16em .6em;
+  font-size: clamp(21px, 2.2vw, 38px);
+  font-weight: 800;
+  text-align: center;
+}
+.rl-run-score > div + div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .3em;
+  margin-top: 3px;
+  padding: .28em .4em;
+}
+.rl-run-score svg {
+  width: .94em;
+}
+.rl-run-score small {
+  color: #fff3de;
+  font-size: .42em;
+  letter-spacing: .04em;
+}
+.rl-run-result {
+  display: grid;
+  text-align: center;
+  gap: 10px;
+}
+.rl-run-result > svg {
+  margin: auto;
+  width: 54px;
+  color: #ffab39;
+}
+.rl-run-result .rl-run-score { margin: auto }
+.rl-game .rl-pause { background: #151515ef; border-color: #fff4 }
+.rl-game .rl-face button, .rl-game .rl-repeat button { background: #191817e6; }
+.rl-game .rl-score b { color: #fff; background: linear-gradient(110deg,#f44816,#ff7022) }
+.rl-cue .rl-primary { color: white; text-shadow: 0 1px 3px #70300a; background: linear-gradient(105deg,#ec5910,#f17c16) }
+.rl-game .rl-signal ~ .rl-touch { display: none }
+@keyframes rl-pop {
+  from { opacity: 0; transform: scale(.92) translateY(-8px) }
+  to { opacity: 1; transform: scale(1) translateY(0) }
+}
+@media (max-width: 740px) and (orientation: portrait) {
+  .rl-signal { top: max(112px, 15vh); max-width: 92%; min-width: 230px; }
+  .rl-score { width: 157px }
+  .rl-game .rl-cue { bottom: max(80px, 12vh) }
+}
+@media (orientation:landscape) and (max-height:530px) {
+  .rl-signal { top: 9px; max-width: 41vw; }
+  .rl-round { max-width: 40vw; }
+  .rl-cue .rl-remaining { padding: .32em 1em }
+  .rl-game .rl-face button, .rl-game .rl-repeat button { min-height: 40px; font-size: 13px; padding: 6px }
+  .rl-run-result > svg { width: 40px }
+}
+@media (orientation:landscape) and (max-width:760px) {
+  .rl-score { width: 24vw }
+  .rl-game .rl-face { right: 5px }
+  .rl-game .rl-repeat { left: 5px }
+  .rl-signal { max-width: 46%; padding: 7px; gap: 6px; }
+  .rl-signal svg { width: 26px }
+  .rl-signal div { padding-left: 8px }
+}
+@media (prefers-reduced-motion:reduce) {
+  .rl-signal, .rl-round { animation: none }
+}
+
+/* Reserve both ends of the side camera for the athletes. */
+@media (orientation: landscape) {
+  .rl-overview {
+    top: 12px;
+    right: auto;
+    left: 50%;
+    translate: -50% 0;
+    grid-template-columns: auto auto;
+    align-items: center;
+    max-width: 55%;
+    font-size: clamp(12px, 1.1vw, 16px);
+    gap: 2px 18px;
+    padding: 10px 14px;
+  }
+  .rl-overview button {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+}
+@media (orientation: landscape) and (max-height: 450px) {
+  .rl-overview { top: 5px; padding: 6px 10px; gap: 2px 8px }
+  .rl-overview p:first-of-type { display: none }
+  .rl-game .rl-overview button { min-height: 38px; padding: 6px; font-size: 12px }
+}

@@ -4,6 +4,63 @@ import { court } from './court';
 import { Rally, clamp, dt, interpolate } from './simulation.mjs';
 import { Invite } from './Lobby';
 
+const lines = {
+  out: 'M12 12l16 16M28 12L12 28',
+  early: 'M20 5v4M15 3h10M31 10l3-3M20 15v8l5 3 M34 23a14 14 0 1 1-28 0 14 14 0 0 1 28 0Z',
+  late: 'M9 4h22M9 36h22M12 5c0 11 4 12 8 15-4 3-8 5-8 15M28 5c0 11-4 12-8 15 4 3 8 5 8 15M15 11h10M16 31l4-4 4 4',
+  net: 'M3 32V9h34v23M3 17h34M3 25h34M11 9v16M20 9v16M29 9v16',
+  let: 'M33 8v10H23M33 18a13 13 0 1 0-2 11',
+  win: 'M10 5h20v9c0 16-20 16-20 0ZM10 9H4c0 9 3 12 8 12M30 9h6c0 9-3 12-8 12M20 26v8m-8 1h16',
+  target: 'M36 20a16 16 0 1 1-32 0 16 16 0 0 1 32 0ZM28 20a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z',
+  streak: 'M4 30L16 10M14 30L26 10M24 30L36 10',
+};
+function Signal({ icon }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" strokeWidth="3.4"
+      strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {icon === 'out' && <circle cx="20" cy="20" r="17" />}
+      <path d={lines[icon]} />
+    </svg>
+  );
+}
+
+function RunScore({ run }) {
+  return (
+    <div className="rl-run-score" aria-label={'Floor ' + run.floor + ', ' + run.lives + ' lives remaining'}>
+      <div><b>{run.score}</b> / {run.goal}</div>
+      <div>
+        {[1, 2].map(i => (
+          <svg key={i} viewBox="0 0 28 25" aria-hidden="true" fill={i <= run.lives ? '#ff573c' : 'none'}
+            stroke={i <= run.lives ? '#ff957a' : '#fff3dc'} strokeWidth="1.6">
+            <path d="M14 23C10 19 2 14 2 8 2 1 10 0 14 6 18 0 26 1 26 8 26 14 18 19 14 23Z" />
+          </svg>
+        ))}
+        <small>Floor {run.floor}</small>
+      </div>
+    </div>
+  );
+}
+
+function RunResult({ run, advance }) {
+  const won = run.score >= run.goal;
+  const final = !run.lives || (won && run.floor === 5);
+  return (
+    <div className="rl-run-result">
+      <Signal icon={won ? 'win' : 'out'} />
+      <h2>{final ? (won ? 'Run won' : 'Run over') : won ? 'Floor clear' : 'Life lost'}</h2>
+      <RunScore run={run} />
+      {final ? <p>{won ? 'All five floors cleared' : 'Reached floor ' + run.floor}</p>
+        : won ? (
+          <>
+            <p>Pick a reward for floor {run.floor + 1}</p>
+            <button className="rl-primary" onClick={() => advance('serve')}>One extra serve</button>
+            <button onClick={() => advance('wide')}>Wider targets</button>
+            <button onClick={() => advance('gold')}>Gold targets +45</button>
+          </>
+        ) : <button className="rl-primary" onClick={() => advance()}>Retry floor</button>}
+    </div>
+  );
+}
 function results(g) {
   const { stats: s, score, games, drill, o } = g;
   return (
@@ -34,6 +91,9 @@ function results(g) {
 function hud(g) {
   return {
     phase: g.phase,
+    notice: g.notice && g.time < g.notice.until ? g.notice : null,
+    summary: !!g.run && g.phase === 'break' && g.time - g.breakAt > 0.92 && g.notice?.icon !== 'let',
+    run: g.run && { ...g.run },
     rising: g.ball.vy > 0,
     score: g.score.slice(),
     games: g.games.slice(),
@@ -179,6 +239,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
           current.t - previous.t > dt * 1.1 || current.player.ready === 1
             ? current
             : interpolate(previous, current, acc / dt),
+          false, g.history, false, g.targets,
         );
         lastDraw = now;
       }
@@ -222,11 +283,11 @@ export default function Game({ source, options, exit, restart, equipment }) {
     const c = ctl.current;
     if (e.type === 'pointerdown') {
       e.currentTarget.setPointerCapture(e.pointerId);
-      if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.26) {
+      if (e.pointerType === 'touch' && e.clientX < innerWidth * 0.26 && !(g.run && g.phase === 'serve')) {
         c.pad = { id: e.pointerId, x: e.clientX, y: e.clientY };
         return;
       }
-      c.press = { id: e.pointerId, x: e.clientX, y: e.clientY, at: performance.now() };
+      c.press = { id: e.pointerId, startX: e.clientX, x: e.clientX, y: e.clientY, at: performance.now() };
     } else if (c.pad?.id === e.pointerId) {
       if (e.type === 'pointermove') {
         c.pad.dx = clamp((e.clientX - c.pad.x) / 45, -1, 1);
@@ -243,13 +304,16 @@ export default function Game({ source, options, exit, restart, equipment }) {
         t.y = e.clientY;
       }
       const scale = options.sensitivity * (e.pointerType === 'mouse' ? 1.8 : 3.1);
-      if (e.buttons === 2) g.aim(dx * 0.2);
+      if (g.run && g.phase === 'serve' && t) {
+        if (Math.abs(e.clientX - t.startX) >= 6) t.aiming = true;
+        if (t.aiming) c.x = clamp(c.x + (dx * scale) / innerWidth, -0.94, 0.94);
+      } else if (e.buttons === 2) g.aim(dx * 0.2);
       else {
         c.x = clamp(c.x + (dx * scale) / innerWidth, -0.94, 0.94);
         c.y = clamp(c.y - (dy * scale * 0.42) / innerHeight, 0.055, 0.6);
       }
     } else if (c.press?.id === e.pointerId) {
-      if (e.type === 'pointerup' && e.button === 0 && g.phase !== 'align')
+      if (e.type === 'pointerup' && e.button === 0 && !c.press.aiming && g.phase !== 'align')
         g.swing(clamp((performance.now() - c.press.at) / 260, 0.1, 1));
       c.press = null;
     }
@@ -284,7 +348,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
       />
       {!menu && (
         <>
-          <div className="rl-score">
+          {ui.run ? <RunScore run={ui.run} /> : <div className="rl-score">
             <div>
               {g.drill ? title : 'You' + (ui.serve === 0 ? ' •' : '')}
               <b>{g.drill ? ui.score[0] + ' / 10' : ui.score[0]}</b>
@@ -294,11 +358,28 @@ export default function Game({ source, options, exit, restart, equipment }) {
               <b>{g.drill ? Math.min(10, ui.score[0] + ui.score[1] + Number(!isBreak)) : ui.score[1]}</b>
             </div>
             {!g.drill && options.best === 3 && <small>Games {ui.games.join(' – ')}</small>}
-          </div>
+          </div>}
+          {ui.notice && !ui.summary && (
+            <div key={ui.notice.t} role="status" className={'rl-signal' + (ui.notice.good ? ' positive' : '')}>
+              <Signal icon={ui.notice.icon} />
+              <div><strong>{ui.notice.title}</strong><span>{ui.notice.hint}</span></div>
+            </div>
+          )}
+          {ui.summary && (
+            <div className="rl-round" role="status">
+              <strong>{ui.run.card.won ? 'Point won' : 'Rally lost'}</strong>
+              {!ui.run.card.bonus && <span>{ui.notice.title} · {ui.notice.hint}</span>}
+              {ui.run.card.won && <div>Winner <b>+20</b></div>}
+              {g.legalReturns > 0 && <div>Returns <b>+{10 * g.legalReturns}</b></div>}
+              {g.goldHits > 0 && <div>Gold target <b>+{ui.run.gold * g.goldHits}</b></div>}
+              {g.legalReturns >= 3 && <div>Streak <b>+{10 * Math.floor(g.legalReturns / 3)}</b></div>}
+              <div>Total <b>+{ui.run.card.bonus}</b></div>
+            </div>
+          )}
           <button className="rl-pause" onClick={() => setMenu('pause')} aria-label="Pause">
             Ⅱ
           </button>
-          <div className="rl-touch" aria-hidden="true">
+          {!isBreak && !serving && <div className="rl-touch" aria-hidden="true">
             <span>
               <svg
                 viewBox="0 0 24 24"
@@ -325,8 +406,8 @@ export default function Game({ source, options, exit, restart, equipment }) {
               </svg>
               <small>Drag</small>
             </span>
-          </div>
-          <div className="rl-face">
+          </div>}
+          {!isBreak && <div className="rl-face">
             <button aria-label="Close face" onClick={() => g.tilt(-5)}>
               −
             </button>
@@ -336,7 +417,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
             <button aria-label="Open face" onClick={() => g.tilt(5)}>
               +
             </button>
-          </div>
+          </div>}
           {g.drill && (
             <div className="rl-repeat">
               <button
@@ -358,7 +439,19 @@ export default function Game({ source, options, exit, restart, equipment }) {
             ) : ui.phase === 'align' ? (
               <button onClick={() => g.action()}>Resume feed</button>
             ) : null}
-            {(ui.message || (!ui.hits && g.drill)) && (
+            {ui.run && ui.phase !== 'live' && !g.finished && (
+              <span className="rl-remaining">
+                {ui.run.left === 1 ? 'Last serve · ' + Math.max(0, ui.run.goal - ui.run.score) + ' needed'
+                  : ui.run.left + ' serves left'}
+              </span>
+            )}
+            {!ui.run && isBreak && <span className="rl-remaining">
+              {ui.notice?.icon === 'let' ? 'Replay serve' : g.drill
+                ? Math.max(0, 10 - ui.score[0] - ui.score[1]) + ' balls left'
+                : ui.message.startsWith('Game ') ? ui.message
+                  : ui.notice?.good ? 'Point won' : 'Point lost'}
+            </span>}
+            {!isBreak && !serving && !ui.notice && (ui.message || (!ui.hits && g.drill)) && (
               <span>{ui.message || 'Move or drag to block · release to drive'}</span>
             )}
           </div>
@@ -370,7 +463,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
             <button onClick={() => setMenu(g.phase === 'done' ? 'result' : 'pause')}>← Back</button>
             <b>Training replay</b>
           </div>
-          <div className="rl-analysis">
+          <div className={detail ? 'rl-analysis' : 'rl-analysis rl-overview'}>
             <strong>{last.reason}</strong>
             {contact && contact.time >= 0 ? (
               <>
@@ -476,7 +569,11 @@ export default function Game({ source, options, exit, restart, equipment }) {
               ) : (
                 <>
                   {menu === 'result' ? (
-                    results(g)
+                    g.run ? <RunResult run={g.run} advance={(reward) => {
+                      g.nextFloor(reward);
+                      refresh(hud(g));
+                      setMenu('');
+                    }} /> : results(g)
                   ) : (
                     <>
                       <h2>Paused</h2>
@@ -485,6 +582,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
                         feet with WASD or your left thumb. Tilt with Q/E, flip with F and reset angles
                         with Shift.
                       </p>
+                      {g.run && <p>Drag sideways before the toss or use the arrow keys to aim the white marker. Strike height changes how deep the ball lands.</p>}
                       <p>Space to toss, then Space again as the ball falls. Press Esc to pause.</p>
                       <button className="rl-primary" onClick={() => setMenu('')}>
                         Resume
@@ -492,7 +590,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
                     </>
                   )}
                   {ui.canReplay && <button onClick={review}>Replay last point</button>}
-                  <button onClick={restart}>{menu === 'result' ? 'Play again' : 'Restart'}</button>
+                  <button onClick={restart}>{g.run ? 'New run' : menu === 'result' ? 'Play again' : 'Restart'}</button>
                   <button onClick={equipment}>My racket</button>
                 </>
               )}

@@ -1,7 +1,7 @@
 ﻿import * as T from 'three';
 
 const v = (...args) => new T.Vector3(...args);
-import { assemble, athlete } from './club';
+import { assemble, athlete, replayPlayer } from './club';
 function part(parent, geometry, color, x = 0, y = 0, z = 0) {
   const material = color.isMaterial ? color : new T.MeshStandardMaterial({ color, roughness: 0.78 });
   const m = new T.Mesh(geometry, material);
@@ -48,6 +48,158 @@ function softShadow(scene, w, d, opacity) {
   m.rotation.x = -Math.PI / 2;
   return m;
 }
+// Fixed-size, camera-facing ribbon built from the real flight samples.
+function flightEffects(scene, camera) {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const positions = new T.BufferAttribute(new Float32Array(18 * 3), 3);
+  const shade = new T.BufferAttribute(new Float32Array(18 * 4), 4);
+  const geom = new T.BufferGeometry();
+  const indices = [];
+  for (let k = 0; k < 16; k += 2) indices.push(k, k + 1, k + 2, k + 1, k + 3, k + 2);
+  geom.setIndex(indices);
+  geom.setAttribute('position', positions);
+  geom.setAttribute('color', shade);
+  const trail = part(scene, geom, new T.MeshBasicMaterial({
+    transparent: true, depthWrite: false, vertexColors: true, side: T.DoubleSide,
+    blending: T.AdditiveBlending,
+  }));
+  trail.frustumCulled = false;
+  const gold = texture((ctx) => {
+    ctx.translate(128, 128);
+    ctx.strokeStyle = '#ffdf75';
+    ctx.shadowBlur = 19;
+    ctx.shadowColor = '#ff9800';
+    ctx.lineWidth = 13;
+    ctx.beginPath();
+    ctx.arc(0, 0, 108, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.stroke();
+    ctx.strokeStyle = '#fff8b5';
+    ctx.lineWidth = 5;
+    ctx.stroke();
+  });
+  const cross = texture((ctx) => {
+    ctx.strokeStyle = '#ff6145';
+    ctx.lineWidth = 38;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(55, 55); ctx.lineTo(201, 201);
+    ctx.moveTo(201, 55); ctx.lineTo(55, 201);
+    ctx.stroke();
+  });
+  const decal = (map) => {
+    const plane = part(scene, new T.PlaneGeometry(1, 1), new T.MeshBasicMaterial({
+      map, transparent: true, depthWrite: false, side: T.DoubleSide,
+    }));
+    plane.rotation.x = -Math.PI / 2;
+    return plane;
+  };
+  const rings = [decal(gold), decal(gold)];
+  const aim = decal(texture(ctx => {
+    ctx.strokeStyle = '#fffaf0';
+    ctx.lineWidth = 20;
+    ctx.beginPath();
+    ctx.arc(128, 128, 76, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = '#fffaf0';
+    ctx.beginPath();
+    ctx.arc(128, 128, 22, 0, Math.PI * 2);
+    ctx.fill();
+  }));
+  aim.scale.setScalar(0.092);
+  aim.rotation.x = 0;
+  const burst = decal(gold), fault = decal(cross);
+  // Show the final section of the recorded trajectory when a ball slips past.
+  const missedPath = new T.Line(
+    new T.BufferGeometry().setAttribute('position', new T.BufferAttribute(new Float32Array(3 * 18), 3)),
+    new T.LineDashedMaterial({ color: 0xfff4df, dashSize: 0.035, gapSize: 0.022,
+      transparent: true, depthWrite: false }),
+  );
+  missedPath.frustumCulled = false;
+  scene.add(missedPath);
+  let lastMiss;
+  const a = v(), b = v(), tangent = v(), normal = v();
+  const badge = softShadow(scene, 0.054, 0.054, 0.68);
+  return (state, frames, side, detail, targets) => {
+    const { t, ball, impact, player } = state;
+    badge.visible = player.ready > 0.93 && !detail;
+    if (badge.visible) {
+      badge.position.set(ball.x, 0.274, ball.z);
+      badge.material.opacity = Math.max(0, 0.66 - (ball.y - 0.29) * 8);
+    }
+    for (let j = 0; j < 2; j++) {
+      const p = targets?.[j];
+      const ring = rings[j];
+      ring.visible = !!p && !side;
+      if (ring.visible) {
+        ring.position.set(p.x, 0.003, p.z);
+        ring.scale.setScalar(p.r * 256 / 108);
+        ring.material.opacity = reduced ? 1 : 0.94 + 0.06 * Math.sin(t * 5);
+      }
+    }
+    aim.visible = !side && Number.isFinite(player.aim);
+    if (aim.visible) aim.position.set(player.aim, 0.053, -1.06);
+    const age = impact ? t - impact.t : Infinity;
+    const bad = impact && ['miss', 'out', 'net'].includes(impact.kind);
+    fault.visible = !side && !!bad && age >= 0 && age < 1.3;
+    burst.visible = !side && !bad && age >= 0 && age < 0.42;
+    if (fault.visible) {
+      const net = impact.kind === 'net';
+      const onTable = impact.kind === 'miss';
+      fault.position.set(impact.x, onTable ? 0.006 : Math.max(0.036, impact.y), onTable ? Math.min(1.3, impact.z) : impact.z);
+      fault.rotation.x = onTable ? -Math.PI / 2 : 0;
+      fault.scale.setScalar((net ? 0.093 : 0.115) * (reduced ? 1 : 1 + 0.27 * Math.exp(-age * 10)));
+      fault.material.opacity = Math.min(1, (1.3 - age) * 4);
+    }
+    missedPath.visible = fault.visible && impact.kind === 'miss' && !reduced;
+    if (missedPath.visible) {
+      if (lastMiss !== impact) {
+        lastMiss = impact;
+        const path = missedPath.geometry.attributes.position;
+        const start = Math.max(0, frames.length - path.count);
+        for (let i = 0; i < path.count; i++) {
+          const sample = frames[start + i]?.ball || ball;
+          path.setXYZ(i, sample.x, sample.y, sample.z);
+        }
+        path.needsUpdate = true;
+        missedPath.geometry.setDrawRange(0, Math.min(path.count, frames.length));
+        missedPath.computeLineDistances();
+      }
+      missedPath.material.opacity = 0.88 * fault.material.opacity;
+    }
+    if (burst.visible) {
+      burst.position.set(impact.x, 0.006, impact.z);
+      const target = impact.kind === 'gold';
+      burst.scale.setScalar(reduced ? 0.15 : 0.045 + (target ? 0.77 : 0.3) * Math.sqrt(age / 0.42));
+      burst.material.opacity = (target ? 1 : 0.65) * (1 - age / 0.42);
+    }
+    trail.visible = !side && !reduced && frames.length > 0 && ball.z < 2.1;
+    if (!trail.visible) return;
+    a.set(ball.x, ball.y, ball.z);
+    let count = 0;
+    for (let j = frames.length - 1; j >= 0 && count < 9; j--) {
+      const sample = frames[j];
+      const seconds = t - sample.t;
+      if (seconds > 0.14) break;
+      b.set(sample.ball.x, sample.ball.y, sample.ball.z);
+      if (seconds < 0 || a.distanceToSquared(b) < 0.00001) continue;
+      tangent.subVectors(a, b);
+      normal.subVectors(camera.position, a).cross(tangent).normalize();
+      const w = Math.max(0, 1 - seconds / 0.14);
+      normal.multiplyScalar(0.011 * w);
+      for (let sign = -1; sign <= 1; sign += 2) {
+        const index = count * 2 + (sign + 1) / 2;
+        positions.setXYZ(index, a.x + sign * normal.x, a.y + sign * normal.y, a.z + sign * normal.z);
+        shade.setXYZW(index, 0.84, 0.94, 1, w * w * 0.56);
+      }
+      count++;
+      a.copy(b);
+    }
+    geom.setDrawRange(0, Math.max(0, count - 1) * 6);
+    positions.needsUpdate = shade.needsUpdate = true;
+  };
+}
+
 export function court(canvas, options, source, preview = false) {
   const club = assemble(source, options.style);
   const { bat: g, front, back, grip, find } = club;
@@ -69,8 +221,8 @@ export function court(canvas, options, source, preview = false) {
   function paint(face) {
     const red = (face === 1) === options.red;
     for (const [obj, colour] of [
-      [front, red ? 0xda241b : 0x242329],
-      [back, red ? 0x242329 : 0xda241b],
+      [front, red ? 0xbf1c20 : 0x242329],
+      [back, red ? 0x242329 : 0xbf1c20],
     ]) {
       obj.traverse((m) => {
         if (m.material && (preview || m.material.name !== 'Citrus')) m.material.color.set(colour);
@@ -78,7 +230,7 @@ export function court(canvas, options, source, preview = false) {
     }
   }
   paint(1);
-  let draw;
+  let draw, replay;
   if (preview) {
     grip.visible = false;
     camera.position.set(0, 0, 0.62);
@@ -99,8 +251,9 @@ export function court(canvas, options, source, preview = false) {
     }));
     const feet = softShadow(scene, 1.55, 1, 0.61);
     feet.position.y = -0.756;
-    find('RallyRig').visible = options.mode === 'match';
-    const player = options.mode === 'match' ? athlete(club, options.style) : null;
+    const versus = options.mode === 'match' || options.mode === 'run';
+    find('RallyRig').visible = versus;
+    const player = versus ? athlete(club, options.style) : null;
     if (!player) {
       box(scene, 0x292b2c, 0.17, 0.26, 0.2, 0, 0.125, -1.61);
       limb(scene, 0x17191c, v(0, 0.24, -1.69), v(0, 0.24, -1.49), 0.076, 0.064);
@@ -108,21 +261,23 @@ export function court(canvas, options, source, preview = false) {
     }
     const ball = find('Ball');
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
-    const mark = part(
-      scene,
-      new T.RingGeometry(0.108, 0.13, 48),
-      new T.MeshBasicMaterial({ color: 0xff8d2a, side: T.DoubleSide }),
-    );
-    mark.rotation.x = -Math.PI / 2;
+    const nearFeet = softShadow(scene, 1.5, 0.92, 0.63);
+    const effects = flightEffects(scene, camera);
     sleeve.traverse((m) => {
-      if (m.isMesh) m.material = m.material.clone();
+      if (m.isMesh) {
+        m.material = m.material.clone();
+        m.material.transparent = true;
+      }
     });
-    g.add(sleeve);
-    sleeve.scale.x = grip.scale.x = palm.scale.x = options.hand;
+    const wrist = v(0.033, -0.158, 0.024);
+    const elbow = v();
+    const armAxis = v(0, 0, 1);
+    const armDirection = v();
+    grip.scale.x = palm.scale.x = options.hand;
+    wrist.x *= options.hand;
     g.traverse((m) => {
       if (m.material) m.material.transparent = true;
     });
-    let face = 1;
     const dots = new T.InstancedMesh(
       new T.SphereGeometry(0.009, 8, 6),
       new T.MeshBasicMaterial({ color: 0xfff9ec }),
@@ -131,7 +286,8 @@ export function court(canvas, options, source, preview = false) {
     dots.frustumCulled = false;
     scene.add(dots);
     const dotMatrix = new T.Matrix4();
-    draw = ({ player: p, bot, ball: b, other, t }, side = false, frames = [], detail = false) => {
+    draw = (state, side = false, frames = [], detail = false, targets = []) => {
+      const { player: p, bot, ball: b, other, t } = state;
       dots.visible = side && !detail;
       if (dots.visible) {
         dots.count = 0;
@@ -142,15 +298,22 @@ export function court(canvas, options, source, preview = false) {
         }
         dots.instanceMatrix.needsUpdate = true;
       }
+      // Widen the replay lens for both baselines without crossing the side wall.
+      const wideReplay = side && !detail;
+      const lens = Math.max(36.5, Math.atan((wideReplay ? 0.66 : 0.59) / camera.aspect) * 115);
+      if (camera.fov !== lens) {
+        camera.fov = lens;
+        camera.updateProjectionMatrix();
+      }
       if (detail) {
         camera.position.set(p.x + 0.28, p.y + 0.06, p.z - 0.35);
         camera.lookAt(p.x, p.y, p.z);
       } else if (side) {
-        camera.position.set(4.04, 0.74, -0.36);
-        camera.lookAt(0, 0.15, -0.36);
+        camera.position.set(4.12, 0.74, 0);
+        camera.lookAt(0, 0.15, 0);
       } else {
-        camera.position.set(0, 0.72, 2.87);
-        camera.lookAt(0, 0.09, 0);
+        camera.position.set(0, 0.685, 2.76);
+        camera.lookAt(0, 0.051, 0);
       }
       player?.(bot, other, b, t || 0);
       feet.position.set(bot.stance || 0, -0.756, bot.z - 0.55);
@@ -169,22 +332,42 @@ export function court(canvas, options, source, preview = false) {
       shadow.visible = Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;
       shadow.position.set(b.x, 0.002, b.z);
       shadow.material.opacity = 0.92 - b.y * 0.72;
-      mark.visible = options.mode === 'practice' || options.mode === 'serve';
-      mark.position.set(-options.placement * options.hand * 0.4, 0.003, -0.68);
-      palm.visible = p.ready > 0.06;
-      palm.position.set(-0.12 * options.hand, 0.269 - (1 - p.ready) * 0.38, 1.48 + (1 - p.ready) * 0.38);
-      const ready = p.ready * options.hand;
-      g.position.set(p.x, p.y, p.z);
+      effects(state, frames, side, detail, targets);
+      const h = options.hand;
+      const release = 1 - p.ready;
+      const rest = p.rest || 0;
+      const settle = rest * Math.sin(t * 2.7) * 0.006;
+      const turn = p.turn ?? p.face;
+      const drive = p.drive || 0;
+      const narrow = Math.min(1, camera.aspect / 1.32);
+      // Centre of the palm is the launch point. Keep the follow-through clear of the falling ball.
+      palm.visible = p.ready > 0;
+      palm.position.set(
+        -h * (0.12 + 0.27 * release),
+        0.271 + 0.059 * p.lift - 0.4 * release,
+        1.48 + 0.17 * release,
+      );
+      palm.rotation.set(-0.13 * p.lift, h * 0.32 * release, h * 0.16 * p.lift);
+      palm.scale.set(h, 1, 1).multiplyScalar(side ? 1 : 1.16);
+      // At contact the blade normal matches the normal in the collision solver.
+      g.position.set(p.x * (1 - rest * (1 - narrow)), p.y + settle, p.z);
       g.rotation.order = 'YXZ';
       g.rotation.set(
-        (p.pitch * Math.PI) / 180,
-        (-p.yaw * Math.PI) / 180 + 0.08 * options.hand + 0.43 * ready,
-        0.53 * options.hand - 0.91 * ready,
+        (p.pitch * Math.PI) / 180 * (1 - rest) - rest * 0.82,
+        (-p.yaw * Math.PI) / 180 * (1 - rest) - h * rest * 1.36,
+        h * ((0.48 * turn + 0.16 * (1 - Math.abs(turn)) + drive * 0.33 * turn) * (1 - rest) + 0.94 * rest),
       );
-      if (face !== p.face) {
-        face = p.face;
-        paint(face);
-      }
+      // Pronate around the handle as the thumb rolls to the opposite side.
+      g.rotateY(h * (1 - turn) * Math.PI * 0.5);
+      const magnification = side ? 1 : 1 + rest * 0.53;
+      g.scale.setScalar(magnification);
+      sleeve.position.copy(wrist).multiplyScalar(magnification).applyQuaternion(g.quaternion).add(g.position);
+      elbow.set(h * 0.44 + p.x * 0.4, -0.16 + p.y * 0.23, 1.99);
+      armDirection.subVectors(elbow, sleeve.position);
+      // Extend toward the near shoulder in first person, crop at the elbow in a side replay.
+      const length = armDirection.length();
+      sleeve.quaternion.setFromUnitVectors(armAxis, armDirection.normalize());
+      sleeve.scale.set(magnification, magnification, side ? Math.min(0.68, length / 0.77) : 1.07);
       // The near paddle becomes translucent as the incoming ball passes behind it.
       const fade =
         !side &&
@@ -194,12 +377,29 @@ export function court(canvas, options, source, preview = false) {
         p.z - b.z < 0.62;
       if (g.userData.fade !== fade) {
         g.userData.fade = fade;
-        g.traverse((m) => {
+        const fadeMaterial = (m) => {
           if (m.material) {
             m.material.depthWrite = !fade;
             m.material.opacity = fade ? 0.28 : 1;
           }
-        });
+        };
+        g.traverse(fadeMaterial);
+        sleeve.traverse(fadeMaterial);
+      }
+      // Keep the side analysis unobstructed in drills without the athlete asset.
+      grip.visible = sleeve.visible = !wideReplay;
+      if (wideReplay) {
+        palm.visible = false;
+        if (source.kai && !replay) {
+          replay = replayPlayer(source.kai, h);
+          scene.add(replay.actor);
+        }
+        replay?.pose(p, g, b, t);
+      }
+      nearFeet.visible = wideReplay && !!replay;
+      if (replay) {
+        replay.actor.visible = wideReplay;
+        nearFeet.position.set(g.position.x * 0.78 - h * 0.16, -0.756, 2.01);
       }
       renderer.render(scene, camera);
     };
@@ -213,7 +413,7 @@ export function court(canvas, options, source, preview = false) {
     camera.aspect = w / h;
     camera.fov = preview
       ? Math.max(34, Math.atan(0.19 / (0.55 * camera.aspect)) * 115)
-      : Math.max(35, Math.atan(0.59 / camera.aspect) * 115);
+      : Math.max(36.5, Math.atan(0.59 / camera.aspect) * 115);
     camera.updateProjectionMatrix();
     renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
@@ -249,6 +449,7 @@ export function court(canvas, options, source, preview = false) {
         m.material?.map?.dispose();
         m.material?.dispose();
       });
+      replay?.dispose();
       club.dispose();
       renderer.dispose();
     },

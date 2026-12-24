@@ -56,6 +56,12 @@ test('early serve is a fault, a falling toss can clear both halves', () => {
   early.toss();
   early.action();
   assert.deepEqual(early.score, [0, 1]);
+  assert.equal(early.notice.icon, 'early');
+  assert.match(early.notice.hint, /falling/);
+  const late = game({ mode: 'serve' });
+  late.toss();
+  advance(late, (x) => x.phase === 'break');
+  assert.equal(late.notice.icon, 'late');
   const valid = game({ mode: 'serve' });
   valid.toss();
   advance(valid, (g) => g.ball.vy < -0.7);
@@ -151,4 +157,76 @@ test('stroke recovers smoothly and a contact can only count once', () => {
   advance(g, (x) => x.phase === 'break');
   assert.equal(g.hits, 1);
   assert.ok(g.contact.speed > 5);
+});
+
+test('miss feedback and replay use the measured paddle crossing for either hand', () => {
+  for (const hand of [-1, 1]) {
+    const g = game({ hand, placement: 0.35 });
+    advance(g, x => x.phase === 'break');
+    assert.equal(g.notice.title, 'Missed');
+    assert.match(g.notice.hint, hand > 0 ? /right/ : /left/);
+    assert.equal(g.impact.kind, 'miss');
+    assert.equal(g.lastReplay.frames.at(-1).impact.x, g.miss.x);
+    const scored = g.score.slice();
+    advance(g, x => x.phase === 'ready');
+    assert.deepEqual(g.score, scored);
+    assert.equal(g.impact, null);
+    assert.equal(g.pose().rest, 1);
+    advance(g, x => x.phase === 'live');
+    assert.equal(g.pose().rest, 0);
+  }
+});
+
+test('a let preserves the run, three faults cost one life and retries stop at zero', () => {
+  const g = game({ mode: 'run' });
+  g.launchServe(1);
+  g.netTouch = true;
+  g.bounces = 0;
+  g.ball.z = -0.7;
+  g.bounce();
+  assert.equal(g.notice.icon, 'let');
+  assert.equal(g.run.left, 3);
+  assert.deepEqual(g.score, [0, 0]);
+  for (const lives of [1, 0]) {
+    for (let i = 0; i < 3; i++) {
+      advance(g, x => x.phase === 'serve');
+      g.action();
+      g.action();
+      assert.equal(g.run.left, 2 - i);
+    }
+    advance(g, x => x.phase === 'done');
+    assert.equal(g.run.lives, lives);
+    g.nextFloor();
+    assert.equal(g.run.floor, 1);
+    assert.equal(g.phase, lives ? 'serve' : 'done');
+  }
+});
+
+test('gold, streaks and winners stack and a reward applies to the next floor only', () => {
+  const g = game({ mode: 'run' });
+  for (const reward of ['serve', 'wide', 'gold', 'serve', 'wide']) {
+    const floor = g.run.floor;
+    assert.equal(g.run.goal, 120 + (floor - 1) * 25);
+    g.launchServe(1);
+    for (let n = 0; n < 6; n++) {
+      g.bounces = 0;
+      Object.assign(g.ball, { x: g.targets[0].x, z: g.targets[0].z, vy: -2, y: 0.02 });
+      g.bounce();
+    }
+    g.point(0, 'Opponent missed', 'missed');
+    assert.equal(g.run.score, 60 + g.run.gold * 6 + 20 + 20);
+    assert.equal(g.run.card.bonus, g.run.score);
+    advance(g, x => x.phase === 'done');
+    g.nextFloor(reward);
+    if (floor === 5) {
+      assert.equal(g.phase, 'done');
+      assert.equal(g.run.floor, 5);
+    } else {
+      assert.equal(g.run.floor, floor + 1);
+      assert.equal(g.run.score, 0);
+      assert.equal(g.run.left, reward === 'serve' ? 4 : 3);
+      assert.equal(g.targets[1].r, reward === 'wide' ? 0.235 : 0.17);
+      assert.equal(g.run.gold, reward === 'gold' ? 45 : 30);
+    }
+  }
 });

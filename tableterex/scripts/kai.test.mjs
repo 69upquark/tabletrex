@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { AnimationMixer, Group, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { athlete } from '../src/app/play/club.js';
+import { athlete, replayPlayer } from '../src/app/play/club.js';
 
-async function loadKai() {
+async function loadSource() {
   const bytes = await readFile(new URL('../public/rally/kai-v2.glb', import.meta.url));
-  const { scene, animations } = await new GLTFLoader().parseAsync(
+  return new GLTFLoader().parseAsync(
     bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), '',
   );
+}
+
+async function loadKai() {
+  const { scene, animations } = await loadSource();
   const find = (name) => scene.getObjectByName(name);
   find('Kai_Rig').name = 'RallyRig';
   const mixer = new AnimationMixer(scene);
@@ -61,5 +65,21 @@ test('pausing and seeking a replay preserves the pose', async () => {
   for (const age of [0.16, 0.52, 0.16, 0, 0.16]) {
     const actual = sample(age);
     if (age === 0.16) actual.forEach((p, i) => assert.ok(p.distanceTo(expected[i]) < 0.0001));
+  }
+});
+
+test('the full replay player keeps the grip on both left- and right-handed contacts', async () => {
+  const source = await loadSource();
+  for (const hand of [1, -1]) {
+    const player = replayPlayer(source, hand);
+    const bat = new Group();
+    for (const x of [-0.45, 0, 0.45]) {
+      bat.position.set(x, 0.22, 1.4);
+      bat.rotation.set(0, 0, 0.48 * hand);
+      player.pose({ face: 1 }, bat, bat.position, 0.5);
+      const grip = player.actor.getObjectByName('ReplayGrip').getWorldPosition(new Vector3());
+      assert.ok(grip.distanceTo(bat.position) < 0.002);
+    }
+    player.dispose();
   }
 });

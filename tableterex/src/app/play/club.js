@@ -5,7 +5,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 const v = (...p) => new T.Vector3(...p);
 let archive, kaiArchive;
 export async function loadClub(includeKai = false) {
-  archive ||= new GLTFLoader().loadAsync('/rally/club.glb').catch(() => {
+  archive ||= new GLTFLoader().loadAsync('/rally/club.glb?v=3').catch(() => {
     archive = null;
     return null;
   });
@@ -42,7 +42,11 @@ function grain(m, tex, kind) {
         '#include <begin_vertex>\n localPoint = position;',
       );
     const code = {
-      rubber: 'float n=texture2D(grain,localPoint.xy*4.).r; diffuseColor.rgb*=0.27+1.12*n;',
+      rubber: `vec2 uvGrain=localPoint.xy;
+        float n=texture2D(grain,uvGrain*2.3).r;
+        float fine=texture2D(grain,uvGrain*5.1).r;
+        diffuseColor.rgb*=0.04+0.87*n+0.31*fine;
+        diffuseColor.rgb+=vec3(0.035,0.019,0.016)*smoothstep(-0.07,0.082,uvGrain.y);`,
       timber: 'float n=texture2D(grain,localPoint.xy*vec2(8.,0.35)).r; diffuseColor.rgb*=0.38+0.74*n;',
       fabric: 'float n=texture2D(grain,localPoint.xy*4.).r; diffuseColor.rgb*=0.85+0.22*n;',
       court: `float n=texture2D(grain,localPoint.xz*1.6).r;
@@ -98,6 +102,12 @@ export function assemble(source, style) {
     .color.set(
       style === 'Dev' ? 0x752314 : style === 'Noor' ? 0x182c5c : style === 'Mira' ? 0x322345 : 0x004546,
     );
+  // Warm bounce from the court keeps the underside of the fingers readable.
+  for (const name of ['PlayerSkin', 'Nail']) {
+    const m = palette.get(name);
+    m.emissive.copy(m.color).multiplyScalar(0.075);
+    m.roughness = 0.83;
+  }
   const wall = find('EndWalls');
   // The poster's rear wall becomes a mural on the two end walls of the model.
   const hall = new T.TextureLoader().load('/rally/hall.webp');
@@ -272,7 +282,7 @@ export function athlete(club, style) {
     const stance = bot.stance ?? bot.x;
     if (kai) {
       const offset = T.MathUtils.clamp((bot.x - stance) * 0.68, -0.21, 0.21);
-      root.position.set(stance + offset + 0.035, -0.76, bot.z - 0.32);
+      root.position.set(stance + offset + 0.035, -0.76, bot.racket ? -1.95 : bot.z - 0.32);
     } else root.position.set(stance + 0.145, -0.084, bot.z - 0.56);
     root.updateMatrixWorld(true);
     const reach = backhand ? -1 : 1;
@@ -288,6 +298,11 @@ export function athlete(club, style) {
       reach * (0.19 - 0.5 * follow),
       -1.09 + 0.45 * lift * follow,
     );
+    if (bot.racket) {
+      // The near player follows the recorded bat, including its precise tilt.
+      opponent.position.set(bot.x, bot.y, bot.z);
+      opponent.quaternion.copy(bot.racket);
+    }
     const target = wrist.clone().applyQuaternion(opponent.quaternion).add(opponent.position);
     // For low balls bend through the hips, keeping the blade at the hit point.
     // Foot IK below keeps the soles on the floor during the weight transfer.
@@ -323,5 +338,51 @@ export function athlete(club, style) {
     });
     head.rotateY((kai ? 0.18 : 0.12) + T.MathUtils.clamp((b.x - root.position.x) * 0.48, -0.48, 0.48));
     head.rotateX((kai ? -0.105 : 0.01) + 0.1 * Math.max(0, 0.36 - b.y));
+  };
+}
+
+// Build the second rig only when a side replay is opened. Solve in the same
+// local coordinates as the far athlete, then turn the completed pose around.
+export function replayPlayer(source, handedness) {
+  const actor = clone(source.scene);
+  const find = name => actor.getObjectByName(name);
+  find('Kai_Rig').name = 'RallyRig';
+  const mixer = new T.AnimationMixer(actor);
+  mixer.clipAction(source.animations[0]).play();
+  const pivot = new T.Group();
+  pivot.name = 'ReplayGrip';
+  const play = athlete({ scene: actor, find, opponent: pivot, mixer, kai: true }, 'Kai');
+  const rotation = new T.Quaternion();
+  const reverse = new T.Quaternion().setFromAxisAngle(v(0, 1, 0), Math.PI);
+  const localBall = v();
+  const stance = { racket: rotation };
+  return {
+    actor,
+    pose(p, bat, ball, time) {
+      actor.scale.set(1, 1, 1);
+      actor.quaternion.identity();
+      actor.updateMatrixWorld(true);
+      rotation.copy(bat.quaternion);
+      if (handedness < 0) {
+        rotation.y *= -1;
+        rotation.z *= -1;
+      }
+      rotation.premultiply(reverse).multiply(reverse);
+      stance.x = -handedness * bat.position.x;
+      stance.y = bat.position.y;
+      stance.z = -bat.position.z;
+      stance.stance = stance.x * 0.78 + 0.16;
+      stance.prep = p.drive || 0;
+      stance.service = p.ready > 0;
+      stance.backhand = p.face < 0;
+      localBall.set(-handedness * ball.x, ball.y, -ball.z);
+      play(stance, 1, localBall, time);
+      actor.quaternion.copy(reverse);
+      actor.scale.x = handedness;
+    },
+    dispose() {
+      mixer.stopAllAction();
+      mixer.uncacheRoot(actor);
+    },
   };
 }

@@ -248,44 +248,108 @@ def plate(points,z,depth,m):
     n=len(points)
     add([(x,y,h) for h in (z-depth/2,z+depth/2) for x,y in points],
         [list(reversed(range(n))),list(range(n,2*n))]+[(i,(i+1)%n,(i+1)%n+n,i+n) for i in range(n)],m)
-def edge():
-    return [(.075*sin(a),.084*cos(a)) for a in [2.54-5.08*i/62 for i in range(63)]]
-outline=edge()
-for z,d,m in [(0,.0036,wood),(-.00195,.0003,carbon),(.00195,.0003,carbon),(.0026,.001,wood),(-.0026,.001,wood)]:
-    plate(outline+[(.02,-.082),(.015,-.099),(.018,-.173),(-.018,-.173),(-.015,-.099),(-.02,-.082)],z,d,m)
-for sign in (-1,1):
-    handle=[(-.018,-.175),(.018,-.175),(.014,-.121),(.017,-.073),(.014,-.068),(-.014,-.068),(-.017,-.073),(-.014,-.121)]
-    plate(handle,.007*sign,.008,wood)
-    for w,z,m in [(.013,.011,ply),(.01,.0114,carbon),(.002,.0118,wood)]:
-        plate([(-w,-.174),(w,-.174),(.8*w,-.118),(w,-.069),(-w,-.069),(-.8*w,-.118)],z*sign,.0005,m)
-    egg((0,-.145,.0122*sign),(.006,.009,.0006),orange)
+# Millimetres in the racket's contact frame. +Z is the side facing the player.
+def mm(x,y,z):return (x*.001,y*.001,z*.001)
+def contour(ctrl):
+    path=[ctrl[0]]
+    for a,b,c in ctrl[1:]:
+        p=path[-1]
+        for j in range(1,13):
+            u=j/12; v=1-u
+            path.append(tuple(v**3*p[k]+3*u*v*v*a[k]+3*u*u*v*b[k]+u**3*c[k] for k in range(2)))
+    return path
+# Sanded shoulders, neck and the slightly wider butt of a flared handle.
+rim=contour([(0,83),((45,83),(76,46),(76,4)),((76,-25),(64,-51),(43,-66))])
+neck=contour([(43,-66),((28,-75),(18,-79),(16,-94)),((13,-113),(15,-151),(18,-170))])
+def mirrored(path):return [(x*.001,y*.001) for x,y in path[:0:-1]+[(-x,y) for x,y in path]]
+blade=mirrored(rim+neck[1:])
+plate(blade,0,.0036,wood)
+for s in [-1,1]:
+    for z,d,m in [(2,.4,carbon),(2.65,.9,wood)]:plate(blade,z*.001*s,d*.001,m)
+# Rounded oval grip, with longitudinal walnut, ash and honey-coloured inlays.
+for m,a,b in [(wood,0,1),(ply,.25,.66),(wood,.36,.53)]:
+    for sign in ([1,-1] if a else [0]):
+        span=(b-a)/2 if sign else 1
+        rings=[]
+        for y,r,d in [(-172,16,10),(-170,18.8,12),(-162,18,12),(-122,15,11.5),(-94,15.5,11),(-78,17.8,10),(-70,17,8),(-68,14,5)]:
+            if sign:
+                rings.append(mm(sign*r*(a+b)/2,y,0)+(span*r*.001,d*.001*(1.04 if m==ply else 1.07)))
+            else:rings.append(mm(0,y,0)+(r*.001,d*.001))
+        if not sign:loft(rings,m,n=28)
+        else:
+            for face in [-1,1]:
+                strip=[]
+                for j,(x,y,_,r,d) in enumerate(rings):
+                    for fraction in (a,(a+b)*.5,b):
+                        strip.append((x+sign*r*(fraction-(a+b)/2)/span,y,face*d*math.sqrt(1-fraction**2)))
+                add(strip,[(i,i+1,i+4,i+3) for i in range(21) if i%3!=2],m)
 emit('Blade')
 for sign,m,name in [(-1,red,'FH'),(1,black,'BH')]:
-    plate(outline,.0042*sign,.002,orange)
-    plate(outline,.0061*sign,.0018,m)
-    emit(name,bevel=.00024)
-# Curled fingers wrap the flared handle. Local wrist is at -.141.
-loft([(.014,-.158,0,.022,.024),(.019,-.134,0,.026,.026),(.021,-.106,-.002,.025,.025),(.023,-.085,-.005,.021,.021),(.023,-.078,-.004,.013,.012)],skin)
-for j in range(3):
-    y=-.103-j*.016
-    tube([(.027,y,.014),(.007,y,.022),(-.015,y,.017),(-.021,y,-.001),(-.014,y,-.012)],
-         [.011,.0095,.009,.008,.006],skin)
-tube([(.032,-.095,.002),(.016,-.079,.014),(-.009,-.071,.016),(-.031,-.065,.013),(-.047,-.056,.011)],
-     [.013,.012,.01,.009,.006],skin)
-tube([(.031,-.131,-.009),(.016,-.102,-.022),(.002,-.084,-.021),(-.008,-.073,-.015)],[.02,.015,.012,.009],skin)
-emit('Grip')
-# First-person forearm, modelled wrist cuff and open service palm
-tube([(.016,-.135,0),(.029,-.177,.046),(.045,-.24,.118),(.076,-.304,.202),(.095,-.4,.32),(.176,-.69,.72)],
-     [.028,.032,.043,.052,.064,.087],skin,n=14)
-tube([(.027,-.17,.041),(.032,-.184,.057),(.045,-.236,.113)],[.035,.037,.046],band,n=16)
-tube([(.032,-.184,.057),(.034,-.187,.061)],[.038,.038],orange,n=16)
-emit('Sleeve')
-tube([(-.28,-.25,.46),(-.1,-.065,.146),(-.06,-.037,.06),(-.018,-.021,.014),(.018,-.018,-.005)], [.066,.042,.029,(.027,.042),(.021,.034)],skin,n=12)
-for i in range(4):
-    j=(i-1.5)*.019
-    tube([(.006+j*.5,-.017,j),(.047+j*.4,-.014,j-.016),(.076+j*.5,-.01,j-.031),(.103-abs(j)*.88,-.006+abs(j)*.2,j-.038)],[.012,.01,.009,.004],skin,n=9)
-tube([(-.041,-.021,.026),(-.022,-.012,.056),(.007,.003,.066),(.034,.012,.068)],[.019,.016,.013,.009],skin)
-emit('Palm')
+    plate(mirrored(rim),.0041*sign,.002,orange)
+    plate(mirrored(rim),.00598*sign,.00176,m)
+    emit(name,bevel=.00032)
+
+# Kai's warm skin, thumb pad, finger joints and nail plates. Keep the grip
+# fixed to the blade, and pivot the cuff and forearm around the wrist.
+hand=mat('PlayerSkin','DF8A4F',.78)
+nails=mat('Nail','EFA775',.63)
+cuff=mat('Cuff','25242B',.85)
+def flesh(path,r,m=hand,n=12):
+    tube([mm(*p) for p in path],[i*.001 for i in r],m,n=n)
+def handmesh(name):
+    obj=emit(name)
+    # Smooth adjoining planes, retaining the break at fingertips and cuffs.
+    for f in obj.data.polygons:
+        f.use_smooth=len(f.vertices)==4
+    return obj
+loft([mm(x,y,z)+(a*.001,b*.001) for x,y,z,a,b in [
+    (35,-174,32,16,18),(33,-157,24,27,28),(31,-136,9,28,32),
+    (30,-111,-1,21,30),(29,-91,-5,18,24),(26,-80,-7,13,19),(24,-76,-6,9,12)]],hand,n=16)
+# Three flexed fingers touch the left edge and curl up on the palm side.
+for j,(h,r) in enumerate([(-102,10),(-122,9.5),(-141,8.6)]):
+    x=-24+j*1.6
+    flesh([(29,h-7,-13),(7,h-2,-21),(x+7,h,-18),(x,h+2,-6),
+           (x,h+2,9),(x+7,h+1,18),(x+20,h,21),(x+26,h-2,20),(x+29,h-3,19)],
+          [r*1.34,r*1.14,r,r*.98,r,r*.93,r*.86,r*.68,r*.31])
+    egg(mm(x+20,h+1,20.6+r*.82),mm(5.7,4.6,1.35),nails,n=10)
+# Index along the reverse rubber and opposing thumb at the throat.
+flesh([(34,-97,-10),(23,-83,-16),(4,-75,-18),(-16,-68,-17),
+       (-35,-58,-16),(-44,-52,-15),(-47,-50,-14)],[14,12,11,10,9,7,3])
+flesh([(35,-149,16),(31,-129,21),(24,-111,22),(18,-100,19),
+       (9,-89,20),(0,-83,20),(-4,-81,19)],[20,20,17,13,12,9.5,4])
+egg(mm(5,-86,30.3),mm(7.1,5.7,1.55),nails,n=12)
+handmesh('Grip')
+# The arm's local +Z points to the elbow. Runtime IK positions the wrist.
+flesh([(0,0,z) for z in (-16,0,30,85,164,213,270,360,520,770)],
+      [22,29,30,36,47,51,45,50,64,70],n=14)
+for start,stop,rad in [(19,66,37),(20,24,38),(61,65,39)]:
+    flesh([(0,0,start),(0,0,stop)],[rad-2,rad],cuff,20)
+handmesh('Sleeve')
+# Supinated left palm in anatomical axes: forward, across the fingers, up.
+def palm(u,v,h):return mm(.78*u+.626*v,h,-.626*u+.78*v)
+def palmRing(rows,m,n=16):
+    points=[];polys=[]
+    for i,(u,v,h,w,d) in enumerate(rows):
+        for j in range(n):
+            a=j*2*pi/n
+            points.append(palm(u,v+w*math.cos(a),h+d*math.sin(a)))
+            if i:
+                k=(i-1)*n+j;l=(i-1)*n+(j+1)%n
+                polys.append((k,k+n,l+n,l))
+    add(points,polys+[list(reversed(range(n))),list(range(len(points)-n,len(points)))],m)
+palmRing([(-634,49,-496,77,72),(-402,17,-291,58,51),(-276,8,-170,48,45),
+          (-202,6,-105,44,41),(-108,0,-46,34,31),(-73,0,-30,28,23),
+          (-55,0,-21,28,18),(-38,0,-17,36,16),(-12,0,-16,42,16),
+          (10,1,-15,41,15),(24,0,-12,39,14),(34,-1,-9,34,10)],hand)
+for i,(v,length) in enumerate([(-28,76),(-8.5,85),(11.5,80),(30,62)]):
+    path=[palm(u,v+shift,high) for u,shift,high in [(13,0,-14),(31,0,-9),
+          (30+length*.37,(i-1)*.6,-4),(30+length*.65,(i-1)*1.4,1),
+          (30+length*.87,(i-1)*2,6),(30+length*.96,(i-1)*2,9),(30+length,(i-1)*2,10)]]
+    tube(path,[.011,.0103,.0096,.009,.0083,.0062,.003],hand,n=12)
+tube([palm(u,v,h) for u,v,h in [(-49,-11,-20),(-31,-22,-12),(-13,-38,-7),
+      (4,-50,-2),(24,-59,4),(37,-62,8),(42,-63,9)]],
+     [.018,.020,.016,.013,.0115,.009,.004],hand,n=14)
+handmesh('Palm')
 loft([(0,.02*sin(a*pi/48),0,.02*cos(a*pi/48),.02*cos(a*pi/48)) for a in range(-23,24,2)],white,n=40)
 ball=emit('Ball')
 for f in ball.data.polygons:f.use_smooth=True
@@ -338,6 +402,18 @@ tube([(3.76,-.31,-2.05),(3.76,-.123,-2.05),(3.76,-.09,-2.05)],[.049,.049,.028],w
 tube([(3.76,-.09,-2.05),(3.76,-.064,-2.05)],[.03,.03],band)
 box((3.853,-.295,-2.42),(.407,.028,.27),piping)
 box((3.645,-.395,-2.42),(.022,.214,.27),piping)
+# Complete the room above the horizontal field of view for tall displays.
+box((0,2.64,0),(8.6,.09,11.1),slat)
+for i in range(-18,19):
+    box((i*.232,2.578,0),(.224,.032,11.05),oak)
+for i in range(-3,4):
+    box((0,2.475,i*1.72),(8.6,.172,.13),steel)
+    for side in [-1,1]:
+        box((side*1.52,2.38,i*1.72),(1.11,.04,.19),slat)
+        box((side*1.52,2.351,i*1.72),(1.02,.02,.13),white)
+for side in [-1,1]:
+    box((0,2.13,side*5.44),(8.6,.96,.08),slat)
+    box((0,1.648,side*5.39),(8.6,.08,.16),steel)
 emit('Sides')
 for s in [-1,1]:
     box((0,1.6,5.51*s),(8.6,4.74,.05),slat)
@@ -375,8 +451,18 @@ bpy.ops.export_scene.gltf(filepath=str(base/'public/rally/club.glb'),export_form
 
 # The editable scene attaches the playing hand to the keyed skeleton. Runtime
 # uses independent nodes so the hand can also follow a live trajectory.
+player=bpy.data.objects.new("Player - shakehand",None)
+sc.collection.objects.link(player)
 for name in ['Blade','FH','BH','Grip']:
     obj=bpy.data.objects[name]
+    near=obj.copy()
+    near.name="Player "+name
+    sc.collection.objects.link(near)
+    near.parent=player
+    for slot in near.material_slots:
+        if slot.material in (red,black):
+            slot.link='OBJECT'
+            slot.material=red if name=='BH' else black
     obj.location=xyz((-.042,.248,.535))
     obj.rotation_euler.y=1.1
     bpy.context.view_layer.update()
@@ -386,10 +472,23 @@ for name in ['Blade','FH','BH','Grip']:
     obj.parent_bone='HandR'
     bpy.context.view_layer.update()
     obj.matrix_world=rest
-for name in ['Sleeve','Palm']:
-    bpy.data.objects[name].hide_viewport=True
-    bpy.data.objects[name].hide_render=True
-ball.location=xyz((.29,.135,.94))
+# Face the camera in the same right-handed starting pose as the browser.
+# Game X,Y,Z maps to Blender X,-Z,Y. Rotate about local Z, then X, then Y.
+from mathutils import Quaternion
+player.rotation_mode='QUATERNION'
+player.rotation_quaternion=Quaternion((0,0,1),-1.36) @ Quaternion((1,0,0),-.82) @ Quaternion((0,-1,0),.94)
+player.location=xyz((.444,.135,1.581))
+player.scale=(1.53,)*3
+palm_obj=bpy.data.objects['Palm']
+palm_obj.location=xyz((-.12,.271,1.48))
+palm_obj.scale=(1.16,)*3
+ball.location=xyz((-.12,.29,1.48))
+bpy.context.view_layer.update()
+arm=bpy.data.objects['Sleeve']
+arm.location=player.matrix_world @ xyz((.033,-.158,.024))
+arm.scale=(1.53,1.07,1.53)
+arm.rotation_mode='QUATERNION'
+arm.rotation_quaternion=xyz((0,0,1)).rotation_difference((xyz((.618,-.129,1.99))-arm.location).normalized())
 rig.location=xyz((.29,-.068,-1.95))
 # Pack the club mural so the scene remains portable.
 mural=mat('Club mural','ffffff')
@@ -426,13 +525,13 @@ for name,pos,power,size,tint in [('Window',(-2.9,2.92,1.8),370,3.3,(1,.79,.58)),
     obj=bpy.data.objects.new(name,lamp);sc.collection.objects.link(obj)
     obj.location=xyz(pos);orient(obj,(0,.1,-.9))
 cam=bpy.data.cameras.new('Match view')
-cam.lens=32
+cam.lens=30.7
 sc.camera=bpy.data.objects.new('Match camera',cam);sc.collection.objects.link(sc.camera)
-sc.camera.location=xyz((0,.72,2.87));orient(sc.camera,(0,.09,0))
+sc.camera.location=xyz((0,.685,2.76));orient(sc.camera,(0,.051,0))
 for area in bpy.context.screen.areas:
     if area.type=='VIEW_3D':
         area.spaces.active.region_3d.view_distance=4.5
         area.spaces.active.region_3d.view_rotation=Euler((1.32,0,.23)).to_quaternion()
         area.spaces.active.shading.color_type='MATERIAL'
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(base/'RallyLab.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(base/'RallyLab-Hands.blend'),compress=True)

@@ -77,16 +77,20 @@ export function interpolate(a, b, f) {
   }
   return {
     t: lerp(a.t, b.t),
+    impact: a.impact,
     other: b.other < a.other ? b.other : lerp(a.other, b.other),
     ball: pose(a.ball, b.ball, ['x', 'y', 'z']),
     bot: pose(a.bot, b.bot, ['x', 'y', 'z', 'stride', 'stance', 'prep']),
-    player: pose(a.player, b.player, ['x', 'y', 'z', 'pitch', 'yaw', 'ready']),
+    player: pose(a.player, b.player, ['x', 'y', 'z', 'pitch', 'yaw', 'ready', 'lift', 'drive', 'turn', 'rest', 'aim']),
   };
 }
 export class Rally {
   constructor(options) {
     this.o = options;
-    this.drill = options.mode !== 'match';
+    this.run = options.mode === 'run' ? {
+      floor: 1, lives: 2, score: 0, goal: 120, left: 3, radius: 0.17, gold: 30,
+    } : null;
+    this.drill = !this.run && options.mode !== 'match';
     this.serveDrill = options.mode === 'serve';
     this.score = [0, 0];
     this.games = [0, 0];
@@ -95,6 +99,7 @@ export class Rally {
     this.bot = { x: 0, y: 0.24, z: -1.42 };
     this.time = 0;
     this.misses = 0;
+    this.turn = 1;
     this.seed = options.seed || 42;
     this.reset();
   }
@@ -104,9 +109,23 @@ export class Rally {
   }
   reset() {
     const { mode, placement, limit, hand, style } = this.o;
-    this.serving = this.drill
+    this.serving = this.run ? 0 : this.drill
       ? +!this.serveDrill
       : server(...this.score, limit, (this.games[0] + this.games[1]) % 2);
+    this.resetAt = this.breakAt == null ? -1 : this.time;
+    this.breakAt = null;
+    this.notice = null;
+    this.impact = null;
+    this.miss = null;
+    this.legalReturns = 0;
+    this.goldHits = 0;
+    this.attempt = 0;
+    this.bonus = 0;
+    this.targets = this.run
+      ? [-0.31, 0.31].map(x => ({ x, z: -1.02, r: this.run.radius }))
+      : ['serve', 'practice'].includes(mode)
+        ? [{ x: -placement * hand * 0.4, z: -0.68, r: 0.13 }]
+        : [];
     this.phase = this.serving ? 'ready' : 'serve';
     this.message = this.serving ? 'Get ready' : 'Toss with Space or tap Toss';
     this.wait = 0.82;
@@ -156,6 +175,29 @@ export class Rally {
       sideSpin: 0,
       roll: 0,
     };
+  }
+  nextFloor(reward) {
+    const r = this.run;
+    if (!r || !this.finished || !r.lives) return;
+    if (r.score >= r.goal) {
+      if (r.floor === 5) return;
+      r.floor++;
+      r.goal += 25;
+    }
+    r.left = reward === 'serve' ? 4 : 3;
+    r.gold = reward === 'gold' ? 45 : 30;
+    r.radius = reward === 'wide' ? 0.235 : 0.17;
+    r.score = 0;
+    this.score = [0, 0];
+    this.finished = false;
+    this.lastReplay = null;
+    this.reset();
+  }
+  flash(icon, title, hint, good = false, duration = 0.74) {
+    this.notice = { icon, title, hint, good, t: this.time, until: this.time + duration };
+  }
+  mark(kind, position = this.ball) {
+    this.impact = { kind, x: position.x, y: position.y, z: position.z, t: this.time };
   }
   flip() {
     this.player.face *= -1;
@@ -209,7 +251,11 @@ export class Rally {
     if (this.phase !== 'live') return;
     if (this.time - this.swingTime < 0.185) return;
     this.swingTime = this.time;
+    if (this.side > 0) this.attempt = this.time;
     this.power = power;
+  }
+  serveAim() {
+    return this.player.yaw * 0.009 + this.player.x * 0.6;
   }
   launchServe(dir) {
     const b = this.ball;
@@ -221,7 +267,7 @@ export class Rally {
     this.botDelay = 0.16;
     this.botAim = null;
     this.bounces = -1;
-    const aim = dir === 1 ? this.player.yaw * 0.009 + this.player.x * 0.6 : this.random() * 0.48 - 0.24;
+    const aim = dir === 1 ? this.serveAim() : this.random() * 0.48 - 0.24;
     const speed = clamp(5.45 - (b.y - 0.29) * 4.1, 4.35, 6.1);
     // Aim for the first bounce roughly 0.65m before the net.
     const t = (Math.abs(b.z) - 0.65) / speed;
@@ -238,6 +284,7 @@ export class Rally {
     if (!this.drill) {
       this.launchServe(-1);
       this.botTime = this.time;
+      this.attempt = 0;
       return;
     }
     const spin =
@@ -250,27 +297,56 @@ export class Rally {
             : 0;
     Object.assign(this.ball, { vy: 1.98 + spin * 0.004, vz: 4.25, vx: this.target * 1.54, spin });
     this.phase = 'live';
+    this.attempt = 0;
     this.message = this.tip;
   }
   pose() {
     const p = this.player;
-    const pose = { ...p, z: p.z - strokeDepth(this.time - this.swingTime), ready: 0 };
+    const smooth = (x) => {
+      const u = clamp(x, 0, 1);
+      return u * u * (3 - 2 * u);
+    };
+    const age = this.time - this.swingTime;
+    const pose = {
+      ...p, z: p.z - strokeDepth(age), ready: 0, lift: 0, rest: 0, turn: this.turn,
+      drive: strokeDepth(age) / 0.153,
+    };
+    const h = this.o.hand;
     if (this.phase === 'serve' || this.phase === 'toss') {
-      const amount = this.phase === 'serve' ? 1 : clamp(1 - (this.time - this.tossTime) / 0.24, 0, 1);
-      const k = amount * amount * (3 - 2 * amount);
-      pose.ready = k;
-      pose.x = this.ball.x + this.o.hand * (0.555 * k + 0.055 * (1 - k));
-      pose.y = (this.ball.y - 0.025) * (1 - k) + 0.135 * k;
-      pose.z = 1.527 + 0.067 * k;
+      const elapsed = this.phase === 'serve' ? 0 : this.time - this.tossTime;
+      const k = 1 - smooth(elapsed / 0.255);
+      // Approximate lateral landing at a mid-height strike. Depth depends on timing.
+      if (this.run) pose.aim = this.serveAim() * 1.17 + 0.02 * h;
+      pose.ready = 1 - smooth(Math.max(0, elapsed - 0.045) / 0.196);
+      pose.lift = Math.sin(Math.PI * clamp(elapsed / 0.21, 0, 1));
+      pose.rest = k;
+      pose.x = this.ball.x + h * (0.564 * k + 0.028 * (1 - k));
+      pose.y = (this.ball.y - 0.01) * (1 - k) + 0.135 * k;
+      pose.z = 1.508 + 0.073 * k + 0.09 * pose.lift;
+    } else if (this.phase === 'ready' && this.resetAt >= 0) {
+      pose.rest = 1 - smooth((this.time - this.resetAt) / 0.32);
+      pose.x += (0.444 * h - pose.x) * pose.rest;
+      pose.y += (0.135 - pose.y) * pose.rest;
+      pose.z += (1.581 - pose.z) * pose.rest;
+    } else if (this.phase === 'break' || this.phase === 'done') {
+      const recovery = smooth((this.time - this.breakAt) / 0.34);
+      const end = this.finishPose;
+      pose.rest = end.rest + (1 - end.rest) * recovery;
+      pose.ready = end.ready * (1 - recovery);
+      pose.lift = end.lift * (1 - recovery);
+      for (const [key, target] of [['x', 0.444 * h], ['y', 0.135], ['z', 1.581]]) {
+        pose[key] = end[key] + (target - end[key]) * recovery;
+      }
     } else if (this.serveContact) {
-      const k = clamp(1 - (this.time - this.serveContact.t) / 0.19, 0, 1);
-      for (const axis of ['x', 'y', 'z']) pose[axis] += (this.serveContact[axis] - pose[axis]) * k * k;
+      const k = 1 - smooth((this.time - this.serveContact.t) / 0.27);
+      for (const axis of ['x', 'y', 'z']) pose[axis] += (this.serveContact[axis] - pose[axis]) * k;
     }
     return pose;
   }
   snapshot() {
     return {
       t: this.time,
+      impact: this.impact,
       ball: { ...this.ball },
       player: this.pose(),
       bot: { ...this.bot },
@@ -294,6 +370,8 @@ export class Rally {
     const b = this.ball,
       p = this.player;
     this.side = -dir;
+    this.attempt = 0;
+    this.miss = null;
     this.bounces = 0;
     this.netTouch = false;
     this.hits++;
@@ -342,12 +420,60 @@ export class Rally {
     }
   }
   point(winner, message, error) {
+    const won = winner === 0;
+    const letServe = winner === null;
+    const finish = this.pose();
+    const [reason, tip] = message.split(' · ');
+    if (letServe) {
+      this.flash('let', 'Let', 'Replay serve · no serve used', true);
+    } else if (won) {
+      const title = this.drill ? reason : 'Winner';
+      this.flash(this.drill ? 'target' : 'win', title,
+        this.run ? '+20 points' : this.drill ? 'Good placement' : 'Point won', true);
+    } else if (error === 'net') {
+      this.flash('net', reason, reason === 'Net' ? 'Lift your return' : 'Check the first bounce');
+      this.mark('net');
+    } else if (error === 'wide' || error === 'long') {
+      this.flash('out', 'Out', error === 'wide' ? 'Aim closer to centre' : 'Use less power');
+      this.mark('out');
+    } else if (reason === 'Missed' && this.miss) {
+      const { dx, dy, time } = this.miss;
+      const delay = this.attempt ? time - this.attempt : 0;
+      const direction = Math.abs(dx) > Math.abs(dy)
+        ? dx > 0 ? 'Move right' : 'Move left'
+        : dy > 0 ? 'Raise your bat' : 'Lower your bat';
+      if (delay > 0.19) this.flash('early', 'Too early', 'Wait for the bounce');
+      else if (this.attempt && delay < 0.018) this.flash('late', 'Too late', 'Swing sooner');
+      else this.flash('out', 'Missed', direction + ' · ' + Math.round(100 * Math.hypot(dx, dy)) + ' cm');
+      this.mark('miss', this.miss);
+    } else {
+      const early = reason === 'Early serve';
+      this.flash(early ? 'early' : 'late', early ? 'Too early' : reason === 'Second bounce' ? 'Missed' : 'Too late',
+        tip ? tip[0].toUpperCase() + tip.slice(1) : 'Reach the first bounce');
+    }
+    if (this.run && !letServe) {
+      this.run.left--;
+      if (won) {
+        this.run.score += 20;
+        this.bonus += 20;
+      }
+      this.run.card = { won, bonus: this.bonus };
+      if (this.run.score >= this.run.goal || !this.run.left) {
+        this.finished = true;
+        if (this.run.score < this.run.goal) this.run.lives--;
+      }
+    }
+    if (error === 'missed' && !won && this.miss) message = this.notice.title + ' · ' + this.notice.hint;
+    this.history.push(this.snapshot());
+    this.finishPose = finish;
+    this.breakAt = this.time;
     this.phase = 'break';
     if (error === 'net') {
       this.ball.vz *= -0.12;
       this.ball.vy = Math.min(0, this.ball.vy);
     }
-    this.wait = this.o.interval;
+    this.wait = this.run ? 2.2 : this.o.interval;
+    this.notice.until = this.time + this.wait;
     this.message = message;
     if (error && winner === 1) this.stats[error]++;
     this.lastReplay = { frames: this.history, contact: this.contact, reason: message };
@@ -355,6 +481,7 @@ export class Rally {
     this.misses = winner === 1 && !this.contact ? this.misses + 1 : 0;
     this.score[winner]++;
     this.stats.longest = Math.max(this.stats.longest, this.hits);
+    if (this.run) return;
     if (this.drill) {
       if (this.score[0] + this.score[1] >= 10) this.finished = true;
     } else if (gameWon(...this.score, this.o.limit)) {
@@ -369,6 +496,7 @@ export class Rally {
   }
   bounce() {
     const b = this.ball;
+    this.mark('bounce');
     const correctSide = this.bounces < 0 ? -this.side : this.side;
     if (this.bounces > 0) return this.point(this.side === 1 ? 1 : 0, 'Second bounce', 'missed');
     if (b.z * correctSide <= 0)
@@ -381,7 +509,19 @@ export class Rally {
       if (this.side < 0) {
         this.stats.landings.push([b.x, b.z]);
         this.stats.returns++;
-        const onTarget = Math.hypot(b.x + this.o.placement * this.o.hand * 0.4, b.z + 0.68) < 0.13;
+        const onTarget = this.targets.some(p => Math.hypot(b.x - p.x, b.z - p.z) < p.r);
+        this.legalReturns++;
+        if (onTarget) this.goldHits++;
+        const streak = this.legalReturns % 3 === 0;
+        this.mark(onTarget ? 'gold' : 'bounce');
+        if (this.run) {
+          const earned = 10 + (onTarget ? this.run.gold : 0) + (streak ? 10 : 0);
+          this.run.score += earned;
+          this.bonus += earned;
+          this.flash(onTarget ? 'target' : 'streak',
+            onTarget ? 'Gold target' : streak ? this.legalReturns + ' returns' : 'On table',
+            '+' + earned + ' points', true);
+        } else if (streak) this.flash('streak', this.legalReturns + ' returns', 'Keep it going', true);
         if (this.drill)
           return this.point(
             0,
@@ -433,6 +573,7 @@ export class Rally {
   }
   step() {
     this.time += dt;
+    this.turn += clamp(this.player.face - this.turn, -dt * 10, dt * 10);
     if (this.phase === 'break') {
       // Continue the loose ball after adjudication without emitting another point.
       const b = this.ball;
@@ -447,8 +588,10 @@ export class Rally {
       }
       this.bot.prep = Math.max(0, this.bot.prep - dt * 4);
       this.bot.stride *= 0.96;
-      this.bot.stance *= 0.987;
-      this.bot.x *= 0.987;
+      const nextServer = this.run ? 0 : server(...this.score, this.o.limit, (this.games[0] + this.games[1]) % 2);
+      const home = nextServer ? 0 : 0.32;
+      this.bot.stance += (home - this.bot.stance) * 0.021;
+      this.bot.x += (home - this.bot.x) * 0.021;
       this.bot.y += (0.24 - this.bot.y) * 0.025;
       if ((this.wait -= dt) <= 0) {
         if (this.finished) this.phase = 'done';
@@ -475,7 +618,7 @@ export class Rally {
     const other = this.time - this.botTime;
     const bat = this.pose();
     if (this.history.length === 0 || this.time - this.history.at(-1).t >= 0.016) {
-      this.history.push({ t: this.time, ball: { ...b }, player: bat, bot: { ...this.bot }, other });
+      this.history.push({ t: this.time, impact: this.impact, ball: { ...b }, player: bat, bot: { ...this.bot }, other });
       if (this.history.length > 1800) {
         this.history.shift();
         if (this.contact) this.contact.time--;
@@ -530,6 +673,7 @@ export class Rally {
         this.strike(this.side);
         return;
       }
+      if (this.side === 1) this.miss = { dx, dy, x: b.x, y: b.y, z: b.z, time: this.time };
     }
     if ((b.y < radius && b.vy < 0) || gap > 0.23 || Math.abs(b.x) > 1.45) {
       const miss = this.bounces === 1;
