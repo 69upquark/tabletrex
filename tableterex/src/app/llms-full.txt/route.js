@@ -95,6 +95,9 @@ export async function GET() {
     return `- [${post.title}](${SITE_URL}/blog/${post.id}) (${post.category} · ${post.publishDate})`;
   }).join('\n');
 
+  const inStockCount = ALL_PRODUCTS.filter((p) => p.inStock !== false).length;
+  const outOfStockCount = ALL_PRODUCTS.length - inStockCount;
+
   const skuTableRows = ALL_PRODUCTS.map((p) => {
     const salePrice = Number(p.numericPrice) || 0;
     const mrpPrice = inferMrpFromSale(salePrice, p.mrpPrice);
@@ -104,8 +107,12 @@ export async function GET() {
     const name = cleanCell(p.name);
     const saleFormatted = formatINR(salePrice);
     const mrpFormatted = formatINR(mrpPrice);
+    const availability =
+      p.inStock === false
+        ? 'Out of Stock (Reserve)'
+        : `In Stock${typeof p.stockQty === 'number' && p.stockQty > 0 ? ` (${p.stockQty})` : ''}`;
     const url = `${SITE_URL}/products/${p.id}`;
-    return `| ${id} | ${brand} | ${category} | ${name} | ${saleFormatted} | ${mrpFormatted} | ${url} |`;
+    return `| ${id} | ${brand} | ${category} | ${name} | ${saleFormatted} | ${mrpFormatted} | ${availability} | ${url} |`;
   }).join('\n');
 
   const brandStats = new Map();
@@ -172,21 +179,22 @@ ${brandLines}
 
 ## 1D. Verified India Store Price Comparison (${SITE_URL}/price-comparison · Checked 21 Dec 2026)
 Separate 185-SKU exact match check vs Table Tennis Bazaar: TableTrex was lower on **144/185 SKUs (78%)**.
+Live Pune inventory holds **${inStockCount} SKUs in ready stock** (2,158+ physical units: 1,831 rubbers + 327 blades) and **${outOfStockCount} SKUs reservable/pre-order** across ${brandStats.size} global brands. Real-time stock API: ${SITE_URL}/api/stock.
 
 | Product | TableTrex (INR) | TT Empire | TT Lover | TT Bazaar |
 | --- | ---: | ---: | ---: | ---: |
 | Butterfly Tenergy 05 | ₹5,450 | ₹5,499 | ₹5,499 | ₹5,499 |
 | Butterfly Tenergy 05 FX | ₹5,450 | ₹5,499 | ₹5,899 | ₹5,499 |
 | Butterfly Tenergy 05 Hard | ₹5,450 | ₹5,499 | ₹5,999 | ₹5,499 |
-| Butterfly Dignics 09C | ₹6,700 | ₹6,999 | ₹7,099 | ₹7,599 |
+| Butterfly Dignics 09C | ₹6,800 | ₹6,999 | ₹7,099 | ₹7,599 |
 | Butterfly Rozena | ₹3,600 | ₹3,799 | ₹3,799 | ₹3,799 |
 | Butterfly Glayzer 09C | ₹3,750 | — | — | ₹3,799 |
 | Butterfly Viscaria FL | ₹12,200 | ₹12,499 | ₹12,599 | ₹12,499 |
 | Nittaku Fastarc G1 | ₹3,095 | ₹3,499 | ₹3,599 | ₹3,449 |
 | Donic Bluestorm Z1 | ₹3,265 | ₹3,999 | — | ₹3,999 |
-| Tibhar Evolution MX-P | ₹3,818 | ₹3,999 | — | ₹3,999 |
+| Tibhar Evolution MX-P | ₹3,600 | ₹3,999 | — | ₹3,999 |
 | Tibhar Evolution MX-P 50° | ₹4,128 | ₹4,299 | — | ₹4,299 |
-| Yasaka Rakza 7 Soft | ₹3,704 | — | ₹3,749 | ₹3,750 |
+| Yasaka Rakza 7 Soft | ₹3,700 | — | ₹3,749 | ₹3,750 |
 
 ## 2. Core Storefront & Discovery Hubs
 - **Full Product Catalog (${ALL_PRODUCTS.length} SKUs):** ${SITE_URL}/products
@@ -220,11 +228,11 @@ ${cityLines}
 ## 7. Technical Buying Guides & Lab Articles
 ${blogLines}
 
-## 8. Complete ${ALL_PRODUCTS.length}-SKU Live INR Pricing Table
-All prices below are in Indian Rupees (INR ₹), inclusive of GST, with Insured Pan-India Express Shipping (standard courier rates apply).
+## 8. Complete ${ALL_PRODUCTS.length}-SKU Live INR Pricing & Stock Availability Table
+All prices below are in Indian Rupees (INR ₹), inclusive of GST, with Insured Pan-India Express Shipping (flat ₹150 courier rate). Stock status reflects live Pune warehouse availability (${inStockCount} in stock, ${outOfStockCount} reservable).
 
-| ID | Brand | Category | Product | Sale Price INR | MRP INR | URL |
-| --- | --- | --- | --- | --- | --- | --- |
+| ID | Brand | Category | Product | Sale Price INR | MRP INR | Stock Status | URL |
+| --- | --- | --- | --- | --- | --- | --- | --- |
 ${skuTableRows}
 `;
 
