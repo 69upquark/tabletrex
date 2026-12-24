@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useEffect, useState, useRef } from 'react';
 import { court } from './court';
-import { Rally, clamp, dt } from './simulation.mjs';
+import { Rally, clamp, dt, interpolate } from './simulation.mjs';
 import { Invite } from './Lobby';
 
 function results(g) {
@@ -45,7 +45,7 @@ function hud(g) {
     canReplay: !!g.lastReplay?.frames.length,
   };
 }
-export default function Game({ options, exit, restart, equipment }) {
+export default function Game({ source, options, exit, restart, equipment }) {
   const [g] = useState(() => new Rally(options));
   const [ui, refresh] = useState(() => hud(g));
   const [menu, setMenu] = useState(g.serveDrill ? 'lesson' : '');
@@ -61,7 +61,7 @@ export default function Game({ options, exit, restart, equipment }) {
     const el = canvas.current;
     const control = ctl.current,
       keys = control.keys;
-    const p = g.player;
+    let previous = g.snapshot();
     let prev = performance.now(),
       acc = 0,
       id,
@@ -72,7 +72,7 @@ export default function Game({ options, exit, restart, equipment }) {
       setMenu('error');
     }
     try {
-      view = court(el, options);
+      view = court(el, options, source);
     } catch {
       queueMicrotask(() => setMenu('error'));
       return;
@@ -131,8 +131,15 @@ export default function Game({ options, exit, restart, equipment }) {
           }
           seek(Math.floor(control.pos));
         }
-        view.draw(frames[Math.floor(control.pos)], true, frames, control.detail);
+        const index = Math.floor(control.pos);
+        view.draw(
+          interpolate(frames[index], frames[index + 1], control.pos - index),
+          true,
+          frames,
+          control.detail,
+        );
       } else if (!control.stopped) {
+        view.pace(seconds);
         acc += seconds * (g.phase === 'toss' ? 0.48 : g.drill ? 0.79 : 1);
         const axis = (a, b) => Number(keys.has(a)) - Number(keys.has(b));
         while (acc >= dt) {
@@ -148,6 +155,7 @@ export default function Game({ options, exit, restart, equipment }) {
           );
           control.x = clamp(control.x + axis('arrowright', 'arrowleft') * dt * 1.45, -0.92, 0.92);
           control.y = clamp(control.y + axis('arrowup', 'arrowdown') * dt, 0.06, 0.61);
+          if (acc < dt * 2) previous = g.snapshot();
           g.tilt(axis('e', 'q') * dt * 58);
           g.move(control.x + control.foot, control.y, control.depth);
           g.step();
@@ -166,13 +174,12 @@ export default function Game({ options, exit, restart, equipment }) {
         }
       }
       if (!control.replay && (!control.stopped || now - lastDraw > 200)) {
-        const age = g.time - g.swingTime;
-        view.draw({
-          ball: g.ball,
-          player: { ...p, z: p.z - (age < 0.25 ? 0.15 * Math.sin((age * Math.PI) / 0.25) : 0) },
-          bot: g.bot,
-          other: g.time - g.botTime,
-        });
+        const current = g.snapshot();
+        view.draw(
+          current.t - previous.t > dt * 1.1 || current.player.ready === 1
+            ? current
+            : interpolate(previous, current, acc / dt),
+        );
         lastDraw = now;
       }
       id = requestAnimationFrame(frame);
@@ -197,7 +204,7 @@ export default function Game({ options, exit, restart, equipment }) {
       el.removeEventListener('wheel', wheel);
       el.removeEventListener('webglcontextlost', lost);
     };
-  }, [g, options]);
+  }, [g, options, source]);
   useEffect(() => {
     const c = ctl.current;
     c.stopped = !!menu;
@@ -374,14 +381,19 @@ export default function Game({ options, exit, restart, equipment }) {
                   {contact.speed.toFixed(1)} m/s · {Math.abs(contact.spin / 6.283).toFixed(1)} rev/s{' '}
                   {contact.spin < 0 ? 'topspin' : contact.spin > 0 ? 'backspin' : ''}
                 </p>
+                {Math.abs(contact.sideSpin) > 6 && (
+                  <p>{(contact.sideSpin / 6.283).toFixed(1)} rev/s sidespin</p>
+                )}
                 {detail && (
                   <p>
-                    {Math.abs(contact.brush) < 0.15
-                      ? 'Steady block'
-                      : contact.brush > 0
-                        ? 'Upward brush'
-                        : 'Downward brush'}{' '}
-                    &middot; {Math.round(contact.y * 100)} cm high
+                    {contact.service
+                      ? 'Serve'
+                      : Math.abs(contact.brush) < 0.15
+                        ? 'Steady block'
+                        : contact.brush > 0
+                          ? 'Upward brush'
+                          : 'Downward brush'}{' '}
+                    &middot; {Math.round(contact.height * 100)} cm high
                   </p>
                 )}
                 <button

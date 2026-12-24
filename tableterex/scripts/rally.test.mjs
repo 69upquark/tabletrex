@@ -1,6 +1,15 @@
 ﻿import test from 'node:test';
 import assert from 'node:assert/strict';
-import { Rally, server, gameWon, dt } from '../src/app/play/simulation.mjs';
+import {
+  Rally,
+  server,
+  gameWon,
+  dt,
+  flight,
+  rebound,
+  strokeDepth,
+  interpolate,
+} from '../src/app/play/simulation.mjs';
 
 function game(options = {}) {
   return new Rally({
@@ -78,7 +87,7 @@ test('assisted freeze can resume after two misses', () => {
   advance(g, (x) => x.phase === 'break');
 });
 test('all bot styles can finish a match with correct game count', () => {
-  for (const style of ['Mira', 'Noor', 'Dev']) {
+  for (const style of ['Kai', 'Mira', 'Noor', 'Dev']) {
     const g = game({ mode: 'match', style, best: 3, limit: 5 });
     advance(
       g,
@@ -91,4 +100,55 @@ test('all bot styles can finish a match with correct game count', () => {
     );
     assert.equal(Math.max(...g.games), 2);
   }
+});
+
+test('opposite spin bends flight in opposite directions', () => {
+  const run = (spin, sideSpin) => {
+    const b = { x: 0, y: 0.3, z: 1, vx: 0, vy: 1, vz: -6, spin, sideSpin };
+    for (let i = 0; i < 45; i++) flight(b);
+    return b;
+  };
+  assert.ok(run(-120, 0).y < run(0, 0).y);
+  assert.ok(run(0, 0).y < run(120, 0).y);
+  assert.ok(run(0, 140).x < 0 && run(0, -140).x > 0);
+});
+
+test('table friction dissipates slip without a sideways kick from pure sidespin', () => {
+  const b = { y: 0.02, vx: 0, vy: -2, vz: 4, spin: 0, sideSpin: 170 };
+  rebound(b);
+  assert.equal(b.vx, 0);
+  assert.ok(b.vy > 0 && b.vy < 2);
+  assert.ok(b.spin > 0 && b.vz < 4);
+  const forward = { y: 0.02, vx: 0, vy: -2, vz: 4, spin: 300 };
+  rebound(forward);
+  assert.ok(forward.vz > 4 && forward.spin < 300);
+});
+
+test('contact replay aligns with service and samples time between snapshots', () => {
+  const g = game({ mode: 'serve' });
+  g.toss();
+  advance(g, (x) => x.ball.vy < -1);
+  const before = g.snapshot();
+  g.action();
+  const frame = g.history[g.contact.time];
+  assert.ok(g.contact.service);
+  assert.equal(frame.ball.x, frame.player.x);
+  assert.equal(frame.ball.y, frame.player.y);
+  assert.ok(Math.abs(frame.ball.z - frame.player.z) < 0.03);
+  g.step();
+  const after = g.snapshot(),
+    mid = interpolate(before, after, 0.5);
+  assert.ok(mid.ball.z < before.ball.z && mid.ball.z > after.ball.z);
+});
+
+test('stroke recovers smoothly and a contact can only count once', () => {
+  assert.equal(strokeDepth(0), 0);
+  assert.ok(strokeDepth(0.13) > strokeDepth(0.06));
+  assert.equal(strokeDepth(0.29), 0);
+  const g = game();
+  advance(g, (x) => x.ball.z > 1);
+  g.swing(0.45);
+  advance(g, (x) => x.phase === 'break');
+  assert.equal(g.hits, 1);
+  assert.ok(g.contact.speed > 5);
 });

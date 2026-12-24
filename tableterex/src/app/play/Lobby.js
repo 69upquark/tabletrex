@@ -8,10 +8,23 @@ const loading = () => (
     Opening the court…
   </div>
 );
-const Game = dynamic(() => import('./Game'), { ssr: false, loading });
-const Gear = dynamic(() => import('./Gear'), { ssr: false, loading });
+function withClub(load) {
+  return dynamic(
+    async () => {
+      const [screen, assets] = await Promise.all([load(), import('./club')]);
+      const source = await assets.loadClub();
+      const Screen = screen.default;
+      return function CourtScreen(props) {
+        return <Screen {...props} source={source} />;
+      };
+    },
+    { ssr: false, loading },
+  );
+}
+const Game = withClub(() => import('./Game'));
+const Gear = withClub(() => import('./Gear'));
 const defaults = {
-  style: 'Mira',
+  style: 'Kai',
   level: 0,
   limit: 5,
   best: 1,
@@ -220,8 +233,13 @@ export default function Lobby() {
                     {choose(
                       'Opponent',
                       'style',
-                      ['Mira', 'Dev', 'Noor'],
-                      ['Mira · Close blocker', 'Dev · Attacker', 'Noor · Deep defender'],
+                      ['Kai', 'Mira', 'Dev', 'Noor'],
+                      [
+                        'Kai - All-round',
+                        'Mira · Close blocker',
+                        'Dev · Attacker',
+                        'Noor · Deep defender',
+                      ],
                     )}
                     {choose('Difficulty', 'level', [0, 1, 2], ['Learn', 'Club', 'Advanced'])}
                     {choose('Points', 'limit', [5, 11], ['Quick game · 5', 'Full game · 11'])}

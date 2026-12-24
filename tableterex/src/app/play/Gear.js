@@ -28,7 +28,7 @@ function initial(saved) {
     red: find(1, sku) && ['Red', 'Black'].includes(tint) ? tint === 'Red' : saved?.red !== false,
   };
 }
-export default function Gear({ saved, save, exit, play }) {
+export default function Gear({ source, saved, save, exit, play }) {
   const [setup, setSetup] = useState(() => initial(saved));
   const [slot, pick] = useState(null);
   const [query, search] = useState('');
@@ -39,7 +39,7 @@ export default function Gear({ saved, save, exit, play }) {
   useEffect(() => {
     let view, id;
     try {
-      view = court(canvas.current, { red }, true);
+      view = court(canvas.current, { red }, source, true);
       function render() {
         view.draw(pose.current);
         id = requestAnimationFrame(render);
@@ -52,7 +52,7 @@ export default function Gear({ saved, save, exit, play }) {
       cancelAnimationFrame(id);
       view?.dispose();
     };
-  }, [red]);
+  }, [red, source]);
   const change = (i, part) =>
     setSetup({ ...setup, items: items.map((item, j) => (i === j ? { ...item, ...part } : item)) });
   const color = (i) => (i === 0 ? '' : (i === 1) === red ? 'Red' : 'Black');
