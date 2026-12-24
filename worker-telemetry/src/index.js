@@ -1153,16 +1153,18 @@ async function handleAdminRoute(request, env, pathname, method) {
     return jsonResponse({ ok: false, error: 'Invalid admin PIN' }, 401, request);
   }
 
-  // GET /api/admin — fetch full shared inventory + sales + incoming web orders
+  // GET /api/admin — fetch full shared inventory + sales + incoming web orders + reviews
   if (pathname === '/api/admin' && method === 'GET') {
-    const [invRes, salesRes, ordersRes] = await Promise.all([
+    const [invRes, salesRes, ordersRes, reviewsRes] = await Promise.all([
       env.DB.prepare(`SELECT * FROM admin_inventory ORDER BY sort_order ASC, brand ASC, name ASC`).all(),
       env.DB.prepare(`SELECT * FROM admin_sales ORDER BY sold_at DESC LIMIT 2000`).all(),
       env.DB.prepare(`SELECT * FROM orders ORDER BY ts DESC LIMIT 200`).all(),
+      env.DB.prepare(`SELECT * FROM reviews ORDER BY created_at DESC LIMIT 200`).all(),
     ]);
     const invRows = Array.isArray(invRes?.results) ? invRes.results : [];
     const saleRows = Array.isArray(salesRes?.results) ? salesRes.results : [];
     const orderRows = Array.isArray(ordersRes?.results) ? ordersRes.results : [];
+    const reviewRows = Array.isArray(reviewsRes?.results) ? reviewsRes.results : [];
     return jsonResponse(
       {
         ok: true,
@@ -1198,6 +1200,19 @@ async function handleAdminRoute(request, env, pathname, method) {
             trackingUrl: o.tracking_url || '',
           };
         }),
+        reviews: reviewRows.map((r) => ({
+          id: Number(r.id),
+          orderRef: r.order_ref || '',
+          productId: r.product_id || '',
+          reviewerName: r.reviewer_name || 'Buyer',
+          city: r.city || '',
+          rating: Number(r.rating) || 5,
+          comment: r.comment || '',
+          photoData: r.photo_data || '',
+          verified: Boolean(r.verified),
+          approved: Boolean(r.approved),
+          createdAt: Number(r.created_at) || 0,
+        })),
         serverTime: Date.now(),
       },
       200,
@@ -1280,6 +1295,37 @@ async function handleAdminRoute(request, env, pathname, method) {
       return jsonResponse({ ok: false, error: 'Order not found' }, 404, request);
     }
     return jsonResponse(result, 200, request, { 'Cache-Control': 'no-store' });
+  }
+
+  // PATCH /api/admin/review — approve or hide a submitted buyer review
+  if (pathname === '/api/admin/review' && method === 'PATCH') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+    const id = Number(parsed.data?.id);
+    const approved = parsed.data?.approved ? 1 : 0;
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return jsonResponse({ ok: false, error: 'Valid review id is required' }, 400, request);
+    }
+    const upd = await env.DB.prepare(`UPDATE reviews SET approved = ?1 WHERE id = ?2`).bind(approved, id).run();
+    if (!upd.meta || upd.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Review not found' }, 404, request);
+    }
+    return jsonResponse({ ok: true, id, approved: Boolean(approved) }, 200, request, { 'Cache-Control': 'no-store' });
+  }
+
+  // DELETE /api/admin/review — delete a buyer review
+  if (pathname === '/api/admin/review' && method === 'DELETE') {
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+    const id = Number(parsed.data?.id);
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      return jsonResponse({ ok: false, error: 'Valid review id is required' }, 400, request);
+    }
+    const del = await env.DB.prepare(`DELETE FROM reviews WHERE id = ?1`).bind(id).run();
+    if (!del.meta || del.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Review not found' }, 404, request);
+    }
+    return jsonResponse({ ok: true, id }, 200, request, { 'Cache-Control': 'no-store' });
   }
 
   // DELETE /api/admin/order — permanently delete an order/enquiry from /admin
@@ -1776,6 +1822,126 @@ export default {
           });
         }
         return await handleIndexPing(request, env);
+      }
+
+      if (pathname === '/api/reviews') {
+        if (method === 'GET') {
+          const productId = cleanStr(url.searchParams.get('product_id'), 64) || '';
+          const stmt = productId
+            ? env.DB.prepare(
+                `SELECT id, order_ref, product_id, reviewer_name, city, rating, comment, photo_data, verified, created_at
+                 FROM reviews WHERE approved = 1 AND product_id = ?1 ORDER BY created_at DESC LIMIT 100`
+              ).bind(productId)
+            : env.DB.prepare(
+                `SELECT id, order_ref, product_id, reviewer_name, city, rating, comment, photo_data, verified, created_at
+                 FROM reviews WHERE approved = 1 ORDER BY created_at DESC LIMIT 100`
+              );
+          const { results } = await stmt.all();
+          const rows = Array.isArray(results) ? results : [];
+          return jsonResponse(
+            {
+              ok: true,
+              reviews: rows.map((r) => ({
+                id: Number(r.id),
+                orderRef: r.order_ref,
+                productId: r.product_id || '',
+                reviewerName: r.reviewer_name,
+                city: r.city || '',
+                rating: Number(r.rating) || 5,
+                comment: r.comment,
+                photoData: r.photo_data || '',
+                verified: Boolean(r.verified),
+                createdAt: Number(r.created_at) || 0,
+              })),
+            },
+            200,
+            request,
+            { 'Cache-Control': 'public, max-age=60' }
+          );
+        }
+
+        if (method === 'POST') {
+          const parsed = await readBoundedJson(request, 500000);
+          if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+
+          const orderRef = String(parsed.data?.orderRef || '').trim().toUpperCase().slice(0, 64);
+          const reviewerName = cleanStr(parsed.data?.reviewerName, 80) || '';
+          const city = cleanStr(parsed.data?.city, 80) || '';
+          const productId = cleanStr(parsed.data?.productId, 64) || '';
+          const comment = cleanStr(parsed.data?.comment, 1200) || '';
+          const rating = Math.round(Number(parsed.data?.rating));
+          const rawPhoto = typeof parsed.data?.photoData === 'string' ? parsed.data.photoData.trim() : '';
+
+          if (!orderRef || orderRef.length < 5) {
+            return jsonResponse({ ok: false, error: 'Please enter a valid TableTrex Order ID (e.g. TTX-...).' }, 400, request);
+          }
+          if (!reviewerName) {
+            return jsonResponse({ ok: false, error: 'Please enter your name.' }, 400, request);
+          }
+          if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+            return jsonResponse({ ok: false, error: 'Please select a star rating between 1 and 5.' }, 400, request);
+          }
+          if (!comment || comment.length < 8) {
+            return jsonResponse({ ok: false, error: 'Please write a short review (at least 8 characters).' }, 400, request);
+          }
+
+          let safePhoto = null;
+          if (rawPhoto) {
+            if (/^data:image\/(jpeg|jpg|png|webp);base64,/i.test(rawPhoto) && rawPhoto.length <= 360000) {
+              safePhoto = rawPhoto;
+            } else {
+              return jsonResponse({ ok: false, error: 'Photo must be a valid JPG, PNG, or WebP under 250 KB after compression.' }, 400, request);
+            }
+          }
+
+          // Verify orderRef exists in real orders table!
+          const orderRow = await env.DB.prepare(
+            `SELECT order_ref FROM orders WHERE UPPER(order_ref) = ?1 LIMIT 1`
+          )
+            .bind(orderRef)
+            .first();
+          if (!orderRow) {
+            return jsonResponse(
+              { ok: false, error: 'Order ID not found. Only verified TableTrex buyers can submit a review.' },
+              403,
+              request
+            );
+          }
+
+          const existing = await env.DB.prepare(
+            `SELECT id FROM reviews WHERE UPPER(order_ref) = ?1 LIMIT 1`
+          )
+            .bind(orderRef)
+            .first();
+          if (existing) {
+            return jsonResponse(
+              { ok: false, error: 'A review has already been submitted for this order. Thank you!' },
+              409,
+              request
+            );
+          }
+
+          const now = Date.now();
+          const ins = await env.DB.prepare(
+            `INSERT INTO reviews (order_ref, product_id, reviewer_name, city, rating, comment, photo_data, verified, approved, created_at)
+             VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, 1, 0, ?8)`
+          )
+            .bind(orderRow.order_ref, productId || null, reviewerName, city || null, rating, comment, safePhoto, now)
+            .run();
+
+          return jsonResponse(
+            {
+              ok: true,
+              id: ins.meta?.last_row_id || null,
+              message: 'Thank you for your verified review! It will appear live right after quick verification.',
+            },
+            201,
+            request,
+            { 'Cache-Control': 'no-store' }
+          );
+        }
+
+        return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, request, { Allow: 'GET, POST, OPTIONS' });
       }
 
       if (pathname === '/api/track-order') {

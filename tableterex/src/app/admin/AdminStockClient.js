@@ -114,8 +114,10 @@ export default function AdminStockClient() {
   const [inventory, setInventory] = useState([]);
   const [sales, setSales] = useState([]);
   const [orders, setOrders] = useState([]);
+  const [reviews, setReviews] = useState([]);
   const [orderStatusFilter, setOrderStatusFilter] = useState('All');
   const [updatingOrderId, setUpdatingOrderId] = useState(null);
+  const [updatingReviewId, setUpdatingReviewId] = useState(null);
   const [trackingDrafts, setTrackingDrafts] = useState({});
   const [activeTab, setActiveTab] = useState('stock');
 
@@ -226,6 +228,7 @@ export default function AdminStockClient() {
         setInventory(hydrated);
         setSales(Array.isArray(data.sales) ? data.sales : []);
         setOrders(Array.isArray(data.orders) ? data.orders : []);
+        setReviews(Array.isArray(data.reviews) ? data.reviews : []);
         setCloudSynced(true);
         return { mode: 'cloud', inventory: hydrated };
       } catch {
@@ -724,6 +727,61 @@ export default function AdminStockClient() {
       showToast('Network error deleting enquiry');
     } finally {
       setUpdatingOrderId(null);
+    }
+  };
+
+  const handleToggleReviewApproved = async (reviewId, nextApproved) => {
+    if (!cloudSynced || !activePin) return;
+    setUpdatingReviewId(reviewId);
+    try {
+      const res = await fetch('/api/admin/review', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify({ id: reviewId, approved: Boolean(nextApproved) }),
+      });
+      if (res.ok) {
+        setReviews((prev) =>
+          prev.map((r) => (r.id === reviewId ? { ...r, approved: Boolean(nextApproved) } : r))
+        );
+        showToast(nextApproved ? 'Review approved & published live' : 'Review hidden from public page');
+      } else {
+        showToast('Could not update review status');
+      }
+    } catch {
+      showToast('Network error updating review');
+    } finally {
+      setUpdatingReviewId(null);
+    }
+  };
+
+  const handleDeleteReview = async (reviewId) => {
+    if (!cloudSynced || !activePin) return;
+    if (!window.confirm('Delete this buyer review permanently? This cannot be undone.')) {
+      return;
+    }
+    setUpdatingReviewId(reviewId);
+    try {
+      const res = await fetch('/api/admin/review', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify({ id: reviewId }),
+      });
+      if (res.ok) {
+        setReviews((prev) => prev.filter((r) => r.id !== reviewId));
+        showToast('Deleted buyer review');
+      } else {
+        showToast('Could not delete review');
+      }
+    } catch {
+      showToast('Network error deleting review');
+    } finally {
+      setUpdatingReviewId(null);
     }
   };
 
@@ -1572,6 +1630,13 @@ export default function AdminStockClient() {
             >
               5. Settings
             </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('reviews')}
+              className={`tt-tab-btn ${activeTab === 'reviews' ? 'active' : ''}`}
+            >
+              6. Reviews ({reviews.filter((r) => !r.approved).length} pending)
+            </button>
           </div>
         </div>
 
@@ -2337,6 +2402,40 @@ export default function AdminStockClient() {
                                     Share Shipment on WhatsApp
                                   </a>
                                 )}
+                                {(() => {
+                                  const reviewUrl = `https://tabletrex.in/review?ref=${encodeURIComponent(ord.orderRef)}`;
+                                  const waReviewMsg = `Hi ${ord.customerName || 'there'}! Hope you're loving your new TableTrex gear (Order ${ord.orderRef}).\n\nCould you share a quick verified review & photo here? It really helps fellow Indian players:\n${reviewUrl}`;
+                                  return (
+                                    <>
+                                      <button
+                                        type="button"
+                                        onClick={async () => {
+                                          try {
+                                            await navigator.clipboard.writeText(reviewUrl);
+                                            showToast('Copied verified review link');
+                                          } catch {
+                                            showToast(reviewUrl);
+                                          }
+                                        }}
+                                        className="tt-btn tt-btn-ghost"
+                                        style={{ padding: '6px 11px', fontSize: '0.73rem' }}
+                                      >
+                                        Copy Review Link
+                                      </button>
+                                      {waDigits.length >= 10 && (
+                                        <a
+                                          href={`https://wa.me/${waDigits}?text=${encodeURIComponent(waReviewMsg)}`}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="tt-btn"
+                                          style={{ padding: '6px 12px', fontSize: '0.73rem', background: '#166534', color: '#fff', textDecoration: 'none' }}
+                                        >
+                                          Request Review (WhatsApp)
+                                        </a>
+                                      )}
+                                    </>
+                                  );
+                                })()}
                               </div>
                             </div>
                           );
@@ -2349,6 +2448,133 @@ export default function AdminStockClient() {
             </section>
           );
         })()}
+
+        {/* ===================== TAB 6: VERIFIED BUYER REVIEWS ===================== */}
+        {activeTab === 'reviews' && (
+          <section className="tt-toolbar" style={{ display: 'grid', gap: '14px' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center', justifyContent: 'space-between' }}>
+              <div>
+                <h2 style={{ margin: 0, fontSize: '1.05rem', fontWeight: 800 }}>Verified Buyer Reviews</h2>
+                <p style={{ margin: '4px 0 0', fontSize: '0.78rem', color: '#5A554E' }}>
+                  Approve submitted order-verified reviews &amp; photos to show them live at{' '}
+                  <a href="https://tabletrex.in/review" target="_blank" rel="noopener noreferrer" style={{ color: '#C9561E', fontWeight: 700 }}>
+                    tabletrex.in/review
+                  </a>
+                  .
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => activePin && syncFromCloud(activePin)}
+                className="tt-btn tt-btn-ghost"
+                style={{ padding: '7px 14px', fontSize: '0.76rem' }}
+              >
+                ↻ Refresh Reviews
+              </button>
+            </div>
+
+            {reviews.length === 0 ? (
+              <div style={{ background: '#FAF7F2', borderRadius: '12px', padding: '24px', textAlign: 'center', fontSize: '0.84rem', color: '#5A554E' }}>
+                No buyer reviews submitted yet. Use <strong>Request Review (WhatsApp)</strong> on any order card in <strong>2. Enquiries</strong> to collect your first verified review.
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gap: '12px' }}>
+                {reviews.map((rev) => (
+                  <div
+                    key={rev.id}
+                    style={{
+                      background: '#fff',
+                      border: `1px solid ${rev.approved ? 'rgba(22,101,52,0.28)' : 'rgba(201,86,30,0.28)'}`,
+                      borderRadius: '12px',
+                      padding: '14px',
+                      display: 'grid',
+                      gap: '10px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'flex-start', justifyContent: 'space-between' }}>
+                      <div>
+                        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', alignItems: 'center' }}>
+                          <span style={{ fontWeight: 800, fontSize: '0.92rem' }}>{rev.reviewerName}</span>
+                          {rev.city && <span style={{ fontSize: '0.76rem', color: '#5A554E' }}>· {rev.city}</span>}
+                          <span
+                            style={{
+                              fontSize: '0.68rem',
+                              fontWeight: 700,
+                              padding: '2px 8px',
+                              borderRadius: '999px',
+                              background: rev.approved ? '#DCFCE7' : '#FFEDD5',
+                              color: rev.approved ? '#166534' : '#9A3412',
+                            }}
+                          >
+                            {rev.approved ? 'Approved (Live)' : 'Pending Review'}
+                          </span>
+                          <span style={{ fontSize: '0.74rem', fontFamily: 'monospace', color: '#5A554E' }}>
+                            {rev.orderRef}
+                          </span>
+                        </div>
+                        <div style={{ marginTop: '4px', fontSize: '0.88rem', color: '#C9561E', letterSpacing: '1px' }}>
+                          {'★'.repeat(Math.max(1, Math.min(5, Number(rev.rating) || 5)))}
+                          <span style={{ color: '#D6D1C8' }}>
+                            {'★'.repeat(Math.max(0, 5 - Math.max(1, Math.min(5, Number(rev.rating) || 5))))}
+                          </span>
+                          <span style={{ marginLeft: '8px', fontSize: '0.72rem', color: '#5A554E', letterSpacing: 0 }}>
+                            {rev.createdAt ? formatDateTimeIst(new Date(rev.createdAt).toISOString()) : ''}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        <button
+                          type="button"
+                          disabled={updatingReviewId === rev.id}
+                          onClick={() => handleToggleReviewApproved(rev.id, !rev.approved)}
+                          className="tt-btn"
+                          style={{
+                            padding: '6px 12px',
+                            fontSize: '0.74rem',
+                            background: rev.approved ? '#5A554E' : '#166534',
+                            color: '#fff',
+                          }}
+                        >
+                          {rev.approved ? 'Hide Review' : 'Approve & Publish'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={updatingReviewId === rev.id}
+                          onClick={() => handleDeleteReview(rev.id)}
+                          className="tt-btn tt-btn-ghost"
+                          style={{ padding: '6px 12px', fontSize: '0.74rem', color: '#B42318', borderColor: 'rgba(180,35,24,0.28)' }}
+                        >
+                          Delete
+                        </button>
+                      </div>
+                    </div>
+
+                    <p style={{ margin: 0, fontSize: '0.86rem', lineHeight: 1.5, color: '#26231F', whiteSpace: 'pre-wrap' }}>
+                      {rev.comment}
+                    </p>
+
+                    {rev.photoData && (
+                      <div>
+                        <img
+                          src={rev.photoData}
+                          alt={`Review photo by ${rev.reviewerName}`}
+                          style={{
+                            maxWidth: '240px',
+                            maxHeight: '240px',
+                            borderRadius: '10px',
+                            objectFit: 'cover',
+                            border: '1px solid rgba(17,17,16,0.12)',
+                          }}
+                        />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
         {/* ===================== TAB 3: SOLD HISTORY & PROFIT ===================== */}
         {activeTab === 'sales' && (
