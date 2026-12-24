@@ -16,7 +16,7 @@ const DynamicStoreDrawer = dynamic(() => import('@/components/StoreDrawer'), {
 });
 
 const NAV_ITEMS = [
-  { label: 'HOME', href: '/' },
+  { label: 'PLAY', href: '/play' },
   { label: 'PRODUCTS', href: '/products' },
   { label: 'BUILDER', href: '/builder' },
   { label: 'BLOG', href: '/blog' },
@@ -152,7 +152,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
           aria-label="Main Navigation"
         >
           {NAV_ITEMS.map((link) => (
-            <Link key={link.label} href={link.href}>
+            <Link key={link.label} href={link.href} prefetch={link.href === '/play' ? false : null}>
               <span data-hover={link.label}>{link.label}</span>
             </Link>
           ))}
@@ -260,7 +260,7 @@ export default function Navbar({ rightActions = null, solid = false }) {
             {NAV_ITEMS.map((link) => (
               <Link
                 key={link.label}
-                href={link.href}
+                href={link.href} prefetch={link.href === '/play' ? false : null}
                 className="nav-mobile-link"
                 onClick={() => setMobileOpen(false)}
               >

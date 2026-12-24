@@ -668,6 +668,13 @@ export default function ProductDetailClient({ productId }) {
                 <span aria-hidden="true">→</span>
               </button>
 
+              {showWorkshopGluing && (
+                <Link prefetch={false} className="pd-lab-link"
+                  href={'/play?sku=' + encodeURIComponent(product.id) + '&color=' + encodeURIComponent(selectedColor)}>
+                  Try in 3D ? Rally Lab ?
+                </Link>
+              )}
+
               {/* 1-Click WhatsApp Order Button */}
               <a
                 href={currentWhatsAppUrl}

@@ -60,7 +60,7 @@ export default function Analytics() {
       if (!target || typeof target.closest !== 'function') return;
 
       const anchor = target.closest('a[href]');
-      if (!anchor) return;
+      if (!anchor || anchor.hasAttribute('data-game-invite')) return;
 
       const href = anchor.getAttribute('href') || '';
       const isWaMe = href.includes('wa.me');
@@ -164,7 +164,7 @@ export default function Analytics() {
         </Script>
       )}
 
-      {!pathname?.startsWith('/stats') && (
+      {!pathname?.startsWith('/stats') && pathname !== '/play' && (
         <>
           <FloatingConcierge />
           <ExitOfferBot />

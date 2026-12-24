@@ -65,6 +65,7 @@ export default function sitemap() {
   const lastModified = new Date('2026-12-20T12:00:00.000Z');
 
   const staticRoutes = [
+    { url: SITE_URL + "/play", lastModified, changeFrequency: "weekly", priority: 0.8 },
     {
       url: `${SITE_URL}/`,
       lastModified,
