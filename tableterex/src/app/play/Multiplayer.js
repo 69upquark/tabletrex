@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Roster, Portrait } from './Roster';
 import { loadClub } from './club';
+import dynamic from 'next/dynamic';
+const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false });
 import OnlineCourt from './OnlineCourt';
 
 const valid = /^[A-HJ-NP-Z2-9]{6}$/;
@@ -16,9 +18,10 @@ function inviteCode() {
   return location.hash.match(/^#room=([a-z0-9]{6})$/i)?.[1].toUpperCase() || '';
 }
 
-export default function Multiplayer({ options, exit, pick }) {
+export default function Multiplayer({ options, exit, pick, rogueDefault }) {
   const [name, rename] = useState(() => read('rl-alias'));
   const [code, edit] = useState(inviteCode);
+  const [rogue, setRogue] = useState(!!rogueDefault);
   const [size, seats] = useState(2);
   const [limit, points] = useState(5);
   const [room, update] = useState(null);
@@ -60,7 +63,7 @@ export default function Multiplayer({ options, exit, pick }) {
     fail('');
     report(attempt ? 'Reconnecting…' : join ? 'Joining room…' : 'Creating room…');
     save('rl-alias', name.trim());
-    const path = join ? 'join/' + join : 'create/' + size + '/' + limit;
+    const path = join ? 'join/' + join : 'create/' + size + '/' + (rogue ? 'rogue' : limit);
     const url = new URL('/rally-live/' + path, location.href);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const ws = new WebSocket(url);
@@ -155,9 +158,10 @@ export default function Multiplayer({ options, exit, pick }) {
   const url = room && location.origin + '/play#room=' + room.code;
   const playersOnline = players.filter(p => p?.online).length;
   const canSwitch = !game && players.length === 4 && players.some((p, i) => !p && i % 2 !== team);
+  const Court = room?.rogue ? RogueCourt : OnlineCourt;
   if (playing) return (
     <div className="rl-game rl-live">
-      {source && <OnlineCourt key={room.code} source={source} room={room} stream={stream}
+      {source && <Court key={room.code} source={source} room={room} stream={stream}
         options={{ ...options, player }} send={send} onLeave={() => ask(true)} onError={fail} />}
       {(status || waiting.length || confirm || !source || error) ? (
         <div className="rl-cover">
@@ -197,12 +201,18 @@ export default function Multiplayer({ options, exit, pick }) {
                   <option value={2}>1v1 · Singles</option><option value={4}>2v2 · Doubles</option>
                 </select>
               </label>
-              <label>First to
+              <label>Mode
+                <select value={rogue?'rogue':'normal'} onChange={e=>setRogue(e.target.value==='rogue')}>
+                  <option value="normal">Normal</option><option value="rogue">Rogue Rally</option>
+                </select>
+              </label>
+              {!rogue && <label>First to
                 <select value={limit} onChange={e => points(+e.target.value)}>
                   <option value={5}>5 points</option><option value={11}>11 points</option>
                 </select>
-              </label>
+              </label>}
             </div>
+            {rogue && <p>Alternate attacks. Each team gets a rack and two hearts. Clear the floor or lose a heart. Both sides play out the floor.</p>}
             <button disabled={!!status} className="rl-primary" onClick={() => connect('')}>Create room</button>
             <form className="rl-room-join" onSubmit={e => {
               e.preventDefault();
@@ -218,9 +228,9 @@ export default function Multiplayer({ options, exit, pick }) {
           </>
         ) : (
           <>
-            <small>{players.length / 2}v{players.length / 2} · First to {room.limit} · Win by two</small>
+            <small>{players.length / 2}v{players.length / 2} · {room.rogue?'Rogue Rally · 5 floors':'First to '+room.limit+' · Win by two'}</small>
             {game ? (
-              <h2>{game.winner === team ? 'You win' : 'You lose'} <em>{game.score[team]} – {game.score[1-team]}</em></h2>
+              <h2>{game.winner === null ? 'Draw' : game.winner === team ? 'You win' : 'You lose'} <em>{game.score[team]} – {game.score[1-team]}</em></h2>
             ) : (
               <>
                 <div className="rl-room-code">
@@ -264,8 +274,8 @@ export default function Multiplayer({ options, exit, pick }) {
             {canSwitch && <button onClick={() => send({ type: 'switch' })}>Switch team</button>}
             <p role="status">{!full ? playersOnline + ' / ' + players.length + ' connected · Waiting for players' :
               ready ? (me.host ? 'Everyone is ready.' : 'Waiting for the host to start.') : 'Everyone must be ready to start.'}</p>
-            <p>Move sideways to block. Tap or press Space to serve or drive.
-              {players.length === 4 && ' Partners take turns. Serve goes diagonally right to right.'}</p>
+            {room.rogue ? <p>Each side scores on its serve. Aim at gold and press Power before a return. {players.length===4?'Partners alternate hits and choose the rack together.':''} The last team standing wins. Total points break ties.</p> : <p>Move sideways to block. Tap or press Space to serve or drive.
+              {players.length === 4 && ' Partners take turns. Serve goes diagonally right to right.'}</p>}
             <div className="rl-pair">
               <button aria-pressed={me.ready} disabled={!!status || !source} onClick={() => send({ type: 'ready', ready: !me.ready })}>
                 {!source ? 'Loading court…' : me.ready ? 'Ready ✓' : game ? 'Ready again' : 'Ready'}

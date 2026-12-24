@@ -1,4 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
+import { Rogue } from '../tableterex/src/app/play/rogueEngine.mjs';
 import { Match } from './match.mjs';
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -18,7 +19,7 @@ export default {
       return new Response('WebSocket required', { status: 426 });
     if (request.headers.get('Origin') !== url.origin)
       return new Response('Wrong origin', { status: 403 });
-    const create = url.pathname.match(/^\/rally-live\/create\/(2|4)\/(5|11)$/);
+    const create = url.pathname.match(/^\/rally-live\/create\/(2|4)\/(5|11|rogue)$/);
     const join = url.pathname.match(/^\/rally-live\/join\/([A-HJ-NP-Z2-9]{6})$/);
     if (!create && !join) return new Response('Invalid room', { status: 404 });
     const key = request.headers.get('CF-Connecting-IP') || 'local';
@@ -74,7 +75,8 @@ export class RallyRoom extends DurableObject {
         if (size && !this.seats) {
           this.seats = Array(Number(size)).fill(null);
           this.code = code;
-          this.limit = Number(limit);
+          this.rogue = limit === 'rogue';
+          this.limit = this.rogue ? 5 : Number(limit);
           this.first = 0;
           this.lastActivity = now;
           this.timer = setInterval(() => this.tick(), 1000);
@@ -107,6 +109,7 @@ export class RallyRoom extends DurableObject {
       }
       if (this.match && this.match.phase !== 'done') {
         if (this.paused()) return;
+        if (this.rogue) return this.match.dispatch(seat, m);
         if (m.type === 'input') this.match.input(seat, m.x, m.swing === true);
         if (m.type === 'serve') this.match.serve(seat);
         return;
@@ -125,7 +128,9 @@ export class RallyRoom extends DurableObject {
         [this.seats[mate], this.seats[m.seat]] = [this.seats[m.seat], this.seats[mate]];
         for (const p of this.seats) if (p) p.ready = false;
       } else if (m.type === 'start' && this.host === player && this.seats.every(p => p?.ws && p.ready)) {
-        this.match = new Match(this.seats.length, this.limit, this.first);
+        this.match = this.rogue
+          ? new Rogue(this.seats.map(p => p.avatar), crypto.getRandomValues(new Uint32Array(1))[0], true)
+          : new Match(this.seats.length, this.limit, this.first);
         this.first = (this.first + 1) % this.seats.length;
         for (const p of this.seats) p.ready = false;
         this.lastTick = now;
@@ -135,6 +140,11 @@ export class RallyRoom extends DurableObject {
           this.lastTick = time;
           if (this.paused() || dt <= 0) return;
           this.match.advance(dt);
+          // Menus only need an update when a choice changes.
+          if (this.rogue && !['live','toss','serve','done'].includes(this.match.phase)
+              && this.match.sent === this.match.rev && this.match.lastSecond === Math.ceil(this.match.timeout)) return;
+          this.match.lastSecond = Math.ceil(this.match.timeout);
+          this.match.sent = this.match.rev;
           const frame = JSON.stringify(this.match.frame());
           for (const p of this.seats) if (p.ws.readyState === 1) p.ws.send(frame);
           if (this.match.phase === 'done') {
@@ -155,7 +165,7 @@ export class RallyRoom extends DurableObject {
       name: p.name, avatar: p.avatar, ready: p.ready, online: !!p.ws, host: p === this.host,
     }));
     this.seats.forEach((p, me) => {
-      if (p?.ws) send(p.ws, { type: 'room', code: this.code, limit: this.limit, me, players,
+      if (p?.ws) send(p.ws, { type: 'room', code: this.code, rogue: this.rogue, limit: this.limit, me, players,
         game: this.match?.frame() || null });
     });
   }

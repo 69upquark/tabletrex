@@ -120,6 +120,7 @@ function flightEffects(scene, camera) {
   let lastMiss;
   const a = v(), b = v(), tangent = v(), normal = v();
   const badge = softShadow(scene, 0.054, 0.054, 0.68);
+  const color = new T.Color();
   return (state, frames, side, detail, targets) => {
     const { t, ball, impact, player } = state;
     badge.visible = player.ready > 0.93 && !detail;
@@ -173,8 +174,10 @@ function flightEffects(scene, camera) {
       burst.scale.setScalar(reduced ? 0.15 : 0.045 + (target ? 0.77 : 0.3) * Math.sqrt(age / 0.42));
       burst.material.opacity = (target ? 1 : 0.65) * (1 - age / 0.42);
     }
-    trail.visible = !side && !reduced && frames.length > 0 && ball.z < 2.1;
+    trail.visible = !state.fx?.hide && !state.reduced && !side && !reduced && frames.length > 0 && ball.z < 2.1;
     if (!trail.visible) return;
+    color.set(state.fx?.id?.includes('H')?0xff7814:state.fx?.id?.includes('G')?0xcc89ff:
+      state.fx?.id?.includes('T')?0x68faff:state.fx?.id?.includes('B')?0xffdf32:0xeaf8ff);
     a.set(ball.x, ball.y, ball.z);
     let count = 0;
     for (let j = frames.length - 1; j >= 0 && count < 9; j--) {
@@ -190,7 +193,7 @@ function flightEffects(scene, camera) {
       for (let sign = -1; sign <= 1; sign += 2) {
         const index = count * 2 + (sign + 1) / 2;
         positions.setXYZ(index, a.x + sign * normal.x, a.y + sign * normal.y, a.z + sign * normal.z);
-        shade.setXYZW(index, 0.84, 0.94, 1, w * w * 0.56);
+        shade.setXYZW(index, color.r, color.g, color.b, w * w * (state.fx?.id ? 1 : .56));
       }
       count++;
       a.copy(b);
@@ -262,6 +265,8 @@ export function court(canvas, options, source, preview = false) {
     if (options.doubles && source.kai) partner = doublesPartner(source.second || source.kai, club);
     const partnerFeet = partner && softShadow(scene, 1.55, 1, 0.61);
     const ball = find('Ball');
+    const decoys = options.rogue ? [-1,1].map(() => part(scene,new T.SphereGeometry(.0215,18,12),
+      new T.MeshStandardMaterial({transparent:true,depthWrite:false,color:0x93f5ff}))) : [];
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
     const nearFeet = softShadow(scene, 1.5, 0.92, 0.63);
     const effects = flightEffects(scene, camera);
@@ -332,10 +337,17 @@ export function court(canvas, options, source, preview = false) {
         }
       }
       ball.position.set(b.x, b.y, b.z);
-      ball.visible = b.z < 2.34 || side;
+      ball.visible = (b.z < 2.34 || side) && !state.fx?.hide;
+      decoys.forEach((m,i) => {
+        m.visible = !!state.fx?.split;
+        if (!m.visible) return;
+        m.position.set(b.x+(i?1:-1)*state.fx.spread,b.y,b.z);
+        m.material.opacity=state.fx.split;
+        m.material.color.set(state.fx.id==='HT'?0xff8b40:state.fx.id==='GT'?0xdbadff:0x93f5ff);
+      });
       const size = options.contrast || camera.aspect < 1 ? 0.027 : 0.0215;
       ball.scale.setScalar(size / 0.02);
-      shadow.visible = Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;
+      shadow.visible = state.fx?.hide || Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;
       shadow.position.set(b.x, 0.002, b.z);
       shadow.material.opacity = 0.92 - b.y * 0.72;
       effects(state, frames, side, detail, targets);

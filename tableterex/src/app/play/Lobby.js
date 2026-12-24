@@ -22,6 +22,7 @@ function withClub(load) {
     { ssr: false, loading },
   );
 }
+const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false, loading });
 const Multiplayer = dynamic(() => import('./Multiplayer'), { ssr: false, loading });
 const PlayerMatch = dynamic(() => import('./PlayerMatch'), { ssr: false, loading });
 const StandardGame = withClub(() => import('./Game'));
@@ -147,7 +148,8 @@ export default function Lobby() {
           update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast });
       } catch {}
       const link = location.hash.match(/^#drill=(\d{1,9})(?:-(10|[0-9]))?$/);
-      if (/^#(?:room=|multiplayer$)/i.test(location.hash)) show('online');
+      if (location.hash === '#rogue') show('rogue');
+      else if (/^#(?:room=|multiplayer$)/i.test(location.hash)) show('online');
       else if (link) {
         setChallenge({ seed: +link[1] || 42, target: link[2] === undefined ? null : +link[2] });
         show('invite');
@@ -157,7 +159,7 @@ export default function Lobby() {
   }, []);
   useEffect(() => {
     function key(e) {
-      if (e.key === 'Escape' && screen !== 'game' && screen !== 'online') show('home');
+      if (e.key === 'Escape' && screen !== 'game' && screen !== 'online' && screen !== 'duel' && screen !== 'rogue') show('home');
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -175,14 +177,23 @@ export default function Lobby() {
       </select>
     </label>
   );
+  const rogue = () => {
+    history.replaceState(history.state, '', '/play#rogue');
+    show('rogue');
+  };
   const home = () => {
     history.replaceState(history.state, '', '/play');
     show('home');
   };
   return (
     <main className={'rl rl-' + screen}>
-      {screen === 'online' ? (
-        <Multiplayer pick={pick} options={{ ...options, red: gear?.red !== false }} exit={home} />
+      {screen === 'rogue' ? (
+        <RogueCourt options={{...options, red:gear?.red!==false}} exit={home} friends={() => {
+          history.replaceState(history.state, '', '/play#multiplayer');
+          show('duel');
+        }} />
+      ) : screen === 'online' || screen === 'duel' ? (
+        <Multiplayer rogueDefault={screen==='duel'} pick={pick} options={{ ...options, red: gear?.red !== false }} exit={home} />
       ) : screen === 'game' ? (
         <Game
           key={round}
@@ -231,6 +242,9 @@ export default function Lobby() {
                     <Icon name="invite" />
                     Multiplayer <small className="rl-formats">1v1 · 2v2</small>
                   </button>
+                  <button disabled={!ready} className="rr-launch" onClick={rogue}>
+                    <Icon name="target" /> Rogue Rally <small>5 floors</small>
+                  </button>
                   <button disabled={!ready} onClick={() => start('practice', gear, true)}>
                     <Icon name="practice" />
                     Practice
@@ -274,6 +288,7 @@ export default function Lobby() {
                     <button className="rl-primary" onClick={() => start('match')}>
                       Start match →
                     </button>
+                    <button onClick={rogue}>Rogue Rally · 5-floor run →</button>
                   </>
                 )}
                 {screen === 'run' && (

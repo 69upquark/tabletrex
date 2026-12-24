@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
 
-function displayFrame(frame, team, hand, input, me) {
+export function displayFrame(frame, team, hand, input, me) {
   const { pads, turn, phase, t, server, left } = frame;
   const dir = team ? -1 : 1;
   const ball = { x: dir * frame.ball[0], y: frame.ball[1], z: dir * frame.ball[2] };
