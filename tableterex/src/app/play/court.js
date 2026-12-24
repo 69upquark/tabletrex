@@ -276,7 +276,13 @@ export function court(canvas, options, source, preview = false) {
     const effects = flightEffects(scene, camera);
     sleeve.traverse((m) => {
       if (m.isMesh) {
-        m.material = m.material.clone();
+        const original = m.material;
+        m.material = original.clone();
+        // Only the palm and grip have baked occlusion colours. The sleeve
+        // shares their skin tone but doesn't have the vertex attribute.
+        m.material.vertexColors = !!m.geometry.attributes.color;
+        m.material.onBeforeCompile = original.onBeforeCompile;
+        m.material.customProgramCacheKey = original.customProgramCacheKey;
         m.material.transparent = true;
       }
     });
@@ -357,7 +363,7 @@ export function court(canvas, options, source, preview = false) {
       const drive = p.drive || 0;
       const narrow = Math.min(1, camera.aspect / 1.32);
       // Centre of the palm is the launch point. Keep the follow-through clear of the falling ball.
-      palm.visible = p.ready > 0;
+      palm.visible = !detail && !wideReplay && p.ready > 0;
       palm.position.set(
         (p.palmX ?? -h * 0.12) - h * 0.27 * release,
         0.271 + 0.059 * p.lift - 0.4 * release,
@@ -403,9 +409,9 @@ export function court(canvas, options, source, preview = false) {
         sleeve.traverse(fadeMaterial);
       }
       // Keep the side analysis unobstructed in drills without the athlete asset.
-      grip.visible = sleeve.visible = !wideReplay;
+      // The fitted palm follows the bat even when the full replay body takes over.
+      sleeve.visible = !wideReplay;
       if (wideReplay) {
-        palm.visible = false;
         if (source.kai && !replay) {
           replay = replayPlayer(source.local || source.kai, h);
           scene.add(replay.actor);

@@ -4,6 +4,41 @@ import { readFileSync } from 'node:fs';
 
 const asset = file => readFileSync(new URL('../public/rally/players/' + file, import.meta.url));
 
+test('the shared racket has aligned rubber, sponge and a flared handle', () => {
+  const bytes = asset('../club.glb');
+  const glb = JSON.parse(bytes.toString('utf8', 20, 20 + bytes.readUInt32LE(12)));
+  const parts = name => glb.meshes.find(m => m.name === name).primitives;
+  const bounds = (name, material) => {
+    const p = parts(name).find(p => glb.materials[p.material].name === material);
+    return glb.accessors[p.attributes.POSITION];
+  };
+  const mm = (metres, target) => assert.ok(Math.abs(1000 * metres - target) < .1);
+  const blade = bounds('Blade', 'Limba');
+  mm(blade.max[0] - blade.min[0], 150);
+  mm(blade.max[1] - blade.min[1], 249.85);
+  for (const [name, rubber] of [['FH', 'Forehand'], ['BH', 'Backhand']]) {
+    const sheet = bounds(name, rubber);
+    const sponge = bounds(name, 'Citrus');
+    for (const layer of [sheet, sponge]) {
+      mm(layer.min[0], -75);
+      mm(layer.max[0], 75);
+      mm(layer.min[1], -69);
+      mm(layer.max[1], 80);
+    }
+    const inner = name === 'FH' ? 'max' : 'min';
+    const outer = name === 'FH' ? 'min' : 'max';
+    mm(Math.abs(sponge[inner][2]), 2.9);
+    mm(sheet[inner][2] - sponge[outer][2], 0);
+    mm(Math.abs(sheet[outer][2] - sponge[inner][2]), 3.76);
+  }
+  for (const mesh of ['Grip', 'Palm']) {
+    const skin = parts(mesh).find(p => glb.materials[p.material].name === 'PlayerSkin');
+    const { POSITION, COLOR_0 } = skin.attributes;
+    assert.equal(glb.accessors[POSITION].count, glb.accessors[COLOR_0].count);
+    assert.ok(glb.accessors[skin.indices].count / 3 < 7000);
+  }
+});
+
 for (const player of ['Kai', 'Mira', 'Yuna', 'Ezra', 'Rex']) {
   const id = player.toLowerCase();
   test(player + ' portrait and match assets', () => {

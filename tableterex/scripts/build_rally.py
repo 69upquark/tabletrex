@@ -1,5 +1,6 @@
-﻿# Build in an isolated Blender process: blender -b --factory-startup --python scripts/build_rally.py
-import bpy, math, random
+# Build in an isolated Blender process: blender -b --factory-startup --python scripts/build_rally.py
+import bpy, bmesh, math, random
+from mathutils.bvhtree import BVHTree
 from math import pi, sin, cos
 from mathutils import Vector, Euler
 from pathlib import Path
@@ -258,36 +259,42 @@ def contour(ctrl):
             u=j/12; v=1-u
             path.append(tuple(v**3*p[k]+3*u*v*v*a[k]+3*u*u*v*b[k]+u**3*c[k] for k in range(2)))
     return path
-# Sanded shoulders, neck and the slightly wider butt of a flared handle.
-rim=contour([(0,83),((45,83),(76,46),(76,4)),((76,-25),(64,-51),(43,-66))])
-neck=contour([(43,-66),((28,-75),(18,-79),(16,-94)),((13,-113),(15,-151),(18,-170))])
+# 150 x 157 mm head, a 5.8 mm laminated blade and a 100 mm flared grip.
+# Shoulder tangents continue into the waist. The sponge ends at the grip.
+rim=contour([(0,80),((43,80),(75,46),(75,4)),((75,-28),(58,-56),(34,-69))])
+neck=contour([(34,-69),((19,-77),(13,-81),(13,-96)),((12,-118),(14,-152),(16,-168))])
 def mirrored(path):return [(x*.001,y*.001) for x,y in path[:0:-1]+[(-x,y) for x,y in path]]
 blade=mirrored(rim+neck[1:])
-plate(blade,0,.0036,wood)
+plate(blade,0,.0034,wood)
 for s in [-1,1]:
-    for z,d,m in [(2,.4,carbon),(2.65,.9,wood)]:plate(blade,z*.001*s,d*.001,m)
-# Rounded oval grip, with longitudinal walnut, ash and honey-coloured inlays.
-for m,a,b in [(wood,0,1),(ply,.25,.66),(wood,.36,.53)]:
-    for sign in ([1,-1] if a else [0]):
-        span=(b-a)/2 if sign else 1
-        rings=[]
-        for y,r,d in [(-172,16,10),(-170,18.8,12),(-162,18,12),(-122,15,11.5),(-94,15.5,11),(-78,17.8,10),(-70,17,8),(-68,14,5)]:
-            if sign:
-                rings.append(mm(sign*r*(a+b)/2,y,0)+(span*r*.001,d*.001*(1.04 if m==ply else 1.07)))
-            else:rings.append(mm(0,y,0)+(r*.001,d*.001))
-        if not sign:loft(rings,m,n=28)
-        else:
-            for face in [-1,1]:
-                strip=[]
-                for j,(x,y,_,r,d) in enumerate(rings):
-                    for fraction in (a,(a+b)*.5,b):
-                        strip.append((x+sign*r*(fraction-(a+b)/2)/span,y,face*d*math.sqrt(1-fraction**2)))
-                add(strip,[(i,i+1,i+4,i+3) for i in range(21) if i%3!=2],m)
+    for z,d,m in [(1.8,.2,carbon),(2.12,.44,ply),(2.62,.56,wood)]:
+        plate(blade,z*.001*s,d*.001,m)
+# Rounded, flattened scales. Inlay bands follow their curvature with no
+# overlapping surfaces. Coordinates measured from the centre of the rubber.
+rows=[(-169,15.5,10.2),(-168,17,11),(-166,17,12),(-161,16,12.3),
+      (-138,14.1,12),(-112,13.1,11.8),(-94,13,11.2),
+      (-82,14.6,10.8),(-73,17.7,9.5),(-70,17.9,7),(-69,17.5,3.1)]
+angles=[0,.18,.28,.42,.49,.59,.76,.95,1.16,1.38,pi/2]
+angles+= [pi-a for a in reversed(angles[:-1])]
+angles+= [pi+a for a in angles[1:-1]]
+def curve(x):return math.copysign(abs(x)**.78,x)
+rings=[[mm(w*curve(sin(a)),y,d*curve(cos(a))) for a in angles] for y,w,d in rows]
+n=len(angles)
+for i,a in enumerate(angles):
+    k=min(i%10,9-i%10)
+    m=[ply,wood,carbon,wood,ply][k]
+    j=(i+1)%n
+    add([p for ring in rings for p in (ring[i],ring[j])],
+        [(k,k+1,k+3,k+2) for k in range(0,2*len(rows)-2,2)],m)
+for row in (rings[0][::-1],rings[-1]):add(row,[list(range(n))],ply)
+# Recessed dark butt cap, with a narrow maple lip.
+loft([mm(0,-169.6,0)+(.0105,.0068),mm(0,-168.8,0)+(.011,.007)],carbon,n=24)
+loft([mm(0,-169.85,0)+(.0089,.0052),mm(0,-169.55,0)+(.009,.0055)],wood,n=24)
 emit('Blade')
 for sign,m,name in [(-1,red,'FH'),(1,black,'BH')]:
-    plate(mirrored(rim),.0041*sign,.002,orange)
-    plate(mirrored(rim),.00598*sign,.00176,m)
-    emit(name,bevel=.00032)
+    plate(mirrored(rim),.00393*sign,.00206,orange)
+    plate(mirrored(rim),.00581*sign,.0017,m)
+    emit(name,bevel=.00028)
 
 # Kai's warm skin, thumb pad, finger joints and nail plates. Keep the grip
 # fixed to the blade, and pivot the cuff and forearm around the wrist.
@@ -302,27 +309,62 @@ def handmesh(name):
     for f in obj.data.polygons:
         f.use_smooth=len(f.vertices)==4
     return obj
+def unify(name,goal):
+    # Fuse the finger roots into the metacarpals while retaining interdigital
+    # spaces and the recess for the handle. The nails remain separate shells.
+    obj=handmesh(name)
+    bpy.context.view_layer.objects.active=obj
+    obj.select_set(True)
+    obj.data.remesh_voxel_size=.00105
+    bpy.ops.object.voxel_remesh()
+    smooth=obj.modifiers.new("Palm transitions",'SMOOTH')
+    smooth.factor=.78
+    smooth.iterations=7
+    bpy.ops.object.modifier_apply(modifier=smooth.name)
+    dec=obj.modifiers.new("Court mesh",'DECIMATE')
+    dec.ratio=min(1,goal/(len(obj.data.polygons)*2))
+    bpy.ops.object.modifier_apply(modifier=dec.name)
+    for f in obj.data.polygons:f.use_smooth=True
+    obj.select_set(False)
+    return obj
+
+# A right-handed shakehand grip. The index rests on the reverse rubber,
+# the other fingers curl individually, and the thumb pad braces the neck.
 loft([mm(x,y,z)+(a*.001,b*.001) for x,y,z,a,b in [
-    (35,-174,32,16,18),(33,-157,24,27,28),(31,-136,9,28,32),
-    (30,-111,-1,21,30),(29,-91,-5,18,24),(26,-80,-7,13,19),(24,-76,-6,9,12)]],hand,n=16)
-# Three flexed fingers touch the left edge and curl up on the palm side.
-for j,(h,r) in enumerate([(-102,10),(-122,9.5),(-141,8.6)]):
-    x=-24+j*1.6
-    flesh([(29,h-7,-13),(7,h-2,-21),(x+7,h,-18),(x,h+2,-6),
-           (x,h+2,9),(x+7,h+1,18),(x+20,h,21),(x+26,h-2,20),(x+29,h-3,19)],
-          [r*1.34,r*1.14,r,r*.98,r,r*.93,r*.86,r*.68,r*.31])
-    egg(mm(x+20,h+1,20.6+r*.82),mm(5.7,4.6,1.35),nails,n=10)
-# Index along the reverse rubber and opposing thumb at the throat.
-flesh([(34,-97,-10),(23,-83,-16),(4,-75,-18),(-16,-68,-17),
-       (-35,-58,-16),(-44,-52,-15),(-47,-50,-14)],[14,12,11,10,9,7,3])
-flesh([(35,-149,16),(31,-129,21),(24,-111,22),(18,-100,19),
-       (9,-89,20),(0,-83,20),(-4,-81,19)],[20,20,17,13,12,9.5,4])
-egg(mm(5,-86,30.3),mm(7.1,5.7,1.55),nails,n=12)
-handmesh('Grip')
+    (36,-181,31,10,11),(35,-172,29,20,21),(34,-160,25,25,24),(33,-148,19,27,28),
+    (35,-132,7,23,33),(36,-111,-1,21,31),(34,-94,-4,18,23),
+    (29,-84,-6,14,18),(26,-77,-7,9,12)]],hand,n=22)
+tips=[]
+for j,(h,r,reach) in enumerate([(-101,10,6),(-121,9.6,4),(-141,8.2,-1)]):
+    x=-22.4-.45*j
+    flesh([(35,h-5,-12),(18,h-4,-21),(3,h-2,-22),
+           (-12,h,-19),(x+2,h+2,-12),(x,h+4,-1),(x+1,h+5,9),
+           (x+6,h+6,16),(x+13,h+6,20),(reach-6,h+5,20.5),
+           (reach-2,h+4,20),(reach,h+4,19)],
+          [r*1.36,r*1.15,r*1.03,r,r*1.04,r*.96,r*.92,r*.94,r*.88,r*.84,r*.64,r*.29])
+    tips.append((reach-7,h+5,19.9+r*.745,r))
+# Staggered joints and a tapered fingertip instead of straight cylinders.
+flesh([(35,-99,-11),(29,-83,-15),(15,-75,-16),(-2,-69,-16),(-16,-62,-16),
+       (-31,-55,-15.3),(-44,-50,-14),(-51,-48,-13.6),(-55,-47,-13)],
+      [14,12,10.4,10,9.9,8.7,8.3,6.7,3])
+flesh([(37,-146,19),(34,-126,22),(31,-110,20),(25,-97,18),
+       (17,-86,17),(8,-77,16),(2,-71,15),(-2,-68,14),(-4,-66,13)],
+      [20,19,16,13.4,11.4,11.1,10,7,3])
+grip=unify('Grip',6400)
+for x,y,z,r in tips:
+    egg(mm(x,y,z),mm(5.3,r*.53,1.06),nails,n=12)
+egg(mm(5,-75,25.25),mm(6.9,6.5,1.1),nails,n=14)
+egg(mm(-46,-49,-21.1),mm(6,4.6,1.1),nails,n=12)
+plates=handmesh('Nails')
+plates.select_set(True)
+grip.select_set(True)
+bpy.context.view_layer.objects.active=grip
+bpy.ops.object.join()
+grip.select_set(False)
 # The arm's local +Z points to the elbow. Runtime IK positions the wrist.
 flesh([(0,0,z) for z in (-16,0,30,85,164,213,270,360,520,770)],
-      [22,29,30,36,47,51,45,50,64,70],n=14)
-for start,stop,rad in [(19,66,37),(20,24,38),(61,65,39)]:
+      [22,27,29,35,46,49,44,49,61,68],n=20)
+for start,stop,rad in [(12,59,35),(13,16,36),(55,58,37)]:
     flesh([(0,0,start),(0,0,stop)],[rad-2,rad],cuff,20)
 handmesh('Sleeve')
 # Supinated left palm in anatomical axes: forward, across the fingers, up.
@@ -341,15 +383,39 @@ palmRing([(-634,49,-496,77,72),(-402,17,-291,58,51),(-276,8,-170,48,45),
           (-202,6,-105,44,41),(-108,0,-46,34,31),(-73,0,-30,28,23),
           (-55,0,-21,28,18),(-38,0,-17,36,16),(-12,0,-16,42,16),
           (10,1,-15,41,15),(24,0,-12,39,14),(34,-1,-9,34,10)],hand)
-for i,(v,length) in enumerate([(-28,76),(-8.5,85),(11.5,80),(30,62)]):
-    path=[palm(u,v+shift,high) for u,shift,high in [(13,0,-14),(31,0,-9),
-          (30+length*.37,(i-1)*.6,-4),(30+length*.65,(i-1)*1.4,1),
-          (30+length*.87,(i-1)*2,6),(30+length*.96,(i-1)*2,9),(30+length,(i-1)*2,10)]]
-    tube(path,[.011,.0103,.0096,.009,.0083,.0062,.003],hand,n=12)
-tube([palm(u,v,h) for u,v,h in [(-49,-11,-20),(-31,-22,-12),(-13,-38,-7),
-      (4,-50,-2),(24,-59,4),(37,-62,8),(42,-63,9)]],
-     [.018,.020,.016,.013,.0115,.009,.004],hand,n=14)
-handmesh('Palm')
+for i,(v,length,spread) in enumerate([(-28,74,-7),(-8,85,-2),(12,79,5),(30,62,12)]):
+    r=[10,10.4,9.65,8.35][i]
+    path=[palm(27+length*t,v+spread*max(0,t),h-abs(1-i)*1.5) for t,h in
+          [(-.22,-13),(0,-9),(.22,-6),(.44,-3),(.54,-2),(.72,.3),(.81,1),(.9,2),(.965,2), (1,1)]]
+    tube(path,[r*k*.001 for k in [1.28,1.05,.94,.99,.92,.83,.86,.79,.63,.28]],hand,n=14)
+tube([palm(u,v,h) for u,v,h in [(-43,-12,-19),(-28,-24,-12),(-13,-39,-9),
+      (-2,-50,-7),(12,-58,-3),(25,-66,1),(36,-70,4),(42,-70,4),(45,-70,3)]],
+     [.017,.021,.016,.013,.012,.0105,.010,.007,.003],hand,n=16)
+palm_mesh=unify('Palm',6300)
+
+# Bake local creases and grip occlusion into vertex colour. One lookup in
+# the standard shader covers the same detail on the phone and in replays.
+def ambient(obj,occluders):
+    rng=random.Random(41)
+    rays=[V((rng.uniform(-1,1),rng.uniform(-1,1),rng.uniform(-1,1))).normalized() for _ in range(64)]
+    tree=BVHTree.FromPolygons([v.co for ob in occluders for v in ob.data.vertices],
+        [tuple(i+sum(len(a.data.vertices) for a in occluders[:j]) for i in f.vertices)
+         for j,ob in enumerate(occluders) for f in ob.data.polygons])
+    mesh=obj.data
+    attr=mesh.color_attributes.new(name='Contact',type='BYTE_COLOR',domain='POINT')
+    for v in mesh.vertices:
+        total=shade=0
+        for r in rays:
+            w=v.normal.dot(r)
+            if w<=0:continue
+            total+=w
+            d=tree.ray_cast(v.co+v.normal*.00038,r,.026)[3]
+            if d is not None:shade+=w*(1-d/.026)
+        a=shade/max(.01,total)
+        attr.data[v.index].color=(1-.67*a,1-.84*a,1-.92*a,1)
+    mesh.color_attributes.active_color=attr
+ambient(grip,[grip,bpy.data.objects['Blade']])
+ambient(palm_mesh,[palm_mesh])
 loft([(0,.02*sin(a*pi/48),0,.02*cos(a*pi/48),.02*cos(a*pi/48)) for a in range(-23,24,2)],white,n=40)
 ball=emit('Ball')
 for f in ball.data.polygons:f.use_smooth=True
@@ -447,7 +513,7 @@ for start,title,twist,lift in [(61,'Drive',1,1),(92,'Backhand',-.72,.75),(123,'C
 rig.animation_data.action.name='RallyStrokes'
 sc.frame_set(1)
 sc.timeline_markers.new('Ready',frame=1)
-bpy.ops.export_scene.gltf(filepath=str(base/'public/rally/club.glb'),export_format='GLB',export_apply=True,export_animations=True,export_force_sampling=True,export_frame_range=True,export_frame_step=2)
+bpy.ops.export_scene.gltf(filepath=str(base/'public/rally/club.glb'),export_format='GLB',export_vertex_color='ACTIVE',export_apply=True,export_animations=True,export_force_sampling=True,export_frame_range=True,export_frame_step=2)
 
 # The editable scene attaches the playing hand to the keyed skeleton. Runtime
 # uses independent nodes so the hand can also follow a live trajectory.
@@ -534,4 +600,4 @@ for area in bpy.context.screen.areas:
         area.spaces.active.region_3d.view_rotation=Euler((1.32,0,.23)).to_quaternion()
         area.spaces.active.shading.color_type='MATERIAL'
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(base/'RallyLab-Hands.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(base/'RallyLab-Precision.blend'),compress=True)

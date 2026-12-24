@@ -1,15 +1,15 @@
 # Blender 5. Run from tableterex with the original Kai-v2/Kai.blend and Downloads sheets:
 # blender -b --factory-startup -P scripts/build_roster.py -- Mira export sheet
-# Also accepts Kai, Yuna, Ezra or Rex. Editable sources and proofs go in Rally-Roster/Studio.
+# Also accepts Kai, Yuna, Ezra or Rex. Editable sources and proofs go in Rally-Roster/Precision. Run build_rally.py first.
 import bpy, bmesh, sys, math
 import numpy as np
 from math import pi,sin,cos
-from mathutils import Vector,Quaternion
+from mathutils import Vector,Quaternion,Matrix
 from pathlib import Path
 
 assert bpy.app.background
 root=Path(__file__).resolve().parents[1]
-out=root/'Rally-Roster'/'Studio'
+out=root/'Rally-Roster'/'Precision'
 out.mkdir(exist_ok=True,parents=True)
 web=root/'public/rally/players'
 name=sys.argv[sys.argv.index('--')+1]
@@ -95,19 +95,28 @@ def build():
     def sculpt(j,t,x,y,z):
         # Keep the orbital plane wide like the front sheet, then turn into the
         # temples. Shape bridge and alar planes independently of cheek width.
+        if ezra and y<74:
+            # Recess the cranium beneath the raised, continuous sweatband.
+            x*=.83
+            z*=.85
         if cos(t)>0:
             depth=(rows[j][2]-rows[j][3])/2
             z+=depth*(cos(t)**.68-cos(t))
             bridge=max(0,1-abs(y-tip)/(25 if y<tip else 9))
             z+=bridge*max(0,1-abs(x)/[9,10,9,17][idx])*[8,9,12,6][idx]
+            if mira and y>120:x*=1-.062*min(1,(y-120)/20)
+            if ezra and y>111:x*=1-.08*min(1,(y-111)/21)
+            if ezra and y<106:z+=1.25*max(0,1-abs(y-92)/15)*sin(t)**2
             if mira and y>128:z+=max(0,1-abs(y-142)/16)*2*cos(t)
         return x,y,z
     core(rows,H,'face',32,sculpt)
     for s in [-1,1]:
         if not yuna:
-            attach(s*[0,37,30,50][idx],[0,112,91,127][idx],0,7,14,8,H,'head',8)
+            attach(s*[0,38,30,50][idx],[0,112,91,127][idx],0,7,14,8,H,'head',10)
+            if mira or ezra:
+                attach(s*(39 if mira else 31),111 if mira else 91,6,3.6,8,3,H,(255,153) if mira else (259,139),8)
     neck=[21,21,19,34][idx]
-    core([(110,neck,16,-20),(142,neck,19,-21),(169,neck+3,21,-29),(203,neck+10,27,-36)],lambda j,*_: [N,N,mix(N,C,.65),C][j],'neck' if not rex else 'body')
+    core([(110,neck,16,-20),(142,neck,19,-21),(169,neck+1,20,-23),(195,neck+5,21,-28)],lambda j,*_: [N,N,mix(N,C,.65),C][j],'neck' if not rex else 'body')
     if yuna:
         core([(12,6,8,-17),(16,22,29,-33),(29,36,45,-43),(45,45,56,-52),(62,49,62,-56),(65,49,63,-57)],H,'bob',24,
              lambda j,t,x,y,z:(x,y-(1.2 if j==5 and cos(t)>.75 else 0),z))
@@ -128,13 +137,17 @@ def build():
             rings.append(outer+inner[::-1])
         shell(rings,H,'bob')
     if mira:
-        core([(34,8,8,-15),(40,26,28,-31),(51,37,41,-39),(67,45,53,-43),(82,46,51,-42),(97,42,43,-37)],H,'fringe',24,
-             lambda j,a,x,y,z:(x,y-(max(0,cos(a))**2*(20+10*sin(a)) if j==5 else 0),z))
+        # Dark, swept forelock with an asymmetric part, wrapped over the forehead.
+        loft([(46,0,9,29,8),(52,0,24,35,13),(61,-5,32,41,15),
+              (71,-9,31,46,14),(77,-16,21,49,10),(81,-29,7,46,6)],
+             H,'lock',14,lambda j,a,x,y,z:(x,y-(x+13)*.43,z-abs(x)*.22))
+        core([(34,8,8,-15),(40,26,28,-31),(51,37,41,-39),(64,45,53,-43),(71,46,51,-42),(96,42,43,-37)],H,'fringe',24,
+             lambda j,a,x,y,z:(x,y-(max(0,cos(a))**2*(21+13*sin(a)) if j==5 else 6*sin(a)*max(0,cos(a)) if j==4 else 0),z+max(0,cos(a))*(3 if j==4 else 0)))
         # Shape the crown and the tapered end independently.
         loft([(11,0,4,-48,4),(15,0,17,-49,15),(28,0,29,-52,24),(48,0,34,-61,27),
               (70,0,33,-71,26),(91,1,29,-76,20),(115,2,21,-69,17),
               (135,4,12,-62,11),(156,8,1,-70,1)],H,'pony',14)
-        loft([(32,0,13,-25,9),(34,0,17,-25,12),(42,0,19,-25,14),(46,0,18,-26,13)],H,(262,35))
+        loft([(31,0,12,-25,10),(34,0,17,-25,15),(43,0,18,-25,16)],H,(263,35))
         for sign in [-1,1]:
             tube([(sign*34,77,20,6,9),(sign*38,94,14,6,7),(sign*36,112,12,3,4),
                   (sign*36,128,10,1,1)],H,(250,53),7)
@@ -142,11 +155,11 @@ def build():
         core([(14,16,16,-23),(20,34,32,-31),(37,41,41,-41),(53,35,40,-40),(70,31,36,-36)],H,'coil')
         for j in range(12):
             a=j*pi/6
-            attach(28*sin(a),27+5*cos(3*a),29*cos(a),13,15,14,H,'coil',8)
+            attach(28*sin(a),26+3*cos(3*a),29*cos(a),14,15,14,H,'coil',9)
         for j in range(5):attach((j-2)*10,17+abs(j-2)*2,4,12,10,14,H,'coil',8)
-        core([(42,34,44,-39),(46,35,45,-40),(61,33,42,-37),(64,32,41,-36)],H,'band',20,lambda j,t,x,y,z:(x,y+6*(1-cos(t)),z))
+        core([(43,36,47,-43),(45,37,48,-45),(59,35,47,-43),(63,34,46,-42)],H,'band',20,lambda j,t,x,y,z:(x,y+6*(1-cos(t))+sin(t)**2,z))
         # Continuous hairline under the band and a tapered chin.
-        core([(49,34,40,-38),(66,32,36,-38),(81,30,17,-34),(96,25,5,-29),(113,20,-4,-24)],H,'coil',16)
+        core([(49,34,40,-38),(66,32,36,-38),(81,30,18,-34),(96,25,5,-29),(113,20,-4,-24)],H,'coil',16)
         loft([(121,0,7,39,4),(130,0,13,37,7),(137,0,11,35,8),(141,0,5,35,4)],H,(265,135),12)
     if rex:
         # Hollow hood, raised muzzle, eyes, teeth and spine.
@@ -182,7 +195,20 @@ def build():
      [(169,27,20,-28),(185,56,34,-34),(205,66,49,-40),(231,68,77,-42),(250,69,85,-43),(264,65,84,-43),(285,54,69,-38),(316,46,63,-38),(329,48,62,-38),(375,70,66,-44)],
      [(152,25,14,-25),(164,48,19,-34),(177,66,26,-40),(209,59,41,-43),(241,55,48,-39),(265,51,47,-34),(300,46,46,-33),(340,48,45,-32),(384,57,51,-37)],
      [(171,42,43,-54),(195,78,57,-64),(219,118,69,-71),(246,110,80,-74),(278,103,94,-76),(307,91,91,-71),(352,79,86,-67),(382,84,81,-70),(414,91,77,-75),(455,101,67,-74),(486,89,55,-59),(508,28,31,-34)]][idx]
-    core(torso,lambda j,x,y,z:skin(y),'body',24,lambda j,t,x,y,z:(x,y+6*cos(t)**2 if j==len(torso)-1 and not rex else y,z))
+    def uniform(j,t,x,y,z):
+        if j==len(torso)-1 and not rex:y+=6*cos(t)**2
+        # Set the armhole inside the deltoid, rather than stretching the front
+        # texture across the top and side of the arm.
+        if mira or ezra:
+            scoop=max(0,1-abs(y-(210 if mira else 200))/52)
+            x*=1-.21*scoop*sin(t)**4
+        return x,y,z
+    core(torso,lambda j,x,y,z:skin(y),'body',24,uniform)
+    if mira or ezra:
+        for sign in [-1,1]:
+            edge=[(49,184,13),(48,195,24),(48,208,35),(52,222,48),(58,239,48),(61,254,38)] if mira else [
+                 (52,170,6),(50,180,16),(48,192,23),(48,209,28),(48,226,27),(51,239,16)]
+            tube([(x*sign,y,z,2.3,2.3) for x,y,z in edge],C,(263,201) if mira else (265,184),7)
     if yuna:
         for sign in [-1,1]:
             tube([(sign*x,y,z,3,3) for x,y,z in [(31,158,9),(52,166,8),(77,175,0),
@@ -201,8 +227,8 @@ def build():
             loft([(y,x*sign,r,z,d) for y,x,r,z,d in rows],bone,proj,n)
         shoulder=[
          [(171,68,10,-12,12),(182,75,18,-14,20),(195,80,19,-18,26),(219,86,20,-17,28),(226,87,22,-16,31),(243,92,21,-16,29)],
-         [(184,52,8,-10,9),(194,65,15,-12,18),(214,71,22,-14,30),(231,74,20,-13,30)],
-         [(174,61,8,-12,11),(183,69,13,-13,18),(207,72,19,-12,26),(223,73,18,-11,26)],
+         [(184,51,8,0,11),(191,63,16,0,20),(207,69,21,-1,31),(221,72,22,-11,31),(236,74,20,-12,28)],
+         [(174,54,8,-4,11),(182,63,16,-5,20),(197,69,20,-6,27),(211,71,20,-12,27),(229,73,17,-11,25)],
          [(202,88,17,-13,19),(220,100,31,-17,34),(251,114,39,-22,43),(278,121,36,-25,46)]][idx]
         armrows=[
          [(237,91,17,-15,24),(278,102,18,-21,19),(300,111,15,-24,18),(317,120,21,-21,20),(333,127,20,-22,19),(366,144,15,-11,17),(406,169,10,-4,13)],
@@ -216,21 +242,30 @@ def build():
         def armweight(j,x,y,z):
             if y<220:return mix(C,U,max(0,(y-171)/50))
             if y<270:return U
-            if y>380:return mix(F,D,min(1,(y-380)/45))
+            if y>380:return mix(F,D,min(.43,(y-380)/78))
             return mix(U,F,max(0,min(1,(y-[284,293,281,307][idx])/39)))
+        if mira or ezra:
+            end=armrows[-1]
+            armrows[-1:]=[(end[0]-18,end[1]-6,11.6,end[3]-3,14.3),
+                          (end[0]-5,end[1]-2,10.5,end[3]-1,12.4),
+                          (end[0],end[1],10,end[3],11.3)]
         limb(armrows,armweight)
         x,y=armrows[-1][:2][::-1]
         k=[.89,.95,.89,1.2][idx]
         # Place the digit roots at the existing hand rig then blend to the sheet contours.
         def finger(data,bone):
             tube([(sign*(x+a*k),y+b*k,-4+z*k,w*k,d*k) for a,b,z,w,d in data],bone,'hand',8)
-        finger([(0,-6,0,11,14),(3,11,0,14,21),(10,26,1,17,25),(16,42,1,14,25),(19,48,1,10,23)],D)
-        finger([(4,13,13,10,9),(-3,29,19,8,8),(-4,52,21,6,6),(-3,62,22,3,3)],lambda j,*_:D if not j else 'Thumb'+side)
+        finger([(0,-8,0,10,13),(2,7,0,12,16),(7,18,1,14,20),(11,31,1,14.5,24),(16,43,1,12,24),(18,48,1,9,22)],D)
+        finger([(5,14,12,9,9),(-1,27,18,8,8),(-5,37,21,6.4,6.4),(-6,51,23,5.6,5.6),(-5,60,24,5,5),(-4,63,24,2,2)],lambda j,*_:D if not j else 'Thumb'+side)
         for i,z in enumerate([17,5,-7,-19]):
             digit=['Index','Middle','Ring','Little'][i]+side
             length=[93,101,98,87][i]
-            finger([(17,39,z,7,6),(24-i*1.5,54,z,6,5.7),(24-i*2,72,z,5.8,5.5),(19-i*2,length-5,z,5,5),(18-i*2,length,z,3,3)],
-                lambda j,*_:[D,mix(D,digit,.64),mix(digit,digit+'.tip',.45),digit+'.tip',digit+'.tip'][j])
+            w=[5.6,5.7,5.4,4.7][i]
+            def knuckle(j,*_):
+                return [D,mix(D,digit,.58),digit,mix(digit,digit+'.tip',.54),digit+'.tip',digit+'.tip',digit+'.tip'][j]
+            finger([(15,37,z,w+1,6),(19,48,z,w+.5,w),(21,58,z,w-.4,w-.6),
+                    (22-i,70,z,w,w-.3),(19-i,length-11,z+(1-i),w-.6,w-.5),
+                    (16-i,length-3,z+(1-i),w-1,w-1),(15-i,length,z+(1-i),2,2)],knuckle)
         legs=[
          [(417,41,30,0,39),(477,49,33,0,41),(523,55,29,1,37),(566,60,22,2,29),(589,63,21,1,28),(609,69,21,-2,27),(645,74,26,-8,30),(674,77,26,-10,31),(735,83,17,-12,23),(803,86,13,-12,17)],
          [(445,45,44,-7,55),(497,51,43,-6,47),(545,55,34,0,39),(584,56,26,0,31),(605,61,24,0,32),(629,67,27,-5,35),(663,70,31,-9,36),(700,73,26,-10,31),(775,78,15,-12,19),(819,79,15,-10,18)],
@@ -303,11 +338,29 @@ if name!='Kai':
         if yuna and mode=='leg' and Y<477:return (280,431)
         if yuna and mode=='body' and Y>370 and abs(X)>55:return (280,431)
         if yuna and mode=='body' and Y<363 and abs(nx)>.86:return (266,304)
-        if mira and mode=='shorts' and abs(nx)>.45:return (206,458)
-        if mira and mode=='body' and Y>192 and abs(nx)>.84:return (219,315)
+        # The four orthographic views have white gutters. Keep the narrow
+        # leggings and shorts UV islands inset even at coarse replay mip levels.
+        if (ezra or mira) and mode=='leg':
+            at=np.clip(y,549 if ezra else 520,781)
+            line=np.interp(at,[520,595,665,781],[54,59,70,78] if mira else [44,51,62,70])
+            return front+math.copysign(line+np.clip((abs(x)-line)*.19,-5,5),X),at
+        if (ezra or mira) and mode=='shorts':
+            return front+math.copysign(np.clip(abs(x)*.78,19,64 if ezra else 77),X),np.clip(y,397,480)
+        if (ezra or mira) and mode=='limb' and Y>=300:
+            at=np.clip(y,300,399)
+            line=np.interp(at,[300,328,350,390,399],[100,113,122,143,147] if mira else [96,109,120,135,138])
+            return front+math.copysign(line+np.clip((abs(x)-line)*.24,-4,4),X),at
+        if mira and mode=='body' and Y>225 and abs(nx)>.84:return (219,315)
         side=abs(nx)>abs(nz)*1.32
-        if mode=='neck' and not rex:return front+3,[136,160,146,151][idx]
-        if mode=='body' and Y<[139,170,155,163][idx]:
+        if mode=='body' and (mira or ezra) and Y<227:
+            # Continuous projection through the top of the diagonal jersey stripe.
+            limit=np.interp(y,[169,185,205,226],[24,46,53,58]) if mira else np.interp(y,[152,164,177,226],[22,43,56,54])
+            u=np.clip(x,-limit,limit)
+            v=max(y,181 if mira else 166)
+            if abs(x)>34:v=max(v,189 if mira else 173)
+            return (front+u,v) if nz<0 else (back-u,v)
+        if mode=='neck' and not rex:return front+x*.22,[136,160,146,151][idx]+np.clip((y-150)*.16,-4,4)
+        if mode=='body' and Y<[139,168,151,163][idx]:
             return front+np.clip(x,-12,12),[136,160,146,151][idx]
         if yuna and mode=='bob' and Y<36:return (273,34)
         if mode=='bob':
@@ -317,14 +370,17 @@ if name!='Kai':
         if mode=='body' and yuna and abs(X)>55 and Y<202:return 222,203
         if mode=='limb' and yuna and Y<240:return (194,215) if Y<224 else (191,231)
         if mode=='limb' and (ezra or mira) and Y<300:
-            return (front+(-1 if X<0 else 1)*(70 if ezra else 72),216+min(10,max(-7,(y-220)*.19)))
+            # Follow the centre line of each arm so atlas seams stay off the deltoids.
+            u=71+max(0,y-226)*.34
+            return front+math.copysign(u+np.clip((abs(x)-u)*.36,-4,4),x),np.clip(y,206,295)
         if mode=='head' and (mira or ezra):
             return (front+4,[0,160,147,0][idx])
-        if mode=='band':return (265+X*.25,52)
+        if mode=='band':return (265+x*.22,52+min(3,max(-2,(y-54)*.27)))
         if mode=='coil':return (259+X*.48,24+Z*.15)
+        if mode=='lock':return 251+x*.42,56+(y-62)*.47
         if mode=='fringe':
-            if abs(X)>31 and Y>60:return 261+X*.4,57
-            side=False
+            if Y>54 and Z>0:return 261+x*.48,52+(y-60)*.25
+            return 1086+x*.6,65+(y-70)*.38
         if mode=='hood':
             return 1108+min(48,23+abs(X)*.32),max(88,min(162,113+(Y-110)*.65))
         if mode=='snout':return 245+.16*X,45+(Y-50)*.20
@@ -335,7 +391,11 @@ if name!='Kai':
 
         if mode=='face':
             if not (ezra or mira):return front+x,y
-            if Z<18 and Y>(120 if mira else 97):return front+2,159 if mira else 146
+            if ezra and Y<74 and Z>=2:return front+np.clip(x,-14,14),70
+            if ezra and abs(X)>20 and 78<Y<97 and Z<32:return front+3,150
+            if Z<19 and Y>(119 if mira else 96):return front+2,159 if mira else 146
+            if abs(X)>(30 if mira else 22) and Z<32 and Y>(90 if mira else 72):
+                return front+3,160 if mira else 150
             if Z<2:
                 if (ezra and Y<98) or (mira and Y<127):return (front,27 if ezra else 57)
                 return (front+3,159 if mira else 146)
@@ -359,7 +419,7 @@ if name!='Kai':
 
         if mode=='limb' and abs(nx)>.69 and not rex and (not yuna or Y>241):
             return [(164,271),(164,278),(179,271),None][idx]
-        if mode=='body' and ezra and Y>165 and abs(nx)>.8:return (224,257)
+        if mode=='body' and ezra and Y>226 and abs(nx)>.8:return (224,257)
         if mode=='limb' and rex and Y<370 and abs(nx)>.68:return (390,280)
         if mode=='leg' and rex and (Y<478 or Y>718 or abs(nx)>.55):return (192+X*.09,560+abs(X)*.3)
         if mode=='hand':
@@ -479,7 +539,7 @@ if 'export' in sys.argv:
     bs.inputs['Roughness'].default_value=.78
     path=web.parent/'kai-v2.glb' if name=='Kai' else web/(name.lower()+'.glb')
     result=bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,
-         export_image_format='JPEG',export_jpeg_quality=94,export_animation_mode='ACTIVE_ACTIONS',
+         export_image_format='JPEG',export_jpeg_quality=96 if mira or ezra else 94,export_animation_mode='ACTIVE_ACTIONS',
          export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_texcoords=name!='Kai',
          export_frame_range=True,export_frame_step=1 if name=='Kai' else 2,export_animations=True,
          export_skins=True,export_def_bones=True)
@@ -505,7 +565,7 @@ def area(n,x,y,z,power):
 area('Key',-2,-4,5,216 if name=='Kai' else 167)
 area('Edge',2,1.6,3,305)
 area('Fill',1.9,-4,1.6,76)
-sc.view_settings.exposure=.17 if yuna or rex else .31
+sc.view_settings.exposure=.17 if yuna or rex else .22 if mira or ezra else .31
 cam=new(bpy.data.objects.new('Portrait',bpy.data.cameras.new('Portrait')))
 sc.camera=cam;cam.data.type='ORTHO'
 def render(path,x,y,w,h,px,rot=0):
@@ -541,37 +601,66 @@ if 'export' in sys.argv:
     bpy.context.preferences.filepaths.save_version=0
     bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+'.blend')),compress=True)
 
-# Selection card uses the actual ready pose. Compute the bat anchor from the
-# knuckles of each particular rig instead of assuming a common hand size.
+# The portrait uses the same blade and hand as first person. Keep the open
+# reference hand in the editable model, hiding it just for the card.
 sc.frame_set(21)
-def material(label,col):
-    m=bpy.data.materials.new(label)
-    m.use_nodes=True
-    shader=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
-    shader.inputs['Base Color'].default_value=(*col,1)
-    return m
-def disc(m,a,b,r):
-    bpy.ops.mesh.primitive_cylinder_add(vertices=48,radius=r,depth=(b-a).length,location=(a+b)/2)
-    obj=bpy.context.object
-    obj.rotation_euler=(b-a).to_track_quat('Z','Y').to_euler()
-    obj.data.materials.append(m)
-    bevel=obj.modifiers.new('Edge','BEVEL')
-    bevel.width=.001
-    bevel.segments=2
-wood=material('Maple',(.57,.28,.115))
-red=material('Forehand',(.82,.025,.014))
-rubber=material('Backhand',(.019,.016,.022))
-def joint(label):
-    return rig.matrix_world@rig.pose.bones[label].head
-h=joint('Middle.R')+V((.021,.027,-.009))
-p=h+V((.103,-.036,.157))
-n=V((-.16,-.99,-.12)).normalized()
-disc(wood,h-(p-h)*.32,p-(p-h)*.46,.016)
-disc(wood,p-n*.005,p+n*.005,.088)
-disc(rubber if mira or rex else red,p+n*.005,p+n*.009,.0875)
-disc(red if mira or rex else rubber,p-n*.005,p-n*.009,.0875)
+# Freeze only the portrait pass so Cycles does not resample the drive action.
+rig.animation_data_clear()
+grip_group=model.vertex_groups.new(name='Open right hand')
+ids={g.index for g in model.vertex_groups if g.name.startswith(('Hand.R','Thumb.R','Index.R','Middle.R','Ring.R','Little.R'))}
+grip_group.add([v.index for v in mesh.vertices if v.groups and all(g.group in ids for g in v.groups)],1,'REPLACE')
+mask=model.modifiers.new('Replace reference hand','MASK')
+mask.vertex_group=grip_group.name
+mask.invert_vertex_group=True
+with bpy.data.libraries.load(str(root/'RallyLab-Precision.blend')) as (lib,loaded):
+    loaded.objects=['Player '+n for n in ['Grip','Blade','FH','BH']]
+def srgb(h):
+    return tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 for i in (0,2,4))
+tones={'Kai':'DE8E4A','Mira':'B66940','Ezra':'73432D','Yuna':'F8BE92','Rex':'F09F61'}
+fore=rig.pose.bones['Forearm.R']
+fore.matrix=Matrix.LocRotScale(fore.head,Quaternion((0,0,1),.56 if mira or ezra else .47)@Quaternion((1,0,0),-.05 if mira or ezra else -.14)@fore.matrix.to_quaternion(),V((1,1,1)))
+bpy.context.view_layer.update()
+wrist=rig.matrix_world@rig.pose.bones['Hand.R'].head
+# Positive local Y points along the long axis of the blade toward the tip.
+angle=.8 if mira or ezra else .75 if rex else .66
+q=Quaternion((0,0,1),-.27)@Quaternion((0,-1,0),-angle)@Quaternion((0,0,1),pi+.75)
+anchor=V((.033,-.024,-.153))
+for obj in loaded.objects:
+    new(obj)
+    obj.parent=None
+    obj.rotation_mode='QUATERNION'
+    obj.rotation_quaternion=q
+    obj.location=wrist-q@anchor
+    obj.scale=(1,1,1)
+    for slot in obj.material_slots:
+        m=slot.material
+        bs=next(node for node in m.node_tree.nodes if node.type=='BSDF_PRINCIPLED')
+        if m.name.startswith(('PlayerSkin','Nail')):
+            skin=V(srgb(tones[name]))
+            if m.name.startswith('Nail'):skin=skin.lerp(V((1,.66,.49)),.15)
+            # Match the contact shading baked into the browser asset.
+            tree=m.node_tree
+            col=tree.nodes.new('ShaderNodeVertexColor')
+            col.layer_name='Contact'
+            mult=tree.nodes.new('ShaderNodeMixRGB')
+            mult.blend_type='MULTIPLY'
+            mult.inputs[0].default_value=1
+            mult.inputs[1].default_value=(*skin,1)
+            tree.links.new(col.outputs[0],mult.inputs[2])
+            tree.links.new(mult.outputs[0],bs.inputs['Base Color'])
+            tree.links.new(mult.outputs[0],bs.inputs['Emission Color'])
+            bs.inputs['Emission Strength'].default_value=.25
+        if m.name.startswith(('Forehand','Backhand')):
+            near=obj.name.endswith('FH')
+            dark=near==(mira or rex)
+            bs.inputs['Base Color'].default_value=(*srgb('211F23' if dark else 'C2241A'),1)
+# A three-quarter crop with the gaze held toward the camera.
+head=rig.pose.bones['Head']
+head.matrix=Matrix.LocRotScale(head.head, Quaternion((0,0,1),-.16)@head.matrix.to_quaternion(),V((1,1,1)))
+bpy.context.view_layer.update()
 sc.render.image_settings.file_format='WEBP'
 sc.render.image_settings.color_mode='RGBA'
-sc.render.image_settings.quality=94
-height=394 if rex else 322
-render(web/(name.lower()+'.webp'),10,ground-(1.631 if name=='Kai' else 1.67)/S+height/2,height*.64,height,448,-.32)
+sc.render.image_settings.quality=96
+sc.cycles.samples=18
+height=411 if rex else 358 if mira or ezra else 354
+render(web/(name.lower()+'.webp'),24,ground-(1.634 if name=='Kai' else 1.68)/S+height/2,height*.64,height,512,-.20)

@@ -5,13 +5,55 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js';
 const v = (...p) => new T.Vector3(...p);
 let archive;
 const models = new Map();
+// Keep the full reference hand in Blender and the distributed rig. When a
+// racket is equipped, replace just its free fingers and palm with the fitted
+// grip, keeping the blended wrist ring on the animated forearm.
+function equip(model) {
+  const { skinIndex, skinWeight } = model.geometry.attributes;
+  const handBones = model.skeleton.bones.map(b =>
+    /^(Hand|Thumb|Index|Middle|Ring|Little)R/.test(b.name));
+  const palm = new Uint8Array(skinIndex.count);
+  for (let i = 0; i < palm.length; i++) {
+    palm[i] = 1;
+    for (let j = 0; j < 4; j++) {
+      if (skinWeight.getComponent(i, j) && !handBones[skinIndex.getComponent(i, j)]) {
+        palm[i] = 0;
+        break;
+      }
+    }
+  }
+  const indices = model.geometry.index.array, body = [];
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+    if (!palm[a] || !palm[b] || !palm[c]) body.push(a, b, c);
+  }
+  model.geometry.setIndex(body);
+}
+
+const tones = { Kai: 0xde8e4a, Mira: 0xb66940, Ezra: 0x73432d, Yuna: 0xf8be92, Rex: 0xf09f61 };
+function complexion(m, character) {
+  m.color.set(tones[character] ?? tones.Kai);
+  if (m.name === 'Nail') m.color.lerp(new T.Color(0xffc29b), .16);
+  m.roughness = m.name === 'Nail' ? .53 : .8;
+}
+function fitGrip(grip, name) {
+  grip.traverse(mesh => {
+    if (!mesh.isMesh) return;
+    const m = mesh.material;
+    mesh.material = m.clone();
+    mesh.material.onBeforeCompile = m.onBeforeCompile;
+    mesh.material.customProgramCacheKey = m.customProgramCacheKey;
+    complexion(mesh.material, name);
+  });
+}
 export function loadPlayer(name) {
   if (!models.has(name)) {
     const url = name === 'Kai' ? '/rally/kai-v2.glb' : '/rally/players/' + name.toLowerCase() + '.glb';
-    models.set(name, new GLTFLoader().loadAsync(url + '?studio=1').then(asset => {
+    models.set(name, new GLTFLoader().loadAsync(url + '?studio=2').then(asset => {
       // The rigs share bone names, but retain the artist's object names in Blender.
       asset.scene.getObjectByName(name + '_Rig').name = 'Kai_Rig';
       asset.scene.getObjectByName(name).name = 'Kai';
+      equip(asset.scene.getObjectByName('Kai'));
       return { ...asset, character: name };
     }).catch(error => {
       models.delete(name);
@@ -22,7 +64,7 @@ export function loadPlayer(name) {
 }
 
 export async function loadClub(opponent, player, partner) {
-  archive ||= new GLTFLoader().loadAsync('/rally/club.glb?v=3').catch(() => {
+  archive ||= new GLTFLoader().loadAsync('/rally/club.glb?v=4').catch(() => {
     archive = null;
     return null;
   });
@@ -61,8 +103,10 @@ function dress(actor) {
       float wrap = smoothstep(-.8, .87, dot(studioN, normalize(vec3(-.6,.55,.64))));
       float grazing = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
       float rim = grazing * grazing * smoothstep(-.15,.85, dot(studioN,normalize(vec3(.8,.65,-.46))));
-      vec3 soft = diffuseColor.rgb * (.74 + .34*wrap + .19*sky);
-      outgoingLight = mix(outgoingLight, soft, .62)
+      vec3 soft = diffuseColor.rgb * (.73 + .32*wrap + .17*sky);
+      // Preserve dark hair, but lift the shoulders and jaw under the backlight.
+      soft *= mix(vec3(1.07,.99,.95), vec3(.99,1.03,1.07),sky);
+      outgoingLight = mix(outgoingLight, soft, .65)
         + vec3(1.,.70,.4) * rim * (.085 + diffuseColor.rgb*.43);
       #include <opaque_fragment>`);
   };
@@ -82,21 +126,32 @@ function grain(m, tex, kind) {
       rubber: `vec2 uvGrain=localPoint.xy;
         float n=texture2D(grain,uvGrain*2.3).r;
         float fine=texture2D(grain,uvGrain*5.1).r;
-        float bevel=smoothstep(.062,.079,length(uvGrain));
-        diffuseColor.rgb*=.92+1.13*(n-.83)+.54*(fine-.83)+.16*bevel;
-        diffuseColor.rgb+=vec3(.018,.008,.006)*smoothstep(-.07,.082,uvGrain.y);`,
-      timber: 'float n=texture2D(grain,localPoint.xy*vec2(8.,0.35)).r; diffuseColor.rgb*=0.38+0.74*n;',
+        float bevel=smoothstep(.068,.078,length(uvGrain*vec2(1.,.94)));
+        diffuseColor.rgb*=.98+.72*(n-.83)+.43*(fine-.83)+.13*bevel;
+        diffuseColor.rgb+=vec3(.014,.008,.007)*smoothstep(-.07,.082,uvGrain.y);`,
+      timber: `vec2 p=localPoint.xy;
+        float n=texture2D(grain,p*vec2(5.,.18)).r;
+        float fibres=sin(1760.*p.x + 2.*sin(62.*p.y) + n*4.);
+        diffuseColor.rgb*=.33+.78*n+.056*fibres;`,
+      knit: `float thread=texture2D(grain,localPoint.xz*vec2(2.,8.)).r;
+        diffuseColor.rgb*=.22+thread;`,
+      skin: `float pore=texture2D(grain,localPoint.xy*3.2).r;
+        diffuseColor.rgb*=.946+.065*pore;`,
       fabric: 'float n=texture2D(grain,localPoint.xy*4.).r; diffuseColor.rgb*=0.85+0.22*n;',
       court: `float n=texture2D(grain,localPoint.xz*1.6).r;
        float shade=1.-.42*exp(-abs(localPoint.z)*11.);
        float glow=.33*smoothstep(-.85,.88,-localPoint.x-localPoint.z*.36);
        float edge=1.-smoothstep(.0,.052,.7625-abs(localPoint.x));
-       diffuseColor.rgb*=(.26+.66*n+glow+.12*edge)*shade;`,
+       float windowStrip=exp(-8.*abs(localPoint.x+.48+localPoint.z*.21));
+       float reflection=windowStrip*smoothstep(.28,1.35,abs(localPoint.z));
+       diffuseColor.rgb*=(.24+.66*n+glow+.12*edge)*shade;
+       diffuseColor.rgb+=reflection*vec3(.026,.024,.019);`,
       oak: `vec2 p=localPoint.xz;
         float n=texture2D(grain,p*vec2(2.,.075)).r;
         diffuseColor.rgb*=.23+.88*n;`,
       leaves: `float tip=smoothstep(-.45,.72,localPoint.y);
-        diffuseColor.rgb*=mix(vec3(.34,.43,.41),vec3(1.45,1.24,.85),tip);`,
+        float mottling=texture2D(grain,localPoint.xy*.13).r;
+        diffuseColor.rgb*=mix(vec3(.34,.43,.41),vec3(1.45,1.24,.85),tip)*(.4+.73*mottling);`,
       floor: `vec2 p=localPoint.xz;
        float n=texture2D(grain,p*.54).r+texture2D(grain,p*.043).r;
        vec2 w=fract(vec2((p.x+.48*p.y)*.8,p.y*.53));
@@ -107,11 +162,25 @@ function grain(m, tex, kind) {
        diffuseColor.rgb*=vec3(.51+.53*(n-1.66)-.08*joint)+vec3(1.05,.77,.49)*patches;
        diffuseColor.rgb*=.46+.54*smoothstep(-5.6,-3.0,p.y);
        diffuseColor.rgb*=.58+.42*smoothstep(.0,.74,4.25-abs(p.x));
-       diffuseColor.rgb*=1.-.48*exp(-5.*pow(abs(3.9-abs(p.x)),2.));`,
+       diffuseColor.rgb*=1.-.48*exp(-5.*pow(abs(3.9-abs(p.x)),2.));
+       vec2 corners=abs(p)-vec2(.575,1.06);
+       diffuseColor.rgb*=1.-.67*exp(-8.*length(corners));
+       float shaft=exp(-2.6*abs(p.x+.33*p.y+2.35));
+       diffuseColor.rgb+=shaft*patches*vec3(.097,.064,.032);`,
     }[kind];
     shader.fragmentShader =
       'varying vec3 localPoint; uniform sampler2D grain;\n' +
       shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + code);
+    if (kind === 'skin' || kind === 'rubber') {
+      const finish = kind === 'skin'
+        ? `float wrap = .5+.5*inverseTransformDirection(normal,viewMatrix).y;
+           outgoingLight = mix(outgoingLight, diffuseColor.rgb*vec3(1.,.82,.71),.23)
+             + diffuseColor.rgb * vec3(.14,.08,.04)*(1.-wrap);`
+        : `float sheen = 1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
+           outgoingLight += vec3(.16,.12,.105)*sheen*sheen*(.8+.24*n);`;
+      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>',
+        finish + '\n#include <opaque_fragment>');
+    }
   };
 }
 export function assemble(source, style, character = 'Kai') {
@@ -132,6 +201,9 @@ export function assemble(source, style, character = 'Kai') {
     Backhand: 'rubber',
     Limba: 'timber',
     Walnut: 'timber',
+    Cuff: 'knit',
+    PlayerSkin: 'skin',
+    Nail: 'skin',
     Jersey: 'fabric',
     Surface: 'court',
     Concrete: 'floor',
@@ -140,7 +212,7 @@ export function assemble(source, style, character = 'Kai') {
   })) {
     grain(palette.get(id), tex, kind);
   }
-  palette.get('Surface').color.set(0x0a506d);
+  palette.get('Surface').color.set(0x0b5069);
   palette.get('Surface').metalness = 0;
   palette.get('Surface').roughness = .83;
   palette.get('Concrete').roughness = .67;
@@ -156,14 +228,7 @@ export function assemble(source, style, character = 'Kai') {
     );
   // Warm bounce from the court keeps the underside of the fingers readable.
   for (const name of ['PlayerSkin', 'Nail']) {
-    const m = palette.get(name);
-    const tone = { Mira: 0xad603b, Ezra: 0x764730, Yuna: 0xf1b987, Rex: 0xf6a563 }[character];
-    if (tone) {
-      m.color.set(tone);
-      if (name === 'Nail') m.color.lerp(new T.Color(0xffddb9), 0.23);
-    }
-    m.emissive.copy(m.color).multiplyScalar(0.075);
-    m.roughness = 0.83;
+    complexion(palette.get(name), character);
   }
   const wall = find('EndWalls');
   // The poster's rear wall becomes a mural on the two end walls of the model.
@@ -197,7 +262,9 @@ export function assemble(source, style, character = 'Kai') {
   // All five Blender athletes have a dedicated hand rig.
   if (source.kai) {
     scene.remove(find('RallyRig'));
-    opponent.remove(opponent.getObjectByName('Grip'));
+    const farGrip = opponent.getObjectByName('Grip');
+    farGrip.rotation.y = Math.PI;
+    fitGrip(farGrip, source.kai.character);
     const actor = clone(source.kai.scene);
     dress(actor);
     actor.getObjectByName('Kai_Rig').name = 'RallyRig';
@@ -265,7 +332,8 @@ function gripTransform(find, hand) {
   const rotation = new T.Quaternion()
     .setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, z))
     .invert();
-  const wrist = v(-0.027, -0.117, 0.027).sub(middle.applyQuaternion(rotation));
+  // Opponent sees the same grip rotated half a turn around the handle.
+  const wrist = v(-0.033, -0.158, -0.024);
   return { rotation, wrist };
 }
 
@@ -362,7 +430,8 @@ export function athlete(club, style) {
     // Foot IK below keeps the soles on the floor during the weight transfer.
     if (kai) {
       const delta = upper.getWorldPosition(shoulder).sub(target);
-      const extra = Math.min(0.16, delta.length() - fore.position.length() - hand.position.length() + 0.045);
+      const extra = Math.min(bot.racket ? 0.26 : 0.16,
+        delta.length() - fore.position.length() - hand.position.length() + 0.045);
       if (extra > 0) {
         hips.position.addScaledVector(delta.normalize(), -extra);
         hips.updateWorldMatrix(true, true);
@@ -451,7 +520,9 @@ export function doublesPartner(source, club) {
   dress(scene);
   const mixer = new T.AnimationMixer(scene);
   mixer.clipAction(source.animations[0]).play();
-  const play = athlete({ scene, find, opponent: club.opponent.clone(), mixer, kai: true }, 'Kai');
+  const opponent = club.opponent.clone();
+  fitGrip(opponent.getObjectByName('Grip'), source.character);
+  const play = athlete({ scene, find, opponent, mixer, kai: true }, 'Kai');
   club.scene.add(scene);
   return {
     play,
