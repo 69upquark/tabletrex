@@ -84,7 +84,8 @@ export class RallyRoom extends DurableObject {
           const slot = this.seats.indexOf(null);
           if (slot === -1) return reject(ws, 'Room full. Ask the host for a new room.');
           const name = String(m.name || '').replace(/[^\p{L}\p{M}\p{N} ._-]/gu, '').trim().slice(0, 18);
-          player = { token: m.token, name: name || 'Player ' + (slot + 1), ready: false };
+          const avatar = ['Kai','Mira','Yuna','Ezra','Rex'].includes(m.avatar) ? m.avatar : 'Kai';
+          player = { token: m.token, avatar, name: name || 'Player ' + (slot + 1), ready: false };
           this.seats[slot] = player;
           this.host ||= player;
         }
@@ -151,7 +152,7 @@ export class RallyRoom extends DurableObject {
   }
   broadcast() {
     const players = this.seats.map(p => p && ({
-      name: p.name, ready: p.ready, online: !!p.ws, host: p === this.host,
+      name: p.name, avatar: p.avatar, ready: p.ready, online: !!p.ws, host: p === this.host,
     }));
     this.seats.forEach((p, me) => {
       if (p?.ws) send(p.ws, { type: 'room', code: this.code, limit: this.limit, me, players,

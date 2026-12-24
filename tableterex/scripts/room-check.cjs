@@ -16,7 +16,8 @@ async function join(path, name) {
   const send = (type, data) => socket.send(JSON.stringify({ type, ...data }));
   const peer = { send, socket };
   peers.push(peer);
-  socket.onopen = () => send('join', { name, token: crypto.randomUUID() });
+  const avatar = { A: 'Yuna', B: 'Rex', C: 'Mira', D: 'Ezra', Left: 'Unknown' }[name];
+  socket.onopen = () => send('join', { name, avatar, token: crypto.randomUUID() });
   socket.onmessage = ({ data }) => {
     const result = JSON.parse(data);
     peer[result.type] = result;
@@ -38,6 +39,7 @@ async function check() {
   const four = [a, b, c, d];
   for (const p of four) p.send('ready', { ready: true });
   await until(() => a.room.players.every(p => p.ready));
+  assert.deepEqual(a.room.players.map(p => p.avatar), ['Yuna', 'Mira', 'Rex', 'Ezra']);
   b.send('start');
   await sleep(300);
   assert.equal(a.room.game, null);
@@ -53,6 +55,7 @@ async function check() {
 
   const left = await join('create/2/5', 'Left');
   const right = await join('join/' + left.room.code, 'Right');
+  assert.deepEqual(right.room.players.map(p => p.avatar), ['Kai', 'Kai']);
   const two = [left, right];
   const ready = async () => {
     for (const p of two) p.send('ready', { ready: true });

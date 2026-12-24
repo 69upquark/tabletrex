@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { Roster, Portrait } from './Roster';
 import { loadClub } from './club';
 import OnlineCourt from './OnlineCourt';
 
@@ -15,7 +16,7 @@ function inviteCode() {
   return location.hash.match(/^#room=([a-z0-9]{6})$/i)?.[1].toUpperCase() || '';
 }
 
-export default function Multiplayer({ options, exit }) {
+export default function Multiplayer({ options, exit, pick }) {
   const [name, rename] = useState(() => read('rl-alias'));
   const [code, edit] = useState(inviteCode);
   const [size, seats] = useState(2);
@@ -24,7 +25,7 @@ export default function Multiplayer({ options, exit }) {
   const [status, report] = useState('');
   const [error, fail] = useState('');
   const [copied, copiedLink] = useState(false);
-  const [source, loaded] = useState(null);
+  const [assets, loaded] = useState(null);
   const [confirm, ask] = useState(false);
   const socket = useRef(null);
   const stream = useRef(null);
@@ -72,7 +73,7 @@ export default function Multiplayer({ options, exit }) {
       else if (joined && socket.current === ws) send({ type: 'ping' });
     }, 5000);
     ws.onopen = () => {
-      if (socket.current === ws) send({ type: 'join', name: name.trim(), token });
+      if (socket.current === ws) send({ type: 'join', name: name.trim(), avatar: options.player, token });
     };
     ws.onmessage = e => {
       if (socket.current !== ws) return;
@@ -114,12 +115,6 @@ export default function Multiplayer({ options, exit }) {
   }
 
   useEffect(() => {
-    let active = true;
-    loadClub(true).then(assets => {
-      if (!active) return;
-      if (assets?.kai) loaded(assets);
-      else fail('The 3D court could not load. Reload this page to retry.');
-    });
     // Delay reattachment until after React has finished mounting the screen.
     const timer = setTimeout(() => {
       const id = inviteCode();
@@ -127,7 +122,6 @@ export default function Multiplayer({ options, exit }) {
       if (valid.test(id) && seat) connect(id, seat, 1);
     }, 0);
     return () => {
-      active = false;
       clearTimeout(timer);
       disconnect();
     };
@@ -140,6 +134,21 @@ export default function Multiplayer({ options, exit }) {
   const team = room && room.me % 2;
   const me = room?.players[room.me];
   const players = room?.players || [];
+  const opponent = players[1 - team]?.avatar || 'Kai';
+  const second = players[3 - team]?.avatar;
+  const player = me?.avatar || options.player;
+  const codeId = room?.code;
+  const lineup = [codeId, player, opponent, second].join('/');
+  const source = assets?.lineup === lineup ? assets.source : null;
+  useEffect(() => {
+    if (!codeId) return;
+    let active = true;
+    loadClub(opponent, player, second).then(data => {
+      if (active && data) loaded({ lineup, source: data });
+      else if (active) fail('Court unavailable. Reload to retry.');
+    }).catch(() => { if (active) fail('Could not load players. Reload to retry.'); });
+    return () => { active = false; };
+  }, [codeId, player, opponent, second, lineup]);
   const waiting = players.filter(p => p && !p.online);
   const full = room && players.every(p => p?.online);
   const ready = full && players.every(p => p.ready);
@@ -149,7 +158,7 @@ export default function Multiplayer({ options, exit }) {
   if (playing) return (
     <div className="rl-game rl-live">
       {source && <OnlineCourt key={room.code} source={source} room={room} stream={stream}
-        options={options} send={send} onLeave={() => ask(true)} onError={fail} />}
+        options={{ ...options, player }} send={send} onLeave={() => ask(true)} onError={fail} />}
       {(status || waiting.length || confirm || !source || error) ? (
         <div className="rl-cover">
           <section className="rl-stack rl-panel">
@@ -177,6 +186,7 @@ export default function Multiplayer({ options, exit }) {
             <h2>Multiplayer</h2>
             <p>{inviteCode() ? 'Enter a player name and select Join room below.' :
               'Play live with friends. Share a private room code to meet at the same table.'}</p>
+            <Roster label="Your player" value={options.player} choose={pick} />
             <label>Player name
               <input value={name} maxLength={18} autoComplete="nickname" placeholder="Guest"
                 onChange={e => rename(e.target.value)} />
@@ -231,9 +241,10 @@ export default function Multiplayer({ options, exit }) {
                   <small>Team {side ? 'B' : 'A'}</small>
                   {players.map((p, i) => i % 2 === side && (
                     <div key={i}>
+                      {p && <Portrait name={p.avatar} size={44} />}
                       <strong>{p ? p.name + (room.me === i ? ' (you)' : '') : 'Open seat'}</strong>
                       <span className={p?.online && p.ready ? 'ready' : ''}>
-                        {p ? (p.host ? 'Host · ' : '') + (!p.online ? 'Reconnecting' : p.ready ? 'Ready' : 'Waiting') : 'Invite a friend'}
+                        {p ? (p.avatar || 'Kai') + ' · ' + (p.host ? 'Host · ' : '') + (!p.online ? 'Reconnecting' : p.ready ? 'Ready' : 'Waiting') : 'Invite a friend'}
                       </span>
                     </div>
                   ))}

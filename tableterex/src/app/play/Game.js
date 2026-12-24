@@ -354,7 +354,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
               <b>{g.drill ? ui.score[0] + ' / 10' : ui.score[0]}</b>
             </div>
             <div>
-              {g.drill ? 'Ball' : options.style + (ui.serve ? ' •' : '')}
+              {g.drill ? 'Ball' : (options.opponent || options.style) + (ui.serve ? ' •' : '')}
               <b>{g.drill ? Math.min(10, ui.score[0] + ui.score[1] + Number(!isBreak)) : ui.score[1]}</b>
             </div>
             {!g.drill && options.best === 3 && <small>Games {ui.games.join(' – ')}</small>}

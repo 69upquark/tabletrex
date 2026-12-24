@@ -201,7 +201,7 @@ function flightEffects(scene, camera) {
 }
 
 export function court(canvas, options, source, preview = false) {
-  const club = assemble(source, options.style);
+  const club = assemble(source, options.style, options.player);
   const { bat: g, front, back, grip, find } = club;
 
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -259,7 +259,7 @@ export function court(canvas, options, source, preview = false) {
       limb(scene, 0x17191c, v(0, 0.24, -1.69), v(0, 0.24, -1.49), 0.076, 0.064);
       oval(scene, 0x080808, 0.047, 0.047, 0.012, 0, 0.24, -1.48);
     }
-    if (options.doubles && source.kai) partner = doublesPartner(source.kai, club);
+    if (options.doubles && source.kai) partner = doublesPartner(source.second || source.kai, club);
     const partnerFeet = partner && softShadow(scene, 1.55, 1, 0.61);
     const ball = find('Ball');
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
@@ -397,7 +397,7 @@ export function court(canvas, options, source, preview = false) {
       if (wideReplay) {
         palm.visible = false;
         if (source.kai && !replay) {
-          replay = replayPlayer(source.kai, h);
+          replay = replayPlayer(source.local || source.kai, h);
           scene.add(replay.actor);
         }
         replay?.pose(p, g, b, t);

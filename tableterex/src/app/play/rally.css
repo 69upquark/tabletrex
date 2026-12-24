@@ -866,3 +866,61 @@
 @media(max-width:950px) {
   .rl-home .rl-stack button[aria-label="Multiplayer"] { padding-left: 7%; font-size: 15px }
 }
+
+/* Blender portraits stay separate from the full-resolution match meshes. */
+.rl-portrait { display:block; object-fit:contain; flex:none; }
+.rl-top .rl-profile { margin-left:auto; margin-right:10px; padding:2px 13px 2px 6px; gap:7px; }
+.rl-profile img, .rl-team img {
+  border-radius:8px;
+  background:radial-gradient(ellipse at 50% 30%,#806648,#352f2a);
+}
+.rl-team > div {display:flow-root}
+.rl-team img { float:left; margin-right:9px; }
+.rl-roster > div {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:clamp(4px,1vw,10px);
+  margin-top:6px;
+}
+.rl-roster button {
+  position:relative;
+  display:block;
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  background:radial-gradient(ellipse at 50% 40%,#775e48,#362f2a 66%,#151313);
+}
+.rl-roster button[aria-pressed=true] {
+  box-shadow: 0 0 0 2px #ff8429;
+  background:radial-gradient(ellipse at 50% 30%,#f7a555,#96512b 58%,#281a11);
+}
+.rl-roster span {
+  display:block; padding:4px 0; background:#151412e8;
+  color:#ffefdc; font-size:clamp(12px,1vw,16px);
+}
+.rl-roster button[aria-pressed=true] span {background:#ff862b;color:#1d1008}
+.rl-roster img {width:100%;height:auto;aspect-ratio:1}
+.rl:is(.rl-player,.rl-bot,.rl-run) .rl-rail {
+  width:100%; left:0; padding:78px 14px 24px;
+  background:#120f0c66;
+}
+.rl:is(.rl-player,.rl-bot,.rl-run) .rl-panel {
+  max-width:620px; padding:clamp(15px,2.2vw,28px);
+  background:linear-gradient(135deg,#27241ffb,#151515fa);
+}
+.rl-bot .rl-pair label {min-width:0}
+.rl-bot .rl-pair select {padding-inline:8px;font-size:14px}
+@media (max-width:520px) {
+  .rl-top .rl-profile {font-size:12px; margin-right:5px; padding-right:7px}
+  .rl-profile img {width:32px;height:32px}
+  .rl-team img {float:none;margin:0 0 4px}
+  .rl-bot .rl-pair {gap:8px}
+  .rl-bot .rl-pair select {font-size:12px}
+  .rl-top a {padding-inline:9px}
+}
+@media (orientation:landscape) and (max-height:530px) {
+  .rl:is(.rl-player,.rl-bot,.rl-run) .rl-top { left:10px }
+  .rl:is(.rl-player,.rl-bot,.rl-run) .rl-panel {max-width:475px;gap:7px}
+  .rl:is(.rl-player,.rl-bot,.rl-run) .rl-rail {padding-top:66px}
+  .rl-bot .rl-profile {display:none}
+}

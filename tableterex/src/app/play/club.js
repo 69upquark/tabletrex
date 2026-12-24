@@ -3,19 +3,34 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
 const v = (...p) => new T.Vector3(...p);
-let archive, kaiArchive;
-export async function loadClub(includeKai = false) {
+let archive;
+const models = new Map();
+export function loadPlayer(name) {
+  if (!models.has(name)) {
+    const url = name === 'Kai' ? '/rally/kai-v2.glb' : '/rally/players/' + name.toLowerCase() + '.glb';
+    models.set(name, new GLTFLoader().loadAsync(url).then(asset => {
+      // The rigs share bone names, but retain the artist's object names in Blender.
+      asset.scene.getObjectByName(name + '_Rig').name = 'Kai_Rig';
+      asset.scene.getObjectByName(name).name = 'Kai';
+      return { ...asset, character: name };
+    }).catch(error => {
+      models.delete(name);
+      throw error;
+    }));
+  }
+  return models.get(name);
+}
+
+export async function loadClub(opponent, player, partner) {
   archive ||= new GLTFLoader().loadAsync('/rally/club.glb?v=3').catch(() => {
     archive = null;
     return null;
   });
-  if (!includeKai) return archive;
-  kaiArchive ||= new GLTFLoader().loadAsync('/rally/kai-v2.glb').catch(() => {
-    kaiArchive = null;
-    return null;
-  });
-  const [court, kai] = await Promise.all([archive, kaiArchive]);
-  return court && kai ? { ...court, kai } : court;
+  if (!opponent) return archive;
+  const [court, kai, local, second] = await Promise.all([
+    archive, loadPlayer(opponent), player && loadPlayer(player), partner && loadPlayer(partner),
+  ]);
+  return court && { ...court, kai, local, second };
 }
 function noise() {
   const pixels = new Uint8Array(256 * 256 * 4);
@@ -68,7 +83,7 @@ function grain(m, tex, kind) {
       shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + code);
   };
 }
-export function assemble(source, style) {
+export function assemble(source, style, character = 'Kai') {
   if (!source) throw new Error('Court asset unavailable');
   const scene = clone(source.scene),
     tex = noise(),
@@ -105,6 +120,11 @@ export function assemble(source, style) {
   // Warm bounce from the court keeps the underside of the fingers readable.
   for (const name of ['PlayerSkin', 'Nail']) {
     const m = palette.get(name);
+    const tone = { Mira: 0xad603b, Ezra: 0x764730, Yuna: 0xf1b987, Rex: 0xf6a563 }[character];
+    if (tone) {
+      m.color.set(tone);
+      if (name === 'Nail') m.color.lerp(new T.Color(0xffddb9), 0.23);
+    }
     m.emissive.copy(m.color).multiplyScalar(0.075);
     m.roughness = 0.83;
   }
@@ -396,7 +416,7 @@ export function doublesPartner(source, club) {
   const model = find('Kai');
   model.frustumCulled = false;
   model.material = model.material.clone();
-  model.material.onBeforeCompile = shader => {
+  if (model.material.vertexColors) model.material.onBeforeCompile = shader => {
     shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>',
       `#include <color_vertex>
        if (vColor.g > vColor.r * 1.6 && vColor.b > vColor.r * 1.4) {

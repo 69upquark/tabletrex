@@ -1,5 +1,6 @@
 ﻿'use client';
 import { useState, useEffect } from 'react';
+import { Portrait, Roster, roster, tactics } from './Roster';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
@@ -8,11 +9,11 @@ const loading = () => (
     Opening the court…
   </div>
 );
-function withClub(load, kai = false) {
+function withClub(load) {
   return dynamic(
     async () => {
       const [screen, assets] = await Promise.all([load(), import('./club')]);
-      const source = await assets.loadClub(kai);
+      const source = await assets.loadClub();
       const Screen = screen.default;
       return function CourtScreen(props) {
         return <Screen {...props} source={source} />;
@@ -22,11 +23,13 @@ function withClub(load, kai = false) {
   );
 }
 const Multiplayer = dynamic(() => import('./Multiplayer'), { ssr: false, loading });
-const KaiMatch = withClub(() => import('./Game'), true);
+const PlayerMatch = dynamic(() => import('./PlayerMatch'), { ssr: false, loading });
 const StandardGame = withClub(() => import('./Game'));
 const Gear = withClub(() => import('./Gear'));
 const defaults = {
   style: 'Kai',
+  opponent: 'Kai',
+  player: 'Mira',
   level: 0,
   limit: 5,
   best: 1,
@@ -104,6 +107,13 @@ export default function Lobby() {
   const [round, setRound] = useState(0);
   const [challenge, setChallenge] = useState({ seed: 42 });
   const update = (patch) => setOptions((prev) => ({ ...prev, ...patch }));
+  function pick(player) {
+    update({ player });
+    try { localStorage.setItem('rl-player', player); } catch {}
+  }
+  const playerChoices = <Roster label="Your player" value={options.player} choose={pick} />;
+  const opponents = <Roster label="Opponent" value={options.opponent}
+    choose={opponent => update({ opponent, style: tactics[opponent] })} />;
   function save(setup) {
     setGear(setup);
     try {
@@ -124,6 +134,8 @@ export default function Lobby() {
     function init() {
       setReady(true);
       try {
+        const player = localStorage.getItem('rl-player');
+        if (roster.includes(player)) update({ player });
         const stored = JSON.parse(localStorage.getItem('rl-gear'));
         if (
           stored?.items?.length === 3 &&
@@ -150,7 +162,7 @@ export default function Lobby() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [screen]);
-  const Game = ['match', 'run'].includes(options.mode) && options.style === 'Kai' ? KaiMatch : StandardGame;
+  const Game = ['match', 'run'].includes(options.mode) ? PlayerMatch : StandardGame;
   const choose = (title, key, values, labels = values) => (
     <label>
       {title}
@@ -170,7 +182,7 @@ export default function Lobby() {
   return (
     <main className={'rl rl-' + screen}>
       {screen === 'online' ? (
-        <Multiplayer options={{ ...options, red: gear?.red !== false }} exit={home} />
+        <Multiplayer pick={pick} options={{ ...options, red: gear?.red !== false }} exit={home} />
       ) : screen === 'game' ? (
         <Game
           key={round}
@@ -190,6 +202,11 @@ export default function Lobby() {
               </Link>
             ) : (
               <button onClick={home}>← &nbsp; Lobby</button>
+            )}
+            {screen === 'home' && (
+              <button className="rl-profile" disabled={!ready} onClick={() => show('player')}>
+                <Portrait name={options.player} size={42} /> {options.player} · Change
+              </button>
             )}
             <button disabled={!ready} onClick={() => show('settings')} aria-label="Settings">
               <Icon name="settings" />
@@ -235,23 +252,25 @@ export default function Lobby() {
             ) : (
               <div className="rl-panel rl-stack">
                 <small>TableTrex &nbsp; / &nbsp; Rally Lab</small>
+                {screen === 'player' && (
+                  <>
+                    <h2>Choose your player</h2>
+                    {playerChoices}
+                    <button className="rl-primary" onClick={home}>Play as {options.player}</button>
+                  </>
+                )}
                 {screen === 'bot' && (
                   <>
-                    <h2>Play bot</h2>
-                    {choose(
-                      'Opponent',
-                      'style',
-                      ['Kai', 'Mira', 'Dev', 'Noor'],
-                      [
-                        'Kai - All-round',
-                        'Mira · Close blocker',
-                        'Dev · Attacker',
-                        'Noor · Deep defender',
-                      ],
-                    )}
+                    <h2>{options.player} <em>vs</em> {options.opponent}</h2>
+                    {playerChoices}
+                    {opponents}
+                    <div className="rl-pair">
+                    {choose('Playing style', 'style', ['Kai','Mira','Dev','Noor'],
+                      ['All-round', 'Close blocker', 'Attacker', 'Deep defender'])}
                     {choose('Difficulty', 'level', [0, 1, 2], ['Learn', 'Club', 'Advanced'])}
                     {choose('Points', 'limit', [5, 11], ['Quick game · 5', 'Full game · 11'])}
                     {choose('Format', 'best', [1, 3], ['Single game', 'Best of three'])}
+                    </div>
                     <button className="rl-primary" onClick={() => start('match')}>
                       Start match →
                     </button>
@@ -261,11 +280,13 @@ export default function Lobby() {
                   <>
                     <small>Arcade · 5 floors</small>
                     <h2>Target run</h2>
+                    {playerChoices}
+                    {opponents}
                     <p>You have three serves to reach 120 points. Land a return for 10, hit a gold ring for 30 extra and win a rally for 20. Every third return adds 10.</p>
                     <p>Drag sideways or use the arrow keys to aim the white marker before you toss. Strike as the ball falls.</p>
                     <p>Pick a reward after each floor. Miss the goal and lose one of two lives.</p>
                     <button className="rl-primary" onClick={() => {
-                      update({ style: 'Kai', level: 0 });
+                      update({ level: 0 });
                       start('run');
                     }}>Start run →</button>
                   </>
@@ -332,7 +353,7 @@ export default function Lobby() {
                     >
                       Save settings
                     </button>
-                    <button onClick={() => setOptions(defaults)}>Reset defaults</button>
+                    <button onClick={() => { setOptions(defaults); pick(defaults.player); }}>Reset defaults</button>
                   </>
                 )}
               </div>
