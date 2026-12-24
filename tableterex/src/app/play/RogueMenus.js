@@ -35,7 +35,8 @@ export function Orb({ id }) {
   );
 }
 export function Face({ hero }) {
-  const i = Object.keys(heroes).indexOf(hero);
+  if (hero === 'Ezra') return <div className="rr-face rr-ezra" />;
+  const i = ['Kai', 'Mira', 'Yuna', 'Rex'].indexOf(hero);
   return i < 0 ? (
     <Portrait name={hero} />
   ) : (
@@ -45,7 +46,7 @@ export function Face({ hero }) {
     />
   );
 }
-export function Index({ close, journal }) {
+export function Index({ close, journal, tryBall }) {
   const [page, change] = useState('tiers');
   const ids = page === 'tiers' ? [...bases, ...bases.map((id) => id + '2')] : recipes;
   return (
@@ -74,19 +75,29 @@ export function Index({ close, journal }) {
               </small>
             )}
             <span>{balls[id].hint}</span>
+            {tryBall && (
+              <button
+                className="rr-test"
+                aria-label={'Test ' + balls[id].name}
+                onClick={() => tryBall(id)}
+              >
+                ▶ Test
+              </button>
+            )}
           </div>
         ))}
       </div>
     </section>
   );
 }
-export function SelectHero({ start, resume, exit, friends, open, best }) {
+export function SelectHero({ start, resume, exit, friends, open, best, tryBall }) {
   const [hero, select] = useState('Kai');
   return (
     <section className="rr-page rr-heroes">
       <nav>
         <button onClick={exit}>← Lobby</button>
         <small>Rogue Rally {best > 0 ? ' · Best ' + best : ''}</small>
+        <button onClick={() => tryBall('H')}>▶ Ball lab</button>
         <button onClick={open}>Ball guide</button>
       </nav>
       <h2>Choose your player</h2>
@@ -141,7 +152,7 @@ export function Draw({ run: r, action }) {
         <p>
           {r.used
             ? r.score + ' / ' + target(r) + ' · Need ' + (target(r) - r.score)
-            : 'One ball buys one rally.'}
+            : 'Auto power on serve · Space charges one return.'}
         </p>
         <div className="rr-hand">
           {hand.map((slot, j) => {
@@ -471,6 +482,19 @@ export function Summary({ frame: f, action, again, exit, online }) {
             ) : null,
           )}
           {q.copy && <p>Catch & Copy · {balls[q.copy].name}</p>}
+          {!!q.effects?.length && (
+            <div className="rr-log">
+              {q.effects.map((e, i) => (
+                <div key={i}>
+                  <Orb id={e.id} />
+                  <span>
+                    {e.role} · {balls[e.id].name}
+                  </span>
+                  <small>{effectText(e.id, e)}</small>
+                </div>
+              ))}
+            </div>
+          )}
           <strong>
             {r.score} / {target(r)} · {r.queue.length} left
           </strong>
@@ -532,5 +556,44 @@ export function Summary({ frame: f, action, again, exit, online }) {
         )}
       </div>
     </section>
+  );
+}
+
+function effectText(id, event) {
+  const fx = balls[id],
+    lines = [];
+  if (fx.fade && event.net) lines.push('Vanish');
+  if (fx.split && (fx.late ? event.landed : event.net)) lines.push('Split ×3');
+  if (fx.speed && event.landed) lines.push('+' + Math.round(100 * fx.speed) + '% pace');
+  if (fx.kick && event.landed) lines.push('Kick ' + fx.kick + ' m/s');
+  return lines.join(' · ') || 'Missed';
+}
+export function EffectBadge({ id, fx, side, label }) {
+  const power = balls[id],
+    flight = fx.id === id;
+  const stages = [];
+  const direction = flight && fx.kick ? (fx.kick * side < 0 ? '←' : '→') : '↔';
+  if (power.fade) stages.push(['Fade ' + Math.round(power.fade * 1000) + ' ms', fx.hide]);
+  if (power.split) stages.push(['Split ×3', fx.split]);
+  if (power.speed) stages.push(['+' + Math.round(100 * power.speed) + '% pace', fx.landed]);
+  if (power.kick) stages.push([direction + ' ' + power.kick + ' m/s', fx.landed]);
+  return (
+    <div className={'rr-effect rr-effect-' + id[0]} data-shot={id} data-stage={fx.stage || 'Ready'}>
+      <Orb id={id} />
+      <div>
+        <small>
+          {label}
+          {flight ? ' / ' + fx.stage : ''}
+        </small>
+        <b>{power.name}</b>
+        <div>
+          {stages.map(([text, on]) => (
+            <span className={on ? 'lit' : ''} key={text}>
+              {text}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

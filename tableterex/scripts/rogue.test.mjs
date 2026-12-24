@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   heroes,
+  balls,
   recipes,
   combine,
   startRun,
@@ -115,9 +116,9 @@ test('Rex receives Plain before loss checks, then loses a heart and finally the 
 test('hot and kick change the physical ball at the bounce, fades and copies do not', () => {
   const b = { vx: 0, vy: 1, vz: 4 };
   poweredBounce(b, 'HB', -1);
-  assert.deepEqual(b, { vx: -1.4, vy: 1, vz: 4.6 });
+  assert.deepEqual(b, { vx: -1.9, vy: 1, vz: 5 });
   poweredBounce(b, 'GT', 1);
-  assert.equal(b.vz, 4.6);
+  assert.equal(b.vz, 5);
   b.vz = 11;
   poweredBounce(b, 'H2', 1);
   assert.ok(Math.hypot(b.vz, b.vx, b.vy) <= 11.00001);
@@ -239,3 +240,105 @@ for (const size of [2, 4])
     assert.equal(g.phase, 'done');
     assert.equal(g.winner, 1);
   });
+
+function serveBall(id, size = 1, side = 1) {
+  const g = new Rogue(['Ezra', 'Kai', 'Mira', 'Yuna'].slice(0, size), 87, size > 1);
+  g.run.rack.fill(id);
+  cmd(g, 'next');
+  cmd(g, 'pick', { slot: g.run.queue[0] });
+  cmd(g, 'serve', { side });
+  return g;
+}
+
+test('Ezra has his own rack, distinct route and flat drive', () => {
+  assert.deepEqual(Object.keys(heroes), ['Kai', 'Mira', 'Yuna', 'Ezra', 'Rex']);
+  const speeds = ['Ezra', 'Kai'].map((hero) => {
+    const g = new Rogue([hero], 87);
+    assert.equal(g.run.hero, hero);
+    g.run.slot = 0;
+    g.enter('serve');
+    g.pads[0].swing = g.clock;
+    g.pads[0].dy = 1;
+    g.strike();
+    return -g.ball.vz;
+  });
+  assert.equal(speeds[0], speeds[1] * 1.12);
+});
+
+for (const [id, fx] of Object.entries(balls))
+  test(id + ' fires on service, with correct net, bounce and reset across all formats', () => {
+    for (const size of [1, 2, 4]) {
+      const g = serveBall(id, size);
+      let hidden = false,
+        split = false,
+        landed = false,
+        rate,
+        kick;
+      for (let n = 0; n < 600; n++) {
+        const prev = { ...g.ball };
+        g.advance(1 / 240);
+        const f = g.frame();
+        if (g.hits === 2 || f.phase === 'receipt') break;
+        if (f.phase !== 'live') continue;
+        assert.equal(f.fx.id, id === 'P' ? undefined : id);
+        if (f.fx.hide) {
+          assert.ok(g.netTime !== null && g.bounceTime === null);
+          hidden = true;
+        }
+        if (f.fx.split) {
+          split = true;
+          assert.equal(f.fx.split, fx.alpha);
+          if (fx.late) assert.ok(g.bounceTime !== null);
+        }
+        if (g.bounceTime != null && !landed) {
+          rate = g.ball.vz / prev.vz;
+          kick = g.ball.vx - prev.vx;
+          landed = true;
+        }
+      }
+      assert.equal(hidden, !!fx.fade);
+      assert.equal(split, !!fx.split);
+      assert.ok(landed);
+      if (fx.speed) assert.ok(rate > 1.04, 'forward boost');
+      if (fx.kick) assert.ok((size === 4 ? -1 : 1) * kick > fx.kick - 0.35, 'lateral kick');
+      assert.equal(g.point.returns, 0);
+      assert.equal(g.point.spent, undefined);
+      assert.equal(g.frame().fx.id, undefined);
+      assert.equal(g.point.effects[0]?.landed, id === 'P' ? undefined : true);
+    }
+  });
+
+test('a separate charged return survives the automatic serve and expires after one hit', () => {
+  const g = serveBall('HG');
+  for (let n = 0; n < 600 && g.hits < 2; n++) g.advance(1 / 240);
+  assert.equal(g.hits, 2);
+  cmd(g, 'arm');
+  g.strike();
+  assert.equal(g.fx, 'HG');
+  assert.equal(g.point.spent, true);
+  cmd(g, 'arm');
+  assert.equal(g.armed, false);
+  g.strike();
+  g.strike();
+  assert.equal(g.fx, null);
+  assert.deepEqual(
+    g.point.effects.map((x) => x.role),
+    ['serve', 'return'],
+  );
+});
+
+test('a kick changes sign with the server side, and a bot reacts to the incoming power', () => {
+  const reactions = ['H', 'G', 'B', 'T'].map((id) => {
+    const g = serveBall(id);
+    for (let n = 0; n < 600 && g.hits < 2; n++) g.advance(1 / 240);
+    assert.equal(g.hits, 2);
+    return g.ball.vz;
+  });
+  assert.equal(new Set(reactions).size, 4);
+  assert.ok(reactions[0] > reactions[1] + 1);
+  for (const side of [-1, 1]) {
+    const g = serveBall('B', 2, side);
+    for (let n = 0; n < 600 && g.bounceTime === null; n++) g.advance(1 / 240);
+    assert.equal(Math.sign(g.ball.vx), side);
+  }
+});

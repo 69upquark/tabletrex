@@ -2,7 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { Rogue } from './rogueEngine.mjs';
 import { balls, card, target, heroes, recipes } from './rogue.mjs';
-import { SelectHero, Index, Draw, Reward, Summary, Orb } from './RogueMenus';
+import { SelectHero, Index, Draw, Reward, Summary, Orb, EffectBadge } from './RogueMenus';
 import { displayFrame } from './OnlineCourt';
 import { loadClub } from './club';
 import { court } from './court';
@@ -55,6 +55,7 @@ export default function RogueCourt(props) {
   const [round, nextRound] = useState(0);
   const [resume] = useState(checkpoint);
   const [guide, show] = useState(false);
+  const [lab, setLab] = useState(null);
   function start(hero, seed, snapshot) {
     const g = new Rogue(
       [hero],
@@ -66,12 +67,13 @@ export default function RogueCourt(props) {
     nextRound((i) => i + 1);
     setGame(g);
   }
+  if (lab) return <BallLab initial={lab} options={props.options} close={() => setLab(null)} />;
   if (room || game)
     return <Session key={room?.code || round} {...props} game={game} again={start} />;
   return (
     <div className="rr">
       {guide ? (
-        <Index close={() => show(false)} journal={read('rr-book', [])} />
+        <Index tryBall={setLab} close={() => show(false)} journal={read('rr-book', [])} />
       ) : (
         <SelectHero
           start={start}
@@ -79,6 +81,7 @@ export default function RogueCourt(props) {
           friends={friends}
           best={read('rr-best', 0)}
           open={() => show(true)}
+          tryBall={setLab}
           resume={
             resume && {
               floor: resume.run.floor + 1,
@@ -135,6 +138,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       lastRev = -1,
       lastSeconds,
       lastPhase,
+      lastStage,
       display,
       trail = [],
       ringPos = [];
@@ -184,7 +188,13 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       if (game && game.rev === lastRev && !playing(game) && game.phase !== 'receipt') return;
       const frame = game ? game.frame() : stream.current;
       if (!frame) return;
-      if (frame.rev !== lastRev || lastPhase !== frame.phase || lastSeconds !== frame.timeout) {
+      if (
+        frame.rev !== lastRev ||
+        lastPhase !== frame.phase ||
+        lastSeconds !== frame.timeout ||
+        frame.fx.stage !== lastStage
+      ) {
+        lastStage = frame.fx.stage;
         if (frame.phase === 'serve' && frame.rev !== lastRev) lastX = undefined;
         lastSeconds = frame.timeout;
         lastRev = frame.rev;
@@ -208,7 +218,17 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       }
       const next = displayFrame(frame, team, hand, game ? frame.pads[me][0] : c.x, me);
       const s = team ? -1 : 1;
-      next.fx = frame.fx;
+      const picked = card(frame.run, frame.run.slot);
+      next.fx =
+        ['serve', 'toss'].includes(frame.phase) && picked !== 'P'
+          ? { id: picked, preview: true }
+          : frame.fx;
+      next.burst = frame.burst && {
+        ...frame.burst,
+        x: s * frame.burst.x,
+        z: s * frame.burst.z,
+        sign: s * frame.burst.sign,
+      };
       next.reduced = reduced;
       if (frame.impact)
         next.impact = {
@@ -216,11 +236,6 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
           x: s * frame.impact.x,
           z: s * frame.impact.z,
         };
-      if (frame.phase !== 'live' || frame.fx?.hide) trail = [];
-      else if (frame.t !== trail.at(-1)?.t) {
-        trail.push({ t: frame.t, ball: next.ball });
-        if (trail.length > 14) trail.shift();
-      }
       if (!game && display && frame.phase === 'live') {
         for (const item of ['ball', 'bot', 'partner']) {
           if (!next[item] || !display[item]) continue;
@@ -228,6 +243,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
             next[item][k] += (display[item][k] - next[item][k]) * Math.exp(-dt * 41);
         }
       }
+      sampleShot(trail, frame, next.ball);
       display = next;
       const flip = team === frame.team ? 1 : -1;
       ringPos = frame.rings.map((p, i) => ({
@@ -304,7 +320,9 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     }
   }
   const actor = owner ? null : name(f.server);
-  const copy = f.warning || (!own ? null : f.fx?.id && f.turn % 2 === team ? f.fx.id : null);
+  const copying = own && f.turn % 2 === team && !!f.fx?.id;
+  const activeId = f.fx?.id || (f.phase === 'live' ? null : id);
+  const incoming = f.turn % 2 === team && f.phase === 'live';
   return (
     <div className={'rr rl-game' + (contrast ? ' rr-contrast' : '')}>
       <canvas
@@ -348,23 +366,51 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
           <div className="rr-left">
             <b>{r.queue.length}</b> left · need {Math.max(0, target(r) - r.score)}
           </div>
+          {activeId && activeId !== 'P' && (
+            <EffectBadge
+              id={activeId}
+              fx={f.fx}
+              side={team ? -1 : 1}
+              label={
+                f.phase === 'live'
+                  ? incoming
+                    ? 'Incoming'
+                    : f.hits === 1
+                      ? 'Power serve'
+                      : 'Power return'
+                  : 'Auto serve'
+              }
+            />
+          )}
           <button
             className={'rr-power ' + (hand === -1 ? 'mirror ' : '') + power}
             disabled={!own || f.phase !== 'live' || !['Ready', 'Armed'].includes(power)}
             aria-label="Power"
             aria-pressed={f.armed}
-            onPointerDown={e => {
-              if(e.button===0) {
+            onPointerDown={(e) => {
+              if (e.button === 0) {
                 e.preventDefault();
                 action('arm');
               }
             }}
-            onClick={e => { if(e.detail===0) action('arm'); }}
+            onClick={(e) => {
+              if (e.detail === 0) action('arm');
+            }}
           >
             <Orb id={id} />
             <span>
               {balls[id].name}
-              <small>{own ? 'Power · ' + power : 'Rival rack'}</small>
+              <small>
+                {own
+                  ? id === 'P'
+                    ? 'No power'
+                    : power === 'Spent'
+                      ? 'Return spent'
+                      : power === 'Armed'
+                        ? 'Return armed'
+                        : 'Return · Tap / Space'
+                  : 'Rival rack'}
+              </small>
             </span>
           </button>
           {serve && (
@@ -378,18 +424,20 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
           )}
           {f.phase === 'live' && (
             <div className="rr-hint" key={f.rev}>
-              {copy
-                ? balls[copy].name + (own ? ' · Block into gold to copy' : ' · Counter')
-                : f.fx?.kick
-                  ? (team ? -1 : 1) * f.fx.kick < 0
-                    ? '← Kick left'
-                    : 'Kick right →'
+              {f.warning
+                ? balls[f.warning].name +
+                  ' incoming · ' +
+                  (own ? 'Block on gold to copy' : 'Auto counter')
+                : copying && !f.armed
+                  ? 'Block on gold to copy'
                   : room
                     ? name(f.turn) + ' to play'
                     : f.notice ||
-                      (!r.used && !f.point?.spent
-                        ? 'Arm with Space or Power · Align to block'
-                        : '')}
+                      (f.armed
+                        ? 'Next return charged'
+                        : !r.used && !f.point?.spent && id !== 'P'
+                          ? 'Space or Power charges one more shot'
+                          : '')}
             </div>
           )}
         </>
@@ -457,8 +505,8 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
             <div className="rr-panel">
               <h2>Paused</h2>
               <p>
-                Move to block. Flick up to drive, diagonally to loop or down to cut. Space arms your
-                next return.
+                Every special ball powers your serve. Tap Power or press Space to charge one return.
+                Leave it off and block a rival trick onto gold to copy it.
               </p>
               <button className="rr-cta" onClick={toggle}>
                 Resume
@@ -505,6 +553,151 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
           Rotate for a wider court · Dismiss
         </button>
       )}
+    </div>
+  );
+}
+
+function sampleShot(history, f, ball) {
+  if (f.phase !== 'live' || history.at(-1)?.at !== f.fx.at) history.length = 0;
+  if (f.phase === 'live' && history.at(-1)?.t !== f.t) {
+    history.push({ t: f.t, ball, ...f.fx });
+    if (history.length > 64) history.shift();
+  }
+}
+
+// Feed a repeatable opponent shot through the actual match solver, without
+// touching the player's checkpoint, reward stream or online session.
+function BallLab({ initial, options, close }) {
+  const canvas = useRef(null);
+  const [id, choose] = useState(initial);
+  const [slow, toggle] = useState(true);
+  const [fx, status] = useState({});
+  const [error, fail] = useState(false);
+  const selection = useRef(initial),
+    reset = useRef(true);
+  const selectBall = (next) => {
+    selection.current = next;
+    reset.current = true;
+    choose(next);
+  };
+  const speed = useRef(0.35);
+  useEffect(() => {
+    let live = true,
+      view,
+      raf,
+      g,
+      last = 0,
+      wait = 0,
+      stage;
+    const trail = [];
+    function feed() {
+      g = new Rogue(['Kai', 'Ezra'], 3, true);
+      g.run.slot = 0;
+      g.enter('serve');
+      g.turn = 1;
+      g.hits = 1;
+      g.aim = -1;
+      Object.assign(g.ball, { x: -0.22, z: -1.375, y: 0.29 });
+      g.pads[1].x = 0.22;
+      g.warning = selection.current === 'P' ? null : selection.current;
+      g.strike();
+      trail.length = 0;
+      stage = null;
+    }
+    function tick(now) {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.08, (now - last) / 1000);
+      last = now;
+      if (reset.current) {
+        feed();
+        wait = 0;
+        reset.current = false;
+      }
+      if (now < wait) return;
+      if (wait) {
+        feed();
+        wait = 0;
+      }
+      g.advance(dt * speed.current);
+      const f = g.frame();
+      if (f.phase !== 'live' || f.turn !== 0) {
+        wait = now + 500;
+        return;
+      }
+      if (stage !== f.fx.stage) {
+        stage = f.fx.stage;
+        status(f.fx);
+      }
+      const next = displayFrame(f, 0, options.hand, -0.71, 0);
+      next.fx = f.fx;
+      next.burst = f.burst;
+      sampleShot(trail, f, next.ball);
+      view.pace(dt);
+      view.draw(next, false, trail);
+    }
+    loadClub('Ezra', 'Kai')
+      .then((data) => {
+        if (!live) return;
+        view = court(
+          canvas.current,
+          { ...options, rogue: true, mode: 'match', style: 'Kai', player: 'Kai' },
+          data,
+        );
+        reset.current = true;
+        raf = requestAnimationFrame(tick);
+      })
+      .catch(() => {
+        if (live) fail(true);
+      });
+    return () => {
+      live = false;
+      cancelAnimationFrame(raf);
+      view?.dispose();
+    };
+  }, [options]);
+  const list = Object.keys(balls);
+  function step(dir) {
+    selectBall(list[(list.indexOf(id) + dir + list.length) % list.length]);
+  }
+  return (
+    <div className="rr rl-game rr-lab">
+      <canvas ref={canvas} aria-label="Ball lab court" />
+      <button className="rr-lab-back" onClick={close}>
+        ← Back
+      </button>
+      <EffectBadge id={id} fx={fx.id === id ? fx : {}} side={1} label="Ball lab" />
+      <button
+        className="rr-lab-speed"
+        onClick={() => {
+          speed.current = slow ? 1 : 0.35;
+          toggle(!slow);
+        }}
+      >
+        {slow ? '0.35×' : '1×'}
+      </button>
+      {error && <p className="rr-prompt">Unable to load the court</p>}
+      <div className="rr-lab-picker">
+        <button aria-label="Previous ball" onClick={() => step(-1)}>
+          ←
+        </button>
+        <select aria-label="Test ball" value={id} onChange={(e) => selectBall(e.target.value)}>
+          {list.map((x) => (
+            <option value={x} key={x}>
+              {balls[x].name}
+            </option>
+          ))}
+        </select>
+        <button aria-label="Next ball" onClick={() => step(1)}>
+          →
+        </button>
+        <button
+          onClick={() => {
+            reset.current = true;
+          }}
+        >
+          Replay
+        </button>
+      </div>
     </div>
   );
 }

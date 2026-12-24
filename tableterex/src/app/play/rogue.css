@@ -928,3 +928,236 @@
     min-height: 72px;
   }
 }
+
+/* In-flight effects and the selectable real-time ball lab */
+.rr .rr-face.rr-ezra {
+  background:
+    url(/rally/rogue/ezra.webp) center top / 100% auto no-repeat,
+    linear-gradient(116deg, #292320 15%, #916c50 28%, #3d332d 42%, #322720 60%, #815039);
+  background-position-y: 0% !important;
+}
+.rr-heroes .rr-cast {
+  width: min(91vw, 156vh, 1650px);
+}
+.rr-heroes .rr-cast button span {
+  font-size: clamp(12px, 1.32vw, 22px);
+}
+.rr-effect {
+  --fx: #ff8535;
+  position: absolute;
+  top: 2.2%;
+  right: max(8%, 94px);
+  display: flex;
+  gap: 0.65em;
+  align-items: center;
+  font-size: clamp(13px, 1.1vw, 21px);
+  pointer-events: none;
+  padding: 0.55em 0.82em;
+  border: 1px solid color-mix(in srgb, var(--fx) 70%, transparent);
+  background: linear-gradient(135deg, #211f1efa, #101010ea);
+  border-radius: 12px;
+  --size: clamp(38px, 3.6vw, 68px);
+  box-shadow: 0 5px 15px #0006;
+}
+.rr-effect-G {
+  --fx: #e3acff;
+}
+.rr-effect-T {
+  --fx: #7dedff;
+}
+.rr-effect-B {
+  --fx: #ffdc43;
+}
+.rr-effect small,
+.rr-effect b {
+  display: block;
+  line-height: 1.22;
+}
+.rr-effect small {
+  font-size: max(0.7em, 10px);
+  color: var(--fx);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.rr-effect b {
+  font-size: 1.12em;
+}
+.rr-effect span {
+  display: inline-block;
+  margin: 4px 3px 0 0;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #ffffff19;
+  font-size: max(0.78em, 11px);
+}
+.rr-effect span.lit {
+  background: var(--fx);
+  color: #151414;
+  text-shadow: none;
+}
+.rr-effect .rr-orb {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--fx) 44%, transparent);
+}
+.rr-log {
+  width: 100%;
+  display: grid;
+  gap: 5px;
+}
+.rr-log > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  --size: 28px;
+  text-align: left;
+}
+.rr-log span,
+.rr-log small {
+  font-size: clamp(11px, 1vw, 16px);
+  text-transform: capitalize;
+}
+.rr-log small {
+  margin-left: auto;
+  color: #ffc980;
+  text-align: right;
+}
+.rr-library > div {
+  position: relative;
+}
+.rr-library button.rr-test {
+  background: #100f0de6;
+  position: absolute;
+  right: 4%;
+  top: 3%;
+  font-size: 13px;
+  min-width: 48px;
+  padding: 6px 10px;
+  border-color: #ffa44599;
+  color: #ffbd79;
+}
+.rr-lab .rr-effect {
+  left: 50%;
+  transform: translateX(-50%);
+  right: auto;
+  white-space: nowrap;
+}
+.rr-lab-back,
+.rr-lab-speed {
+  position: absolute;
+  top: 2.2%;
+  left: 1.5%;
+}
+.rr-lab-speed {
+  left: auto;
+  right: 1.5%;
+}
+.rr-lab-picker {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.rr .rr-lab-picker select {
+  margin: 0;
+  min-width: 185px;
+  border-color: #ff8634;
+}
+.rr .rr-lab-picker button {
+  min-width: 48px;
+}
+@media (max-width: 1120px) and (orientation: landscape) {
+  .rr-effect:not(.rr-lab .rr-effect) {
+    right: 1.4%;
+    top: calc(2.2% + 54px);
+  }
+  .rr-effect {
+    --size: 30px;
+    padding: 0.42em 0.56em;
+    gap: 0.45em;
+  }
+  .rr-effect span,
+  .rr-effect small {
+    font-size: 10px;
+  }
+}
+@media (orientation: portrait) {
+  .rr-heroes .rr-cast {
+    display: flex;
+    flex-wrap: wrap;
+    width: min(94vw, 58vh);
+    gap: 10px;
+  }
+  .rr-heroes .rr-cast button {
+    flex: 0 0 30%;
+    padding-bottom: 6px;
+  }
+  .rr-heroes .rr-cast button b {
+    margin-inline: 9%;
+    font-size: 16px;
+  }
+  .rr-heroes .rr-cast button span {
+    white-space: nowrap;
+    font-size: clamp(10px, 2.8vw, 14px);
+  }
+  .rr-heroes .rr-face {
+    aspect-ratio: 0.74;
+    background-position-y: 31% !important;
+  }
+  .rr-heroes nav button,
+  .rr-lab button {
+    padding-inline: 10px;
+  }
+  .rr-lab .rr-effect,
+  .rr-effect {
+    top: calc(2.2% + 56px);
+    left: auto;
+    right: 1.4%;
+    transform: none;
+    --size: 32px;
+    padding: 0.45em;
+  }
+  .rr .rr-floor {
+    top: 23%;
+    font-size: 12px;
+  }
+  .rr-lab .rr-effect {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+  .rr .rr-lab-picker select {
+    min-width: 145px;
+    max-width: 45vw;
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .rr-library button.rr-test {
+    position: static;
+    width: 94%;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  .rr-heroes .rr-cast {
+    width: min(85vw, 156vh);
+  }
+  .rr-heroes .rr-cast button span {
+    font-size: 11px;
+  }
+  .rr-heroes .rr-face {
+    aspect-ratio: 1.18;
+  }
+  .rr-effect .rr-orb {
+    display: none;
+  }
+  .rr .rr-lab button {
+    padding: 6px 12px;
+  }
+  .rr-log > div {
+    --size: 20px;
+  }
+  .rr-page:has(.rr-log) .rr-panel {
+    padding-block: 10px;
+  }
+}

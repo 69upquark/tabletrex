@@ -107,7 +107,9 @@ export class Rogue {
       this.ball = cleanBall();
       this.ball.z *= dir(this.server);
       if (this.size === 4) this.ball.x = dir(this.server) * 0.27;
-      this.point = { returns: 0 };
+      this.point = { returns: 0, effects: [] };
+      this.burst = null;
+      this.netTime = this.bounceTime = null;
       this.fx = null;
       this.warning = null;
       this.armed = false;
@@ -214,7 +216,7 @@ export class Rogue {
       kind: reason === 'Net' ? 'net' : reason === 'Out' ? 'out' : 'miss',
     };
   }
-  cpuStroke() {
+  cpuStroke(incoming) {
     const r = this.run,
       hero = this.rival;
     const gaussian = () =>
@@ -229,7 +231,27 @@ export class Rogue {
     if (gentle) x = 0;
     const place = clamp(x + gaussian() * error * (gentle ? 0.25 : 1), -0.84, 0.84);
     const depth = (short ? 0.55 : 0.91) + error * gaussian() * 0.62;
-    this.launch(-1, place, depth, short ? 4 : 4.25 + r.floor * 0.29, short ? 32 : -42, 0);
+    // A receiver rushed by pace punches back. Lost sight prompts a softer
+    // lift, and a sideways kick pulls the receiver wide for a crosscourt reply.
+    const power = balls[incoming];
+    const pace = power?.speed || 0;
+    const lift = power?.fade ? 1 : 0;
+    const drag = power?.kick ? Math.sign(this.ball.x) * 0.22 : 0;
+    const reach = power?.split ? 0.11 : 0;
+    const counter = hero === 'Ezra' ? 0.45 : 0;
+    const velocity = clamp(
+      (short ? 4 : 4.25 + r.floor * 0.29) + counter + pace * 3.6 - lift * 0.65 - reach,
+      3.75,
+      6.45,
+    );
+    this.launch(
+      -1,
+      clamp(place + drag, -0.78, 0.78),
+      clamp(depth + pace * 0.31 - lift * 0.08 + reach, 0.49, 1.16),
+      velocity,
+      short ? 32 : pace ? 55 : -42,
+      drag * 280,
+    );
     // Keep the paddle where it met the ball.
   }
   // Approximate the initial flight time including drag. The actual bounce is integrated.
@@ -257,6 +279,7 @@ export class Rogue {
     const actor = this.online ? this.players[seat] : r.hero;
     const incoming = this.fx;
     this.fx = null;
+    this.shotAt = this.clock;
     this.netTime = null;
     this.bounceTime = null;
     this.toCopy = null;
@@ -264,6 +287,9 @@ export class Rogue {
     this.net = false;
     this.late = null;
     if (service) {
+      // A free signature serve makes the draft matter even on a one-hit rally.
+      // The separate charge is still available for a deliberate return or copy.
+      if (this.choice !== 'P') this.fx = this.choice;
       const t = (1.48 - 0.65) / 5.45;
       b.vz = -s * 5.45;
       b.vx = (s * this.aim * 0.29 - b.x) * 2.05;
@@ -272,7 +298,7 @@ export class Rogue {
       this.lastPlacement = Infinity;
     } else {
       const block = rescue || this.clock - p.swing > 0.085 || Math.hypot(p.dx, p.dy) < 0.28;
-      if (!attacking && !this.online) this.cpuStroke();
+      if (!attacking && !this.online) this.cpuStroke(incoming);
       else {
         const brush = !block && (p.dy < 0 || Math.abs(p.dx) > 0.35);
         const spin = brush ? (p.dy < 0 ? -52 : 84) * (actor === 'Yuna' ? 1.2 : 1) : block ? 12 : 35;
@@ -281,11 +307,12 @@ export class Rogue {
           (s * b.x - p.x) * 3.1 +
           (block ? this.aim * 0.39 : clamp(p.dx * 0.27, -0.68, 0.68) + this.aim * 0.16);
         const depth = block ? 0.98 : p.dy < 0 ? 0.51 : clamp(0.68 + p.dy * 0.11, 0.68, 1.15);
+        const drive = actor === 'Ezra' && !block && !brush ? 1.12 : 1;
         this.launch(
           s,
           clamp(x, -1.1, 1.1),
           depth,
-          block ? 4.5 : clamp(4.5 + p.dy * 0.8, 4, 7.6),
+          block ? 4.5 : clamp(4.5 + p.dy * 0.8, 4, 7.6) * drive,
           spin,
           side,
         );
@@ -305,6 +332,13 @@ export class Rogue {
         r.warned = true;
       }
     }
+    if (this.fx) {
+      this.point.effects.push({
+        id: this.fx,
+        role: service ? 'serve' : attacking ? 'return' : 'rival',
+        kick: balls[this.fx].kick ? this.kick : 0,
+      });
+    }
     p.hit = this.clock;
     this.turn = (seat + 1) % this.size;
     this.hits++;
@@ -321,7 +355,7 @@ export class Rogue {
       if (!this.online) {
         const sigma =
           floors[r.floor][4] *
-          (service ? 0.22 : (this.fx ? 0.95 : 0.59) + Math.min(0.72, this.point.returns * 0.085));
+          (service ? 0.22 : (this.fx ? 0.85 : 0.59) + Math.min(0.72, this.point.returns * 0.085));
         this.readError =
           sigma *
           Math.sqrt(-2 * Math.log(Math.max(this.rand(), 1e-6))) *
@@ -336,16 +370,24 @@ export class Rogue {
       p = this.pads[1],
       fx = balls[this.fx],
       v = this.visual();
-    if (v.hide && this.observation !== null) return;
+    if (v.hide) return;
+    // Predict a readable kick from the brush, then correct after the real bounce.
+    // On service the receiver has seen the chosen ball throughout the toss.
     const time = clamp((1.375 + b.z) / Math.max(1, -b.vz), 0, 1);
     let x = b.x + b.vx * time;
+    if (fx?.kick && !this.bounceTime && this.netTime != null) {
+      x += this.kick * fx.kick * (this.hits === 1 ? 0.105 : 0.036);
+    }
     if (v.split && !this.fakeRead) {
       this.fakeRead = true;
-      if (this.rand() < (0.28 * fx.alpha) / 0.45) x += (this.rand() > 0.5 ? 1 : -1) * 0.24;
+      if (this.rand() < (this.hits === 1 ? 0.16 : 0.58) * fx.alpha) {
+        x += (this.rand() > 0.5 ? 1 : -1) * 0.31;
+        this.observeAt = this.clock + 0.14;
+      }
     }
     p.target = clamp(-x + this.readError, -0.95, 0.95);
     this.observation = x;
-    this.observeAt = this.clock + 0.06;
+    this.observeAt = Math.max(this.observeAt, this.clock + 0.06);
   }
   visual() {
     const fx = balls[this.fx];
@@ -353,11 +395,17 @@ export class Rogue {
     const age = this.netTime == null ? -1 : this.clock - this.netTime;
     const start = fx.late ? this.bounceTime : this.netTime;
     const split = fx.split && start != null ? (this.clock - start) / fx.split : 2;
+    const hide = !!fx.fade && age >= 0 && age < fx.fade && this.bounceTime == null;
+    const fork = split < 1;
+    const landed = this.bounceTime != null;
     return {
       id: this.fx,
-      hide: !!fx.fade && age >= 0 && age < fx.fade && this.bounceTime == null,
-      split: split < 1 ? fx.alpha : 0,
-      spread: 0.24 * Math.min(1, split),
+      at: this.shotAt,
+      hide,
+      landed,
+      stage: hide ? 'Vanished' : fork ? 'Split' : landed ? 'Bounce' : age >= 0 ? 'Net' : 'Flight',
+      split: fork ? fx.alpha : 0,
+      spread: fork ? 0.38 * Math.sin((Math.min(1, split * 1.45) * Math.PI) / 2) : 0,
       kick: fx.kick ? this.kick : 0,
     };
   }
@@ -399,7 +447,14 @@ export class Rogue {
               : null;
       this.rev++;
     }
-    poweredBounce(b, this.fx, this.kick);
+    if (this.fx) {
+      const event = this.point.effects.at(-1);
+      event.landed = true;
+      poweredBounce(b, this.fx, this.kick);
+      this.burst = { x: b.x, z: b.z, t: this.clock, id: this.fx, sign: this.kick };
+      // Latch this stage for both the receiver and the attacker.
+      this.rev++;
+    }
   }
   step() {
     const b = this.ball,
@@ -434,6 +489,10 @@ export class Rogue {
     }
     if (z * s < 0 && b.z * s >= 0) {
       this.netTime = this.clock;
+      if (this.fx) {
+        this.point.effects.at(-1).net = true;
+        this.rev++;
+      }
       const netHeight = y + (b.y - y) * netTime;
       if (Math.abs(x + (b.x - x) * netTime) < 0.915 && netHeight < 0.1725) {
         crossing(netTime);
@@ -520,6 +579,7 @@ export class Rogue {
       notice: this.notice,
       impact: this.impact,
       fx: this.visual(),
+      burst: this.burst,
       aim: this.aim,
       ball: [round(b.x), round(b.y), round(b.z)],
       pads: this.pads.map((p) => [round(p.x), round(p.hit), round(p.swing)]),
