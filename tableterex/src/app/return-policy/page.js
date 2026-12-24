@@ -40,22 +40,23 @@ export default function ReturnPolicyPage() {
           Return, Refund &amp; Exchange Policy
         </h1>
         <p style={{ fontSize: '0.86rem', opacity: 0.7, marginBottom: '32px' }}>
-          Last updated: December 17, 2026 · Applicable to all orders placed via {SITE_URL}
+          Last updated: December 24, 2026 · Applicable to all orders placed via {SITE_URL}
         </p>
 
         <div style={{ display: 'grid', gap: '20px', lineHeight: 1.7, fontSize: '0.96rem' }}>
           <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
-            <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>1. 7-Day Return &amp; Exchange Window</h2>
+            <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>1. 7-Day Return &amp; Exchange Window (By Mail Only)</h2>
             <p style={{ margin: 0 }}>
-              TableTrex accepts returns and size/model exchanges within <strong>7 calendar days of delivery</strong> across India for both defective/damaged items and unused non-defective products in original, unopened manufacturer packaging with intact seals and labels.
+              TableTrex is an online dispatch store with no walk-in retail counter. We accept returns and size/model exchanges <strong>by mail / insured courier only</strong> within <strong>7 calendar days of delivery</strong> across India for both defective/damaged items and unused non-defective products in original, unopened manufacturer packaging with intact seals and labels.
             </p>
           </section>
 
           <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
-            <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>2. Defective or Transit-Damaged Equipment</h2>
-            <p style={{ margin: 0 }}>
-              If you receive a wrong item, manufacturing defect, or shipping damage, message us on WhatsApp at <strong>+91 72498 21567</strong> or email <strong>hello@tabletrex.in</strong> within 48 hours of delivery with an unboxing photo/video. We arrange free reverse pickup or immediate replacement at zero cost to you.
-            </p>
+            <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>2. Return Shipping Costs</h2>
+            <ul style={{ margin: 0, paddingLeft: '20px', display: 'grid', gap: '8px' }}>
+              <li><strong>Defective, wrong, or transit-damaged item:</strong> Free reverse pickup or replacement at zero cost to you. Message us on WhatsApp at <strong>+91 72498 21567</strong> or email <strong>hello@tabletrex.in</strong> within 48 hours of delivery with an unboxing photo/video.</li>
+              <li><strong>Unused change-of-mind / exchange return (by mail):</strong> Buyer arranges or covers the return courier fee back to our Pune dispatch hub. Zero restocking fees.</li>
+            </ul>
           </section>
 
           <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
@@ -77,7 +78,8 @@ export default function ReturnPolicyPage() {
           <section style={{ background: '#ffffff', padding: '24px', borderRadius: '14px', border: '1px solid rgba(17,17,16,0.1)' }}>
             <h2 style={{ fontSize: '1.2rem', margin: '0 0 10px' }}>5. How to Start a Return or Exchange</h2>
             <p style={{ margin: 0 }}>
-              Return Address: <strong>TableTrex Workshop, Pune, Maharashtra, India</strong>.<br />
+              Return Method: <strong>By mail / insured courier only</strong> (no walk-in store counter). Full return dispatch instructions &amp; Pune address are provided upon return authorization.<br />
+              Location: <strong>TableTrex India, Ghorpadi Peth, Pune, Maharashtra 411042, India</strong><br />
               WhatsApp Support: <strong>+91 72498 21567</strong> · Email: <strong>hello@tabletrex.in</strong>
             </p>
           </section>

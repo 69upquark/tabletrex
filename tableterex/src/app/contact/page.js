@@ -91,11 +91,12 @@ export default function ContactPage() {
             <h2 style={{ fontSize: '1.08rem', margin: '0 0 10px' }}>Workshop &amp; Dispatch Desk</h2>
             <p style={{ margin: '0 0 8px', fontSize: '0.92rem', lineHeight: 1.6 }}>
               <strong>Business Name:</strong> TableTrex India<br />
-              <strong>Location:</strong> Pune, Maharashtra, India<br />
+              <strong>Dispatch Hub:</strong> Ghorpadi Peth, Pune, Maharashtra 411042, India<br />
+              <strong>Store Model:</strong> Online specialist store &amp; dispatch hub (no walk-in retail counter)<br />
               <strong>Hours:</strong> Monday – Saturday, 10:00 AM – 8:00 PM IST
             </p>
             <p style={{ margin: 0, fontSize: '0.88rem', opacity: 0.8 }}>
-              Same-day dispatch on confirmed orders before 2:00 PM IST via Bluedart, Delhivery, or DTDC Insured Air.
+              <strong>How Ordering Works:</strong> Submit an enquiry on the website or message WhatsApp (+91 72498 21567). We confirm live stock, send hologram proof photos, and share your UPI / Bank Transfer details and GST tax invoice before dispatch (flat ₹150 insured courier across India).
             </p>
           </section>
 
