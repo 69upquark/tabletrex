@@ -296,7 +296,7 @@ export default function FloatingConcierge() {
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          aria-label="Ask TrexBot for gear help"
+          aria-label="Direct order enquiry"
           className="trex-concierge-pill"
         >
           <span className="trex-pill-desktop">
@@ -314,7 +314,7 @@ export default function FloatingConcierge() {
             <span style={{ color: '#25D366', display: 'inline-flex' }}>
               <WhatsAppIcon size={15} />
             </span>
-            <span>Ask TrexBot</span>
+            <span>Order Enquiry</span>
           </span>
           <span className="trex-bubble-mobile" aria-hidden="true">
             <span style={{ color: '#25D366', display: 'inline-flex' }}>
