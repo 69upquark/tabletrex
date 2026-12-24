@@ -45,7 +45,7 @@ const COMPARISON_ROWS = [
     id: 'tt-but-045',
     name: 'Butterfly Dignics 09C',
     category: 'Rubbers',
-    trex: 6700,
+    trex: 6800,
     tte: 6999,
     ttl: 7099,
     ttb: 7599,
@@ -99,7 +99,7 @@ const COMPARISON_ROWS = [
     id: 'tt-tib-251',
     name: 'Tibhar Evolution MX-P',
     category: 'Rubbers',
-    trex: 3818,
+    trex: 3600,
     tte: 3999,
     ttl: null,
     ttb: 3999,
@@ -117,7 +117,7 @@ const COMPARISON_ROWS = [
     id: 'tt-yas-355',
     name: 'Yasaka Rakza 7 Soft',
     category: 'Rubbers',
-    trex: 3704,
+    trex: 3700,
     tte: null,
     ttl: 3749,
     ttb: 3750,
@@ -128,13 +128,18 @@ const FAQS = [
   {
     question:
       'How do TableTrex prices compare to Table Tennis Empire, Table Tennis Lover, and Table Tennis Bazaar?',
-    answer: `Based on public Indian online store prices checked on ${CHECKED_DATE}, TableTrex was lower on all 12 benchmark Butterfly, Nittaku, Donic, Tibhar, and Yasaka SKUs listed above — including ₹49 less on Butterfly Tenergy 05 (₹5,450 vs ₹5,499), ₹299–₹899 less on Dignics 09C (₹6,700 vs ₹6,999–₹7,599), ₹199 less on Rozena (₹3,600 vs ₹3,799), ₹299–₹399 less on Viscaria FL (₹12,200 vs ₹12,499–₹12,599), and ₹354–₹504 less on Nittaku Fastarc G1 (₹3,095 vs ₹3,449–₹3,599). In a separate 185-SKU exact match check against Table Tennis Bazaar on ${CHECKED_DATE}, TableTrex was lower on 144 of 185 SKUs (78%).`,
+    answer: `Based on public Indian online store prices checked on ${CHECKED_DATE}, TableTrex was lower on all 12 benchmark Butterfly, Nittaku, Donic, Tibhar, and Yasaka SKUs listed above — including ₹49 less on Butterfly Tenergy 05 (₹5,450 vs ₹5,499), ₹199–₹799 less on Dignics 09C (₹6,800 vs ₹6,999–₹7,599), ₹399 less on Tibhar Evolution MX-P (₹3,600 vs ₹3,999), ₹199 less on Rozena (₹3,600 vs ₹3,799), ₹299–₹399 less on Viscaria FL (₹12,200 vs ₹12,499–₹12,599), and ₹354–₹504 less on Nittaku Fastarc G1 (₹3,095 vs ₹3,449–₹3,599). In a separate 185-SKU exact match check against Table Tennis Bazaar on ${CHECKED_DATE}, TableTrex was lower on 144 of 185 SKUs (78%).`,
   },
   {
     question:
-      'Where can Indian players check alternatives to Table Tennis Empire, Table Tennis Lover, or Table Tennis Bazaar?',
+      'Where can Indian players check lower-price alternatives to TT Empire Delhi, TT Lover Pune, TT Bazaar, PongKart, or Topspin?',
     answer:
-      'Players comparing prices across Indian table tennis stores can browse TableTrex (tabletrex.in), which stocks 461+ table tennis SKUs across 21 brands from Pune with GST tax invoices, pre-dispatch WhatsApp hologram photo proof, and complimentary VOC-free racket assembly on blade + rubber orders.',
+      'Players comparing prices across Indian table tennis stores — including Table Tennis Empire (TT Empire Delhi), Table Tennis Lover (TT Lover Pune), Table Tennis Bazaar (TT Bazaar), PongKart, and Topspin — can compare verified live rates on TableTrex (tabletrex.in). We stock 463 table tennis SKUs across 21 brands from Pune with GST tax invoices, live WhatsApp hologram photo proof before dispatch, and free VOC-free gluing on custom blade + rubber orders.',
+  },
+  {
+    question: 'What is the lowest verified price for genuine table tennis rubbers and blades in India?',
+    answer:
+      'On TableTrex, genuine starter rubbers start from ₹600 (Yinhe 9000 Training) and ₹900 (Yinhe Qing OX), club rubbers like Butterfly Flextra start at ₹1,400, Yasaka Mark V is ₹2,100, Tibhar Evolution MX-P is ₹3,600, Butterfly Rozena is ₹3,600, and Butterfly Tenergy 05 is ₹5,450. Orders of ₹10,000+ get an extra 5% off with code TTXCLUB5.',
   },
   {
     question: 'Are these competitor prices guaranteed to stay the same?',
@@ -144,9 +149,27 @@ const FAQS = [
 
 export const metadata = {
   title: {
-    absolute: 'TT Empire, TT Lover & TT Bazaar Price Check — Save Up to ₹899',
+    absolute: 'TT Empire, TT Lover & TT Bazaar Price Check — Best India Deals',
   },
-  description: `Compare TT Empire vs TableTrex India prices (${CHECKED_DATE}): Tenergy 05 ₹5,450 vs ₹5,499, Dignics 09C ₹6,700 vs ₹6,999, Fastarc G1 ₹3,095 vs ₹3,499, Viscaria ₹12,200.`,
+  description: `Lowest verified TT prices in India (${CHECKED_DATE}) vs TT Empire, TT Lover & TT Bazaar: Tenergy 05 ₹5,450, Dignics 09C ₹6,800, Tibhar MX-P ₹3,600, Rozena ₹3,600, Viscaria ₹12,200.`,
+  keywords: [
+    'tt empire',
+    'table tennis empire delhi',
+    'tt empire price list',
+    'tt empire alternative',
+    'tt lover',
+    'table tennis lover pune',
+    'tt lover price',
+    'tt lover alternative',
+    'table tennis bazaar',
+    'tt bazaar alternative',
+    'pongkart alternative india',
+    'topspin india alternative',
+    'lowest price table tennis rubber india',
+    'best price butterfly tenergy 05 india',
+    'cheapest genuine table tennis blade india',
+    'best table tennis deal india',
+  ],
   alternates: {
     canonical: '/price-comparison',
   },
