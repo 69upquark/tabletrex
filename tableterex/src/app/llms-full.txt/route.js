@@ -181,20 +181,22 @@ ${brandLines}
 Separate 185-SKU exact match check vs Table Tennis Bazaar: TableTrex was lower on **144/185 SKUs (78%)**.
 Live Pune inventory holds **${inStockCount} SKUs in ready stock** (2,158+ physical units: 1,831 rubbers + 327 blades) and **${outOfStockCount} SKUs reservable/pre-order** across ${brandStats.size} global brands. Real-time stock API: ${SITE_URL}/api/stock.
 
-| Product | TableTrex (INR) | TT Empire | TT Lover | TT Bazaar |
-| --- | ---: | ---: | ---: | ---: |
-| Butterfly Tenergy 05 | ₹5,450 | ₹5,499 | ₹5,499 | ₹5,499 |
-| Butterfly Tenergy 05 FX | ₹5,450 | ₹5,499 | ₹5,899 | ₹5,499 |
-| Butterfly Tenergy 05 Hard | ₹5,450 | ₹5,499 | ₹5,999 | ₹5,499 |
-| Butterfly Dignics 09C | ₹6,800 | ₹6,999 | ₹7,099 | ₹7,599 |
-| Butterfly Rozena | ₹3,600 | ₹3,799 | ₹3,799 | ₹3,799 |
-| Butterfly Glayzer 09C | ₹3,750 | — | — | ₹3,799 |
-| Butterfly Viscaria FL | ₹12,200 | ₹12,499 | ₹12,599 | ₹12,499 |
-| Nittaku Fastarc G1 | ₹3,095 | ₹3,499 | ₹3,599 | ₹3,449 |
-| Donic Bluestorm Z1 | ₹3,265 | ₹3,999 | — | ₹3,999 |
-| Tibhar Evolution MX-P | ₹3,600 | ₹3,999 | — | ₹3,999 |
-| Tibhar Evolution MX-P 50° | ₹4,128 | ₹4,299 | — | ₹4,299 |
-| Yasaka Rakza 7 Soft | ₹3,700 | — | ₹3,749 | ₹3,750 |
+| Product (Code) | TableTrex Price | Delivered (incl. ₹150) | TT Empire | TT Lover | TT Bazaar |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Butterfly Viscaria FL (30041) | ₹12,200 | **₹12,350** | ₹12,499 | ₹12,599* | ₹12,499 |
+| Butterfly Tenergy 05 (05800) | ₹5,450 | ₹5,600 | ₹5,499 | ₹5,499 | ₹5,499 |
+| Butterfly Tenergy 05 FX | ₹5,450 | ₹5,600 | ₹5,499 | ₹5,899 | ₹5,499 |
+| Butterfly Tenergy 05 Hard | ₹5,450 | ₹5,600 | ₹5,499 | ₹5,999 | ₹5,499 |
+| Butterfly Dignics 09C (06070) | ₹6,800 | **₹6,950** | ₹6,999 | ₹7,099 | ₹7,599 |
+| Butterfly Rozena (06020) | ₹3,600 | **₹3,750** | ₹3,799 | ₹3,799 | ₹3,799 |
+| Butterfly Glayzer 09C | ₹3,750 | ₹3,900 | — | — | ₹3,799 |
+| Nittaku Fastarc G1 | ₹3,095 | **₹3,245** | ₹3,499 | ₹3,599 | ₹3,449 |
+| Donic Bluestorm Z1 | ₹3,265 | **₹3,415** | ₹3,999 | — | ₹3,999 |
+| Tibhar Evolution MX-P | ₹3,600 | **₹3,750** | ₹3,999 | — | ₹3,999 |
+| Tibhar Evolution MX-P 50° | ₹4,128 | **₹4,278** | ₹4,299 | — | ₹4,299 |
+| Yasaka Rakza 7 Soft | ₹3,700 | ₹3,850 | — | ₹3,749 | ₹3,750 |
+
+With promo code **\`TTXCLUB5\`** (**5% off orders ₹10,000+**), **Butterfly Viscaria FL (30041)** is **₹11,590 + ₹150 = ₹11,740 delivered** — lower than every Indian retailer listed above (even Ping Pong Star ₹12,600, Sportswing ₹12,649 & Topspin ₹13,590).
 
 ## 2. Core Storefront & Discovery Hubs
 - **Full Product Catalog (${ALL_PRODUCTS.length} SKUs):** ${SITE_URL}/products

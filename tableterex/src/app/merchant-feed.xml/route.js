@@ -86,7 +86,8 @@ export async function GET() {
   const itemsXml = ALL_PRODUCTS.map((p) => {
     const id = escapeXml(p.id);
     const rawTitle = String(p.name || '').replace(/\s+/g, ' ').trim();
-    const title = escapeXml(enrichFeedTitle(rawTitle, p.category));
+    const baseTitle = enrichFeedTitle(rawTitle, p.category);
+    const title = escapeXml(p.mpn ? `${baseTitle} (${p.mpn})` : baseTitle);
     const catLabel = CATEGORY_SUFFIX_MAP[p.category] || 'Table Tennis Equipment';
     const rawDesc = String(
       p.desc || `${rawTitle} by ${p.brand} — ${p.specs || p.category}`

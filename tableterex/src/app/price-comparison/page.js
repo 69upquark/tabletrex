@@ -139,7 +139,7 @@ const FAQS = [
   {
     question: 'What is the lowest verified price for genuine table tennis rubbers and blades in India?',
     answer:
-      'On TableTrex, genuine starter rubbers start from ₹600 (Yinhe 9000 Training) and ₹900 (Yinhe Qing OX), club rubbers like Butterfly Flextra start at ₹1,400, Yasaka Mark V is ₹2,100, Tibhar Evolution MX-P is ₹3,600, Butterfly Rozena is ₹3,600, and Butterfly Tenergy 05 is ₹5,450. Orders of ₹10,000+ get an extra 5% off with code TTXCLUB5.',
+      'On TableTrex (even after flat ₹150 insured shipping from Pune), flagship delivered totals beat major Indian stores: Butterfly Viscaria FL (code 30041) is ₹12,200 + ₹150 = ₹12,350 delivered (or ₹11,740 delivered with code TTXCLUB5 on ₹10,000+ orders — beating TT Empire ₹12,499, TT Bazaar ₹12,499, Ping Pong Star ₹12,600, Sportswing ₹12,649 & Topspin ₹13,590), Butterfly Dignics 09C (06070) is ₹6,800 + ₹150 = ₹6,950 delivered, Butterfly Rozena (06020) is ₹3,600 + ₹150 = ₹3,750 delivered, Tibhar Evolution MX-P is ₹3,600 + ₹150 = ₹3,750 delivered, and Nittaku Fastarc G1 is ₹3,095 + ₹150 = ₹3,245 delivered. Starter rubbers start from ₹600 (Yinhe 9000 Training) and ₹900 (Yinhe Qing OX).',
   },
   {
     question: 'Are these competitor prices guaranteed to stay the same?',
