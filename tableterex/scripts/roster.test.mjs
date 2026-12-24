@@ -10,6 +10,9 @@ for (const player of ['Kai', 'Mira', 'Yuna', 'Ezra', 'Rex']) {
     const portrait = asset(id + '.png');
     assert.equal(portrait.readUInt32BE(16), portrait.readUInt32BE(20));
     assert.ok(portrait.readUInt32BE(16) >= 128);
+    const card = asset(id + '.webp');
+    assert.equal(card.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(card.length < 100_000);
     if (player === 'Kai') return; // Original model and stroke tests live in kai.test.mjs.
     const bytes = asset(id + '.glb');
     assert.ok(bytes.length < 1_000_000);

@@ -35,16 +35,8 @@ export function Orb({ id }) {
   );
 }
 export function Face({ hero }) {
-  if (hero === 'Ezra') return <div className="rr-face rr-ezra" />;
-  const i = ['Kai', 'Mira', 'Yuna', 'Rex'].indexOf(hero);
-  return i < 0 ? (
-    <Portrait name={hero} />
-  ) : (
-    <div
-      className="rr-face"
-      style={{ backgroundPosition: ((178 + i * 333) / 1368) * 100 + '% 25%' }}
-    />
-  );
+  if (!Object.hasOwn(heroes, hero)) return <Portrait name={hero} />;
+  return <div className="rr-face" style={{ '--player': 'url(/rally/players/' + hero.toLowerCase() + '.webp)' }} />;
 }
 export function Index({ close, journal, tryBall }) {
   const [page, change] = useState('tiers');

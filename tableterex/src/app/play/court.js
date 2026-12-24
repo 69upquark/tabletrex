@@ -211,11 +211,11 @@ export function court(canvas, options, source, preview = false) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const camera = new T.PerspectiveCamera(38, 1, 0.01, 25);
   const scene = new T.Scene();
-  scene.add(new T.HemisphereLight(0xfff4e7, 0xd5b8ac, 1.65));
-  const sun = new T.DirectionalLight(0xffe4c3, 2.55);
-  sun.position.set(-3, 5, 1);
+  scene.add(new T.HemisphereLight(0xfff8ee, 0xc8b9b5, 1.42));
+  const sun = new T.DirectionalLight(0xffe6ca, 2.58);
+  sun.position.set(-3, 4, 2.65);
   scene.add(sun);
-  const edge = new T.DirectionalLight(0xffecdb, 2);
+  const edge = new T.DirectionalLight(0xffdeb4, 1.86);
   edge.position.set(2, 2, -3);
   scene.add(edge);
   scene.add(g);
@@ -266,6 +266,10 @@ export function court(canvas, options, source, preview = false) {
     if (options.doubles && source.kai) partner = doublesPartner(source.second || source.kai, club);
     const partnerFeet = partner && softShadow(scene, 1.55, 1, 0.61);
     const ball = find('Ball');
+    // Keep a readable warm highlight without changing the net or boundary paint.
+    ball.material = ball.material.clone();
+    ball.material.roughness = .56;
+    ball.material.emissive.set(0x423729);
     const powers=options.rogue ? powerFX(scene,camera,renderer) : null;
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
     const nearFeet = softShadow(scene, 1.5, 0.92, 0.63);

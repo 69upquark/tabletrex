@@ -167,12 +167,15 @@
   box-shadow: 0 0 0 3px var(--orange);
 }
 .rr-face {
-  background: url(/rally/rogue/heroes.webp) 0 25% /550% auto;
+  background:
+    var(--player) center top / cover no-repeat,
+    linear-gradient(120deg, #201b18 12%, #a27652 25%, #47372d 40%, #2d2521 64%, #925335);
+  transition: transform .25s ease;
   width: 100%;
   aspect-ratio: 304/476;
 }
-.rr-cast .rr-face {
-  background-position-y: 34% !important;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .rr-cast button:hover .rr-face { transform: scale(1.035); }
 }
 .rr-cast b {
   display: block;
@@ -291,9 +294,6 @@
   box-shadow: 0 10px 35px #0009;
   object-fit: cover;
   width: 100%;
-}
-.rr-vs .rr-face {
-  background-position-y: 34% !important;
 }
 .rr-page.rr-draw {
   flex-direction: row;
@@ -641,7 +641,6 @@
   }
   .rr-cast .rr-face {
     aspect-ratio: 1.25;
-    background-position-y: 28% !important;
   }
   .rr-cast button {
     border-radius: 12px;
@@ -736,7 +735,6 @@
   }
   .rr-cast .rr-face {
     aspect-ratio: 0.98;
-    background-position-y: 27% !important;
   }
   .rr-heroes > h2 {
     display: none;
@@ -930,12 +928,7 @@
 }
 
 /* In-flight effects and the selectable real-time ball lab */
-.rr .rr-face.rr-ezra {
-  background:
-    url(/rally/rogue/ezra.webp) center top / 100% auto no-repeat,
-    linear-gradient(116deg, #292320 15%, #916c50 28%, #3d332d 42%, #322720 60%, #815039);
-  background-position-y: 0% !important;
-}
+
 .rr-heroes .rr-cast {
   width: min(91vw, 156vh, 1650px);
 }
@@ -1040,6 +1033,12 @@
   right: auto;
   white-space: nowrap;
 }
+@media (orientation: landscape) and (min-width: 680px) {
+  .rr-lab .rr-effect {
+    left: max(16%, 136px);
+    transform: none;
+  }
+}
 .rr-lab-back,
 .rr-lab-speed {
   position: absolute;
@@ -1103,7 +1102,6 @@
   }
   .rr-heroes .rr-face {
     aspect-ratio: 0.74;
-    background-position-y: 31% !important;
   }
   .rr-heroes nav button,
   .rr-lab button {

@@ -8,7 +8,7 @@ const models = new Map();
 export function loadPlayer(name) {
   if (!models.has(name)) {
     const url = name === 'Kai' ? '/rally/kai-v2.glb' : '/rally/players/' + name.toLowerCase() + '.glb';
-    models.set(name, new GLTFLoader().loadAsync(url).then(asset => {
+    models.set(name, new GLTFLoader().loadAsync(url + '?studio=1').then(asset => {
       // The rigs share bone names, but retain the artist's object names in Blender.
       asset.scene.getObjectByName(name + '_Rig').name = 'Kai_Rig';
       asset.scene.getObjectByName(name).name = 'Kai';
@@ -46,6 +46,28 @@ function noise() {
   map.needsUpdate = true;
   return map;
 }
+// Blend sheet colours back into the direct lighting so a lowered head still
+// reads against the dark wall. The rim follows the windows during side replays.
+function dress(actor) {
+  const model = actor.getObjectByName('Kai');
+  model.frustumCulled = false;
+  const material = model.material = model.material.clone();
+  material.roughness = 0.79;
+  material.customProgramCacheKey = () => 'studio-player';
+  material.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+      vec3 studioN = inverseTransformDirection(normal, viewMatrix);
+      float sky = smoothstep(-.52, .82, studioN.y);
+      float wrap = smoothstep(-.8, .87, dot(studioN, normalize(vec3(-.6,.55,.64))));
+      float grazing = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
+      float rim = grazing * grazing * smoothstep(-.15,.85, dot(studioN,normalize(vec3(.8,.65,-.46))));
+      vec3 soft = diffuseColor.rgb * (.74 + .34*wrap + .19*sky);
+      outgoingLight = mix(outgoingLight, soft, .62)
+        + vec3(1.,.70,.4) * rim * (.085 + diffuseColor.rgb*.43);
+      #include <opaque_fragment>`);
+  };
+}
+
 function grain(m, tex, kind) {
   m.customProgramCacheKey = () => kind;
   m.onBeforeCompile = (shader) => {
@@ -60,20 +82,29 @@ function grain(m, tex, kind) {
       rubber: `vec2 uvGrain=localPoint.xy;
         float n=texture2D(grain,uvGrain*2.3).r;
         float fine=texture2D(grain,uvGrain*5.1).r;
-        diffuseColor.rgb*=0.04+0.87*n+0.31*fine;
-        diffuseColor.rgb+=vec3(0.035,0.019,0.016)*smoothstep(-0.07,0.082,uvGrain.y);`,
+        float bevel=smoothstep(.062,.079,length(uvGrain));
+        diffuseColor.rgb*=.92+1.13*(n-.83)+.54*(fine-.83)+.16*bevel;
+        diffuseColor.rgb+=vec3(.018,.008,.006)*smoothstep(-.07,.082,uvGrain.y);`,
       timber: 'float n=texture2D(grain,localPoint.xy*vec2(8.,0.35)).r; diffuseColor.rgb*=0.38+0.74*n;',
       fabric: 'float n=texture2D(grain,localPoint.xy*4.).r; diffuseColor.rgb*=0.85+0.22*n;',
       court: `float n=texture2D(grain,localPoint.xz*1.6).r;
-       float shade=1.-0.3*exp(-abs(localPoint.z)*15.);
-       float glow=0.22*smoothstep(-0.85,0.88,-localPoint.x-localPoint.z*.36);
-       diffuseColor.rgb*=(0.35+0.51*n+glow)*shade;`,
+       float shade=1.-.42*exp(-abs(localPoint.z)*11.);
+       float glow=.33*smoothstep(-.85,.88,-localPoint.x-localPoint.z*.36);
+       float edge=1.-smoothstep(.0,.052,.7625-abs(localPoint.x));
+       diffuseColor.rgb*=(.26+.66*n+glow+.12*edge)*shade;`,
+      oak: `vec2 p=localPoint.xz;
+        float n=texture2D(grain,p*vec2(2.,.075)).r;
+        diffuseColor.rgb*=.23+.88*n;`,
+      leaves: `float tip=smoothstep(-.45,.72,localPoint.y);
+        diffuseColor.rgb*=mix(vec3(.34,.43,.41),vec3(1.45,1.24,.85),tip);`,
       floor: `vec2 p=localPoint.xz;
        float n=texture2D(grain,p*.54).r+texture2D(grain,p*.043).r;
        vec2 w=fract(vec2((p.x+.48*p.y)*.8,p.y*.53));
        vec2 margin=smoothstep(vec2(.012),vec2(.096),min(w,1.-w));
        float patches=margin.x*margin.y*(1.-smoothstep(-3.9,-0.75,p.x-.28*p.y));
-       diffuseColor.rgb*=vec3(.09+.188*n)+vec3(.94,.67,.39)*patches;
+       vec2 tile=abs(fract(p*.84)-.5);
+       float joint=smoothstep(.496,.5,max(tile.x,tile.y));
+       diffuseColor.rgb*=vec3(.51+.53*(n-1.66)-.08*joint)+vec3(1.05,.77,.49)*patches;
        diffuseColor.rgb*=.46+.54*smoothstep(-5.6,-3.0,p.y);
        diffuseColor.rgb*=.58+.42*smoothstep(.0,.74,4.25-abs(p.x));
        diffuseColor.rgb*=1.-.48*exp(-5.*pow(abs(3.9-abs(p.x)),2.));`,
@@ -104,9 +135,15 @@ export function assemble(source, style, character = 'Kai') {
     Jersey: 'fabric',
     Surface: 'court',
     Concrete: 'floor',
+    Oak: 'oak',
+    Fern: 'leaves',
   })) {
     grain(palette.get(id), tex, kind);
   }
+  palette.get('Surface').color.set(0x0a506d);
+  palette.get('Surface').metalness = 0;
+  palette.get('Surface').roughness = .83;
+  palette.get('Concrete').roughness = .67;
   palette
     .get('Jersey')
     .color.set(
@@ -157,15 +194,12 @@ export function assemble(source, style, character = 'Kai') {
     m.material.onBeforeCompile = old.onBeforeCompile;
     m.material.customProgramCacheKey = old.customProgramCacheKey;
   });
-  // Kai includes his own hand and skin. Other opponents retain the original club rig.
+  // All five Blender athletes have a dedicated hand rig.
   if (source.kai) {
     scene.remove(find('RallyRig'));
     opponent.remove(opponent.getObjectByName('Grip'));
     const actor = clone(source.kai.scene);
-    const model = actor.getObjectByName('Kai');
-    model.frustumCulled = false;
-    model.material = model.material.clone();
-    model.material.roughness = 0.84;
+    dress(actor);
     actor.getObjectByName('Kai_Rig').name = 'RallyRig';
     scene.add(actor);
   }
@@ -365,6 +399,7 @@ export function athlete(club, style) {
 // local coordinates as the far athlete, then turn the completed pose around.
 export function replayPlayer(source, handedness) {
   const actor = clone(source.scene);
+  dress(actor);
   const find = name => actor.getObjectByName(name);
   find('Kai_Rig').name = 'RallyRig';
   const mixer = new T.AnimationMixer(actor);
@@ -407,22 +442,13 @@ export function replayPlayer(source, handedness) {
   };
 }
 
-// The second opponent shares Kai's geometry. Its animation mixer is scoped
+// The second opponent shares the cached model. Its animation mixer is scoped
 // to its own skeleton so duplicate bone names never affect the first player.
 export function doublesPartner(source, club) {
   const scene = clone(source.scene);
   const find = name => scene.getObjectByName(name);
   find('Kai_Rig').name = 'RallyRig';
-  const model = find('Kai');
-  model.frustumCulled = false;
-  model.material = model.material.clone();
-  if (model.material.vertexColors) model.material.onBeforeCompile = shader => {
-    shader.vertexShader = shader.vertexShader.replace('#include <color_vertex>',
-      `#include <color_vertex>
-       if (vColor.g > vColor.r * 1.6 && vColor.b > vColor.r * 1.4) {
-         vColor.rgb = vec3(vColor.g * 2.4, vColor.g * 0.44, vColor.r);
-       }`);
-  };
+  dress(scene);
   const mixer = new T.AnimationMixer(scene);
   mixer.clipAction(source.animations[0]).play();
   const play = athlete({ scene, find, opponent: club.opponent.clone(), mixer, kai: true }, 'Kai');
