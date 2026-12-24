@@ -423,16 +423,6 @@ export function getProductJsonLd(product) {
       url,
       priceCurrency: 'INR',
       price: price.toFixed(2),
-      ...(mrpPrice > price
-        ? {
-            priceSpecification: {
-              '@type': 'UnitPriceSpecification',
-              priceType: 'https://schema.org/StrikethroughPrice',
-              price: mrpPrice.toFixed(2),
-              priceCurrency: 'INR',
-            },
-          }
-        : {}),
       priceValidUntil: '2027-12-31',
       validFrom: '2026-12-17',
       availability:
