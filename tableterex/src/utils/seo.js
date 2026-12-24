@@ -277,7 +277,7 @@ export function getHomePageJsonLd() {
         description:
           'Official TableTrex India store in Pune, Maharashtra for 461+ genuine table tennis blades, rubbers, match rackets, and 3-star balls across 21 global brands.',
         inLanguage: 'en-IN',
-        dateModified: '2026-12-20T12:00:00.000Z',
+        dateModified: '2026-12-24T10:30:00.000Z',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${SITE_URL}/#organization` },
         primaryImageOfPage: { '@type': 'ImageObject', url: absoluteUrl(DEFAULT_OG_IMAGE) },
@@ -512,7 +512,7 @@ export function getProductJsonLd(product) {
         url,
         name: `${product.name} — ${product.price} | ${SITE_NAME}`,
         inLanguage: 'en-IN',
-        dateModified: '2026-12-20T12:00:00.000Z',
+        dateModified: '2026-12-24T10:30:00.000Z',
         isPartOf: { '@id': `${SITE_URL}/#website` },
         about: { '@id': `${url}#product` },
         speakable: {
