@@ -1,3 +1,4 @@
+import { pressure } from "./encounters.mjs";
 import { mutationDamage, mutationReach, mutateLanding } from "./mutations.mjs";
 import { onLanding, resolvePoint } from "./momentum.mjs";
 import { powerBounce, maxCharge } from "./techniques.mjs";
@@ -219,7 +220,7 @@ export function charge(r) {
   const cadence = f.tactic==="Tempo" ? Math.min(2,f.cadence) : f.cadence;
   return enraged(r) || nth === 1 || nth % cadence === 0 ? f.element : null;
 }
-export const pot = (r) => (trial(r)?.[0] === "High stakes" ? 25 : 15) +
+export const pot = (r) => pressure(r) + (trial(r)?.[0] === "High stakes" ? 25 : 15) +
   (trial(r)?.[0] === "Blackout" ? 8 : 5) * Math.min(3, Math.floor((r.returns || 0) / 3));
 function damage(r, i, amount, reason, ignore = false) {
   const p = r.team[i],
@@ -490,7 +491,8 @@ export function settle(r, winner, cause, fault = false) {
     a.heat = Math.max(8, a.heat);
   }
   if (!fault) {
-    const recovery = (strike?.rubber === "Vampire" ? (d.poison ? 15 : 10) : 0) +
+    const recovery = (r.road?.match?.event === "cursed" ? 6 : 0) +
+      (strike?.rubber === "Vampire" ? (d.poison ? 15 : 10) : 0) +
       (!winner && owns(r,"Blood Sponge") && r.returns >= 4 ? 6 : 0) +
       (!winner && r.road?.blade === "Cedar" && strike?.stroke === "Block" ? 4 : 0) +
       (fx.lifesteal || 0) + (a.shield && a.perks.includes("Rooted") ? 8 : 0);

@@ -231,7 +231,34 @@ const floor = {
   `,
 };
 
-export function courtMaterials(palette, tex, tableScale = 1) {
+// Project the lower part of the same photograph across the horizontal floor.
+// Both surfaces meet at z = -5.485. Compress the nearest strip to keep the
+// texture inside the photo under the table and on portrait displays.
+const venueFloor = {
+  declarations: 'uniform sampler2D hallPhoto; uniform float seam;',
+  albedo: `
+    vec2 p = localPoint.xz;
+    float depth = max(1., 2.76 - p.y);
+    float spread = 8.245 / depth;
+    float u = .5 + p.x * spread / 8.6;
+    float t = max(0., spread - 1.) * .299;
+    float v = seam / (1. + t / seam + pow(t / seam, 2.));
+    // Soften far reflections as they approach the camera. A rougher
+    // foreground avoids stretched highlights on very tall viewports.
+    float nearFloor = smoothstep(-1.8, 1.9, p.y);
+    vec2 sampleUV = vec2(1.-abs(mod(u,2.)-1.), v);
+    vec3 photo = texture2D(hallPhoto, sampleUV, nearFloor * 4.8).rgb;
+    vec3 base = texture2D(hallPhoto, vec2(.5, .12), 5.).rgb;
+    photo = mix(photo, base, nearFloor * .83);
+    float grit = texture2D(grain, p*.51).r - .5;
+    vec2 feet = abs(p) - vec2(.575*tableScale, 1.06);
+    float ao = 1. - .68*exp(-10.*length(feet));
+    ao *= .52 + .48*smoothstep(0.,.88,4.25-abs(p.x));
+    diffuseColor.rgb = photo * ao * (.81 - .21 * nearFloor + .23 * grit);
+  `,
+};
+
+export function courtMaterials(palette, tex, tableScale = 1, venue) {
   const grain = { value: tex };
   const uniforms = { grain, tableScale: { value: tableScale } };
   const ballPoint = new T.Vector3();
@@ -242,11 +269,14 @@ export function courtMaterials(palette, tex, tableScale = 1) {
     Slats: 'slats', Fern: 'leaves', Surface: 'court', Concrete: 'floor',
   };
   for (const [id, key] of Object.entries(uses)) {
-    const pass = key === 'court' ? table : key === 'floor' ? floor : finishes[key];
-    shade(palette.get(id), key, {
+    const roomFloor = key === 'floor' && venue;
+    const pass = roomFloor ? venueFloor : key === 'court' ? table : key === 'floor' ? floor : finishes[key];
+    shade(palette.get(id), roomFloor ? 'venue-floor' : key, {
       ...pass,
       declarations: 'uniform sampler2D grain; uniform float tableScale;\n' + (pass.declarations || ''),
-      uniforms: key === 'court'
+      uniforms: roomFloor
+        ? { ...uniforms, hallPhoto: { value: venue.map }, seam: { value: venue.seam } }
+        : key === 'court'
         ? { ...uniforms, ballPoint: { value: ballPoint }, ballGlow: { value: ballGlow } }
         : uniforms,
     });

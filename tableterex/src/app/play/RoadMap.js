@@ -53,6 +53,7 @@ function Atlas({ r, area, selected, select, available }) {
             : n.id === r.road.active || available.includes(n.id)
               ? "open"
               : "future";
+          const room = n.id === r.road.active ? r.road.match?.event : encounter(n);
           const name = n.kind === "boss" ? floors[n.opponent].name : locations[n.kind];
           return (
             <button
@@ -63,6 +64,7 @@ function Atlas({ r, area, selected, select, available }) {
                 name +
                 " · stop " +
                 (n.step + 1) +
+                (room ? " · " + encounters[room][0] : "") +
                 (won ? " · cleared" : status === "open" ? " · available" : "")
               }
               style={{ left: n.x / 10.8 + "%", top: n.y / 5.4 + "%" }}
@@ -73,6 +75,9 @@ function Atlas({ r, area, selected, select, available }) {
                 {won ? "✓ " : ""}
                 {name}
               </span>
+              {room && !won && <strong className="rt-room-tag" style={{"--room":encounters[room][3]}}>
+                ✦ {encounters[room][2]}
+              </strong>}
             </button>
           );
         })}
@@ -244,11 +249,11 @@ function Headquarters({ r, act, close, reset, options, pick, legacy, initial }) 
 function Destination({ r, node, allowed, go, refocus, area }) {
   const live = current(r),
     playing = live?.id === node.id;
-  const foe = battle(node) && (playing ? r.road.foe : opponent(r, node));
+  const foe = (battle(node) || playing) && (playing ? r.road.foe : opponent(r, node));
   const rule = foe && trials[foe.rule];
   const boss = node.kind === "boss";
-  const special = encounter(node);
-  const title = boss ? districts[area].venue : locations[node.kind];
+  const special = playing ? r.road.match?.event : encounter(node);
+  const title = playing && special ? encounters[special][0] : boss ? districts[area].venue : locations[node.kind];
   const wave = node.kind === "street" && (!playing || !r.road.wave);
   return (
     <aside className="rt-dest" aria-live="polite">
@@ -263,7 +268,10 @@ function Destination({ r, node, allowed, go, refocus, area }) {
             <p>{briefing[node.kind]}</p>
           </div>
         )}
-        {node.kind === "rival" && (
+        {special && (playing || !allowed) && <p className="rt-room-note" style={{"--room":encounters[special][3]}}>
+          ✦ {encounters[special][0]} · {encounters[special][1]}
+        </p>}
+        {node.kind === "rival" && !playing && (
           <p>
             Ezra · {r.road.rivals} previous wins · +{r.road.delay * 5} HP from delays
           </p>
@@ -320,15 +328,14 @@ function Destination({ r, node, allowed, go, refocus, area }) {
       {allowed || playing ? (
         foe ? (
           <div className="rt-options">
-          <button className="rl-primary" onClick={() => go(0, true)}>
-            {playing ? "Continue" : !complete(r) ? "Start run" : boss ? "Play final" : "Play match"} →
-          </button>
-          {!playing && special && <button className="mx-event" onClick={() => go(1, true)}>
-            {encounters[special][0]}<small>{encounters[special][1]}</small>
-          </button>}
+            {!playing && special && <RoomButton id={special} play={() => go(1, true)} />}
+            <button className="rl-primary" onClick={() => go(0, true)}>
+              {playing ? "Continue" : !complete(r) ? "Start run" : boss ? "Play final" : special ? "Standard match" : "Play match"} →
+            </button>
           </div>
         ) : (
           <div className="rt-options">
+            {special && <RoomButton id={special} play={() => go(2, true)} />}
             {choices(r, node).map((o, i) => (
               <button key={i} disabled={o.disabled} onClick={() => go(i, false)}>
                 {o.label}
@@ -360,7 +367,15 @@ function Destination({ r, node, allowed, go, refocus, area }) {
   );
 }
 
+function RoomButton({ id, play }) {
+  const [name, rule, , color] = encounters[id];
+  return <button className="rt-event" style={{"--room":color, "--art":`url(/rally/rooms/${id}-preview.webp)`}} onClick={play}>
+    <strong>{name} →</strong><small>{rule}</small>
+  </button>;
+}
+
 export default function RoadMap({
+  rooms, showRooms, tryRoom,
   r,
   act,
   play,
@@ -389,7 +404,7 @@ export default function RoadMap({
   if (guide) return <BuildGuide r={r} act={act} pair={guide} close={() => show(null)} />;
   return (
     <div className="rt-page">
-      <div className="rt-wrap">
+      <div className="rt-wrap" inert={rooms}>
         <div className="rt-bar">
           <button onClick={exit} aria-label="Back to lobby">
             ←
@@ -425,6 +440,7 @@ export default function RoadMap({
           <div className="rt-board">
             <div className="rt-strip">
               <b>{districts[area].name}</b>
+              <button className="rt-rooms-btn" onClick={() => showRooms(true)}>✦ Special rooms</button>
               <span>{w.rep[area]} rep</span>
               <span>{visited(r, area).length}/8 stops</span>
             </div>
@@ -469,6 +485,16 @@ export default function RoadMap({
           <button onClick={friends}>Multiplayer ↗</button>
         </div>
       </div>
+      {rooms && <div className="rl-cover">
+        <section className="rt-hq rt-rooms" role="dialog" aria-modal="true" aria-label="Special rooms" onKeyDown={e => { if (e.key === "Escape") showRooms(false); }}>
+          <div><h3>Special rooms</h3><button autoFocus onClick={() => showRooms(false)}>Back to map</button></div>
+          <p>Practice with full HP. Your run stays saved.</p>
+          <div className="rt-options">
+            {Object.keys(encounters).map(id => <RoomButton key={id} id={id} play={() => tryRoom(id)} />)}
+          </div>
+          <p>To earn rewards, choose a ✦ room on your route from stop 3.</p>
+        </section>
+      </div>}
       {panel && (
         <Headquarters
           initial={panel}

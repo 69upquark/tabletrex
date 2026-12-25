@@ -285,15 +285,23 @@ function finishStop(r, n, note) {
     }
   }
 }
-export const encounters = {
-  underground: ["Underground TT Club", "Double prize · stronger opponent with +20 HP"],
-  gold: ["Golden Table", "1 coin per return, up to 15 · rival gets Armor"],
-  survival: ["Survival Room", "Reach 15 rally returns and win the match for a bonus relic"],
-  mystery: ["Mystery Challenger", "Random opponent, gear and fusion · +8 coins"],
-};
+export { encounters } from "./encounters.mjs";
+const rotation = ["survival", "gold", "mystery", "underground"];
 export function encounter(n) {
+  if (n.kind === "shop") return "cursed";
   if (!n.step || n.kind === "boss" || n.kind === "street" || !battle(n)) return null;
-  return Object.keys(encounters)[(Number(n.id[0]) + n.step + n.lane) % 4];
+  // The rival always offers the room missing from the three stop-3 branches.
+  const slot = n.kind === "rival" ? 3 : n.lane;
+  return rotation[(Number(n.id[0]) + slot) % rotation.length];
+}
+
+export function exhibition(r, event) {
+  if (!rotation.includes(event) && event !== "cursed") throw new Error("Unknown special room");
+  const copy = structuredClone(r);
+  const n = nodes(copy).find(node => encounter(node) === event);
+  copy.team[0].hp = 100;
+  enterMatch(copy, n, 0, event);
+  return copy;
 }
 function enterMatch(r, n, wave = 0, event = null) {
   const w = r.road,
@@ -303,6 +311,9 @@ function enterMatch(r, n, wave = 0, event = null) {
     f.hp += 20;
     f.level = Math.min(5, f.level + 1);
     f.prize *= 2;
+  } else if (event === "cursed") {
+    f.FH = "Vampire";
+    f.element = "Venom";
   } else if (event === "gold") f.tactic = "Armor";
   else if (event === "mystery") {
     const index = (n.roll + 1) % 5;
@@ -337,6 +348,7 @@ export function claim(r) {
   if (n.kind === "street" && !w.wave) return enterMatch(r, n, 1);
   r.coins += w.foe.prize;
   const bonus = [];
+  if (w.match?.event === "cursed") bonus.push("Cursed Shop · " + award(r, n));
   if (w.match?.survived) bonus.push("Survival · " + award(r, n));
   if (n.kind === "rival") w.rivals++;
   if (["elite", "secret", "street"].includes(n.kind)) {
@@ -499,7 +511,7 @@ export function choices(r, n) {
         const discount = Number(rich) + (w.relics.includes("Club Pass") ? 2 : 0);
         for (const offer of r.offers) offer.cost = Math.max(1, offer.cost - discount);
       });
-      add("Cursed shop", "Pay 18 HP for " + reward, () => {
+      add("Buy a relic", "Pay 18 HP for " + reward, () => {
         p.hp -= 18;
         return award(r, n);
       }, 0, p.hp <= 18);
@@ -533,6 +545,7 @@ export function travel(r, id, index = 0) {
   const n = nodes(r).find((node) => node.id === id);
   if (!["map", "intro"].includes(r.phase) || !unlocked(r, n)) return;
   if (battle(n)) return enterMatch(r, n, 0, index === 1 ? encounter(n) : null);
+  if (n.kind === "shop" && index === 2) return enterMatch(r, n, 0, "cursed");
   const option = choices(r, n)[index];
   if (!option || option.disabled) return;
   r.road.active = id;

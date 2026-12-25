@@ -1,5 +1,7 @@
 import MatchReactions from './MatchReactions';
 import { useCallback, useState, useEffect, useRef } from "react";
+import { encounters, roomStatus } from "./encounters.mjs";
+import { loadVenue, specialCourt } from "./specialCourt";
 import { MutationPick, RallyGuide, RallyMeter } from "./Momentum";
 import { chooseMutation, equipped, frenzy } from "./momentum.mjs";
 import { PowerList, ShotMeter } from "./PowerShots";
@@ -23,8 +25,7 @@ function hud(g) {
   const m = r.road?.match;
   return {
     combo: r.combo, stage: g.stage, builds: m?.builds, mutation: m?.mutation, rivalMutation: m?.rivalMutation,
-    sideGoal: m?.event === "survival" ? m.survived ? "Relic secured" : "Survive · " + r.returns + "/15"
-      : m?.event === "gold" ? "Gold · " + m.gold + "/15" : null,
+    sideGoal: roomStatus(r),
     timed: g.timedServe,
     timeServe: r.road && g.phase === "toss" && g.ball.vy < 0 && g.ball.y <= .51,
     slot:r.road?.selected, drawn:r.road?.dealt === r.road?.selected, energy:r.road?.charge, armed:!!g.armedMove, rage:enraged(r),
@@ -41,10 +42,10 @@ function hud(g) {
     cue: g.cue?.until > g.time ? g.cue.text : "",
   };
 }
-export default function CombatMatch({ initial, options, exit, finish, practice }) {
+export default function CombatMatch({ initial, options, exit, finish, practice, exhibition }) {
   const [g] = useState(() => {
     const duel = practice ? Duel.practice(practice, options) :
-      new Duel(structuredClone(initial), options, checkpoint);
+      new Duel(structuredClone(initial), options, exhibition ? undefined : checkpoint);
     duel.sound = courtSound(options.volume);
     return duel;
   });
@@ -194,10 +195,14 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         pause(true);
       };
     const names = ["pointerdown", "pointermove", "pointerup", "pointercancel"];
-    loadClub(rival.name, options.player)
-      .then((source) => {
+    const room = g.r.road?.match.event;
+    Promise.all([loadClub(rival.name, options.player), room && loadVenue(room)])
+      .then(([source, venue]) => {
         if (disposed) return;
-        view = court(el, { ...g.o, combatFX, solar: equipped(g.r, options.player, "Solar") }, source);
+        view = court(el, {
+          ...g.o, combatFX, venue, decorate: room && specialCourt(room),
+          solar: equipped(g.r, options.player, "Solar"),
+        }, source);
         g.save(g.r);
         show("");
         names.forEach((n) => el.addEventListener(n, pointer));
@@ -220,6 +225,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       window.removeEventListener("blur", blur);
     };
   }, [g, options, rival, finish, pause]);
+  const room = initial?.road?.match?.event;
   const { phase, tag, team, result: e } = ui,
     own = phase === "serve";
   return (
@@ -244,8 +250,8 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         ))}
       </div>
       <div className="rc-center">
-        <button aria-label="Pause" onClick={() => pause(true)}>
-          {practice ? "Practice" : initial.road ? "Stop " + (complete(initial)+1) : "Floor 0" + (initial.floor + 1)} <span aria-hidden="true">Ⅱ</span>
+        <button data-room={room} aria-label="Pause" onClick={() => pause(true)}>
+          {room ? encounters[room][2] : practice ? "Practice" : initial.road ? "Stop " + (complete(initial)+1) : "Floor 0" + (initial.floor + 1)} <span aria-hidden="true">Ⅱ</span>
         </button>
         <b>
           Rally damage <span>{ui.pot}</span>
@@ -261,7 +267,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       </div>}
       {ui.mutation && <div className="mx-effects mx-rival"><span>{ui.rivalMutation}</span></div>}
       <div className="rc-bottom">
-        {own && initial?.road && !initial.road.path.length && !g.r.point &&
+        {own && !room && initial?.road && !initial.road.path.length && !g.r.point &&
           <p className="ps-hint">Tap again on the drop for shield · Left-click power · Right-click flip</p>}
 
         {phase === "break" ? (
@@ -317,7 +323,9 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
             {menu === "pause" && (
               <>
                 {initial?.road && <>
-                  <b>{districts[region(initial)].name} · {locations[current(initial).kind]}</b>
+                  {room ? <><b>{encounters[room][0]} · {exhibition ? "Practice" : "Stop " + (complete(initial)+1)}</b>
+                    <p>{encounters[room][1]}</p></> :
+                    <b>{districts[region(initial)].name} · {locations[current(initial).kind]}</b>}
                   <RallyGuide r={g.r} />
                   <PowerList r={g.r} locked={ui.armed} player={options.player} select={slot=>{
                     if(g.armedMove) return;
@@ -360,7 +368,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
                 </button>
               </>
             )}
-            <button onClick={exit}>{practice ? "Back to gallery" : "Back to lobby"}</button>
+            <button onClick={exit}>{exhibition ? "Back to rooms" : practice ? "Back to gallery" : "Back to lobby"}</button>
           </div>
         </div>
       )}

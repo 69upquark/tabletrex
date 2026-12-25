@@ -17,7 +17,7 @@ import { initShots } from "./techniques.mjs";
 import { PowerTraining } from "./PowerShots";
 import { MatchStats } from "./Momentum";
 import RoadMap from "./RoadMap";
-import { startRoad, afterPick, current, leave, claim, bank, complete, districts, region } from "./road.mjs";
+import { exhibition, startRoad, afterPick, current, leave, claim, bank, complete, districts, region } from "./road.mjs";
 import { possible } from "./fusion.mjs";
 import { kits } from "./combatKits.mjs";
 import { BuildGuide, RecipePicker } from "./Fusion";
@@ -322,11 +322,14 @@ function MapScreen({ r, start, act, children, gallery, browse, practice }) {
 export default function Combat({ options, exit, pick, friends }) {
   const [classic] = useState(()=>restore(key));
   const [gallery, browse] = useState(null);
+  const [rooms, showRooms] = useState(false);
+  const [demoRoom, setRoom] = useState(null);
   const [demo, practice] = useState(null);
   const [r, set] = useState(restore),
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
-  useCourtMusic("battle", !live && !demo);
+  useCourtMusic("battle", !live && !demo && !demoRoom);
+  const closeRoom = useCallback(() => setRoom(null), []);
   const finishMatch = useCallback((next) => {
     set(next);
     play(false);
@@ -346,6 +349,7 @@ export default function Combat({ options, exit, pick, friends }) {
   };
   const map = ["map", "ready", "settled", "intro"].includes(r.phase);
   const end = ["won", "lost", "ko"].includes(r.phase);
+  if (demoRoom) return <CombatMatch initial={demoRoom} exhibition options={options} exit={closeRoom} finish={closeRoom} />;
   if (demo) return <CombatMatch practice={demo} options={options}
     exit={() => { browse(demo); practice(null); }} />;
   if (live)
@@ -359,7 +363,8 @@ export default function Combat({ options, exit, pick, friends }) {
     );
   if (r.road && map && !confirm) return <RoadMap
     key={r.seed+"-"+complete(r)}
-    {...{r,act,play,exit,friends,options,pick,gallery,browse,practice}}
+    {...{r,act,play,exit,friends,options,pick,gallery,browse,practice,rooms,showRooms}}
+    tryRoom={key => setRoom(exhibition(r, key))}
     legacy={classic?.id ? ()=>set(restore(key)) : null}
     reset={()=>ask(true)} />;
   const wave = r.road && current(r)?.kind === "street" && !r.road.wave;

@@ -1,3 +1,4 @@
+import { targetX } from "./encounters.mjs";
 import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
 import { mutationOf, restoreMutations } from "./mutations.mjs";
 import { bossStage, equipped, linkBuilds, selectedShot, startMatch, tiers, frenzy } from "./momentum.mjs";
@@ -537,7 +538,10 @@ export class Duel extends Rally {
         const tint=r.shot.flare || r.shot.tech?.color || r.shot.tag;
         if (tint) this.fx = { ...q, t: this.time, tag:tint, slot:r.shot.tech?.slot, kind: "bounce" };
         const milestone = !r.shot.i && !r.shot.serve && tiers.find(([at]) => r.combo === at);
-        if (milestone) {
+        if (r.shot.roomCue) {
+          this.sound?.("perfect");
+          this.cue = { text: r.shot.roomCue, until: this.time + .8 };
+        } else if (milestone) {
           this.sound?.("crowd", 6 + frenzy(r.combo));
           this.cue = { text: milestone[1] + " · " + milestone[3], until: this.time + .75 };
         } else if (!r.shot.i && r.shot.perfect) {
@@ -575,6 +579,7 @@ export class Duel extends Rally {
       tag: this.phase === "live" ? r.shot.tag : null,
       flare: this.phase === "live" ? r.shot.flare : null,
       decoy: this.phase === "live" && r.shot.decoy,
+      targetX: targetX(r), returns: r.returns, gold: r.road?.match.gold,
       stage: this.stage, aurora: this.aurora,
       heat: this.phase === "live" && !r.shot.i ? tiers[frenzy(r.combo)-1]?.[2] : null,
       tech: this.phase === "live" ? r.shot.tech : null,

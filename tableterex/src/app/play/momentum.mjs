@@ -1,3 +1,4 @@
+import { roomBounce } from "./encounters.mjs";
 import { meteorBounce, restoreMutations } from "./mutations.mjs";
 import { powers, recipes } from "./fusion.mjs";
 import { maxCharge, technique } from "./techniques.mjs";
@@ -113,7 +114,7 @@ export function onLanding(r, b) {
   const [p, d] = r.team;
   r.combo ??= 0;
   r.perfectStreak ??= 0;
-  if (m.event === "survival" && r.returns >= 15) m.survived = true;
+  roomBounce(r, b);
   if (s.i) {
     if (m.builds.includes("Black Hole")) b.vx = (b.vx || 0) + Math.max(-1, Math.min(1, (s.batX - b.x || 0) * 2));
     const phase = bossStage(r);
@@ -144,7 +145,6 @@ export function onLanding(r, b) {
     s.flare = "Ice";
   }
   if (count === 12) w.charge = maxCharge;
-  if (m.event === "gold" && m.gold < 15) { m.gold++; r.coins++; }
   if (s.stroke === "Drive" && equipped(r, m.hero, "Tension")) r.techBonus += 3;
   if (s.tech?.alternate) {
     b.vx = (b.vx || 0) + Math.sign(b.x || 1) * 1.35;

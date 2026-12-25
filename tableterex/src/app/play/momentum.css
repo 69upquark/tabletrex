@@ -13,7 +13,7 @@
 .rl .mx-gear button[aria-pressed=true] {background:#143636;color:white;border-color:#6df9e0}
 .mx-gear button:disabled {opacity:.7;cursor:default}
 .mx-gear svg,.mx-book svg {width:26px;height:26px;color:var(--tone,#74dfd8)}
-.rl .mx-gear small,.rl .mx-book p,.rl .mx-event small {
+.rl .mx-gear small,.rl .mx-book p {
   display:block;letter-spacing:0;text-transform:none;font-size:12px;
   font-weight:500;color:#c1d1e3;line-height:1.35;margin:2px 0
 }
@@ -22,7 +22,6 @@
 .mx-book article[data-linked=true] {background:color-mix(in srgb,var(--tone) 14%,#091829)}
 .mx-book small,.mx-book span {color:var(--tone);letter-spacing:.03em}
 .mx-book span,.mx-book p {grid-column:1/-1;font-size:12px}
-.rl .rt-page .rt-dest .rt-options .mx-event {color:#ffc068;border:1px solid #ef9d4866;background:linear-gradient(130deg,#462e28,#121d2c)}
 .rt-options .rl-primary {align-items:center!important}
 .mx-stats {width:100%;justify-content:space-around;border-block:1px solid #aacdee38;padding:12px 0}
 .mx-stats span {display:grid;gap:4px;font-size:.88em}
@@ -103,4 +102,24 @@
 }
 @media(max-height:480px) {
   .mx-effects {top:23%}
+}
+
+.rl .rc-center button[data-room] {
+  font-size:clamp(10px,1.32vw,1.15em);
+  gap:.5em;
+  min-height:2.35em;
+  letter-spacing:0;
+}
+.rl .rc-center button[data-room] span {position:static}
+/* On wide screens keep the room objective and combo beside the player. */
+@media(orientation:landscape) {
+  .rc-center:has(button[data-room]) :is(.mx-stage,.mx-meter) {
+    position:absolute;top:calc(100% - 1em);width:max-content;max-width:21vw;
+  }
+  .rc-center:has(button[data-room]) .mx-stage {left:calc(50% + 11.5vw)}
+  .rc-center:has(button[data-room]) .mx-meter {right:calc(50% + 11.5vw)}
+}
+@media(max-height:490px) and (orientation:landscape) {
+  .rl .rc-center button[data-room] {min-height:22px;font-size:10px}
+  .rc-center:has(button[data-room]) > b {font-size:10px;padding:.28em}
 }

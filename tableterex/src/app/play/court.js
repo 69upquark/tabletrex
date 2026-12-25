@@ -230,7 +230,7 @@ function flightEffects(scene, camera) {
 
 export function court(canvas, options, source, preview = false) {
   const table = courtSize(options.doubles);
-  const club = assemble(source, options.style, options.player, table.scale, preview === "player" && options.solar);
+  const club = assemble(source, options.style, options.player, table.scale, preview === "player" && options.solar, options.venue);
   const { bat: g, front, back, grip, find } = club;
 
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -325,7 +325,8 @@ export function court(canvas, options, source, preview = false) {
     };
   } else {
     scene.add(club.scene);
-    mascot = wallLogo(scene);
+    const room = options.decorate?.(scene, club, edge, options.venue, softShadow);
+    if (!room) mascot = wallLogo(scene);
     softShadow(scene, 3.8, 5.4, 0.64).position.y = -0.758;
     const shoes = ['L', 'R'].map((side) => ({
       foot: find('Foot' + side),
@@ -438,6 +439,7 @@ export function court(canvas, options, source, preview = false) {
       ball.visible = (b.z < 2.34 || side) && !state.fx?.hide;
       powers?.(state,frames);
       combat?.(state);
+      room?.(state.combat);
       const size = options.contrast || camera.aspect < 1 ? 0.027 : 0.0215;
       ball.scale.setScalar(size / 0.02);
       club.reflectBall(ball, !!state.combat?.tag);

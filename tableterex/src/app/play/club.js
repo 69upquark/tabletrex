@@ -76,7 +76,7 @@ export async function loadClub(opponent, player, partner) {
   ]);
   return court && { ...court, kai, local, second };
 }
-export function assemble(source, style, character = 'Kai', tableScale = 1, solar = false) {
+export function assemble(source, style, character = 'Kai', tableScale = 1, solar = false, venue) {
   if (!source) throw new Error('Court asset unavailable');
   const scene = clone(source.scene),
     tex = grainTexture(),
@@ -90,7 +90,10 @@ export function assemble(source, style, character = 'Kai', tableScale = 1, solar
     mesh.frustumCulled = !mesh.isSkinnedMesh;
     mesh.receiveShadow = true;
   });
-  const reflectBall = courtMaterials(palette, tex, tableScale);
+  const hall = venue ? new T.Texture(venue.image) : new T.TextureLoader().load('/rally/hall.webp');
+  hall.colorSpace = T.SRGBColorSpace;
+  if (venue) hall.needsUpdate = true;
+  const reflectBall = courtMaterials(palette, tex, tableScale, venue && { map: hall, seam: venue.seam });
   netWeave(find('Net'));
   for (const name of ['Apron', 'TableTop', 'Net']) find(name).scale.x = tableScale;
   find('Apron').castShadow = true;
@@ -114,8 +117,6 @@ export function assemble(source, style, character = 'Kai', tableScale = 1, solar
   }
   const wall = find('EndWalls');
   // The poster's rear wall becomes a mural on the two end walls of the model.
-  const hall = new T.TextureLoader().load('/rally/hall.webp');
-  hall.colorSpace = T.SRGBColorSpace;
   const pos = wall.geometry.attributes.position;
   const uv = new T.BufferAttribute(new Float32Array(pos.count * 2), 2);
   for (let i = 0; i < pos.count; i++) {
@@ -126,6 +127,12 @@ export function assemble(source, style, character = 'Kai', tableScale = 1, solar
     );
   }
   wall.geometry.setAttribute('uv', uv);
+  // Keep the GLB's shared UVs stable across concurrent previews. Adjust the
+  // texture transform per court so its skirting meets the 3D floor precisely.
+  if (venue) {
+    hall.repeat.y = (1 - venue.seam) / (3.34 * .251);
+    hall.offset.y = venue.seam - .41 * hall.repeat.y;
+  }
   wall.material = new T.MeshBasicMaterial({ map: hall });
   const bat = new T.Group();
   const front = find('BH'),
