@@ -186,6 +186,11 @@ export default function Footer() {
               </a>
             </li>
             <li>
+              <a href="https://www.instagram.com/mrtabletrex/" target="_blank" rel="noopener noreferrer">
+                Instagram (@mrtabletrex)
+              </a>
+            </li>
+            <li>
               <a href="https://x.com/MrTableTrex" target="_blank" rel="noopener noreferrer">
                 X / Twitter (@MrTableTrex)
               </a>
