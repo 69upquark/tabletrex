@@ -1,7 +1,8 @@
 import * as T from "three";
 import { elements } from "./combat.mjs";
 
-// Only loaded by the solo duel. Geometry is pooled for the whole encounter.
+// Geometry is pooled for the whole encounter, including online rematches.
+const finishes = new WeakMap();
 const palette = {
   Magma: 0xa32210,
   Cryo: 0x1762a9,
@@ -49,6 +50,11 @@ function coat(object, key, red) {
   object.traverse((o) => {
     if (!o.isMesh || o.material.name === "Citrus") return;
     const m = o.material;
+    if (!finishes.has(m)) finishes.set(m, {
+      onBeforeCompile: m.onBeforeCompile, customProgramCacheKey: m.customProgramCacheKey,
+    });
+    Object.assign(m, finishes.get(m));
+    m.needsUpdate = true;
     m.color.set(palette[key] ?? (red ? 0xc62116 : 0x232127));
     mats.push(m);
     if (!palette[key]) return;
@@ -72,7 +78,7 @@ export function combatFX(scene, club, ball) {
   };
   const near = [],
     far = [];
-  let history = [],
+  let kit, history = [],
     previous,
     fadeAt = -10;
   const glow = document.createElement("canvas");
@@ -144,7 +150,10 @@ export function combatFX(scene, club, ball) {
   ball.material.transparent = true;
   return ({ t, ball: b, combat: c, player }) => {
     const { tag, team, fx } = c;
-    if (!near.length) {
+    const current = team[0].FH + '/' + team[0].BH + '/' + team[1].FH + '/' + team[1].BH;
+    if (kit !== current) {
+      kit = current;
+      near.length = far.length = 0;
       for (const [list, bat, p] of [
         [near, club.bat, team[0]],
         [far, club.opponent, team[1]],

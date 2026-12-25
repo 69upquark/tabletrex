@@ -1,4 +1,5 @@
 import { clamp, flight, rebound, dt, gameWon } from '../tableterex/src/app/play/simulation.mjs';
+import { courtSize } from '../tableterex/src/app/play/courtSize.mjs';
 
 // Even seats face -Z. Odd seats see the same court rotated 180 degrees.
 // The server owns the ball, contacts, turn order and score.
@@ -6,6 +7,7 @@ const sign = seat => seat % 2 ? -1 : 1;
 export class Match {
   constructor(size, limit, first = 0) {
     this.size = size;
+    this.table = courtSize(size === 4);
     this.limit = limit;
     this.first = first;
     this.score = [0, 0];
@@ -13,26 +15,29 @@ export class Match {
     this.pads = Array.from({ length: size }, () => ({
       x: 0, target: 0, hit: -2, swing: -2, sweep: 0,
     }));
-    this.reset();
+    this.prepareServe(first);
   }
   reset() {
     const points = this.score[0] + this.score[1];
     const deuce = (this.limit - 1) * 2;
     const changes = Math.floor(Math.min(points, deuce) / 2) + Math.max(0, points - deuce);
-    this.server = this.turn = (changes + this.first) % this.size;
+    this.prepareServe((changes + this.first) % this.size);
+  }
+  prepareServe(seat) {
+    this.server = this.turn = seat;
     this.phase = 'serve';
     this.until = this.clock + 12;
     this.last = this.server;
     this.hits = 0;
     this.reason = '';
-    this.ball = { x: sign(this.turn) * (this.size === 4 ? 0.3 : 0),
+    this.ball = { x: sign(this.turn) * (this.size === 4 ? 0.2 : 0),
       y: 0.29, z: sign(this.turn) * 1.48, vx: 0, vy: 0, vz: 0, spin: 0, sideSpin: 0 };
     for (const p of this.pads) p.swing = p.hit = -2;
   }
   input(seat, x, swing) {
     if (!Number.isFinite(x) || !this.pads[seat]) return;
     const p = this.pads[seat];
-    p.target = clamp(x, -0.93, 0.93);
+    p.target = clamp(x, -this.table.reach, this.table.reach);
     if (!swing || seat !== this.turn || this.phase !== 'live') return;
     if (this.clock - p.swing > 0.27) p.swing = this.clock;
   }
@@ -79,7 +84,7 @@ export class Match {
     const b = this.ball, dir = sign(this.turn);
     const prev = b.z;
     flight(b);
-    if (prev * b.z <= 0 && Math.abs(b.x) < 0.915 && b.y < 0.1725) {
+    if (prev * b.z <= 0 && Math.abs(b.x) < this.table.post && b.y < 0.1725) {
       if (b.y <= 0.158) return this.point(this.turn % 2, 'Net');
       this.net = true;
       b.y = 0.174;
@@ -88,7 +93,7 @@ export class Match {
     }
     if (b.y <= 0.02 && b.vy < 0) {
       if (this.bounces === 1) return this.point(this.last % 2, 'Second bounce');
-      if (Math.abs(b.x) > 0.7625 || Math.abs(b.z) > 1.37 ||
+      if (Math.abs(b.x) > this.table.half || Math.abs(b.z) > 1.37 ||
           b.z * dir * (this.bounces === -1 ? -1 : 1) <= 0) {
         return this.point(this.turn % 2, 'Out');
       }
@@ -98,19 +103,23 @@ export class Match {
       this.bounces++;
       if (this.bounces === 1 && this.hits === 1 && this.net)
         return this.point(null, 'Let');
+      if (this.bounces === 1) this.landed?.(b);
     }
     if (dir * b.z >= 1.375) {
       if (this.bounces !== 1) return this.point(this.turn % 2, 'Long');
       // Height is assisted so touch and keyboard players only need to aim laterally.
-      if (Math.abs(dir * b.x - this.pads[this.turn].x) > 0.155)
+      if (Math.abs(dir * b.x - this.pads[this.turn].x) > this.contactRadius())
         return this.point(this.last % 2, 'Missed');
       this.strike(false);
     }
   }
+  contactRadius() { return .155; }
+  paddleSpeed() { return 3.9; }
   advance(seconds) {
     this.clock += seconds;
     for (const p of this.pads) {
-      const dx = clamp(p.target - p.x, -seconds * 3.9, seconds * 3.9);
+      const distance = seconds * this.paddleSpeed(p);
+      const dx = clamp(p.target - p.x, -distance, distance);
       p.x += dx;
       p.sweep += (dx / seconds - p.sweep) * Math.min(1, seconds * 14);
     }

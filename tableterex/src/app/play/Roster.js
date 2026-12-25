@@ -15,7 +15,7 @@ export function Roster({ label, value, choose }) {
       <small>{label}</small>
       <div>
         {roster.map(name => (
-          <button type="button" key={name} aria-pressed={value === name} onClick={() => choose(name)}>
+          <button type="button" key={name} aria-label={name} aria-pressed={value === name} onClick={() => choose(name)}>
             <Portrait name={name} />
             <span>{name}</span>
           </button>

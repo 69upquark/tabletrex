@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { Portrait, Roster, roster, tactics } from './Roster';
+import { Roster, roster, tactics } from './Roster';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 
@@ -44,6 +44,9 @@ const defaults = {
   red: true,
 };
 const icons = {
+  combat: 'M3 3l4 1 13 16m-5-2 4-4m-3-9 5-2-1 5-5 5m-5 2-6 6m1-8 6 6M3 3l1 5 6 5',
+  tower: 'M12 2 2 8l10 5 10-5-10-6ZM2 12l10 5 10-5M2 16l10 6 10-6',
+  lesson: 'M2 7l10-5 10 5-10 5L2 7ZM6 10v6q6 6 12 0v-6m4-2v9',
   target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 10v4m-2-2h4',
   bot: 'M6 4L20 12 6 20Z',
   invite:
@@ -104,6 +107,12 @@ export function Invite({ seed, score }) {
 export default function Lobby() {
   const [ready, setReady] = useState(false);
   const [screen, show] = useState('home');
+  const [onlineMode, setOnlineMode] = useState('normal');
+  const online = mode => {
+    setOnlineMode(mode);
+    history.replaceState(history.state, '', '/play#multiplayer');
+    show('online');
+  };
   const [options, setOptions] = useState(defaults);
   const [gear, setGear] = useState(null);
   const [round, setRound] = useState(0);
@@ -161,7 +170,7 @@ export default function Lobby() {
   }, []);
   useEffect(() => {
     function key(e) {
-      if (e.key === 'Escape' && screen !== 'game' && screen !== 'online' && screen !== 'duel' && screen !== 'rogue' && screen !== 'combat') show('home');
+      if (e.key === 'Escape' && !['game','online','rogue','combat'].includes(screen)) show('home');
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -188,13 +197,10 @@ export default function Lobby() {
   };
   return (
     <main className={'rl rl-' + screen}>
-      {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} /> : screen === 'rogue' ? (
-        <RogueCourt options={{...options, red:gear?.red!==false}} pick={pick} exit={home} friends={() => {
-          history.replaceState(history.state, '', '/play#multiplayer');
-          show('duel');
-        }} />
-      ) : screen === 'online' || screen === 'duel' ? (
-        <Multiplayer rogueDefault={screen==='duel'} pick={pick} options={{ ...options, red: gear?.red !== false }} exit={home} />
+      {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} friends={() => online('combat')} /> : screen === 'rogue' ? (
+        <RogueCourt options={{...options, red:gear?.red!==false}} pick={pick} exit={home} friends={() => online('rogue')} />
+      ) : screen === 'online' ? (
+        <Multiplayer initialMode={onlineMode} pick={pick} options={{ ...options, red: gear?.red !== false }} exit={home} />
       ) : screen === 'game' ? (
         <Game
           key={round}
@@ -205,72 +211,65 @@ export default function Lobby() {
         />
       ) : screen === 'gear' ? (
         <Gear saved={gear} save={save} exit={home} play={(setup) => start('practice', setup)} />
+      ) : screen === 'home' ? (
+        <div className="arena" aria-busy={!ready}>
+          <header>
+            <div className="arena-brand">TABLETRE<span>X</span></div>
+            <Link href="/" prefetch={false}>Store ↗</Link>
+            <button disabled={!ready} onClick={() => show('settings')} aria-label="Settings"><Icon name="settings" /></button>
+          </header>
+          <div className="arena-main">
+            <div className="arena-menu">
+              <h1>RALLY <span>LAB</span></h1>
+              <nav aria-label="Game modes">
+                {[
+                  ['bot', 'Play bot', 'Quick match', () => show('bot')],
+                  ['invite', 'Multiplayer', '1v1  /  2v2', () => online('normal')],
+                  ['tower', 'Rogue Rally', '5 floors', rogue],
+                  ['combat', 'Roguelike Combat', 'Solo + online', () => {
+                    history.replaceState(history.state, '', '/play#combat');
+                    show('combat');
+                  }],
+                ].map(([icon, name, detail, action]) =>
+                  <button key={name} className={'mode-' + icon} disabled={!ready} onClick={action} aria-label={name}>
+                    <Icon name={icon} /><strong>{name}</strong><small>{detail}</small><i aria-hidden />
+                  </button>
+                )}
+              </nav>
+            </div>
+            <div className="arena-player">
+              <div className="arena-hero">
+                <div className="arena-mark" />
+                {ready && <PlayerPreview name={options.player} showcase />}
+              </div>
+              <div className="arena-team">
+                <button className="arena-name" onClick={() => show('player')} disabled={!ready}>
+                  <strong>{options.player}</strong><span>Change ↗</span>
+                </button>
+                {playerChoices}
+              </div>
+            </div>
+          </div>
+          <footer>
+            {[
+              ['practice', 'Practice', () => start('practice', gear, true)],
+              ['target', 'Target run', () => show('run')],
+              ['lesson', 'Training', () => show('training')],
+              ['gear', 'My racket', () => show('gear')],
+            ].map(([icon, name, action]) =>
+              <button key={name} disabled={!ready} onClick={action}><Icon name={icon} />{name}</button>
+            )}
+          </footer>
+        </div>
       ) : (
         <>
           <div className="rl-top">
-            {screen === 'home' ? (
-              <Link href="/" prefetch={false}>
-                ← &nbsp; Store
-              </Link>
-            ) : (
-              <button onClick={home}>← &nbsp; Lobby</button>
-            )}
-            {screen === 'home' && (
-              <button className="rl-profile" disabled={!ready} onClick={() => show('player')}>
-                <Portrait name={options.player} size={42} /> {options.player} · Change
-              </button>
-            )}
+            <button onClick={home}>← &nbsp; Lobby</button>
             <button disabled={!ready} onClick={() => show('settings')} aria-label="Settings">
               <Icon name="settings" />
             </button>
           </div>
           <section className="rl-rail">
-            {screen === 'home' ? (
-              <>
-                <h1>
-                  TABLETRE<span>X</span>
-                  <small>RALLY LAB</small>
-                </h1>
-                <div className="rl-stack" aria-busy={!ready}>
-                  <button disabled={!ready} className="rl-primary" onClick={() => show('bot')}>
-                    <Icon name="bot" />
-                    Play bot
-                  </button>
-                  <button disabled={!ready} aria-label="Multiplayer" onClick={() => {
-                    history.replaceState(history.state, '', '/play#multiplayer');
-                    show('online');
-                  }}>
-                    <Icon name="invite" />
-                    Multiplayer <small className="rl-formats">1v1 · 2v2</small>
-                  </button>
-                  <button disabled={!ready} className="rr-launch" onClick={rogue}>
-                    <Icon name="target" /> Rogue Rally <small>5 floors</small>
-                  </button>
-                  <button disabled={!ready} className="rc-launch" onClick={() => {
-                    history.replaceState(history.state, '', '/play#combat');
-                    show('combat');
-                  }}>
-                    <Icon name="practice" /> Roughlike Combat <small>Solo</small>
-                  </button>
-                  <button disabled={!ready} onClick={() => start('practice', gear, true)}>
-                    <Icon name="practice" />
-                    Practice
-                  </button>
-                  <button disabled={!ready} onClick={() => show('run')}>
-                    <Icon name="target" />
-                    Target run
-                  </button>
-                  <button disabled={!ready} onClick={() => show('gear')}>
-                    <Icon name="gear" />
-                    My racket
-                  </button>
-                </div>
-                <button disabled={!ready} className="rl-text" onClick={() => show('training')}>
-                  Training &amp; serve lessons &nbsp; →
-                </button>
-                <p>{gear?.items[0].name || 'Neutral practice racket'} · Generic</p>
-              </>
-            ) : (
               <div className="rl-panel rl-stack">
                 <small>TableTrex &nbsp; / &nbsp; Rally Lab</small>
                 {screen === 'player' && (
@@ -382,7 +381,6 @@ export default function Lobby() {
                   </>
                 )}
               </div>
-            )}
           </section>
         </>
       )}

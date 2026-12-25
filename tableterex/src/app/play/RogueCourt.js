@@ -8,6 +8,7 @@ import { loadClub } from './club';
 import { pointReactions } from './motion.mjs';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
+import { courtSize, pointerX } from './courtSize.mjs';
 import './rogue.css';
 
 const key = 'rl-rogue-v1';
@@ -115,6 +116,8 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     team = me % 2,
     own = team === f.team;
   const hero = room ? options.player : r.hero;
+  const doubles = room?.players.length === 4;
+  const reach = doubles ? courtSize(true).reach : .95;
   const rival = room ? 'online' : f.rival,
     hand = options.hand;
   const active = playing(f),
@@ -213,7 +216,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       const axis =
         Number(keys.has('ArrowRight') || keys.has('KeyD')) -
         Number(keys.has('ArrowLeft') || keys.has('KeyA'));
-      c.x = clamp(c.x + axis * dt * 1.8 * options.sensitivity, -0.95, 0.95);
+      c.x = clamp(c.x + axis * dt * 1.8 * options.sensitivity, -reach, reach);
       if (c.x !== lastX && (game || now - lastSend > 40)) {
         if (game) game.dispatch(0, { type: 'input', x: c.x });
         else send({ type: 'input', x: c.x });
@@ -312,7 +315,8 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     if ((e.pointerType !== 'mouse' && c.pointer !== e.pointerId) || !active) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const k = Math.min(rect.width * 0.85, rect.height * 1.5);
-    c.x = clamp(((e.clientX - rect.left - rect.width / 2) * 1.525) / k, -0.95, 0.95);
+    c.x = doubles ? pointerX(rect, e.clientX, true) :
+      clamp(((e.clientX - rect.left - rect.width / 2) * 1.525) / k, -reach, reach);
     if (c.pointer !== e.pointerId || !c.path) return;
     if (c.path.length && e.timeStamp - c.path.at(-1)[2] > 90) c.path = [];
     c.path.push([e.clientX, e.clientY, e.timeStamp]);

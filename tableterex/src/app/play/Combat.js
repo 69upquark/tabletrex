@@ -342,7 +342,7 @@ function MapScreen({ r, start }) {
     </>
   );
 }
-export default function Combat({ options, exit, pick }) {
+export default function Combat({ options, exit, pick, friends }) {
   const [r, set] = useState(restore),
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
@@ -378,7 +378,8 @@ export default function Combat({ options, exit, pick }) {
         <button onClick={exit} aria-label="Back to lobby">
           ←
         </button>
-        <span>Roughlike Combat</span>
+        <span>Roguelike Combat</span>
+        <button className="rl-fight-link" onClick={friends}>Multiplayer</button>
         {r.id > 0 && !end && <button onClick={() => ask(true)}>New run</button>}
       </header>
       <section>

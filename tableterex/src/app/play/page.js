@@ -1,5 +1,6 @@
 ﻿import Lobby from './Lobby';
 import './rally.css';
+import './arena.css';
 
 export const metadata = {
   title: { absolute: 'Rally Lab | Play Table Tennis Online · TableTrex' },

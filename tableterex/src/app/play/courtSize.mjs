@@ -1,0 +1,19 @@
+// World units are metres. A wider doubles court keeps the same rally length.
+export function courtSize(doubles) {
+  const scale = doubles ? 1.14 : 1;
+  return {
+    scale,
+    half: .7625 * scale,
+    post: .915 * scale,
+    reach: .93 * scale,
+    // Frame the near edge with a small margin, even on a portrait display.
+    lens: doubles ? .643 : .59,
+  };
+}
+
+export function pointerX(rect, clientX, doubles) {
+  const { scale, lens, reach } = courtSize(doubles);
+  const width = Math.min(rect.width * .50 / lens, rect.height * 1.52) * scale;
+  const x = (clientX - rect.left - rect.width / 2) * 1.525 * scale / width;
+  return Math.max(-reach, Math.min(reach, x));
+}

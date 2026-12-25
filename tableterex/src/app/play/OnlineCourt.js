@@ -2,6 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
 import { pointReactions } from './motion.mjs';
+import { courtSize, pointerX } from './courtSize.mjs';
+import { combatFX } from './combatFX';
+import BattleHud from './BattleHud';
 
 export function displayFrame(frame, team, hand, input, me) {
   const { pads, turn, phase, t, server, left } = frame;
@@ -33,18 +36,34 @@ export function displayFrame(frame, team, hand, input, me) {
     const service = server === i && serving;
     // Give each opponent a stable shirt and a clear lane behind the hitter.
     const bench = i < 2 ? 1 : -1;
-    const x = service ? ball.x : active ? -pads[i][0] : bench * 1.06;
+    const x = service ? ball.x : active ? -pads[i][0] : bench * 1.19;
     const reach = clamp((-ball.z - 0.6) / 0.75, 0, 1);
     return { x, stance: x, stride: 0, z: active ? -1.405 : -1.98, age,
       y: active ? 0.24 + (Math.max(0.07, ball.y) - 0.24) * reach : 0.18,
-      prep: service ? toss : turn === i ? reach : 0, backhand: x > 0, service };
+      prep: service ? toss : turn === i ? reach : 0,
+      backhand: frame.combat ? frame.combat.faces[i] === 'BH' : x > 0, service };
   }
   const bot = opponent(1 - team);
   const reactions = phase === 'break' && frame.winner != null
     ? pointReactions(frame.winner === team ? 0 : 1, t - (1.6 - left)) : null;
-  return { t, ball, player, bot, other: bot.age,
+  const state = { t, ball, player, bot, other: bot.age,
     reactions,
     partner: pads.length === 4 ? opponent(3 - team) : null };
+  const c = frame.combat;
+  if (c) {
+    const rotate = obj => obj && ({ ...obj, x: dir * obj.x, z: dir * obj.z });
+    player.face = player.turn = c.faces[near] === 'BH' ? -1 : 1;
+    const order = [team, 1 - team];
+    state.combat = {
+      tag: c.tag, fx: rotate(c.fx),
+      team: order.map(i => ({ ...c.team[i], pool: rotate(c.team[i].pool) })),
+      shatter: c.result?.reason === 'Shatter' ? t - c.reactions[c.result.i]?.at : 2,
+    };
+    state.reactions = order.map(i => c.reactions[i] && ({
+      ...c.reactions[i], side: dir * c.reactions[i].side,
+    }));
+  }
+  return state;
 }
 
 export default function OnlineCourt({ room, stream, source, options, send, onLeave, onError }) {
@@ -52,6 +71,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
   const [hud, setHud] = useState(room.game);
   const me = room.me, team = me % 2;
   const doubles = room.players.length === 4;
+  const table = courtSize(doubles);
   const control = useRef({ x: 0 });
   const act = () => {
     const state = stream.current;
@@ -62,13 +82,13 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
   function move(e) {
     if (e.pointerType !== 'mouse' && !e.buttons) return;
     const rect = canvas.current.getBoundingClientRect();
-    const scale = Math.min(rect.width * 0.85, rect.height * 1.5);
-    control.current.x = clamp((e.clientX - rect.left - rect.width / 2) * 1.525 / scale, -0.93, 0.93);
+    control.current.x = pointerX(rect, e.clientX, doubles);
   }
   useEffect(() => {
     let view;
     try {
-      view = court(canvas.current, { ...options, mode: 'match', style: 'Kai', doubles }, source);
+      view = court(canvas.current, { ...options, mode: 'match', style: 'Kai', doubles,
+        combatFX: room.combat ? combatFX : null }, source);
     } catch {
       onError('Court unavailable. Enable WebGL and reload.');
       return;
@@ -76,6 +96,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
     const keys = new Set();
     const down = e => {
       if (e.target.tagName === 'BUTTON' && e.target.matches(':focus-visible')) return;
+      if (room.combat && e.code === 'KeyF' && !e.repeat) send({ type: 'flip' });
       if (e.code === 'Space') {
         e.preventDefault();
         if (!e.repeat) act();
@@ -99,24 +120,31 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       view.pace(dt);
       const axis = Number(keys.has('ArrowRight') || keys.has('KeyD')) -
         Number(keys.has('ArrowLeft') || keys.has('KeyA'));
-      c.x = clamp(c.x + axis * dt * 1.45 * options.sensitivity, -0.93, 0.93);
-      if (now - lastSend > 40 && c.x !== lastX) {
+      c.x = clamp(c.x + axis * dt * 1.45 * options.sensitivity * table.scale, -table.reach, table.reach);
+      if (frame.phase !== 'draft' && now - lastSend > 40 && c.x !== lastX) {
         send({ type: 'input', x: c.x });
         lastX = c.x;
         lastSend = now;
       }
-      const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left)].join('/');
+      const battle = frame.combat;
+      const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left),
+        battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.team[team].frost].join('/');
       if (tag !== lastHud) {
         setHud(frame);
         lastHud = tag;
       }
       const next = displayFrame(frame, team, options.hand, c.x, me);
+      if (frame.phase === 'draft') {
+        lastX = undefined;
+        state = null;
+        return;
+      }
       if (state && frame.t > 0 && frame.t >= state.t) {
         const follow = 1 - Math.exp(-dt * 32);
         for (const key of ['ball', 'player', 'bot', 'partner']) {
           if (!next[key]) continue;
           const blend = key === 'bot' || key === 'partner' ? 1 - Math.exp(-dt * 13) : follow;
-          for (const k of ['x', 'y', 'z', 'stance', 'rest', 'ready']) {
+          for (const k of ['x', 'y', 'z', 'stance', 'rest', 'ready', 'turn']) {
             if (Number.isFinite(next[key][k])) next[key][k] += (state[key][k] - next[key][k]) * (1 - blend);
           }
         }
@@ -153,6 +181,9 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       <canvas ref={canvas} aria-label="Online table tennis" onPointerMove={move}
         onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
         onPointerUp={act} />
+      {hud.combat ? (
+        <BattleHud room={room} hud={hud} send={send} act={act} onLeave={onLeave} />
+      ) : <>
       <div className="rl-score">
         {[team, 1 - team].map(k => <div key={k}>
           <span>{doubles ? 'Team ' + (k ? 'B' : 'A') : k === team ? 'You' : label(k)}
@@ -171,6 +202,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
           </span>}
         {doubles && <small>You · Team {team ? 'B' : 'A'} · Partner {label((me + 2) % 4)}</small>}
       </div>
+      </>}
     </>
   );
 }

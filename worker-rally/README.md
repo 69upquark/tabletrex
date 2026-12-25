@@ -1,6 +1,8 @@
 # Rally Lab private rooms
 
-Open [Multiplayer](https://tabletrex.in/play#multiplayer), select singles or doubles, choose a score limit and create a room. Guests enter the code or open the invite link. All players must ready up. The host can choose a doubles partner once all four seats are filled. Changing teams resets readiness.
+Open [Multiplayer](https://tabletrex.in/play#multiplayer), choose Classic, Rogue Rally or Combat and select 1v1 or 2v2. Classic also offers a choice of 5 or 11 points. Guests use Join by code or open the invite link. All players must ready up. The host can choose a doubles partner once all four seats are filled. Changing teams resets readiness.
+
+Doubles partners alternate hits on a 14% wider court. In Combat each team shares 75 HP per round and drafts a kit before each round. Partners alternate draft duty, with an automatic pick after 18 seconds. Each kit adds elemental serves, a perk and a rubber that replaces any previous rubber on that face. Arm a charge before serving, move to block, tap or press Space to smash and use F to flip. Two knockouts win the match. The room resolves all damage and starts each new round with full health.
 
 The static game connects to the separate Cloudflare Worker at `/rally-live/*`. The Worker issues a random six-character code and routes WebSockets to a Durable Object for that code. The gameplay loop advances the shared simulation and broadcasts frames at 25 Hz. The browser interpolates those frames. Only the player whose turn it is can drive or serve. Players move sideways with the pointer, touch or arrow keys. Height and the toss are assisted. An idle serve starts after 12 seconds.
 
@@ -17,7 +19,7 @@ npx wrangler dev --config worker-rally/wrangler.jsonc --ip 127.0.0.1 --port 8791
 In another terminal, run these commands with the site's dependencies installed.
 
 ```powershell
-node --test worker-rally/match.test.mjs tableterex/scripts/kai.test.mjs tableterex/scripts/rally.test.mjs
+node --test worker-rally/*.test.mjs tableterex/scripts/*.test.mjs
 node tableterex/scripts/room-check.cjs
 ```
 

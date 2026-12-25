@@ -18,10 +18,11 @@ function inviteCode() {
   return location.hash.match(/^#room=([a-z0-9]{6})$/i)?.[1].toUpperCase() || '';
 }
 
-export default function Multiplayer({ options, exit, pick, rogueDefault }) {
+export default function Multiplayer({ options, exit, pick, initialMode }) {
   const [name, rename] = useState(() => read('rl-alias'));
   const [code, edit] = useState(inviteCode);
-  const [rogue, setRogue] = useState(!!rogueDefault);
+  const [mode, setMode] = useState(initialMode);
+  const [joining, setJoining] = useState(() => !!inviteCode());
   const [size, seats] = useState(2);
   const [limit, points] = useState(5);
   const [room, update] = useState(null);
@@ -63,7 +64,7 @@ export default function Multiplayer({ options, exit, pick, rogueDefault }) {
     fail('');
     report(attempt ? 'Reconnecting…' : join ? 'Joining room…' : 'Creating room…');
     save('rl-alias', name.trim());
-    const path = join ? 'join/' + join : 'create/' + size + '/' + (rogue ? 'rogue' : limit);
+    const path = join ? 'join/' + join : 'create/' + size + '/' + (mode === 'normal' ? limit : mode);
     const url = new URL('/rally-live/' + path, location.href);
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:';
     const ws = new WebSocket(url);
@@ -188,32 +189,46 @@ export default function Multiplayer({ options, exit, pick, rogueDefault }) {
         {!room ? (
           <>
             <h2>Multiplayer</h2>
-            <p>{inviteCode() ? 'Enter a player name and select Join room below.' :
-              'Play live with friends. Share a private room code to meet at the same table.'}</p>
+            <div className="rl-segments" role="group" aria-label="Room">
+              <button aria-pressed={!joining} onClick={() => { setJoining(false); fail(''); }}>Host a game</button>
+              <button aria-pressed={joining} onClick={() => { setJoining(true); fail(''); }}>Join by code</button>
+            </div>
             <Roster label="Your player" value={options.player} choose={pick} />
             <label>Player name
               <input value={name} maxLength={18} autoComplete="nickname" placeholder="Guest"
                 onChange={e => rename(e.target.value)} />
             </label>
-            <div className="rl-pair">
-              <label>Format
-                <select value={size} onChange={e => seats(+e.target.value)}>
-                  <option value={2}>1v1 · Singles</option><option value={4}>2v2 · Doubles</option>
-                </select>
-              </label>
-              <label>Mode
-                <select value={rogue?'rogue':'normal'} onChange={e=>setRogue(e.target.value==='rogue')}>
-                  <option value="normal">Normal</option><option value="rogue">Rogue Rally</option>
-                </select>
-              </label>
-              {!rogue && <label>First to
-                <select value={limit} onChange={e => points(+e.target.value)}>
-                  <option value={5}>5 points</option><option value={11}>11 points</option>
-                </select>
-              </label>}
-            </div>
-            {rogue && <p>Alternate attacks. Each team gets a rack and two hearts. Clear the floor or lose a heart. Both sides play out the floor.</p>}
-            <button disabled={!!status} className="rl-primary" onClick={() => connect('')}>Create room</button>
+            {!joining ? <>
+              <div className="rl-choice">
+                <small>Game mode</small>
+                <div className="rl-segments" role="group" aria-label="Game mode">
+                  {Object.entries({ normal: 'Classic', rogue: 'Rogue Rally', combat: 'Combat' }).map(([key, text]) => (
+                    <button key={key} aria-pressed={mode === key}
+                      onClick={() => setMode(key)}>{text}</button>
+                  ))}
+                </div>
+              </div>
+              <div className="rl-choice-row">
+                <div className="rl-choice">
+                  <small>Format</small>
+                  <div className="rl-segments" role="group" aria-label="Format">
+                    {[2, 4].map(n => <button key={n} aria-pressed={size === n}
+                      onClick={() => seats(n)}>{n === 2 ? '1v1' : '2v2'}</button>)}
+                  </div>
+                </div>
+                {mode === 'normal' && <div className="rl-choice">
+                  <small>First to</small>
+                  <div className="rl-segments" role="group" aria-label="Points">
+                    {[5, 11].map(n => <button key={n} aria-pressed={limit === n}
+                      onClick={() => points(n)}>{n}</button>)}
+                  </div>
+                </div>}
+              </div>
+              <p>{mode === 'combat' ? 'Roguelike Combat · Draft upgrades and knock out your rivals twice to win.' :
+                mode === 'rogue' ? 'Rogue Rally · Build your rack and survive five floors with two hearts.' :
+                'Classic · Win by two points.'} {size === 4 && 'Partners take turns on a wider table.'}</p>
+              <button disabled={!!status} className="rl-primary" onClick={() => connect('')}>Create room</button>
+            </> :
             <form className="rl-room-join" onSubmit={e => {
               e.preventDefault();
               if (!valid.test(code)) return fail('Enter the six characters on the host’s screen.');
@@ -224,11 +239,12 @@ export default function Multiplayer({ options, exit, pick, rogueDefault }) {
                   value={code} onChange={e => edit(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))} />
               </label>
               <button disabled={!!status} className={code.length === 6 ? 'rl-primary' : ''}>Join room</button>
-            </form>
+            </form>}
           </>
         ) : (
           <>
-            <small>{players.length / 2}v{players.length / 2} · {room.rogue?'Rogue Rally · 5 floors':'First to '+room.limit+' · Win by two'}</small>
+            <small>{players.length / 2}v{players.length / 2} · {room.combat ? 'Roguelike Combat · Best of three' :
+              room.rogue ? 'Rogue Rally · 5 floors' : 'First to ' + room.limit + ' · Win by two'}</small>
             {game ? (
               <h2>{game.winner === null ? 'Draw' : game.winner === team ? 'You win' : 'You lose'} <em>{game.score[team]} – {game.score[1-team]}</em></h2>
             ) : (
@@ -274,7 +290,8 @@ export default function Multiplayer({ options, exit, pick, rogueDefault }) {
             {canSwitch && <button onClick={() => send({ type: 'switch' })}>Switch team</button>}
             <p role="status">{!full ? playersOnline + ' / ' + players.length + ' connected · Waiting for players' :
               ready ? (me.host ? 'Everyone is ready.' : 'Waiting for the host to start.') : 'Everyone must be ready to start.'}</p>
-            {room.rogue ? <p>Each side scores on its serve. Aim at gold and press Power before a return. {players.length===4?'Partners alternate hits and choose the rack together.':''} The last team standing wins. Total points break ties.</p> : <p>Move sideways to block. Tap or press Space to serve or drive.
+            {room.combat ? <p>Draft an upgrade each round. Arm a serve, move to block and tap to smash. Press F to flip. {players.length === 4 && 'Share 75 HP and alternate hits with your partner.'}</p> :
+              room.rogue ? <p>Each side scores on its serve. Aim at gold and press Power before a return. {players.length===4?'Partners alternate hits and choose the rack together.':''} The last team standing wins. Total points break ties.</p> : <p>Move sideways to block. Tap or press Space to serve or drive.
               {players.length === 4 && ' Partners take turns. Serve goes diagonally right to right.'}</p>}
             <div className="rl-pair">
               <button aria-pressed={me.ready} disabled={!!status || !source} onClick={() => send({ type: 'ready', ready: !me.ready })}>

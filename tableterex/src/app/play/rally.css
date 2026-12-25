@@ -155,32 +155,6 @@
   gap: 12px;
   width: 100%;
 }
-.rl-home .rl-stack {
-  max-width: clamp(285px, 28vw, 440px);
-}
-.rl-home .rl-stack button {
-  min-height: clamp(52px, 7.7vh, 82px);
-  justify-content: flex-start;
-  padding-left: 11%;
-  font-size: clamp(16px, 1.42vw, 24px);
-  text-transform: uppercase;
-  gap: 9%;
-}
-.rl-home .rl-stack svg {
-  width: 1.28em;
-  height: 1.28em;
-}
-.rl .rl-text {
-  background: transparent;
-  border: 0;
-  color: #ffd4ad;
-  margin: 10px 0 2px;
-}
-.rl-home p {
-  font-size: 13px;
-  text-shadow: 0 1px 4px black;
-  text-align: center;
-}
 .rl-panel,
 .rl-analysis,
 .rl-timeline {
@@ -474,16 +448,6 @@
   }
   .rl h1 small {
     font-size: 15px;
-  }
-  .rl-home .rl-stack {
-    gap: 5px;
-  }
-  .rl-home .rl-stack button {
-    min-height: 48px;
-    padding-block: 4px;
-  }
-  .rl .rl-text {
-    margin: 0;
   }
   .rl-score,
   .rl-pause {
@@ -851,26 +815,10 @@
   .rl-live .rl-cue {bottom:10px}
 }
 
-.rl-home .rl-stack button[aria-label="Multiplayer"] {
-  gap: 5%;
-  padding-right: 5%;
-  padding-left: 11%;
-}
-.rl-home .rl-formats {
-  font-size: clamp(10px, .82vw, 14px);
-  color: #ffbf8b;
-  letter-spacing: .025em;
-  white-space: nowrap;
-  margin-left: auto;
-}
-@media(max-width:950px) {
-  .rl-home .rl-stack button[aria-label="Multiplayer"] { padding-left: 7%; font-size: 15px }
-}
 
 /* Blender portraits stay separate from the full-resolution match meshes. */
 .rl-portrait { display:block; object-fit:contain; flex:none; }
-.rl-top .rl-profile { margin-left:auto; margin-right:10px; padding:2px 13px 2px 6px; gap:7px; }
-.rl-profile img, .rl-team img {
+.rl-team img {
   border-radius:8px;
   background:radial-gradient(ellipse at 50% 30%,#806648,#352f2a);
 }
@@ -929,8 +877,6 @@
 .rl-bot .rl-pair select {padding-inline:8px;font-size:14px}
 @media (max-width:520px) {
   .rl-roster span {font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
-  .rl-top .rl-profile {font-size:12px; margin-right:5px; padding-right:7px}
-  .rl-profile img {width:32px;height:32px}
   .rl-team img {float:none;margin:0 0 4px}
   .rl-bot .rl-pair {gap:8px}
   .rl-bot .rl-pair select {font-size:12px}
@@ -940,24 +886,4 @@
   .rl:is(.rl-player,.rl-bot,.rl-run) .rl-top { left:10px }
   .rl:is(.rl-player,.rl-bot,.rl-run) .rl-panel {max-width:475px;gap:7px}
   .rl:is(.rl-player,.rl-bot,.rl-run) .rl-rail {padding-top:66px}
-  .rl-bot .rl-profile {display:none}
 }
-
-.rl-home .rr-launch {
-  border-color: #ff9037;
-  background: linear-gradient(108deg, #64361ced, #2c201aec);
-}
-.rl-home .rr-launch small {
-  margin-left: auto;
-  color: #ffd1a8;
-}
-.rl-home .rl-stack button {
-  min-height: clamp(48px, 6.6vh, 76px);
-}
-.rl-home .rl-stack {
-  gap: clamp(6px, 1.1vh, 12px);
-}
-
-.rl-home .rl-stack .rr-launch { white-space:nowrap; gap:5%; padding-right:6% }
-@media(max-width:970px){ .rr-launch small { display:none } }
-.rl-home .rl-stack .rc-launch{border-color:#ff7622;background:linear-gradient(105deg,#832817,#231613);white-space:nowrap;gap:5%;font-size:clamp(14px,1.22vw,22px)}.rc-launch small{color:#ffbe82;margin-left:auto}@media(max-width:1060px){.rc-launch small{display:none}}

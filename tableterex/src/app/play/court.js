@@ -5,6 +5,7 @@ import { ballMaterial } from './materials.mjs';
 
 const v = (...args) => new T.Vector3(...args);
 import { assemble, athlete, replayPlayer, doublesPartner } from './club';
+import { courtSize } from './courtSize.mjs';
 function part(parent, geometry, color, x = 0, y = 0, z = 0) {
   const material = color.isMaterial ? color : new T.MeshStandardMaterial({ color, roughness: 0.78 });
   const m = new T.Mesh(geometry, material);
@@ -217,7 +218,8 @@ function flightEffects(scene, camera) {
 }
 
 export function court(canvas, options, source, preview = false) {
-  const club = assemble(source, options.style, options.player);
+  const table = courtSize(options.doubles);
+  const club = assemble(source, options.style, options.player, table.scale);
   const { bat: g, front, back, grip, find } = club;
 
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -285,8 +287,9 @@ export function court(canvas, options, source, preview = false) {
     const bot = { x: -.065, stance: 0, y: .24, z: -1.42 };
     const ball = { x: 0, y: .3 };
     draw = ({ angle, t, drive, hurt }) => {
-      camera.position.set(3.12 * Math.sin(angle), .44, 3.12 * Math.cos(angle) - 1.74);
-      camera.lookAt(0, .035, -1.74);
+      const radius = options.showcase ? 2.06 : 3.12;
+      camera.position.set(radius * Math.sin(angle), .44, radius * Math.cos(angle) - 1.74);
+      camera.lookAt(0, options.showcase ? .305 : .035, -1.74);
       const age = drive - .37;
       bot.prep = age < 0 ? Math.max(0, drive / .37) : 0;
       play(bot, age < 0 ? 1 : age, ball, t,
@@ -379,7 +382,7 @@ export function court(canvas, options, source, preview = false) {
       }
       // Widen the replay lens for both baselines without crossing the side wall.
       const wideReplay = side && !detail;
-      const lens = Math.max(36.5, Math.atan((wideReplay ? 0.66 : 0.59) / camera.aspect) * 115);
+      const lens = Math.max(36.5, Math.atan((wideReplay ? 0.66 : table.lens) / camera.aspect) * 115);
       if (camera.fov !== lens) {
         camera.fov = lens;
         camera.updateProjectionMatrix();
@@ -417,7 +420,7 @@ export function court(canvas, options, source, preview = false) {
       const size = options.contrast || camera.aspect < 1 ? 0.027 : 0.0215;
       ball.scale.setScalar(size / 0.02);
       club.reflectBall(ball, !!state.combat?.tag);
-      shadow.visible = ball.visible && Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;
+      shadow.visible = ball.visible && Math.abs(b.z) < 1.37 && Math.abs(b.x) <= table.half;
       shadow.position.set(b.x, 0.002, b.z);
       shadow.scale.setScalar(.69 + Math.min(1, Math.max(0, b.y)) * 1.62);
       shadow.material.opacity = Math.max(.15, .93 - b.y * 1.19) * ball.material.opacity;
@@ -428,7 +431,8 @@ export function court(canvas, options, source, preview = false) {
       const settle = rest * Math.sin(t * 2.7) * 0.006;
       const turn = p.turn ?? p.face;
       const drive = p.drive || 0;
-      const narrow = Math.min(1, camera.aspect / 1.32);
+      // Keep the right-hand diagonal serve clear of the racket on phones.
+      const narrow = Math.min(1, Math.max(options.doubles ? .96 : 0, camera.aspect / 1.32));
       // Centre of the palm is the launch point. Keep the follow-through clear of the falling ball.
       palm.visible = !detail && !wideReplay && p.ready > 0;
       palm.position.set(

@@ -76,7 +76,7 @@ export async function loadClub(opponent, player, partner) {
   ]);
   return court && { ...court, kai, local, second };
 }
-export function assemble(source, style, character = 'Kai') {
+export function assemble(source, style, character = 'Kai', tableScale = 1) {
   if (!source) throw new Error('Court asset unavailable');
   const scene = clone(source.scene),
     tex = grainTexture(),
@@ -90,8 +90,9 @@ export function assemble(source, style, character = 'Kai') {
     mesh.frustumCulled = !mesh.isSkinnedMesh;
     mesh.receiveShadow = true;
   });
-  const reflectBall = courtMaterials(palette, tex);
+  const reflectBall = courtMaterials(palette, tex, tableScale);
   netWeave(find('Net'));
+  for (const name of ['Apron', 'TableTop', 'Net']) find(name).scale.x = tableScale;
   find('Apron').castShadow = true;
   palette.get('Surface').color.set(0x065674);
   palette.get('Surface').metalness = 0;

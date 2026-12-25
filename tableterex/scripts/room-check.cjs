@@ -26,7 +26,35 @@ async function join(path, name) {
   await until(() => peer.room || peer.error);
   return peer;
 }
+async function checkCombat(size) {
+  const host = await join('create/' + size + '/combat', 'A');
+  const players = [host];
+  for (const name of ['B','C','D'].slice(0, size - 1))
+    players.push(await join('join/' + host.room.code, name));
+  assert.ok(players.every(p => p.room.combat && !p.room.rogue));
+  for (const p of players) p.send('ready', { ready: true });
+  await until(() => host.room.players.every(p => p?.ready));
+  host.send('start');
+  await until(() => players.every(p => p.frame?.phase === 'draft'));
+  const { offers } = host.frame.combat.draft;
+  for (const i of [0,1]) players[i].send('pick', { round: 1, kit: offers[i][0] });
+  await until(() => players.every(p => p.frame.phase === 'serve'));
+  players[1].send('input', { x: -.89 });
+  host.send('arm', { slot: 0 });
+  await until(() => players.every(p => p.frame.combat.loaded === 0));
+  host.send('serve');
+  await until(() => players.every(p => p.frame.phase === 'break'));
+  for (const p of players) {
+    assert.equal(p.frame.winner, 0);
+    assert.equal(p.frame.combat.pockets[0].length, 1);
+    assert.equal(p.frame.combat.team[1].hp, offers[0][0] === 'Fire' ? 45 : 60);
+    p.send('leave');
+  }
+  console.log('Combat passed with ' + size + ' players. Draft, charge and damage synchronized.');
+}
 async function check() {
+  await checkCombat(2);
+  await checkCombat(4);
   const a = await join('create/4/5', 'A');
   const path = 'join/' + a.room.code;
   const b = await join(path, 'B');

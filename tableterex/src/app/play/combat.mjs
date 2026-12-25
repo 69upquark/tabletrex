@@ -122,7 +122,7 @@ function draw(r, list) {
   r.draft = (Math.imul(1664525, r.draft) + 1013904223) >>> 0;
   return list[Math.floor((r.draft / 4294967296) * list.length)];
 }
-function fighter(hp, FH = "Standard", BH = "Standard") {
+export function fighter(hp, FH = "Standard", BH = "Standard") {
   return {
     hp,
     max: hp,
@@ -213,11 +213,9 @@ export function begin(r) {
     );
   }
 }
-export function launch(r) {
+export function launch(r, i = serving(r), tag = charge(r)) {
   if (r.phase !== "ready") return;
   r.phase = "live";
-  const i = serving(r),
-    tag = charge(r);
   r.used[i] = !!tag;
   r.shot = { i, tag, serve: true, frozen: !!r.team[1 - i].frost };
 }

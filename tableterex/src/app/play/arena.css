@@ -1,0 +1,234 @@
+/* The lobby uses a live, rotatable player in front of the court artwork. */
+.rl {
+  --ink: #080f1b;
+  --panel: #101e2e;
+  --hairline: #b4daff35;
+  --mist: #afc4d9;
+  --ice: #70eedf;
+  --hot: #ff823c;
+  color: #f5fbff;
+}
+.rl.rl-home { background: #071221; overflow: auto }
+.arena {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  min-height: 510px;
+  display: grid;
+  padding: max(16px,env(safe-area-inset-top)) max(5.6vw,env(safe-area-inset-left)) max(22px,env(safe-area-inset-bottom));
+  grid-template-rows: auto minmax(0,1fr) auto;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 74% 42%, #54e7ed52, transparent 40%),
+    linear-gradient(100deg,#050e1c 1%,#071325f7 28%,#0f233fb3 60%,#0e254d61),
+    linear-gradient(0deg,#040912 0%,#040912eb 12%,transparent 58%,#030c19bb 100%);
+}
+.arena::before {
+  content: '';
+  position: absolute;
+  z-index:-1;
+  inset:0;
+  background: url(/rally/lobby.webp) 58% center / cover;
+  filter: grayscale(1) contrast(1.22);
+  mix-blend-mode: luminosity;
+  opacity: .24;
+}
+.arena::after {
+  content: '';
+  z-index:-1;
+  position:absolute;
+  inset:0;
+  background:linear-gradient(0deg,#060e1a 0%,transparent 31%),linear-gradient(90deg,#060d1bed,transparent 80%);
+}
+.arena header, .arena footer, .arena-main, .arena-menu nav button, .arena .arena-name {
+  display:flex;
+  align-items:center;
+}
+.arena header {gap:20px;z-index:2}
+.arena-brand {font-size:clamp(19px,1.65vw,30px);font-weight:950;letter-spacing:-.06em;transform:skewX(-12deg);margin-right:auto}
+.arena-brand span,.rl .arena h1 span {color:var(--hot)}
+.arena header a {font-weight:700;color:#d3e1f4;font-size:14px}
+.arena header button {padding:0;width:44px;min-height:44px;background:#101b2ec9;border-color:var(--hairline)}
+.arena-main {min-height:0;height:100%;justify-content:space-between;max-width:1720px;width:100%;margin:0 auto}
+.arena-menu {width:46%;z-index:1;max-width:690px}
+.rl .arena h1 {
+  font: 950 min(7.55vw,12.8vh,123px)/.96 Inter,Arial,sans-serif;
+  text-align:left;
+  letter-spacing:-.05em;
+  word-spacing:.025em;
+  transform:skewX(-11deg);
+  margin:0 0 clamp(20px,4.6vh,50px);
+  text-shadow:0 6px 0 #081427,0 14px 42px #040910;
+}
+.arena-menu nav {display:grid;gap:clamp(8px,1.5vh,19px)}
+.arena-menu nav button {
+  --accent:var(--ice);
+  position:relative;
+  min-height:clamp(55px,9.1vh,104px);
+  padding:0 5%;
+  gap:4%;
+  justify-content:flex-start;
+  border:1px solid #b6d6ff38;
+  border-left:4px solid var(--accent);
+  background:linear-gradient(110deg,#1e3349ee,#101e32ec 75%,#182b40e0);
+  border-radius:6px 14px 6px 14px;
+  box-shadow:0 8px 14px #0209154a,inset 0 1px #ffffff10;
+  transition:transform .18s,filter .18s;
+}
+.arena-menu nav .mode-tower {--accent:#b09bff}
+.arena-menu nav .mode-combat {--accent:#ff8b69}
+.arena-menu nav .mode-bot {
+  --accent:#251508;
+  color:#1e120d;
+  background:linear-gradient(112deg,#ffa451,#ff8133 62%,#ff6523);
+  border-color:#ffb072;
+  box-shadow:0 10px 36px #fd601826,inset 0 1px #fff6;
+}
+.arena-menu nav button strong {font-size:clamp(17px,1.82vw,30px);letter-spacing:-.045em;font-weight:850}
+.arena-menu nav button svg {width:1.8em;height:1.8em;color:var(--accent);flex:none}
+.arena-menu nav button small {margin-left:auto;color:var(--accent);font-size:clamp(10px,.83vw,15px);letter-spacing:.06em;white-space:nowrap}
+.arena-menu i {height:10px;width:10px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);opacity:.7}
+.arena-player {position:relative;width:51%;height:100%;display:grid;grid-template-rows:1fr auto;justify-items:center}
+.arena-hero {position:relative;width:100%;min-height:0}
+.arena-mark {position:absolute;inset:7% 4% 0;transform:skewX(-17deg);pointer-events:none}
+.arena-mark::before,.arena-mark::after {content:'';position:absolute;inset:0;background:linear-gradient(165deg,#52feefbf,#27bcef0a 80%);mask-image:linear-gradient(90deg,transparent 16%,black 16% 17%,transparent 17% 21%,black 21% 44%,transparent 44% 48%,black 48% 73%,transparent 73% 77%,black 77% 79%,transparent 79%)}
+.arena-mark::after {background:repeating-linear-gradient(0deg,#c9ffff4d 0 1px,transparent 1px 6px);opacity:.54}
+.arena .rl-stage {position:absolute;inset:0 -6% -14%;height:auto;border:none;border-radius:0;background:none;mask-image:linear-gradient(black 67%,transparent 97%)}
+.arena .rl-stage img {position:absolute;inset:0;margin:auto;width:auto;height:85%}
+.arena-team {position:relative;z-index:1;width:min(95%,56vh,540px);padding-bottom:3.8vh}
+.arena .arena-name {width:100%;justify-content:space-between;border:none;background:none;min-height:0;padding:0 0 9px}
+.arena-name strong {font-size:clamp(26px,3.4vw,60px);letter-spacing:-.055em;line-height:1;text-transform:uppercase;font-weight:950;transform:skewX(-10deg);text-shadow:0 3px 16px #001}
+.arena-name span {font-size:14px;color:var(--ice)}
+.arena-team .rl-roster small,.arena-team .rl-roster span {display:none}
+.arena-team .rl-roster button {min-height:0;aspect-ratio:1}
+.arena footer {border-top:1px solid var(--hairline);padding-top:clamp(12px,2.2vh,25px);justify-content:center}
+.arena footer button {width:25%;background:none;border:0;border-radius:0;min-height:40px;font-size:clamp(14px,1.22vw,22px);padding:6px;color:#e1edfa}
+.arena footer button+button {border-left:1px solid var(--hairline)}
+.arena footer svg {color:#99b3cf}
+@media(hover:hover) {
+  .arena-menu button:hover { transform:translateX(7px) }
+  .arena footer button:hover,.arena header a:hover {color:var(--hot)}
+}
+@media(max-width:980px) {
+  .arena {padding-inline:4vw}
+  .arena-menu {width:49%}
+  .arena-menu nav button {padding-inline:4%}
+  .arena-menu nav button i {display:none}
+}
+@media(max-width:740px) and (orientation:portrait), (max-aspect-ratio: 4/5) {
+  .arena {min-height:660px;padding: max(10px,env(safe-area-inset-top)) 4.5vw max(10px,env(safe-area-inset-bottom))}
+  .arena header {gap:12px}
+  .arena header button {width:40px;min-height:40px}
+  .arena-main {flex-direction:column-reverse;position:relative;padding:6px 0 14px}
+  .arena-menu {width:100%;max-width:560px}
+  .arena-player {width:100%;max-width:560px;min-height:0;display:block}
+  .arena-hero {position:absolute;right:-6%;width:74%;inset-block:0 10%}
+  .arena .rl-stage {inset:0 -12% -14%}
+  .arena-team {position:absolute;bottom:4%;width:100%;padding:0}
+  .arena .arena-name {display:grid;gap:5px;justify-items:start;margin-bottom:1vh;width:auto}
+  .arena-name span {font-size:12px}
+  .arena-name strong {font-size:clamp(22px,6vw,40px)}
+  .arena-team .rl-roster > div {gap:2.1vw}
+  .rl .arena h1 {position:absolute;top:8%;left:0;font-size:min(11.4vw,5.9vh);white-space:normal;width:42%;margin:0;line-height:.92}
+  .rl .arena h1 span {display:block}
+  .arena-menu nav {gap:clamp(6px,1vh,12px)}
+  .arena-menu nav button {min-height:clamp(49px,6.9vh,79px);gap:4%;padding-inline:4% 5%}
+  .arena-menu nav button svg {width:22px}
+  .arena-menu nav button strong {font-size:clamp(16px,4.35vw,24px)}
+  .arena-menu nav button small {font-size:clamp(9px,2.55vw,13px)}
+  .arena footer {padding-top:6px}
+  .arena footer button {font-size:clamp(11px,3.05vw,16px);gap:5px;flex-direction:column;padding:4px 0}
+  .arena footer svg {width:21px;height:21px}
+}
+@media(orientation:landscape) and (max-height:550px) {
+  .arena {min-height:320px;padding:6px 4vw}
+  .arena header button {width:34px;min-height:34px}
+  .arena-menu nav {gap:5px}
+  .arena-menu nav button {min-height:11.5vh}
+  .arena-menu nav button svg {width:21px;height:21px}
+  .arena-menu nav button strong {font-size:15px}
+  .rl .arena h1 {font-size:11.5vh;margin-bottom:2vh}
+  .arena footer {padding-top:4px}
+  .arena footer button {min-height:32px;font-size:13px}
+  .arena-team {padding-bottom:2vh;width:min(83%,67vh)}
+  .arena-name strong {font-size:22px}
+  .arena .arena-name {padding-bottom:2px}
+}
+@media(max-width:665px) and (orientation:landscape) {
+  .arena-menu nav button small {display:none}
+  .arena footer button {gap:5px}
+}
+
+/* Match setup, player selection and shared HUD */
+.rl .rl-rail, .rl:is(.rl-player,.rl-bot,.rl-run) .rl-rail, .rl .rl-online-wrap, .rl .rl-cover, .rl .rc-screen, .rl .rr-page.rr-heroes {
+  background:linear-gradient(110deg,#051325ed,#0a233a91 70%,#071120c4),url(/rally/lobby.webp) center/cover;
+}
+.rl .rl-rail {width:100%;left:0;padding-inline:14px}
+.rl .rl-cover {background:#040d1da3}
+.rl .rl-panel,.rl:is(.rl-player,.rl-bot,.rl-run) .rl-panel,.rl .rl-analysis,.rl .rl-timeline {
+  border:1px solid var(--hairline);
+  border-radius:18px;
+  box-shadow:0 22px 70px #03091499,inset 0 1px #ffffff10;
+  background:linear-gradient(130deg,#192c40f7,#091422fa 82%);
+}
+.rl .rl-panel p,.rl .rl-team span {color:#c2d4e8}
+.rl .rl-panel small,.rl .rl-panel label,.rl .rl-stage small {color:var(--mist);font-size:11px}
+.rl .rl-panel > small:first-child,.rl .rl-rooms header small,.rl .rl-rooms [role=alert] {color:var(--ice)}
+.rl .rl-panel h2 {font-weight:900;letter-spacing:-.035em;word-spacing:.08em}
+.rl .rl-panel button:not(.rl-primary,[aria-pressed=true],.rl-roster button),
+.rl .rl-top button, .rl .rl-panel .rl-btn,.rl .rl-stage button,.rl .rl-face button,.rl .rl-pause {
+  background:linear-gradient(110deg,#263d54fa,#142638fa);
+  border-color:var(--hairline);
+}
+.rl .rl-panel button:hover,.rl .rl-top button:hover {border-color:var(--ice)}
+.rl .rl-panel select,.rl .rl-panel input:not([type=range]) {
+  background:#081523;color:white;border-color:var(--hairline);letter-spacing:0;text-transform:none;
+}
+.rl .rl-panel select {cursor:pointer}
+.rl .rl-primary,.rl .rl-panel .rl-primary {background:linear-gradient(105deg,#ffa348,#ff712b);color:#211408;border:1px solid #ffbd75;font-weight:850;box-shadow:0 5px 20px #ff66131f}
+.rl .rl-roster button {background:radial-gradient(ellipse at 54% 25%,#42607c,#16283d);border-color:#bddeff40;border-radius:9px}
+.rl .rl-roster button[aria-pressed=true] {background:radial-gradient(ellipse at 54% 25%,#ffa250,#733b20);border-color:#ffbf7e;box-shadow:0 0 0 2px var(--hot),0 4px 18px #ff803529}
+.rl .rl-roster span {background:#091524e6}
+.rl .rl-stage:not(.arena .rl-stage) {background:radial-gradient(ellipse at 50% 38%,#305467,#122335 55%,#091421);border-color:var(--hairline)}
+.rl .rl-rooms {max-width:560px;gap:clamp(9px,1.6vh,16px);padding:clamp(16px,2.6vh,28px)}
+.rl .rl-choice-row {display:flex;gap:12px}
+.rl-choice {display:grid;gap:6px;flex:1;min-width:0}
+.rl-segments {display:flex;background:#071221a6;padding:4px;gap:4px;border:1px solid var(--hairline);border-radius:10px}
+.rl .rl-rooms .rl-segments button {flex:1;min-width:0;min-height:39px;background:transparent;border:1px solid transparent;font-size:14px;padding:4px;color:#b6cde1;border-radius:7px;box-shadow:none}
+.rl .rl-rooms .rl-segments button[aria-pressed=true] {background:#194356;border-color:#65efddab;color:#a3fff2}
+.rl .rl-rooms .rl-roster > div {margin-top:5px}
+.rl .rl-rooms label {display:block}
+.rl .rl-rooms input:not([type=range]) {min-height:43px;margin-top:5px}
+.rl .rl-team {background:#0714249c}
+.rl .rl-team.mine {background:#11445455;border-color:#62ddca9c}
+.rl .rl-team .ready {color:var(--ice)}
+.rl .rl-room-code {border-color:var(--hairline)}
+:is(.rl.rl-game, .rl .rl-game) .rl-score {border-radius:9px;overflow:hidden;box-shadow:0 6px 20px #020c1c47;border:1px solid var(--hairline);background:#091321eb}
+:is(.rl.rl-game, .rl .rl-game) .rl-score div {font-size:clamp(12px,1.25vw,20px);border-radius:0;background:none;margin:0;border-left:3px solid #ff9149}
+:is(.rl.rl-game, .rl .rl-game) .rl-score div+div {border-top:1px solid var(--hairline);border-left-color:var(--ice)}
+:is(.rl.rl-game, .rl .rl-game) .rl-score b {background:#ff843d;color:#181711;border-radius:0;min-width:25%}
+:is(.rl.rl-game, .rl .rl-game) .rl-score div+div b {background:var(--ice)}
+.rl .rl-score>small {display:block;padding:6px 10px;color:#c1d5e7;font-size:10px;letter-spacing:.075em}
+:is(.rl.rl-game, .rl .rl-game) .rl-pause {min-height:42px;padding:7px 13px;font-size:17px}
+:is(.rl.rl-game, .rl .rl-game) .rl-cue span {background:#091626f2;border:1px solid var(--hairline)}
+.rl .rl-live .rl-cue .active {color:var(--ice);border-color:#56cebdac}
+.rl .rl-live .rl-cue small {background:#081622d9;border-radius:6px;padding:4px 8px;letter-spacing:.05em}
+.rl .rl-fight-link {margin-left:auto;background:#155063;border-color:#6ceade73}
+.rl .rc-screen header .rl-fight-link + button {margin-left:0}
+.rl .rc-screen,.rl .rr {color:#f5faff;--ink:linear-gradient(120deg,#1c3047fa,#091424f7);--cream:#ecf6ff}
+.rl .rc-screen .rc-glass,.rl .rc-screen .rc-tip,.rl .rc-roster button:not([aria-pressed=true]),.rl .rc-build,
+.rl .rr-heroes .rr-cast button:not([aria-pressed=true]) {background:linear-gradient(130deg,#1c3248ed,#0a1423f7);border-color:var(--hairline)}
+.rl .rc-screen > section > h2 {font-style:italic;letter-spacing:-.055em}
+@media(max-width:560px) {
+  .rl .rl-rooms .rl-segments button {font-size:12px;padding-inline:1px}
+  .rl .rl-rooms p {font-size:13px;line-height:1.4}
+  .rl .rl-rooms .rl-room-code {flex-wrap:wrap}
+  .rl .rl-rooms .rl-room-code > div {width:auto;flex:1 0 100%}
+  .rl .rc-screen header {gap:6px;font-size:11px;letter-spacing:.02em;flex-wrap:wrap}
+  .rl .rc-screen header button {font-size:12px;padding:7px;min-height:38px}
+  .rl .rl-live .rl-cue {width:92vw}
+  .rl .rl-live .rl-cue small {font-size:10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .arena-menu nav button {transition:none;transform:none}
+}

@@ -179,7 +179,8 @@ const table = {
     diffuseColor.rgb *= .8 + .39*wash + .13*edge + .135*speck + .052*pigment;
   `,
   finish: `
-    vec3 eye = normalize(cameraPosition - localPoint);
+    p.x *= tableScale;
+    vec3 eye = normalize(cameraPosition - vec3(p.x, localPoint.y, p.y));
     vec3 ray = reflect(-eye,vec3(0.,1.,0.));
     vec2 panes = p + ray.xz * (1.46/max(.12,ray.y));
     float window = 1. - smoothstep(.14,1.8,abs(abs(panes.y)-5.32));
@@ -209,7 +210,7 @@ const floor = {
       + vec3(1.25,.86,.53)*patches;
     diffuseColor.rgb *= .46 + .54*smoothstep(0.,1.,5.46-abs(p.y));
     diffuseColor.rgb *= .49 + .51*smoothstep(0.,.96,4.26-abs(p.x));
-    vec2 feet = abs(p)-vec2(.575,1.06);
+    vec2 feet = abs(p)-vec2(.575 * tableScale,1.06);
     diffuseColor.rgb *= 1.-.69*exp(-10.*length(feet));
     diffuseColor.rgb *= 1.-.48*exp(-5.*pow(abs(3.9-abs(p.x)),2.));
   `,
@@ -221,9 +222,9 @@ const floor = {
   `,
 };
 
-export function courtMaterials(palette, tex) {
+export function courtMaterials(palette, tex, tableScale = 1) {
   const grain = { value: tex };
-  const uniforms = { grain };
+  const uniforms = { grain, tableScale: { value: tableScale } };
   const ballPoint = new T.Vector3();
   const ballGlow = new T.Color();
   const uses = {
@@ -235,9 +236,9 @@ export function courtMaterials(palette, tex) {
     const pass = key === 'court' ? table : key === 'floor' ? floor : finishes[key];
     shade(palette.get(id), key, {
       ...pass,
-      declarations: 'uniform sampler2D grain;\n' + (pass.declarations || ''),
+      declarations: 'uniform sampler2D grain; uniform float tableScale;\n' + (pass.declarations || ''),
       uniforms: key === 'court'
-        ? { grain, ballPoint: { value: ballPoint }, ballGlow: { value: ballGlow } }
+        ? { ...uniforms, ballPoint: { value: ballPoint }, ballGlow: { value: ballGlow } }
         : uniforms,
     });
   }

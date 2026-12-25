@@ -1,4 +1,5 @@
 import { clamp, dt, flight, rebound } from './simulation.mjs';
+import { courtSize } from './courtSize.mjs';
 import {
   heroes,
   balls,
@@ -56,6 +57,7 @@ export class Rogue {
     this.players = players;
     this.online = online;
     this.size = online ? players.length : 2;
+    this.table = courtSize(this.size === 4);
     this.runs = checkpoint
       ? [checkpoint.run]
       : players.slice(0, online ? 2 : 1).map((h) => startRun(h, seed));
@@ -106,7 +108,7 @@ export class Rogue {
       this.pads = Array.from({ length: this.size }, pad);
       this.ball = cleanBall();
       this.ball.z *= dir(this.server);
-      if (this.size === 4) this.ball.x = dir(this.server) * 0.27;
+      if (this.size === 4) this.ball.x = dir(this.server) * 0.2;
       this.point = { returns: 0, effects: [] };
       this.burst = null;
       this.netTime = this.bounceTime = null;
@@ -155,7 +157,8 @@ export class Rogue {
       p = this.pads[seat];
     if (!p || this.phase === 'done') return;
     if (m.type === 'input' && active.includes(this.phase)) {
-      if (Number.isFinite(m.x)) p.target = clamp(m.x, -0.95, 0.95);
+      const reach = this.size === 4 ? this.table.reach : .95;
+      if (Number.isFinite(m.x)) p.target = clamp(m.x, -reach, reach);
       if (m.swing && this.phase === 'live' && this.turn === seat && this.clock - p.swing > 0.085) {
         p.swing = this.clock;
         p.dx = Number.isFinite(m.dx) ? clamp(m.dx, -4, 4) : 0;
@@ -416,7 +419,7 @@ export class Rogue {
     const attacking = this.turn % 2 !== this.team;
     if (this.bounces === 1) return this.end(attacking, 'Second bounce');
     if (
-      Math.abs(b.x) > 0.7625 ||
+      Math.abs(b.x) > this.table.half ||
       Math.abs(b.z) > 1.37 ||
       b.z * s * (this.bounces === -1 ? -1 : 1) <= 0 ||
       (this.size === 4 && this.hits === 1 && b.x * b.z < 0)
@@ -494,7 +497,7 @@ export class Rogue {
         this.rev++;
       }
       const netHeight = y + (b.y - y) * netTime;
-      if (Math.abs(x + (b.x - x) * netTime) < 0.915 && netHeight < 0.1725) {
+      if (Math.abs(x + (b.x - x) * netTime) < this.table.post && netHeight < 0.1725) {
         crossing(netTime);
         if (b.y <= 0.158) return this.end(attacking, 'Net');
         b.y = 0.174;
