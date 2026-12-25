@@ -4,6 +4,7 @@ import { fuseSlots } from "./fusion.mjs";
 import {
   begin,
   enraged,
+  firstClub,
   createRun,
   serving,
   land,
@@ -50,6 +51,10 @@ export class Duel extends Rally {
       run.road.charge ??= maxCharge;
       initShots(run);
     }
+    // The opponent's identity sets the stroke, the district sets the pace.
+    // Fade out opening assistance before the later bosses and prestige laps.
+    this.intro = firstClub(run);
+    this.tier = run.road?.foe.level ?? run.floor;
     this.seed = run.ai;
     this.save = checkpoint;
     this.aimX = 0;
@@ -179,7 +184,10 @@ export class Duel extends Rally {
     super.launchServe(this.serving ? -1 : 1);
     if (this.serving) {
       this.botTime = this.time;
-      this.ball.vx = (this.random() - 0.5) * (0.79 + 0.19 * (r.road?.foe.level ?? r.floor));
+      const direction = this.random() - .5;
+      this.ball.vx = this.intro
+        ? Math.sign(direction) * (.21 + Math.abs(direction) * .2)
+        : direction * (.79 + .19 * this.tier);
     }
     this.hitAt = this.time;
     this.predictAfter = 0.135 + this.random() * 0.06;
@@ -188,7 +196,7 @@ export class Duel extends Rally {
     const b = this.ball,
       bot = this.bot,
       r = this.r,
-      n = r.road?.foe.level ?? r.floor;
+      n = this.tier;
     const slow = r.team[1].frost > 0;
     const tempo = r.road?.foe.tactic==="Tempo" || enraged(r);
     if (
@@ -208,8 +216,8 @@ export class Duel extends Rally {
         }
       }
       const error =
-        [0.34, 0.213, 0.184, 0.163, 0.156, 0.149][n] +
-        Math.min(0.15, r.returns * 0.012) +
+        (this.intro && this.isServe ? .185 : [.285, .237, .203, .178, .16, .149][n]) +
+        Math.min(0.15, r.returns * (this.intro ? .025 : .012)) +
         Math.abs(projected.x) * 0.115 +
         Math.max(0, speed(b) - 5) * 0.025;
       this.botTarget = {
@@ -221,7 +229,7 @@ export class Duel extends Rally {
     const goal =
       this.botTarget ||
       (this.time - this.botTime > 0.17 ? { x: 0, y: 0.22, z: -1.41 } : bot);
-    const pace = [1.65, 2.08, 2.35, 2.48, 2.6, 2.72][n] * (slow ? 0.75 : 1) * (tempo ? 1.1 : r.road ? 1.035 : 1);
+    const pace = [1.65, 1.94, 2.19, 2.4, 2.58, 2.72][n] * (slow ? 0.75 : 1) * (tempo ? 1.1 : r.road ? 1.035 : 1);
     const velocity = clamp((goal.x - bot.stance) * 11, -pace, pace);
     const accel = dt * 19 * (slow ? 0.75 : 1);
     this.botPace += clamp(velocity - this.botPace, -accel, accel);
@@ -260,7 +268,7 @@ export class Duel extends Rally {
     const b = this.ball,
       r = this.r,
       n = r.floor,
-      level = r.road?.foe.level ?? n,
+      level = this.tier,
       dir = i ? 1 : -1,
       incoming = speed(b),
       face = this.face(i);
@@ -292,15 +300,17 @@ export class Duel extends Rally {
       ][n];
       // Defend a strong side by changing pace after the opening exchange.
       // Higher tiers switch sooner, and use the player's actual court position.
-      if (r.road && r.returns >= 2 && this.random() < .12 + .045*level + (enraged(r) ? .14 : 0)) {
+      if (r.road && r.returns >= (this.intro ? 5 : 2) && this.random() < .12 + .045*level + (enraged(r) ? .14 : 0)) {
         aim = (this.player.x > 0 ? -1 : 1) * (.32 + .05*level);
         stroke = stroke==="Drive" || stroke==="Smash" ? "Loop" : "Drive";
       }
+      // Teach small lateral adjustments before asking for full corner defence.
+      if (this.intro && r.returns < 2) aim = Math.sign(aim) * (.14 + Math.abs(aim) * .39);
     } else if (stroke === "Block") aim = offset * 3.6 - b.x * 0.52;
     const smash = stroke === "Smash",
       push = stroke === "Push",
       loop = stroke === "Loop";
-    const pace = tech ? tech.pace : smash
+    let pace = tech ? tech.pace : smash
       ? 8.27
       : push
         ? n === 3 && i
@@ -313,6 +323,11 @@ export class Duel extends Rally {
               ? 7.83
               : 7
             : 4.72 + incoming * 0.103;
+    if (i && r.road && !r.lap) {
+      const ceiling = this.intro ? 5.35 + .15 * Math.min(3, r.returns)
+        : [6.05, 6.65, 7.3, 7.9, 8.27, 8.27][level];
+      pace = Math.min(pace, ceiling);
+    }
     const depth = tech ? tech.depth : push ? (i && n === 3 ? 2.37 : 1.96) : smash ? 2.48 : 2.29;
     const t = (depth + Math.abs(b.z) - 1.36) / pace;
     b.vx = (aim - b.x) / t;
@@ -354,7 +369,7 @@ export class Duel extends Rally {
     this.botTarget = null;
     this.hitAt = this.time;
     this.predictAfter =
-      [0.225, 0.18, 0.16, 0.151, 0.145, 0.139][level] + this.random() * 0.05;
+      [0.225, 0.196, 0.175, 0.158, 0.147, 0.139][level] + this.random() * 0.05;
     this.side = dir;
     this.bounces = 0;
     this.netTouch = false;
@@ -489,7 +504,8 @@ export class Duel extends Rally {
         q = at(t);
       const dx = q.x - before.x - (p.x - before.x) * t,
         dy = q.y - before.y - (p.y - before.y) * t;
-      const reach = reachFor(r, i, this.rubber(i), .102);
+      const assist = !i && r.road && !r.lap ? (this.intro ? .021 : Math.max(0, 3 - this.tier) * .004) : 0;
+      const reach = reachFor(r, i, this.rubber(i), .102 + assist);
       if (Math.hypot(dx, dy) <= reach) {
         this.follow = null;
         return this.strike(i, dx);

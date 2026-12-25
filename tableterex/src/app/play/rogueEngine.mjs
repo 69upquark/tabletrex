@@ -61,6 +61,7 @@ export class Rogue {
     this.runs = checkpoint
       ? [checkpoint.run]
       : players.slice(0, online ? 2 : 1).map((h) => startRun(h, seed));
+    if (!online && !checkpoint) this.runs[0].solo = true;
     this.team = 0;
     this.clock = 0;
     this.acc = 0;
@@ -227,12 +228,17 @@ export class Rogue {
     const error = floors[r.floor][4];
     const turn = this.point.returns + r.used;
     const open = this.pads[0].x > 0 ? -1 : 1;
-    const gentle = r.floor === 0 && this.hits === 1;
+    const opening = r.floor === 0 && r.used < 2;
+    const gentle = opening && this.hits === 1;
     let x =
       (hero === 'Mira' && this.repeats < 2 ? (turn % 2 ? 1 : -1) : open) * (0.25 + 0.048 * r.floor);
     const short = r.floor > 0 && (hero === 'Yuna' ? turn % 2 === 0 : turn % 4 === 1);
-    if (gentle) x = 0;
-    const place = clamp(x + gaussian() * error * (gentle ? 0.25 : 1), -0.84, 0.84);
+    // Teach the block first, then require a small read to either side.
+    if (gentle) x = r.used ? Math.sign(x) * .16 : 0;
+    const scatter = gaussian() * error * (gentle ? .25 : opening ? .55 : 1);
+    const place = r.floor === 0 && !gentle
+      ? Math.sign(x) * clamp(Math.abs(x) + scatter, .19, .43)
+      : clamp(x + scatter, -.84, .84);
     const depth = (short ? 0.55 : 0.91) + error * gaussian() * 0.62;
     // A receiver rushed by pace punches back. Lost sight prompts a softer
     // lift, and a sideways kick pulls the receiver wide for a crosscourt reply.
@@ -243,7 +249,7 @@ export class Rogue {
     const reach = power?.split ? 0.11 : 0;
     const counter = hero === 'Ezra' ? 0.45 : 0;
     const velocity = clamp(
-      (short ? 4 : 4.25 + r.floor * 0.29) + counter + pace * 3.6 - lift * 0.65 - reach,
+      (short ? 4 : 4.25 + r.floor * 0.29) + counter + pace * (opening ? 1.8 : 3.6) - lift * 0.65 - reach,
       3.75,
       6.45,
     );
@@ -271,6 +277,10 @@ export class Rogue {
     b.spin = -s * spin;
     b.sideSpin = side;
     b.roll = 0;
+  }
+  get shotWindow() {
+    if (this.online || this.turn !== 0) return .085;
+    return [.12, .10][this.run.floor] ?? .085;
   }
   strike(service = false, rescue = false) {
     const seat = this.turn,
@@ -300,7 +310,7 @@ export class Rogue {
       this.repeats = 0;
       this.lastPlacement = Infinity;
     } else {
-      const block = rescue || this.clock - p.swing > 0.085 || Math.hypot(p.dx, p.dy) < 0.28;
+      const block = rescue || this.clock - p.swing > this.shotWindow || Math.hypot(p.dx, p.dy) < 0.28;
       if (!attacking && !this.online) this.cpuStroke(incoming);
       else {
         const brush = !block && (p.dy < 0 || Math.abs(p.dx) > 0.35);
@@ -348,7 +358,8 @@ export class Rogue {
     this.phase = 'live';
     this.bounces = service ? -1 : 0;
     if (attacking) {
-      if (!r.warned && r.used >= (r.floor < 2 ? 2 : 1)) {
+      const warnAfter = !this.online && r.floor === 0 ? 3 : r.floor < 2 ? 2 : 1;
+      if (!r.warned && r.used >= warnAfter) {
         this.warning = (r.floor === 4 && r.last) || heroes[this.rival]?.[0] || 'H';
       }
       this.observeAt = this.clock + floors[r.floor][3];
@@ -465,8 +476,10 @@ export class Rogue {
       p = this.pads[this.turn],
       r = this.run;
     const attacking = this.turn % 2 === this.team;
+    const learning = attacking && !this.online && r.floor < 2;
+    const reach = learning ? (r.floor ? .165 : .18) : .155;
     if (this.late) {
-      if (Math.abs(s * this.late.x - p.x) <= 0.155 && p.swing >= this.late.time) {
+      if (Math.abs(s * this.late.x - p.x) <= reach && p.swing >= this.late.time) {
         Object.assign(b, this.late.ball);
         r.saved = true;
         this.notice = 'Steady Hand';
@@ -510,8 +523,8 @@ export class Rogue {
     crossing(batTime);
     if (this.bounces !== 1) return this.end(attacking, 'Out');
     const gap = Math.abs(s * b.x - p.x);
-    if (gap > 0.155) return this.end(!attacking, 'Out of reach');
-    const early = this.clock - p.swing > 0.085 && this.clock - p.swing < 0.21;
+    if (gap > reach) return this.end(!attacking, 'Out of reach');
+    const early = this.clock - p.swing > this.shotWindow && this.clock - p.swing < 0.21;
     if (early && attacking && this.players[this.turn] === 'Kai' && !r.saved) {
       this.late = { time: this.clock, x: b.x, ball: { ...b } };
       return;

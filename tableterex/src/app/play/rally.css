@@ -186,7 +186,7 @@
   outline: none !important;
 }
 .rl canvas.rl-playing {
-  cursor: none;
+  cursor: default;
 }
 .rl-game {
   user-select: none;

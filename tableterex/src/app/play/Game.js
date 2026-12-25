@@ -96,7 +96,7 @@ function hud(g) {
     notice: g.notice && g.time < g.notice.until ? g.notice : null,
     summary: !!g.run && g.phase === 'break' && g.time - g.breakAt > 0.92 && g.notice?.icon !== 'let',
     run: g.run && { ...g.run },
-    rising: g.ball.vy > 0,
+    serveCue: g.phase === 'toss' || g.phase === 'serve' ? g.serveCue : '',
     score: g.score.slice(),
     games: g.games.slice(),
     message: g.message,
@@ -448,7 +448,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
           <div className="rl-cue" role="status">
             {serving ? (
               <button className="rl-primary" onClick={() => g.action()}>
-                {ui.phase === 'serve' ? 'Toss · Space' : ui.rising ? 'Wait…' : 'Strike now'}
+                {ui.serveCue}
               </button>
             ) : ui.phase === 'align' ? (
               <button onClick={() => g.action()}>Resume feed</button>

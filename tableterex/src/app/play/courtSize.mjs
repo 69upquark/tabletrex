@@ -11,9 +11,11 @@ export function courtSize(doubles) {
   };
 }
 
-export function pointerX(rect, clientX, doubles) {
+export function pointerX(rect, clientX, doubles, sensitivity = 1) {
   const { scale, lens, reach } = courtSize(doubles);
   const width = Math.min(rect.width * .50 / lens, rect.height * 1.52) * scale;
   const x = (clientX - rect.left - rect.width / 2) * 1.525 * scale / width;
-  return Math.max(-reach, Math.min(reach, x));
+  // Keep the corners reachable even with low sensitivity on a portrait court.
+  const u = Math.max(-1, Math.min(1, x / reach));
+  return reach * u * (1 + (sensitivity - 1) * (1 - Math.abs(u)));
 }

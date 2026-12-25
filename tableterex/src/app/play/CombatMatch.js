@@ -3,6 +3,7 @@ import { PowerList, ShotMeter } from "./PowerShots";
 import { equipMove, training } from "./techniques.mjs";
 import { music } from "./music.mjs";
 import { courtSound } from "./courtSound.mjs";
+import { pointerX } from "./courtSize.mjs";
 import { Duel } from "./combatEngine.mjs";
 import { dt, interpolate, clamp } from "./simulation.mjs";
 import { elements, charge, pot, floors, rubbers, trial, perks, enraged } from "./combat.mjs";
@@ -132,11 +133,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       }
       if (!e.isPrimary) return;
       if (e.type === "pointermove" || e.type === "pointerdown")
-        x =
-          ((e.clientX - innerWidth / 2) /
-            Math.max(innerWidth / 1.75, innerHeight)) *
-          1.06 *
-          options.sensitivity;
+        x = pointerX(el.getBoundingClientRect(), e.clientX, false, options.sensitivity);
       if (!press) return;
       press.push([now, e.clientX, e.clientY]);
       while (press.length > 1 && press[0][0] < now - 90) press.shift();

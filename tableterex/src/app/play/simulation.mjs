@@ -1,6 +1,7 @@
 ﻿// Metres above table centre, +z toward the human. Generic training response.
 import { pointReactions } from './motion.mjs';
 export const dt = 1 / 240;
+export const targetGoals = [80, 110, 140, 180, 220];
 export const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
 const half = 0.7625,
   end = 1.37,
@@ -90,7 +91,7 @@ export class Rally {
   constructor(options) {
     this.o = options;
     this.run = options.mode === 'run' ? {
-      floor: 1, lives: 2, score: 0, goal: 120, left: 3, radius: 0.17, gold: 30,
+      floor: 1, lives: 2, score: 0, goal: targetGoals[0], left: 3, radius: 0.17, gold: 30,
     } : null;
     this.drill = !this.run && options.mode !== 'match';
     this.serveDrill = options.mode === 'serve';
@@ -108,6 +109,17 @@ export class Rally {
   random() {
     this.seed = (Math.imul(this.seed, 1664525) + 1013904223) >>> 0;
     return this.seed / 4294967296;
+  }
+  // Give players two centre-biased rallies, then widen placement through the game.
+  get introduction() {
+    if (this.run) return Math.max(0, 1 - (this.run.floor - 1) / 3);
+    if (this.o.mode !== 'match' || this.o.level || this.games[0] || this.games[1]) return 0;
+    return clamp((5 - this.score[0] - this.score[1]) / 4, 0, 1);
+  }
+  get serveCue() {
+    if (this.phase === 'serve') return 'Toss · Space';
+    if (this.ball.vy > 0) return 'Wait…';
+    return this.ball.y >= .23 ? 'Strike now' : 'Too low';
   }
   reset() {
     const { mode, placement, limit, hand, style } = this.o;
@@ -131,7 +143,7 @@ export class Rally {
         : [];
     this.phase = this.serving ? 'ready' : 'serve';
     this.message = this.serving ? 'Get ready' : 'Toss with Space or tap Toss';
-    this.wait = 0.82;
+    this.wait = 0.82 + this.introduction * .28;
     this.hits = 0;
     this.contact = null;
     this.history = [];
@@ -185,7 +197,7 @@ export class Rally {
     if (r.score >= r.goal) {
       if (r.floor === 5) return;
       r.floor++;
-      r.goal += 25;
+      r.goal = targetGoals[r.floor - 1];
     }
     r.left = reward === 'serve' ? 4 : 3;
     r.gold = reward === 'gold' ? 45 : 30;
@@ -272,7 +284,7 @@ export class Rally {
     this.botDelay = 0.16;
     this.botAim = null;
     this.bounces = -1;
-    const aim = dir === 1 ? this.serveAim() : this.random() * 0.48 - 0.24;
+    const aim = dir === 1 ? this.serveAim() : (this.random() - .5) * (.48 - .23 * this.introduction);
     const speed = clamp(5.45 - (b.y - 0.29) * 4.1, 4.35, 6.1);
     // Aim for the first bounce roughly 0.65m before the net.
     const t = (Math.abs(b.z) - 0.65) / speed;
@@ -414,13 +426,15 @@ export class Rally {
       this.botAim = null;
     } else {
       const { style, level } = this.o;
-      const spread = [0.34, 0.65, 0.86][level];
+      const intro = this.introduction;
+      const spread = [.34, .56, .86][level] - intro * .13;
       const aim = (this.random() * 2 - 1) * spread;
       const fast = style === 'Dev' || (style === 'Kai' && b.y > 0.24 && Math.abs(b.x) < 0.45),
         chop = style === 'Noor';
-      b.vz = (fast ? 5.8 : chop ? 4.35 : 4.65) + level * 0.25;
+      const ease = intro * (fast ? .82 : .24) + (level === 1 && fast ? .24 : 0);
+      b.vz = (fast ? 5.8 : chop ? 4.35 : 4.65) + level * 0.25 - ease;
       b.vx = ((aim - b.x) * b.vz) / 2.8;
-      b.vy = (chop ? 2.05 : fast ? 1.65 : 1.83) - level * 0.105 + (0.23 - b.y) * 2;
+      b.vy = (chop ? 2.05 : fast ? 1.65 : 1.83) - level * 0.105 + (0.23 - b.y) * 2 + .26 * ease;
       b.spin = chop ? -90 : fast ? 100 : 10;
       b.sideSpin = aim * 38;
       this.bot.prep = 0;
@@ -504,13 +518,14 @@ export class Rally {
       }
     }
   }
-  bounce() {
+  bounce(x = this.ball.x, z = this.ball.z) {
     const b = this.ball;
-    this.sound?.('bounce',Math.abs(b.vy),b.x,b.z<0);
-    this.mark('bounce');
+    const landing = { x, y: radius, z };
+    this.sound?.('bounce',Math.abs(b.vy),x,z<0);
+    this.mark('bounce', landing);
     const correctSide = this.bounces < 0 ? -this.side : this.side;
     if (this.bounces > 0) return this.point(this.side === 1 ? 1 : 0, 'Second bounce', 'missed');
-    if (b.z * correctSide <= 0)
+    if (z * correctSide <= 0)
       return this.point(this.side === 1 ? 0 : 1, 'Wrong half · check the first bounce', 'net');
     rebound(b);
     this.bounces++;
@@ -518,13 +533,13 @@ export class Rally {
       if (this.netTouch && this.isServe) return this.point(null, 'Let · serve again');
       this.isServe = false;
       if (this.side < 0) {
-        this.stats.landings.push([b.x, b.z]);
+        this.stats.landings.push([x, z]);
         this.stats.returns++;
-        const onTarget = this.targets.some(p => Math.hypot(b.x - p.x, b.z - p.z) < p.r);
+        const onTarget = this.targets.some(p => Math.hypot(x - p.x, z - p.z) <= p.r);
         this.legalReturns++;
         if (onTarget) this.goldHits++;
         const streak = this.legalReturns % 3 === 0;
-        this.mark(onTarget ? 'gold' : 'bounce');
+        this.mark(onTarget ? 'gold' : 'bounce', landing);
         if (this.run) {
           const earned = 10 + (onTarget ? this.run.gold : 0) + (streak ? 10 : 0);
           this.run.score += earned;
@@ -571,7 +586,9 @@ export class Rally {
         if (forecast.y < radius && forecast.vy < 0 && Math.abs(forecast.z) <= end) rebound(forecast);
       }
       bot.backhand = forecast.x > bot.stance + 0.08;
-      const noise = [0.28, 0.155, 0.067][this.o.level];
+      // Even a centred club bot should have a finite chance of missing a long rally.
+      const pressure = Math.min(1, Math.max(0, this.hits - 2) / 12);
+      const noise = [.28, .19, .092][this.o.level] + pressure * [.02, .062, .135][this.o.level];
       this.botAim = {
         x: forecast.x + (this.random() - 0.5) * noise,
         y: forecast.y + (this.random() - 0.5) * noise * 0.6,
@@ -657,19 +674,30 @@ export class Rally {
     this.previousBat = bat;
     const before = separation(oldBall, prev, this.side);
     this.planBot();
-    const z = b.z;
     flight(b);
-    if (b.z * z <= 0 && Math.abs(b.x) < 0.915 && b.y < 0.1525 + radius) {
-      if (b.y > 0.158) {
-        b.y = 0.174;
-        b.vy = Math.abs(b.vy) * 0.44;
-        b.vz *= 0.65;
+    // A drive can cover several centimetres per tick. Judge tape and edges
+    // at the plane crossing, not where the ball ends up after the tick.
+    if (oldBall.z * this.side < 0 && b.z * this.side >= 0) {
+      const u = oldBall.z / (oldBall.z - b.z);
+      const x = oldBall.x + (b.x - oldBall.x) * u;
+      const height = oldBall.y + (b.y - oldBall.y) * u;
+      if (Math.abs(x) < .915 && height <= .1525 + radius) {
+        this.sound?.('net', Math.abs(b.vz), x);
+        if (height <= .158) return this.point(this.side > 0 ? 0 : 1, 'Net · open the face slightly', 'net');
+        b.y = .174;
+        b.vy = Math.abs(b.vy) * .44;
+        b.vz *= .65;
         this.netTouch = true;
-      } else return this.point(this.side > 0 ? 0 : 1, 'Net · open the face slightly', 'net');
+      }
     }
-    if (b.y <= radius && b.vy < 0 && Math.abs(b.x) <= half && Math.abs(b.z) <= end) {
-      this.bounce();
-      if (this.phase !== 'live') return;
+    if (b.y <= radius && b.vy < 0) {
+      const u = clamp((oldBall.y - radius) / (oldBall.y - b.y), 0, 1);
+      const x = oldBall.x + (b.x - oldBall.x) * u;
+      const z = oldBall.z + (b.z - oldBall.z) * u;
+      if (Math.abs(x) <= half && Math.abs(z) <= end) {
+        this.bounce(x, z);
+        if (this.phase !== 'live') return;
+      }
     }
     const racket = this.side > 0 ? bat : this.bot;
     const gap = (b.z - racket.z) * this.side;
@@ -679,8 +707,10 @@ export class Rally {
       const u = -before / Math.max(1e-8, after - before);
       const dx = (oldBall.x - prev.x) * (1 - u) + (b.x - racket.x) * u;
       const dy = (oldBall.y - prev.y) * (1 - u) + (b.y - racket.y) * u;
-      const reach = this.o.mode === 'practice' ? 0.145 : 0.103;
-      if (Math.hypot(dx, dy * 0.92) <= reach) {
+      const assist = this.side === 1 && !this.drill
+        ? ([.011, .005, 0][this.o.level] + this.introduction * .01) : 0;
+      const reach = this.o.mode === 'practice' ? .145 : .103 + assist;
+      if (Math.hypot(dx, dy * (.92 - assist * 7)) <= reach) {
         this.strike(this.side);
         return;
       }

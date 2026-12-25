@@ -1,4 +1,5 @@
 'use client';
+import { targetGoals } from './simulation.mjs';
 import { enableSound } from './courtSound.mjs';
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { music, musicLevels, defaultMusic, savedMusic } from './music.mjs';
@@ -357,9 +358,9 @@ export default function Lobby() {
                     <h2>Target run</h2>
                     {playerChoices}
                     {opponents}
-                    <p>You have three serves to reach 120 points. Land a return for 10, hit a gold ring for 30 extra and win a rally for 20. Every third return adds 10.</p>
+                    <p>Three serves to reach {targetGoals[0]} points on floor one. Land a return for 10, hit a gold ring for 30 extra and win a rally for 20. Every third return adds 10.</p>
                     <p>Drag sideways or use the arrow keys to aim the white marker before you toss. Strike as the ball falls.</p>
-                    <p>Pick a reward after each floor. Miss the goal and lose one of two lives.</p>
+                    <p>Goals rise to {targetGoals.at(-1)}. Pick a reward after each floor. Miss the goal and lose one of two lives.</p>
                     <button className="rl-primary" onClick={() => {
                       update({ level: 0 });
                       start('run');

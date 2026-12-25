@@ -150,7 +150,9 @@ export const rings = (run, returns = 0) => {
     r: floors[run.floor][2] * (run.stop === 'dare' ? 0.7 : 1),
   }));
 };
-export const target = (run) => floors[run.floor][1];
+// Existing checkpoints and live rooms retain the original thresholds.
+const soloGoals = [80, 110, 150, 180, 220];
+export const target = (run) => run.solo ? soloGoals[run.floor] : floors[run.floor][1];
 export const card = (run, slot) => run.rack[slot] || 'P';
 export function draw(run, slot, redraw = false) {
   const i = run.queue.indexOf(slot);

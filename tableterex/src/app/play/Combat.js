@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useCourtMusic } from "./useCourtMusic";
 import {
   createRun,
@@ -322,6 +322,10 @@ export default function Combat({ options, exit, pick, friends }) {
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
   useCourtMusic("battle", !live && !demo);
+  const finishMatch = useCallback((next) => {
+    set(next);
+    play(false);
+  }, []);
   const fresh = (lap = 0) => {
     const next = starter(typeof lap === "number" ? lap : 0);
     checkpoint(next);
@@ -345,10 +349,7 @@ export default function Combat({ options, exit, pick, friends }) {
         initial={r}
         options={options}
         exit={exit}
-        finish={(next) => {
-          set(next);
-          play(false);
-        }}
+        finish={finishMatch}
       />
     );
   if (r.road && map && !confirm) return <RoadMap

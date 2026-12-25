@@ -207,10 +207,13 @@ export const serving = (r) => Math.floor(r.point / 2) % 2;
 export function enraged(r) {
   return !!r.road?.foe?.boss && r.team[1].hp <= r.team[1].max / 2;
 }
+export const firstClub = r => !!r.road && !r.lap && !r.road.path.length && !r.road.foe?.boss;
 export function charge(r) {
   if (!serving(r)) return r.pocket[r.loaded] || null;
   const f = rivalFor(r),
     nth = Math.floor(r.point / 4) * 2 + (r.point % 2) + 1;
+  // Introduce powered service after the player has faced a standard serve.
+  if (firstClub(r) && nth === 1) return null;
   const cadence = f.tactic==="Tempo" ? Math.min(2,f.cadence) : f.cadence;
   return enraged(r) || nth === 1 || nth % cadence === 0 ? f.element : null;
 }

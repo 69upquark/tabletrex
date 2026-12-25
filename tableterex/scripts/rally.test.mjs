@@ -206,7 +206,7 @@ test('gold, streaks and winners stack and a reward applies to the next floor onl
   const g = game({ mode: 'run' });
   for (const reward of ['serve', 'wide', 'gold', 'serve', 'wide']) {
     const floor = g.run.floor;
-    assert.equal(g.run.goal, 120 + (floor - 1) * 25);
+    assert.equal(g.run.goal, [80, 110, 140, 180, 220][floor - 1]);
     g.launchServe(1);
     for (let n = 0; n < 6; n++) {
       g.bounces = 0;
