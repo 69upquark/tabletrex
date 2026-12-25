@@ -1,4 +1,5 @@
 /* Online Combat */
+.battle-draft label select { width: auto; min-width: 10em; font-size: 14px }
 .battle-draft {position:absolute;inset:0}
 .battle-draft {overflow:auto;touch-action:pan-y;display:flex;background:linear-gradient(115deg,#08101efc,#0e253ede),url(/rally/lobby.webp) center/cover;padding:20px}
 .battle-draft section {width:min(900px,100%);margin:auto;text-align:center;display:grid;gap:16px}

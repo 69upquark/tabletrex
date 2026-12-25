@@ -32,6 +32,29 @@ test('captains lock one offered kit each, stale picks and untrusted inputs are i
   assert.notEqual(g.pads[0].face, g.pads[2].face);
 });
 
+test('only the serving seat can fuse two current charges once', () => {
+  for (const size of [2,4]) {
+    const g = new CombatRoom(size);
+    const kit = g.offers[0][0];
+    const second = kit === 'Echo' ? 'Bloom' : 'Echo';
+    g.dispatch(0, { type: 'pick', round: 1, kit, second });
+    pick(g, 1);
+    const request = { type: 'fuse', round: 1, point: g.frame().combat.point,
+      first: 1, second: 0, inventory: [kit, second].join('/') };
+    for (let i = 1; i < size; i++) g.dispatch(i, request);
+    for (const invalid of [{point: 0}, {round: 2}, {first: 0}, {second: 3}, {inventory: ''}])
+      g.dispatch(0, {...request, ...invalid});
+    assert.deepEqual(g.pockets[0], [kit,second]);
+    g.dispatch(0, request);
+    g.dispatch(0, request);
+    assert.deepEqual(g.pockets[0], [second + kit]);
+    assert.equal(g.loaded, 0);
+    g.serve(0);
+    g.advance(.9);
+    assert.equal(g.r.shot.tag, second + kit);
+  }
+});
+
 test('both ends can arm their own charge, replay a let and deal actual elemental damage', () => {
   for (const size of [2,4]) for (let i = 0; i < size; i++) {
     const g = new CombatRoom(size, i);

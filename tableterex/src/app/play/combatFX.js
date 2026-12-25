@@ -1,9 +1,13 @@
 import * as T from "three";
+import { powers, recipes, bases } from "./fusion.mjs";
 import { elements } from "./combat.mjs";
 
 // Geometry is pooled for the whole encounter, including online rematches.
 const finishes = new WeakMap();
 const palette = {
+  Cyclone: 0x007d81,
+  Lotus: 0xa82861,
+  Prism: 0x492f93,
   Magma: 0xa32210,
   Cryo: 0x1762a9,
   Vampire: 0x830820,
@@ -13,6 +17,20 @@ const palette = {
 // Reuse the rubber's mesh coordinates and reflection. Filter the fine
 // markings over a pixel so they stay quiet on the far player's racket.
 const inlays = {
+  Cyclone: `
+    float angle = atan(q.y,q.x+.001);
+    float band = .5+.5*cos(angle*4.+length(q)*2.35);
+    outgoingLight += vec3(.04,.83,.69)*(pow(band,5.)*.67+grazing*.23);
+  `,
+  Lotus: `
+    float petal = abs(length(q)-2.8-1.6*cos(6.*atan(q.y,q.x+.001)));
+    outgoingLight += vec3(.9,.26,.42)*(exp(-petal*3.)+.19*grazing);
+  `,
+  Prism: `
+    float facet = floor(q.x*.86+q.y*.54);
+    vec3 spectrum = .5+.5*cos(vec3(.3,2.4,4.4)+facet+reflection.y*4.);
+    outgoingLight += spectrum*(.24+.58*grazing);
+  `,
   Magma: `
     float crack = abs(sin(q.x+sin(q.y*1.7))+sin(q.y*.78+q.x*.4)+.17*sin(5.*q.x+q.y));
     float width = .067 + fwidth(crack);
@@ -70,12 +88,34 @@ function coat(object, key, red) {
   });
   return mats;
 }
+// Primary trails have distinct silhouettes. The second charge draws its own
+// pattern on top, with a wider radius, so swapping the pair changes the shot.
+function strand(dot, mesh, a, x, y, z, type, j, t, tint, accent) {
+  const f = j / 30, w = (accent ? .047 : .029) * f;
+  const phase = f * 15 - t * 16 + (accent ? Math.PI : 0);
+  const sin = Math.sin(phase), cos = Math.cos(phase);
+  let dx = 0, dy = 0, scale = 1;
+  switch (type) {
+    case "Fire": dx = w*sin; dy = w*(2+cos); break;
+    case "Ice": dx = w*(j%2 ? -1 : 1); dy = w*Math.abs(sin); scale = j%3 ? .58 : 1.25; break;
+    case "Volt": dx = w*Math.sin(j*14+t*34); dy = w*Math.cos(5*j+t*21); break;
+    case "Venom": dx = w*cos; dy = -w*f*3; scale = .76+.4*sin; break;
+    case "Gravity": dx = cos*w*1.6; dy = sin*w*1.6; break;
+    case "Gale": dx = sin*w*2.3; dy = w*.34*cos; break;
+    case "Bloom": dx = w*sin*Math.sin(phase*3); dy = w*cos*Math.sin(phase*3); break;
+    case "Echo": scale = 1+.65*cos; dx = w*.55*sin; dy = -dx; break;
+  }
+  dot(mesh, a, x+dx, y+dy, z, (accent ? .044 : .059)*(1-f)*scale, tint);
+}
+
 export function combatFX(scene, club, ball) {
   const add = (o) => {
     scene.add(o);
     o.frustumCulled = false;
     return o;
   };
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const secondary = new T.Color();
   const near = [],
     far = [];
   let kit, history = [],
@@ -150,6 +190,7 @@ export function combatFX(scene, club, ball) {
   ball.material.transparent = true;
   return ({ t, ball: b, combat: c, player }) => {
     const { tag, team, fx } = c;
+    const power = tag || c.armed;
     const current = team[0].FH + '/' + team[0].BH + '/' + team[1].FH + '/' + team[1].BH;
     if (kit !== current) {
       kit = current;
@@ -182,28 +223,42 @@ export function combatFX(scene, club, ball) {
             (o === pair[0] ? 0.32 : 0.85) * (pool.spent ? 0.48 : 1);
         }
       }
-    const electric = tag === "Volt" || tag === "Thunder";
-    const ice = tag === "Ice" || tag === "Thunder";
+    const pair = recipes[tag], core = pair?.[0] || tag, accent = pair?.[1];
+    const electric = core === "Volt" || accent === "Volt";
+    const ice = core === "Ice";
+    const veil = powers[tag]?.mist;
     if (previous !== tag || history[0]?.t > t || !tag) history = [];
     previous = tag;
     if (tag) {
-      if (tag === "Steam" && history[0] && b.z * history[0].z <= 0) fadeAt = t;
+      if (veil && history[0] && b.z * history[0].z <= 0) fadeAt = t;
       history.unshift({ x: b.x, y: b.y, z: b.z, t });
       while (t - history.at(-1).t > (ice ? 0.17 : 0.12) || history.length > 32)
         history.pop();
     }
-    ball.material.opacity = tag === "Steam" && t - fadeAt < 0.08 ? 0.19 : 1;
+    ball.material.opacity = veil && t - fadeAt < 0.08 ? 0.19 : 1;
     ball.material.color
-      .set(tag ? elements[tag][0] : 0xfff9ef)
-      .lerp(white, tag ? 0.4 : 0.08);
+      .set(power ? elements[power][0] : 0xfff9ef)
+      .lerp(white, tag ? 0.4 : power ? 0.08 : 0);
     ball.material.emissive
-      .set(tag ? elements[tag][0] : 0x423729)
-      .multiplyScalar(tag ? 0.51 : 1);
+      .set(power ? elements[power][0] : 0x423729)
+      .multiplyScalar(tag ? 0.51 : power ? .22 : 1);
     mist.count = sparks.count = 0;
-    color.set(electric ? 0x28dfff : tag ? elements[tag][0] : 0xffffff);
+    if (c.armed) {
+      const orbs = recipes[c.armed] || [c.armed];
+      for (let j = 0; j < orbs.length; j++) {
+        const a = j * Math.PI + (reduced ? 0 : 3 * t);
+        const x = .034 * Math.cos(a), y = .019 * Math.sin(a);
+        color.set(elements[orbs[j]][0]);
+        dot(mist, b, x, y, .025, .042, color);
+        dot(sparks, b, x, y, .025, .005, color);
+      }
+    }
+    color.set(core ? elements[core][0] : 0xffffff);
+    if (pair) secondary.set(elements[accent][0]);
     if (tag) {
       dot(mist, b, 0, 0, 0, 0.139, color);
-      for (let j = 0; j < 30; j++) {
+      if (pair) dot(mist, b, 0, 0, 0, .093, secondary);
+      for (let j = 0; j < (reduced ? 9 : 30); j++) {
         const f = j / 30,
           k = Math.min(history.length - 1, f * (history.length - 1));
         const a = history[Math.floor(k)],
@@ -213,16 +268,9 @@ export function combatFX(scene, club, ball) {
           y = s * (d.y - a.y),
           z = s * (d.z - a.z);
         const curl = Math.sin(f * 13 + t * 23) * f * 0.022;
-        dot(
-          mist,
-          a,
-          x + curl,
-          y + (tag === "Fire" ? f * 0.056 : curl),
-          z,
-          (tag === "Steam" ? 0.088 : 0.057) * (1 - f),
-          color,
-        );
-        if (j % 2 === 0)
+        strand(dot, mist, a, x, y, z, core, j, t, color, false);
+        if (pair) strand(dot, mist, a, x, y, z, accent, j, t, secondary, true);
+        if (!reduced && j % 2 === 0)
           dot(
             sparks,
             a,
@@ -230,16 +278,17 @@ export function combatFX(scene, club, ball) {
             y + Math.cos(j + t * 9) * f * 0.054,
             z,
             0.0045 * (1 - f),
-            ice ? white : color,
+            ice ? white : pair ? secondary : color,
           );
       }
     }
     let count = 0;
-    const shock = age < 0.14 && ["Volt", "Thunder"].includes(fx?.tag);
+    const impact = recipes[fx?.tag];
+    const shock = age < 0.14 && (fx?.tag === "Volt" || impact?.includes("Volt"));
     const magnet =
       team[0][player.face > 0 ? "FH" : "BH"] === "Magnet" &&
       Math.hypot(player.x - b.x, player.y - b.y, player.z - b.z) < 0.2;
-    if (electric || shock || magnet) {
+    if (!reduced && (electric || shock || magnet)) {
       const p = shock ? fx : b;
       for (let j = 0; j < 3; j++) {
         let x = p.x,
@@ -271,7 +320,7 @@ export function combatFX(scene, club, ball) {
     wire.material.color.set(tag === "Thunder" ? 0xffd948 : 0x65edff);
     xyz.needsUpdate = true;
     wire.geometry.setDrawRange(0, count);
-    scorch.visible = fx?.kind === "bounce" && fx.tag === "Fire" && age < 0.35;
+    scorch.visible = fx?.kind === "bounce" && (fx.tag === "Fire" || impact?.[0] === "Fire") && age < 0.35;
     if (scorch.visible) {
       scorch.position.set(fx.x, 0.003, fx.z);
       scorch.scale.setScalar(0.084);
@@ -281,21 +330,23 @@ export function combatFX(scene, club, ball) {
       o.visible =
         fx?.kind === "bounce" &&
         age < 0.32 &&
-        j <= (fx.tag === "Gravity" ? 2 : 0);
+        j <= (impact || fx.tag === "Gravity" ? 2 : 0);
       if (o.visible) {
-        o.material.color.set(elements[fx.tag][0]);
+        o.material.color.set(elements[impact?.[j] || fx.tag][0]);
         o.position.set(fx.x, 0.005, fx.z);
-        o.scale.setScalar((age + 0.06) * (0.83 - 0.23 * j));
+        const radius = (age + 0.06) * (0.83 - 0.23 * j);
+        o.scale.set(radius, impact && j === 1 ? radius*.6 : radius, 1);
+        o.rotation.z = impact ? bases.indexOf(impact[1]) * Math.PI/8 : 0;
         o.material.opacity = 1 - age / 0.32;
       }
     });
-    if (c.shatter < 0.35 || (age < 0.18 && fx?.tag)) {
+    if (!reduced && (c.shatter < 0.35 || (age < 0.18 && fx?.tag))) {
       const shatter = c.shatter < 0.35,
         p = shatter ? { x: b.x, y: 0.03, z: -1.12 } : fx;
       const u = shatter ? c.shatter : age;
       for (let j = 0; j < 24; j++) {
         color.set(
-          shatter ? (j % 3 ? 0xa7ebff : 0xff7114) : elements[fx.tag][0],
+          shatter ? (j % 3 ? 0xa7ebff : 0xff7114) : elements[impact?.[j%2] || fx.tag][0],
         );
         dot(
           sparks,

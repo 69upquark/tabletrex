@@ -1,8 +1,9 @@
 import { useState } from "react";
 import {
   createRun,
+  selectKit,
   floors,
-  recipes,
+  trial, toggleTrial, climb, rivalFor,
   perks,
   rubbers,
   elements,
@@ -10,8 +11,10 @@ import {
   stop,
   advance,
   take,
-  canFuse,
 } from "./combat.mjs";
+import { possible } from "./fusion.mjs";
+import { kits } from "./combatKits.mjs";
+import { BuildGuide, RecipePicker } from "./Fusion";
 import CombatMatch from "./CombatMatch";
 import { Roster } from "./Roster";
 import { Glyph, Orb, Sheet } from "./CombatHud";
@@ -22,6 +25,11 @@ export function checkpoint(r) {
     localStorage.setItem(key, JSON.stringify(r));
     if (r.phase === "won") localStorage.setItem("tt-combat-champion", "1");
   } catch {}
+}
+function starter() {
+  const run = createRun();
+  selectKit(run, kits.Fire, "Fire", "Ice");
+  return run;
 }
 function restore() {
   try {
@@ -39,7 +47,7 @@ function restore() {
     )
       return r;
   } catch {}
-  return createRun();
+  return starter();
 }
 function Build({ r }) {
   const p = r.team[0];
@@ -155,7 +163,7 @@ function Offers({ r, act }) {
                     )
                   }
                 >
-                  {k} · {i + 1}
+                  {elements[k][1]} · {i + 1}
                 </button>
               ))}
             </>
@@ -204,7 +212,7 @@ function Offers({ r, act }) {
 function Intermission({ r, act }) {
   if (r.phase === "draft" || r.phase === "shop")
     return <Offers r={r} act={act} />;
-  const available = Object.keys(recipes).some((k) => canFuse(r, k));
+  const available = possible(r.pocket).length > 0;
   if (r.phase === "route")
     return (
       <>
@@ -222,8 +230,8 @@ function Intermission({ r, act }) {
                   [
                     "+" + Math.min(35, 100 - r.team[0].hp) + " HP",
                     available
-                      ? "Fuse two charges for free"
-                      : "Needs Ice + Fire or Volt",
+                      ? "Fuse two balls and earn 2 coins"
+                      : "Needs two base balls",
                     "Buy up to two upgrades",
                   ][i]
                 }
@@ -234,38 +242,21 @@ function Intermission({ r, act }) {
         <button onClick={() => act(stop, "skip")}>Skip stop →</button>
       </>
     );
-  return (
-    <>
-      <div className="rc-grid">
-        {Object.entries(recipes).map(([k, [a, b]]) => (
-          <button
-            key={k}
-            disabled={!canFuse(r, k)}
-            onClick={() => act(advance, k)}
-          >
-            <span className="rc-recipe">
-              <Orb name={a} /> + <Orb name={b} /> → <Orb name={k} />
-            </span>
-            <small>
-              {a} + {b}
-            </small>
-            <strong>{elements[k][1]}</strong>
-            <p>{elements[k][2]}</p>
-            <b>{canFuse(r, k) ? "Fuse & continue →" : "Missing charges"}</b>
-          </button>
-        ))}
-      </div>
-      <button onClick={() => act(advance)}>Leave workshop →</button>
-    </>
-  );
+  return <RecipePicker pocket={r.pocket} label="Fuse & continue · +2 coins"
+    close={() => act(advance)} confirm={key => act(advance, key)} />;
 }
-function MapScreen({ r, start }) {
+function MapScreen({ r, start, act, children }) {
   const [view, focus] = useState(r.floor);
-  const f = floors[view];
+  const [guide, show] = useState(false);
+  const rivals = floors.map((_, i) => rivalFor(r, i));
+  const f = rivals[view];
+  const rule = trial({ ...r, floor: view });
+  if (guide) return <BuildGuide r={r} act={act} close={() => show(false)} />;
   return (
     <>
+      {children}
       <div className="rc-roster">
-        {floors.map(({ name, hp, element }, i) => (
+        {rivals.map(({ name, hp, element }, i) => (
           <button key={name} aria-pressed={i === view} onClick={() => focus(i)}>
             <span
               className="rc-character"
@@ -284,9 +275,15 @@ function MapScreen({ r, start }) {
       </div>
       <div className="rc-tip">
         <b>
-          {f.element} · {f.FH === "Standard" ? f.BH : f.FH}
+          {elements[f.element][1]} · {f.FH === "Standard" ? f.BH : f.FH}
         </b>{" "}
-        {f.tip}
+        {rule ? <>{elements[f.element][2]}<br/><b>{rule[0]}</b> · {rule[1]}</> : f.tip}
+      </div>
+      <div className="rc-tools">
+        <button onClick={() => show(true)}>Balls & fusion · {r.id ? "8 × 8" : r.pocket.join(" + ")}</button>
+        {!r.id && <button aria-pressed={!!r.lap} onClick={() => act(toggleTrial)}>
+          Challenge · {r.lap ? "On" : "Off"}
+        </button>}
       </div>
       <button className="rl-primary" onClick={start}>
         {r.id ? "Continue" : "Start run"} · {floors[r.floor].name} →
@@ -299,7 +296,7 @@ export default function Combat({ options, exit, pick, friends }) {
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
   const fresh = () => {
-    const next = createRun();
+    const next = starter();
     checkpoint(next);
     set(next);
     ask(false);
@@ -337,7 +334,7 @@ export default function Combat({ options, exit, pick, friends }) {
       <section>
         <h2>
           {map
-            ? "The six floors"
+            ? r.lap ? "Challenge · Lap " + r.lap : "The six floors"
             : {
                 draft: "Pick one",
                 route: "Next stop",
@@ -350,10 +347,9 @@ export default function Combat({ options, exit, pick, friends }) {
         </h2>
         {(!map || r.id > 0) && <Build r={r} />}
         {map ? (
-          <>
+          <MapScreen key={r.seed} r={r} act={act} start={() => play(true)}>
             <Roster label="Your player" value={options.player} choose={pick} />
-            <MapScreen key={r.seed} r={r} start={() => play(true)} />
-          </>
+          </MapScreen>
         ) : end ? (
           <div className="rc-result rc-glass">
             <small>
@@ -378,7 +374,13 @@ export default function Combat({ options, exit, pick, friends }) {
                   {r.stats.dealt} damage dealt · {r.stats.longest} best rally ·{" "}
                   {r.stats.rallies} rallies
                 </p>
-                {r.phase === "won" && <b>Champion badge earned</b>}
+                {r.phase === "won" && <>
+                  <b>Champion badge earned</b>
+                  <p>Keep your build, restore HP and face fused serves with a new rule on every floor.</p>
+                  <button className="rl-primary" onClick={() => act(climb)}>
+                    Continue climb · Lap {(r.lap || 0) + 1} →
+                  </button>
+                </>}
                 <button className="rl-primary" onClick={fresh}>
                   New run
                 </button>

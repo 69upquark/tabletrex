@@ -1,7 +1,10 @@
-import { elements, rubbers } from "./combat.mjs";
+import { elements, rubbers, recipes } from "./combat.mjs";
 import "./combat.css";
 
 const paths = {
+  Gale: "M2 8h12a3 3 0 1 0-3-3M3 12h16a2 2 0 1 0-2-2M6 16h9a3 3 0 1 1-3 3",
+  Bloom: "M12 21Q1 19 2 8q7 0 10 9 3-9 10-9 1 11-10 13ZM8 10q0-4 4-8 4 4 4 8",
+  Echo: "M3 11v2m4-7v12m5-16v20m5-16v12m4-7v2",
   Fire: "M13 2c1 6-4 6-3 11 2-1 3-2 4-4 7 6 5 12-2 13 2-2 2-4 0-6-1 3-4 3-3 6C1 19 4 12 6 10c0 2 1 3 2 3-2-5 4-7 5-11Z",
   Ice: "M12 1v22M9 4l3 3 3-3M9 20l3-3 3 3M2 6l20 12M3 10l4-1-1-4M18 19l-1-4 4-1M22 6L2 18M18 5l-1 4 4 1M3 14l4 1-1 4",
   Volt: "M14 1 4 14h7l-1 9 10-13h-7Z",
@@ -19,6 +22,8 @@ const paths = {
   flip: "M2 11A10 10 0 0 1 20 6m0-5v6h-6m8 6A10 10 0 0 1 4 18m0 5v-6h6",
 };
 export function Glyph({ name }) {
+  if (recipes[name]) return <span className="rc-duo">{recipes[name].map((v,i) => <Glyph key={i} name={v} />)}</span>;
+  name = ({ Rhythm: "Echo", Rooted: "Bloom", Slipstream: "Gale" })[name] || name;
   return (
     <svg
       viewBox="0 0 24 24"
@@ -40,7 +45,10 @@ export function Orb({ name }) {
   return (
     <span
       className={"rc-orb " + name}
-      style={{ "--tint": elements[name]?.[0] || "#fff4de" }}
+      title={elements[name]?.slice(1).join(" · ")}
+      style={{ "--tint": elements[name]?.[0] || "#fff4de",
+        ...(recipes[name] && { background: "linear-gradient(125deg," +
+          recipes[name].map(v => elements[v][0]).join(",") + ")" }) }}
     >
       <Glyph name={name} />
     </span>
@@ -78,7 +86,7 @@ export function HP({ p, name, events = [] }) {
               </button>
             ),
         )}
-        {[p.FH, p.BH].includes("Magnet") && p.mag > 0 && (
+        {p.mag > 0 && (
           <b>Magnet {p.mag === 3 ? "+15" : p.mag + "/3"}</b>
         )}
         {events.map((e) => (
@@ -123,9 +131,9 @@ export function Charges({ pocket, loaded, arm }) {
   return (
     <div className="rc-charges" role="group" aria-label="Elemental serves">
       {pocket.map((name, i) => (
-        <button key={i} aria-label={name + " " + (i + 1)}
+        <button key={i} aria-label={(recipes[name] ? elements[name][1] : name) + " " + (i + 1)}
           aria-pressed={loaded === i} disabled={!arm}
-          title={name + " · " + elements[name][1]}
+          title={elements[name].slice(1).join(" · ")}
           onClick={(event) => { event.currentTarget.blur(); arm(i); }}>
           <Orb name={name} />
         </button>

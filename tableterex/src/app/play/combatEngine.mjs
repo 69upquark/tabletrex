@@ -1,4 +1,5 @@
 import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
+import { fuseSlots } from "./fusion.mjs";
 import {
   begin,
   serving,
@@ -7,6 +8,9 @@ import {
   letServe,
   settle,
   contact,
+  reachFor,
+  rallyCharge,
+  pot,
   floors,
 } from "./combat.mjs";
 
@@ -77,6 +81,13 @@ export class Duel extends Rally {
   load(i) {
     if (this.phase !== "serve" || i >= this.r.pocket.length) return;
     this.r.loaded = i === this.r.loaded ? -1 : i;
+    this.save(this.r);
+  }
+  fuse(first, second) {
+    if (this.phase !== "serve") return;
+    const slot = fuseSlots(this.r.pocket, first, second);
+    if (slot < 0) return;
+    this.r.loaded = slot;
     this.save(this.r);
   }
   flip() {
@@ -317,6 +328,7 @@ export class Duel extends Rally {
     this.phase = "break";
     this.wait = this.r.phase === "ready" ? 0.95 : 1.5;
     this.event = this.r.result;
+    if (this.event?.winner === 0) this.event.earned = rallyCharge(this.r, this.r.pocket);
     this.r.ai = this.seed;
     this.save(this.r);
   }
@@ -394,10 +406,10 @@ export class Duel extends Rally {
         if (r.shot.tag)
           this.fx = { ...q, t: this.time, tag: r.shot.tag, kind: "bounce" };
         if (!this.isServe && r.returns <= 9 && r.returns % 3 === 0)
-          this.cue = { text: "Momentum +5", until: this.time + 0.55 };
+          this.cue = { text: "Momentum +" + (pot(r) - pot({ ...r, returns: r.returns - 1 })), until: this.time + 0.55 };
       }
     }
-    limit(b, r.shot.legal && ["Fire", "Steam"].includes(r.shot.tag) ? 11 : 9);
+    limit(b, r.shot.legal && r.shot.tag ? 11 : 9);
     const d0 = (old.z - before.z) * this.side + 0.027,
       d1 = (b.z - p.z) * this.side + 0.027;
     if (this.bounces === 1 && d0 <= 0 && d1 > 0) {
@@ -405,9 +417,7 @@ export class Duel extends Rally {
         q = at(t);
       const dx = q.x - before.x - (p.x - before.x) * t,
         dy = q.y - before.y - (p.y - before.y) * t;
-      const reach =
-        (0.102 + (this.rubber(i) === "Magnet" ? 0.035 : 0)) *
-        (r.shot.tag === "Gravity" ? 0.8 : 1);
+      const reach = reachFor(r, i, this.rubber(i), .102);
       if (Math.hypot(dx, dy) <= reach) {
         this.follow = null;
         return this.strike(i, dx);
@@ -420,6 +430,7 @@ export class Duel extends Rally {
     const r = this.r;
     return {
       tag: this.phase === "live" ? r.shot.tag : null,
+      armed: ["serve","toss"].includes(this.phase) ? r.pocket[r.loaded] : null,
       age: this.time - this.hitAt,
       fx: this.fx,
       team: r.team,

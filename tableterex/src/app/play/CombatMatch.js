@@ -1,12 +1,13 @@
 import { useState, useEffect, useRef } from "react";
 import { Duel } from "./combatEngine.mjs";
 import { dt, interpolate, clamp } from "./simulation.mjs";
-import { elements, charge, pot, floors, rubbers } from "./combat.mjs";
+import { elements, charge, pot, floors, rubbers, trial, perks } from "./combat.mjs";
 import { court } from "./court";
 import { loadClub } from "./club";
 import { combatFX } from "./combatFX";
 import { checkpoint } from "./Combat";
 import { Charges, Glyph, HP, Racket } from "./CombatHud";
+import { ServeFusion } from "./Fusion";
 
 function hud(g) {
   const r = g.r;
@@ -17,7 +18,7 @@ function hud(g) {
     pot: pot(r),
     loaded: r.loaded,
     pocket: r.pocket,
-    tag: g.phase === "live" ? r.shot.tag : charge(r),
+    tag: g.phase === "live" ? r.shot.tag : g.phase === "serve" ? charge(r) : null,
     result: g.event,
     face: g.face(0),
     locked: g.manual,
@@ -81,7 +82,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
       id = requestAnimationFrame(frame);
     }
     function key(e) {
-      if (e.repeat) return;
+      if (e.repeat || (e.key === " " && e.target.tagName === "BUTTON" && e.target.matches(":focus-visible"))) return;
       if (e.key === "Escape") {
         pause(!paused.current);
         return;
@@ -207,6 +208,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
               <>
                 {team.some((p) => !p.hp) ? "K.O. · " : ""}
                 {e.reason} · {e.winner ? "You" : rival.name} −{e.loss} HP
+                {e.earned && " · +" + e.earned}
                 {e.base && (
                   <small>
                     ({e.base} + {e.bonus}) × {e.mult}
@@ -223,9 +225,10 @@ export default function CombatMatch({ initial, options, exit, finish }) {
           <b>Rival serve</b>
         ) : ui.cue ? (
           <b>{ui.cue}</b>
-        ) : null}
+        ) : phase === "live" && tag ? <b><Glyph name={tag} /> {elements[tag][1]}</b> : null}
         {own && (
           <div className="rc-service">
+            <ServeFusion pocket={ui.pocket} fuse={(a,b) => g.fuse(a,b)} />
             <p>{tag ? <><Glyph name={tag} /> {elements[tag][1]}</> :
               ui.pocket.length ? "Tap a ball to arm" : "Your serve"}</p>
             <button className="rl-primary" onClick={() => g.swing()}>Serve →</button>
@@ -245,6 +248,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
             </h3>
             {menu === "pause" && (
               <>
+                {trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
                 <p>
                   Move sideways to block. Tap or press Space to drive. Flick up
                   to smash, diagonally up to loop or down to push. Time the
@@ -252,11 +256,14 @@ export default function CombatMatch({ initial, options, exit, finish }) {
                 </p>
                 <p>
                   F locks the opposite face for one contact. Select a charge
-                  with 1–4 before serving. Tap again to cancel.
+                  with 1–4 or fuse two balls before serving. Each side can
+                  launch one powered ball per rally. Win after four returns
+                  to earn another ball if you have room.
                 </p>
                 {[...new Set(ui.pocket)].map(name =>
                   <p key={name}>{elements[name][1]} · {elements[name][2]}</p>
                 )}
+                {team[0].perks.map(name => <p key={name}>{name} · {perks[name]}</p>)}
                 {["FH", "BH"].map((k) => (
                   <p key={k}>
                     {k} · {team[0][k]} {rubbers[team[0][k]]?.[1]}

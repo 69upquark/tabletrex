@@ -1,7 +1,8 @@
 import { Match } from './match.mjs';
-import { createRun, fighter, begin, launch, land, contact, settle, letServe, pot }
+import { createRun, fighter, begin, launch, land, contact, settle, letServe, pot, reachFor, rallyCharge }
   from '../tableterex/src/app/play/combat.mjs';
 import { kits } from '../tableterex/src/app/play/combatKits.mjs';
+import { fuseSlots, bases } from '../tableterex/src/app/play/fusion.mjs';
 
 const speed = b => Math.hypot(b.vx, b.vy, b.vz);
 const hp = 75;
@@ -22,6 +23,7 @@ export class CombatRoom extends Match {
     this.until = this.clock + 18;
     this.captains = [0, 1].map(i => (i + 2 * (this.round - 1)) % this.size);
     this.picks = [null, null];
+    this.seconds = [null, null];
     this.reactions = [];
     this.fx = null;
     this.winner = null;
@@ -51,7 +53,7 @@ export class CombatRoom extends Match {
         p[face] = rubber;
         if (!p.perks.includes(perk)) p.perks.push(perk);
       }
-      this.pockets[team] = [...prev, choice];
+      this.pockets[team] = [...prev, this.seconds[team] || choice];
       for (let i = team; i < this.size; i += 2) this.pads[i].face = kits[choice].face;
     });
     this.reset();
@@ -62,6 +64,7 @@ export class CombatRoom extends Match {
       if (m.type !== 'pick' || m.round !== this.round || seat !== this.captains[team] ||
           this.picks[team] || !this.offers[team].includes(m.kit)) return;
       this.picks[team] = m.kit;
+      if (bases.includes(m.second)) this.seconds[team] = m.second;
       if (this.picks.every(Boolean)) this.lock();
       return;
     }
@@ -71,6 +74,11 @@ export class CombatRoom extends Match {
       p.face = p.face === 'FH' ? 'BH' : 'FH';
     }
     if (this.phase !== 'serve' || seat !== this.server) return;
+    if (m.type === 'fuse' && m.round === this.round && m.point === this.r.id &&
+        m.inventory === this.pockets[team].join('/')) {
+      const slot = fuseSlots(this.pockets[team], m.first, m.second);
+      if (slot >= 0) this.loaded = slot;
+    }
     if (m.type === 'arm' && Number.isInteger(m.slot) && this.pockets[team][m.slot])
       this.loaded = this.loaded === m.slot ? -1 : m.slot;
     if (m.type === 'serve') this.serve(seat);
@@ -78,6 +86,7 @@ export class CombatRoom extends Match {
   reset() {
     const r = this.r;
     this.prepareServe((this.first + this.round - 1 + Math.floor(r.point / 2)) % this.size);
+    if (this.pockets[this.server % 2].length > 1) this.until = this.clock + 18;
     this.acc = 0;
     this.reactions = [];
     this.fx = null;
@@ -99,8 +108,7 @@ export class CombatRoom extends Match {
   }
   contactRadius() {
     const f = this.r.team[this.turn % 2];
-    const magnet = f[this.pads[this.turn].face] === 'Magnet';
-    return (.155 + (magnet ? .035 : 0)) * (this.r.shot.tag === 'Gravity' ? .8 : 1);
+    return reachFor(this.r, this.turn % 2, f[this.pads[this.turn].face], .155);
   }
   effect(tag, kind) {
     const { x, y, z } = this.ball;
@@ -151,6 +159,7 @@ export class CombatRoom extends Match {
       this.loaded = -1;
     }
     this.ko = r.team.some(p => !p.hp);
+    if (r.result && !this.ko) r.result.earned = rallyCharge(r, this.pockets[this.winner]);
     if (this.ko && !r.team.every(p => !p.hp)) this.score[this.winner]++;
     else if (this.ko) this.winner = null;
     this.until = this.clock + (this.ko ? 2.5 : 1.6);
@@ -173,7 +182,7 @@ export class CombatRoom extends Match {
   frame() {
     const r = this.r;
     return { ...super.frame(), combat: {
-      round: this.round, team: r.team, faces: this.pads.map(p => p.face || 'FH'),
+      round: this.round, point: r.id, team: r.team, faces: this.pads.map(p => p.face || 'FH'),
       pockets: this.pockets, loaded: this.loaded, fx: this.fx, reactions: this.reactions,
       tag: this.phase === 'live' ? r.shot.tag : null, pot: pot(r) || 15,
       result: this.phase === 'break' ? r.result : null,

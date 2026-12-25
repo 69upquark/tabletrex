@@ -40,17 +40,20 @@ async function checkCombat(size) {
   for (const i of [0,1]) players[i].send('pick', { round: 1, kit: offers[i][0] });
   await until(() => players.every(p => p.frame.phase === 'serve'));
   players[1].send('input', { x: -.89 });
-  host.send('arm', { slot: 0 });
-  await until(() => players.every(p => p.frame.combat.loaded === 0));
+  const { point, pockets } = host.frame.combat;
+  host.send('fuse', { round: 1, point, inventory: pockets[0].join('/'), first: 0, second: 1 });
+  await until(() => players.every(p => p.frame.combat.loaded === 0 &&
+    p.frame.combat.pockets[0][0] === offers[0][0].repeat(2)));
   host.send('serve');
   await until(() => players.every(p => p.frame.phase === 'break'));
   for (const p of players) {
     assert.equal(p.frame.winner, 0);
-    assert.equal(p.frame.combat.pockets[0].length, 1);
-    assert.equal(p.frame.combat.team[1].hp, offers[0][0] === 'Fire' ? 45 : 60);
+    assert.equal(p.frame.combat.pockets[0].length, 0);
+    const bonus = { Fire: 12, Gale: 11 }[offers[0][0]] || 0;
+    assert.equal(p.frame.combat.team[1].hp, 60 - bonus);
     p.send('leave');
   }
-  console.log('Combat passed with ' + size + ' players. Draft, charge and damage synchronized.');
+  console.log('Combat passed with ' + size + ' players. Draft, fusion and damage synchronized.');
 }
 async function check() {
   await checkCombat(2);

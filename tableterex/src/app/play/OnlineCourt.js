@@ -56,6 +56,7 @@ export function displayFrame(frame, team, hand, input, me) {
     const order = [team, 1 - team];
     state.combat = {
       tag: c.tag, fx: rotate(c.fx),
+      armed: phase === 'serve' || phase === 'toss' ? c.pockets[frame.server % 2][c.loaded] : null,
       team: order.map(i => ({ ...c.team[i], pool: rotate(c.team[i].pool) })),
       shatter: c.result?.reason === 'Shatter' ? t - c.reactions[c.result.i]?.at : 2,
     };
@@ -128,7 +129,8 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       }
       const battle = frame.combat;
       const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left),
-        battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.team[team].frost].join('/');
+        battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.pockets[team],
+        battle?.team.map(p => [p.hp, p.frost, p.mag, p.shield, p.poison])].join('/');
       if (tag !== lastHud) {
         setHud(frame);
         lastHud = tag;

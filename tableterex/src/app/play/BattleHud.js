@@ -1,14 +1,18 @@
 import { kits } from './combatKits.mjs';
+import { useState } from 'react';
+import { bases, fusionKey } from './fusion.mjs';
 import { elements } from './combat.mjs';
 import { Portrait } from './Roster';
 import { Charges, Glyph, HP, Racket } from './CombatHud';
 import './battle.css';
+import { ServeFusion } from './Fusion';
 
 export default function BattleHud({ room, hud, send, act, onLeave }) {
   const { me, players } = room;
   const team = me % 2, doubles = players.length === 4;
   const { combat: c, phase, left, turn } = hud;
   const { draft, round, result } = c;
+  const [partner, choosePartner] = useState('');
   const label = i => doubles ? 'Team ' + (i ? 'B' : 'A') : i === team ? 'You' : players[i].name;
   const own = me === turn;
   const serving = phase === 'serve';
@@ -34,19 +38,27 @@ export default function BattleHud({ room, hud, send, act, onLeave }) {
           <h2>{canPick ? 'Choose your upgrade' : locked ? 'Upgrade locked' : players[captain].name + ' is choosing'}</h2>
           <p>{locked ? 'Waiting for the other team.' : 'First option locks automatically in ' + Math.ceil(left) + 's.'}
             {' '}First to two knockouts wins.</p>
+          {canPick && <label>Second ball　<select aria-label="Second ball" value={partner}
+            onKeyDown={e => e.stopPropagation()} onChange={e => choosePartner(e.target.value)}>
+            <option value="">Match my kit</option>
+            {bases.map(name => <option key={name}>{name}</option>)}
+          </select></label>}
           <div className="battle-kits">
             {draft.offers[team].map(kit => {
               const { rubber, face, tip, perk } = kits[kit];
+              const fusion = elements[fusionKey(kit, partner || kit)];
               return <button key={kit} disabled={!canPick} style={{ '--tone': elements[kit][0] }}
-                onClick={() => send({ type: 'pick', round, kit })}>
+                onClick={() => send({ type: 'pick', round, kit, second: partner || kit })}>
                 <i className="battle-orb" />
                 <strong>{kit}</strong>
                 <small>{face} · {rubber} / {perk}</small>
                 <span>{tip}</span>
+                {canPick && <small title={fusion[2]}>Fusion · {fusion[1]}</small>}
               </button>;
             })}
           </div>
           <p>{round > 1 ? 'Perks stack. New rubber replaces the same face.' : 'Each kit gives two powered serves, a rubber and a perk.'}
+            {' '}Fuse two bases before serving. Order matters.
             {doubles && ' Partners share HP and alternate picks.'}</p>
         </section>
       </div>
@@ -54,7 +66,7 @@ export default function BattleHud({ room, hud, send, act, onLeave }) {
   }
   const title = phase === 'break' ? !result ? 'Let · Replay serve' :
     (hud.winner == null ? 'Draw' : hud.winner === team ? 'Hit dealt' : 'Hit taken') +
-    '  ·  ' + result.loss + ' HP' :
+    '  ·  ' + result.loss + ' HP' + (result.earned && hud.winner === team ? ' · +' + result.earned : '') :
     own ? (phase === 'toss' ? 'Serving' : 'Your return') :
     players[turn].name + (serving || phase === 'toss' ? ' serves' : ' to return');
   const arm = serving && own ? slot => send({ type: 'arm', slot }) : null;
@@ -77,7 +89,9 @@ export default function BattleHud({ room, hud, send, act, onLeave }) {
       <div className="rc-bottom">
         {arm ? (
           <div className="rc-service">
-            <p>{power ? <><Glyph name={power} /> {power}</> :
+            <ServeFusion pocket={c.pockets[team]} seconds={left}
+              fuse={(first,second) => send({ type: 'fuse', first, second, round, point: c.point, inventory: c.pockets[team].join('/') })} />
+            <p>{power ? <><Glyph name={power} /> {elements[power][1]}</> :
               c.pockets[team].length ? 'Tap a ball to arm' : 'Your serve'}</p>
             <button className="rl-primary" onClick={e => { e.currentTarget.blur(); act(); }}>
               Serve · {Math.ceil(left)}
@@ -85,11 +99,11 @@ export default function BattleHud({ room, hud, send, act, onLeave }) {
           </div>
         ) : (
           <b role="status">
-            {power && <Glyph name={power} />}
+            {power && <><Glyph name={power} /> {elements[power][1]} · </>}
             {phase === 'break' && c.team.some(p => !p.hp) && 'K.O. · '}{title}
           </b>
         )}
-        <Charges pocket={c.pockets[team]} loaded={c.loaded} arm={arm} />
+        <Charges pocket={c.pockets[team]} loaded={arm ? c.loaded : -1} arm={arm} />
       </div>
     </div>
   );
