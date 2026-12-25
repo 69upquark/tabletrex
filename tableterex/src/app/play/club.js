@@ -51,7 +51,7 @@ function fitGrip(grip, name) {
 export function loadPlayer(name) {
   if (!models.has(name)) {
     const url = name === 'Kai' ? '/rally/kai-v2.glb' : '/rally/players/' + name.toLowerCase() + '.glb';
-    models.set(name, new GLTFLoader().loadAsync(url + '?studio=3').then(asset => {
+    models.set(name, new GLTFLoader().loadAsync(url + '?studio=4').then(asset => {
       // The rigs share bone names, but retain the artist's object names in Blender.
       asset.scene.getObjectByName(name + '_Rig').name = 'Kai_Rig';
       asset.scene.getObjectByName(name).name = 'Kai';

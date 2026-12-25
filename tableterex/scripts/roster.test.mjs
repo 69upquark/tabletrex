@@ -68,3 +68,48 @@ for (const player of roster) {
     }
   });
 }
+
+// Check the shipped buffers after Blender has split UV and normal seams.
+// A malformed weight can pull a single vertex across the court during IK.
+for (const name of roster) {
+  test(name + ' skinned topology survives GLB export', () => {
+    const bytes = asset(name === 'Kai' ? '../kai-v2.glb' : name.toLowerCase() + '.glb');
+    const size = bytes.readUInt32LE(12);
+    const glb = JSON.parse(bytes.toString('utf8', 20, 20 + size));
+    const primitive = glb.meshes[0].primitives[0];
+    const attributes = primitive.attributes;
+    function values(index) {
+      const a = glb.accessors[index];
+      const view = glb.bufferViews[a.bufferView];
+      const start = bytes.byteOffset + 28 + size + (view.byteOffset || 0) + (a.byteOffset || 0);
+      const Type = { 5121: Uint8Array, 5123: Uint16Array, 5125: Uint32Array, 5126: Float32Array }[a.componentType];
+      const width = { SCALAR: 1, VEC3: 3, VEC4: 4 }[a.type];
+      assert.ok(!view.byteStride || view.byteStride === width * Type.BYTES_PER_ELEMENT);
+      return new Type(bytes.buffer, start, a.count * width);
+    }
+    const pos = values(attributes.POSITION);
+    const indices = values(primitive.indices);
+    const weights = values(attributes.WEIGHTS_0);
+    const joints = values(attributes.JOINTS_0);
+    assert.equal(weights.length, pos.length / 3 * 4);
+    assert.equal(weights.length, joints.length);
+    const colors = glb.accessors[attributes.COLOR_0];
+    assert.ok(['VEC3', 'VEC4'].includes(colors.type));
+    assert.equal(colors.count, pos.length / 3);
+    for (let i = 0; i < weights.length; i += 4) {
+      let sum = 0;
+      for (let j = i; j < i + 4; j++) {
+        assert.ok(joints[j] < glb.skins[0].joints.length && weights[j] >= 0);
+        sum += weights[j];
+      }
+      assert.ok(Math.abs(sum - 1) < 1e-5, 'unnormalized bone weights');
+    }
+    for (let i = 0; i < indices.length; i += 3) {
+      const a = 3 * indices[i], b = 3 * indices[i + 1], c = 3 * indices[i + 2];
+      const x = pos[b] - pos[a], y = pos[b + 1] - pos[a + 1], z = pos[b + 2] - pos[a + 2];
+      const u = pos[c] - pos[a], v = pos[c + 1] - pos[a + 1], w = pos[c + 2] - pos[a + 2];
+      const area = Math.hypot(y * w - z * v, z * u - x * w, x * v - y * u);
+      assert.ok(Number.isFinite(area) && area > 1e-11, 'invalid triangle ' + i / 3);
+    }
+  });
+}

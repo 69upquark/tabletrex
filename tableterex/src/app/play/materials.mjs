@@ -50,29 +50,32 @@ export function dress(actor) {
   model.frustumCulled = false;
   model.castShadow = model.receiveShadow = true;
   const material = model.material = model.material.clone();
-  material.roughness = .74;
+  material.roughness = .82;
+  if (material.map) material.map.anisotropy = 4;
   // The exported sheet is base colour only. It shouldn't emit its own light.
   material.emissiveMap = null;
   material.emissive.set(0);
   const impact = { value: 0 };
-  shade(material, 'player', {
+  shade(material, 'player-sheet', {
     declarations: 'uniform float impact;',
     uniforms: { impact },
     finish: edgeLight + `
       vec3 base = diffuseColor.rgb;
-      float face = smoothstep(1.42, 1.59, localPoint.y);
+      float face = smoothstep(1.39, 1.57, localPoint.y);
       float warm = smoothstep(.012, .095, base.r - base.g) * smoothstep(.001, .032, base.g - base.b);
       float hair = face * (1. - smoothstep(.018, .105, max(base.r,base.g)));
       float cloth = (1. - warm) * (1. - face);
       float window = smoothstep(-.65, .86, dot(Nw, normalize(vec3(-.72,.66,.53))));
       float hem = smoothstep(.02,.42,localPoint.y);
-      vec3 fill = base * mix(vec3(.48,.46,.51),vec3(1.1,1.04,.95),window);
-      fill += base * (vec3(.11,.15,.22)*sky + .19*face);
-      outgoingLight = mix(outgoingLight, fill, .49) * (.76 + .24*hem);
-      outgoingLight += base * vec3(.26,.105,.045) * (1. - window) * warm;
-      outgoingLight += rimLight * (.13 + .19*cloth + .25*hair + .44*base);
+      // The source palette already carries contact shadows. Keep the soft
+      // bounce neutral so the cream jersey and mint piping retain their hue.
+      vec3 fill = base * mix(vec3(.62,.59,.62),vec3(1.05,1.04,1.04),window);
+      fill += base * (vec3(.06,.09,.13)*sky + .08*face);
+      outgoingLight = mix(outgoingLight, fill, .62) * (.94 + .06*hem);
+      outgoingLight += base * vec3(.13,.069,.034) * (1. - window) * warm;
+      outgoingLight += rimLight * (.048 + .067*cloth + .085*hair + .17*base);
       float crest = max(0., dot(Nw, normalize(vec3(-.28,.87,.4))));
-      outgoingLight += vec3(.055,.053,.072) * hair * pow(crest, 6.);
+      outgoingLight += vec3(.018,.017,.027) * hair * pow(crest, 6.);
       outgoingLight += vec3(1.,.22,.052) * impact * (.11 + .51*grazing);
     `,
   });
