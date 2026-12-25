@@ -304,7 +304,7 @@ export class Rogue {
         const spin = brush ? (p.dy < 0 ? -52 : 84) * (actor === 'Yuna' ? 1.2 : 1) : block ? 12 : 35;
         const side = brush ? clamp(p.dx * 45 * (actor === 'Yuna' ? 1.2 : 1), -190, 190) : 0;
         const x =
-          (s * b.x - p.x) * 3.1 +
+          (s * b.x - p.x) * 3.1 * (actor === 'Vikram' && block ? 0.75 : 1) +
           (block ? this.aim * 0.39 : clamp(p.dx * 0.27, -0.68, 0.68) + this.aim * 0.16);
         const depth = block ? 0.98 : p.dy < 0 ? 0.51 : clamp(0.68 + p.dy * 0.11, 0.68, 1.15);
         const drive = actor === 'Ezra' && !block && !brush ? 1.12 : 1;

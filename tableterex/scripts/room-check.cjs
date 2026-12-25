@@ -16,7 +16,7 @@ async function join(path, name) {
   const send = (type, data) => socket.send(JSON.stringify({ type, ...data }));
   const peer = { send, socket };
   peers.push(peer);
-  const avatar = { A: 'Yuna', B: 'Rex', C: 'Mira', D: 'Ezra', Left: 'Unknown' }[name];
+  const avatar = { A: 'Yuna', B: 'Rex', C: 'Mira', D: 'Ezra', Left: 'Unknown', Right: 'Vikram' }[name];
   socket.onopen = () => send('join', { name, avatar, token: crypto.randomUUID() });
   socket.onmessage = ({ data }) => {
     const result = JSON.parse(data);
@@ -55,7 +55,7 @@ async function check() {
 
   const left = await join('create/2/5', 'Left');
   const right = await join('join/' + left.room.code, 'Right');
-  assert.deepEqual(right.room.players.map(p => p.avatar), ['Kai', 'Kai']);
+  assert.deepEqual(right.room.players.map(p => p.avatar), ['Kai', 'Vikram']);
   const two = [left, right];
   const ready = async () => {
     for (const p of two) p.send('ready', { ready: true });
@@ -81,6 +81,16 @@ async function check() {
   await until(() => two.every(p => p.room.game?.phase === 'done'));
   await ready();
   assert.equal(left.frame.server, 1);
+  for (const p of two) p.send('leave');
+  const host = await join('create/2/rogue', 'Right');
+  const guest = await join('join/' + host.room.code, 'D');
+  for (const p of [host, guest]) p.send('ready', { ready: true });
+  await until(() => host.room.players.every(p => p.ready));
+  host.send('start');
+  await until(() => guest.frame?.phase === 'preview');
+  assert.equal(guest.frame.run.hero, 'Vikram');
+  assert.equal(guest.frame.rival, 'Ezra');
+  console.log('Rogue Rally passed. Vikram and Ezra retained their selected avatars.');
   console.log('Singles passed. Finished 5–0 and restarted with the opposite server.');
 }
 check().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => {

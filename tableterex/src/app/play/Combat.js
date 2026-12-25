@@ -13,6 +13,7 @@ import {
   canFuse,
 } from "./combat.mjs";
 import CombatMatch from "./CombatMatch";
+import { Roster } from "./Roster";
 import "./combat.css";
 
 const key = "tt-combat-v1";
@@ -25,8 +26,13 @@ export function checkpoint(r) {
 function restore() {
   try {
     const r = JSON.parse(localStorage.getItem(key));
+    // A saved fight on the old fifth floor is already facing Rex.
+    if (r?.version === 1) {
+      if (r.floor === 4) r.floor = floors.findIndex((f) => f.name === "Rex");
+      r.version = 2;
+    }
     if (
-      r?.version === 1 &&
+      r?.version === 2 &&
       floors[r.floor] &&
       r.team?.length === 2 &&
       Array.isArray(r.pocket)
@@ -301,7 +307,6 @@ function Intermission({ r, act }) {
     </>
   );
 }
-export const model = (name) => (name === "Mira" ? "MiraClub" : name);
 function MapScreen({ r, start }) {
   const [view, focus] = useState(r.floor);
   const f = floors[view];
@@ -314,7 +319,7 @@ function MapScreen({ r, start }) {
               className="rc-character"
               style={{
                 backgroundImage:
-                  "url(/rally/players/" + model(name).toLowerCase() + ".webp)",
+                  "url(/rally/players/" + name.toLowerCase() + ".webp)",
               }}
             />
             <strong>
@@ -337,7 +342,7 @@ function MapScreen({ r, start }) {
     </>
   );
 }
-export default function Combat({ options, exit }) {
+export default function Combat({ options, exit, pick }) {
   const [r, set] = useState(restore),
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
@@ -379,7 +384,7 @@ export default function Combat({ options, exit }) {
       <section>
         <h2>
           {map
-            ? "The five floors"
+            ? "The six floors"
             : {
                 draft: "Pick one",
                 route: "Next stop",
@@ -392,7 +397,10 @@ export default function Combat({ options, exit }) {
         </h2>
         {(!map || r.id > 0) && <Build r={r} />}
         {map ? (
-          <MapScreen key={r.seed} r={r} start={() => play(true)} />
+          <>
+            <Roster label="Your player" value={options.player} choose={pick} />
+            <MapScreen key={r.seed} r={r} start={() => play(true)} />
+          </>
         ) : end ? (
           <div className="rc-result rc-glass">
             <small>
@@ -417,7 +425,7 @@ export default function Combat({ options, exit }) {
                   {r.stats.dealt} damage dealt · {r.stats.longest} best rally ·{" "}
                   {r.stats.rallies} rallies
                 </p>
-                {r.phase === "won" && <b>Five Floors badge earned</b>}
+                {r.phase === "won" && <b>Champion badge earned</b>}
                 <button className="rl-primary" onClick={fresh}>
                   New run
                 </button>

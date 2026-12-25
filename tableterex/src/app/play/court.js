@@ -1,5 +1,7 @@
 import * as T from 'three';
 import { powerFX } from './powerFX';
+import { reactionPose } from './motion.mjs';
+import { ballMaterial } from './materials.mjs';
 
 const v = (...args) => new T.Vector3(...args);
 import { assemble, athlete, replayPlayer, doublesPartner } from './club';
@@ -60,10 +62,21 @@ function flightEffects(scene, camera) {
   geom.setIndex(indices);
   geom.setAttribute('position', positions);
   geom.setAttribute('color', shade);
+  geom.setAttribute('across', new T.Float32BufferAttribute(
+    Array.from({ length: positions.count }, (_, i) => i % 2 ? 1 : -1), 1,
+  ));
   const trail = part(scene, geom, new T.MeshBasicMaterial({
     transparent: true, depthWrite: false, vertexColors: true, side: T.DoubleSide,
-    blending: T.AdditiveBlending,
+    blending: T.AdditiveBlending, forceSinglePass: true,
   }));
+  trail.material.onBeforeCompile = shader => {
+    shader.vertexShader = 'attribute float across; varying float offsetTrail;\n' +
+      shader.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\noffsetTrail = across;');
+    shader.fragmentShader = 'varying float offsetTrail;\n' + shader.fragmentShader.replace(
+      '#include <color_fragment>',
+      '#include <color_fragment>\ndiffuseColor.a *= 1. - smoothstep(.08, 1., abs(offsetTrail));',
+    );
+  };
   trail.frustumCulled = false;
   const gold = texture((ctx) => {
     ctx.translate(128, 128);
@@ -177,8 +190,7 @@ function flightEffects(scene, camera) {
     }
     trail.visible = !state.fx?.id && !state.reduced && !side && !reduced && frames.length > 0 && ball.z < 2.1;
     if (!trail.visible) return;
-    color.set(state.fx?.id?.includes('H')?0xff7814:state.fx?.id?.includes('G')?0xcc89ff:
-      state.fx?.id?.includes('T')?0x68faff:state.fx?.id?.includes('B')?0xffdf32:0xeaf8ff);
+    color.set(0xeaf8ff);
     a.set(ball.x, ball.y, ball.z);
     let count = 0;
     for (let j = frames.length - 1; j >= 0 && count < 9; j--) {
@@ -190,11 +202,11 @@ function flightEffects(scene, camera) {
       tangent.subVectors(a, b);
       normal.subVectors(camera.position, a).cross(tangent).normalize();
       const w = Math.max(0, 1 - seconds / 0.14);
-      normal.multiplyScalar(0.011 * w);
+      normal.multiplyScalar(0.017 * w);
       for (let sign = -1; sign <= 1; sign += 2) {
         const index = count * 2 + (sign + 1) / 2;
         positions.setXYZ(index, a.x + sign * normal.x, a.y + sign * normal.y, a.z + sign * normal.z);
-        shade.setXYZW(index, color.r, color.g, color.b, w * w * (state.fx?.id ? 1 : .56));
+        shade.setXYZW(index, color.r, color.g, color.b, w * w * .61);
       }
       count++;
       a.copy(b);
@@ -211,13 +223,36 @@ export function court(canvas, options, source, preview = false) {
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
   const camera = new T.PerspectiveCamera(38, 1, 0.01, 25);
   const scene = new T.Scene();
-  scene.add(new T.HemisphereLight(0xfff8ee, 0xc8b9b5, 1.42));
-  const sun = new T.DirectionalLight(0xffe6ca, 2.58);
-  sun.position.set(-3, 4, 2.65);
+  scene.add(new T.HemisphereLight(0xe1efff, 0xc3a694, 1.38));
+  const sun = new T.DirectionalLight(0xffe5c6, 2.85);
+  sun.position.set(-3.6, 4.9, 2.55);
   scene.add(sun);
-  const edge = new T.DirectionalLight(0xffdeb4, 1.86);
-  edge.position.set(2, 2, -3);
+  const edge = new T.DirectionalLight(0xb4e3ff, 2.12);
+  edge.position.set(2.4, 1.6, -3);
   scene.add(edge);
+  // A single soft shadow pass covers both baselines. The racket inspector
+  // is isolated against transparency and needs no shadow map.
+  if (preview !== true) {
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = T.PCFShadowMap;
+    sun.castShadow = true;
+    const span = preview === 'player' ? 1.55 : 3.1;
+    if (preview === 'player') {
+      sun.position.z -= 1.74;
+      sun.target.position.z = -1.74;
+      scene.add(sun.target);
+    }
+    const resolution = canvas.clientWidth < 720 ? 512 : 1024;
+    sun.shadow.mapSize.set(resolution, resolution);
+    Object.assign(sun.shadow.camera, {
+      left: -span, right: span, bottom: -span, top: span, near: 1, far: 12,
+    });
+    sun.shadow.camera.updateProjectionMatrix();
+    sun.shadow.normalBias = .008;
+    sun.shadow.bias = -.00024;
+    sun.shadow.radius = 2.6;
+    sun.shadow.intensity = .67;
+  }
   scene.add(g);
   const sleeve = find('Sleeve'),
     palm = find('Palm');
@@ -235,7 +270,35 @@ export function court(canvas, options, source, preview = false) {
   }
   paint(1);
   let draw, replay, partner;
-  if (preview) {
+  if (preview === 'player') {
+    const play = athlete(club, 'Kai');
+    const actor = find('RallyRig').parent;
+    for (const child of club.scene.children) {
+      child.visible = child === actor || child === club.opponent;
+    }
+    g.visible = false;
+    scene.add(club.scene);
+    softShadow(scene, 1.63, .95, .9).position.set(0, -.76, -1.8);
+    const soles = ['L', 'R'].map(side => ({
+      foot: find('Foot' + side), shadow: softShadow(scene, .39, .6, .94),
+    }));
+    const bot = { x: -.065, stance: 0, y: .24, z: -1.42 };
+    const ball = { x: 0, y: .3 };
+    draw = ({ angle, t, drive, hurt }) => {
+      camera.position.set(3.12 * Math.sin(angle), .44, 3.12 * Math.cos(angle) - 1.74);
+      camera.lookAt(0, .035, -1.74);
+      const age = drive - .37;
+      bot.prep = age < 0 ? Math.max(0, drive / .37) : 0;
+      play(bot, age < 0 ? 1 : age, ball, t,
+        hurt < 1 ? { at: t - hurt, damage: 30, side: 1 } : null);
+      for (const { foot, shadow } of soles) {
+        foot.getWorldPosition(shadow.position);
+        shadow.position.y = -.757;
+        shadow.position.z += .07;
+      }
+      renderer.render(scene, camera);
+    };
+  } else if (preview) {
     grip.visible = false;
     camera.position.set(0, 0, 0.62);
     camera.lookAt(0, 0, 0);
@@ -266,10 +329,8 @@ export function court(canvas, options, source, preview = false) {
     if (options.doubles && source.kai) partner = doublesPartner(source.second || source.kai, club);
     const partnerFeet = partner && softShadow(scene, 1.55, 1, 0.61);
     const ball = find('Ball');
-    // Keep a readable warm highlight without changing the net or boundary paint.
-    ball.material = ball.material.clone();
-    ball.material.roughness = .56;
-    ball.material.emissive.set(0x423729);
+    ball.material = ballMaterial(ball.material);
+    ball.receiveShadow = false;
     const combat = options.combatFX?.(scene, club, ball);
     const powers=options.rogue ? powerFX(scene,camera,renderer) : null;
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
@@ -333,9 +394,11 @@ export function court(canvas, options, source, preview = false) {
         camera.position.set(0, 0.685, 2.76);
         camera.lookAt(0, 0.051, 0);
       }
-      player?.(bot, other, b, t || 0);
+      const reactions = !state.reduced && state.reactions;
+      const near = reactionPose(reactions?.[0], t);
+      player?.(bot, other, b, t || 0, reactions?.[1]);
       if (partner && state.partner) {
-        partner.play(state.partner, state.partner.age, b, t);
+        partner.play(state.partner, state.partner.age, b, t, reactions?.[1]);
         partnerFeet.position.set(state.partner.stance, -0.756, state.partner.z - 0.55);
       }
       feet.position.set(bot.stance || 0, -0.756, bot.z - 0.55);
@@ -353,9 +416,11 @@ export function court(canvas, options, source, preview = false) {
       combat?.(state);
       const size = options.contrast || camera.aspect < 1 ? 0.027 : 0.0215;
       ball.scale.setScalar(size / 0.02);
-      shadow.visible = state.fx?.hide || Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;
+      club.reflectBall(ball, !!state.combat?.tag);
+      shadow.visible = ball.visible && Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;
       shadow.position.set(b.x, 0.002, b.z);
-      shadow.material.opacity = state.fx?.hide ? 1 : 0.92 - b.y * 0.72;
+      shadow.scale.setScalar(.69 + Math.min(1, Math.max(0, b.y)) * 1.62);
+      shadow.material.opacity = Math.max(.15, .93 - b.y * 1.19) * ball.material.opacity;
       effects(state, frames, side, detail, targets);
       const h = options.hand;
       const release = 1 - p.ready;
@@ -383,10 +448,19 @@ export function court(canvas, options, source, preview = false) {
       );
       // Pronate around the handle as the thumb rolls to the opposite side.
       g.rotateY(h * (1 - turn) * Math.PI * 0.5);
+      // Keep the collision face exact during play. Chip hits travel through
+      // the forearm, while point-ending hits also knock the paddle back.
+      if (!near.live) {
+        g.position.x += h * (.063 * near.recoil + .04 * near.sag);
+        g.position.y += .085 * near.recoil - .093 * near.sag + .066 * near.lift;
+        g.position.z += .13 * near.recoil;
+        g.rotateZ(h * (.29 * near.recoil - .38 * near.sag + .15 * near.lift));
+      }
       const magnification = side ? 1 : 1 + rest * 0.53;
       g.scale.setScalar(magnification);
       sleeve.position.copy(wrist).multiplyScalar(magnification).applyQuaternion(g.quaternion).add(g.position);
-      elbow.set(h * 0.44 + p.x * 0.4, -0.16 + p.y * 0.23, 1.99);
+      elbow.set(h * (.44 + .16 * near.recoil) + p.x * .4,
+        -.16 + p.y * .23 + .16 * near.recoil - .12 * near.sag, 1.99);
       armDirection.subVectors(elbow, sleeve.position);
       // Extend toward the near shoulder in first person, crop at the elbow in a side replay.
       const length = armDirection.length();
@@ -414,11 +488,11 @@ export function court(canvas, options, source, preview = false) {
       // The fitted palm follows the bat even when the full replay body takes over.
       sleeve.visible = !wideReplay;
       if (wideReplay) {
-        if (source.kai && !replay) {
+        if ((source.local || source.kai) && !replay) {
           replay = replayPlayer(source.local || source.kai, h);
           scene.add(replay.actor);
         }
-        replay?.pose(p, g, b, t);
+        replay?.pose(p, g, b, t, reactions?.[0]);
       }
       nearFeet.visible = wideReplay && !!replay;
       if (replay) {
@@ -435,7 +509,7 @@ export function court(canvas, options, source, preview = false) {
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
     camera.aspect = w / h;
-    camera.fov = preview
+    camera.fov = preview === 'player' ? Math.max(33, Math.atan(.23 / camera.aspect) * 115) : preview
       ? Math.max(34, Math.atan(0.19 / (0.55 * camera.aspect)) * 115)
       : Math.max(36.5, Math.atan(0.59 / camera.aspect) * 115);
     camera.updateProjectionMatrix();
@@ -476,6 +550,7 @@ export function court(canvas, options, source, preview = false) {
       partner?.dispose();
       replay?.dispose();
       club.dispose();
+      sun.shadow.dispose();
       renderer.dispose();
     },
   };

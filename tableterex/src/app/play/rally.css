@@ -878,7 +878,7 @@
 .rl-team img { float:left; margin-right:9px; }
 .rl-roster > div {
   display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
+  grid-template-columns:repeat(6,minmax(0,1fr));
   gap:clamp(4px,1vw,10px);
   margin-top:6px;
 }
@@ -900,6 +900,23 @@
 }
 .rl-roster button[aria-pressed=true] span {background:#ff862b;color:#1d1008}
 .rl-roster img {width:100%;height:auto;aspect-ratio:1}
+.rl-stage {
+  position:relative;
+  height:clamp(245px, 100dvh - 455px, 480px);
+  border-radius:12px;
+  border:1px solid #ffe6c133;
+  background:radial-gradient(ellipse at 48% 38%,#975e36,#4c3527 48%,#1a1817 92%);
+}
+.rl-stage canvas {cursor:grab}
+.rl-stage canvas:active {cursor:grabbing}
+.rl-stage small, .rl-stage > div, .rl-stage > span {position:absolute;left:12px;top:12px}
+.rl-stage small {font-size:10px;pointer-events:none}
+.rl-stage > div {inset:auto 10px 10px auto;display:grid;gap:6px}
+.rl-stage button {font-size:13px;padding:6px 10px;min-height:38px}
+@media (max-width:520px) {
+  .rl-stage > div {inset:10px 8px auto auto}
+  .rl-stage small {max-width:66px}
+}
 .rl:is(.rl-player,.rl-bot,.rl-run) .rl-rail {
   width:100%; left:0; padding:78px 14px 24px;
   background:#120f0c66;
@@ -911,6 +928,7 @@
 .rl-bot .rl-pair label {min-width:0}
 .rl-bot .rl-pair select {padding-inline:8px;font-size:14px}
 @media (max-width:520px) {
+  .rl-roster span {font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
   .rl-top .rl-profile {font-size:12px; margin-right:5px; padding-right:7px}
   .rl-profile img {width:32px;height:32px}
   .rl-team img {float:none;margin:0 0 4px}

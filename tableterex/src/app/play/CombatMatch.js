@@ -5,7 +5,7 @@ import { elements, charge, pot, floors, rubbers } from "./combat.mjs";
 import { court } from "./court";
 import { loadClub } from "./club";
 import { combatFX } from "./combatFX";
-import { model, checkpoint, Glyph, Orb, Sheet } from "./Combat";
+import { checkpoint, Glyph, Orb, Sheet } from "./Combat";
 
 function HP({ p, name, events }) {
   const statuses = [
@@ -183,7 +183,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
         pause(true);
       };
     const names = ["pointerdown", "pointermove", "pointerup", "pointercancel"];
-    loadClub(model(rival.name))
+    loadClub(rival.name, options.player)
       .then((source) => {
         if (disposed) return;
         view = court(el, { ...g.o, combatFX }, source);
@@ -223,7 +223,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
           <HP
             key={i}
             p={p}
-            name={i ? rival.name : "You"}
+            name={i ? rival.name : options.player}
             events={ui.events.filter((e) => e.i === i)}
           />
         ))}

@@ -39,10 +39,6 @@ export class Duel extends Rally {
     const r = this.r;
     if (r.phase !== "ready") begin(r);
     if (persist) this.save(r);
-    if (r.phase !== "ready") {
-      this.phase = "done";
-      return;
-    }
     this.score = [r.point, 0];
     super.reset();
     this.serving = serving(r);
@@ -62,6 +58,21 @@ export class Duel extends Rally {
     this.event = null;
     this.cue = null;
     this.swingTime = -1;
+    this.reactions = [];
+    this.react(0);
+    // A burn or poison tick can end the fight before the toss.
+    if (r.phase !== "ready") this.breakPoint();
+  }
+  react(first) {
+    const r = this.r;
+    for (const { i, loss } of r.events.slice(first)) {
+      if (!loss) continue;
+      this.reactions[i] = {
+        at: this.time, damage: loss, ko: !r.team[i].hp,
+        side: this.ball.x < 0 ? -1 : 1,
+        live: r.phase === "live" || r.phase === "ready",
+      };
+    }
   }
   load(i) {
     if (this.phase !== "serve" || i >= this.r.pocket.length) return;
@@ -155,7 +166,7 @@ export class Duel extends Rally {
         }
       }
       const error =
-        [0.34, 0.213, 0.184, 0.163, 0.149][n] +
+        [0.34, 0.213, 0.184, 0.163, 0.156, 0.149][n] +
         Math.min(0.15, r.returns * 0.012) +
         Math.abs(projected.x) * 0.115 +
         Math.max(0, speed(b) - 5) * 0.025;
@@ -168,7 +179,7 @@ export class Duel extends Rally {
     const goal =
       this.botTarget ||
       (this.time - this.botTime > 0.17 ? { x: 0, y: 0.22, z: -1.41 } : bot);
-    const pace = [1.65, 2.08, 2.35, 2.48, 2.72][n] * (slow ? 0.75 : 1);
+    const pace = [1.65, 2.08, 2.35, 2.48, 2.6, 2.72][n] * (slow ? 0.75 : 1);
     const velocity = clamp((goal.x - bot.stance) * 11, -pace, pace);
     const accel = dt * 19 * (slow ? 0.75 : 1);
     this.botPace += clamp(velocity - this.botPace, -accel, accel);
@@ -189,7 +200,7 @@ export class Duel extends Rally {
     bot.prep = this.botTarget
       ? clamp(1 - (b.z - bot.z) / Math.max(0.1, -b.vz * 0.32), 0, 1)
       : 0;
-    if (this.botTarget) bot.backhand = n === 2 || n === 4;
+    if (this.botTarget) bot.backhand = floors[n].BH !== "Standard";
   }
   face(i) {
     return i
@@ -214,7 +225,7 @@ export class Duel extends Rally {
     let stroke = timing <= 0.085 ? this.stroke : "Block";
     let aim = clamp(this.angle || 0, -1, 1) * 0.57 + offset * 3.15 - b.x * 0.29;
     if (i) {
-      const rage = n === 4 && r.team[1].hp < 125;
+      const rage = floors[n].name === "Rex" && r.team[1].hp < 125;
       const wide = this.random() < (rage ? 0.8 : 0.21);
       aim =
         (this.random() < 0.5 ? -1 : 1) *
@@ -224,6 +235,7 @@ export class Duel extends Rally {
         "Smash",
         incoming >= 6 ? "Block" : r.returns % 4 === 0 ? "Push" : "Loop",
         "Push",
+        "Drive",
         r.shot.tag ? "Block" : "Drive",
       ][n];
     } else if (stroke === "Block") aim = offset * 3.6 - b.x * 0.52;
@@ -260,7 +272,9 @@ export class Duel extends Rally {
       Math.abs(offset) * 0.56;
     limit(b, 9);
     const tag = r.shot.tag;
+    const first = r.events.length;
     contact(r, i, face, stroke, incoming, speed(b), b);
+    this.react(first);
     this.fx = { ...b, t: this.time, tag, kind: "hit", mirror: r.shot.reflect };
     if (r.phase !== "live") return this.breakPoint();
     if (i) this.botTime = this.time;
@@ -274,7 +288,7 @@ export class Duel extends Rally {
     this.botTarget = null;
     this.hitAt = this.time;
     this.predictAfter =
-      [0.225, 0.18, 0.16, 0.151, 0.139][n] + this.random() * 0.05;
+      [0.225, 0.18, 0.16, 0.151, 0.145, 0.139][n] + this.random() * 0.05;
     this.side = dir;
     this.bounces = 0;
     this.netTouch = false;
@@ -292,7 +306,9 @@ export class Duel extends Rally {
             : "Winner"
         : cause;
     this.mark(cause === "Net" ? "net" : legal ? "miss" : "out");
+    const first = this.r.events.length;
     settle(this.r, legal ? i : 1 - i, reason, this.isServe && !legal);
+    this.react(first);
     this.breakPoint();
   }
   breakPoint() {

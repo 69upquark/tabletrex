@@ -1,6 +1,8 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
+import { ease, reactionPose } from './motion.mjs';
+import { grainTexture, courtMaterials, dress, netWeave } from './materials.mjs';
 
 const v = (...p) => new T.Vector3(...p);
 let archive;
@@ -49,7 +51,7 @@ function fitGrip(grip, name) {
 export function loadPlayer(name) {
   if (!models.has(name)) {
     const url = name === 'Kai' ? '/rally/kai-v2.glb' : '/rally/players/' + name.toLowerCase() + '.glb';
-    models.set(name, new GLTFLoader().loadAsync(url + '?studio=2').then(asset => {
+    models.set(name, new GLTFLoader().loadAsync(url + '?studio=3').then(asset => {
       // The rigs share bone names, but retain the artist's object names in Blender.
       asset.scene.getObjectByName(name + '_Rig').name = 'Kai_Rig';
       asset.scene.getObjectByName(name).name = 'Kai';
@@ -68,125 +70,16 @@ export async function loadClub(opponent, player, partner) {
     archive = null;
     return null;
   });
-  if (!opponent) return archive;
+  if (!opponent && !player) return archive;
   const [court, kai, local, second] = await Promise.all([
-    archive, loadPlayer(opponent), player && loadPlayer(player), partner && loadPlayer(partner),
+    archive, opponent && loadPlayer(opponent), player && loadPlayer(player), partner && loadPlayer(partner),
   ]);
   return court && { ...court, kai, local, second };
-}
-function noise() {
-  const pixels = new Uint8Array(256 * 256 * 4);
-  for (let i = 0; i < pixels.length; i += 4) {
-    const c = 169 + Math.random() * 86;
-    pixels.set([c, c, c, 255], i);
-  }
-  const map = new T.DataTexture(pixels, 256, 256);
-  map.wrapS = map.wrapT = T.RepeatWrapping;
-  map.generateMipmaps = true;
-  map.minFilter = T.LinearMipMapLinearFilter;
-  map.magFilter = T.LinearFilter;
-  map.needsUpdate = true;
-  return map;
-}
-// Blend sheet colours back into the direct lighting so a lowered head still
-// reads against the dark wall. The rim follows the windows during side replays.
-function dress(actor) {
-  const model = actor.getObjectByName('Kai');
-  model.frustumCulled = false;
-  const material = model.material = model.material.clone();
-  material.roughness = 0.79;
-  material.customProgramCacheKey = () => 'studio-player';
-  material.onBeforeCompile = (shader) => {
-    shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
-      vec3 studioN = inverseTransformDirection(normal, viewMatrix);
-      float sky = smoothstep(-.52, .82, studioN.y);
-      float wrap = smoothstep(-.8, .87, dot(studioN, normalize(vec3(-.6,.55,.64))));
-      float grazing = 1. - clamp(dot(normal, normalize(vViewPosition)), 0., 1.);
-      float rim = grazing * grazing * smoothstep(-.15,.85, dot(studioN,normalize(vec3(.8,.65,-.46))));
-      vec3 soft = diffuseColor.rgb * (.73 + .32*wrap + .17*sky);
-      // Preserve dark hair, but lift the shoulders and jaw under the backlight.
-      soft *= mix(vec3(1.07,.99,.95), vec3(.99,1.03,1.07),sky);
-      outgoingLight = mix(outgoingLight, soft, .65)
-        + vec3(1.,.70,.4) * rim * (.085 + diffuseColor.rgb*.43);
-      #include <opaque_fragment>`);
-  };
-}
-
-function grain(m, tex, kind) {
-  m.customProgramCacheKey = () => kind;
-  m.onBeforeCompile = (shader) => {
-    shader.uniforms.grain = { value: tex };
-    shader.vertexShader =
-      'varying vec3 localPoint;\n' +
-      shader.vertexShader.replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\n localPoint = position;',
-      );
-    const code = {
-      rubber: `vec2 uvGrain=localPoint.xy;
-        float n=texture2D(grain,uvGrain*2.3).r;
-        float fine=texture2D(grain,uvGrain*5.1).r;
-        float bevel=smoothstep(.068,.078,length(uvGrain*vec2(1.,.94)));
-        diffuseColor.rgb*=.98+.72*(n-.83)+.43*(fine-.83)+.13*bevel;
-        diffuseColor.rgb+=vec3(.014,.008,.007)*smoothstep(-.07,.082,uvGrain.y);`,
-      timber: `vec2 p=localPoint.xy;
-        float n=texture2D(grain,p*vec2(5.,.18)).r;
-        float fibres=sin(1760.*p.x + 2.*sin(62.*p.y) + n*4.);
-        diffuseColor.rgb*=.33+.78*n+.056*fibres;`,
-      knit: `float thread=texture2D(grain,localPoint.xz*vec2(2.,8.)).r;
-        diffuseColor.rgb*=.22+thread;`,
-      skin: `float pore=texture2D(grain,localPoint.xy*3.2).r;
-        diffuseColor.rgb*=.946+.065*pore;`,
-      fabric: 'float n=texture2D(grain,localPoint.xy*4.).r; diffuseColor.rgb*=0.85+0.22*n;',
-      court: `float n=texture2D(grain,localPoint.xz*1.6).r;
-       float shade=1.-.42*exp(-abs(localPoint.z)*11.);
-       float glow=.33*smoothstep(-.85,.88,-localPoint.x-localPoint.z*.36);
-       float edge=1.-smoothstep(.0,.052,.7625-abs(localPoint.x));
-       float windowStrip=exp(-8.*abs(localPoint.x+.48+localPoint.z*.21));
-       float reflection=windowStrip*smoothstep(.28,1.35,abs(localPoint.z));
-       diffuseColor.rgb*=(.24+.66*n+glow+.12*edge)*shade;
-       diffuseColor.rgb+=reflection*vec3(.026,.024,.019);`,
-      oak: `vec2 p=localPoint.xz;
-        float n=texture2D(grain,p*vec2(2.,.075)).r;
-        diffuseColor.rgb*=.23+.88*n;`,
-      leaves: `float tip=smoothstep(-.45,.72,localPoint.y);
-        float mottling=texture2D(grain,localPoint.xy*.13).r;
-        diffuseColor.rgb*=mix(vec3(.34,.43,.41),vec3(1.45,1.24,.85),tip)*(.4+.73*mottling);`,
-      floor: `vec2 p=localPoint.xz;
-       float n=texture2D(grain,p*.54).r+texture2D(grain,p*.043).r;
-       vec2 w=fract(vec2((p.x+.48*p.y)*.8,p.y*.53));
-       vec2 margin=smoothstep(vec2(.012),vec2(.096),min(w,1.-w));
-       float patches=margin.x*margin.y*(1.-smoothstep(-3.9,-0.75,p.x-.28*p.y));
-       vec2 tile=abs(fract(p*.84)-.5);
-       float joint=smoothstep(.496,.5,max(tile.x,tile.y));
-       diffuseColor.rgb*=vec3(.51+.53*(n-1.66)-.08*joint)+vec3(1.05,.77,.49)*patches;
-       diffuseColor.rgb*=.46+.54*smoothstep(-5.6,-3.0,p.y);
-       diffuseColor.rgb*=.58+.42*smoothstep(.0,.74,4.25-abs(p.x));
-       diffuseColor.rgb*=1.-.48*exp(-5.*pow(abs(3.9-abs(p.x)),2.));
-       vec2 corners=abs(p)-vec2(.575,1.06);
-       diffuseColor.rgb*=1.-.67*exp(-8.*length(corners));
-       float shaft=exp(-2.6*abs(p.x+.33*p.y+2.35));
-       diffuseColor.rgb+=shaft*patches*vec3(.097,.064,.032);`,
-    }[kind];
-    shader.fragmentShader =
-      'varying vec3 localPoint; uniform sampler2D grain;\n' +
-      shader.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n' + code);
-    if (kind === 'skin' || kind === 'rubber') {
-      const finish = kind === 'skin'
-        ? `float wrap = .5+.5*inverseTransformDirection(normal,viewMatrix).y;
-           outgoingLight = mix(outgoingLight, diffuseColor.rgb*vec3(1.,.82,.71),.23)
-             + diffuseColor.rgb * vec3(.14,.08,.04)*(1.-wrap);`
-        : `float sheen = 1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.);
-           outgoingLight += vec3(.16,.12,.105)*sheen*sheen*(.8+.24*n);`;
-      shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>',
-        finish + '\n#include <opaque_fragment>');
-    }
-  };
 }
 export function assemble(source, style, character = 'Kai') {
   if (!source) throw new Error('Court asset unavailable');
   const scene = clone(source.scene),
-    tex = noise(),
+    tex = grainTexture(),
     palette = new Map();
   const find = (name) => scene.getObjectByName(name);
   scene.traverse((mesh) => {
@@ -195,27 +88,15 @@ export function assemble(source, style, character = 'Kai') {
     if (!palette.has(old.name)) palette.set(old.name, old.clone());
     mesh.material = palette.get(old.name);
     mesh.frustumCulled = !mesh.isSkinnedMesh;
+    mesh.receiveShadow = true;
   });
-  for (const [id, kind] of Object.entries({
-    Forehand: 'rubber',
-    Backhand: 'rubber',
-    Limba: 'timber',
-    Walnut: 'timber',
-    Cuff: 'knit',
-    PlayerSkin: 'skin',
-    Nail: 'skin',
-    Jersey: 'fabric',
-    Surface: 'court',
-    Concrete: 'floor',
-    Oak: 'oak',
-    Fern: 'leaves',
-  })) {
-    grain(palette.get(id), tex, kind);
-  }
-  palette.get('Surface').color.set(0x0b5069);
+  const reflectBall = courtMaterials(palette, tex);
+  netWeave(find('Net'));
+  find('Apron').castShadow = true;
+  palette.get('Surface').color.set(0x065674);
   palette.get('Surface').metalness = 0;
   palette.get('Surface').roughness = .83;
-  palette.get('Concrete').roughness = .67;
+  palette.get('Concrete').roughness = .61;
   palette
     .get('Jersey')
     .color.set(
@@ -252,6 +133,7 @@ export function assemble(source, style, character = 'Kai') {
   bat.add(find('Blade'), front, back, grip);
   // Keep the rubber sheets and hand independent when the near bat fades.
   const opponent = bat.clone();
+  opponent.traverse(mesh => { if (mesh.isMesh) mesh.castShadow = true; });
   bat.traverse((m) => {
     if (!m.isMesh) return;
     const old = m.material;
@@ -259,14 +141,15 @@ export function assemble(source, style, character = 'Kai') {
     m.material.onBeforeCompile = old.onBeforeCompile;
     m.material.customProgramCacheKey = old.customProgramCacheKey;
   });
-  // All five Blender athletes have a dedicated hand rig.
+  // All athletes have a dedicated hand rig.
+  let impact;
   if (source.kai) {
     scene.remove(find('RallyRig'));
     const farGrip = opponent.getObjectByName('Grip');
     farGrip.rotation.y = Math.PI;
     fitGrip(farGrip, source.kai.character);
     const actor = clone(source.kai.scene);
-    dress(actor);
+    impact = dress(actor);
     actor.getObjectByName('Kai_Rig').name = 'RallyRig';
     scene.add(actor);
   }
@@ -279,6 +162,9 @@ export function assemble(source, style, character = 'Kai') {
     bat,
     opponent,
     kai: !!source.kai,
+    character: source.kai?.character,
+    reflectBall,
+    impact,
     front,
     back,
     grip,
@@ -338,15 +224,18 @@ function gripTransform(find, hand) {
 }
 
 // Only sample the playing range of the Blender action. Frame 1 is the reference pose.
-function kaiFrame(pre, age, time, backhand, service) {
-  const ready = 21 + 5 * (1 - Math.cos(time * 3.8));
+function kaiFrame(pre, age, backhand, service) {
+  // Frames 21 and 72 match. Ease back into that exact stance, with
+  // breathing layered separately so recovery never jumps to another pose.
   const contact = service ? 49 : backhand ? 54 : 52;
-  if (age < 0.57) return T.MathUtils.lerp(contact, 72, Math.max(0, age / 0.57));
-  if (!pre) return ready;
+  if (age < .57) {
+    const u = T.MathUtils.clamp(age / .57, 0, 1);
+    return T.MathUtils.lerp(contact, 72, u + u * u * (1 - u));
+  }
   const load = service ? 40 : backhand ? 33 : 44;
   return pre < 0.7
-    ? T.MathUtils.lerp(ready, load, pre / 0.7)
-    : T.MathUtils.lerp(load, contact, (pre - 0.7) / 0.3);
+    ? T.MathUtils.lerp(21, load, ease(pre / .7))
+    : T.MathUtils.lerp(load, contact, ((pre - .7) / .3) ** 2);
 }
 
 export function athlete(club, style) {
@@ -359,7 +248,7 @@ export function athlete(club, style) {
     head = find('Head');
   const legs = ['L', 'R'].map((side) => ['Thigh', 'Shin', 'Foot'].map((part) => find(part + side)));
   const footRest = legs.map(([, , f]) => f.getWorldQuaternion(new T.Quaternion()));
-  if (kai) mixer.setTime(20 / 30);
+  if (kai) mixer.setTime(21 / 30);
   const grip = kai && gripTransform(find, hand);
   const wrist = kai ? grip.wrist : v(0, -0.141, 0);
   const handRotation = new T.Quaternion();
@@ -367,37 +256,51 @@ export function athlete(club, style) {
   const pelvis = kai && hips.position.clone();
   const shoulder = v();
   const chest = find('Chest');
-  let rest = head.quaternion.clone(),
-    torso = chest.quaternion.clone();
-  return (bot, age, b, t) => {
-    const pre = bot.prep || 0;
-    const follow = age < 0.57 ? Math.sin(Math.PI * (age / 0.57) * (1.85 - (0.85 * age) / 0.57)) : 0;
+  const free = kai && find('UpperArmL');
+  const elbow = kai && find('ForearmL');
+  const palm = kai && find('HandL');
+  // The mixer skips unchanged tracks. Undo the last procedural pose so IK
+  // and additive motion never accumulate on held frames or replay seeks.
+  const keyed = [head, chest, upper, fore, hand, free, elbow, ...legs.flat()]
+    .filter(Boolean).map(bone => [bone, bone.quaternion.clone()]);
+  const tempo = { Kai: 3.3, Mira: 3.7, Yuna: 3, Ezra: 3.5, Vikram: 2.6, Rex: 2.9 }[club.character] || 3.3;
+  return (bot, age, b, t, reaction) => {
+    const { recoil, sag, lift: cheer, side, live } = reactionPose(reaction, t);
+    if (club.impact) club.impact.value = recoil;
+    const breath = Math.sin(t * tempo);
+    const stride = bot.stride || 0;
+    const pre = age < .57 ? 0 : bot.prep || 0;
+    const follow = ease(age / .16) * (1 - ease((age - .16) / .41));
     const backhand = bot.backhand;
     const first = bot.service ? 154 : style === 'Noor' ? 123 : backhand ? 92 : 61;
     const frame = kai
-      ? kaiFrame(pre, age, t, backhand, bot.service)
+      ? kaiFrame(pre, age, backhand, bot.service)
       : age < 0.57
         ? first + 11 + (age * 19) / 0.57
         : pre ? first + 11 * pre : 1 + ((t * 30) % 60);
-    head.quaternion.copy(rest);
-    chest.quaternion.copy(torso);
+    for (const [bone, q] of keyed) bone.quaternion.copy(q);
     if (kai) hips.position.copy(pelvis);
-    mixer.setTime((frame - 1) / 30);
+    // The exported player tracks retain Blender's 1/30 s first-frame offset.
+    mixer.setTime((kai ? frame : frame - 1) / 30);
+    for (const [bone, q] of keyed) q.copy(bone.quaternion);
     if (kai) {
       pelvis.copy(hips.position);
       hips.position.y -= 0.046 + Math.max(0, 0.24 - bot.y) * 0.35;
+      hips.position.y += .007 * breath - .019 * stride ** 2 - .082 * sag + .026 * cheer;
+      hips.position.x += .012 * stride + .052 * recoil * side;
+      hips.position.z -= .065 * recoil;
     }
-    rest.copy(head.quaternion);
-    torso.copy(chest.quaternion);
     // Lean from the waist into a split step before setting the hitting arm.
     const parentQ = chest.parent.getWorldQuaternion(new T.Quaternion());
-    const load = (kai ? 0.25 : 0.11) + 0.1 * pre - 0.07 * follow;
+    const load = (kai ? .25 : .11) + .1 * Math.sin(pre * Math.PI) - .07 * follow
+      + .016 * breath - .41 * recoil + .34 * sag - .12 * cheer;
     chest.quaternion.premultiply(
       parentQ
         .clone()
         .invert()
         .multiply(
-          new T.Quaternion().setFromEuler(new T.Euler(load, -0.18, -0.073 - 0.09 * (bot.stride || 0))),
+          new T.Quaternion().setFromEuler(new T.Euler(load, -.18 + .29 * side * recoil,
+            -.073 - .09 * stride - .17 * side * recoil)),
         )
         .multiply(parentQ),
     );
@@ -409,16 +312,18 @@ export function athlete(club, style) {
     root.updateMatrixWorld(true);
     const reach = backhand ? -1 : 1;
     const lift = style === 'Noor' ? -1 : 1;
-    const arc = Math.sin(pre * Math.PI);
+    const arc = Math.sin(ease(pre) * Math.PI);
+    const pull = live ? 0 : recoil;
+    const drop = live ? 0 : sag;
     opponent.position.set(
-      bot.x + reach * (0.21 * follow - 0.12 * arc),
-      bot.y + lift * (0.205 * follow - 0.07 * arc),
-      bot.z + 0.095 * follow - 0.115 * arc,
+      bot.x + reach * (0.21 * follow - 0.12 * arc) - .13 * pull,
+      bot.y + lift * (0.205 * follow - 0.07 * arc) + .12 * pull - .14 * drop + .105 * cheer,
+      bot.z + 0.095 * follow - 0.115 * arc - .13 * pull,
     );
     opponent.rotation.set(
       -0.08 + lift * (0.22 * follow - 0.16 * arc),
       reach * (0.19 - 0.5 * follow),
-      -1.09 + 0.45 * lift * follow,
+      -1.09 + 0.45 * lift * follow - .44 * drop + .29 * pull,
     );
     if (bot.racket) {
       // The near player follows the recorded bat, including its precise tilt.
@@ -430,7 +335,7 @@ export function athlete(club, style) {
     // Foot IK below keeps the soles on the floor during the weight transfer.
     if (kai) {
       const delta = upper.getWorldPosition(shoulder).sub(target);
-      const extra = Math.min(bot.racket ? 0.26 : 0.16,
+      const extra = Math.min(bot.racket ? 0.26 : 0.21,
         delta.length() - fore.position.length() - hand.position.length() + 0.045);
       if (extra > 0) {
         hips.position.addScaledVector(delta.normalize(), -extra);
@@ -443,16 +348,22 @@ export function athlete(club, style) {
         .copy(fore.getWorldQuaternion(handRotation).invert())
         .multiply(opponent.quaternion)
         .multiply(grip.rotation);
+      // Counterbalance the drive with a bent free arm. Bring the hand to
+      // the chest on impact and raise it on a won point.
+      const guard = free.getWorldPosition(shoulder);
+      guard.x += .065 + .09 * arc - .14 * follow - .13 * recoil + .03 * stride;
+      guard.y += -.135 + .012 * breath - .1 * sag + .16 * recoil + .24 * cheer;
+      guard.z += .274 + .045 * arc - .095 * recoil - .065 * cheer;
+      chain(free, elbow, palm, guard, v(.86, -.88, -.5));
     }
     // The wrist remains attached even during unreachable swings.
     opponent.position.add(hand.getWorldPosition(v()).sub(target));
-    const stride = bot.stride || 0;
     legs.forEach(([a, l, f], i) => {
       const s = i ? -1 : 1;
       const foot = root.position.clone().add(
         v(
-          (kai ? 0.398 : 0.452) * s - 0.042 * stride,
-          (kai ? 0.163 : -0.584) + 0.043 * Math.max(0, stride * s),
+          (kai ? 0.351 : 0.452) * s - 0.042 * stride,
+          (kai ? 0.163 : -0.584) + 0.043 * Math.max(0, stride * s) ** 2,
           -0.06,
         ),
       );
@@ -460,7 +371,9 @@ export function athlete(club, style) {
       f.quaternion.copy(l.getWorldQuaternion(new T.Quaternion()).invert().multiply(footRest[i]));
     });
     head.rotateY((kai ? 0.18 : 0.12) + T.MathUtils.clamp((b.x - root.position.x) * 0.48, -0.48, 0.48));
-    head.rotateX((kai ? -0.105 : 0.01) + 0.1 * Math.max(0, 0.36 - b.y));
+    head.rotateX((kai ? -.105 : .01) + .1 * Math.max(0, .36 - b.y)
+      - .19 * recoil + .32 * sag - .075 * cheer - .012 * breath);
+    head.rotateZ(-.16 * side * recoil + .05 * stride);
   };
 }
 
@@ -468,21 +381,21 @@ export function athlete(club, style) {
 // local coordinates as the far athlete, then turn the completed pose around.
 export function replayPlayer(source, handedness) {
   const actor = clone(source.scene);
-  dress(actor);
+  const impact = dress(actor);
   const find = name => actor.getObjectByName(name);
   find('Kai_Rig').name = 'RallyRig';
   const mixer = new T.AnimationMixer(actor);
   mixer.clipAction(source.animations[0]).play();
   const pivot = new T.Group();
   pivot.name = 'ReplayGrip';
-  const play = athlete({ scene: actor, find, opponent: pivot, mixer, kai: true }, 'Kai');
+  const play = athlete({ scene: actor, find, opponent: pivot, mixer, kai: true, character: source.character, impact }, 'Kai');
   const rotation = new T.Quaternion();
   const reverse = new T.Quaternion().setFromAxisAngle(v(0, 1, 0), Math.PI);
   const localBall = v();
   const stance = { racket: rotation };
   return {
     actor,
-    pose(p, bat, ball, time) {
+    pose(p, bat, ball, time, reaction) {
       actor.scale.set(1, 1, 1);
       actor.quaternion.identity();
       actor.updateMatrixWorld(true);
@@ -500,7 +413,7 @@ export function replayPlayer(source, handedness) {
       stance.service = p.ready > 0;
       stance.backhand = p.face < 0;
       localBall.set(-handedness * ball.x, ball.y, -ball.z);
-      play(stance, 1, localBall, time);
+      play(stance, 1, localBall, time, reaction);
       actor.quaternion.copy(reverse);
       actor.scale.x = handedness;
     },
@@ -517,12 +430,12 @@ export function doublesPartner(source, club) {
   const scene = clone(source.scene);
   const find = name => scene.getObjectByName(name);
   find('Kai_Rig').name = 'RallyRig';
-  dress(scene);
+  const impact = dress(scene);
   const mixer = new T.AnimationMixer(scene);
   mixer.clipAction(source.animations[0]).play();
   const opponent = club.opponent.clone();
   fitGrip(opponent.getObjectByName('Grip'), source.character);
-  const play = athlete({ scene, find, opponent, mixer, kai: true }, 'Kai');
+  const play = athlete({ scene, find, opponent, mixer, kai: true, character: source.character, impact }, 'Kai');
   club.scene.add(scene);
   return {
     play,

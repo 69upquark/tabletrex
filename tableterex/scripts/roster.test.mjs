@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { roster } from '../src/app/play/players.mjs';
 
 const asset = file => readFileSync(new URL('../public/rally/players/' + file, import.meta.url));
 
@@ -39,7 +40,7 @@ test('the shared racket has aligned rubber, sponge and a flared handle', () => {
   }
 });
 
-for (const player of ['Kai', 'Mira', 'Yuna', 'Ezra', 'Rex']) {
+for (const player of roster) {
   const id = player.toLowerCase();
   test(player + ' portrait and match assets', () => {
     const portrait = asset(id + '.png');

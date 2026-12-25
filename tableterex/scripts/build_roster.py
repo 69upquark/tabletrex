@@ -1,7 +1,7 @@
 # Blender 5. Run from tableterex with the original Kai-v2/Kai.blend and Downloads sheets:
 # blender -b --factory-startup -P scripts/build_roster.py -- Mira export sheet
-# Also accepts Kai, Yuna, Ezra or Rex. Editable sources and proofs go in Rally-Roster/Precision. Run build_rally.py first.
-import bpy, bmesh, sys, math
+# Also accepts Kai, Yuna, Ezra, Vikram or Rex. Run build_rally.py first.
+import bpy, bmesh, sys, math, shutil
 import numpy as np
 from math import pi,sin,cos
 from mathutils import Vector,Quaternion,Matrix
@@ -9,7 +9,7 @@ from pathlib import Path
 
 assert bpy.app.background
 root=Path(__file__).resolve().parents[1]
-out=root/'Rally-Roster'/'Precision'
+out=root/'Rally-Roster'/'Refined'
 out.mkdir(exist_ok=True,parents=True)
 web=root/'public/rally/players'
 name=sys.argv[sys.argv.index('--')+1]
@@ -101,8 +101,14 @@ def build():
             tube([(s*x,y,z,w,w) for x,y,z,w in [(0,104,63,5),(12,104,66,9),(25,112,59,7),(38,113,45,4),(44,105,38,1)]],H,(263,105),8)
             tube([(s*x,y,z,4,7) for x,y,z in [(9,192,65),(29,167,61),(54,180,51),(49,149,21),(33,134,-10)]],C,(226,172))
         core([(132,42,35,-44),(151,63,52,-55),(176,114,62,-64),(209,110,79,-67),
-              (232,104,87,-69),(268,99,91,-70),(301,95,95,-70),(354,104,112,-72),
-              (380,98,103,-74),(408,107,98,-75)],lambda j,x,y,z:skin(y),'body',26)
+              (232,104,87,-69),(255,101,90,-70),(268,99,91,-70),(293,96,94,-70),
+              (311,95,98,-70),(354,104,112,-72),(380,98,103,-74),(398,105,99,-75),
+              (409,107,98,-75)],lambda j,x,y,z:skin(y),'body',26)
+        # Raised placket and the two turned-down points of the polo.
+        loft([(184,0,9,67,4),(208,0,9,79,4),(226,0,9,85,3)],C,(271,216),8)
+        for s in [-1,1]:
+            loft([(142,41*s,4,18,4),(156,41*s,15,45,8),(171,38*s,19,55,9),
+                  (185,56*s,2,59,2)],C,(224,164),8)
     else:
         head_and_shirt()
     limbs()
@@ -135,11 +141,6 @@ def head_and_shirt():
         return x,y,z
     core(rows,H,'face',32,sculpt)
     for s in [-1,1]:
-        if vik:
-            shoulder=[(173,101,12,0,12),(202,112,28,-9,35),(241,127,31,-15,43),(272,133,33,-17,43)]
-            armrows=[(248,131,28,-16,36),(290,144,26,-17,30),(318,157,32,-14,34),(352,174,31,-11,32),(384,193,21,-6,23),(414,205,16,-4,18)]
-        if orange:
-            shoulder=[(182,55,8,0,9),(194,65,19,-5,26),(210,71,23,-10,34),(240,77,24,-14,32)]
         if not yuna and not vik and not orange:
             attach(s*[0,38,30,50][idx],[0,112,91,127][idx],0,7,14,8,H,'head',10)
             if mira or ezra:
@@ -234,11 +235,19 @@ def head_and_shirt():
         return x,y,z
     core(torso,lambda j,x,y,z:skin(y),'body',24,uniform)
     if mira or ezra:
+        # Follow the V-neck down the chest, including the bevel on the binding.
+        edge=[(28,173,3),(23,181,18),(14,190,35),(0,201,47)] if mira else [
+              (27,155,1),(22,165,15),(13,175,24),(0,184,30)]
+        for sign in [-1,1]:
+            tube([(sign*x,y,z,3.8,3.4) for x,y,z in edge],C,(235,178) if mira else (265,185),8)
         for sign in [-1,1]:
             edge=[(49,184,13),(48,195,24),(48,208,35),(52,222,48),(58,239,48),(61,254,38)] if mira else [
                  (52,170,6),(50,180,16),(48,192,23),(48,209,28),(48,226,27),(51,239,16)]
             tube([(x*sign,y,z,2.3,2.3) for x,y,z in edge],C,(263,201) if mira else (265,184),7)
     if yuna:
+        core([(138,23,24,-23),(141,25,27,-25),(144,25,27,-25)],C,(296,163),16)
+        tube([(0,153,31,2,2),(0,175,40,2,2),(0,203,57,2,2)],C,(271,193),6)
+        attach(0,173,41,3,6,3,C,(271,177),8)
         for sign in [-1,1]:
             tube([(sign*x,y,z,3,3) for x,y,z in [(31,158,9),(52,166,8),(77,175,0),
                  (88,186,-4),(95,204,-4),(101,222,-5)]],
@@ -246,9 +255,9 @@ def head_and_shirt():
         def pleat(j,t,x,y,z):
             a=[0,.97,.94,1][round(t*48/pi)%4] if j>0 else 1
             k=1 if a==1 else .96 if a==0 else a
-            return x*k,y-(19*sin(t)**2 if j==3 else 0),z*k
-        core([(359,61,54,-39),(389,69,61,-44),(438,87,74,-58),(481,98,83,-64)],
-             lambda j,x,y,z:mix(P,'Thigh.R' if x<0 else 'Thigh.L',max(0,min(.88,(y-367)/100))*min(1,abs(x)/47)),'body',48,pleat)
+            return x*k,y+(7*sin(t)**2 if j==3 else 0),z*k
+        core([(359,61,54,-39),(389,69,61,-44),(438,92,78,-61),(481,106,96,-67)],
+             lambda j,x,y,z:mix(P,'Thigh.R' if x<0 else 'Thigh.L',[0,.04,.31,.66][j]*min(1,abs(x)/54)),'skirt',48,pleat)
 def limbs():
     for sign,side in [(-1,'.R'),(1,'.L')]:
         U='UpperArm'+side;F='Forearm'+side;D='Hand'+side
@@ -265,21 +274,35 @@ def limbs():
          [(244,77,18,-15,23),(283,95,17,-18,20),(308,103,15,-19,17),(331,115,22,-15,23),(350,124,21,-9,21),(386,142,16,-3,17),(428,159,10,0,15)],
          [(241,75,16,-13,19),(273,84,14,-17,16),(300,96,13,-20,15),(317,104,19,-20,20),(341,117,20,-18,18),(378,130,12,-10,15),(426,150,10,-6,13)],
          [(288,125,37,-22,45),(309,132,38,-21,44),(331,142,35,-20,39),(355,155,39,-15,43),(381,168,39,-11,40),(412,184,32,-7,33),(427,193,24,-4,27),(444,193,21,-4,26)]][idx]
-        if not yuna:
+        if vik:
+            shoulder=[(174,95,12,0,15),(191,109,25,-8,33),(214,116,30,-13,41),
+                      (241,127,32,-15,43),(245,128,35,-16,45),(265,136,34,-17,44)]
+            armrows=[(246,130,27,-16,35),(276,138,26,-17,31),(296,146,25,-17,29),
+                     (317,158,32,-14,34),(348,175,31,-11,32),(384,193,21,-6,23),(414,205,16,-4,18)]
+            limb(shoulder,lambda j,*_:mix(C,U,min(1,j*.34)),(143,223),16)
+        elif not yuna:
             armrows=shoulder+armrows
         else:
             limb(shoulder,lambda j,*_:mix(C,U,min(1,j*.32)))
         def armweight(j,x,y,z):
+            if vik and y<270:return U
             if y<220:return mix(C,U,max(0,(y-171)/50))
             if y<270:return U
-            if y>380:return mix(F,D,min(.43,(y-380)/78))
-            return mix(U,F,max(0,min(1,(y-[284,293,281,307][idx])/39)))
+            if y>380:return mix(F,D,max(0,.36*(1-(armrows[-1][0]-y)/23)))
+            return mix(U,F,max(0,min(1,.5+(y-elbow[1])/44)))
         if mira or ezra:
             end=armrows[-1]
             armrows[-1:]=[(end[0]-18,end[1]-6,11.6,end[3]-3,14.3),
                           (end[0]-5,end[1]-2,10.5,end[3]-1,12.4),
                           (end[0],end[1],10,end[3],11.3)]
-        if orange:armrows.insert(0,(230,74,20,-13,25))
+        # Support rings above and below the bend prevent the inside of the
+        # elbow from collapsing when aiming the racket across the chest.
+        elbow=elbows[name]
+        for height in [elbow[1]-11,elbow[1]+11]:
+            if min(abs(row[0]-height) for row in armrows)<6:continue
+            i=next(i for i,row in enumerate(armrows) if row[0]>height)
+            a,b=armrows[i-1:i+1]
+            armrows.insert(i,tuple(u+(v-u)*(height-a[0])/(b[0]-a[0]) for u,v in zip(a,b)))
         limb(armrows,armweight)
         x,y=armrows[-1][:2][::-1]
         k=[.89,.95,.89,1.2][idx]
@@ -308,8 +331,11 @@ def limbs():
             if y<635:return mix(T,L,(y-558)/77)
             return mix(L,A,max(0,min(1,(y-761)/43)))
         if vik:
-            legs=[(470,60,54,0,60),(551,64,47,0,55),(609,73,33,1,40),(661,83,47,-7,49),(720,88,32,-10,36),(814,92,21,-11,26)]
-            limb([(391,49,51,0,75),(423,53,56,0,79),(467,59,60,0,78),(556,68,58,0,64)],leg,'shorts',16)
+            legs=[(470,60,54,0,60),(551,64,47,0,55),(585,68,38,1,45),(607,73,33,1,40),
+                  (625,77,39,-2,43),(661,83,47,-7,49),(707,87,34,-10,39),
+                  (720,88,32,-10,36),(722,88,34,-10,38),(735,89,32,-10,35),
+                  (765,90,25,-11,30),(814,92,21,-11,26)]
+            limb([(391,49,49,0,65),(423,53,56,0,76),(467,59,60,0,78),(556,68,58,0,64)],leg,'shorts',16)
         limb(legs,leg,'leg',14)
         if mira or ezra:
             shorts=[(369,27,27,4,45),(397,30,32,2,51),(427,33,34,0,55),(450,35,35,0,53),(521,44,35,0,46)] if ezra else [(369,32,35,0,46),(400,40,46,-2,54),(432,47,50,-1,62),(452,50,50,2,63),(500,53,48,3,60)]
@@ -319,11 +345,21 @@ def limbs():
         forshoe=[(ground-72,16,14,-16),(ground-62,22,29,-29),(ground-44,25,58,-34),(ground-26,31,89,-39),(ground-17,32,95,-40),(ground-11,33,96,-42),(ground-4,32,95,-41),(ground,29,91,-39)]
         if rex:forshoe=[(782,25,27,-27),(793,35,34,-39),(808,43,66,-61),(827,50,88,-65),(844,52,99,-65),(859,52,99,-65),(865,47,94,-61)]
         limb([(yy,foot+(j*1.35),w,(f+b)/2,(f-b)/2) for j,(yy,w,f,b) in enumerate(forshoe)],A,'shoe',16)
+        if not rex:
+            # Three raised lace rows over the tongue, separate from the side panels.
+            colour=(165,821) if vik else (265,206) if ezra else (9,9)
+            for row in range(3):
+                y=ground-54+row*7
+                z=43+row*12
+                tube([(sign*(foot+3+u*14),y+abs(u)*2,z+3-abs(u)*7,1.9,1.9)
+                      for u in (-1,0,1)],A,colour,6)
         if rex:
             for k in [-1,0,1]:
                 tube([(sign*(105+k*31),832,73-abs(k)*16,12,13),(sign*(105+k*31),836,90-abs(k)*14,9,10),(sign*(105+k*31),850,102-abs(k)*10,1,1)],A,(158,826),7)
 
 if name!='Kai':
+    elbows={'Yuna':(111,300,-24),'Mira':(103,308,-19),'Ezra':(96,300,-20),
+            'Vikram':(146,296,-17),'Rex':(142,331,-20),'MiraClub':(103,308,-19)}
     files['Vikram']=('Vikram*character sheet.png',271,1101,671,1525,874)
     files['MiraClub']=files['Mira']
     idx=1 if orange else 3 if vik else list(files).index(name)
@@ -334,7 +370,7 @@ if name!='Kai':
     rig.select_set(True)
     bpy.ops.object.mode_set(mode='EDIT')
     for side,s in [('.R',-1),('.L',1)]:
-        base=xyz(s*174,410,-8)
+        base=rig.data.edit_bones['Hand'+side].head.copy()
         k=[.89,.95,.89,1.2][idx]
         wrist=xyz(s*205,414,-4) if vik else xyz(s*[169,159,150,193][idx],[406,428,426,444][idx],-4)
         for b in rig.data.edit_bones:
@@ -342,7 +378,18 @@ if name!='Kai':
                 a,w=b.head.copy(),b.tail.copy()
                 b.head=wrist+(a-base)*k
                 b.tail=wrist+(w-base)*k
-        rig.data.edit_bones['Forearm'+side].tail=wrist
+        x,y,z=elbows[name]
+        elbow=xyz(s*x,y,z)
+        upper=rig.data.edit_bones['UpperArm'+side]
+        fore=rig.data.edit_bones['Forearm'+side]
+        upper.tail=elbow
+        fore.head=elbow
+        fore.tail=wrist
+        # Align the ankle with the shoe, keeping a common world-space sole height.
+        foot=rig.data.edit_bones['Foot'+side]
+        ankle=xyz(s*(92 if vik else [86,80,73,95][idx]),ground-77,-13)
+        foot.translate(ankle-foot.head)
+        rig.data.edit_bones['Shin'+side].tail=ankle
     bpy.ops.object.mode_set(mode='OBJECT')
     rig.select_set(False)
     sc.frame_set(1)
@@ -373,13 +420,30 @@ if name!='Kai':
         nx,nz,ny=normal
         if vik:
             if mode=='face':
+                if Y>120 and Z<36:return (271,135)
                 if Z<0 or abs(X)>38:return (1101+x*.7,max(28,y)) if Y<107 else (270,151)
                 return front+x*.93,y
-            if mode=='body':return (front if Z>0 else back)+x*.88,y
-            if mode=='shorts':return 271+x*.82,max(431,y-5)
-            if mode in ('limb','hand'):return (152,232) if Y<273 else (157,291)
-            if mode=='leg':return 182, max(y,566)
-            if mode=='shoe':return 182+(abs(x)-94)*.67,y-4
+            if mode=='body':return (front+x*.88 if Z>0 else back-x*.88),min(y,400)
+            if mode=='shorts':return 271+math.copysign(np.clip(abs(x)*.82,27,99),X),np.clip(y,431,537)
+            if mode in ('limb','hand'):
+                at=np.clip(y,280,400)
+                line=np.interp(at,[280,315,345,385,400],[132,109,95,77,68])
+                return line+np.clip((271-abs(x)-line)*.32,-7,7),at
+            if mode=='leg':return 182+np.clip(abs(x)-88,-12,12), max(y,566)
+            if mode=='shoe':
+                if abs(nx)>.55:return 671-.8*z,np.clip(y,822,870)
+                return (182 if nz<0 else 1014)-(abs(x)-94)*.6,np.clip(y,815,870)
+        if mode=='skirt':return 271+x*.78,np.clip(y,380,455)
+        if mode=='limb' and rex:
+            line=np.interp(y,[202,250,315,380,426],[86,112,137,171,193])
+            return front+math.copysign(line+np.clip((abs(x)-line)*.39,-13,13),X),np.clip(y,225,432)
+        if mode=='shoe' and (ezra or yuna):
+            if yuna:
+                if Y>ground-14:return 175,866
+                if abs(nx)>.6:return 671-z*.68,np.clip(y,837,852)
+                return 173+np.clip((abs(x)-86)*.35,-7,7),849
+            if abs(nx)>.6:return left-z*.86,np.clip(y,ground-43,ground-5)
+            return front-73-(abs(x)-77)*.62,np.clip(y,ground-54,ground-4)
         if yuna and mode=='leg' and Y<477:return (280,431)
         if yuna and mode=='body' and Y>370 and abs(X)>55:return (280,431)
         if yuna and mode=='body' and Y<363 and abs(nx)>.86:return (266,304)
@@ -393,7 +457,7 @@ if name!='Kai':
             return front+math.copysign(np.clip(abs(x)*.78,19,64 if ezra else 77),X),np.clip(y,397,480)
         if (ezra or mira) and mode=='limb' and Y>=300:
             at=np.clip(y,300,399)
-            line=np.interp(at,[300,328,350,390,399],[100,113,122,143,147] if mira else [96,109,120,135,138])
+            line=np.interp(at,[300,328,350,390,399],[100,113,122,143,147] if mira else [96,109,120,140,144])
             return front+math.copysign(line+np.clip((abs(x)-line)*.24,-4,4),X),at
         if mira and mode=='body' and Y>225 and abs(nx)>.84:return (219,315)
         side=abs(nx)>abs(nz)*1.32
@@ -465,8 +529,8 @@ if name!='Kai':
         if mode=='limb' and abs(nx)>.69 and not rex and (not yuna or Y>241):
             return [(164,271),(164,278),(179,271),None][idx]
         if mode=='body' and ezra and Y>226 and abs(nx)>.8:return (224,257)
-        if mode=='limb' and rex and Y<370 and abs(nx)>.68:return (390,280)
         if mode=='leg' and rex and (Y<478 or Y>718 or abs(nx)>.55):return (192+X*.09,560+abs(X)*.3)
+        if mode=='hand' and ezra:return 175,279
         if mode=='hand':
             return [ (270+int(math.copysign(109,x)),274),(262+int(math.copysign(96,x)),283),(265+int(math.copysign(94,x)),285),(263+int(math.copysign(192,x)),462) ][idx]
         if mode in ['leg','limb','shorts','shoe'] and not side:
@@ -545,10 +609,19 @@ else:
     for vert in mesh.vertices:
         x,z,y=vert.co/S
         y=ground-y
+        # Give the cheekbones and chin distinct planes under side lighting.
+        if 87<y<106 and -z>25:
+            vert.co.y-=S*1.65*sin((y-87)*pi/19)*max(0,1-abs(abs(x)-19)/13)
         if 106<y<138 and -z>18:
-            vert.co.x*=1-.067*sin((y-106)*pi/32)
+            vert.co.x*=1-.084*sin((y-106)*pi/32)
+            vert.co.y-=S*1.3*max(0,1-abs(y-130)/8)
         if y<70 and -z>40:
             vert.co.y+=.006*sin(pi*y/70)
+        # Round the outer deltoids and taper the polo into the waistband.
+        if 183<y<244 and 80<abs(x)<124:
+            vert.co.x*=1+.025*sin((y-183)*pi/61)
+        if 263<y<406 and abs(x)<85:
+            vert.co.x*=1-.045*sin((y-263)*pi/143)
     for f in mesh.polygons:
         label=mesh.materials[f.material_index].name
         mult={'skin':(1.12,1.14,1.10),'polo':(1.03,1.10,1.09),'iris':(1.22,1.14,1.09),
@@ -565,12 +638,15 @@ normals=[]
 for f in mesh.polygons:
     position=f.center.z/S
     face=ground-position<155
-    blend=.81 if face else .66
+    blend=.88 if face else .78
     if name=='Kai' and mesh.materials[f.material_index].name not in ['polo','skin','short']:
-        blend=.23
+        blend=.34
     for i in f.vertices:
         n=mesh.vertices[i].normal
-        norm=f.normal.lerp(n,blend) if n.dot(f.normal)>.64 else f.normal
+        # Keep crisp edges at the soles and hems. Share normals on shallow
+        # curves so the highlights stay continuous during a stroke.
+        dot=n.dot(f.normal)
+        norm=n if dot>.965 else f.normal.lerp(n,blend) if dot>.64 else f.normal
         normals.append(norm.normalized())
     f.use_smooth=True
 mesh.normals_split_custom_set(normals)
@@ -601,7 +677,7 @@ if 'export' in sys.argv:
     result=bpy.ops.export_scene.gltf(filepath=str(path),export_format='GLB',use_selection=True,
          export_image_format='JPEG',export_jpeg_quality=96 if mira or ezra else 94,export_animation_mode='ACTIVE_ACTIONS',
          export_vertex_color='ACTIVE',export_all_vertex_colors=False,export_texcoords=name!='Kai',
-         export_frame_range=True,export_frame_step=1 if name=='Kai' else 2,export_animations=True,
+         export_frame_range=True,export_frame_step=1,export_animations=True,
          export_skins=True,export_def_bones=True)
     assert 'FINISHED' in result
     if name=='Kai':
@@ -637,18 +713,19 @@ def render(path,x,y,w,h,px,rot=0):
     bpy.ops.render.render(write_still=True)
 if 'sheet' in sys.argv:
     copies=[]
-    for dx,angle in [(440,-pi/2),(880,pi),(1320,pi/2)]:
+    for dx,angle in [(480,-pi/2),(960,pi),(1440,pi/2)]:
         obj=new(bpy.data.objects.new('Profile',model.data));copies.append(obj)
         obj.location.x=dx*S;obj.rotation_euler.z=angle
-    render(out/(name+'-views.png'),660,444,1760,894,1760)
+    render(out/(name+'-views.png'),720,444,1940,894,1940)
     for obj in copies:bpy.data.objects.remove(obj,do_unlink=True)
 if 'pose' in sys.argv:
     sc.frame_set(52)
     render(out/(name+'-drive.png'),0,463,810,880,480,.28)
     sc.frame_set(1)
 w={'Vikram':230,'MiraClub':204,'Mira':204,'Ezra':192,'Rex':270,'Yuna':184,'Kai':193}[name]
-render(web/(name.lower()+'.png'),0,w*.49,w,w,384,.055)
+render(out/(name+'.png'),0,w*.49,w,w,384,.055)
 if 'export' in sys.argv:
+    shutil.copyfile(out/(name+'.png'),web/(name.lower()+'.png'))
     sc.render.filepath='//'+name+'-render.png'
     for area in bpy.context.screen.areas:
         if area.type=='VIEW_3D':

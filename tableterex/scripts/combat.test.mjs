@@ -130,7 +130,7 @@ test("rewards, pocket limit, shop and fusion are single-use", () => {
 });
 test("fixed step run with simulated pointer, real collisions and fight transitions", () => {
   const r = c.createRun(425);
-  for (let n = 0; n < 5; n++) {
+  for (let n = 0; n < c.floors.length; n++) {
     const g = new Duel(r, { hand: 1 });
     for (let j = 0; j < 70000 && g.phase !== "done"; j++) {
       if (g.phase === "serve") g.swing();
@@ -139,8 +139,8 @@ test("fixed step run with simulated pointer, real collisions and fight transitio
         g.swing("Smash", g.ball.x > 0 ? -0.67 : 0.67);
       g.step();
     }
-    assert.equal(r.phase, n === 4 ? "won" : "ko");
-    if (n < 4) {
+    assert.equal(r.phase, n === c.floors.length - 1 ? "won" : "ko");
+    if (n < c.floors.length - 1) {
       c.draft(r);
       c.take(r, 2, r.team[0].perks[0]);
       c.stop(r, "rest");

@@ -1,10 +1,11 @@
 // Shared, deterministic run state. Distances in metres, durations in seconds.
 export const heroes = {
-  Kai: ['H', 'Steady Hand', 'One late block saved per floor.', 'Mira Yuna Ezra Yuna Rex'],
-  Mira: ['B', 'Quick Step', 'Move 20% faster after a return.', 'Kai Yuna Ezra Kai Rex'],
-  Yuna: ['G', 'Spin Artist', '20% more spin on brush strokes.', 'Mira Kai Ezra Mira Rex'],
-  Ezra: ['H', 'Power Drive', 'Flat drives launch 12% faster.', 'Kai Mira Yuna Kai Rex'],
-  Rex: ['T', 'Second Wind', 'An extra Plain after your first loss.', 'Mira Yuna Ezra Mira Kai'],
+  Kai: ['H', 'Steady Hand', 'One late block saved per floor.', 'Mira Yuna Ezra Vikram Rex'],
+  Mira: ['B', 'Quick Step', 'Move 20% faster after a return.', 'Kai Yuna Ezra Vikram Rex'],
+  Yuna: ['G', 'Spin Artist', '20% more spin on brush strokes.', 'Mira Kai Ezra Vikram Rex'],
+  Ezra: ['H', 'Power Drive', 'Flat drives launch 12% faster.', 'Kai Mira Yuna Vikram Rex'],
+  Vikram: ['G', 'Soft Hands', 'Blocks reduce sideways errors by 25%.', 'Kai Mira Yuna Ezra Rex'],
+  Rex: ['T', 'Second Wind', 'An extra Plain after your first loss.', 'Mira Yuna Ezra Vikram Kai'],
 };
 export const floors = [
   ['Warm-up', 120, 0.27, 0.265, 0.21],

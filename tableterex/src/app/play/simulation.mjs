@@ -1,4 +1,5 @@
 ﻿// Metres above table centre, +z toward the human. Generic training response.
+import { pointReactions } from './motion.mjs';
 export const dt = 1 / 240;
 export const clamp = (x, a, b) => Math.max(a, Math.min(x, b));
 const half = 0.7625,
@@ -78,6 +79,7 @@ export function interpolate(a, b, f) {
   return {
     t: lerp(a.t, b.t),
     impact: a.impact,
+    reactions: a.reactions,
     other: b.other < a.other ? b.other : lerp(a.other, b.other),
     ball: pose(a.ball, b.ball, ['x', 'y', 'z']),
     bot: pose(a.bot, b.bot, ['x', 'y', 'z', 'stride', 'stance', 'prep']),
@@ -114,6 +116,7 @@ export class Rally {
       : server(...this.score, limit, (this.games[0] + this.games[1]) % 2);
     this.resetAt = this.breakAt == null ? -1 : this.time;
     this.breakAt = null;
+    this.reactions = null;
     this.notice = null;
     this.impact = null;
     this.miss = null;
@@ -263,6 +266,7 @@ export class Rally {
     this.message = '';
     this.side = -dir;
     this.bot.service = dir < 0;
+    this.bot.prep = 0;
     this.isServe = true;
     this.botDelay = 0.16;
     this.botAim = null;
@@ -347,6 +351,7 @@ export class Rally {
     return {
       t: this.time,
       impact: this.impact,
+      reactions: this.reactions,
       ball: { ...this.ball },
       player: this.pose(),
       bot: { ...this.bot },
@@ -466,6 +471,7 @@ export class Rally {
     if (error === 'missed' && !won && this.miss) message = this.notice.title + ' · ' + this.notice.hint;
     this.history.push(this.snapshot());
     this.finishPose = finish;
+    this.reactions = pointReactions(winner, this.time);
     this.breakAt = this.time;
     this.phase = 'break';
     if (error === 'net') {

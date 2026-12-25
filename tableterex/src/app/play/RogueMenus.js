@@ -82,8 +82,7 @@ export function Index({ close, journal, tryBall }) {
     </section>
   );
 }
-export function SelectHero({ start, resume, exit, friends, open, best, tryBall }) {
-  const [hero, select] = useState('Kai');
+export function SelectHero({ start, resume, exit, friends, open, best, tryBall, hero, select }) {
   return (
     <section className="rr-page rr-heroes">
       <nav>

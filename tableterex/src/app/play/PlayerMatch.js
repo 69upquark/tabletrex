@@ -3,7 +3,8 @@ import { loadClub } from './club';
 import Game from './Game';
 
 export default function PlayerMatch(props) {
-  const { player, opponent } = props.options;
+  const { player, mode } = props.options;
+  const opponent = ['match', 'run'].includes(mode) ? props.options.opponent : null;
   const [source, set] = useState(null);
   useEffect(() => {
     let active = true;

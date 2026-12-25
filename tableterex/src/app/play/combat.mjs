@@ -37,6 +37,15 @@ export const floors = [
     "Lift his chop and attack the corner. His winning returns heal 10 HP.",
   ],
   [
+    "Ezra",
+    205,
+    "Thunder",
+    "Magnet",
+    "Standard",
+    3,
+    "Block his fast drives early. Thunder chips your HP and slows your recovery.",
+  ],
+  [
     "Rex",
     250,
     "Gravity",
@@ -132,7 +141,7 @@ function fighter(hp, FH = "Standard", BH = "Standard") {
 }
 export function createRun(seed = Date.now() >>> 0) {
   return {
-    version: 1,
+    version: 2,
     seed,
     draft: seed ^ 0xa511e9b3,
     ai: seed,
@@ -350,7 +359,7 @@ function finish(r, winner, event, played = true) {
     ? "lost"
     : r.team[1].hp
       ? "settled"
-      : r.floor === 4
+      : r.floor === floors.length - 1
         ? "won"
         : "ko";
   if (r.phase === "ko") r.coins += 6;

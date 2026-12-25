@@ -52,8 +52,10 @@ export function powerFX(scene, camera, renderer) {
       void main(){
         vec2 uv=gl_PointCoord*2.-1.;
         float rr=dot(uv,uv);
-        float alpha=max(0.,exp(-5.*rr)-.007);
-        vec3 color=mix(shade.rgb,vec3(1.),.42*exp(-42.*rr));
+        float core=1.-smoothstep(.015,.14,rr);
+        float halo=exp(-3.8*rr)*(1.-smoothstep(.5,1.,rr));
+        float alpha=.4*core+.6*halo;
+        vec3 color=mix(shade.rgb,vec3(1.),.45*core*core);
         gl_FragColor=vec4(color,shade.a*alpha);
       }`,
   });

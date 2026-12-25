@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
-export const roster = ['Kai', 'Mira', 'Yuna', 'Ezra', 'Rex'];
-export const tactics = { Kai: 'Kai', Mira: 'Mira', Yuna: 'Noor', Ezra: 'Dev', Rex: 'Kai' };
+import { roster } from './players.mjs';
+export { roster, tactics } from './players.mjs';
 
 export function Portrait({ name, size = 128 }) {
   const id = roster.includes(name) ? name : 'Kai';

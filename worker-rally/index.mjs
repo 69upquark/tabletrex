@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Rogue } from '../tableterex/src/app/play/rogueEngine.mjs';
+import { roster } from '../tableterex/src/app/play/players.mjs';
 import { Match } from './match.mjs';
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -86,7 +87,7 @@ export class RallyRoom extends DurableObject {
           const slot = this.seats.indexOf(null);
           if (slot === -1) return reject(ws, 'Room full. Ask the host for a new room.');
           const name = String(m.name || '').replace(/[^\p{L}\p{M}\p{N} ._-]/gu, '').trim().slice(0, 18);
-          const avatar = ['Kai','Mira','Yuna','Ezra','Rex'].includes(m.avatar) ? m.avatar : 'Kai';
+          const avatar = roster.includes(m.avatar) ? m.avatar : 'Kai';
           player = { token: m.token, avatar, name: name || 'Player ' + (slot + 1), ready: false };
           this.seats[slot] = player;
           this.host ||= player;

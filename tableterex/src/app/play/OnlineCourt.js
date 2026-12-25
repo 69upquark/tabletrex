@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
+import { pointReactions } from './motion.mjs';
 
 export function displayFrame(frame, team, hand, input, me) {
   const { pads, turn, phase, t, server, left } = frame;
@@ -39,7 +40,10 @@ export function displayFrame(frame, team, hand, input, me) {
       prep: service ? toss : turn === i ? reach : 0, backhand: x > 0, service };
   }
   const bot = opponent(1 - team);
+  const reactions = phase === 'break' && frame.winner != null
+    ? pointReactions(frame.winner === team ? 0 : 1, t - (1.6 - left)) : null;
   return { t, ball, player, bot, other: bot.age,
+    reactions,
     partner: pads.length === 4 ? opponent(3 - team) : null };
 }
 

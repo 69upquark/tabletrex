@@ -9,6 +9,41 @@ const palette = {
   Mirror: 0x938e83,
   Magnet: 0x174681,
 };
+// Reuse the rubber's mesh coordinates and reflection. Filter the fine
+// markings over a pixel so they stay quiet on the far player's racket.
+const inlays = {
+  Magma: `
+    float crack = abs(sin(q.x+sin(q.y*1.7))+sin(q.y*.78+q.x*.4)+.17*sin(5.*q.x+q.y));
+    float width = .067 + fwidth(crack);
+    outgoingLight *= .52 + .44*smoothstep(.04,.8,crack);
+    outgoingLight += vec3(1.,.19,.012)*(.55*exp(-4.*crack) + .085/width*(1.-smoothstep(0.,width,crack)));
+  `,
+  Magnet: `
+    float rings = length(q+vec2(3.8,2.1))*3.6;
+    float pulse = pow(.5+.5*cos(rings),9.) * (1.-smoothstep(.8,3.,fwidth(rings)));
+    outgoingLight += vec3(.12,.52,.89)*pulse + vec3(.07,.08,.19)*grazing;
+  `,
+  Cryo: `
+    vec3 axes = vec3(q.y, dot(q,vec2(.866,.5)), dot(q,vec2(.866,-.5)));
+    vec3 facet = abs(fract(axes*.52)-.5);
+    float ridge = min(min(facet.x,facet.y),facet.z);
+    float frost = (1.-smoothstep(.0,.06+fwidth(ridge),ridge))*(1.-smoothstep(.16,.68,fwidth(q.x)));
+    outgoingLight *= .86+.28*facet.y+.14*sin(axes.x+axes.z);
+    outgoingLight += vec3(.29,.67,.94)*(.62*frost+.17*grazing);
+  `,
+  Vampire: `
+    float veins = 3.1*q.x + 2.4*sin(1.3*q.y+q.x) + sin(q.y*2.9);
+    float glossRed = pow(.5+.5*sin(veins),5.)*(1.-smoothstep(.5,3.,fwidth(veins)));
+    outgoingLight *= .61 + .4*grazing;
+    outgoingLight += vec3(.34,.008,.058)*glossRed + vec3(.31,.025,.12)*lip;
+  `,
+  Mirror: `
+    float skyLine = smoothstep(-.16,.12,reflection.y);
+    float glint = abs(reflection.x+.45*reflection.y-.12);
+    vec3 chrome = mix(vec3(.17,.11,.09),vec3(.42,.66,.88),skyLine);
+    outgoingLight = outgoingLight*.35 + chrome*.73 + vec3(.88,.94,1.)*(1.-smoothstep(.035,.23,glint));
+  `,
+};
 function coat(object, key, red) {
   const mats = [];
   object.traverse((o) => {
@@ -21,29 +56,10 @@ function coat(object, key, red) {
     m.customProgramCacheKey = () => "combat-" + key;
     m.onBeforeCompile = (shader) => {
       grain.call(m, shader);
-      shader.vertexShader =
-        "varying vec2 cUV;\n" +
-        shader.vertexShader.replace(
-          "#include <begin_vertex>",
-          "#include <begin_vertex>\ncUV=position.xy;",
-        );
-      const pattern = {
-        Magma:
-          "float vein=abs(sin(q.x+sin(q.y*1.7))+sin(q.y*.78+q.x*.4)+.16*sin(7.*q.x+q.y)); outgoingLight+=vec3(1.,.25,.018)*(.96-smoothstep(.0,.11,vein));",
-        Magnet:
-          "outgoingLight+=vec3(.23,.47,.69)*pow(abs(cos(8.*length(q+vec2(4.,2.)))),20.);",
-        Cryo: "vec2 cell=fract(q*3.)-.5;outgoingLight*=.76+.38*smoothstep(.4,.44,length(cell));outgoingLight+=vec3(.29,.52,.68)*(1.-smoothstep(.0,.35,length(cell+vec2(.11,-.12))));",
-        Vampire:
-          "outgoingLight+=vec3(.17,.008,.04)*smoothstep(.7,1.,sin(q.x*43.)*cos(q.y*49.));",
-        Mirror:
-          "outgoingLight+=vec3(.75,.83,.92)*pow(abs(dot(normal,normalize(vec3(.4,.16,1.)))),6.);",
-      }[key];
-      shader.fragmentShader =
-        "varying vec2 cUV;\n" +
-        shader.fragmentShader.replace(
-          "#include <opaque_fragment>",
-          "vec2 q=cUV*85.;" + pattern + "\n#include <opaque_fragment>",
-        );
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <opaque_fragment>",
+        `{ vec2 q = localPoint.xy * 85.; ${inlays[key]} }\n#include <opaque_fragment>`,
+      );
     };
   });
   return mats;

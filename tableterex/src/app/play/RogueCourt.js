@@ -5,6 +5,7 @@ import { balls, card, target, heroes, recipes } from './rogue.mjs';
 import { SelectHero, Index, Draw, Reward, Summary, Orb, EffectBadge } from './RogueMenus';
 import { displayFrame } from './OnlineCourt';
 import { loadClub } from './club';
+import { pointReactions } from './motion.mjs';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
 import './rogue.css';
@@ -76,6 +77,8 @@ export default function RogueCourt(props) {
         <Index tryBall={setLab} close={() => show(false)} journal={read('rr-book', [])} />
       ) : (
         <SelectHero
+          hero={props.options.player}
+          select={props.pick}
           start={start}
           exit={exit}
           friends={friends}
@@ -139,6 +142,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       lastSeconds,
       lastPhase,
       lastStage,
+      receiptTime = 0,
       display,
       trail = [],
       ringPos = [];
@@ -217,6 +221,15 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
         lastX = c.x;
       }
       const next = displayFrame(frame, team, hand, game ? frame.pads[me][0] : c.x, me);
+      // The solver is stopped while the point receipt is open.
+      if (frame.phase === 'receipt' && frame.run.receipt) {
+        receiptTime = Math.min(1, receiptTime + dt);
+        const won = frame.run.receipt.win === (team === frame.team);
+        next.reactions = pointReactions(won ? 0 : 1, frame.t);
+        next.t += receiptTime;
+        next.other += receiptTime;
+        if (next.partner) next.partner.age += receiptTime;
+      } else receiptTime = 0;
       const s = team ? -1 : 1;
       const picked = card(frame.run, frame.run.slot);
       next.fx =
@@ -591,7 +604,7 @@ function BallLab({ initial, options, close }) {
       stage;
     const trail = [];
     function feed() {
-      g = new Rogue(['Kai', 'Ezra'], 3, true);
+      g = new Rogue([options.player, options.opponent], 3, true);
       g.run.slot = 0;
       g.enter('serve');
       g.turn = 1;
@@ -635,12 +648,12 @@ function BallLab({ initial, options, close }) {
       view.pace(dt);
       view.draw(next, false, trail);
     }
-    loadClub('Ezra', 'Kai')
+    loadClub(options.opponent, options.player)
       .then((data) => {
         if (!live) return;
         view = court(
           canvas.current,
-          { ...options, rogue: true, mode: 'match', style: 'Kai', player: 'Kai' },
+          { ...options, rogue: true, mode: 'match', style: 'Kai' },
           data,
         );
         reset.current = true;

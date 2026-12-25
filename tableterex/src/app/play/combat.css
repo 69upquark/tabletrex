@@ -47,10 +47,20 @@
   gap: 1.6vh;
   text-align: center;
 }
-.rc-screen section {
+.rc-screen > section {
   min-height: 78%;
   justify-content: center;
   padding: 0 3vw 3vh;
+}
+.rc-screen .rl-roster {
+  width: min(92vw, 54vh, 510px);
+}
+.rc-screen .rl-roster > div {
+  gap: 6px;
+}
+.rc-screen .rl-roster button {
+  border-radius: 8px;
+  min-height: 0;
 }
 .rc-screen h2,
 .rc-glass,
@@ -122,7 +132,7 @@
 }
 .rc-character {
   width: 100%;
-  height: min(25vw, 36vh);
+  height: min(23vw, 31vh);
   background: linear-gradient(127deg, #201914, #82634a, #342820) center
     bottom/contain no-repeat;
   background-color: #44372d;
@@ -444,7 +454,7 @@
     flex: 0 0 29%;
   }
   .rc-character {
-    height: 35vw;
+    height: min(31vw, 14vh);
   }
   .rc-grid button {
     flex: 1 0 46%;

@@ -251,7 +251,7 @@ function serveBall(id, size = 1, side = 1) {
 }
 
 test('Ezra has his own rack, distinct route and flat drive', () => {
-  assert.deepEqual(Object.keys(heroes), ['Kai', 'Mira', 'Yuna', 'Ezra', 'Rex']);
+  assert.deepEqual(Object.keys(heroes), ['Kai', 'Mira', 'Yuna', 'Ezra', 'Vikram', 'Rex']);
   const speeds = ['Ezra', 'Kai'].map((hero) => {
     const g = new Rogue([hero], 87);
     assert.equal(g.run.hero, hero);

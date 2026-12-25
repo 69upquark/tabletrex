@@ -25,8 +25,8 @@ function withClub(load) {
 const Combat = dynamic(() => import('./Combat'), { ssr: false, loading });
 const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false, loading });
 const Multiplayer = dynamic(() => import('./Multiplayer'), { ssr: false, loading });
-const PlayerMatch = dynamic(() => import('./PlayerMatch'), { ssr: false, loading });
-const StandardGame = withClub(() => import('./Game'));
+const Game = dynamic(() => import('./PlayerMatch'), { ssr: false, loading });
+const PlayerPreview = dynamic(() => import('./PlayerPreview'), { ssr: false });
 const Gear = withClub(() => import('./Gear'));
 const defaults = {
   style: 'Kai',
@@ -166,7 +166,6 @@ export default function Lobby() {
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
   }, [screen]);
-  const Game = ['match', 'run'].includes(options.mode) ? PlayerMatch : StandardGame;
   const choose = (title, key, values, labels = values) => (
     <label>
       {title}
@@ -189,8 +188,8 @@ export default function Lobby() {
   };
   return (
     <main className={'rl rl-' + screen}>
-      {screen === 'combat' ? <Combat options={options} exit={home} /> : screen === 'rogue' ? (
-        <RogueCourt options={{...options, red:gear?.red!==false}} exit={home} friends={() => {
+      {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} /> : screen === 'rogue' ? (
+        <RogueCourt options={{...options, red:gear?.red!==false}} pick={pick} exit={home} friends={() => {
           history.replaceState(history.state, '', '/play#multiplayer');
           show('duel');
         }} />
@@ -277,6 +276,7 @@ export default function Lobby() {
                 {screen === 'player' && (
                   <>
                     <h2>Choose your player</h2>
+                    <PlayerPreview name={options.player} />
                     {playerChoices}
                     <button className="rl-primary" onClick={home}>Play as {options.player}</button>
                   </>
@@ -317,6 +317,7 @@ export default function Lobby() {
                 {screen === 'invite' && (
                   <>
                     <h2>Friend challenge</h2>
+                    {playerChoices}
                     <p>
                       Return ten balls. Share the link to play the same sequence on separate devices,
                       each in your own time.
@@ -333,6 +334,7 @@ export default function Lobby() {
                 {screen === 'training' && (
                   <>
                     <h2>Training</h2>
+                    {playerChoices}
                     <button onClick={() => {
                       setChallenge({ seed: Math.floor(Math.random() * 999999) + 1 });
                       show('invite');
