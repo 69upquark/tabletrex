@@ -6,6 +6,6 @@ export const roster = Object.keys(tactics);
 
 export function playerAsset(name, extension) {
   const path = name === 'Kai' && extension === 'glb' ? '/rally/kai-v2' : '/rally/players/' + name.toLowerCase();
-  const version = name === 'Mira' ? '?studio=5' : extension === 'glb' ? '?studio=4' : '';
+  const version = name === 'Mira' ? '?studio=6' : extension === 'glb' ? '?studio=4' : '';
   return path + '.' + extension + version;
 }

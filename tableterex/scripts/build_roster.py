@@ -140,22 +140,64 @@ def features(start, eye, brow, tip):
     loft([(cy+1,0,w*.31,depth(0,cy),2),(y-5,0,w*.65,z-3,d*.75),
           (y,0,w,z-1,d),(y+3,0,w*.66,z-3,d*.62),(y+4,0,w*.21,z-6,2)],H,'nose',8)
 
+def mira_frames():
+    # Closed acetate rims. Lift the outer corner and wrap the brow line back
+    # towards the hinges, leaving the eyes unobscured at match distance.
+    outline=[(3.7,104.4,1.13),(5.6,100.6,1.52),(11,98.5,1.56),
+             (20,97.2,1.55),(30,96.8,1.55),(36.8,97.3,1.82),
+             (36.1,102,1.32),(34.4,110,1.05),(32.3,114.2,.98),
+             (28,116.6,.92),(20,117.7,.94),(13,117,.96),
+             (8.5,114.9,.96),(5.8,111.5,1.04)]
+    for s in (-1,1):
+        start=len(pts)
+        for j,(x,y,r) in enumerate(outline):
+            before,after=outline[j-1],outline[(j+1)%len(outline)]
+            dx,dy=after[0]-before[0],after[1]-before[1]
+            scale=r/math.hypot(dx,dy)
+            z=56.7-.0068*x*x
+            for side,d in [(-1,-1.1),(-1,1),(0,1.55),(1,1),(1,-1.1)]:
+                pts.append((s*(x-side*dy*scale),y+side*dx*scale,z+d))
+                weights.append(H)
+        for i in range(len(outline)):
+            a=start+i*5
+            b=start+(i+1)%len(outline)*5
+            for k in range(5):
+                q=(k+1)%5
+                faces.append([a+k,b+k,b+q,a+q])
+                maps.append('polish' if k==2 and i<5 else 'frame')
+        # The temples sit behind the rim and follow the ears.
+        shell([[(s*(x+dx),y+dy,z) for dx,dy in [(-1,-h),(1,-h),(1,h),(-1,h)]]
+               for x,y,z,h in [(36.5,99,49,1.96),(39,98,41,1.86),
+                               (40.5,97,14,1.5),(40,98,-2,1.36),(39,108,-13,1)]],H,'frame')
+        tube([(s*36.3,99,49.8,.77,.65),(s*37.8,99,49.6,.65,.5)],H,'stud',5)
+    tube([(-4.8,103,56.5,1.66,1.4),(0,102.25,57,1.34,1.27),
+          (4.8,103,56.5,1.66,1.4)],H,'frame',6)
+
 def mira_upper():
     # Cross sections in sheet coordinates. The changing depth through the brow,
     # eye socket, cheek and mouth also anchors all the facial details.
     rows=[
         (42,18,31,-29),(58,36,49,-43),(74,40,52,-46),(86,39,52,-45),
-        (94,38,51,-43),(101,37.7,49,-41),(107,38,49,-39),(113,38,51,-36),
-        (119,36,50,-31),(126,34,49,-25),(132,31,49,-18),(139,26,47,-9),
-        (146,19,45,5),(152,10,43,23),(154,5,40,30)]
+        (94,38,51,-43),(101,37.7,49,-41),(107,38,49,-39),(113,38.8,51,-36),
+        (119,38,51,-31),(122,37,51,-28),(124,36.8,50,-26),
+        (127,36,50,-24),(132,33,50,-18),(139,28,48,-9),
+        (147,20.5,46,5),(154,11,44,23),(156,5,40,30)]
     def sculpt(j,a,x,y,z):
+        # Bias loops towards the centre for a continuous bridge, alae and tip.
+        if cos(a)>0:
+            t=min(a,2*pi-a)/(pi/2)
+            a=math.copysign(t**1.46*pi/2,x)
+            x=rows[j][1]*sin(a)
+            z=(rows[j][2]+rows[j][3]+(rows[j][2]-rows[j][3])*cos(a))/2
         c=cos(a)
         if c>0:
             d=(rows[j][2]-rows[j][3])*.5
             z+=d*(c**.63-c)
-            z+=math.exp(-((abs(x)-19)/11)**2-((y-115)/8)**2)*2.2
+            z+=math.exp(-((abs(x)-19)/11)**2-((y-118)/9)**2)*3.5
             z-=math.exp(-((abs(x)-16)/10)**2-((y-102)/7)**2)*1.2
-            z+=math.exp(-(x/6)**2-((y-113)/12)**2)*5
+            bridge=np.interp(y,[94,101,107,113,119,122,124,127],[.2,2.3,5.7,8,10.7,9.7,4.5,0])
+            z+=bridge*math.exp(-(x/5.3)**2)
+            z+=3.4*math.exp(-((abs(x)-5.65)/2.6)**2-((y-122)/2.55)**2)
             z+=math.exp(-(x/14)**2-((y-130)/12)**2)*2
         return x,y,z
     start=len(pts)
@@ -179,74 +221,79 @@ def mira_upper():
     for s in (-1,1):
         def eye(r,d,iris=False):
             ring=[]
-            for i in range(16):
-                t=i*pi/8
+            for i in range(12):
+                t=i*pi/6
                 u,v=cos(t),sin(t)
-                x=16.4+10.7*r*u
-                y=103+r*((4.22 if v>0 else 5.8)*v*(1-.24*abs(u))-1.25*u)
+                x=16.8+10.5*r*u
+                y=104+r*((3.8 if v>0 else 4.9)*v*(1-.22*abs(u))-.77*u)
                 if iris:
-                    x=15.9+r*u
-                    y=102.25+r*v
+                    x=16.25+r*u
+                    y=103.6+r*v
                 ring.append((s*x,y,depth(x,y)+d))
             return ring
         bands([eye(1.16,-1.4),eye(1.07,.76),eye(.99,1.1),
-               eye(4.53,1.82,True),eye(3.85,2.03,True),eye(2.54,2.31,True),
-               eye(2.28,2.38,True)],H,
+               eye(3.96,1.82,True),eye(3.5,2.03,True),eye(2.3,2.31,True),
+               eye(2.04,2.38,True)],H,
               ['waterline','liner','white','limbus','iris','pupil'])
-        x=s*15.9-1.53
-        attach(x,100.37,depth(x,100.37)+2.49,1.24,1.24,.68,H,'glint',6)
+        x=s*16.25-1.22
+        attach(x,102,depth(x,102)+2.49,1.03,1.03,.68,H,'glint',5)
         def arc(points,tag,z):
             tube([(s*x,y,depth(x,y)+z,r,r*.63+.18) for x,y,r in points],H,tag,6)
-        arc([(5.9,104.2,.18),(10,99.44,.66),(15,97.27,.92),(20,97.4,1.14),
-             (24.6,99,1.21),(27,100.3,.94),(30.8,97.7,.13)],'lid',1.36)
-        arc([(6.3,92.7,.65),(10.1,91.1,1.82),(17,89.1,2.23),(22.5,88.4,1.87),
-             (27,89.8,1.16),(31,92.8,.17)],'brow',.67)
-        attach(38*s,112,0,6.4,13,9,H,'ear',8)
-        attach(39*s,111,6,3.2,7.5,3,H,'concha',6)
-        attach(40*s,122,6.5,2.6,3.1,2.7,H,'stud',7)
-    # Soft nose tip and a sculpted lip contour with a shallow smile.
-    loft([(103,0,2.5,49,2.3),(112,0,3.5,51,5),(117,0,4.7,52.2,6.6),
-          (119.5,0,5.65,52,6.9),(121.5,0,5.2,51.5,5.35),(123,0,2.9,51,2.4)],H,'nose',12)
+        arc([(6.35,104.7,.17),(10.4,101.2,.6),(16,99.26,.85),(21,99.5,.96),
+             (25,100.8,1.03),(27,102.1,.84),(29,101.3,.16)],'lid',1.37)
+        arc([(4.9,93.8,.85),(9,93,1.88),(16,91.9,2.23),(22.5,91.6,1.99),
+             (28,92.7,1.18),(32,95.1,.25)],'brow',.76)
+        attach(38*s,111,0,6.5,13,9,H,'ear',7)
+        attach(39*s,110,6,3.2,7.5,3,H,'concha',5)
+        loft([(118,40*s,1.5,6,1.6),(120,40*s,2.2,6,2.2),(123,40*s,.8,6,1),
+              (127,40*s,1,6,1),(130,40*s,2.45,6,2.6),(132,40*s,1,6,1)],H,'stud',6)
+    mira_frames()
+    # Nostrils sit under the tip on the same continuous cheek surface.
     for s in [-1,1]:
-        arc([(2.4,121.6,.19),(3.7,121.6,.5),(5.25,121.2,.21)],'nostrilM',1.85)
+        arc([(2.9,123.5,.16),(4.5,123.2,.55),(6,122.8,.16)],'nostrilM',.17)
     lips=[]
-    for x in [-15,-12,-8,-4,0,4,8,12,15]:
-        u=abs(x)/15
-        y=133-3.1*u**2-.48*x/15
-        upper=(1-u*u)*(2.64+.86*math.exp(-((abs(x)-4)/2.5)**2))
-        lower=(1-u*u)*3.78
+    for x in [-19,-16,-12,-8,-4,0,4,8,12,16,19]:
+        u=abs(x)/19
+        y=132.3-3.55*u*u-.34*x/19
+        open_mouth=(1-u**2.55)*4.57
+        upper=(1-u*u)*(2.21+.62*math.exp(-((abs(x)-4)/2.5)**2))
+        lower=(1-u*u)*3.38
         lips.append([(x,y+dy,depth(x,y+dy)+dz) for dy,dz in [
-            (-upper-.5,-.73),(-upper-.22,.72),(-upper*.47-.18,2.41),(-.34,2.06),
-            (.41,2.09),(lower*.56+.33,2.65),(lower+.45,.24),(lower+.58,-.68)]])
+            (-upper-.45,-.6),(-upper-.31,1.31),(-upper*.48-.22,2.7),(-.29,2.26),
+            (.1,2.56),(open_mouth,2.66),(open_mouth+.43,2.37),
+            (open_mouth+lower*.55+.43,2.85),(open_mouth+lower+.6,-.48)]])
     shell(lips,H,'lip')
-    lip_sections=['lip','lip','lip','smile','rose','rose','rose','lip']*(len(lips)-1)
-    maps[-len(lip_sections)-2:-2]=lip_sections
-    # Swept chocolate ponytail, fitted hairline, side locks and gold hardware.
+    first=len(maps)-2-(len(lips)-1)*9
+    for i in range(len(lips)-1):
+        tooth='smile' if i in (0,len(lips)-2) else 'ivory'
+        maps[first+i*9:first+(i+1)*9]=['lip','lip','lip','smile',tooth,'smile','rose','rose','lip']
+    # A swept side part follows the crown into a low, tucked ponytail.
+    # The narrow depression along the part is built into the scalp loops.
     def hairline(j,a,x,y,z):
-        if j>=4:
-            c=max(0,cos(a))
-            if c>.01:
-                # Close the hairline inside the brow, with a short return
-                # perpendicular to the scalp instead of a long sloping cap.
-                y=104-c**.72*(31+5*sin(a))
-                z=1+56*c**.67
-                if j==5:x,z=x*.91,z*.78
-            elif j==5:y=103-30*cos(a)
+        c=max(0,cos(a))
+        part=math.exp(-((x-16)/4)**2)
+        wave=math.exp(-((x+13)/22)**2)
+        if j<5:
+            y+=part*(3 if j<3 else 1.5)-wave*3
+            z+=c*(wave*4.6-part*4)
+        elif c>.01:
+            y=102-c**.58*(30+3*sin(a)+4*part)
+            z=1+56*c**.67
+            if j==6:x,z=x*.91,z*.78
+        elif j==6:y=103-26*cos(a)
         return x,y,z
-    core([(31,11,10,-18),(37,27,29,-35),(49,39,47,-45),(65,45,54,-49),
-          (106,42,47,-45),(133,40,25,-35)],H,'fringe',24,hairline)
-    loft([(40,7,9,34,9),(47,6,21,39,13),(57,-2,31,45,14),
-          (68,-11,29,48,14),(76,-18,20,49,11),(82,-30,6,41,5)],
-         H,'lock',16,lambda j,a,x,y,z:(x,y-(x+10)*.36,z-.011*x*x))
-    tube([(28,51,37,2,2),(17,64,52,6,6),(-1,74,58,6,5),
-          (-19,80,51,4,5),(-31,87,39,.6,1)],H,'sweep',8)
-    loft([(9,3,6,-47,5),(13,4,17,-52,16),(23,4,27,-58,24),(39,3,32,-65,31),
-          (64,5,31,-78,29),(85,9,27,-81,24),(110,13,21,-76,20),
-          (130,15,14,-69,14),(149,10,8,-72,9),(163,3,1,-81,1)],H,'pony',14)
-    loft([(24,1,14,-24,10),(28,1,19,-24,15),(36,1,20,-24,16),(43,1,15,-24,16)],H,'tie',12)
-    for s in [-1,1]:
-        tube([(s*32,68,24,6,9),(s*37,85,21,6,7),(s*36,103,18,4.5,5),
-              (s*35,116,20,2.7,3),(s*37,128,24,.45,.6)],H,'sweep',8)
+    core([(31,10,12,-18),(35,24,33,-36),(43,34,46,-45),(55,41,55,-49),
+          (63,43,55,-49),(102,42,47,-45),(129,39,25,-36)],H,'fringe',32,hairline)
+    # Swept layers lie flush with the crown on either side of the part.
+    tube([(15,50,48,1.3,4),(8,53,50,9,7),(-6,54,52,13,9),
+          (-21,56,47,14,11),(-32,63,38,10,9),(-39,73,26,5,6),
+          (-40,89,11,1,3)],H,'lock',10)
+    tube([(17,48,43,2,3),(25,53,42,7,7),(35,66,32,7,8),
+          (40,81,12,4,7),(39,97,1,1.3,3)],H,'fringe',8)
+    loft([(94,0,11,-44,11),(116,0,19,-49,19),(137,1,22,-56,23),
+          (160,3,19,-64,17),(180,7,16,-69,14),(202,12,11,-69,9),
+          (218,19,2,-76,2)],H,'pony',10)
+    loft([(100,0,15,-46,12),(104,0,18,-46,16),(110,0,17,-46,15)],H,'tie',8)
     # One continuous surface from neck to hem. The collar and binding are
     # adjacent loops, so the jab and recoil can't peel them away from the kit.
     body=[(114,19,14,-21),(144,19,21,-21),(161,20,22,-22),
@@ -755,6 +802,18 @@ if name!='Kai':
         # Fine jacquard and tone-on-tone pinstripes, baked into the same sampler.
         weave=1+.017*np.cos(u*pi/2)*np.sin(v*pi/2)+.015*np.sin(stripe*.96)
         rgba[:,:,:3]*=np.where(abs(x)>85,1,weave)[:,:,None]
+        # Use the right margin of the same material for swept strands. The
+        # highlight follows the side part across the forehead and temples.
+        hx=(v[:,462:]-256)/4.8
+        hy=30+(u[:,462:]-466)*1.55
+        part=14+.16*(68-hy)
+        strand=hy-.012*(hx+9)**2+.22*(hx+9)
+        strand=np.where(hx>part,hy-.62*(hx-part),strand)
+        silk=.74+.075*np.sin(1.56*strand)+.049*np.sin(2.49*strand+.04*hx)
+        silk+=.16*np.exp(-((hx+19)/9)**2)
+        silk+=.12*np.exp(-((strand-57)/4)**2)
+        silk-=.29*np.exp(-((hx-part)/1.35)**2)
+        rgba[:,462:,:3]=np.clip(silk,.28,1)[:,:,None]
         im.pixels.foreach_set(rgba.ravel())
         im.update()
     else:
@@ -795,9 +854,9 @@ if name!='Kai':
     if name=='Mira':
         base='F5B58D'
         palette.update(trimM='10182A',ear=base,concha='DB795F',nose=base,nostrilM='AD5543',stud='FFCB66',
-                       waterline='BD6050',liner='803F35',lip='B73945',rose='EB6864',smile='681C28',
-                       brow='402025',iris='9A582C',limbus='3E211F',pupil='211521',
-                       fringe='351B22',lock='53242A',sweep='632B2B',pony='442128',
+                       waterline='BD6050',liner='803F35',lip='E05862',rose='FF7784',smile='9B3B46',ivory='FFFBF1',
+                       frame='17151F',polish='3C3944',brow='2C2025',iris='73412C',limbus='3E211F',pupil='211521',
+                       fringe='312932',lock='463338',pony='24191E',
                        tie='1EC5B4',trim='182133',binding='0A615F',waist='202335')
     def surface(mode,center,normal):
         X,Y,Z=center
@@ -926,7 +985,10 @@ if name!='Kai':
             p=pts[mesh.loops[i].vertex_index]
             if name=='Mira':
                 assert paint or mode=='jersey'
-                uv.data[i].uv=(.015,.015) if paint else (.5+p[0]*2.5/512,(400-p[1])/256)
+                if mode in ('fringe','lock') and centre[2]>10:
+                    uv.data[i].uv=((466+min(39,max(0,(p[1]-30)/1.55)))/512,.5+4.8*p[0]/512)
+                else:
+                    uv.data[i].uv=(.015,.015) if paint else (.5+p[0]*2.5/512,(400-p[1])/256)
             else:
                 u,v=(12,12) if paint else project(p,mode,centre)
                 uv.data[i].uv=(u/1774,1-v/887)
@@ -955,8 +1017,10 @@ if name!='Kai':
                 if mode=='face':
                     blush=math.exp(-((abs(x)-23)/10)**2-((y-117)/8)**2)
                     col=(col[0],col[1]*(1-.18*blush),col[2]*(1-.1*blush))
-                if mode in ('pony','lock','sweep','fringe'):
+                if mode in ('pony','lock','fringe'):
                     ao*=.99+.07*cos(x*.71+y*.07)+.12*math.exp(-((y-61)/14)**2)
+                if mode=='ivory':
+                    ao=1-.19*(abs(x)/16)**2
                 if mode=='iris':
                     col=tuple(c*(.63+.51*max(0,min(1,(y-101)/4))) for c in col)
                 if mode=='jersey':
@@ -1081,6 +1145,8 @@ pigment=mesh.color_attributes['Turnaround' if name=='Kai' else 'Fabric']
 for i,loop in enumerate(mesh.loops):
     k=occlusion[loop.vertex_index]
     rgb=pigment.data[i].color
+    if name=='Mira' and mesh.vertices[loop.vertex_index].co.z>1.49:
+        k=max(k,.91 if min(rgb[:3])>.6 else .73)
     pigment.data[i].color=(rgb[0]*k,rgb[1]*k,rgb[2]*k,1)
 mesh.update()
 
@@ -1155,7 +1221,7 @@ if 'pose' in sys.argv:
     sc.frame_set(52)
     render(out/(name+'-drive.png'),0,463,810,880,480,.28)
     sc.frame_set(1)
-w={'Vikram':230,'MiraClub':204,'Mira':204,'Ezra':192,'Rex':270,'Yuna':184,'Kai':193}[name]
+w={'Vikram':230,'MiraClub':204,'Mira':171,'Ezra':192,'Rex':270,'Yuna':184,'Kai':193}[name]
 render(out/(name+'.png'),0,w*.49,w,w,384,.055)
 if 'export' in sys.argv:
     shutil.copyfile(out/(name+'.png'),web/(name.lower()+'.png'))
