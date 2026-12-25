@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ALL_PRODUCTS } from '@/data/allProducts';
+import { COMPARISON_MATCHUPS } from '@/data/comparisons';
 import {
   SITE_NAME,
   DEFAULT_OG_IMAGE,
@@ -98,6 +99,11 @@ export default async function Page({ params }) {
   const resolvedParams = await params;
   const product = ALL_PRODUCTS.find((p) => p.id === resolvedParams?.id);
   const productFaqs = product ? getProductFaqs(product) : [];
+  const relatedComparisons = product
+    ? COMPARISON_MATCHUPS.filter(
+        (m) => m.leftId === product.id || m.rightId === product.id
+      )
+    : [];
   const saleNum = product ? Number(product.numericPrice) || 0 : 0;
   const deliveredNum = saleNum > 0 ? saleNum + 150 : 0;
   const club5Delivered = saleNum >= 10000 ? Math.round(saleNum * 0.95) + 150 : 0;
@@ -224,6 +230,33 @@ export default async function Page({ params }) {
                         {faq.answer}
                       </p>
                     </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {relatedComparisons.length > 0 && (
+              <div style={{ display: 'grid', gap: '8px' }}>
+                <h3 style={{ margin: 0, fontSize: '0.96rem', fontWeight: 800 }}>
+                  Head-to-Head Comparisons — {product.name}
+                </h3>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '0.8rem' }}>
+                  {relatedComparisons.map((cmp) => (
+                    <Link
+                      key={cmp.slug}
+                      href={`/compare/${cmp.slug}`}
+                      style={{
+                        color: '#111110',
+                        background: '#FFF4ED',
+                        border: '1px solid rgba(201,86,30,0.3)',
+                        borderRadius: '999px',
+                        padding: '6px 12px',
+                        textDecoration: 'none',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {cmp.shortTitle} →
+                    </Link>
                   ))}
                 </div>
               </div>

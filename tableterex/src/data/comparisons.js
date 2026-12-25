@@ -119,7 +119,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Nittaku Fastarc G1 vs Butterfly Tenergy 05: High-Value Spin vs Tour Benchmark',
     shortTitle: 'Fastarc G1 vs Tenergy 05',
     seoDescription:
-      'Compare Nittaku Fastarc G1 (₹3,095) vs Butterfly Tenergy 05 (₹5,450). See speed, spin, sponge durability, and save ₹2,355 per sheet in India.',
+      'Compare Nittaku Fastarc G1 (₹3,400) vs Butterfly Tenergy 05 (₹5,450). See speed, spin, sponge durability, and save ₹2,050 per sheet in India.',
     category: 'Rubbers',
     leftId: 'tt-nit-123',
     rightId: 'tt-but-039',
@@ -389,7 +389,7 @@ export const COMPARISON_MATCHUPS = [
     title: 'Donic Acuda S1 vs Nittaku Fastarc G1: Fast Spin Rubber Comparison India',
     shortTitle: 'Acuda S1 vs Fastarc G1',
     seoDescription:
-      'Donic Acuda S1 (₹3,079) vs Nittaku Fastarc G1 (₹3,095). Almost identical ₹3,000-tier pricing—compare German speed-glue catapult vs Japanese direct spin precision.',
+      'Donic Acuda S1 (₹3,079) vs Nittaku Fastarc G1 (₹3,400). Compare German speed-glue catapult vs Japanese direct spin precision in India.',
     category: 'Rubbers',
     leftId: 'tt-don-166',
     rightId: 'tt-nit-123',
@@ -982,7 +982,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'nittaku-fastarc-g1-vs-tibhar-evolution-mx-p',
     shortTitle: 'Fastarc G1 vs Evolution MX-P',
     seoDescription:
-      'Compare Nittaku Fastarc G1 (₹3,095) vs Tibhar Evolution MX-P (₹3,600). High-arc Japanese spin durability vs explosive German ESN catapult speed—save ₹505.',
+      'Compare Nittaku Fastarc G1 (₹3,400) vs Tibhar Evolution MX-P (₹3,600). High-arc Japanese spin durability vs explosive German ESN catapult speed—save ₹200.',
     category: 'Rubbers',
     leftId: 'tt-nit-123',
     rightId: 'tt-tib-251',
@@ -1035,7 +1035,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'donic-barracudda-vs-nittaku-fastarc-g1',
     shortTitle: 'Baracuda vs Fastarc G1',
     seoDescription:
-      'Compare Donic Baracuda (₹3,005) vs Nittaku Fastarc G1 (₹3,095). Both near ₹3,000 in India—spin dwell vs linear tournament power.',
+      'Compare Donic Baracuda (₹3,005) vs Nittaku Fastarc G1 (₹3,400). Spin dwell vs linear tournament power in India.',
     category: 'Rubbers',
     leftId: 'tt-don-170',
     rightId: 'tt-nit-123',
@@ -1333,7 +1333,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'stiga-dna-pro-m-vs-nittaku-fastarc-g1',
     shortTitle: 'DNA Pro M vs Fastarc G1',
     seoDescription:
-      'Compare Stiga DNA Pro M (₹3,863) vs Nittaku Fastarc G1 (₹3,095). German ESC power vs Japan #1 linear tensor in India at 47% OFF MRP.',
+      'Compare Stiga DNA Pro M (₹3,863) vs Nittaku Fastarc G1 (₹3,400). German ESC power vs Japan #1 linear tensor in India.',
     category: 'Rubbers',
     leftId: 'tt-sti-499',
     rightId: 'tt-nit-123',
@@ -1352,7 +1352,7 @@ export const COMPARISON_MATCHUPS = [
     verdictLeft:
       'Best for punchier flat-loop power and modern German catapult at ₹3,863.',
     verdictRight:
-      'Best for extreme mechanical spin, legendary durability, and saving ₹768 at ₹3,095.',
+      'Best for extreme mechanical spin, legendary durability, and saving ₹463 at ₹3,400.',
     chooseLeftBullets: [
       'You want brisk ESC rebound speed on flatter drives and aggressive flicks.',
       'You prefer a livelier catapult off the table without full swing force.',
@@ -1531,6 +1531,163 @@ export const COMPARISON_MATCHUPS = [
         question: 'Are Saviga 388D OX and Dawei 388D-1 OX ITTF-approved for tournaments?',
         answer:
           'Yes—both are genuine ITTF-approved OX (no sponge) long-pips sheets widely used in Indian club, district, and state tournaments.',
+      },
+    ],
+  },
+  {
+    slug: 'fastarc-g1-vs-rakza-7',
+    title: 'Nittaku Fastarc G1 vs Yasaka Rakza 7: Which Rubber Is Better for India?',
+    shortTitle: 'Fastarc G1 vs Rakza 7',
+    seoDescription:
+      'Compare Nittaku Fastarc G1 (₹3,400) vs Yasaka Rakza 7 (₹3,700) in India. Spin arc, durability, forehand vs backhand feel, and save ₹300 per sheet with Fastarc G1.',
+    category: 'Rubbers',
+    leftId: 'tt-nit-123',
+    rightId: 'tt-yas-354',
+    specsLeft: {
+      speed: 87,
+      spin: 94,
+      control: 85,
+      hardness: '47.5° Japanese Tension Sponge (Linear & Durable)',
+    },
+    specsRight: {
+      speed: 86,
+      spin: 92,
+      control: 87,
+      hardness: '45°–47° Natural Rubber Hybrid (Forgiving Arc)',
+    },
+    verdictLeft:
+      'Best for players wanting heavier top-end spin, flatter counter-loop bite, and saving ₹300 per sheet at ₹3,400.',
+    verdictRight:
+      'Best for players prioritizing easier serve receive, forgiving touch on blocks, and effortless arc on half-strokes.',
+    chooseLeftBullets: [
+      'You take fuller forehand strokes and want linear, predictable power with heavy topspin.',
+      'You value long topsheet life in humid Indian academy conditions.',
+      'You want to save ₹300 per sheet (₹600 on a full two-rubber setup) at ₹3,400.',
+    ],
+    chooseRightBullets: [
+      'You want a slightly softer, more forgiving feel on passive blocks and short pushes.',
+      'You play an all-round topspin game where consistency beats raw top-end speed.',
+      'You prefer classic German ESN natural-rubber grip and feedback.',
+    ],
+    priceNote: 'Save ₹300 per sheet with Nittaku Fastarc G1',
+    faqs: [
+      {
+        question: 'Which is better for forehand: Nittaku Fastarc G1 or Yasaka Rakza 7?',
+        answer:
+          'Fastarc G1 is generally preferred on the forehand for players who swing through the ball, offering a firmer sponge and sharper spin kick. Rakza 7 feels slightly easier on softer opening loops and transition play.',
+      },
+      {
+        question: 'Is Nittaku Fastarc G1 cheaper than Yasaka Rakza 7 in India?',
+        answer:
+          'Yes — at TableTrex India, Nittaku Fastarc G1 is ₹3,400 and Yasaka Rakza 7 is ₹3,700 (GST included), so Fastarc G1 saves ₹300 per sheet with flat ₹150 insured shipping from Pune.',
+      },
+      {
+        question: 'Can TableTrex glue Fastarc G1 and Rakza 7 onto my blade for free?',
+        answer:
+          'Yes — add a blade plus both rubbers in the Custom Racket Builder for complimentary VOC-free gluing, flush trimming, edge tape, and hologram photo proof.',
+      },
+    ],
+  },
+  {
+    slug: 'fastarc-c1-vs-fastarc-g1',
+    title: 'Nittaku Fastarc C1 vs Fastarc G1: Best Backhand vs Forehand Setup',
+    shortTitle: 'Fastarc C1 vs Fastarc G1',
+    seoDescription:
+      'Compare Nittaku Fastarc C1 (₹3,500) vs Fastarc G1 (₹3,400) in India. Sponge softness, control, blocking, and why players pair G1 forehand with C1 backhand.',
+    category: 'Rubbers',
+    leftId: 'tt-nit-124',
+    rightId: 'tt-nit-123',
+    specsLeft: {
+      speed: 85,
+      spin: 91,
+      control: 89,
+      hardness: '45° Tension Sponge (Higher Arc & Control)',
+    },
+    specsRight: {
+      speed: 87,
+      spin: 94,
+      control: 85,
+      hardness: '47.5° Tension Sponge (Firmer Power & Spin)',
+    },
+    verdictLeft:
+      'Best for the backhand wing — easier flicks, softer dwell for opening loops, and stable blocking.',
+    verdictRight:
+      'Best for the forehand wing — heavier spin ceiling, firmer counter-looping, and ₹100 lower price.',
+    chooseLeftBullets: [
+      'You want easier backhand loop lifts against heavy underspin without swinging flat out.',
+      'You prioritize close-to-table punch blocks, backhand flicks, and crisp control.',
+      'You prefer a slightly softer 45° sponge that activates at medium swing speeds.',
+    ],
+    chooseRightBullets: [
+      'You generate faster forehand acceleration and want maximum spin bite.',
+      'You counter-loop aggressively from mid-distance and need firm sponge support.',
+      'You want Nittaku’s flagship Japanese spin rubber at ₹3,400.',
+    ],
+    priceNote: 'Popular pro pairing: Fastarc G1 (FH) + Fastarc C1 (BH)',
+    faqs: [
+      {
+        question: 'What is the main difference between Fastarc C1 and Fastarc G1?',
+        answer:
+          'Fastarc G1 has a firmer 47.5° sponge built for heavy forehand looping and maximum spin power, while Fastarc C1 uses a slightly softer 45° sponge for easier control, blocks, and backhand opening loops.',
+      },
+      {
+        question: 'Should I put Fastarc G1 on forehand and Fastarc C1 on backhand?',
+        answer:
+          'Yes — G1 on forehand paired with C1 on backhand is one of the most balanced intermediate-to-advanced custom setups in India.',
+      },
+      {
+        question: 'What are the live prices of Fastarc G1 and C1 at TableTrex India?',
+        answer:
+          'At TableTrex India, Nittaku Fastarc G1 is ₹3,400 and Nittaku Fastarc C1 is ₹3,500 (GST inclusive), with free VOC-free workshop gluing when ordered with a blade.',
+      },
+    ],
+  },
+  {
+    slug: 'rakza-7-vs-rakza-7-soft',
+    title: 'Yasaka Rakza 7 vs Rakza 7 Soft: Blocking, Control & Topspin Guide',
+    shortTitle: 'Rakza 7 vs Rakza 7 Soft',
+    seoDescription:
+      'Compare Yasaka Rakza 7 (₹3,700) vs Rakza 7 Soft (₹3,700) in India. Same price — compare sponge hardness, spin arc, blocking control, and forehand vs backhand fit.',
+    category: 'Rubbers',
+    leftId: 'tt-yas-354',
+    rightId: 'tt-yas-355',
+    specsLeft: {
+      speed: 86,
+      spin: 92,
+      control: 87,
+      hardness: 'Medium-Hard Sponge (Forehand / Power All-Round)',
+    },
+    specsRight: {
+      speed: 83,
+      spin: 91,
+      control: 91,
+      hardness: 'Soft Sponge (Backhand / Dwell & Sound)',
+    },
+    verdictLeft:
+      'Best for the forehand wing or aggressive two-wing players wanting firmer blocks and faster top-end pace.',
+    verdictRight:
+      'Best for the backhand wing, developing loopers, and players wanting extra dwell time and forgiving control.',
+    chooseLeftBullets: [
+      'You loop actively on forehand and counter-drive against fast incoming balls.',
+      'You want a crisper, firmer sponge that will not bottom out on hard smashes.',
+      'You want a versatile benchmark rubber at ₹3,700.',
+    ],
+    chooseRightBullets: [
+      'You play mostly backhand drives, blocks, and steady spin openings.',
+      'You prefer extra dwell time, louder sponge click, and higher forgiveness.',
+      'You want the easiest transition from beginner rubbers to German ESN tensors.',
+    ],
+    priceNote: 'Same ₹3,700 price — pair Rakza 7 (FH) + Rakza 7 Soft (BH)',
+    faqs: [
+      {
+        question: 'Is Yasaka Rakza 7 Soft better for backhand?',
+        answer:
+          'Yes — most intermediate and club players prefer Rakza 7 Soft on the backhand for its softer sponge dwell, easier block control, and forgiving throw angle, paired with regular Rakza 7 on the forehand.',
+      },
+      {
+        question: 'Do Rakza 7 and Rakza 7 Soft cost the same at TableTrex India?',
+        answer:
+          'Yes — both Yasaka Rakza 7 and Rakza 7 Soft are priced at ₹3,700 (GST inclusive) at TableTrex India with ready stock in Pune.',
       },
     ],
   },

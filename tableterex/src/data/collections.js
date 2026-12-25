@@ -947,7 +947,7 @@ export const SEO_COLLECTIONS = [
     allowedCategories: ['Blades', 'Rubbers'],
     intro: [
       'Stepping up to a custom blade-and-rubber combination lets you match wood flex, sponge hardness, and handle grip (FL or ST) to your exact forehand and backhand strokes—while allowing effortless rubber replacements later. This curated Custom Bat Gear collection highlights our highest-value beginner, intermediate, and club-pro blades (up to ₹6,000) and rubbers (up to ₹4,500).',
-      'Popular Indian club builds include Donic Persson Exclusive (₹1,682) + 2× Butterfly FLEXTRA (₹1,233) for ₹4,148 total, or Butterfly PRIMORAC FL (₹3,879) + Nittaku Fastarc G1 (₹3,095) + Butterfly ROZENA (₹3,600). Every 3-piece blade-and-rubbers order receives Free VOC-Free Workshop Assembly, flush blade trimming, protective edge tape, and Insured Pan-India Express Shipping from Pune.',
+      'Popular Indian club builds include Donic Persson Exclusive (₹1,682) + 2× Butterfly FLEXTRA (₹1,400) for ₹4,482 total, or Butterfly PRIMORAC FL (₹3,879) + Nittaku Fastarc G1 (₹3,400) + Butterfly ROZENA (₹3,600). Every 3-piece blade-and-rubbers order receives Free VOC-Free Workshop Assembly, flush blade trimming, protective edge tape, and Insured Pan-India Express Shipping from Pune.',
     ],
     faqs: [
       {
@@ -963,7 +963,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Can I choose different rubbers for forehand and backhand?',
         answer:
-          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,095) or Tibhar EVOLUTION MX-P (₹3,818) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,600) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
+          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,400) or Tibhar EVOLUTION MX-P (₹3,600) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,600) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -1455,7 +1455,7 @@ export const SEO_COLLECTIONS = [
     title: 'Top Table Tennis Rubbers Under ₹3,000 in India (88+ Options)',
     h1: 'Top Table Tennis Rubbers Under ₹3,000 in India',
     description:
-      'Compare 88 genuine tournament table tennis rubbers under ₹3,000 in India: Nittaku Fastarc C1 (₹2,995), XIOM Vega Europe (₹2,910), XIOM Vega Pro (₹2,804), Tibhar Aurus (₹2,910), Victas Ventus & TSP.',
+      'Compare genuine tournament table tennis rubbers under ₹3,000 in India: XIOM Vega Europe (₹2,800), XIOM Vega Pro (₹2,804), Tibhar Aurus, Victas Ventus & TSP.',
     keywords: [
       'table tennis rubber under 3000 india',
       'best tt rubber under 3000',
@@ -1473,7 +1473,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Which tournament rubbers under ₹3,000 offer the best spin and speed in India?',
         answer:
-          'Nittaku Fastarc C1 (₹2,995), XIOM Vega Pro (₹2,804), XIOM Vega Europe (₹2,910), Tibhar Aurus & Aurus Select (₹2,910), and Victas Ventus Limber (₹2,910) are among the strongest value-for-money tensor sheets under ₹3,000.',
+          'XIOM Vega Pro (₹2,804), XIOM Vega Europe (₹2,800), Tibhar Aurus & Aurus Select, and Victas Ventus Limber are among the strongest value-for-money tensor sheets under ₹3,000.',
       },
       {
         question: 'Are competitive short pips and long pips available under ₹3,000?',
