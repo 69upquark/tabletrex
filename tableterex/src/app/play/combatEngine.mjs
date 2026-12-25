@@ -1,4 +1,5 @@
 import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
+import { mutationOf, restoreMutations } from "./mutations.mjs";
 import { bossStage, equipped, linkBuilds, selectedShot, startMatch, tiers, frenzy } from "./momentum.mjs";
 import { maxCharge, initShots, dealShot } from "./techniques.mjs";
 import { fuseSlots } from "./fusion.mjs";
@@ -52,6 +53,7 @@ export class Duel extends Rally {
       run.road.charge ??= maxCharge;
       initShots(run);
       if (!run.road.match) startMatch(run);
+      restoreMutations(run);
       run.combo ??= 0;
       run.perfectStreak ??= 0;
       run.road.match.hero = options.player;
@@ -330,6 +332,11 @@ export class Duel extends Rally {
         aim = (this.player.x > 0 ? -1 : 1) * (.4 + .04 * level);
         if (n === 5) stroke = "Smash";
       }
+      // Give every rival a chance to use its roll without changing its aim accuracy.
+      const mutation = mutationOf(r, 1);
+      if (mutation === "Vampire Bat" && (incoming >= 6 || r.returns < 2)) stroke = "Block";
+      if (mutation === "Meteor Strike" && incoming < 6) stroke = "Smash";
+      if (mutation === "Deadeye" && wide) aim = Math.sign(aim) * .53;
       if (this.survival && r.combo < 12) {
         aim = Math.sign(aim) * (.16 + .012 * r.combo);
         stroke = "Block";
@@ -381,7 +388,9 @@ export class Duel extends Rally {
     const precise = tech ? Math.abs(this.time - this.armedAt - .085) <= .045
       : stroke === "Block" ? Math.abs(offset) <= .018 && Math.abs(this.player.x - this.aimX) < .025
       : timing <= .032;
-    const perfect = !i && !!r.road && centred && precise;
+    const perfect = i
+      ? mutationOf(r, 1) === "Vampire Bat" && stroke === "Block" && Math.abs(offset) <= .018
+      : !!r.road && centred && precise;
     contact(r, i, face, stroke, incoming, speed(b), b, perfect);
     if (!i && r.road?.match.builds.includes("Trickster")) r.shot.decoy = true;
     this.react(first);
@@ -531,7 +540,7 @@ export class Duel extends Rally {
         if (milestone) {
           this.sound?.("crowd", 6 + frenzy(r.combo));
           this.cue = { text: milestone[1] + " · " + milestone[3], until: this.time + .75 };
-        } else if (r.shot.perfect) {
+        } else if (!r.shot.i && r.shot.perfect) {
           this.sound?.("perfect");
           const prize = r.shot.serve ? "+6 shield" : r.shot.smash ? "+12 damage" : r.shot.reflect ? "Reflected" :
             r.perfectStreak > 1 ? "+1 charge" : r.shot.stroke;

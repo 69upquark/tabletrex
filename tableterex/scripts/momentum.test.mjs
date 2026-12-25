@@ -90,7 +90,7 @@ test("one deterministic mutation choice survives a checkpoint, expires with the 
     const saved = JSON.parse(JSON.stringify(r));
     const choices = saved.road.match.choices;
     if (!step) { assert.equal(choices, undefined); continue; }
-    assert.equal(new Set(choices).size, 3);
+    assert.equal(new Set(choices).size, 12);
     chooseMutation(saved, "invalid");
     assert.deepEqual(saved.road.match.choices, choices);
     const game = new Duel(saved, {player:"Kai",hand:1});
@@ -102,7 +102,7 @@ test("one deterministic mutation choice survives a checkpoint, expires with the 
     assert.equal(saved.road.match.mutation, undefined);
   }
 });
-test("all four mutations have distinct effects and need a legal landing", () => {
+test("the original four mutations still trigger on legal landings", () => {
   const {r} = fight(), m = r.road.match;
   m.mutation = "Time Warp";
   combat.launch(r, 1, "Fire");
@@ -120,7 +120,9 @@ test("all four mutations have distinct effects and need a legal landing", () => 
   bounce(r, 1);
   m.mutation = "Thunderstorm";
   bounce(r, 0);
-  assert.equal(r.techBonus, 6);
+  assert.equal(r.shot.flare, "Volt");
+  combat.settle(r, 0, "Winner");
+  assert.equal(r.result.bonus, 6);
 });
 test("six builds link with real equipment, track discoveries once, and reset at the next match", () => {
   const {r} = fight(), w = r.road, p = r.team[0];

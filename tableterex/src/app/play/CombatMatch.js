@@ -22,7 +22,7 @@ function hud(g) {
   const r = g.r;
   const m = r.road?.match;
   return {
-    combo: r.combo, stage: g.stage, builds: m?.builds, mutation: m?.mutation,
+    combo: r.combo, stage: g.stage, builds: m?.builds, mutation: m?.mutation, rivalMutation: m?.rivalMutation,
     sideGoal: m?.event === "survival" ? m.survived ? "Relic secured" : "Survive · " + r.returns + "/15"
       : m?.event === "gold" ? "Gold · " + m.gold + "/15" : null,
     timed: g.timedServe,
@@ -259,6 +259,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         {ui.mutation && <span>{ui.mutation}</span>}
         {ui.builds?.map(name => <span key={name}>{name}</span>)}
       </div>}
+      {ui.mutation && <div className="mx-effects mx-rival"><span>{ui.rivalMutation}</span></div>}
       <div className="rc-bottom">
         {own && initial?.road && !initial.road.path.length && !g.r.point &&
           <p className="ps-hint">Tap again on the drop for shield · Left-click power · Right-click flip</p>}
@@ -272,7 +273,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
                 {e.earned && " · +" + e.earned}
                 {e.base && (
                   <small>
-                    ({e.base} + {e.bonus}) × {e.mult}
+                    ({e.base} {e.bonus < 0 ? "−" : "+"} {Math.abs(e.bonus)}) × {e.mult}
                     {e.blocked ? " − " + e.blocked + " shield" : ""}
                     {e.heal ? " · +" + e.heal + " heal" : ""}
                   </small>
@@ -302,7 +303,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
           <Charges pocket={ui.pocket} loaded={ui.loaded} arm={own ? i => g.load(i) : null} />}
       </div>
       </div>
-      {menu === "mutation" && <MutationPick choices={g.r.road.match.choices} choose={mutate} />}
+      {menu === "mutation" && <MutationPick match={g.r.road.match} rival={rival.name} choose={mutate} />}
       {menu && menu !== "mutation" && (
         <div className="rl-cover">
           <div className={"rc-result rc-glass"+(initial?.road && menu==="pause"?" ps-pause":"")}>

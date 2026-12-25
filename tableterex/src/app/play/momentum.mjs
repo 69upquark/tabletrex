@@ -1,3 +1,4 @@
+import { meteorBounce, restoreMutations } from "./mutations.mjs";
 import { powers, recipes } from "./fusion.mjs";
 import { maxCharge, technique } from "./techniques.mjs";
 
@@ -13,12 +14,7 @@ export function frenzy(count) {
   while (level < tiers.length && count >= tiers[level][0]) level++;
   return level;
 }
-export const mutations = {
-  Thunderstorm: ["Volt", "Every third return chains 6 damage on a win."],
-  "Vampire Bat": ["Venom", "Perfect blocks restore 7 HP."],
-  "Meteor Strike": ["Fire", "Smashes burst forward and kick outward."],
-  "Time Warp": ["Gravity", "Powered incoming bounces slow by 22%."],
-};
+export { mutations, chooseMutation } from "./mutations.mjs";
 export const builds = {
   Volcano: ["Fire", "Fire + Magma + Carbon", "Smashes erupt, burning the rival.", "Magma", "Carbon"],
   Blizzard: ["Ice", "Ice + Cryo + Willow", "Blocks freeze the rival for two rallies.", "Cryo", "Willow"],
@@ -93,20 +89,13 @@ export const phases = {
   Vikram: ["Control", "Toxic spin", "Venom tide"],
   Rex: ["Heavy drive", "Dino rage", "Meteor rain"],
 };
-export function chooseMutation(r, key) {
-  const m = r.road?.match;
-  if (!m?.choices?.includes(key) || !["ready", "settled"].includes(r.phase)) return;
-  m.mutation = key;
-  delete m.choices;
-}
 export function resolvePoint(r, winner, played) {
   const w = r.road, m = w?.match;
   if (!m) return;
   const rival = r.team[1];
   if (r.phase === "settled" && w.path.length && !m.mutation && !m.choices && rival.hp <= rival.max * .6) {
-    const keys = Object.keys(mutations);
-    const skip = (r.seed ^ Math.imul(w.path.length + 1, 277) ^ r.id) >>> 0;
-    m.choices = keys.filter((_, i) => i !== skip % keys.length);
+    m.choices = [];
+    restoreMutations(r);
   }
   if (r.phase !== "settled") delete m.choices;
   if (!m.hero) return;
@@ -126,11 +115,6 @@ export function onLanding(r, b) {
   r.perfectStreak ??= 0;
   if (m.event === "survival" && r.returns >= 15) m.survived = true;
   if (s.i) {
-    if (s.tag && m.mutation === "Time Warp") {
-      // Reduce speed while preserving enough range to reach the bat before a second bounce.
-      b.vz *= .78;
-      b.vy *= 1.18;
-    }
     if (m.builds.includes("Black Hole")) b.vx = (b.vx || 0) + Math.max(-1, Math.min(1, (s.batX - b.x || 0) * 2));
     const phase = bossStage(r);
     if (phase >= 2 && !s.serve) {
@@ -149,7 +133,6 @@ export function onLanding(r, b) {
     r.perfectStreak++;
     if (s.serve) p.shield += 6;
     if (s.smash) r.techBonus += 12;
-    if (s.stroke === "Block" && m.mutation === "Vampire Bat") p.hp = Math.min(100, p.hp + 7);
     if (r.perfectStreak > 1) w.charge = Math.min(maxCharge, w.charge + 1);
   } else r.perfectStreak = 0;
   if (s.serve) return;
@@ -168,11 +151,10 @@ export function onLanding(r, b) {
     r.techBonus += 6;
     s.flare = s.tech.color;
   }
-  if (s.smash && (m.mutation === "Meteor Strike" || m.builds.includes("Volcano"))) {
-    b.vz *= 1.14;
-    b.vx = (b.vx || 0) + Math.sign(b.x || 1) * 1.1;
-    s.flare = "FireGravity";
-    if (m.builds.includes("Volcano")) { d.burn = 2; d.heat = Math.max(5, d.heat); }
+  if (s.smash && m.builds.includes("Volcano")) {
+    if (m.mutation !== "Meteor Strike") meteorBounce(s, b);
+    d.burn = 2;
+    d.heat = Math.max(5, d.heat);
   }
   if (s.stroke === "Block" && m.builds.includes("Blizzard")) {
     d.frost = Math.max(2, d.frost);
@@ -185,6 +167,5 @@ export function onLanding(r, b) {
     r.techBonus += 4;
     s.flare = "Venom";
   }
-  if (count % 3 === 0 && m.mutation === "Thunderstorm") { r.techBonus += 6; s.flare = "Volt"; }
   if (count % 2 === 0 && m.builds.includes("Storm King")) { r.techBonus += 8; s.flare = "Thunder"; }
 }

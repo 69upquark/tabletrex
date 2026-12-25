@@ -1,3 +1,4 @@
+import { mutationDamage, mutationReach, mutateLanding } from "./mutations.mjs";
 import { onLanding, resolvePoint } from "./momentum.mjs";
 import { powerBounce, maxCharge } from "./techniques.mjs";
 import { bases, fused, powers, recipes, possible, fusionKey } from "./fusion.mjs";
@@ -246,6 +247,7 @@ function opening(r) {
   r.techBonus = 0;
   if (r.road) {
     r.combo = r.perfectStreak = 0;
+    r.mutationHits = [0, 0];
     r.arcStart = null;
     r.railPierce = r.emberWall = r.regrow = r.windWall = r.tailwind = false;
   }
@@ -322,6 +324,7 @@ export function land(r, b) {
   const rule = trial(r)?.[0];
   if (rule === "Rush") b.vz *= 1.12;
   if (rule === "Crosswind" && !(s.i && owns(r,"Windbreaker"))) b.vx = (b.vx || 0) + (r.returns % 2 ? .76 : -.76);
+  mutateLanding(r, b, heal, cleanse);
   onLanding(r,b);
   const recovered = powerBounce(r,b);
   if(recovered) heal(r,0,recovered);
@@ -343,7 +346,7 @@ export function reachFor(r, i, rubber, radius) {
   const extra = (rubber === "Magnet" && !fx?.silence && !r.shot?.seal ? .035 : 0) + (r.enchants?.[i]?.reach || 0) / 1000;
   const control = !i && r.road?.blade === "Willow" ? .012 : 0;
   const wall = !i && r.windWall ? .04 : 0;
-  return (radius + extra + control + wall) * (1 - (fx?.narrow || 0) / 100) * (r.shot?.trap ? .7 : 1);
+  return (radius + extra + control + wall + mutationReach(r, i)) * (1 - (fx?.narrow || 0) / 100) * (r.shot?.trap ? .7 : 1);
 }
 function cleanse(p) {
   p.burn = p.heat = p.frost = p.poison = p.stacks = 0;
@@ -428,7 +431,7 @@ export function contact(r, i, face, stroke, incoming, exit, b, perfect = false) 
 function roadBonus(r, winner, strike) {
   const w = r.road;
   if (!w) return 0;
-  let amount = owns(r,"Glass Blade") ? 7 : 0;
+  let amount = mutationDamage(r, winner, strike) + (owns(r,"Glass Blade") ? 7 : 0);
   if (winner) return amount + (w.foe?.tactic==="Finisher" && r.returns>=3 ? 5 : 0);
   amount += r.techBonus || 0;
   if (r.arcStart != null) amount += Math.min(20, 5 * (1 + r.returns - r.arcStart));

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Glyph } from "./CombatHud";
 import { Portrait } from "./Roster";
 import { elements } from "./combat.mjs";
@@ -43,20 +44,36 @@ export function Collection({ r, hero, act }) {
   </>;
 }
 
-export function MutationPick({ choices, choose }) {
+const tones = { Shatter: "#ff826a", "Static Shield": "#6fbaff", Adrenaline: "#ff6586", flip: "#65efbd" };
+function MutationInfo({owner, name}) {
+  const [icon, gain, cost] = mutations[name];
+  return <article style={{"--tone": tones[icon] || elements[icon][0]}}>
+    <small>{owner}</small>
+    <strong><Glyph name={icon} />{name}</strong>
+    <span>{gain}</span>
+    <span>{cost}</span>
+  </article>;
+}
+
+export function MutationPick({ match, rival, choose }) {
+  const [selected, select] = useState(match.choices[0]);
   return <div className="rl-cover mx-cover">
     <section className="mx-pick" role="dialog" aria-modal="true" aria-label="Choose a mutation">
-      <small>MATCH UPGRADE</small>
+      <small>CHOOSE 1 OF {match.choices.length} · THIS MATCH ONLY</small>
       <h2>Choose a mutation</h2>
-      <div>{choices.map((name, i) => {
-        const [icon, effect] = mutations[name];
-        return <button key={name} style={{"--tone":elements[icon][0], "--order":i}} onClick={() => choose(name)}>
-          <Glyph name={icon} />
-          <strong>{name}</strong>
-          <span>{effect}</span>
+      <div className="mx-options">{match.choices.map((name, i) => {
+        const [icon] = mutations[name];
+        return <button key={name} aria-pressed={name === selected} autoFocus={!i}
+          style={{"--tone": tones[icon] || elements[icon][0], "--order": Math.floor(i / 4)}}
+          onClick={() => select(name)}>
+          <Glyph name={icon} />{name}
         </button>;
       })}</div>
-      <p>Lasts until the end of this match</p>
+      <div className="mx-versus" aria-live="polite">
+        <MutationInfo owner="You" name={selected} />
+        <MutationInfo owner={rival + " · Rival"} name={match.rivalMutation} />
+      </div>
+      <button className="rl-primary" onClick={() => choose(selected)}>Equip {selected}</button>
     </section>
   </div>;
 }
@@ -93,8 +110,11 @@ export function MatchStats({r}) {
 export function RallyGuide({r}) {
   const m = r.road.match;
   return <details className="ps-guide">
-    <summary>Rally Frenzy · timing &amp; build</summary>
-    {m?.mutation && <p>{m.mutation} · {mutations[m.mutation][1]}</p>}
+    <summary>Rally Frenzy · timing, builds &amp; mutations</summary>
+    {m?.mutation && <div className="mx-versus">
+      <MutationInfo owner="You" name={m.mutation} />
+      <MutationInfo owner="Rival" name={m.rivalMutation} />
+    </div>}
     {m?.builds.map(key => <p key={key}>{key} · {builds[key][2]}</p>)}
     <p>Tap again on the falling toss for 6 shield. Centre a still block to reflect a powered ball. Time a smash for +12 damage. Chain perfect shots for charge.</p>
     {tiers.map(([at,name,,effect]) => <p key={name}>{at} returns · {name} · {effect}</p>)}
