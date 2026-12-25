@@ -1,3 +1,4 @@
+import { courtSound } from './courtSound.mjs';
 import Link from 'next/link';
 import { useEffect, useState, useRef } from 'react';
 import { court } from './court';
@@ -106,7 +107,11 @@ function hud(g) {
   };
 }
 export default function Game({ source, options, exit, restart, equipment }) {
-  const [g] = useState(() => new Rally(options));
+  const [g] = useState(() => {
+    const game=new Rally(options);
+    game.sound=courtSound(options.volume);
+    return game;
+  });
   const [ui, refresh] = useState(() => hud(g));
   const [menu, setMenu] = useState(g.serveDrill ? 'lesson' : '');
   const [lesson, next] = useState(0);
@@ -307,12 +312,18 @@ export default function Game({ source, options, exit, restart, equipment }) {
       if (g.run && g.phase === 'serve' && t) {
         if (Math.abs(e.clientX - t.startX) >= 6) t.aiming = true;
         if (t.aiming) c.x = clamp(c.x + (dx * scale) / innerWidth, -0.94, 0.94);
-      } else if (e.buttons === 2) g.aim(dx * 0.2);
+      } else if (e.buttons === 2) {
+        if(t && (Math.abs(e.clientX-t.startX)>4 || t.aiming)) {
+          t.aiming=true;
+          g.aim(dx * .2);
+        }
+      }
       else {
         c.x = clamp(c.x + (dx * scale) / innerWidth, -0.94, 0.94);
         c.y = clamp(c.y - (dy * scale * 0.42) / innerHeight, 0.055, 0.6);
       }
     } else if (c.press?.id === e.pointerId) {
+      if(e.type === 'pointerup' && e.button===2 && !c.press.aiming) g.flip();
       if (e.type === 'pointerup' && e.button === 0 && !c.press.aiming && g.phase !== 'align')
         g.swing(clamp((performance.now() - c.press.at) / 260, 0.1, 1));
       c.press = null;

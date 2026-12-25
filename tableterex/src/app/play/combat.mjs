@@ -1,3 +1,4 @@
+import { powerBounce, maxCharge } from "./techniques.mjs";
 import { bases, fused, powers, recipes, possible, fusionKey } from "./fusion.mjs";
 export { bases, recipes } from "./fusion.mjs";
 // Serializable rules. All clocks are completed points, never animation frames.
@@ -203,11 +204,15 @@ export function createRun(seed = Date.now() >>> 0) {
   };
 }
 export const serving = (r) => Math.floor(r.point / 2) % 2;
+export function enraged(r) {
+  return !!r.road?.foe?.boss && r.team[1].hp <= r.team[1].max / 2;
+}
 export function charge(r) {
   if (!serving(r)) return r.pocket[r.loaded] || null;
   const f = rivalFor(r),
     nth = Math.floor(r.point / 4) * 2 + (r.point % 2) + 1;
-  return nth === 1 || nth % f.cadence === 0 ? f.element : null;
+  const cadence = f.tactic==="Tempo" ? Math.min(2,f.cadence) : f.cadence;
+  return enraged(r) || nth === 1 || nth % cadence === 0 ? f.element : null;
 }
 export const pot = (r) => (trial(r)?.[0] === "High stakes" ? 25 : 15) +
   (trial(r)?.[0] === "Blackout" ? 8 : 5) * Math.min(3, Math.floor((r.returns || 0) / 3));
@@ -234,13 +239,15 @@ function opening(r) {
   r.chip = [0, 0];
   r.returns = 0;
   r.coldBlock = false;
+  r.techBonus = 0;
   r.last = null;
   r.enchants = [{}, {}];
   r.chain = [0, 0];
   r.lastFace = [null, null];
   r.lotus = [false, false];
   r.shot = null;
-  if (trial(r)?.[0] === "Fortress") r.team[1].shield = 7;
+  r.team[1].shield = (trial(r)?.[0] === "Fortress" ? 7 : 0) +
+    (r.road?.foe?.tactic==="Armor" ? 5 : 0);
   if (r.road && !r.point) r.team[0].shield =
     (r.road.blade === "Allround" ? 5 : 0) + (owns(r,"Dragon Scale") ? 12 : 0);
   r.result = null;
@@ -306,6 +313,8 @@ export function land(r, b) {
   const rule = trial(r)?.[0];
   if (rule === "Rush") b.vz *= 1.12;
   if (rule === "Crosswind" && !(s.i && owns(r,"Windbreaker"))) b.vx = (b.vx || 0) + (r.returns % 2 ? .76 : -.76);
+  const recovered = powerBounce(r,b);
+  if(recovered) heal(r,0,recovered);
   const fx = powers[s.tag];
   if (!fx) return;
   Object.assign(r.enchants[s.i], fx);
@@ -409,7 +418,8 @@ function roadBonus(r, winner, strike) {
   const w = r.road;
   if (!w) return 0;
   let amount = owns(r,"Glass Blade") ? 7 : 0;
-  if (winner) return amount;
+  if (winner) return amount + (w.foe?.tactic==="Finisher" && r.returns>=3 ? 5 : 0);
+  amount += r.techBonus || 0;
   if (owns(r,"Golden Paddle") && r.returns >= 4) r.coins += 2;
   if (owns(r,"Corner Pocket") && strike?.wide) r.coins += 2;
   if (owns(r,"Long Game")) amount += 12 * Math.floor(r.returns / 6);
@@ -493,6 +503,8 @@ function finish(r, winner, event, played = true) {
     r.loaded = -1;
     r.point++;
     r.stats.rallies++;
+    if (r.road && winner===1)
+      r.road.charge = Math.min(maxCharge, (r.road.charge??maxCharge)+1);
     r.stats.longest = Math.max(r.stats.longest, r.returns);
     for (const p of r.team) {
       p.frost = Math.max(0, p.frost - 1);

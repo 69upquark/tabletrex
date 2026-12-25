@@ -191,10 +191,11 @@ export function combatFX(scene, club, ball) {
   ball.material.transparent = true;
   const skin = ballFinish(ball.material);
   return ({ t, ball: b, combat: c, player }) => {
-    const { tag, team, fx } = c;
+    const { team, fx } = c;
+    const tag = c.tech?.color || c.tag;
     const power = tag || c.armed;
     // Keep some of the bright original finish during flight for visibility.
-    skin(power, reduced ? 0 : tag ? t * 4 : .16 * Math.sin(t * 2), 0, tag ? .56 : .96);
+    skin(c.tag || power, reduced ? 0 : tag ? t * 4 : .16 * Math.sin(t * 2), 0, tag ? .56 : .96);
     const current = team[0].FH + '/' + team[0].BH + '/' + team[1].FH + '/' + team[1].BH;
     if (kit !== current) {
       kit = current;
@@ -212,7 +213,8 @@ export function combatFX(scene, club, ball) {
     const age = fx ? t - fx.t : 10;
     const reflect = fx?.mirror && age < 0.12;
     for (const m of near)
-      m.emissive.set(team[0].frost ? 0x144b75 : reflect ? 0x868686 : 0);
+      if(c.winding) m.emissive.set(elements[c.winding][0]).multiplyScalar(.32);
+      else m.emissive.set(team[0].frost ? 0x144b75 : reflect ? 0x868686 : 0);
     for (const m of far)
       m.emissive.set(
         team[1].frost ? 0x144b75 : c.smash ? 0xff5400 : reflect ? 0x868686 : 0,
@@ -227,7 +229,10 @@ export function combatFX(scene, club, ball) {
             (o === pair[0] ? 0.32 : 0.85) * (pool.spent ? 0.48 : 1);
         }
       }
-    const pair = recipes[tag], core = pair?.[0] || tag, accent = pair?.[1];
+    // Give power returns a character trail and a stroke-specific second strand.
+    // The ball itself keeps its actual rubber finish if that also triggered.
+    const pair = c.tech ? [tag, ["Fire","Ice","Gale","Gravity"][c.tech.slot]] : recipes[tag];
+    const core = pair?.[0] || tag, accent = pair?.[1];
     const electric = core === "Volt" || accent === "Volt";
     const ice = core === "Ice";
     const veil = powers[tag]?.mist;

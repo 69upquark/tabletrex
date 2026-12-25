@@ -1,4 +1,5 @@
 'use client';
+import { frameSound } from './courtSound.mjs';
 import { useState, useEffect, useRef } from 'react';
 import { Rogue } from './rogueEngine.mjs';
 import { balls, card, target, heroes, recipes } from './rogue.mjs';
@@ -189,6 +190,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     window.addEventListener('keydown', keydown);
     window.addEventListener('keyup', keyup);
     document.addEventListener('visibilitychange', leave);
+    const impacts=frameSound(options.volume,team);
     function draw(now) {
       raf = requestAnimationFrame(draw);
       const dt = clamp((now - prev) / 1000, 0, 0.1);
@@ -198,6 +200,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       if (game && game.rev === lastRev && !playing(game) && game.phase !== 'receipt') return;
       const frame = game ? game.frame() : stream.current;
       if (!frame) return;
+      impacts(frame);
       if (
         frame.rev !== lastRev ||
         lastPhase !== frame.phase ||

@@ -1,4 +1,5 @@
 import { bases, elements, recipes, draft, fighter, floors, stop, trials } from "./combat.mjs";
+import { maxCharge } from "./techniques.mjs";
 import { fusionKey, possible } from "./fusion.mjs";
 
 export const districts = [
@@ -185,6 +186,12 @@ export function chooseBlade(r, blade) {
   const index = Object.keys(blades).indexOf(blade);
   if (index >= 0 && index <= (r.road.career.best || 0)) r.road.blade = blade;
 }
+export const tactics = {
+  Pressure: "Rival attacks the corners more often.",
+  Armor: "Rival opens each rally with 5 shield.",
+  Tempo: "Rival tracks returns faster and serves a power ball every other serve.",
+  Finisher: "Rival deals 5 more damage after three returns.",
+};
 export function opponent(r, n, wave = 0) {
   const a = Number(n.id[0]),
     d = districts[a],
@@ -221,7 +228,9 @@ export function opponent(r, n, wave = 0) {
     ...f,
     index,
     rule,
-    hp: hp + (r.lap || 0) * 15,
+    hp: hp + (r.lap || 0) * 15 + 5 + a*3 + (boss?10:0),
+    boss,
+    tactic: a===0 && n.step===0 ? null : Object.keys(tactics)[(n.roll+a+wave)%4],
     level: Math.min(5, a + Number(elite || boss) + Number(!!r.lap)),
     cadence: rule === 5 ? 1 : elite || boss || rematch ? 2 : 3,
     element: fused ? fusionKey(elemental, d.element) : elemental,
@@ -281,6 +290,7 @@ function enterMatch(r, n, wave = 0) {
   w.active = n.id;
   w.wave = wave;
   w.foe = f;
+  w.charge = maxCharge;
   w.firstWin = true;
   r.floor = f.index;
   r.point = 0;

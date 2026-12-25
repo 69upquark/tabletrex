@@ -204,6 +204,7 @@ export class Rally {
   }
   flip() {
     this.player.face *= -1;
+    this.sound?.('flip');
   }
   tilt(delta) {
     this.player.pitch = clamp(this.player.pitch + delta, -55, 55);
@@ -278,6 +279,7 @@ export class Rally {
     b.vy = (radius - b.y) / t + 4.85 * t;
     b.vx = (aim - b.x) * 2.05;
     b.vz = -dir * speed;
+    this.sound?.('hit',speed,b.x,dir<0);
     b.spin = 0;
     if (dir === 1) {
       this.serveContact = { x: b.x, y: b.y, z: b.z + 0.027, t: this.time };
@@ -372,6 +374,7 @@ export class Rally {
     };
   }
   strike(dir) {
+    this.sound?.('hit',Math.abs(this.ball.vz),this.ball.x,dir<0);
     const b = this.ball,
       p = this.player;
     this.side = -dir;
@@ -437,6 +440,7 @@ export class Rally {
         this.run ? '+20 points' : this.drill ? 'Good placement' : 'Point won', true);
     } else if (error === 'net') {
       this.flash('net', reason, reason === 'Net' ? 'Lift your return' : 'Check the first bounce');
+      this.sound?.('net',4,this.ball.x);
       this.mark('net');
     } else if (error === 'wide' || error === 'long') {
       this.flash('out', 'Out', error === 'wide' ? 'Aim closer to centre' : 'Use less power');
@@ -502,6 +506,7 @@ export class Rally {
   }
   bounce() {
     const b = this.ball;
+    this.sound?.('bounce',Math.abs(b.vy),b.x,b.z<0);
     this.mark('bounce');
     const correctSide = this.bounces < 0 ? -this.side : this.side;
     if (this.bounces > 0) return this.point(this.side === 1 ? 1 : 0, 'Second bounce', 'missed');

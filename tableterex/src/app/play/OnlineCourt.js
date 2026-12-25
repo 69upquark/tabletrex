@@ -1,3 +1,4 @@
+import { frameSound } from './courtSound.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
@@ -118,10 +119,12 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
     let id, prev = performance.now(), lastHud, state, lastFrame;
     const trail = [];
     const c = control.current;
+    const impacts=frameSound(options.volume,team);
     function draw(now) {
       id = requestAnimationFrame(draw);
       const frame = stream.current;
       if (!frame) return;
+      impacts(frame);
       const dt = clamp((now - prev) / 1000, 0, 0.1);
       prev = now;
       view.pace(dt);
@@ -178,8 +181,14 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
   return (
     <>
       <canvas ref={canvas} aria-label="Online table tennis" onPointerMove={move}
-        onPointerDown={e => { e.currentTarget.setPointerCapture(e.pointerId); move(e); }}
-        onPointerUp={act} />
+        onContextMenu={e=>e.preventDefault()}
+        onPointerDown={e => {
+          if(e.button===2 && room.combat) send({type:'flip'});
+          if(e.button!==0) return;
+          e.currentTarget.setPointerCapture(e.pointerId);
+          move(e);
+        }}
+        onPointerUp={e=>{if(e.button===0) act();}} />
       {hud.combat ? (
         <BattleHud room={room} hud={hud} send={send} act={act} onLeave={onLeave} />
       ) : <>

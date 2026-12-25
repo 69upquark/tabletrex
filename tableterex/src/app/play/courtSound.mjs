@@ -1,0 +1,131 @@
+// Short percussive impulses, rendered once. No downloads or audio work in the physics loop.
+const profiles = {
+  hit: [
+    0.077,
+    0.27,
+    [
+      [650, 0.52, 0.016],
+      [1370, 0.39, 0.013],
+      [2760, 0.24, 0.008],
+      [3920, 0.13, 0.005],
+    ],
+  ],
+  bounce: [
+    0.066,
+    0.12,
+    [
+      [920, 0.42, 0.012],
+      [1890, 0.49, 0.013],
+      [3470, 0.28, 0.008],
+    ],
+  ],
+  power: [
+    0.132,
+    0.36,
+    [
+      [330, 0.52, 0.029],
+      [815, 0.54, 0.022],
+      [1610, 0.41, 0.015],
+      [3150, 0.25, 0.01],
+    ],
+  ],
+  net: [
+    0.047,
+    0.46,
+    [
+      [245, 0.17, 0.01],
+      [1590, 0.08, 0.005],
+    ],
+  ],
+  flip: [0.066, 0.34, [[480, 0.08, 0.01]]],
+};
+let ctx, buffers;
+export function impulse(kind, rate) {
+  const [length, noise, partials] = profiles[kind];
+  const wave = new Float32Array(Math.ceil(rate * length));
+  let seed = 27,
+    previous = 0;
+  for (let j = 0; j < wave.length; j++) {
+    const t = j / rate;
+    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+    const sample = seed / 2147483648 - 1;
+    const slip = kind === "flip";
+    const hiss = slip ? 0.8 * previous + 0.2 * sample : sample - 0.7 * previous;
+    previous = slip ? hiss : sample;
+    let y = noise * hiss * Math.exp(-t / (slip ? 0.018 : kind === "net" ? 0.009 : 0.003));
+    for (const [frequency, level, decay] of partials)
+      y += level * Math.sin(2 * Math.PI * frequency * t) * Math.exp(-t / decay);
+    wave[j] = 0.65 * y * Math.min(1, t / (slip ? 0.012 : 0.00035)) * Math.min(1, (length - t) * 300);
+  }
+  return wave;
+}
+export function enableSound() {
+  try {
+    if (!ctx) {
+      const Audio = window.AudioContext || window.webkitAudioContext;
+      if (!Audio) return;
+      ctx = new Audio({ latencyHint: "interactive" });
+      buffers = {};
+      for (const name of Object.keys(profiles)) {
+        const data = impulse(name, ctx.sampleRate);
+        const buf = ctx.createBuffer(1, data.length, ctx.sampleRate);
+        buf.getChannelData(0).set(data);
+        buffers[name] = buf;
+      }
+    }
+    if (ctx.state === "suspended" || ctx.state === "interrupted") ctx.resume().catch(() => {});
+  } catch {
+    /* A browser may deny autoplay. Keep the court playable. */
+  }
+}
+export function courtSound(volume = 0.55) {
+  return (kind, speed = 5, x = 0, far = false) => {
+    if (!volume || ctx?.state !== "running" || !buffers?.[kind] || document.hidden) return;
+    const src = ctx.createBufferSource(),
+      gain = ctx.createGain();
+    const energy = Math.max(0.42, Math.min(1, speed / (kind === "bounce" ? 2.8 : 8)));
+    src.buffer = buffers[kind];
+    src.playbackRate.value = 0.88 + energy * 0.16 + Math.random() * 0.055;
+    const level = kind === "bounce" ? 0.32 : kind === "flip" ? 0.22 : 0.52;
+    gain.gain.value = volume * level * energy * (far ? 0.72 : 1);
+    src.connect(gain);
+    if (ctx.createStereoPanner) {
+      const pan = ctx.createStereoPanner();
+      pan.pan.value = Math.max(-0.48, Math.min(0.48, x * 0.53));
+      gain.connect(pan).connect(ctx.destination);
+    } else gain.connect(ctx.destination);
+    src.start();
+  };
+}
+
+// Online rooms already send contact counts and ball positions. Detect one
+// descending-to-rising transition per table bounce without extra messages.
+export function frameSound(volume, team) {
+  const play = courtSound(volume);
+  let last,
+    falling = false,
+    low = Infinity;
+  const dir = team ? -1 : 1;
+  return (frame) => {
+    if (!frame || frame === last) return;
+    const old = last;
+    last = frame;
+    if (frame.phase !== "live" || !old || frame.t < old.t) {
+      falling = false;
+      low = Infinity;
+      return;
+    }
+    const [x, y, z] = frame.ball;
+    if (frame.hits > old.hits || old.phase === "toss") {
+      play("hit", frame.hits === 1 ? 5 : 7, x * dir, z * dir < 0);
+      falling = false;
+      low = Infinity;
+    } else if (y < old.ball[1]) {
+      falling = true;
+      low = y;
+    } else if (falling && y > old.ball[1]) {
+      if (low < 0.15 && Math.abs(z) < 1.55) play("bounce", 2, x * dir, z * dir < 0);
+      falling = false;
+    }
+  };
+}

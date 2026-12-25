@@ -1,8 +1,11 @@
 import { useState, useEffect, useRef } from "react";
+import { PowerList, ShotMeter } from "./PowerShots";
+import { equipMove, training } from "./techniques.mjs";
+import { courtSound } from "./courtSound.mjs";
 import { Duel } from "./combatEngine.mjs";
 import { dt, interpolate, clamp } from "./simulation.mjs";
-import { elements, charge, pot, floors, rubbers, trial, perks } from "./combat.mjs";
-import { districts, region, complete, current, locations, blades, relics } from "./road.mjs";
+import { elements, charge, pot, floors, rubbers, trial, perks, enraged } from "./combat.mjs";
+import { districts, region, complete, current, locations, blades, relics, tactics } from "./road.mjs";
 import { court } from "./court";
 import { loadClub } from "./club";
 import { combatFX } from "./combatFX";
@@ -13,6 +16,7 @@ import { ServeFusion } from "./Fusion";
 function hud(g) {
   const r = g.r;
   return {
+    slot:r.road?.selected, energy:r.road?.charge, armed:!!g.armedMove, rage:enraged(r),
     team: r.team,
     events: r.events,
     phase: g.phase,
@@ -27,8 +31,12 @@ function hud(g) {
   };
 }
 export default function CombatMatch({ initial, options, exit, finish, practice }) {
-  const [g] = useState(() => practice ? Duel.practice(practice, options) :
-    new Duel(structuredClone(initial), options, checkpoint));
+  const [g] = useState(() => {
+    const duel = practice ? Duel.practice(practice, options) :
+      new Duel(structuredClone(initial), options, checkpoint);
+    duel.sound = courtSound(options.volume);
+    return duel;
+  });
   const [ui, set] = useState(() => hud(g)),
     [menu, show] = useState("loading");
   const canvas = useRef(),
@@ -94,6 +102,8 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         e.preventDefault();
         g.swing("Drive", axis * 0.7);
       }
+      if (e.key.toLowerCase() === "q") g.cycle();
+      if (e.key.toLowerCase() === "e") g.powerShot();
       if (e.key.toLowerCase() === "f") g.flip();
       if (/^[1-4]$/.test(e.key)) g.load(+e.key - 1);
       if (e.key === "ArrowLeft" || e.key === "ArrowRight")
@@ -111,8 +121,10 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
           g.flip();
           return;
         }
+        if (e.button!==0) return;
         e.target.setPointerCapture(e.pointerId);
         press = [];
+        if(e.pointerType==="mouse" && !e.shiftKey && g.powerShot()) press=null;
       }
       if (!e.isPrimary) return;
       if (e.type === "pointermove" || e.type === "pointerdown")
@@ -128,6 +140,10 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         const [, a, b] = press[0],
           dx = (e.clientX - a) / h,
           dy = (b - e.clientY) / h;
+        if(e.pointerType!=="mouse" && Math.abs(dx)<.04 && Math.abs(dy)<.04 && g.powerShot()) {
+          press=null;
+          return;
+        }
         g.swing(
           dy < -0.045
             ? "Push"
@@ -202,8 +218,12 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
           Rally damage <span>{ui.pot}</span>
         </b>
       </div>
+      {initial?.road && <ShotMeter player={options.player} slot={ui.slot}
+        charge={ui.energy} armed={ui.armed} cycle={()=>g.cycle()} rank={training(initial)[ui.slot]}/>}
       <Racket player={team[0]} face={ui.face} locked={ui.locked} flip={() => g.flip()} />
       <div className="rc-bottom">
+        {own && initial?.road && !initial.road.path.length && !g.r.point &&
+          <p className="ps-hint">Left-click a return for power · Right-click to flip</p>}
         {phase === "break" ? (
           <b role="status">
             {e ? (
@@ -224,7 +244,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
             )}
           </b>
         ) : phase === "ready" ? (
-          <b>Rival serve</b>
+          <b>{ui.rage?"Boss surge · Powered serve":"Rival serve"}</b>
         ) : ui.cue ? (
           <b>{ui.cue}</b>
         ) : phase === "live" && tag ? <b><Glyph name={tag} /> {elements[tag][1]}</b> : null}
@@ -254,18 +274,25 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
               <>
                 {initial?.road && <>
                   <b>{districts[region(initial)].name} · {locations[current(initial).kind]}</b>
+                  <PowerList r={g.r} player={options.player} select={slot=>{
+                    if(g.armedMove) return;
+                    equipMove(g.r,slot);
+                    if(g.r.phase==="ready") g.save(g.r);
+                    set(hud(g));
+                  }}/>
+                  {initial.road.foe.tactic && <p>{initial.road.foe.tactic} · {tactics[initial.road.foe.tactic]}</p>}
                   <p>{initial.road.blade} · {blades[initial.road.blade]}</p>
                   {initial.road.relics.map(k=><p key={k}>{k} · {relics[k]}</p>)}
                 </>}
                 {practice ? <p>Test serves repeat without using charges or changing your run.</p> :
                   trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
                 <p>
-                  Move sideways to block. Tap or press Space to drive. Flick up
+                  Move sideways to block. Press Space to drive. {initial?.road&&"Hold Shift for normal mouse strokes. E arms a charged shot."} Flick up
                   to smash, diagonally up to loop or down to push. Time the
                   stroke after the bounce.
                 </p>
                 <p>
-                  F locks the opposite face for one contact. Select a charge
+                  Right-click or F locks the opposite face for one contact. Select a charge
                   with 1–4 or fuse two balls before serving. Each side can
                   launch one powered ball per rally. Win after four returns
                   to earn another ball if you have room.

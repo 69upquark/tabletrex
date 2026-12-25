@@ -1,4 +1,5 @@
 'use client';
+import { enableSound } from './courtSound.mjs';
 import { useState, useEffect } from 'react';
 import { Roster, roster, tactics } from './Roster';
 import Link from 'next/link';
@@ -41,6 +42,7 @@ const defaults = {
   interval: 1.6,
   hand: 1,
   sensitivity: 1,
+  volume: .55,
   contrast: false,
   red: true,
 };
@@ -156,7 +158,8 @@ export default function Lobby() {
           setGear(stored);
         const prefs = JSON.parse(localStorage.getItem('rl-settings'));
         if (prefs && [1, -1].includes(prefs.hand) && [0.65, 1, 1.45].includes(prefs.sensitivity))
-          update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast });
+          update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast,
+            volume: [0,.3,.55,1].includes(prefs.volume) ? prefs.volume : .55 });
       } catch {}
       const link = location.hash.match(/^#drill=(\d{1,9})(?:-(10|[0-9]))?$/);
       if (location.hash === '#combat') show('combat');
@@ -197,7 +200,8 @@ export default function Lobby() {
     show('home');
   };
   return (
-    <main className={'rl rl-' + screen}>
+    <main className={'rl rl-' + screen} onPointerDownCapture={options.volume ? enableSound : undefined}
+      onKeyDownCapture={options.volume ? enableSound : undefined}>
       {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} friends={() => online('combat')} /> : screen === 'rogue' ? (
         <RogueCourt options={{...options, red:gear?.red!==false}} pick={pick} exit={home} friends={() => online('rogue')} />
       ) : screen === 'online' ? (
@@ -363,18 +367,20 @@ export default function Lobby() {
                     {choose('Hand', 'hand', [1, -1], ['Right', 'Left'])}
                     {choose('Sensitivity', 'sensitivity', [0.65, 1, 1.45], ['Low', 'Normal', 'High'])}
                     {choose('Ball size', 'contrast', [false, true], ['Standard', 'Large'])}
+                    {choose('Court sounds', 'volume', [0,.3,.55,1], ['Off','Quiet','Normal','Loud'])}
                     <p>
                       Move the mouse or drag to block. Hold and release to drive. Brush up for topspin.
-                      Use WASD to move, Q/E to tilt, F to flip and Space to serve.
+                      Use WASD to move, Q/E to tilt, right-click or F to flip and Space to serve.
+                      In Road to Legend, Q cycles power shots and left-click arms a charged return.
                     </p>
                     <button
                       className="rl-primary"
                       onClick={() => {
-                        const { hand, sensitivity, contrast } = options;
+                        const { hand, sensitivity, contrast, volume } = options;
                         try {
                           localStorage.setItem(
                             'rl-settings',
-                            JSON.stringify({ hand, sensitivity, contrast }),
+                            JSON.stringify({ hand, sensitivity, contrast, volume }),
                           );
                         } catch {}
                         home();

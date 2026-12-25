@@ -12,6 +12,7 @@ import {
   advance,
   take,
 } from "./combat.mjs";
+import { PowerTraining } from "./PowerShots";
 import RoadMap from "./RoadMap";
 import { startRoad, afterPick, current, leave, claim, bank, complete, districts, region } from "./road.mjs";
 import { possible } from "./fusion.mjs";
@@ -116,7 +117,7 @@ function Card({ item }) {
     </>
   );
 }
-function Offers({ r, act }) {
+function Offers({ r, act, player }) {
   const [index, choose] = useState(-1),
     [slot, select] = useState(""),
     [discard, drop] = useState([]);
@@ -129,6 +130,7 @@ function Offers({ r, act }) {
     select("");
   };
   const full = r.offers.filter((o) => o.sold).length >= 2;
+  if(index===-2) return <PowerTraining {...{r,act,player}} close={reset}/>;
   if (item) {
     const { type, name } = item,
       need = type === "pack" ? Math.max(0, r.pocket.length - 2) : 0;
@@ -211,7 +213,10 @@ function Offers({ r, act }) {
           </button>
         ))}
       </div>
-      {!shop && r.road && <button onClick={()=>act(bank)}>Skip reward · +3 coins</button>}
+      {!shop && r.road && <div className="rc-tools">
+        <button onClick={()=>choose(-2)}>Train a power shot</button>
+        <button onClick={()=>act(bank)}>Skip reward · +3 coins</button>
+      </div>}
       {shop && (
         <button className="rl-primary" onClick={() => act(r.road ? leave : advance)}>
           Leave shop →
@@ -220,9 +225,9 @@ function Offers({ r, act }) {
     </>
   );
 }
-function Intermission({ r, act }) {
+function Intermission({ r, act, player }) {
   if (r.phase === "draft" || r.phase === "shop")
-    return <Offers r={r} act={act} />;
+    return <Offers r={r} act={act} player={player} />;
   const available = possible(r.pocket).length > 0;
   if (r.phase === "route")
     return (
@@ -424,7 +429,7 @@ export default function Combat({ options, exit, pick, friends }) {
             <button onClick={exit}>Back to lobby</button>
           </div>
         ) : (
-          <Intermission r={r} act={act} />
+          <Intermission r={r} act={act} player={options.player} />
         )}
       </section>
       {confirm && (

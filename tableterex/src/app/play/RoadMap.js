@@ -1,4 +1,6 @@
 import { useState, useRef, useEffect } from "react";
+import { PowerList } from "./PowerShots";
+import { equipMove, technique } from "./techniques.mjs";
 import { Portrait, Roster } from "./Roster";
 import { BuildGuide } from "./Fusion";
 import BallGallery from "./BallGallery";
@@ -6,6 +8,7 @@ import { Glyph, Orb } from "./CombatHud";
 import { elements, floors, trials, rubbers, perks } from "./combat.mjs";
 import {
   battle,
+  tactics,
   briefing,
   difficulty,
   blades,
@@ -89,6 +92,7 @@ function Headquarters({ r, act, close, reset, options, pick, legacy }) {
           </button>
         </div>
         <Roster label="Your player" value={options.player} choose={pick} />
+        <PowerList r={r} player={options.player} select={slot=>act(equipMove,slot)}/>
         <h4>Racket · {w.blade}</h4>
         {fresh ? (
           <div className="rt-blades">
@@ -221,6 +225,8 @@ function Destination({ r, node, allowed, go, refocus, area }) {
             )}
           </p>
         )}
+        {foe?.tactic && <p className="ps-tactic"><b>{foe.tactic}</b> · {tactics[foe.tactic]}
+          {foe.boss && " At half HP, every serve is powered and attacks go wider."}</p>}
         {foe && (
           <div className="rt-prize">
             +{foe.prize} coins ·{" "}
@@ -374,6 +380,9 @@ export default function RoadMap({
             Balls & fusion
           </button>
           <button onClick={() => browse(r.pocket[0] || "Fire")}>Ball gallery</button>
+          <button className="ps-map" onClick={()=>open("hq")}>
+            <Glyph name={technique(options.player).color}/> Power · {technique(options.player,w.selected).name}
+          </button>
           <button onClick={friends}>Multiplayer ↗</button>
         </div>
       </div>
