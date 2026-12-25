@@ -127,10 +127,13 @@ export const trials = [
   ["High stakes", "Every rally starts at 25 damage.", "Volt", "Fire"],
   ["Blackout", "Every rival serve is fused. Win longer rallies for bonus damage.", "Echo", "Ice"],
 ];
+const owns = (r, name) => r.road?.relics.includes(name);
 export function trial(r) {
+  if (r.road) return trials[r.road.foe?.rule] || null;
   return r.lap ? trials[(r.floor + r.lap - 1) % trials.length] : null;
 }
 export function rivalFor(r, floor = r.floor) {
+  if (r.road?.foe) return r.road.foe;
   const rival = floors[floor];
   if (!r.lap) return rival;
   const [, , a, b] = trial({ ...r, floor });
@@ -214,6 +217,11 @@ function damage(r, i, amount, reason, ignore = false) {
   p.shield -= blocked;
   const loss = Math.min(p.hp, amount - blocked);
   p.hp -= loss;
+  if (!i && !p.hp && owns(r,"Phoenix Feather") && !r.road.revived) {
+    p.hp = 15;
+    r.road.revived = true;
+    reason = "Phoenix Feather";
+  }
   if (i) r.stats.dealt += loss;
   const event = { id: r.id + "-" + r.events.length, i, loss, blocked, reason };
   r.events.push(event);
@@ -225,6 +233,7 @@ function opening(r) {
   r.guarded = [false, false];
   r.chip = [0, 0];
   r.returns = 0;
+  r.coldBlock = false;
   r.last = null;
   r.enchants = [{}, {}];
   r.chain = [0, 0];
@@ -232,6 +241,8 @@ function opening(r) {
   r.lotus = [false, false];
   r.shot = null;
   if (trial(r)?.[0] === "Fortress") r.team[1].shield = 7;
+  if (r.road && !r.point) r.team[0].shield =
+    (r.road.blade === "Allround" ? 5 : 0) + (owns(r,"Dragon Scale") ? 12 : 0);
   r.result = null;
 }
 export function begin(r) {
@@ -294,7 +305,7 @@ export function land(r, b) {
   s.wide = Math.abs(b.x) > .45;
   const rule = trial(r)?.[0];
   if (rule === "Rush") b.vz *= 1.12;
-  if (rule === "Crosswind") b.vx = (b.vx || 0) + (r.returns % 2 ? .76 : -.76);
+  if (rule === "Crosswind" && !(s.i && owns(r,"Windbreaker"))) b.vx = (b.vx || 0) + (r.returns % 2 ? .76 : -.76);
   const fx = powers[s.tag];
   if (!fx) return;
   Object.assign(r.enchants[s.i], fx);
@@ -311,7 +322,8 @@ export function land(r, b) {
 export function reachFor(r, i, rubber, radius) {
   const fx = powers[r.shot?.tag];
   const extra = (rubber === "Magnet" && !fx?.silence ? .035 : 0) + (r.enchants?.[i]?.reach || 0) / 1000;
-  return (radius + extra) * (1 - (fx?.narrow || 0) / 100);
+  const control = !i && r.road?.blade === "Willow" ? .012 : 0;
+  return (radius + extra + control) * (1 - (fx?.narrow || 0) / 100);
 }
 function cleanse(p) {
   p.burn = p.heat = p.frost = p.poison = p.stacks = 0;
@@ -339,6 +351,10 @@ export function contact(r, i, face, stroke, incoming, exit, b) {
     rubber = fx.silence ? "Standard" : p[face],
     block = stroke === "Block",
     smash = stroke === "Smash";
+  if (!i && block && owns(r,"Cold Snap") && !r.coldBlock) {
+    p.frost = 0;
+    r.coldBlock = true;
+  }
   if (fx.venomHit) poison(p, fx.venomHit);
   if (p.pool && Math.hypot(p.pool.x - b.x, p.pool.z - b.z) <= 0.18) poison(p);
   if (block && rubber === "Lotus" && !r.lotus[i]) {
@@ -389,6 +405,23 @@ export function contact(r, i, face, stroke, incoming, exit, b) {
     frozen: !!r.team[1 - i].frost,
   };
 }
+function roadBonus(r, winner, strike) {
+  const w = r.road;
+  if (!w) return 0;
+  let amount = owns(r,"Glass Blade") ? 7 : 0;
+  if (winner) return amount;
+  if (owns(r,"Golden Paddle") && r.returns >= 4) r.coins += 2;
+  if (owns(r,"Corner Pocket") && strike?.wide) r.coins += 2;
+  if (owns(r,"Long Game")) amount += 12 * Math.floor(r.returns / 6);
+  if (owns(r,"Rex’s Crown") && r.team[0].hp < 25) amount += 16;
+  if (owns(r,"Counterweight") && strike?.stroke === "Block") amount += 12;
+  if (w.blade === "Carbon" && strike?.smash) amount += 9;
+  if (w.blade === "Titan" && w.firstWin) amount += 12;
+  w.firstWin = false;
+  if (strike?.face) amount += 4 * w[strike.face];
+  if (["Loop","Push"].includes(strike?.stroke)) amount += w.spin * 8;
+  return amount;
+}
 export function settle(r, winner, cause, fault = false) {
   if (r.phase !== "live") return;
   const a = r.team[winner],
@@ -405,7 +438,7 @@ export function settle(r, winner, cause, fault = false) {
   const mult = shatter ? 2.5 : fire ? 2 : 1;
   const bonus = fault
     ? 0
-    : (a.mag === 3 ? 15 : 0) +
+    : roadBonus(r, winner, strike) + (a.mag === 3 ? 15 : 0) +
       (direct?.bonus || 0) + r.chain[winner] +
       (r.returns ? fx.rally || 0 : 0) +
       (strike?.smash ? fx.smash || 0 : 0) +
@@ -428,6 +461,8 @@ export function settle(r, winner, cause, fault = false) {
   Object.assign(event, { base, bonus, mult, cause });
   if (!fault) {
     const recovery = (strike?.rubber === "Vampire" ? (d.poison ? 15 : 10) : 0) +
+      (!winner && owns(r,"Blood Sponge") && r.returns >= 4 ? 6 : 0) +
+      (!winner && r.road?.blade === "Cedar" && strike?.stroke === "Block" ? 4 : 0) +
       (fx.lifesteal || 0) + (a.shield && a.perks.includes("Rooted") ? 8 : 0);
     if (recovery) event.heal = heal(r, winner, recovery);
     const rescue = r.enchants[1 - winner].rescue;
@@ -470,17 +505,19 @@ function finish(r, winner, event, played = true) {
     ? "lost"
     : r.team[1].hp
       ? "settled"
-      : r.floor === floors.length - 1
+      : !r.road && r.floor === floors.length - 1
         ? "won"
         : "ko";
-  if (r.phase === "ko") r.coins += 6;
+  if (!r.road && r.phase === "ko") r.coins += 6;
 }
 function offers(r, shop) {
   const p = r.team[0],
     available = Object.keys(rubbers).filter((k) => ![p.FH, p.BH].includes(k));
   const skills = Object.keys(perks).filter((k) => !p.perks.includes(k));
   const balls = basics.slice();
-  return (shop ? ["rubber", "pack", "rubber"] : ["rubber", "pack", "perk"]).map(
+  const items = shop ? ["rubber", "pack", "rubber"] : ["rubber", "pack", "perk"];
+  if (!shop && owns(r,"Loaded Coin")) items.push("perk");
+  return items.map(
     (type) => {
       const list =
         type === "rubber" ? available : type === "perk" ? skills : balls;

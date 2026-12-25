@@ -12,6 +12,8 @@ import {
   advance,
   take,
 } from "./combat.mjs";
+import RoadMap from "./RoadMap";
+import { startRoad, afterPick, current, leave, claim, bank, complete, districts, region } from "./road.mjs";
 import { possible } from "./fusion.mjs";
 import { kits } from "./combatKits.mjs";
 import { BuildGuide, RecipePicker } from "./Fusion";
@@ -21,20 +23,27 @@ import { Roster } from "./Roster";
 import { Glyph, Orb, Sheet } from "./CombatHud";
 
 const key = "tt-combat-v1";
+const campaign = "tt-road-v1";
+const record = "tt-road-career";
 export function checkpoint(r) {
   try {
-    localStorage.setItem(key, JSON.stringify(r));
+    localStorage.setItem(r.road ? campaign : key, JSON.stringify(r));
+    if (r.road?.career.best) localStorage.setItem(record, JSON.stringify(r.road.career));
     if (r.phase === "won") localStorage.setItem("tt-combat-champion", "1");
   } catch {}
 }
-function starter() {
+function starter(lap = 0) {
   const run = createRun();
   selectKit(run, kits.Fire, "Fire", "Ice");
+  let career;
+  try { career = JSON.parse(localStorage.getItem(record)) || {}; } catch {}
+  startRoad(run, career);
+  run.lap = lap;
   return run;
 }
-function restore() {
+function restore(slot=campaign) {
   try {
-    const r = JSON.parse(localStorage.getItem(key));
+    const r = JSON.parse(localStorage.getItem(slot));
     // A saved fight on the old fifth floor is already facing Rex.
     if (r?.version === 1) {
       if (r.floor === 4) r.floor = floors.findIndex((f) => f.name === "Rex");
@@ -48,7 +57,7 @@ function restore() {
     )
       return r;
   } catch {}
-  return starter();
+  return slot === key ? null : starter();
 }
 function Build({ r }) {
   const p = r.team[0];
@@ -172,7 +181,7 @@ function Offers({ r, act }) {
           <p>
             {shop
               ? "Balance after purchase · " + (r.coins - item.cost)
-              : "Free floor reward"}
+              : "Free match reward"}
           </p>
           <button
             className="rl-primary"
@@ -202,8 +211,9 @@ function Offers({ r, act }) {
           </button>
         ))}
       </div>
+      {!shop && r.road && <button onClick={()=>act(bank)}>Skip reward · +3 coins</button>}
       {shop && (
-        <button className="rl-primary" onClick={() => act(advance)}>
+        <button className="rl-primary" onClick={() => act(r.road ? leave : advance)}>
           Leave shop →
         </button>
       )}
@@ -244,7 +254,7 @@ function Intermission({ r, act }) {
       </>
     );
   return <RecipePicker pocket={r.pocket} label="Fuse & continue · +2 coins"
-    close={() => act(advance)} confirm={key => act(advance, key)} />;
+    close={() => act(r.road ? leave : advance)} confirm={key => act(r.road ? leave : advance, key)} />;
 }
 function MapScreen({ r, start, act, children, gallery, browse, practice }) {
   const [view, focus] = useState(r.floor);
@@ -296,13 +306,14 @@ function MapScreen({ r, start, act, children, gallery, browse, practice }) {
   );
 }
 export default function Combat({ options, exit, pick, friends }) {
+  const [classic] = useState(()=>restore(key));
   const [gallery, browse] = useState(null);
   const [demo, practice] = useState(null);
   const [r, set] = useState(restore),
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
-  const fresh = () => {
-    const next = starter();
+  const fresh = (lap = 0) => {
+    const next = starter(typeof lap === "number" ? lap : 0);
     checkpoint(next);
     set(next);
     ask(false);
@@ -310,10 +321,11 @@ export default function Combat({ options, exit, pick, friends }) {
   const act = (fn, ...args) => {
     const next = structuredClone(r);
     fn(next, ...args);
+    if (next.road) afterPick(next);
     checkpoint(next);
     set(next);
   };
-  const map = ["ready", "settled", "intro"].includes(r.phase);
+  const map = ["map", "ready", "settled", "intro"].includes(r.phase);
   const end = ["won", "lost", "ko"].includes(r.phase);
   if (demo) return <CombatMatch practice={demo} options={options}
     exit={() => { browse(demo); practice(null); }} />;
@@ -329,6 +341,12 @@ export default function Combat({ options, exit, pick, friends }) {
         }}
       />
     );
+  if (r.road && map && !confirm) return <RoadMap
+    key={r.seed+"-"+complete(r)}
+    {...{r,act,play,exit,friends,options,pick,gallery,browse,practice}}
+    legacy={classic?.id ? ()=>set(restore(key)) : null}
+    reset={()=>ask(true)} />;
+  const wave = r.road && current(r)?.kind === "street" && !r.road.wave;
   return (
     <div className="rc-screen">
       <header>
@@ -337,7 +355,8 @@ export default function Combat({ options, exit, pick, friends }) {
         </button>
         <span>Roguelike Combat</span>
         <button className="rl-fight-link" onClick={friends}>Multiplayer</button>
-        {r.id > 0 && !end && <button onClick={() => ask(true)}>New run</button>}
+        {!r.road ? <button onClick={()=>set(restore())}>Road to Legend</button> :
+          r.id > 0 && !end && <button onClick={() => ask(true)}>New run</button>}
       </header>
       <section>
         <h2>
@@ -350,19 +369,20 @@ export default function Combat({ options, exit, pick, friends }) {
                 workshop: "Workshop / Fusion",
                 won: "Champion",
                 lost: "Run over",
-                ko: "Floor clear",
+                ko: r.road ? "Match won" : "Floor clear",
               }[r.phase]}
         </h2>
         {(!map || r.id > 0) && <Build r={r} />}
+        {r.road && r.phase==="draft" && <div className="rc-tip">{r.road.note}</div>}
         {map ? (
-          <MapScreen key={r.seed} r={r} act={act} start={() => play(true)}
+          r.road ? null : <MapScreen key={r.seed} r={r} act={act} start={() => play(true)}
             gallery={gallery} browse={browse} practice={practice}>
             <Roster label="Your player" value={options.player} choose={pick} />
           </MapScreen>
         ) : end ? (
           <div className="rc-result rc-glass">
             <small>
-              Floor 0{r.floor + 1} · {floors[r.floor].name}
+              {r.road ? districts[region(r)].name+" · Stop "+Math.min(40,complete(r)+1) : "Floor 0"+(r.floor+1)} · {floors[r.floor].name}
             </small>
             <strong>
               {r.team[0].hp} HP <span> / </span> {r.team[1].hp} HP
@@ -372,9 +392,9 @@ export default function Combat({ options, exit, pick, friends }) {
             </p>
             {r.phase === "ko" ? (
               <>
-                <b>+6 Club Coins</b>
-                <button className="rl-primary" onClick={() => act(draft)}>
-                  Pick reward →
+                <b>{wave?"Street Cup · 1 / 2":"+"+(r.road?.foe.prize ?? 6)+" Club Coins"}</b>
+                <button className="rl-primary" onClick={() => act(r.road ? claim : draft)}>
+                  {wave?"Next opponent":r.road&&current(r).kind==="boss"?"Claim title":"Pick reward"} →
                 </button>
               </>
             ) : (
@@ -383,15 +403,21 @@ export default function Combat({ options, exit, pick, friends }) {
                   {r.stats.dealt} damage dealt · {r.stats.longest} best rally ·{" "}
                   {r.stats.rallies} rallies
                 </p>
-                {r.phase === "won" && <>
+                {r.road && <p>{complete(r)} / 40 stops · {r.road.relics.length} relics · {r.road.career.best || 0} career titles</p>}
+                {r.phase === "won" && r.road && <>
+                  <b>Legend {(r.lap||0)+1} unlocked</b>
+                  <p>New route, tougher opponents and fused serves in every match.</p>
+                  <button className="rl-primary" onClick={()=>fresh((r.lap||0)+1)}>Play Legend {(r.lap||0)+1} →</button>
+                </>}
+                {r.phase === "won" && !r.road && <>
                   <b>Champion badge earned</b>
                   <p>Keep your build, restore HP and face fused serves with a new rule on every floor.</p>
                   <button className="rl-primary" onClick={() => act(climb)}>
                     Continue climb · Lap {(r.lap || 0) + 1} →
                   </button>
                 </>}
-                <button className="rl-primary" onClick={fresh}>
-                  New run
+                <button className="rl-primary" onClick={()=>r.road?fresh():set(restore())}>
+                  {r.road?"New run":"Road to Legend"}
                 </button>
               </>
             )}

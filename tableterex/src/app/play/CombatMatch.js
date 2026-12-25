@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { Duel } from "./combatEngine.mjs";
 import { dt, interpolate, clamp } from "./simulation.mjs";
 import { elements, charge, pot, floors, rubbers, trial, perks } from "./combat.mjs";
+import { districts, region, complete, current, locations, blades, relics } from "./road.mjs";
 import { court } from "./court";
 import { loadClub } from "./club";
 import { combatFX } from "./combatFX";
@@ -195,7 +196,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       </div>
       <div className="rc-center">
         <button aria-label="Pause" onClick={() => pause(true)}>
-          {practice ? "Practice" : "Floor 0" + (initial.floor + 1)} <span aria-hidden="true">Ⅱ</span>
+          {practice ? "Practice" : initial.road ? "Stop " + (complete(initial)+1) : "Floor 0" + (initial.floor + 1)} <span aria-hidden="true">Ⅱ</span>
         </button>
         <b>
           Rally damage <span>{ui.pot}</span>
@@ -251,6 +252,11 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
             </h3>
             {menu === "pause" && (
               <>
+                {initial?.road && <>
+                  <b>{districts[region(initial)].name} · {locations[current(initial).kind]}</b>
+                  <p>{initial.road.blade} · {blades[initial.road.blade]}</p>
+                  {initial.road.relics.map(k=><p key={k}>{k} · {relics[k]}</p>)}
+                </>}
                 {practice ? <p>Test serves repeat without using charges or changing your run.</p> :
                   trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
                 <p>

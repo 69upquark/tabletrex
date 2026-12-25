@@ -133,7 +133,7 @@ export class Duel extends Rally {
       frozen = this.r.team[0].frost > 0;
     const dx =
       (this.aimX - p.x) * (1 - Math.exp(-dt / (frozen ? 0.074 : 0.024)));
-    p.x += clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1);
+    p.x += clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1) * (this.r.road?.blade === "Balsa" ? 1.12 : 1);
     if (
       !this.manual &&
       this.time - this.swingTime > 0.21 &&
@@ -159,7 +159,7 @@ export class Duel extends Rally {
     super.launchServe(this.serving ? -1 : 1);
     if (this.serving) {
       this.botTime = this.time;
-      this.ball.vx = (this.random() - 0.5) * (0.79 + 0.19 * r.floor);
+      this.ball.vx = (this.random() - 0.5) * (0.79 + 0.19 * (r.road?.foe.level ?? r.floor));
     } else this.manual = false;
     this.hitAt = this.time;
     this.predictAfter = 0.135 + this.random() * 0.06;
@@ -168,7 +168,7 @@ export class Duel extends Rally {
     const b = this.ball,
       bot = this.bot,
       r = this.r,
-      n = r.floor;
+      n = r.road?.foe.level ?? r.floor;
     const slow = r.team[1].frost > 0;
     if (
       this.side < 0 &&
@@ -221,7 +221,7 @@ export class Duel extends Rally {
     bot.prep = this.botTarget
       ? clamp(1 - (b.z - bot.z) / Math.max(0.1, -b.vz * 0.32), 0, 1)
       : 0;
-    if (this.botTarget) bot.backhand = floors[n].BH !== "Standard";
+    if (this.botTarget) bot.backhand = r.team[1].BH !== "Standard";
   }
   face(i) {
     return i
@@ -239,6 +239,7 @@ export class Duel extends Rally {
     const b = this.ball,
       r = this.r,
       n = r.floor,
+      level = r.road?.foe.level ?? n,
       dir = i ? 1 : -1,
       incoming = speed(b),
       face = this.face(i);
@@ -250,7 +251,7 @@ export class Duel extends Rally {
       const wide = this.random() < (rage ? 0.8 : 0.21);
       aim =
         (this.random() < 0.5 ? -1 : 1) *
-        (wide ? 0.34 + n * 0.056 : this.random() * (0.32 + n * 0.065));
+        (wide ? 0.34 + level * 0.056 : this.random() * (0.32 + level * 0.065));
       stroke = [
         "Block",
         "Smash",
@@ -283,7 +284,7 @@ export class Duel extends Rally {
     b.spin =
       dir *
       (push ? -89 : loop ? 183 : smash ? 135 : stroke === "Block" ? 24 : 86);
-    b.sideSpin = aim * 52;
+    b.sideSpin = aim * 52 * (!i && (loop || push) ? 1 + (r.road?.spin || 0) * .15 : 1);
     b.roll = 0;
     // Nominal ballistic launch. Off-centre contacts, spin, drag and the net
     // still determine the landing, including long balls and failed smashes.
@@ -309,7 +310,7 @@ export class Duel extends Rally {
     this.botTarget = null;
     this.hitAt = this.time;
     this.predictAfter =
-      [0.225, 0.18, 0.16, 0.151, 0.145, 0.139][n] + this.random() * 0.05;
+      [0.225, 0.18, 0.16, 0.151, 0.145, 0.139][level] + this.random() * 0.05;
     this.side = dir;
     this.bounces = 0;
     this.netTouch = false;
