@@ -45,8 +45,22 @@
   align-items:center;
 }
 .arena header {gap:20px;z-index:2}
-.arena-brand {font-size:clamp(19px,1.65vw,30px);font-weight:950;letter-spacing:-.06em;transform:skewX(-12deg);margin-right:auto}
-.arena-brand span,.rl .arena h1 span {color:var(--hot)}
+.arena-brand {
+  display:flex;
+  align-items:center;
+  gap:clamp(7px, .8vw, 16px);
+  margin-right:auto;
+  font-size:clamp(19px,1.65vw,30px);
+  font-weight:950;
+  letter-spacing:-.045em;
+}
+.arena-brand img {
+  height:clamp(32px, 5.7vh, 54px);
+  width:auto;
+  filter:drop-shadow(0 2px 5px #0005);
+}
+.arena-brand > span {transform:skewX(-12deg)}
+.arena-brand span span,.rl .arena h1 span {color:var(--hot)}
 .arena header a {font-weight:700;color:#d3e1f4;font-size:14px}
 .arena header button {padding:0;width:44px;min-height:44px;background:#101b2ec9;border-color:var(--hairline)}
 .arena-main {min-height:0;height:100%;justify-content:space-between;max-width:1720px;width:100%;margin:0 auto}
@@ -118,6 +132,8 @@
 @media(max-width:740px) and (orientation:portrait), (max-aspect-ratio: 4/5) {
   .arena {min-height:660px;padding: max(10px,env(safe-area-inset-top)) 4.5vw max(10px,env(safe-area-inset-bottom))}
   .arena header {gap:12px}
+  .arena-brand {font-size:clamp(16px,4.9vw,19px)}
+  .arena-brand img {height:clamp(28px,9vw,40px)}
   .arena header button {width:40px;min-height:40px}
   .arena-main {flex-direction:column-reverse;position:relative;padding:6px 0 14px}
   .arena-menu {width:100%;max-width:560px}

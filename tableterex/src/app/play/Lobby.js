@@ -2,6 +2,7 @@
 import { useState, useEffect } from 'react';
 import { Roster, roster, tactics } from './Roster';
 import Link from 'next/link';
+import Image from 'next/image';
 import dynamic from 'next/dynamic';
 
 const loading = () => (
@@ -214,7 +215,11 @@ export default function Lobby() {
       ) : screen === 'home' ? (
         <div className="arena" aria-busy={!ready}>
           <header>
-            <div className="arena-brand">TABLETRE<span>X</span></div>
+            <div className="arena-brand">
+              <Image src="/images/tableterex-logo.webp" width={792} height={458}
+                alt="" draggable={false} loading="eager" unoptimized />
+              <span>TABLETRE<span>X</span></span>
+            </div>
             <Link href="/" prefetch={false}>Store ↗</Link>
             <button disabled={!ready} onClick={() => show('settings')} aria-label="Settings"><Icon name="settings" /></button>
           </header>

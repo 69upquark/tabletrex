@@ -16,6 +16,17 @@ function part(parent, geometry, color, x = 0, y = 0, z = 0) {
 function box(g, c, w, h, d, ...xyz) {
   return part(g, new T.BoxGeometry(w, h, d), c, ...xyz);
 }
+function wallLogo(scene) {
+  // The hall mural already carries the wordmark. Mount the store mascot
+  // beside it, just in front of the painted surface at z = -5.485 m.
+  const map = new T.TextureLoader().load('/images/tableterex-logo.webp');
+  map.colorSpace = T.SRGBColorSpace;
+  const paint = new T.MeshBasicMaterial({
+    map, color: 0xe5d4c4, transparent: true, opacity: .88, depthWrite: false,
+  });
+  const width = .72;
+  return part(scene, new T.PlaneGeometry(width, width * 458 / 792), paint, -2.07, .975, -5.47);
+}
 function oval(g, c, w, h, d, ...xyz) {
   const m = part(g, new T.SphereGeometry(1, 24, 16), c, ...xyz);
   m.scale.set(w, h, d);
@@ -271,7 +282,7 @@ export function court(canvas, options, source, preview = false) {
     }
   }
   paint(1);
-  let draw, replay, partner;
+  let draw, replay, partner, mascot;
   if (preview === 'player') {
     const play = athlete(club, 'Kai');
     const actor = find('RallyRig').parent;
@@ -314,6 +325,7 @@ export function court(canvas, options, source, preview = false) {
     };
   } else {
     scene.add(club.scene);
+    mascot = wallLogo(scene);
     softShadow(scene, 3.8, 5.4, 0.64).position.y = -0.758;
     const shoes = ['L', 'R'].map((side) => ({
       foot: find('Foot' + side),
@@ -513,6 +525,12 @@ export function court(canvas, options, source, preview = false) {
     const w = canvas.clientWidth || 1,
       h = canvas.clientHeight || 1;
     camera.aspect = w / h;
+    // Leave space under the wide Combat meters in landscape.
+    if (mascot && options.combatFX) {
+      const wide = camera.aspect > 1.61 || (w > h && h < 550);
+      mascot.position.y = wide ? .635 : .975;
+      mascot.scale.setScalar(wide ? .86 : 1);
+    }
     camera.fov = preview === 'player' ? Math.max(33, Math.atan(.23 / camera.aspect) * 115) : preview
       ? Math.max(34, Math.atan(0.19 / (0.55 * camera.aspect)) * 115)
       : Math.max(36.5, Math.atan(0.59 / camera.aspect) * 115);
