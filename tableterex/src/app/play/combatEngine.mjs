@@ -2,6 +2,7 @@ import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
 import { fuseSlots } from "./fusion.mjs";
 import {
   begin,
+  createRun,
   serving,
   land,
   launch,
@@ -26,6 +27,15 @@ function limit(b, max) {
   b.roll *= w;
 }
 export class Duel extends Rally {
+  static practice(id, options) {
+    const run = createRun(1729);
+    run.pocket = [id];
+    run.loaded = 0;
+    run.team[0].hp = 70; // Leave room to see healing on the first bounce.
+    const duel = new Duel(structuredClone(run), options);
+    duel.practice = run;
+    return duel;
+  }
   constructor(run, options, checkpoint = () => {}) {
     super({
       ...options,
@@ -79,7 +89,7 @@ export class Duel extends Rally {
     }
   }
   load(i) {
-    if (this.phase !== "serve" || i >= this.r.pocket.length) return;
+    if (this.practice || this.phase !== "serve" || i >= this.r.pocket.length) return;
     this.r.loaded = i === this.r.loaded ? -1 : i;
     this.save(this.r);
   }
@@ -343,6 +353,14 @@ export class Duel extends Rally {
       this.bot.prep *= 0.94;
       this.bot.stride *= 0.95;
       if ((this.wait -= dt) <= 0) {
+        if (this.practice) {
+          const next = structuredClone(this.practice);
+          next.id = r.id;
+          this.r = next;
+          this.seed = next.ai;
+          this.prepare(false);
+          return;
+        }
         if (["ready", "settled"].includes(r.phase)) this.prepare();
         else this.phase = "done";
       }

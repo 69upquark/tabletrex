@@ -15,6 +15,7 @@ import {
 import { possible } from "./fusion.mjs";
 import { kits } from "./combatKits.mjs";
 import { BuildGuide, RecipePicker } from "./Fusion";
+import BallGallery from "./BallGallery";
 import CombatMatch from "./CombatMatch";
 import { Roster } from "./Roster";
 import { Glyph, Orb, Sheet } from "./CombatHud";
@@ -245,13 +246,13 @@ function Intermission({ r, act }) {
   return <RecipePicker pocket={r.pocket} label="Fuse & continue · +2 coins"
     close={() => act(advance)} confirm={key => act(advance, key)} />;
 }
-function MapScreen({ r, start, act, children }) {
+function MapScreen({ r, start, act, children, gallery, browse, practice }) {
   const [view, focus] = useState(r.floor);
-  const [guide, show] = useState(false);
+  const [guide, show] = useState(null);
   const rivals = floors.map((_, i) => rivalFor(r, i));
   const f = rivals[view];
   const rule = trial({ ...r, floor: view });
-  if (guide) return <BuildGuide r={r} act={act} close={() => show(false)} />;
+  if (guide) return <BuildGuide r={r} act={act} pair={guide} close={() => show(null)} />;
   return (
     <>
       {children}
@@ -280,11 +281,14 @@ function MapScreen({ r, start, act, children }) {
         {rule ? <>{elements[f.element][2]}<br/><b>{rule[0]}</b> · {rule[1]}</> : f.tip}
       </div>
       <div className="rc-tools">
-        <button onClick={() => show(true)}>Balls & fusion · {r.id ? "8 × 8" : r.pocket.join(" + ")}</button>
+        <button onClick={() => show([])}>Balls & fusion · {r.id ? "8 × 8" : r.pocket.join(" + ")}</button>
+        <button onClick={() => browse(r.pocket[0] || "Fire")}><Orb name="FireGale" /> Ball gallery</button>
         {!r.id && <button aria-pressed={!!r.lap} onClick={() => act(toggleTrial)}>
           Challenge · {r.lap ? "On" : "Off"}
         </button>}
       </div>
+      {gallery && <BallGallery initial={gallery} close={() => browse(null)} onPractice={practice}
+        onBuild={r.id ? null : pair => { browse(false); show(pair); }} />}
       <button className="rl-primary" onClick={start}>
         {r.id ? "Continue" : "Start run"} · {floors[r.floor].name} →
       </button>
@@ -292,6 +296,8 @@ function MapScreen({ r, start, act, children }) {
   );
 }
 export default function Combat({ options, exit, pick, friends }) {
+  const [gallery, browse] = useState(null);
+  const [demo, practice] = useState(null);
   const [r, set] = useState(restore),
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
@@ -309,6 +315,8 @@ export default function Combat({ options, exit, pick, friends }) {
   };
   const map = ["ready", "settled", "intro"].includes(r.phase);
   const end = ["won", "lost", "ko"].includes(r.phase);
+  if (demo) return <CombatMatch practice={demo} options={options}
+    exit={() => { browse(demo); practice(null); }} />;
   if (live)
     return (
       <CombatMatch
@@ -347,7 +355,8 @@ export default function Combat({ options, exit, pick, friends }) {
         </h2>
         {(!map || r.id > 0) && <Build r={r} />}
         {map ? (
-          <MapScreen key={r.seed} r={r} act={act} start={() => play(true)}>
+          <MapScreen key={r.seed} r={r} act={act} start={() => play(true)}
+            gallery={gallery} browse={browse} practice={practice}>
             <Roster label="Your player" value={options.player} choose={pick} />
           </MapScreen>
         ) : end ? (

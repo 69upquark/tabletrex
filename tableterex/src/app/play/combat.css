@@ -227,16 +227,20 @@
     0 0.12em 0.25em #0009;
   flex: none;
 }
-.rc-orb.Fire {
-  --tint: #fff4dc !important;
+.rc-orb {
+  background-color: var(--tint);
+  position: relative;
+  isolation: isolate;
+  background-repeat: no-repeat;
 }
-.rc-orb svg {
-  width: 57%;
-  height: 57%;
-  filter: drop-shadow(0 1px 1px #0005);
-}
-.rc-orb:not(.Fire) svg {
-  color: #332337 !important;
+.rc-orb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(ellipse at 28% 20%,#fff9,transparent 15%),
+    radial-gradient(circle at 42% 35%,transparent 36%,#09012375 70%,#edfaff59 83%);
+  box-shadow: inset 0 0 0 1px #ffffff40;
 }
 .rc-sheet {
   border-radius: 55% 55% 16% 16%/74% 74% 9% 9%;
@@ -545,13 +549,7 @@
   background: radial-gradient(closest-side, #522608 77%, transparent 79%), var(--trim);
   box-shadow: 0 0 .8em #ff881088;
 }
-.rc-charges .rc-orb {
-  width: 56%;
-  background: radial-gradient(circle at 35% 15%, #fffdf6, #ede0d0 48%, #987967);
-}
-.rc-charges .rc-orb svg { width: 52%; height: 52%; margin: 0 }
-.rc-charges .rc-orb:not(.Fire) svg { color: var(--tint) !important; filter: drop-shadow(0 1px 1px #221811) }
-.rc-charges button:disabled .rc-orb.Fire svg { display:none }
+.rc-charges .rc-orb { width: 72% }
 .rc-service { white-space: nowrap }
 .rc-service .rl-primary { min-height: 2.25em }
 .rc-match .rc-side button:focus-visible, .rc-match .rc-charges button:focus-visible {

@@ -20,7 +20,7 @@
 .battle-kits strong {font-size:25px;color:var(--tone)}
 .battle-kits span {font-size:14px;font-weight:500;line-height:1.5}
 .rl .battle-kits small {color:white;letter-spacing:.04em;font-size:11px}
-.battle-orb {display:block;width:52px;aspect-ratio:1;flex:none;border-radius:50%;background:radial-gradient(circle at 33% 24%,white 1%,var(--tone) 28%,#040917 104%);box-shadow:inset -2px -3px 6px var(--tone),0 0 22px color-mix(in srgb,var(--tone) 52%,transparent)}
+.battle-kits .rc-orb {width:52px;box-shadow:0 0 22px color-mix(in srgb,var(--tone) 45%,transparent)}
 @media(max-width:700px) {
   .battle-draft {padding:14px}
   .battle-draft section {gap:10px}
@@ -31,6 +31,6 @@
   .rl .battle-kits button {display:grid;grid-template-columns:auto 1fr;text-align:left;gap:4px 16px;padding:13px}
   .battle-kits strong {font-size:18px}
   .battle-kits span,.rl .battle-draft p {font-size:13px;line-height:1.35}
-  .battle-kits .battle-orb {grid-row:span 3;width:36px}
+  .battle-kits .rc-orb {grid-row:span 4;width:42px}
   .battle-versus small {font-size:9px;letter-spacing:.035em}
 }

@@ -1,4 +1,5 @@
 import * as T from "three";
+import { ballFinish } from "./ballFinish";
 import { powers, recipes, bases } from "./fusion.mjs";
 import { elements } from "./combat.mjs";
 
@@ -188,9 +189,12 @@ export function combatFX(scene, club, ball) {
     mesh.setColorAt(i, tint);
   }
   ball.material.transparent = true;
+  const skin = ballFinish(ball.material);
   return ({ t, ball: b, combat: c, player }) => {
     const { tag, team, fx } = c;
     const power = tag || c.armed;
+    // Keep some of the bright original finish during flight for visibility.
+    skin(power, reduced ? 0 : tag ? t * 4 : .16 * Math.sin(t * 2), 0, tag ? .56 : .96);
     const current = team[0].FH + '/' + team[0].BH + '/' + team[1].FH + '/' + team[1].BH;
     if (kit !== current) {
       kit = current;

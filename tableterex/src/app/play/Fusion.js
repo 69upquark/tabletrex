@@ -52,9 +52,9 @@ export function ServeFusion({ pocket, fuse, seconds }) {
   </>;
 }
 
-export function BuildGuide({ r, act, close }) {
-  const [a, first] = useState(r.starter || "Fire");
-  const [b, second] = useState(bases.includes(r.pocket[1]) ? r.pocket[1] : "Ice");
+export function BuildGuide({ r, act, close, pair = [] }) {
+  const [a, first] = useState(pair[0] || r.starter || "Fire");
+  const [b, second] = useState(pair[1] || (bases.includes(r.pocket[1]) ? r.pocket[1] : "Ice"));
   const kit = kits[a];
   const fresh = !r.id && r.phase === "intro";
   return (
@@ -64,12 +64,16 @@ export function BuildGuide({ r, act, close }) {
         <small>8 base balls · 64 fusions. Use each ball separately or choose Fuse balls on your serve. Reverse the order for a different power.</small>
         {[[a, first], [b, second]].map(([value, change], i) =>
           <label key={i}>
+            <Orb name={value} />
             <select aria-label={i ? "Second ball" : "First ball"} value={value} onChange={e => change(e.target.value)}>
               {bases.map(name => <option key={name}>{name}</option>)}
             </select>
             <span><strong style={{color: elements[value][0]}}>{elements[value][1]}</strong>{elements[value][2]}</span>
           </label>)}
         <Preview id={fusionKey(a,b)} />
+        {a !== b && <button onClick={() => { first(b); second(a); }}>
+          ⇄ Reverse · {elements[fusionKey(b,a)][1]}
+        </button>}
         <small>Win after four legal returns to earn another ball. Your first ball sets the starter kit.</small>
         <article>
           <strong>{kit.face} · {kit.rubber}</strong> {rubbers[kit.rubber][1]}

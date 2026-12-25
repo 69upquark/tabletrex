@@ -70,7 +70,7 @@
 }
 .rc-fusion label, .rc-outcome {
   display: grid;
-  grid-template-columns: 29% 1fr;
+  grid-template-columns: auto 26% 1fr;
   align-items: center;
   gap: .85em;
 }
@@ -124,7 +124,8 @@
   .rl .rc-roster .rc-character { height: min(28vw,12dvh) }
   .rl .rc-screen .rc-tools button { font-size: 12px; padding: .45em .6em; min-height: 39px }
   .rc-guide { padding: .75em; gap: .62em }
-  .rc-guide label { grid-template-columns: 34% 1fr }
+  .rc-guide label { grid-template-columns: auto 31% 1fr;gap:.45em }
+  .rc-guide label .rc-orb { width:2em }
   .rc-service .rc-fuse-btn { min-height: 40px }
 }
 @media(max-width:370px) {

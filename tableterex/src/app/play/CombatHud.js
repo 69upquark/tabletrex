@@ -1,4 +1,5 @@
 import { elements, rubbers, recipes } from "./combat.mjs";
+import { skins } from "./ballSkins.mjs";
 import "./combat.css";
 
 const paths = {
@@ -46,12 +47,8 @@ export function Orb({ name }) {
     <span
       className={"rc-orb " + name}
       title={elements[name]?.slice(1).join(" · ")}
-      style={{ "--tint": elements[name]?.[0] || "#fff4de",
-        ...(recipes[name] && { background: "linear-gradient(125deg," +
-          recipes[name].map(v => elements[v][0]).join(",") + ")" }) }}
-    >
-      <Glyph name={name} />
-    </span>
+      style={{ "--tint": elements[name]?.[0], ...skins[name]?.css }}
+    />
   );
 }
 export function Sheet({ name, face }) {

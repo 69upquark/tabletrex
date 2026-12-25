@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { bases, fusionKey } from './fusion.mjs';
 import { elements } from './combat.mjs';
 import { Portrait } from './Roster';
-import { Charges, Glyph, HP, Racket } from './CombatHud';
+import { Charges, Glyph, HP, Racket, Orb } from './CombatHud';
 import './battle.css';
 import { ServeFusion } from './Fusion';
 
@@ -49,7 +49,7 @@ export default function BattleHud({ room, hud, send, act, onLeave }) {
               const fusion = elements[fusionKey(kit, partner || kit)];
               return <button key={kit} disabled={!canPick} style={{ '--tone': elements[kit][0] }}
                 onClick={() => send({ type: 'pick', round, kit, second: partner || kit })}>
-                <i className="battle-orb" />
+                <Orb name={kit} />
                 <strong>{kit}</strong>
                 <small>{face} · {rubber} / {perk}</small>
                 <span>{tip}</span>

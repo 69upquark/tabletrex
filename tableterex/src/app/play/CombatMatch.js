@@ -25,13 +25,14 @@ function hud(g) {
     cue: g.cue?.until > g.time ? g.cue.text : "",
   };
 }
-export default function CombatMatch({ initial, options, exit, finish }) {
-  const [g] = useState(() => new Duel(structuredClone(initial), options, checkpoint));
+export default function CombatMatch({ initial, options, exit, finish, practice }) {
+  const [g] = useState(() => practice ? Duel.practice(practice, options) :
+    new Duel(structuredClone(initial), options, checkpoint));
   const [ui, set] = useState(() => hud(g)),
     [menu, show] = useState("loading");
   const canvas = useRef(),
     paused = useRef(false);
-  const rival = floors[initial.floor];
+  const rival = floors[g.r.floor];
   function pause(value) {
     paused.current = value;
     show(value ? "pause" : "");
@@ -151,7 +152,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
       .then((source) => {
         if (disposed) return;
         view = court(el, { ...g.o, combatFX }, source);
-        checkpoint(g.r);
+        g.save(g.r);
         show("");
         names.forEach((n) => el.addEventListener(n, pointer));
         window.addEventListener("keydown", key);
@@ -194,7 +195,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
       </div>
       <div className="rc-center">
         <button aria-label="Pause" onClick={() => pause(true)}>
-          Floor 0{initial.floor + 1} <span aria-hidden="true">Ⅱ</span>
+          {practice ? "Practice" : "Floor 0" + (initial.floor + 1)} <span aria-hidden="true">Ⅱ</span>
         </button>
         <b>
           Rally damage <span>{ui.pot}</span>
@@ -228,13 +229,15 @@ export default function CombatMatch({ initial, options, exit, finish }) {
         ) : phase === "live" && tag ? <b><Glyph name={tag} /> {elements[tag][1]}</b> : null}
         {own && (
           <div className="rc-service">
-            <ServeFusion pocket={ui.pocket} fuse={(a,b) => g.fuse(a,b)} />
+            {practice ? <button onClick={exit}>← Gallery</button> :
+              <ServeFusion pocket={ui.pocket} fuse={(a,b) => g.fuse(a,b)} />}
             <p>{tag ? <><Glyph name={tag} /> {elements[tag][1]}</> :
               ui.pocket.length ? "Tap a ball to arm" : "Your serve"}</p>
             <button className="rl-primary" onClick={() => g.swing()}>Serve →</button>
           </div>
         )}
-        <Charges pocket={ui.pocket} loaded={ui.loaded} arm={own ? i => g.load(i) : null} />
+        {practice ? own && <p>{elements[practice][2]}</p> :
+          <Charges pocket={ui.pocket} loaded={ui.loaded} arm={own ? i => g.load(i) : null} />}
       </div>
       {menu && (
         <div className="rl-cover">
@@ -248,7 +251,8 @@ export default function CombatMatch({ initial, options, exit, finish }) {
             </h3>
             {menu === "pause" && (
               <>
-                {trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
+                {practice ? <p>Test serves repeat without using charges or changing your run.</p> :
+                  trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
                 <p>
                   Move sideways to block. Tap or press Space to drive. Flick up
                   to smash, diagonally up to loop or down to push. Time the
@@ -274,7 +278,7 @@ export default function CombatMatch({ initial, options, exit, finish }) {
                 </button>
               </>
             )}
-            <button onClick={exit}>Back to lobby</button>
+            <button onClick={exit}>{practice ? "Back to gallery" : "Back to lobby"}</button>
           </div>
         </div>
       )}

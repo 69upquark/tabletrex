@@ -6,6 +6,7 @@ import { loadClub } from './club';
 import dynamic from 'next/dynamic';
 const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false });
 import OnlineCourt from './OnlineCourt';
+import BallGallery from './BallGallery';
 
 const valid = /^[A-HJ-NP-Z2-9]{6}$/;
 function read(key) {
@@ -22,6 +23,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
   const [name, rename] = useState(() => read('rl-alias'));
   const [code, edit] = useState(inviteCode);
   const [mode, setMode] = useState(initialMode);
+  const [gallery, browse] = useState(false);
   const [joining, setJoining] = useState(() => !!inviteCode());
   const [size, seats] = useState(2);
   const [limit, points] = useState(5);
@@ -181,6 +183,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
 
   return (
     <div className="rl-online-wrap">
+      {gallery && !room && <BallGallery close={() => browse(false)} />}
       <section className="rl-panel rl-stack rl-rooms">
         <header>
           <button onClick={room ? leave : exit}>← {room ? 'Leave room' : 'Lobby'}</button>
@@ -216,6 +219,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
                       onClick={() => seats(n)}>{n === 2 ? '1v1' : '2v2'}</button>)}
                   </div>
                 </div>
+                {mode === 'combat' && <button onClick={() => browse(true)}>Ball gallery</button>}
                 {mode === 'normal' && <div className="rl-choice">
                   <small>First to</small>
                   <div className="rl-segments" role="group" aria-label="Points">
