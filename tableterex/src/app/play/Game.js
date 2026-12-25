@@ -1,3 +1,4 @@
+import { useCourtMusic } from './useCourtMusic';
 import { courtSound } from './courtSound.mjs';
 import Link from 'next/link';
 import { useEffect, useState, useRef } from 'react';
@@ -114,6 +115,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
   });
   const [ui, refresh] = useState(() => hud(g));
   const [menu, setMenu] = useState(g.serveDrill ? 'lesson' : '');
+  useCourtMusic('match', !!menu);
   const [lesson, next] = useState(0);
   const [detail, zoom] = useState(false);
   const [replay, seek] = useState(0);

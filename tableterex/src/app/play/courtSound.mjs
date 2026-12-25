@@ -1,3 +1,5 @@
+import { music } from "./music.mjs";
+
 // Short percussive impulses, rendered once. No downloads or audio work in the physics loop.
 const profiles = {
   hit: [
@@ -73,6 +75,7 @@ export function enableSound() {
         buffers[name] = buf;
       }
     }
+    music.unlock(ctx);
     if (ctx.state === "suspended" || ctx.state === "interrupted") ctx.resume().catch(() => {});
   } catch {
     /* A browser may deny autoplay. Keep the court playable. */
@@ -81,6 +84,7 @@ export function enableSound() {
 export function courtSound(volume = 0.55) {
   return (kind, speed = 5, x = 0, far = false) => {
     if (!volume || ctx?.state !== "running" || !buffers?.[kind] || document.hidden) return;
+    if (kind === "hit" || kind === "power") music.hit(kind === "power");
     const src = ctx.createBufferSource(),
       gain = ctx.createGain();
     const energy = Math.max(0.42, Math.min(1, speed / (kind === "bounce" ? 2.8 : 8)));

@@ -63,6 +63,12 @@
 .arena-brand span span,.rl .arena h1 span {color:var(--hot)}
 .arena header a {font-weight:700;color:#d3e1f4;font-size:14px}
 .arena header button {padding:0;width:44px;min-height:44px;background:#101b2ec9;border-color:var(--hairline)}
+.arena header button[aria-pressed=true] {color:var(--ice);background:#102735;border-color:#6ef5dc70}
+@media(max-width:360px) {
+  .arena header .arena-brand img {height:21px}
+  .arena header a {font-size:12px}
+}
+.arena header button[aria-pressed=false] {color:#a8b8cf}
 .arena-main {min-height:0;height:100%;justify-content:space-between;max-width:1720px;width:100%;margin:0 auto}
 .arena-menu {width:46%;z-index:1;max-width:690px}
 .rl .arena h1 {
@@ -131,7 +137,8 @@
 }
 @media(max-width:740px) and (orientation:portrait), (max-aspect-ratio: 4/5) {
   .arena {min-height:660px;padding: max(10px,env(safe-area-inset-top)) 4.5vw max(10px,env(safe-area-inset-bottom))}
-  .arena header {gap:12px}
+  .arena header {gap:clamp(5px,calc(10vw - 27px),12px)}
+  .arena header a {white-space:nowrap}
   .arena-brand {font-size:clamp(16px,4.9vw,19px)}
   .arena-brand img {height:clamp(28px,9vw,40px)}
   .arena header button {width:40px;min-height:40px}
@@ -201,6 +208,15 @@
   background:#081523;color:white;border-color:var(--hairline);letter-spacing:0;text-transform:none;
 }
 .rl .rl-panel select {cursor:pointer}
+.rl-settings .rl-panel {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:470px}
+.rl-settings .rl-panel > :is(small,h2,p,label:nth-of-type(3)) {grid-column:1 / -1}
+.rl-settings .rl-panel p {padding-block:4px}
+.rl-settings .rl-panel button {padding-inline:6px}
+@media(max-width:390px) {
+  .rl-settings .rl-panel select {padding-inline:9px}
+  .rl-settings .rl-panel button {font-size:13px}
+  .rl-settings .rl-panel label {letter-spacing:.07em}
+}
 .rl .rl-primary,.rl .rl-panel .rl-primary {background:linear-gradient(105deg,#ffa348,#ff712b);color:#211408;border:1px solid #ffbd75;font-weight:850;box-shadow:0 5px 20px #ff66131f}
 .rl .rl-roster button {background:radial-gradient(ellipse at 54% 25%,#42607c,#16283d);border-color:#bddeff40;border-radius:9px}
 .rl .rl-roster button[aria-pressed=true] {background:radial-gradient(ellipse at 54% 25%,#ffa250,#733b20);border-color:#ffbf7e;box-shadow:0 0 0 2px var(--hot),0 4px 18px #ff803529}

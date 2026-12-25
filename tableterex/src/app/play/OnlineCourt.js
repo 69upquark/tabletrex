@@ -1,3 +1,4 @@
+import { useCourtMusic } from './useCourtMusic';
 import { frameSound } from './courtSound.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
@@ -72,6 +73,7 @@ export function displayFrame(frame, team, hand, input, me) {
 export default function OnlineCourt({ room, stream, source, options, send, onLeave, onError }) {
   const canvas = useRef(null);
   const [hud, setHud] = useState(room.game);
+  useCourtMusic(room.combat ? 'battle' : 'match', hud.phase === 'draft');
   const me = room.me, team = me % 2;
   const doubles = room.players.length === 4;
   const table = courtSize(doubles);

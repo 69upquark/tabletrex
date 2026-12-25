@@ -1,4 +1,5 @@
 'use client';
+import { useCourtMusic } from './useCourtMusic';
 import { frameSound } from './courtSound.mjs';
 import { useState, useEffect, useRef } from 'react';
 import { Rogue } from './rogueEngine.mjs';
@@ -124,6 +125,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     hand = options.hand;
   const active = playing(f),
     owner = me === f.server;
+  useCourtMusic('battle', pause || !active);
   const name = (i) => room?.players[i].name || f.rival;
   function action(type, data = {}) {
     const message = { type, rev: f.rev, ...data };

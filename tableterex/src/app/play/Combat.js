@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useCourtMusic } from "./useCourtMusic";
 import {
   createRun,
   selectKit,
@@ -320,6 +321,7 @@ export default function Combat({ options, exit, pick, friends }) {
   const [r, set] = useState(restore),
     [live, play] = useState(false),
     [confirm, ask] = useState(false);
+  useCourtMusic("battle", !live && !demo);
   const fresh = (lap = 0) => {
     const next = starter(typeof lap === "number" ? lap : 0);
     checkpoint(next);

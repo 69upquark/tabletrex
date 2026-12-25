@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { PowerList, ShotMeter } from "./PowerShots";
 import { equipMove, training } from "./techniques.mjs";
+import { music } from "./music.mjs";
 import { courtSound } from "./courtSound.mjs";
 import { Duel } from "./combatEngine.mjs";
 import { dt, interpolate, clamp } from "./simulation.mjs";
@@ -39,6 +40,9 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
   });
   const [ui, set] = useState(() => hud(g)),
     [menu, show] = useState("loading");
+  useEffect(() => {
+    music.soften(!!menu);
+  }, [menu]);
   const canvas = useRef(),
     paused = useRef(false);
   const rival = floors[g.r.floor];

@@ -1,6 +1,7 @@
 'use client';
 import { enableSound } from './courtSound.mjs';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
+import { music, musicLevels, defaultMusic, savedMusic } from './music.mjs';
 import { Roster, roster, tactics } from './Roster';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -47,6 +48,8 @@ const defaults = {
   red: true,
 };
 const icons = {
+  music: 'M9 18V5l11-2v13M9 18a3 2.6 0 1 1-6 0 3 2.6 0 1 1 6 0M20 16a3 2.6 0 1 1-6 0 3 2.6 0 1 1 6 0M9 9l11-2',
+  muted: 'M3 3l18 18M9 18v-5m0-8 11-2v12M9 18a3 2.6 0 1 1-6 0 3 2.6 0 1 1 6 0M18 19q-5 0-4-4',
   combat: 'M3 3l4 1 13 16m-5-2 4-4m-3-9 5-2-1 5-5 5m-5 2-6 6m1-8 6 6M3 3l1 5 6 5',
   tower: 'M12 2 2 8l10 5 10-5-10-6ZM2 12l10 5 10-5M2 16l10 6 10-6',
   lesson: 'M2 7l10-5 10 5-10 5L2 7ZM6 10v6q6 6 12 0v-6m4-2v9',
@@ -118,6 +121,42 @@ export default function Lobby() {
   };
   const [options, setOptions] = useState(defaults);
   const [gear, setGear] = useState(null);
+  // Toggling music must keep the same options object for running sessions.
+  const courtOptions = useMemo(() => ({ ...options, red: gear?.red !== false }), [options, gear]);
+  const [level, setLevel] = useState(defaultMusic);
+  const lastMusic = useRef(defaultMusic);
+  function toggleMusic() {
+    enableSound();
+    const restore = lastMusic.current;
+    setLevel(prev => prev ? 0 : restore);
+  }
+  useEffect(() => {
+    if (!ready) return;
+    if (level) lastMusic.current = level;
+    music.volume(level);
+    try { localStorage.setItem('rl-music', JSON.stringify(level)); } catch {}
+  }, [level, ready]);
+  useEffect(() => {
+    const visibility = () => music.visibility(document.hidden);
+    const hide = () => music.visibility(true);
+    function shortcut(e) {
+      if (e.code !== 'KeyM' || e.repeat || e.metaKey || e.ctrlKey || e.altKey ||
+        e.target.isContentEditable || e.target.closest?.('input, textarea, select')) return;
+      toggleMusic();
+    }
+    visibility();
+    document.addEventListener('visibilitychange', visibility);
+    window.addEventListener('pagehide', hide);
+    window.addEventListener('pageshow', visibility);
+    window.addEventListener('keydown', shortcut);
+    return () => {
+      document.removeEventListener('visibilitychange', visibility);
+      window.removeEventListener('pagehide', hide);
+      window.removeEventListener('pageshow', visibility);
+      window.removeEventListener('keydown', shortcut);
+      music.dispose();
+    };
+  }, []);
   const [round, setRound] = useState(0);
   const [challenge, setChallenge] = useState({ seed: 42 });
   const update = (patch) => setOptions((prev) => ({ ...prev, ...patch }));
@@ -157,6 +196,7 @@ export default function Lobby() {
         )
           setGear(stored);
         const prefs = JSON.parse(localStorage.getItem('rl-settings'));
+        setLevel(savedMusic(Number.parseFloat(localStorage.getItem('rl-music')), prefs?.volume));
         if (prefs && [1, -1].includes(prefs.hand) && [0.65, 1, 1.45].includes(prefs.sensitivity))
           update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast,
             volume: [0,.3,.55,1].includes(prefs.volume) ? prefs.volume : .55 });
@@ -200,12 +240,12 @@ export default function Lobby() {
     show('home');
   };
   return (
-    <main className={'rl rl-' + screen} onPointerDownCapture={options.volume ? enableSound : undefined}
-      onKeyDownCapture={options.volume ? enableSound : undefined}>
+    <main className={'rl rl-' + screen} onPointerDownCapture={enableSound}
+      onKeyDownCapture={enableSound} onClickCapture={enableSound}>
       {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} friends={() => online('combat')} /> : screen === 'rogue' ? (
-        <RogueCourt options={{...options, red:gear?.red!==false}} pick={pick} exit={home} friends={() => online('rogue')} />
+        <RogueCourt options={courtOptions} pick={pick} exit={home} friends={() => online('rogue')} />
       ) : screen === 'online' ? (
-        <Multiplayer initialMode={onlineMode} pick={pick} options={{ ...options, red: gear?.red !== false }} exit={home} />
+        <Multiplayer initialMode={onlineMode} pick={pick} options={courtOptions} exit={home} />
       ) : screen === 'game' ? (
         <Game
           key={round}
@@ -225,6 +265,10 @@ export default function Lobby() {
               <span>TABLETRE<span>X</span></span>
             </div>
             <Link href="/" prefetch={false}>Store ↗</Link>
+            <button disabled={!ready} aria-label="Music" aria-pressed={!!level} aria-keyshortcuts="M"
+              title={level ? 'Mute music (M)' : 'Play music (M)'} onClick={toggleMusic}>
+              <Icon name={level ? 'music' : 'muted'} />
+            </button>
             <button disabled={!ready} onClick={() => show('settings')} aria-label="Settings"><Icon name="settings" /></button>
           </header>
           <div className="arena-main">
@@ -363,15 +407,21 @@ export default function Lobby() {
                 )}
                 {screen === 'settings' && (
                   <>
-                    <h2>Controls</h2>
+                    <h2>Controls &amp; audio</h2>
                     {choose('Hand', 'hand', [1, -1], ['Right', 'Left'])}
                     {choose('Sensitivity', 'sensitivity', [0.65, 1, 1.45], ['Low', 'Normal', 'High'])}
                     {choose('Ball size', 'contrast', [false, true], ['Standard', 'Large'])}
                     {choose('Court sounds', 'volume', [0,.3,.55,1], ['Off','Quiet','Normal','Loud'])}
+                    <label>
+                      Music · M
+                      <select aria-label="Music volume" value={level} onChange={e => setLevel(Number(e.target.value))}>
+                        {musicLevels.map((v, i) => <option key={v} value={v}>{['Off','Quiet','Normal','Loud'][i]}</option>)}
+                      </select>
+                    </label>
                     <p>
-                      Move the mouse or drag to block. Hold and release to drive. Brush up for topspin.
-                      Use WASD to move, Q/E to tilt, right-click or F to flip and Space to serve.
-                      In Road to Legend, Q cycles power shots and left-click arms a charged return.
+                      Drag to block. Release to drive. Brush up for topspin.
+                      WASD moves, Q/E tilts, right-click or F flips, Space serves.
+                      In Road to Legend, Q cycles shots and left-click arms a charged return.
                     </p>
                     <button
                       className="rl-primary"
@@ -388,7 +438,7 @@ export default function Lobby() {
                     >
                       Save settings
                     </button>
-                    <button onClick={() => { setOptions(defaults); pick(defaults.player); }}>Reset defaults</button>
+                    <button onClick={() => { setLevel(defaultMusic); setOptions(defaults); pick(defaults.player); }}>Reset defaults</button>
                   </>
                 )}
               </div>
