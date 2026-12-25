@@ -1,3 +1,4 @@
+import MatchReactions from './MatchReactions';
 import { useCourtMusic } from './useCourtMusic';
 import { courtSound } from './courtSound.mjs';
 import Link from 'next/link';
@@ -93,6 +94,8 @@ function results(g) {
 function hud(g) {
   return {
     phase: g.phase,
+    winner: g.phase === 'break' ? g.pointWinner : null,
+    final: !!g.finished && !g.drill,
     notice: g.notice && g.time < g.notice.until ? g.notice : null,
     summary: !!g.run && g.phase === 'break' && g.time - g.breakAt > 0.92 && g.notice?.icon !== 'let',
     run: g.run && { ...g.run },
@@ -348,6 +351,9 @@ export default function Game({ source, options, exit, restart, equipment }) {
   const isBreak = ui.phase === 'break';
   return (
     <>
+      <MatchReactions options={options} players={g.drill ? [options.player] : [options.player, options.opponent]}
+        winner={ui.final && ui.run ? Number(ui.run.score < ui.run.goal) : ui.winner}
+        final={ui.final} paused={!!menu && menu !== 'result'} />
       <canvas
         ref={canvas}
         className={menu ? undefined : 'rl-playing'}

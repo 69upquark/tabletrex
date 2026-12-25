@@ -45,6 +45,7 @@ const defaults = {
   hand: 1,
   sensitivity: 1,
   volume: .55,
+  reactions: 'voice',
   contrast: false,
   red: true,
 };
@@ -200,6 +201,7 @@ export default function Lobby() {
         setLevel(savedMusic(Number.parseFloat(localStorage.getItem('rl-music')), prefs?.volume));
         if (prefs && [1, -1].includes(prefs.hand) && [0.65, 1, 1.45].includes(prefs.sensitivity))
           update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast,
+            reactions: ['off','emoji','voice'].includes(prefs.reactions) ? prefs.reactions : 'voice',
             volume: [0,.3,.55,1].includes(prefs.volume) ? prefs.volume : .55 });
       } catch {}
       const link = location.hash.match(/^#drill=(\d{1,9})(?:-(10|[0-9]))?$/);
@@ -412,6 +414,7 @@ export default function Lobby() {
                     {choose('Hand', 'hand', [1, -1], ['Right', 'Left'])}
                     {choose('Sensitivity', 'sensitivity', [0.65, 1, 1.45], ['Low', 'Normal', 'High'])}
                     {choose('Ball size', 'contrast', [false, true], ['Standard', 'Large'])}
+                    {choose('Reactions', 'reactions', ['voice','emoji','off'], ['Voice + emoji','Emoji only','Off'])}
                     {choose('Court sounds', 'volume', [0,.3,.55,1], ['Off','Quiet','Normal','Loud'])}
                     <label>
                       Music · M
@@ -427,11 +430,11 @@ export default function Lobby() {
                     <button
                       className="rl-primary"
                       onClick={() => {
-                        const { hand, sensitivity, contrast, volume } = options;
+                        const { hand, sensitivity, contrast, volume, reactions } = options;
                         try {
                           localStorage.setItem(
                             'rl-settings',
-                            JSON.stringify({ hand, sensitivity, contrast, volume }),
+                            JSON.stringify({ hand, sensitivity, contrast, volume, reactions }),
                           );
                         } catch {}
                         home();

@@ -3,6 +3,8 @@ import { useCourtMusic } from './useCourtMusic';
 import { frameSound } from './courtSound.mjs';
 import { useState, useEffect, useRef } from 'react';
 import { Rogue } from './rogueEngine.mjs';
+import MatchReactions from './MatchReactions';
+import { roguePoint } from './reactions.mjs';
 import { balls, card, target, heroes, recipes } from './rogue.mjs';
 import { SelectHero, Index, Draw, Reward, Summary, Orb, EffectBadge } from './RogueMenus';
 import { displayFrame } from './OnlineCourt';
@@ -346,6 +348,9 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
   const incoming = f.turn % 2 === team && f.phase === 'live';
   return (
     <div className={'rr rl-game' + (contrast ? ' rr-contrast' : '')}>
+      <MatchReactions options={options} team={team} paused={pause || guide}
+        players={room ? room.players.map(p => p?.avatar) : [hero, rival]}
+        winner={roguePoint(f, !!room)} final={!room && !!r.result} />
       <canvas
         ref={canvas}
         className={active && !pause ? 'rl-playing' : undefined}

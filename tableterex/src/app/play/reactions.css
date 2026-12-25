@@ -1,0 +1,37 @@
+.rl .rl-reaction {
+  --accent: #ffad53;
+  position: fixed;
+  z-index: 10;
+  top: 26%;
+  right: max(2.2vw, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  padding: .4em .75em .4em .4em;
+  border: 1px solid #ffffff38;
+  border-bottom: 3px solid var(--accent);
+  border-radius: 14px;
+  background: linear-gradient(125deg,#203446f7,#09111cf7);
+  box-shadow: 0 6px 20px #0005;
+  font: 750 clamp(13px,1.2vw,18px)/1.25 system-ui,sans-serif;
+  text-align: left;
+  color: #fff;
+  pointer-events: none;
+  user-select: none;
+}
+.rl .rl-reaction[data-near=true] {right:auto;left:max(2.2vw, env(safe-area-inset-left))}
+.rl .rl-reaction[data-won=true] {--accent:#6df6d7}
+.rl .rl-reaction .rl-portrait {width:3em;height:3em;border-radius:10px;background:#ffffff14;object-fit:cover}
+.rl .rl-reaction div span {display:block;color:var(--accent);font-size:.76em;letter-spacing:.08em;text-transform:uppercase}
+.rl .rl-reaction > span {font-size:1.85em;line-height:1}
+@media (prefers-reduced-motion:no-preference) {
+  .rl .rl-reaction {animation:rl-pop-in .22s cubic-bezier(.2,.75,.4,1.4),rl-pop-out .18s 1.92s forwards}
+  .rl .rl-reaction > span {animation:rl-cheer .42s ease-out}
+  @keyframes rl-pop-in {from {transform:translateY(10px) scale(.9);opacity:0}}
+  @keyframes rl-pop-out {to {transform:translateY(-5px);opacity:0}}
+  @keyframes rl-cheer {45% {transform:scale(1.23) rotate(12deg)}}
+}
+@media(max-width:650px),(max-height:480px) {
+  .rl .rl-reaction {top:20%;font-size:12px;gap:.45em;border-radius:10px}
+  .rl .rl-reaction .rl-portrait {width:2.7em;height:2.7em}
+}

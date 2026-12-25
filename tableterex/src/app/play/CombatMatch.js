@@ -1,3 +1,4 @@
+import MatchReactions from './MatchReactions';
 import { useCallback, useState, useEffect, useRef } from "react";
 import { MutationPick, RallyGuide, RallyMeter } from "./Momentum";
 import { chooseMutation, equipped, frenzy } from "./momentum.mjs";
@@ -223,6 +224,8 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
     own = phase === "serve";
   return (
     <div className="rc-match">
+      {!practice && <MatchReactions options={options} players={[options.player, rival.name]}
+        winner={phase === "break" ? e?.winner : null} final={team.some(p => !p.hp)} paused={!!menu} />}
       <canvas
         ref={canvas}
         className={menu ? undefined : "rl-playing"}

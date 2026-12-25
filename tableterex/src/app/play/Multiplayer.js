@@ -5,6 +5,7 @@ import { Roster, Portrait } from './Roster';
 import { loadClub } from './club';
 import dynamic from 'next/dynamic';
 const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false });
+import MatchReactions from './MatchReactions';
 import OnlineCourt from './OnlineCourt';
 import { receivedFrame } from './onlineMotion.mjs';
 import BallGallery from './BallGallery';
@@ -186,6 +187,8 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
 
   return (
     <div className="rl-online-wrap">
+      {game?.phase === 'done' && <MatchReactions options={options} team={team}
+        players={players.map(p => p?.avatar)} winner={game.winner} final />}
       {gallery && !room && <BallGallery close={() => browse(false)} />}
       <section className="rl-panel rl-stack rl-rooms">
         <header>

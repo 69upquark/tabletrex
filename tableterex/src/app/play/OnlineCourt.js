@@ -1,3 +1,5 @@
+import MatchReactions from './MatchReactions';
+import { onlinePoint } from './reactions.mjs';
 import { useCourtMusic } from './useCourtMusic';
 import { frameSound } from './courtSound.mjs';
 import { useEffect, useRef, useState } from 'react';
@@ -182,6 +184,8 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       label(hud.turn) + (serve ? ' serves' : ' to play');
   return (
     <>
+      <MatchReactions options={options} team={team} players={room.players.map(p => p?.avatar)}
+        winner={onlinePoint(hud)} />
       <canvas ref={canvas} aria-label="Online table tennis" onPointerMove={move}
         className={['serve', 'toss', 'live', 'break'].includes(hud.phase) ? 'rl-playing' : undefined}
         onContextMenu={e=>e.preventDefault()}

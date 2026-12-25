@@ -144,3 +144,31 @@ export function frameSound(volume, team) {
     }
   };
 }
+
+// Reuse the context unlocked by the lobby. One compressed bank per active player.
+const voices = new Map();
+export function voiceBank(name) {
+  if (!ctx) return;
+  if (!voices.has(name)) {
+    const audio = ctx;
+    const pending = fetch('/rally/voices/' + name.toLowerCase() + '.mp3', { priority: 'low' })
+      .then(response => {
+        if (!response.ok) throw new Error('Voice unavailable');
+        return response.arrayBuffer();
+      })
+      .then(bytes => audio.decodeAudioData(bytes))
+      .catch(() => { voices.delete(name); });
+    voices.set(name, pending);
+  }
+  return voices.get(name);
+}
+
+export function speak(buffer, offset, length, volume) {
+  if (!buffer || ctx?.state !== 'running' || document.hidden || !volume) return;
+  const source = ctx.createBufferSource(), gain = ctx.createGain();
+  source.buffer = buffer;
+  gain.gain.value = volume * .88;
+  source.connect(gain).connect(ctx.destination);
+  source.start(0, offset, length);
+  return () => source.stop();
+}

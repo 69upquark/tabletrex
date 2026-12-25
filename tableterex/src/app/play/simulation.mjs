@@ -489,6 +489,7 @@ export class Rally {
     if (error === 'missed' && !won && this.miss) message = this.notice.title + ' · ' + this.notice.hint;
     this.history.push(this.snapshot());
     this.finishPose = finish;
+    this.pointWinner = winner;
     this.reactions = pointReactions(winner, this.time);
     this.breakAt = this.time;
     this.phase = 'break';
