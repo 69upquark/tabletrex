@@ -197,6 +197,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
     <div className="rc-match">
       <canvas
         ref={canvas}
+        className={menu ? undefined : "rl-playing"}
         aria-label="Combat court"
         onContextMenu={(e) => e.preventDefault()}
       />

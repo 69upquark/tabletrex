@@ -346,6 +346,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     <div className={'rr rl-game' + (contrast ? ' rr-contrast' : '')}>
       <canvas
         ref={canvas}
+        className={active && !pause ? 'rl-playing' : undefined}
         aria-label="Rogue Rally court"
         onPointerMove={move}
         onPointerDown={(e) => {

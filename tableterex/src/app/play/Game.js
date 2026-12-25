@@ -348,6 +348,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
     <>
       <canvas
         ref={canvas}
+        className={menu ? undefined : 'rl-playing'}
         tabIndex={0}
         aria-label="Table tennis court"
         onContextMenu={(e) => e.preventDefault()}

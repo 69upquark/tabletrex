@@ -185,6 +185,9 @@
   user-select: none;
   outline: none !important;
 }
+.rl canvas.rl-playing {
+  cursor: none;
+}
 .rl-game {
   user-select: none;
   touch-action: none;

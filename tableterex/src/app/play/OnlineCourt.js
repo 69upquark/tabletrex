@@ -181,6 +181,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
   return (
     <>
       <canvas ref={canvas} aria-label="Online table tennis" onPointerMove={move}
+        className={['serve', 'toss', 'live', 'break'].includes(hud.phase) ? 'rl-playing' : undefined}
         onContextMenu={e=>e.preventDefault()}
         onPointerDown={e => {
           if(e.button===2 && room.combat) send({type:'flip'});
