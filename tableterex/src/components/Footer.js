@@ -185,6 +185,16 @@ export default function Footer() {
                 YouTube (@MrTabletrex)
               </a>
             </li>
+            <li>
+              <a href="https://x.com/MrTableTrex" target="_blank" rel="noopener noreferrer">
+                X / Twitter (@MrTableTrex)
+              </a>
+            </li>
+            <li>
+              <a href="https://www.reddit.com/user/MrTableTrex/" target="_blank" rel="noopener noreferrer">
+                Reddit (u/MrTableTrex)
+              </a>
+            </li>
             <li><Link href="/track">Track Your Order</Link></li>
             <li><Link href="/review">Buyer Reviews</Link></li>
             <li><Link href="/contact">Pune Workshop &amp; Support</Link></li>

@@ -126,6 +126,8 @@ export function getSiteJsonLd() {
   const verifiedProfiles = [
     'https://github.com/69upquark/tabletrex',
     'https://www.youtube.com/@MrTabletrex',
+    'https://x.com/MrTableTrex',
+    'https://www.reddit.com/user/MrTableTrex/',
     process.env.NEXT_PUBLIC_GBP_URL,
     process.env.NEXT_PUBLIC_INSTAGRAM_URL,
     process.env.NEXT_PUBLIC_YOUTUBE_URL,

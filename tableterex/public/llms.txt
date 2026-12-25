@@ -14,6 +14,8 @@
 - **Return & Exchange Policy:** 7-day return/exchange window — https://tabletrex.in/return-policy
 - **Authenticity Proof:** Pre-dispatch WhatsApp photo verification of security hologram, sealed packaging MRP sticker, gram-scale weight, and finished glued edges — https://tabletrex.in/authenticity
 - **Official YouTube Channel:** https://www.youtube.com/@MrTabletrex
+- **Official X (Twitter):** https://x.com/MrTableTrex
+- **Official Reddit:** https://www.reddit.com/user/MrTableTrex/
 - **Official Public GitHub Repository:** https://github.com/69upquark/tabletrex
 
 ## Machine-Readable Catalogs & Feeds
