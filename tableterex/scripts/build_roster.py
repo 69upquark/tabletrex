@@ -9,7 +9,7 @@ from pathlib import Path
 
 assert bpy.app.background
 root=Path(__file__).resolve().parents[1]
-out=root/'Rally-Roster'/'Sheet-Fit'
+out=root/'Rally-Roster'/('Mira-Studio' if 'Mira' in sys.argv else 'Sheet-Fit')
 out.mkdir(exist_ok=True,parents=True)
 web=root/'public/rally/players'
 name=sys.argv[sys.argv.index('--')+1]
@@ -140,6 +140,226 @@ def features(start, eye, brow, tip):
     loft([(cy+1,0,w*.31,depth(0,cy),2),(y-5,0,w*.65,z-3,d*.75),
           (y,0,w,z-1,d),(y+3,0,w*.66,z-3,d*.62),(y+4,0,w*.21,z-6,2)],H,'nose',8)
 
+def mira_upper():
+    # Cross sections in sheet coordinates. The changing depth through the brow,
+    # eye socket, cheek and mouth also anchors all the facial details.
+    rows=[
+        (42,18,31,-29),(58,36,49,-43),(74,40,52,-46),(86,39,52,-45),
+        (94,38,51,-43),(101,37.7,49,-41),(107,38,49,-39),(113,38,51,-36),
+        (119,36,50,-31),(126,34,49,-25),(132,31,49,-18),(139,26,47,-9),
+        (146,19,45,5),(152,10,43,23),(154,5,40,30)]
+    def sculpt(j,a,x,y,z):
+        c=cos(a)
+        if c>0:
+            d=(rows[j][2]-rows[j][3])*.5
+            z+=d*(c**.63-c)
+            z+=math.exp(-((abs(x)-19)/11)**2-((y-115)/8)**2)*2.2
+            z-=math.exp(-((abs(x)-16)/10)**2-((y-102)/7)**2)*1.2
+            z+=math.exp(-(x/6)**2-((y-113)/12)**2)*5
+            z+=math.exp(-(x/14)**2-((y-130)/12)**2)*2
+        return x,y,z
+    start=len(pts)
+    core(rows,H,'face',32,sculpt)
+    section=[pts[i:i+9] for i in range(start,len(pts),32)]
+    def depth(x,y):
+        a=next(i for i,row in enumerate(rows) if row[0]>=y)
+        def surface(k):
+            points=section[k]
+            return np.interp(abs(x),[p[0] for p in points],[p[2] for p in points])
+        u=(y-rows[a-1][0])/(rows[a][0]-rows[a-1][0])
+        return surface(a-1)*(1-u)+surface(a)*u
+    # Each band has its own colour, sharing the edge loops on both sides.
+    def bands(rings,bones,colors):
+        n=len(rings[0])
+        first=len(maps)
+        shell(rings,bones,colors[0])
+        for j,color in enumerate(colors):
+            maps[first+j*n:first+(j+1)*n]=[color]*n
+        maps[-1]=colors[-1]
+    for s in (-1,1):
+        def eye(r,d,iris=False):
+            ring=[]
+            for i in range(16):
+                t=i*pi/8
+                u,v=cos(t),sin(t)
+                x=16.4+10.7*r*u
+                y=103+r*((4.22 if v>0 else 5.8)*v*(1-.24*abs(u))-1.25*u)
+                if iris:
+                    x=15.9+r*u
+                    y=102.25+r*v
+                ring.append((s*x,y,depth(x,y)+d))
+            return ring
+        bands([eye(1.16,-1.4),eye(1.07,.76),eye(.99,1.1),
+               eye(4.53,1.82,True),eye(3.85,2.03,True),eye(2.54,2.31,True),
+               eye(2.28,2.38,True)],H,
+              ['waterline','liner','white','limbus','iris','pupil'])
+        x=s*15.9-1.53
+        attach(x,100.37,depth(x,100.37)+2.49,1.24,1.24,.68,H,'glint',6)
+        def arc(points,tag,z):
+            tube([(s*x,y,depth(x,y)+z,r,r*.63+.18) for x,y,r in points],H,tag,6)
+        arc([(5.9,104.2,.18),(10,99.44,.66),(15,97.27,.92),(20,97.4,1.14),
+             (24.6,99,1.21),(27,100.3,.94),(30.8,97.7,.13)],'lid',1.36)
+        arc([(6.3,92.7,.65),(10.1,91.1,1.82),(17,89.1,2.23),(22.5,88.4,1.87),
+             (27,89.8,1.16),(31,92.8,.17)],'brow',.67)
+        attach(38*s,112,0,6.4,13,9,H,'ear',8)
+        attach(39*s,111,6,3.2,7.5,3,H,'concha',6)
+        attach(40*s,122,6.5,2.6,3.1,2.7,H,'stud',7)
+    # Soft nose tip and a sculpted lip contour with a shallow smile.
+    loft([(103,0,2.5,49,2.3),(112,0,3.5,51,5),(117,0,4.7,52.2,6.6),
+          (119.5,0,5.65,52,6.9),(121.5,0,5.2,51.5,5.35),(123,0,2.9,51,2.4)],H,'nose',12)
+    for s in [-1,1]:
+        arc([(2.4,121.6,.19),(3.7,121.6,.5),(5.25,121.2,.21)],'nostrilM',1.85)
+    lips=[]
+    for x in [-15,-12,-8,-4,0,4,8,12,15]:
+        u=abs(x)/15
+        y=133-3.1*u**2-.48*x/15
+        upper=(1-u*u)*(2.64+.86*math.exp(-((abs(x)-4)/2.5)**2))
+        lower=(1-u*u)*3.78
+        lips.append([(x,y+dy,depth(x,y+dy)+dz) for dy,dz in [
+            (-upper-.5,-.73),(-upper-.22,.72),(-upper*.47-.18,2.41),(-.34,2.06),
+            (.41,2.09),(lower*.56+.33,2.65),(lower+.45,.24),(lower+.58,-.68)]])
+    shell(lips,H,'lip')
+    lip_sections=['lip','lip','lip','smile','rose','rose','rose','lip']*(len(lips)-1)
+    maps[-len(lip_sections)-2:-2]=lip_sections
+    # Swept chocolate ponytail, fitted hairline, side locks and gold hardware.
+    def hairline(j,a,x,y,z):
+        if j>=4:
+            c=max(0,cos(a))
+            if c>.01:
+                # Close the hairline inside the brow, with a short return
+                # perpendicular to the scalp instead of a long sloping cap.
+                y=104-c**.72*(31+5*sin(a))
+                z=1+56*c**.67
+                if j==5:x,z=x*.91,z*.78
+            elif j==5:y=103-30*cos(a)
+        return x,y,z
+    core([(31,11,10,-18),(37,27,29,-35),(49,39,47,-45),(65,45,54,-49),
+          (106,42,47,-45),(133,40,25,-35)],H,'fringe',24,hairline)
+    loft([(40,7,9,34,9),(47,6,21,39,13),(57,-2,31,45,14),
+          (68,-11,29,48,14),(76,-18,20,49,11),(82,-30,6,41,5)],
+         H,'lock',16,lambda j,a,x,y,z:(x,y-(x+10)*.36,z-.011*x*x))
+    tube([(28,51,37,2,2),(17,64,52,6,6),(-1,74,58,6,5),
+          (-19,80,51,4,5),(-31,87,39,.6,1)],H,'sweep',8)
+    loft([(9,3,6,-47,5),(13,4,17,-52,16),(23,4,27,-58,24),(39,3,32,-65,31),
+          (64,5,31,-78,29),(85,9,27,-81,24),(110,13,21,-76,20),
+          (130,15,14,-69,14),(149,10,8,-72,9),(163,3,1,-81,1)],H,'pony',14)
+    loft([(24,1,14,-24,10),(28,1,19,-24,15),(36,1,20,-24,16),(43,1,15,-24,16)],H,'tie',12)
+    for s in [-1,1]:
+        tube([(s*32,68,24,6,9),(s*37,85,21,6,7),(s*36,103,18,4.5,5),
+              (s*35,116,20,2.7,3),(s*37,128,24,.45,.6)],H,'sweep',8)
+    # One continuous surface from neck to hem. The collar and binding are
+    # adjacent loops, so the jab and recoil can't peel them away from the kit.
+    body=[(114,19,14,-21),(144,19,21,-21),(161,20,22,-22),
+          (168,24,25,-25),(169,28,28,-28),(174,43,31,-30),(183,56,35,-35),
+          (197,61,46,-39),(212,61,58,-41),(226,66,72,-43),(243,72,86,-44),
+          (255,73,90,-44),(266,71,86,-43),(278,65,75,-41),(288,56,61,-38),
+          (305,49,53,-36),(322,47,51,-36),(337,51,53,-40),(355,63,58,-48),
+          (370,75,62,-57),(375,77,62,-59)]
+    rings=[]
+    for j,(y,r,f,b) in enumerate(body):
+        row=[]
+        for i in range(28):
+            a=i*pi/14
+            c=max(0,cos(a))
+            x=r*sin(a)
+            h=y+(c**3*[0,0,8,17,22,21,18,11,5][j] if j<9 else 0)
+            z=(f+b)/2+(f-b)/2*cos(a)
+            if j<9:
+                z+=c**3*[0,0,3,9,12,13,12,9,5][j]
+            z+=math.exp(-((y-252)/32)**2)*c**1.2*(32*math.sin(a)**2-4*math.exp(-(x/15)**2))
+            row.append((x,h,z))
+        rings.append(row)
+    def suit(j,x,y,z):
+        if j<=1:return N
+        if j<4:return mix(N,C,[.0,.0,.53,.92][j])
+        return skin(y)
+    first=len(pts)
+    baseface=len(faces)
+    bands(rings,suit,['neck']*3+['trim']+['jersey']*15+['binding'])
+    # Open a 4x4 patch in each side panel. The two 16-vertex perimeters
+    # run from the front of the armhole up and over the shoulder.
+    cut=[]
+    for sign in (-1,1):
+        def index(j,i):return first+j*28+(sign*i)%28
+        for j in range(6,10):
+            cut.extend(baseface+j*28+min(sign*i,sign*(i+1))%28 for i in range(5,9))
+        path=[(8,5),(7,5),(6,5),(6,6),(6,7),(6,8),(6,9),(7,9),
+              (8,9),(9,9),(10,9),(10,8),(10,7),(10,6),(10,5),(9,5)]
+        rim=[index(j,i) for j,i in path]
+        armholes[sign]=rim
+        for i,k in enumerate(rim):
+            a=pi*i/8
+            x=52-3*sin(a)+3*max(0,-sin(a))
+            pts[k]=(sign*x,209-29*sin(a),30*cos(a)-1)
+            weights[k]=mix(C,'UpperArm.R' if sign<0 else 'UpperArm.L',.09+.06*sin(a))
+    for i in sorted(cut,reverse=True):
+        del faces[i],maps[i]
+
+def join_sleeve(sign,rows,armweight):
+    # Tilt the deltoid loops into the armhole before transitioning down to
+    # standard horizontal elbow rings. Share the actual seam vertices.
+    last=armholes[sign]
+    for j,(h,x,r,z,d) in enumerate(rows):
+        ring=[]
+        for i in range(16):
+            a=i*pi/8
+            tilt=[26,17,8][j] if j<3 else 0
+            p=(sign*(x+r*sin(a)),h-tilt*sin(a),z+d*cos(a))
+            ring.append(len(pts))
+            pts.append(p)
+            weights.append(armweight(j,*p))
+        for i in range(16):
+            faces.append([last[i-1],last[i],ring[i],ring[i-1]])
+            maps.append('limb')
+        last=ring
+    faces.append(last)
+    maps.append('limb')
+
+armholes={}
+
+def mira_shorts():
+    # A single waist divides into two leg openings at a shared gusset.
+    waist=[(359,63,53,-47),(376,76,60,-60),(396,90,63,-74),
+           (414,100,64,-83),(428,104,64,-86)]
+    core(waist,lambda j,x,y,z:mix(P,'Thigh.R' if x<0 else 'Thigh.L',
+                                 max(0,(y-394)/105)*abs(x)/105),'waist',24)
+    ring=faces.pop()
+    # Round the seat through the midpoint of each side. Pull the transition
+    # gently towards the thigh to keep the side profile convex in a squat.
+    for k in ring:
+        x,y,z=pts[k]
+        pts[k]=(x,y,z-7*(abs(x)/74)**2*max(0,-z/86))
+    maps.pop()
+    gusset=[]
+    for z in [-42,-8,24]:
+        gusset.append(len(pts))
+        pts.append((0,464-abs(z)*.24,z))
+        weights.append(P)
+    for s,side in [(-1,'.R'),(1,'.L')]:
+        # The outside uses half the waist, the inside shares the centre seam.
+        last=[ring[s*i%24] for i in range(13)]+gusset
+        for j,(y,x,w,z,d,k) in enumerate([(445,50,56,-12,77,.42),
+                                          (464,53,53,-10,73,.68),
+                                          (492,55,50,-5,62,.93),(498,55,50,-5,62,.98)]):
+            row=[]
+            for i in range(16):
+                a=(i-2)*pi/8
+                row.append(len(pts))
+                inner=max(0,-sin(a))
+                h=y-6*max(0,sin(a))**2+[21,12,0,0][j]*inner
+                point=(s*(x+w*sin(a)),h,z+d*cos(a))
+                if j==0:
+                    source=pts[last[i]]
+                    point=tuple(.39*u+.61*v for u,v in zip(source,point))
+                pts.append(point)
+                weights.append(mix(P,'Thigh'+side,k))
+            for i in range(16):
+                faces.append([last[i-1],last[i],row[i],row[i-1]])
+                maps.append('trimM' if j==3 else 'shorts')
+            last=row
+        faces.append(last)
+        maps.append('trimM')
+
 def build():
     if vik:
         start=len(pts)
@@ -177,6 +397,9 @@ def build():
         for s in [-1,1]:
             loft([(131,35*s,5,-5,7),(151,40*s,15,37,13),(168,38*s,19,53,12),
                   (185,56*s,2,59,2)],C,'collar',8)
+    elif name=='Mira':
+        mira_upper()
+        mira_shorts()
     else:
         head_and_shirt()
     limbs()
@@ -380,7 +603,12 @@ def limbs():
             armrows=shoulder+armrows
         else:
             limb(shoulder,lambda j,*_:mix(C,U,min(1,j*.32)),'sleeve',16)
+        if name=='Mira':
+            armrows[:6]=[(210,61,4,-1,31),(217,70,14,-4,30),(230,74,19,-8,27),(247,79,19,-12,24)]
         def armweight(j,x,y,z):
+            if name=='Mira' and y<244:
+                k=[.29,.59,.84][j]+(abs(x)-67)*.005 if j<3 else 1
+                return mix(C,U,max(0,min(1,k)))
             if vik and y<270:return U
             if y<220:
                 # Inner deltoid follows the clavicle, outer cap follows the
@@ -406,12 +634,13 @@ def limbs():
             i=next(i for i,row in enumerate(armrows) if row[0]>height)
             a,b=armrows[i-1:i+1]
             armrows.insert(i,tuple(u+(v-u)*(height-a[0])/(b[0]-a[0]) for u,v in zip(a,b)))
-        limb(armrows,armweight)
+        if name=='Mira':join_sleeve(sign,armrows,armweight)
+        else:limb(armrows,armweight)
         x,y=armrows[-1][:2][::-1]
         k=[.89,.95,.89,1.2][idx]
         # Place the digit roots at the existing hand rig then blend to the sheet contours.
         def finger(data,bone):
-            tube([(sign*(x+a*k),y+b*k,-4+z*k,w*k,d*k) for a,b,z,w,d in data],bone,'hand',6)
+            tube([(sign*(x+a*k),y+b*k,-4+z*k,w*k,d*k) for a,b,z,w,d in data],bone,'hand',5 if name=='Mira' else 6)
         finger([(0,-8,0,10,13),(2,7,0,12,16),(7,18,1,14,20),(11,31,1,14.5,24),(16,43,1,12,24),(18,48,1,9,22)],D)
         finger([(5,14,12,9,9),(-1,27,18,8,8),(-5,37,21,6.4,6.4),(-6,51,23,5.6,5.6),(-5,60,24,5,5),(-4,63,24,2,2)],lambda j,*_:D if not j else 'Thumb'+side)
         for i,z in enumerate([17,5,-7,-19]):
@@ -442,15 +671,15 @@ def limbs():
         if yuna:
             limb([(366,29,29,2,37),(398,33,34,2,43),(428,40,36,1,44),
                   (464,46,34,0,42)],leg,'undershorts',12)
-        limb(legs,leg,'leg',14)
-        if mira or ezra:
+        limb(legs,leg,'leg',12 if name=='Mira' else 14)
+        if orange or ezra:
             shorts=[(373,26,25,5,28),(397,30,32,3,46),(427,33,34,0,55),(450,35,35,0,53),(521,44,35,0,46)] if ezra else [(370,31,30,6,32),(400,39,45,3,50),(432,47,50,-1,62),(452,50,50,2,63),(500,53,48,3,60)]
             limb(shorts,lambda j,x,y,z:mix(P,T,[0,.18,.36,.64,.96][j]),'shorts',16)
         # Layered soles and a broader toe box.
         foot=92 if vik else [86,80,73,95][idx]
         forshoe=[(ground-72,16,14,-16),(ground-62,22,29,-29),(ground-44,25,58,-34),(ground-26,31,89,-39),(ground-17,32,95,-40),(ground-11,33,96,-42),(ground-4,32,95,-41),(ground,29,91,-39)]
         if rex:forshoe=[(782,25,27,-27),(793,35,34,-39),(808,43,66,-61),(827,50,88,-65),(844,52,99,-65),(859,52,99,-65),(865,47,94,-61)]
-        limb([(yy,foot+(j*1.35),w,(f+b)/2,(f-b)/2) for j,(yy,w,f,b) in enumerate(forshoe)],A,'shoe',16)
+        limb([(yy,foot+(j*1.35),w,(f+b)/2,(f-b)/2) for j,(yy,w,f,b) in enumerate(forshoe)],A,'shoe',12 if name=='Mira' else 16)
         if not rex:
             # Three raised lace rows over the tongue, separate from the side panels.
             colour='lace'
@@ -458,7 +687,7 @@ def limbs():
                 y=ground-54+row*7
                 z=43+row*12
                 tube([(sign*(foot+3+u*14),y+abs(u)*2,z+3-abs(u)*7,1.9,1.9)
-                      for u in (-1,0,1)],A,colour,6)
+                      for u in (-1,0,1)],A,colour,5 if name=='Mira' else 6)
         if rex:
             for k in [-1,0,1]:
                 tube([(sign*(105+k*31),832,73-abs(k)*16,12,13),(sign*(105+k*31),836,90-abs(k)*14,9,10),(sign*(105+k*31),850,102-abs(k)*10,1,1)],A,'tooth',7)
@@ -471,6 +700,14 @@ if name!='Kai':
     idx=1 if orange else 3 if vik else list(files).index(name)
     pattern,front,back,left,right,ground=files[name]
     build()
+    if name=='Mira':
+        assert len(maps)==len(faces) and len(weights)==len(pts)
+        # Drop the interior vertices of the two cutouts before skinning.
+        used=sorted({i for f in faces for i in f})
+        remap={old:new for new,old in enumerate(used)}
+        pts=[pts[i] for i in used]
+        weights=[weights[i] for i in used]
+        faces=[[remap[i] for i in f] for f in faces]
     # Fit the finger pivots to the different rest lengths without changing the action.
     bpy.context.view_layer.objects.active=rig
     rig.select_set(True)
@@ -499,9 +736,31 @@ if name!='Kai':
     bpy.ops.object.mode_set(mode='OBJECT')
     rig.select_set(False)
     sc.frame_set(1)
-    # Use the original turnaround as a read-only source.
-    im=bpy.data.images.load(str(next((Path.home()/'Downloads').glob(pattern))))
-    assert tuple(im.size)==(1774,887), 'Expected the original four-view sheet'
+    if name=='Mira':
+        # Jersey print follows the skinned front and rear panels. Leave the
+        # margin white for vertex-painted surfaces and their mip levels.
+        im=bpy.data.images.new('Mira jersey',width=512,height=512,alpha=False)
+        v,u=np.mgrid[0:512,0:512]
+        x=(u-256)/2.5
+        y=400-v*.5
+        stripe=y+.78*x-236
+        edge=abs(x)-np.interp(y,[165,210,265,315,375],[34,48,57,36,54])
+        color=np.where(abs(stripe)<17,0xff7059,0x109694)
+        color=np.where((stripe>20)&(stripe<22),0xffc396,color)
+        color=np.where(edge>0,0x1c2331,np.where(edge>-2,0x65e6d6,color))
+        color=np.where(abs(x)>85,0xffffff,color)
+        rgba=np.ones((512,512,4),dtype=np.float32)
+        for i,shift in enumerate((16,8,0)):
+            rgba[:,:,i]=((color>>shift)&255)/255
+        # Fine jacquard and tone-on-tone pinstripes, baked into the same sampler.
+        weave=1+.017*np.cos(u*pi/2)*np.sin(v*pi/2)+.015*np.sin(stripe*.96)
+        rgba[:,:,:3]*=np.where(abs(x)>85,1,weave)[:,:,None]
+        im.pixels.foreach_set(rgba.ravel())
+        im.update()
+    else:
+        # Other kits reference their original turnaround.
+        im=bpy.data.images.load(str(next((Path.home()/'Downloads').glob(pattern))))
+        assert tuple(im.size)==(1774,887), 'Expected the original four-view sheet'
     im.pack()
     mesh=bpy.data.meshes.new(name+' • uniform')
     mesh.from_pydata([xyz(*p) for p in pts],[],faces)
@@ -533,9 +792,25 @@ if name!='Kai':
         'band':'79F6AF','bob':'481D38','snout':'07766B','hood':'086B62',
         'lace':'096461' if vik else '19191B' if ezra else 'FFF6E8',
     }
+    if name=='Mira':
+        base='F5B58D'
+        palette.update(trimM='10182A',ear=base,concha='DB795F',nose=base,nostrilM='AD5543',stud='FFCB66',
+                       waterline='BD6050',liner='803F35',lip='B73945',rose='EB6864',smile='681C28',
+                       brow='402025',iris='9A582C',limbus='3E211F',pupil='211521',
+                       fringe='351B22',lock='53242A',sweep='632B2B',pony='442128',
+                       tie='1EC5B4',trim='182133',binding='0A615F',waist='202335')
     def surface(mode,center,normal):
         X,Y,Z=center
         nx,nz,ny=normal
+        if name=='Mira':
+            if mode=='face':return base
+            if mode=='shorts':
+                if abs(X)>92 and 17<Z<41:return '19B4AB'
+                return '202335'
+            if mode=='leg':return '171B2B'
+            if mode=='shoe':
+                if Y>ground-12:return 'FFF4DF'
+                return 'FF6850' if abs(nx)>.57 and ground-42<Y<ground-27 else '0C8182'
         if mode=='face':
             # Place the UV boundary behind the cheekbone, outside the eye
             # and mouth regions. Keep the forehead continuous over the skull.
@@ -645,11 +920,16 @@ if name!='Kai':
         mode=maps[mesh.attributes['section'].data[f.index].value]
         centre=np.mean([pts[i] for i in f.vertices],axis=0)
         paint=surface(mode,centre,f.normal)
-        col=tuple(int((paint or 'FFFFFF')[i:i+2],16)/255 for i in (0,2,4))
+        tint_rgb=tuple(int((paint or 'FFFFFF')[i:i+2],16)/255 for i in (0,2,4))
         for i in f.loop_indices:
+            col=tint_rgb
             p=pts[mesh.loops[i].vertex_index]
-            u,v=(12,12) if paint else project(p,mode,centre)
-            uv.data[i].uv=(u/1774,1-v/887)
+            if name=='Mira':
+                assert paint or mode=='jersey'
+                uv.data[i].uv=(.015,.015) if paint else (.5+p[0]*2.5/512,(400-p[1])/256)
+            else:
+                u,v=(12,12) if paint else project(p,mode,centre)
+                uv.data[i].uv=(u/1774,1-v/887)
             # Bake soft cavity values into the rest mesh so flexing joints
             # retain the shadow under a sleeve, jaw, waistband or sock.
             x,y,z=p
@@ -667,10 +947,20 @@ if name!='Kai':
             elif mode=='leg':
                 edge=554 if vik else [473,499,520,451][idx]
                 ao=1.-.15*max(0,1-abs(y-edge)/55)
-            elif mode in ('bob','fringe','hood','lock','pony','coil','shorts'):
+            elif mode in ('bob','fringe','hood','lock','pony','coil','shorts','waist'):
                 ao=.91+.11*max(-.5,min(1,z/53))
             elif mode=='nose':ao=1.04 if f.normal.z>-.25 else .80
             elif mode=='skirt' and abs(f.normal.x)>.85:ao=.84
+            if name=='Mira':
+                if mode=='face':
+                    blush=math.exp(-((abs(x)-23)/10)**2-((y-117)/8)**2)
+                    col=(col[0],col[1]*(1-.18*blush),col[2]*(1-.1*blush))
+                if mode in ('pony','lock','sweep','fringe'):
+                    ao*=.99+.07*cos(x*.71+y*.07)+.12*math.exp(-((y-61)/14)**2)
+                if mode=='iris':
+                    col=tuple(c*(.63+.51*max(0,min(1,(y-101)/4))) for c in col)
+                if mode=='jersey':
+                    ao=.97-.14*math.exp(-((y-285)/16)**2)+.045*cos((y-220)/26)
             fabric.data[i].color_srgb=(*(max(0,min(1,c*ao)) for c in col),1)
     mesh.attributes.remove(mesh.attributes['section'])
     mat=bpy.data.materials.new(name+' • sheet');mesh.materials.append(mat)
@@ -754,6 +1044,7 @@ for f in mesh.polygons:
     position=f.center.z/S
     face=ground-position<155
     blend=.56 if face else .46
+    if name=='Mira':blend=.95 if face else .87
     if name=='Kai' and mesh.materials[f.material_index].name not in ['polo','skin','short']:
         blend=.34
     for i in f.vertices:
@@ -761,7 +1052,7 @@ for f in mesh.polygons:
         # Keep crisp edges at the soles and hems. Share normals on shallow
         # curves so the highlights stay continuous during a stroke.
         dot=n.dot(f.normal)
-        norm=n if dot>.96 else f.normal.lerp(n,blend) if dot>.64 else f.normal
+        norm=n if dot>(.8 if name=='Mira' else .96) else f.normal.lerp(n,blend) if dot>.64 else f.normal
         normals.append(norm.normalized())
     f.use_smooth=True
 mesh.normals_split_custom_set(normals)
@@ -873,7 +1164,7 @@ if 'export' in sys.argv:
         if area.type=='VIEW_3D':
             space=area.spaces.active
             space.overlay.show_overlays=False
-            space.shading.type='SOLID';space.shading.color_type='VERTEX' if name=='Kai' else 'TEXTURE'
+            space.shading.type='SOLID';space.shading.color_type='VERTEX' if name in ('Kai','Mira') else 'TEXTURE'
             space.region_3d.view_rotation=Quaternion((1,0,0),pi/2)
             space.region_3d.view_location=(0,0,.9);space.region_3d.view_distance=2.6
             space.region_3d.view_perspective='ORTHO'
@@ -895,7 +1186,7 @@ with bpy.data.libraries.load(str(root/'RallyLab-Precision.blend')) as (lib,loade
     loaded.objects=['Player '+n for n in ['Grip','Blade','FH','BH']]
 def srgb(h):
     return tuple(((int(h[i:i+2],16)/255+.055)/1.055)**2.4 for i in (0,2,4))
-tones={'Vikram':'CD7841','MiraClub':'B66940','Kai':'DE8E4A','Mira':'B66940','Ezra':'73432D','Yuna':'F8BE92','Rex':'F09F61'}
+tones={'Vikram':'CD7841','MiraClub':'B66940','Kai':'DE8E4A','Mira':'F5B58D','Ezra':'73432D','Yuna':'F8BE92','Rex':'F09F61'}
 fore=rig.pose.bones['Forearm.R']
 fore.matrix=Matrix.LocRotScale(fore.head,Quaternion((0,0,1),.17 if vik else .56 if mira or ezra else .47)@Quaternion((1,0,0),-.05 if mira or ezra or vik else -.14)@fore.matrix.to_quaternion(),V((1,1,1)))
 bpy.context.view_layer.update()

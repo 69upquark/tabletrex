@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { playerAsset } from './players.mjs';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import { ease, reactionPose } from './motion.mjs';
@@ -32,7 +33,7 @@ function equip(model) {
   model.geometry.setIndex(body);
 }
 
-const tones = { Vikram: 0xcd7841, MiraClub: 0xb66940, Kai: 0xde8e4a, Mira: 0xb66940, Ezra: 0x73432d, Yuna: 0xf8be92, Rex: 0xf09f61 };
+const tones = { Vikram: 0xcd7841, MiraClub: 0xb66940, Kai: 0xde8e4a, Mira: 0xf5b58d, Ezra: 0x73432d, Yuna: 0xf8be92, Rex: 0xf09f61 };
 function complexion(m, character) {
   m.color.set(tones[character] ?? tones.Kai);
   if (m.name === 'Nail') m.color.lerp(new T.Color(0xffc29b), .16);
@@ -50,8 +51,7 @@ function fitGrip(grip, name) {
 }
 export function loadPlayer(name) {
   if (!models.has(name)) {
-    const url = name === 'Kai' ? '/rally/kai-v2.glb' : '/rally/players/' + name.toLowerCase() + '.glb';
-    models.set(name, new GLTFLoader().loadAsync(url + '?studio=4').then(asset => {
+    models.set(name, new GLTFLoader().loadAsync(playerAsset(name, 'glb')).then(asset => {
       // The rigs share bone names, but retain the artist's object names in Blender.
       asset.scene.getObjectByName(name + '_Rig').name = 'Kai_Rig';
       asset.scene.getObjectByName(name).name = 'Kai';

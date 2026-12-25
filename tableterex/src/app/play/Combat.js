@@ -23,6 +23,7 @@ import { kits } from "./combatKits.mjs";
 import { BuildGuide, RecipePicker } from "./Fusion";
 import BallGallery from "./BallGallery";
 import CombatMatch from "./CombatMatch";
+import { playerAsset } from "./players.mjs";
 import { Roster } from "./Roster";
 import { Glyph, Orb, Sheet } from "./CombatHud";
 
@@ -286,8 +287,7 @@ function MapScreen({ r, start, act, children, gallery, browse, practice }) {
             <span
               className="rc-character"
               style={{
-                backgroundImage:
-                  "url(/rally/players/" + name.toLowerCase() + ".webp)",
+                backgroundImage: "url(" + playerAsset(name, "webp") + ")",
               }}
             />
             <strong>

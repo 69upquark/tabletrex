@@ -1,11 +1,11 @@
 import Image from 'next/image';
 
-import { roster } from './players.mjs';
+import { playerAsset, roster } from './players.mjs';
 export { roster, tactics } from './players.mjs';
 
 export function Portrait({ name, size = 128 }) {
   const id = roster.includes(name) ? name : 'Kai';
-  return <Image className="rl-portrait" src={'/rally/players/' + id.toLowerCase() + '.png'}
+  return <Image className="rl-portrait" src={playerAsset(id, 'png')}
     alt="" width={size} height={size} unoptimized />;
 }
 
