@@ -452,7 +452,7 @@ export default function RoadMap({
           </button>
           <button onClick={() => browse(r.pocket[0] || "Fire")}>Ball gallery</button>
           <button className="ps-map" onClick={() => open("hq")}>
-            <ShotArt player={options.player} slot={w.selected} /> Power ·{" "}
+            <ShotArt player={options.player} slot={w.selected} /> {w.selected === w.dealt ? "Draw +1" : "Power"} ·{" "}
             {technique(options.player, w.selected).name}
           </button>
           <button onClick={friends}>Multiplayer ↗</button>

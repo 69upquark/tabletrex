@@ -293,6 +293,8 @@ export function combatFX(scene, club, ball) {
     }
     let count = 0;
     const impact = recipes[fx?.tag];
+    // Use the same pooled rings and particles for all four silhouettes.
+    const slot = reduced ? undefined : fx?.slot;
     const shock = age < 0.14 && (fx?.tag === "Volt" || impact?.includes("Volt"));
     const magnet =
       team[0][player.face > 0 ? "FH" : "BH"] === "Magnet" &&
@@ -339,13 +341,26 @@ export function combatFX(scene, club, ball) {
       o.visible =
         fx?.kind === "bounce" &&
         age < 0.32 &&
-        j <= (impact || fx.tag === "Gravity" ? 2 : 0);
+        j <= (slot != null || impact || fx.tag === "Gravity" ? 2 : 0);
       if (o.visible) {
         o.material.color.set(elements[impact?.[j] || fx.tag][0]);
         o.position.set(fx.x, 0.005, fx.z);
         const radius = (age + 0.06) * (0.83 - 0.23 * j);
         o.scale.set(radius, impact && j === 1 ? radius*.6 : radius, 1);
         o.rotation.z = impact ? bases.indexOf(impact[1]) * Math.PI/8 : 0;
+        if (slot === 0) {
+          // Spearhead along the direction of travel.
+          o.scale.set(radius * .43, radius * 1.6, 1);
+          o.position.z -= age * .45;
+        } else if (slot === 1) {
+          o.scale.set(radius * 1.3, radius * .42, 1);
+          o.position.y += j * age * .38;
+        } else if (slot === 2) {
+          o.scale.set(radius * 1.3, radius * .5, 1);
+          o.rotation.z = j * Math.PI / 3 + age * 10 * Math.sign(fx.x);
+        } else if (slot === 3) {
+          o.scale.setScalar((.32 - age) * (.68 - .15 * j));
+        }
         o.material.opacity = 1 - age / 0.32;
       }
     });
@@ -357,12 +372,29 @@ export function combatFX(scene, club, ball) {
         color.set(
           shatter ? (j % 3 ? 0xa7ebff : 0xff7114) : elements[impact?.[j%2] || fx.tag][0],
         );
+        const angle = j * Math.PI / 12 + u * 14;
+        const pattern = shatter ? undefined : slot;
+        let x = Math.cos(j * 7) * u, y = Math.sin(j) * u + u * (1.8 - 4 * u), z = Math.sin(j * 2) * u;
+        if (pattern === 0) {
+          x *= .48;
+          z = -u * (1 + j % 4);
+        } else if (pattern === 1) {
+          x = Math.cos(angle) * u * 1.4;
+          y = (1 + Math.sin(angle)) * u;
+          z = 0;
+        } else if (pattern === 2) {
+          x = Math.cos(angle) * u;
+          y = (j % 6) * u * .4;
+          z = Math.sin(angle) * u;
+        } else if (pattern === 3) {
+          x = Math.cos(angle) * (.18 - u);
+          z = Math.sin(angle) * (.18 - u);
+          y *= .22;
+        }
         dot(
           sparks,
           p,
-          Math.cos(j * 7) * u,
-          Math.sin(j) * u + u * (1.8 - 4 * u),
-          Math.sin(j * 2) * u,
+          x, y, z,
           (shatter ? 0.018 : 0.009) * (1 - u / 0.36),
           color,
         );

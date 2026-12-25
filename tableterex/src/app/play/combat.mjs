@@ -240,6 +240,10 @@ function opening(r) {
   r.returns = 0;
   r.coldBlock = false;
   r.techBonus = 0;
+  if (r.road) {
+    r.arcStart = null;
+    r.railPierce = r.emberWall = r.regrow = r.windWall = r.tailwind = false;
+  }
   r.last = null;
   r.enchants = [{}, {}];
   r.chain = [0, 0];
@@ -330,9 +334,10 @@ export function land(r, b) {
 }
 export function reachFor(r, i, rubber, radius) {
   const fx = powers[r.shot?.tag];
-  const extra = (rubber === "Magnet" && !fx?.silence ? .035 : 0) + (r.enchants?.[i]?.reach || 0) / 1000;
+  const extra = (rubber === "Magnet" && !fx?.silence && !r.shot?.seal ? .035 : 0) + (r.enchants?.[i]?.reach || 0) / 1000;
   const control = !i && r.road?.blade === "Willow" ? .012 : 0;
-  return (radius + extra + control) * (1 - (fx?.narrow || 0) / 100);
+  const wall = !i && r.windWall ? .04 : 0;
+  return (radius + extra + control + wall) * (1 - (fx?.narrow || 0) / 100) * (r.shot?.trap ? .7 : 1);
 }
 function cleanse(p) {
   p.burn = p.heat = p.frost = p.poison = p.stacks = 0;
@@ -357,7 +362,7 @@ export function contact(r, i, face, stroke, incoming, exit, b) {
   if (r.phase !== "live" || !s.legal || s.i === i) return;
   const p = r.team[i],
     fx = powers[s.tag] || {},
-    rubber = fx.silence ? "Standard" : p[face],
+    rubber = fx.silence || s.seal ? "Standard" : p[face],
     block = stroke === "Block",
     smash = stroke === "Smash";
   if (!i && block && owns(r,"Cold Snap") && !r.coldBlock) {
@@ -420,6 +425,8 @@ function roadBonus(r, winner, strike) {
   let amount = owns(r,"Glass Blade") ? 7 : 0;
   if (winner) return amount + (w.foe?.tactic==="Finisher" && r.returns>=3 ? 5 : 0);
   amount += r.techBonus || 0;
+  if (r.arcStart != null) amount += Math.min(20, 5 * (1 + r.returns - r.arcStart));
+  if (strike?.jet && strike === r.shot) amount += 18;
   if (owns(r,"Golden Paddle") && r.returns >= 4) r.coins += 2;
   if (owns(r,"Corner Pocket") && strike?.wide) r.coins += 2;
   if (owns(r,"Long Game")) amount += 12 * Math.floor(r.returns / 6);
@@ -466,9 +473,13 @@ export function settle(r, winner, cause, fault = false) {
     1 - winner,
     Math.min(90, Math.round((base + bonus) * mult)),
     fault ? "Serve fault" : shatter ? "Shatter" : cause,
-    !fault && !!fx.pierce,
+    !fault && (!!fx.pierce || (!winner && r.railPierce)),
   );
   Object.assign(event, { base, bonus, mult, cause });
+  if (!fault && winner && r.emberWall) {
+    a.burn = Math.max(1, a.burn);
+    a.heat = Math.max(8, a.heat);
+  }
   if (!fault) {
     const recovery = (strike?.rubber === "Vampire" ? (d.poison ? 15 : 10) : 0) +
       (!winner && owns(r,"Blood Sponge") && r.returns >= 4 ? 6 : 0) +

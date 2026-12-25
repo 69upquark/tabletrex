@@ -3,25 +3,14 @@ import { elements } from "./combat.mjs";
 import { Glyph } from "./CombatHud";
 import "./powerShots.css";
 
-// The atlas stores one row per signature, with the four moves in solver order.
-const signatures = {
-  Volt: [0, "Magnet +1 · +15 on win when full"],
-  Fire: [1, "Burn · 4 damage next rally"],
-  Ice: [2, "Freeze · 2 rallies"],
-  Gale: [3, "Side kick on bounce"],
-  Bloom: [4, "Cleanse · +4 HP"],
-  Gravity: [5, "Break shield · −12% bounce"],
-};
-const stats = ["+10 on win", "12 shield", "+12 on wide win", "+5 HP"];
-
 export function ShotArt({ player, slot = 0 }) {
-  const { color, name } = technique(player, slot);
+  const { row, name } = technique(player, slot);
   return (
     <span
       className="ps-art"
       aria-hidden="true"
       data-shot={name}
-      style={{ backgroundPosition: `${(slot * 100) / 3}% ${signatures[color][0] * 20}%` }}
+      style={{ backgroundPosition: `${(slot * 100) / 3}% ${row * 20}%` }}
     />
   );
 }
@@ -42,19 +31,21 @@ function Rank({ value, reward }) {
 export function PowerList({ r, player, select, reward = false, locked = false }) {
   const ranks = training(r),
     chosen = r.road.selected || 0;
-  const { color, effect } = technique(player);
+  const { color } = technique(player);
+  const dealt = r.road.dealt;
   return (
     <div className="ps-list" style={{ "--energy": elements[color][0] }}>
       <div className="ps-signature">
         <Glyph name={color} />
         <span>{player}</span>
-        <span>{signatures[color][1]}</span>
+        <span>{reward ? "Train one shot" : "Auto draw · Land it for +1 charge"}</span>
       </div>
       <div className="ps-grid">
         {moves.map((move, i) => {
           const shot = technique(player, i),
             rank = ranks[i];
-          const label = shot.name + " · " + move.type + " · Rank " + rank;
+          const label = shot.name + " · " + move.type + " · Rank " + rank +
+            (!reward && i === dealt ? " · Auto draw" : "");
           const max = rank === 3;
           return (
             <button
@@ -63,16 +54,17 @@ export function PowerList({ r, player, select, reward = false, locked = false })
               className="ps-card"
               aria-pressed={reward ? undefined : chosen === i}
               disabled={reward ? max : locked}
-              aria-label={label + (reward && !max ? " → " + (rank + 1) : "") + " · " + move.text}
-              title={label + " · " + move.text}
+              aria-label={label + (reward && !max ? " → " + (rank + 1) : "") + " · " + shot.text}
+              title={label + " · " + shot.text}
               onClick={() => select(i)}
             >
               <ShotArt player={player} slot={i} />
               <span className="ps-copy">
                 <span className="ps-name">{shot.name}</span>
-                <span className="ps-stat">{stats[i]}</span>
+                <span className="ps-stat">{shot.stat}</span>
                 <Rank value={rank} reward={reward} />
               </span>
+              {!reward && dealt === i && <span className="ps-dealt">Draw</span>}
               {!reward && chosen === i && (
                 <span className="ps-check" aria-hidden="true">
                   ✓
@@ -86,17 +78,16 @@ export function PowerList({ r, player, select, reward = false, locked = false })
       {locked && <p className="ps-reward">Armed · switch after contact</p>}
       <details className="ps-guide">
         <summary>{reward ? "Shot details" : "Controls & effects"}</summary>
-        <p>{effect}</p>
         {reward ? (
           moves.map((m, i) => (
             <p key={i}>
-              {technique(player, i).name} · {m.text}
+              {technique(player, i).name} · {technique(player, i).text}
             </p>
           ))
         ) : (
           <>
             <p>
-              {moves[chosen].type} · {moves[chosen].text}
+              {moves[chosen].type} · {technique(player, chosen).text}
               {ranks[chosen] > 0 && " +" + 4 * ranks[chosen] + " from training."}
             </p>
             <div className="ps-keys">
@@ -117,6 +108,10 @@ export function PowerList({ r, player, select, reward = false, locked = false })
               Start fully charged. Arm on an incoming ball and make contact to fire. Each normal return
               you land or point you lose refills one bar.
             </p>
+            <p>
+              A shuffled deck deals all four shots once before it refills. Fire to draw again.
+              Switch freely, or land the marked shot for one extra bar.
+            </p>
             <p>Each rank adds 4 damage when the shot lands and you win the rally.</p>
           </>
         )}
@@ -134,23 +129,24 @@ export function PowerTraining({ r, player, act, close }) {
   );
 }
 
-export function ShotMeter({ player, slot, charge, armed, cycle, rank }) {
+export function ShotMeter({ player, slot, charge, armed, cycle, rank, drawn }) {
   const move = technique(player, slot);
   const state = armed ? "Armed" : charge === maxCharge ? "Ready" : charge + "/" + maxCharge;
   return (
     <button
       className="ps-meter"
-      aria-label={"Cycle power shot · " + move.name + " · " + state}
+      aria-label={"Cycle power shot · " + move.name + " · " + state + (drawn ? " · Auto draw, +1 charge on landing" : "")}
       data-ready={charge === maxCharge}
       data-armed={armed}
       style={{ "--energy": elements[move.color][0] }}
-      title={"Q · Cycle power shot · " + move.text + " " + move.effect}
+      title={"Q · Cycle power shot · " + move.text + (drawn ? " Auto draw · +1 charge on landing." : "")}
       onClick={(e) => {
         e.currentTarget.blur();
         cycle();
       }}
     >
-      <ShotArt player={player} slot={slot} />
+      <ShotArt key={slot} player={player} slot={slot} />
+      {drawn && <span className="ps-refund">Draw +1</span>}
       <span className="ps-gauge">
         <span>
           {move.name}

@@ -1,5 +1,5 @@
 import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
-import { technique, maxCharge } from "./techniques.mjs";
+import { technique, maxCharge, initShots, dealShot } from "./techniques.mjs";
 import { fuseSlots } from "./fusion.mjs";
 import {
   begin,
@@ -48,7 +48,7 @@ export class Duel extends Rally {
     this.r = run;
     if(run.road) {
       run.road.charge ??= maxCharge;
-      run.road.selected ??= 0;
+      initShots(run);
     }
     this.seed = run.ai;
     this.save = checkpoint;
@@ -109,9 +109,9 @@ export class Duel extends Rally {
   }
   cycle() {
     const w=this.r.road;
-    if(!w || this.armedMove) return;
+    if (!w || this.armedMove) return;
     w.selected=(w.selected+1)%4;
-    if(this.r.phase==="ready") this.save(this.r);
+    if (["ready", "settled"].includes(this.r.phase)) this.save(this.r);
   }
   powerShot() {
     const w=this.r.road;
@@ -152,7 +152,8 @@ export class Duel extends Rally {
       frozen = this.r.team[0].frost > 0;
     const dx =
       (this.aimX - p.x) * (1 - Math.exp(-dt / (frozen ? 0.074 : 0.024)));
-    p.x += clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1) * (this.r.road?.blade === "Balsa" ? 1.12 : 1);
+    const pace = (this.r.road?.blade === "Balsa" ? 1.12 : 1) * (this.r.tailwind ? 1.3 : 1);
+    p.x += clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1) * pace;
     if (
       !this.manual &&
       this.time - this.swingTime > 0.21 &&
@@ -271,7 +272,7 @@ export class Duel extends Rally {
       stroke=tech.type;
       // Commit to the chosen side on contact. Centre aim goes away from the rival.
       const side=Math.abs(this.aimX)>.08?Math.sign(this.aimX):this.bot.x>0?-1:1;
-      aim=side*[.41,.24,.685,.29][tech.slot];
+      aim = side * tech.aim;
       if(this.time-this.swingTime>.15) this.swingTime=this.time;
       this.armedMove=null;
     } else if (i) {
@@ -319,8 +320,8 @@ export class Duel extends Rally {
     b.spin =
       dir *
       (push ? -89 : loop ? 183 : smash ? 135 : stroke === "Block" ? 24 : 86);
-    b.sideSpin = aim * 52 * (!i && (loop || push) ? 1 + (r.road?.spin || 0) * .15 : 1);
-    if(tech && loop) b.sideSpin=aim*155;
+    const spinBoost = !i && (loop || push) ? 1 + (r.road?.spin || 0) * .15 : 1;
+    b.sideSpin = aim * (tech?.curve ?? 52) * spinBoost;
     b.roll = 0;
     // Nominal ballistic launch. Off-centre contacts, spin, drag and the net
     // still determine the landing, including long balls and failed smashes.
@@ -334,11 +335,13 @@ export class Duel extends Rally {
     contact(r, i, face, stroke, incoming, speed(b), b);
     this.react(first);
     if(tech && r.phase==="live") {
-      r.shot.tech=tech;
-      r.road.charge=0;
+      r.shot.tech = tech;
+      r.shot.drawn = tech.slot === r.road.dealt;
+      r.road.charge = 0;
+      dealShot(r);
     }
     this.sound?.(tech?"power":"hit",speed(b),b.x,i);
-    this.fx = { ...b, t: this.time, tag:tech?.color||tag, kind: "hit", mirror: r.shot.reflect };
+    this.fx = { ...b, t: this.time, tag:tech?.color||tag, slot:tech?.slot, kind: "hit", mirror: r.shot.reflect };
     if (r.phase !== "live") return this.breakPoint();
     if (i) this.botTime = this.time;
     else this.manual = false;
@@ -471,8 +474,10 @@ export class Duel extends Rally {
         this.landing = q.z;
         land(r, b);
         const tint=r.shot.tech?.color || r.shot.tag;
-        if (tint) this.fx = { ...q, t: this.time, tag:tint, kind: "bounce" };
-        if (!this.isServe && r.returns <= 9 && r.returns % 3 === 0)
+        if (tint) this.fx = { ...q, t: this.time, tag:tint, slot:r.shot.tech?.slot, kind: "bounce" };
+        if (r.shot.tech) {
+          this.cue = { text: r.shot.tech.stat + (r.shot.drawn ? " · +1 bar" : ""), until: this.time + .65 };
+        } else if (!this.isServe && r.returns <= 9 && r.returns % 3 === 0)
           this.cue = { text: "Momentum +" + (pot(r) - pot({ ...r, returns: r.returns - 1 })), until: this.time + 0.55 };
       }
     }

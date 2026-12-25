@@ -12,6 +12,7 @@ import {
   advance,
   take,
 } from "./combat.mjs";
+import { initShots } from "./techniques.mjs";
 import { PowerTraining } from "./PowerShots";
 import RoadMap from "./RoadMap";
 import { startRoad, afterPick, current, leave, claim, bank, complete, districts, region } from "./road.mjs";
@@ -55,8 +56,10 @@ function restore(slot=campaign) {
       floors[r.floor] &&
       r.team?.length === 2 &&
       Array.isArray(r.pocket)
-    )
+    ) {
+      initShots(r);
       return r;
+    }
   } catch {}
   return slot === key ? null : starter();
 }

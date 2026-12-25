@@ -16,7 +16,7 @@ import { ServeFusion } from "./Fusion";
 function hud(g) {
   const r = g.r;
   return {
-    slot:r.road?.selected, energy:r.road?.charge, armed:!!g.armedMove, rage:enraged(r),
+    slot:r.road?.selected, drawn:r.road?.dealt === r.road?.selected, energy:r.road?.charge, armed:!!g.armedMove, rage:enraged(r),
     team: r.team,
     events: r.events,
     phase: g.phase,
@@ -219,7 +219,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
           Rally damage <span>{ui.pot}</span>
         </b>
       </div>
-      {initial?.road && <ShotMeter player={options.player} slot={ui.slot}
+      {initial?.road && <ShotMeter player={options.player} slot={ui.slot} drawn={ui.drawn}
         charge={ui.energy} armed={ui.armed} cycle={()=>g.cycle()} rank={training(initial)[ui.slot]}/>}
       <Racket player={team[0]} face={ui.face} locked={ui.locked} flip={() => g.flip()} />
       <div className="rc-bottom">
@@ -278,7 +278,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
                   <PowerList r={g.r} locked={ui.armed} player={options.player} select={slot=>{
                     if(g.armedMove) return;
                     equipMove(g.r,slot);
-                    if(g.r.phase==="ready") g.save(g.r);
+                    if (["ready", "settled"].includes(g.r.phase)) g.save(g.r);
                     set(hud(g));
                   }}/>
                 </>}

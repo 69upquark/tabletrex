@@ -1,5 +1,5 @@
 import { bases, elements, recipes, draft, fighter, floors, stop, trials } from "./combat.mjs";
-import { maxCharge } from "./techniques.mjs";
+import { maxCharge, initShots } from "./techniques.mjs";
 import { fusionKey, possible } from "./fusion.mjs";
 
 export const districts = [
@@ -170,6 +170,7 @@ export function startRoad(r, career = {}) {
     career,
     note: "Win your first match to open three routes.",
   };
+  initShots(r);
 }
 export function difficulty(r, lap) {
   if (
