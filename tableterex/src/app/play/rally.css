@@ -942,3 +942,4 @@
 
 .rl-home .rl-stack .rr-launch { white-space:nowrap; gap:5%; padding-right:6% }
 @media(max-width:970px){ .rr-launch small { display:none } }
+.rl-home .rl-stack .rc-launch{border-color:#ff7622;background:linear-gradient(105deg,#832817,#231613);white-space:nowrap;gap:5%;font-size:clamp(14px,1.22vw,22px)}.rc-launch small{color:#ffbe82;margin-left:auto}@media(max-width:1060px){.rc-launch small{display:none}}

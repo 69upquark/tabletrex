@@ -1,4 +1,4 @@
-﻿import * as T from 'three';
+import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 
@@ -30,7 +30,7 @@ function equip(model) {
   model.geometry.setIndex(body);
 }
 
-const tones = { Kai: 0xde8e4a, Mira: 0xb66940, Ezra: 0x73432d, Yuna: 0xf8be92, Rex: 0xf09f61 };
+const tones = { Vikram: 0xcd7841, MiraClub: 0xb66940, Kai: 0xde8e4a, Mira: 0xb66940, Ezra: 0x73432d, Yuna: 0xf8be92, Rex: 0xf09f61 };
 function complexion(m, character) {
   m.color.set(tones[character] ?? tones.Kai);
   if (m.name === 'Nail') m.color.lerp(new T.Color(0xffc29b), .16);

@@ -1,4 +1,4 @@
-﻿import * as T from 'three';
+import * as T from 'three';
 import { powerFX } from './powerFX';
 
 const v = (...args) => new T.Vector3(...args);
@@ -270,6 +270,7 @@ export function court(canvas, options, source, preview = false) {
     ball.material = ball.material.clone();
     ball.material.roughness = .56;
     ball.material.emissive.set(0x423729);
+    const combat = options.combatFX?.(scene, club, ball);
     const powers=options.rogue ? powerFX(scene,camera,renderer) : null;
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
     const nearFeet = softShadow(scene, 1.5, 0.92, 0.63);
@@ -349,6 +350,7 @@ export function court(canvas, options, source, preview = false) {
       ball.position.set(b.x, b.y, b.z);
       ball.visible = (b.z < 2.34 || side) && !state.fx?.hide;
       powers?.(state,frames);
+      combat?.(state);
       const size = options.contrast || camera.aspect < 1 ? 0.027 : 0.0215;
       ball.scale.setScalar(size / 0.02);
       shadow.visible = state.fx?.hide || Math.abs(b.z) < 1.37 && Math.abs(b.x) < 0.763;

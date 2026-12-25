@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 import { useState, useEffect } from 'react';
 import { Portrait, Roster, roster, tactics } from './Roster';
 import Link from 'next/link';
@@ -22,6 +22,7 @@ function withClub(load) {
     { ssr: false, loading },
   );
 }
+const Combat = dynamic(() => import('./Combat'), { ssr: false, loading });
 const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false, loading });
 const Multiplayer = dynamic(() => import('./Multiplayer'), { ssr: false, loading });
 const PlayerMatch = dynamic(() => import('./PlayerMatch'), { ssr: false, loading });
@@ -148,6 +149,7 @@ export default function Lobby() {
           update({ hand: prefs.hand, sensitivity: prefs.sensitivity, contrast: !!prefs.contrast });
       } catch {}
       const link = location.hash.match(/^#drill=(\d{1,9})(?:-(10|[0-9]))?$/);
+      if (location.hash === '#combat') show('combat');
       if (location.hash === '#rogue') show('rogue');
       else if (/^#(?:room=|multiplayer$)/i.test(location.hash)) show('online');
       else if (link) {
@@ -159,7 +161,7 @@ export default function Lobby() {
   }, []);
   useEffect(() => {
     function key(e) {
-      if (e.key === 'Escape' && screen !== 'game' && screen !== 'online' && screen !== 'duel' && screen !== 'rogue') show('home');
+      if (e.key === 'Escape' && screen !== 'game' && screen !== 'online' && screen !== 'duel' && screen !== 'rogue' && screen !== 'combat') show('home');
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -187,7 +189,7 @@ export default function Lobby() {
   };
   return (
     <main className={'rl rl-' + screen}>
-      {screen === 'rogue' ? (
+      {screen === 'combat' ? <Combat options={options} exit={home} /> : screen === 'rogue' ? (
         <RogueCourt options={{...options, red:gear?.red!==false}} exit={home} friends={() => {
           history.replaceState(history.state, '', '/play#multiplayer');
           show('duel');
@@ -244,6 +246,12 @@ export default function Lobby() {
                   </button>
                   <button disabled={!ready} className="rr-launch" onClick={rogue}>
                     <Icon name="target" /> Rogue Rally <small>5 floors</small>
+                  </button>
+                  <button disabled={!ready} className="rc-launch" onClick={() => {
+                    history.replaceState(history.state, '', '/play#combat');
+                    show('combat');
+                  }}>
+                    <Icon name="practice" /> Roughlike Combat <small>Solo</small>
                   </button>
                   <button disabled={!ready} onClick={() => start('practice', gear, true)}>
                     <Icon name="practice" />

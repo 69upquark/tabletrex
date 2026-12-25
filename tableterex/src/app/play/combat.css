@@ -1,0 +1,527 @@
+.rc-screen,
+.rc-match {
+  position: absolute;
+  inset: 0;
+  color: #fff1d8;
+  user-select: none;
+  font-size: clamp(12px, 1.34vw, 22px);
+}
+.rc-screen {
+  overflow: auto;
+  background:
+    linear-gradient(#130e0966, #23180e29 60%, #0e090770),
+    url(/rally/hall.webp) center/cover;
+}
+.rc-screen header,
+.rc-build,
+.rc-top,
+.rc-side,
+.rc-health div,
+.rc-bottom div,
+.rc-health aside,
+.rc-grid,
+.rc-roster,
+.rc-recipe,
+.rc-confirm,
+.rc-build span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.rc-screen header {
+  padding: 1em 2vw;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+.rc-screen header button:last-child {
+  margin-left: auto;
+}
+.rc-screen section,
+.rc-result,
+.rc-center,
+.rc-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6vh;
+  text-align: center;
+}
+.rc-screen section {
+  min-height: 78%;
+  justify-content: center;
+  padding: 0 3vw 3vh;
+}
+.rc-screen h2,
+.rc-glass,
+.rc-tip,
+.rc-build,
+.rc-health div,
+.rc-match b,
+.rc-bottom p {
+  background: linear-gradient(120deg, #22211ff7, #111111fa);
+  border: 1px solid #ffe5c15c;
+  border-radius: 0.55em;
+  box-shadow: 0 0.38em 0.8em #0004;
+  padding: 0.42em 0.85em;
+}
+.rc-screen h2,
+.rc-screen strong,
+.rc-screen h3,
+.rc-screen .rl-primary,
+.rc-match button,
+.rc-health,
+.rc-center b {
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  font-weight: 850;
+}
+.rc-screen h2 {
+  font-size: clamp(19px, 4.3vh, 46px);
+  margin: 0;
+  line-height: 1.05;
+}
+.rc-screen h2:before,
+.rc-screen h2:after {
+  content: "/";
+  color: #ff741a;
+  margin: 0 0.55em;
+}
+.rc-screen b,
+.rc-center span,
+.rc-result span,
+.rc-grid small {
+  color: #ff912c;
+}
+.rc-screen .rl-primary {
+  font-size: 1.15em;
+  padding: 0.7em 2em;
+  background: linear-gradient(#ff7922, #e84603);
+  border: 1px solid #ffb14f;
+  box-shadow: 0 6px 14px #170b0677;
+}
+.rc-roster,
+.rc-grid {
+  width: min(94vw, 152vh);
+  justify-content: center;
+}
+.rc-roster button,
+.rc-grid button {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0 0.55em;
+  gap: 0.35em;
+  overflow: hidden;
+  background: linear-gradient(140deg, #262320fa, #121212fa);
+  border: 1px solid #e9c8a5;
+  border-radius: 0.9em;
+  font-size: inherit;
+  box-shadow: 0 10px 18px #0005;
+}
+.rc-character {
+  width: 100%;
+  height: min(25vw, 36vh);
+  background: linear-gradient(127deg, #201914, #82634a, #342820) center
+    bottom/contain no-repeat;
+  background-color: #44372d;
+  box-shadow: inset 0 0 45px #0007;
+}
+.rc-roster button[aria-pressed="true"],
+.rc-match button[aria-pressed="true"] {
+  background: #211b16;
+  outline: 3px solid #ff790e;
+  border-color: #ff790e;
+}
+.rc-roster button:hover .rc-character {
+  background-color: #75563b;
+}
+.rc-screen strong {
+  font-size: 1.35em;
+}
+.rc-screen svg,
+.rc-match svg {
+  width: 1.6em;
+  height: 1.6em;
+  display: inline-block;
+  vertical-align: middle;
+}
+.rc-tip,
+.rc-build {
+  font-size: 0.9em;
+  max-width: 95vw;
+}
+.rc-tip b {
+  margin-right: 0.8em;
+}
+.rc-build {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1em;
+}
+.rc-grid {
+  max-width: 1100px;
+  align-items: stretch;
+}
+.rc-grid button,
+.rc-confirm article {
+  padding: 1.45em 0.95em;
+  gap: 0.7em;
+  max-width: 24em;
+}
+.rc-grid p,
+.rc-result p,
+.rc-confirm p {
+  font-weight: 500;
+  margin: 0.25em auto;
+  line-height: 1.42;
+  color: #ecdfce;
+}
+.rc-grid button:disabled,
+.rc-confirm button:disabled {
+  opacity: 0.62;
+  cursor: default;
+}
+.rc-grid button:hover:enabled {
+  border-color: orange;
+  box-shadow: 0 0 18px #ff782973;
+}
+.rc-grid button > svg,
+.rc-display > svg {
+  width: 5em;
+  height: 5em;
+  color: #ffbc69;
+}
+.rc-display {
+  height: 8em;
+  display: grid;
+  place-items: center;
+  margin: auto;
+}
+.rc-orb,
+.rc-sheet {
+  display: inline-grid;
+  place-items: center;
+  width: 1.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 65% 21%,
+    white,
+    var(--tint) 35%,
+    #291827 108%
+  );
+  box-shadow:
+    inset 0 0 5px #fff9,
+    0 0.12em 0.25em #0009;
+  flex: none;
+}
+.rc-orb.Fire {
+  --tint: #fff4dc !important;
+}
+.rc-orb svg {
+  width: 57%;
+  height: 57%;
+  filter: drop-shadow(0 1px 1px #0005);
+}
+.rc-orb:not(.Fire) svg {
+  color: #332337 !important;
+}
+.rc-sheet {
+  border-radius: 55% 55% 16% 16%/74% 74% 9% 9%;
+  background:
+    radial-gradient(#ffffff42 12%, transparent 20%) 0 0/3px 3px,
+    linear-gradient(132deg, #ff5040, #870d0d);
+  box-shadow:
+    0 0.08em #eead60,
+    0 0.12em #231410;
+  transform: skew(-8deg);
+}
+.rc-sheet.BH {
+  background-color: #151515;
+  background-blend-mode: overlay;
+}
+.rc-sheet.Cryo,
+.rc-sheet.Magnet {
+  background:
+    radial-gradient(#97d8ff 20%, transparent 38%) 0 0/6px 6px,
+    linear-gradient(120deg, #318ac4, #121c33);
+}
+.rc-sheet.Magma {
+  background: repeating-conic-gradient(
+    from 55deg at 66% 42%,
+    #710d00 0deg,
+    #ff6a00 2deg,
+    #741908 5deg,
+    #310909 39deg
+  );
+}
+.rc-sheet.Mirror {
+  background: linear-gradient(130deg, #333, #ebe7df, #302e31);
+}
+.rc-sheet.Vampire {
+  background: linear-gradient(130deg, #c01933, #420419);
+}
+.rc-display span {
+  width: 7em;
+}
+.rc-recipe .rc-orb {
+  width: 4em;
+}
+.rc-confirm,
+.rc-result {
+  padding: 1.2em;
+  max-width: 94vw;
+}
+.rc-result {
+  width: 29em;
+  max-height: 92dvh;
+  overflow: auto;
+}
+.rc-result button,
+.rc-confirm button {
+  width: 100%;
+  margin: 4px auto;
+}
+.rc-match {
+  background: #191714 url(/rally/hall.webp) center/cover;
+  touch-action: none;
+}
+.rc-top,
+.rc-center,
+.rc-bottom,
+.rc-side,
+.rc-match .rc-flip {
+  position: absolute;
+  pointer-events: none;
+}
+.rc-match button {
+  pointer-events: auto;
+  min-height: 2.35em;
+  font-size: inherit;
+  padding: 0.42em 0.7em;
+  gap: 0.46em;
+}
+.rc-top {
+  top: 2%;
+  left: 1.5%;
+  right: 1.5%;
+  justify-content: space-between;
+  align-items: start;
+}
+.rc-health {
+  width: 33%;
+}
+.rc-health div {
+  white-space: nowrap;
+}
+.rc-health span {
+  flex: 1;
+  height: 1.04em;
+  border: 1px solid #f6e2cf75;
+  background: #111;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.rc-health i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #fd5006, #ff8a13);
+  transition: width 0.25s;
+}
+.rc-health aside {
+  margin-top: 0.3em;
+  font-size: 0.78em;
+}
+.rc-health:last-child aside {
+  justify-content: flex-end;
+}
+.rc-health strong {
+  color: #ff8a22;
+  font-size: 2em;
+  animation: rc-loss 0.85s forwards;
+  text-shadow: 0 2px 4px black;
+}
+@keyframes rc-loss {
+  to {
+    transform: translateY(1em);
+    opacity: 0;
+  }
+}
+.rc-health em {
+  display: none;
+  text-transform: none;
+}
+.rc-health button:is(:focus, :hover) em {
+  display: block;
+}
+.rc-center,
+.rc-bottom {
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 0.36em;
+}
+.rc-center {
+  top: 2%;
+  font-size: 0.84em;
+}
+.rc-center button {
+  font-size: 1.18em;
+  border-color: #ffa053;
+}
+.rc-center small,
+.rc-side small,
+.rc-bottom small {
+  display: block;
+}
+.rc-side,
+.rc-match .rc-flip,
+.rc-bottom {
+  bottom: 2%;
+}
+.rc-side {
+  left: 1.5%;
+  font-size: 0.84em;
+}
+.rc-match .rc-flip {
+  right: 1.5%;
+}
+.rc-bottom {
+  font-size: 0.94em;
+  max-width: 50%;
+}
+.rc-bottom p {
+  font-size: 0.87em;
+  margin: 0;
+}
+.rc-bottom div {
+  justify-content: center;
+}
+.rc-bottom button:not(.rl-primary) {
+  border-radius: 50%;
+  padding: 0.29em;
+}
+.rc-bottom .rc-orb {
+  width: 2.25em;
+}
+.rc-bottom b svg {
+  margin-right: 0.4em;
+}
+@media (max-height: 490px) {
+  .rc-screen header {
+    padding: 4px 2vw;
+  }
+  .rc-screen button {
+    min-height: 34px;
+  }
+  .rc-screen h2 {
+    font-size: 16px;
+  }
+  .rc-character {
+    height: 32vh;
+  }
+  .rc-screen section {
+    gap: 5px;
+  }
+  .rc-side .rc-sheet {
+    display: none;
+  }
+  .rc-display {
+    height: 5em;
+  }
+  .rc-display span {
+    width: 5em;
+  }
+}
+@media (orientation: portrait) {
+  .rc-roster,
+  .rc-grid,
+  .rc-confirm {
+    flex-wrap: wrap;
+  }
+  .rc-roster button {
+    flex: 0 0 29%;
+  }
+  .rc-character {
+    height: 35vw;
+  }
+  .rc-grid button {
+    flex: 1 0 46%;
+  }
+  .rc-confirm {
+    justify-content: center;
+  }
+  .rc-health div {
+    flex-wrap: wrap;
+    padding: 0.3em;
+  }
+  .rc-health span {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .rc-side {
+    bottom: 12%;
+  }
+  .rc-bottom {
+    max-width: 92%;
+    width: 95%;
+  }
+  .rc-match .rc-flip {
+    bottom: 12%;
+  }
+  .rc-center {
+    width: 32%;
+  }
+  .rc-match:before {
+    content: "Rotate for a wider court";
+    position: absolute;
+    top: 23%;
+    width: 100%;
+    text-align: center;
+    pointer-events: none;
+  }
+}
+.rl .rc-roster button[aria-pressed="true"],
+.rl .rc-match button[aria-pressed="true"] {
+  color: #fff1d8;
+}
+.rc-center b:nth-child(3) {
+  position: fixed;
+  top: 17vh;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.rc-center {
+  transform: none;
+  left: 0;
+  right: 0;
+  margin: auto;
+}
+.rc-center b:nth-child(3) {
+  left: 20%;
+  top: 14%;
+  font-size: 1em;
+}
+@media (orientation: portrait) {
+  .rc-center b:nth-child(3) {
+    left: 50%;
+    top: 17%;
+  }
+  .rc-screen h2 {
+    font-size: 21px;
+  }
+}
+@media (max-height: 490px) {
+  .rc-center b:nth-child(3) {
+    top: 19%;
+  }
+  .rc-bottom b small {
+    font-size: 9px;
+    max-width: 30vw;
+  }
+  .rc-build {
+    gap: 0.4em;
+  }
+}

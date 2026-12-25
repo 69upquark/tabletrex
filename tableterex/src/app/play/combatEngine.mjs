@@ -1,0 +1,414 @@
+import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
+import {
+  begin,
+  serving,
+  land,
+  launch,
+  letServe,
+  settle,
+  contact,
+  floors,
+} from "./combat.mjs";
+
+const speed = (b) => Math.hypot(b.vx, b.vy, b.vz);
+function limit(b, max) {
+  const k = Math.min(1, max / speed(b));
+  b.vx *= k;
+  b.vy *= k;
+  b.vz *= k;
+  const w = Math.min(1, 440 / Math.hypot(b.spin, b.sideSpin, b.roll));
+  b.spin *= w;
+  b.sideSpin *= w;
+  b.roll *= w;
+}
+export class Duel extends Rally {
+  constructor(run, options, checkpoint = () => {}) {
+    super({
+      ...options,
+      mode: "match",
+      limit: Infinity,
+      style: floors[run.floor].name,
+    });
+    this.r = run;
+    this.seed = run.ai;
+    this.save = checkpoint;
+    this.aimX = 0;
+    this.prepare(false);
+  }
+  prepare(persist = true) {
+    const r = this.r;
+    if (r.phase !== "ready") begin(r);
+    if (persist) this.save(r);
+    if (r.phase !== "ready") {
+      this.phase = "done";
+      return;
+    }
+    this.score = [r.point, 0];
+    super.reset();
+    this.serving = serving(r);
+    this.phase = this.serving ? "ready" : "serve";
+    this.wait = 1.22;
+    this.bot.stance = this.bot.x = 0;
+    this.player.x = 0;
+    this.player.y = 0.21;
+    this.player.z = 1.4;
+    this.botTarget = null;
+    this.follow = null;
+    this.manual = false;
+    this.hitAt = -1;
+    this.aimX = 0;
+    this.player.face = 1;
+    this.fx = null;
+    this.event = null;
+    this.cue = null;
+    this.swingTime = -1;
+  }
+  load(i) {
+    if (this.phase !== "serve" || i >= this.r.pocket.length) return;
+    this.r.loaded = i === this.r.loaded ? -1 : i;
+    this.save(this.r);
+  }
+  flip() {
+    if (this.phase === "break") return;
+    super.flip();
+    this.manual = true;
+  }
+  serveAim() {
+    return this.aimX * 0.57;
+  }
+  swing(stroke = "Drive", angle = 0) {
+    if (this.phase === "serve") return this.toss();
+    if (
+      this.phase !== "live" ||
+      this.side < 0 ||
+      this.time - this.swingTime < 0.145
+    )
+      return;
+    this.swingTime = this.time;
+    this.stroke = stroke;
+    this.angle = clamp(angle, -1, 1);
+    if (!this.manual && Math.abs(angle) > 0.18)
+      this.player.face = angle * this.o.hand > 0 ? -1 : 1;
+  }
+  pose() {
+    const pose = super.pose();
+    if (this.phase === "serve") pose.aim = this.serveAim() * 1.04;
+    return pose;
+  }
+  move(x) {
+    this.aimX = clamp(x, -0.97, 0.97);
+    const p = this.player,
+      frozen = this.r.team[0].frost > 0;
+    const dx =
+      (this.aimX - p.x) * (1 - Math.exp(-dt / (frozen ? 0.074 : 0.024)));
+    p.x += clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1);
+    if (
+      !this.manual &&
+      this.time - this.swingTime > 0.21 &&
+      Math.abs(this.aimX) > 0.09
+    )
+      p.face = this.aimX * this.o.hand > 0 ? 1 : -1;
+    const tracking =
+      this.side > 0 && this.phase === "live" && this.ball.z > -0.25;
+    const z =
+      tracking && this.bounces === 1
+        ? clamp(this.landing + 0.47, 1.02, 1.43)
+        : 1.42;
+    p.z += clamp(z - p.z, -dt * 3, dt * 3);
+    // Assist height, leaving lateral alignment and stroke timing to the player.
+    const height = tracking
+      ? clamp(this.ball.y + this.ball.vy * 0.027, 0.062, 0.56)
+      : 0.225;
+    p.y += clamp((height - p.y) * dt * 36, -dt * 3, dt * 3);
+  }
+  serve() {
+    const r = this.r;
+    launch(r);
+    super.launchServe(this.serving ? -1 : 1);
+    if (this.serving) {
+      this.botTime = this.time;
+      this.ball.vx = (this.random() - 0.5) * (0.79 + 0.19 * r.floor);
+    } else this.manual = false;
+    this.hitAt = this.time;
+    this.predictAfter = 0.135 + this.random() * 0.06;
+  }
+  planBot() {
+    const b = this.ball,
+      bot = this.bot,
+      r = this.r,
+      n = r.floor;
+    const slow = r.team[1].frost > 0;
+    if (
+      this.side < 0 &&
+      !this.botTarget &&
+      this.time - this.hitAt > this.predictAfter + (slow ? 0.05 : 0)
+    ) {
+      const projected = { ...b };
+      let count = this.bounces,
+        depth = -1.41;
+      for (let j = 0; j < 270 && projected.z > depth; j++) {
+        flight(projected);
+        if (projected.y < 0.02 && projected.vy < 0) {
+          if (count === 1) break;
+          rebound(projected);
+          if (++count === 1) depth = clamp(projected.z - 0.46, -1.41, -1.07);
+        }
+      }
+      const error =
+        [0.34, 0.213, 0.184, 0.163, 0.149][n] +
+        Math.min(0.15, r.returns * 0.012) +
+        Math.abs(projected.x) * 0.115 +
+        Math.max(0, speed(b) - 5) * 0.025;
+      this.botTarget = {
+        x: projected.x + (this.random() - 0.5) * error,
+        y: projected.y + (this.random() - 0.5) * error * 0.69,
+        z: depth,
+      };
+    }
+    const goal =
+      this.botTarget ||
+      (this.time - this.botTime > 0.17 ? { x: 0, y: 0.22, z: -1.41 } : bot);
+    const pace = [1.65, 2.08, 2.35, 2.48, 2.72][n] * (slow ? 0.75 : 1);
+    const velocity = clamp((goal.x - bot.stance) * 11, -pace, pace);
+    const accel = dt * 19 * (slow ? 0.75 : 1);
+    this.botPace += clamp(velocity - this.botPace, -accel, accel);
+    bot.stance += this.botPace * dt;
+    bot.stride =
+      Math.sin(this.time * 20) * Math.min(1, Math.abs(this.botPace) * 0.7);
+    bot.x = clamp(
+      bot.x + clamp(goal.x - bot.x, -pace * dt, pace * dt),
+      Math.max(-0.98, bot.stance - 0.32),
+      Math.min(0.98, bot.stance + 0.32),
+    );
+    bot.y = clamp(
+      bot.y + clamp(goal.y - bot.y, -2.4 * dt, 2.4 * dt),
+      0.06,
+      0.58,
+    );
+    bot.z += clamp(goal.z - bot.z, -dt * 2, dt * 2);
+    bot.prep = this.botTarget
+      ? clamp(1 - (b.z - bot.z) / Math.max(0.1, -b.vz * 0.32), 0, 1)
+      : 0;
+    if (this.botTarget) bot.backhand = n === 2 || n === 4;
+  }
+  face(i) {
+    return i
+      ? this.bot.backhand
+        ? "BH"
+        : "FH"
+      : this.player.face > 0
+        ? "FH"
+        : "BH";
+  }
+  rubber(i) {
+    return this.r.team[i][this.face(i)];
+  }
+  strike(i, offset) {
+    const b = this.ball,
+      r = this.r,
+      n = r.floor,
+      dir = i ? 1 : -1,
+      incoming = speed(b),
+      face = this.face(i);
+    const timing = Math.abs(this.time - this.swingTime - 0.065);
+    let stroke = timing <= 0.085 ? this.stroke : "Block";
+    let aim = clamp(this.angle || 0, -1, 1) * 0.57 + offset * 3.15 - b.x * 0.29;
+    if (i) {
+      const rage = n === 4 && r.team[1].hp < 125;
+      const wide = this.random() < (rage ? 0.8 : 0.21);
+      aim =
+        (this.random() < 0.5 ? -1 : 1) *
+        (wide ? 0.34 + n * 0.056 : this.random() * (0.32 + n * 0.065));
+      stroke = [
+        "Block",
+        "Smash",
+        incoming >= 6 ? "Block" : r.returns % 4 === 0 ? "Push" : "Loop",
+        "Push",
+        r.shot.tag ? "Block" : "Drive",
+      ][n];
+    } else if (stroke === "Block") aim = offset * 3.6 - b.x * 0.52;
+    const smash = stroke === "Smash",
+      push = stroke === "Push",
+      loop = stroke === "Loop";
+    const pace = smash
+      ? 8.27
+      : push
+        ? n === 3 && i
+          ? 4.45
+          : 3.92
+        : loop
+          ? 6.25
+          : stroke === "Drive"
+            ? i
+              ? 7.83
+              : 7
+            : 4.72 + incoming * 0.103;
+    const depth = push ? (i && n === 3 ? 2.37 : 1.96) : smash ? 2.48 : 2.29;
+    const t = (depth + Math.abs(b.z) - 1.36) / pace;
+    b.vx = (aim - b.x) / t;
+    b.vz = dir * pace;
+    b.spin =
+      dir *
+      (push ? -89 : loop ? 183 : smash ? 135 : stroke === "Block" ? 24 : 86);
+    b.sideSpin = aim * 52;
+    b.roll = 0;
+    // Nominal ballistic launch. Off-centre contacts, spin, drag and the net
+    // still determine the landing, including long balls and failed smashes.
+    b.vy =
+      (0.02 - b.y) / t +
+      (5.6 + 0.00134 * b.spin * dir * pace) * t +
+      Math.abs(offset) * 0.56;
+    limit(b, 9);
+    const tag = r.shot.tag;
+    contact(r, i, face, stroke, incoming, speed(b), b);
+    this.fx = { ...b, t: this.time, tag, kind: "hit", mirror: r.shot.reflect };
+    if (r.phase !== "live") return this.breakPoint();
+    if (i) this.botTime = this.time;
+    else this.manual = false;
+    this.cue = {
+      text: stroke + (r.shot.reflect ? " · Mirror" : ""),
+      until: this.time + 0.39,
+    };
+    this.bot.service = false;
+    this.bot.prep = 0;
+    this.botTarget = null;
+    this.hitAt = this.time;
+    this.predictAfter =
+      [0.225, 0.18, 0.16, 0.151, 0.139][n] + this.random() * 0.05;
+    this.side = dir;
+    this.bounces = 0;
+    this.netTouch = false;
+    this.isServe = false;
+  }
+  endPoint(cause) {
+    const legal = this.bounces === 1,
+      i = this.r.shot.i;
+    const reason =
+      legal && cause === "Miss"
+        ? i
+          ? "Miss"
+          : this.isServe
+            ? "Ace"
+            : "Winner"
+        : cause;
+    this.mark(cause === "Net" ? "net" : legal ? "miss" : "out");
+    settle(this.r, legal ? i : 1 - i, reason, this.isServe && !legal);
+    this.breakPoint();
+  }
+  breakPoint() {
+    this.finishPose = this.pose();
+    this.breakAt = this.time;
+    this.phase = "break";
+    this.wait = this.r.phase === "ready" ? 0.95 : 1.5;
+    this.event = this.r.result;
+    this.r.ai = this.seed;
+    this.save(this.r);
+  }
+  step() {
+    this.time += dt;
+    this.turn += clamp(this.player.face - this.turn, -dt * 16, dt * 16);
+    const b = this.ball,
+      r = this.r;
+    if (this.phase === "done" || this.phase === "serve") return;
+    if (this.phase === "break") {
+      if (b.y > -0.74) flight(b);
+      this.bot.prep *= 0.94;
+      this.bot.stride *= 0.95;
+      if ((this.wait -= dt) <= 0) {
+        if (["ready", "settled"].includes(r.phase)) this.prepare();
+        else this.phase = "done";
+      }
+      return;
+    }
+    if (this.phase === "ready") {
+      this.bot.service = true;
+      this.wait -= dt;
+      this.bot.prep = clamp(1 - this.wait / 0.38, 0, 1);
+      const u = clamp(this.wait / 0.46, 0, 1);
+      b.y = 0.29 + 0.96 * u * (1 - u);
+      if (this.wait <= 0) this.serve();
+      return;
+    }
+    if (this.phase === "toss") {
+      flight(b);
+      if (b.vy < 0 && b.y <= 0.29) this.serve();
+      return;
+    }
+    const i = +(this.side < 0),
+      old = { ...b },
+      p = i ? this.bot : this.pose();
+    const before = this.follow || { ...p };
+    this.planBot();
+    this.follow = { ...p };
+    flight(b);
+    const at = (f) => ({
+      x: old.x + (b.x - old.x) * f,
+      y: old.y + (b.y - old.y) * f,
+      z: old.z + (b.z - old.z) * f,
+    });
+    if (old.z * b.z <= 0 && old.z !== b.z) {
+      const q = at(old.z / (old.z - b.z));
+      if (Math.abs(q.x) < 0.915 && q.y <= 0.1725) {
+        if (q.y <= 0.158) {
+          b.vz *= -0.12;
+          return this.endPoint("Net");
+        }
+        b.y = 0.174;
+        b.vy = Math.abs(b.vy) * 0.44;
+        b.vz *= 0.65;
+        this.netTouch = true;
+      }
+    }
+    if (b.y <= 0.02 && b.vy < 0) {
+      const q = at(clamp((old.y - 0.02) / (old.y - b.y), 0, 1));
+      if (Math.abs(q.x) > 0.7625 || Math.abs(q.z) > 1.37)
+        return this.endPoint(this.bounces === 1 ? "Miss" : "Out");
+      if (this.bounces === 1) return this.endPoint("Double bounce");
+      if (q.z * this.side * (this.bounces < 0 ? -1 : 1) <= 0)
+        return this.endPoint("Wrong half");
+      rebound(b);
+      this.mark("bounce");
+      if (++this.bounces === 1) {
+        if (this.netTouch && this.isServe) {
+          letServe(r);
+          return this.breakPoint();
+        }
+        this.landing = q.z;
+        land(r, b);
+        if (r.shot.tag)
+          this.fx = { ...q, t: this.time, tag: r.shot.tag, kind: "bounce" };
+        if (!this.isServe && r.returns <= 9 && r.returns % 3 === 0)
+          this.cue = { text: "Momentum +5", until: this.time + 0.55 };
+      }
+    }
+    limit(b, r.shot.legal && ["Fire", "Steam"].includes(r.shot.tag) ? 11 : 9);
+    const d0 = (old.z - before.z) * this.side + 0.027,
+      d1 = (b.z - p.z) * this.side + 0.027;
+    if (this.bounces === 1 && d0 <= 0 && d1 > 0) {
+      const t = d0 / (d0 - d1),
+        q = at(t);
+      const dx = q.x - before.x - (p.x - before.x) * t,
+        dy = q.y - before.y - (p.y - before.y) * t;
+      const reach =
+        (0.102 + (this.rubber(i) === "Magnet" ? 0.035 : 0)) *
+        (r.shot.tag === "Gravity" ? 0.8 : 1);
+      if (Math.hypot(dx, dy) <= reach) {
+        this.follow = null;
+        return this.strike(i, dx);
+      }
+    }
+    if (d1 > 0.19 || Math.abs(b.x) > 1.45)
+      this.endPoint(this.bounces === 1 ? "Miss" : "Out");
+  }
+  visual() {
+    const r = this.r;
+    return {
+      tag: this.phase === "live" ? r.shot.tag : null,
+      age: this.time - this.hitAt,
+      fx: this.fx,
+      team: r.team,
+      smash: r.floor === 1 && this.bot.prep > 0.28 && !r.used[1],
+      shatter: this.event?.reason === "Shatter" ? this.time - this.breakAt : 2,
+    };
+  }
+}
