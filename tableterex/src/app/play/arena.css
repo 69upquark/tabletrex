@@ -95,9 +95,9 @@
   box-shadow:0 8px 14px #0209154a,inset 0 1px #ffffff10;
   transition:transform .18s,filter .18s;
 }
-.arena-menu nav .mode-tower {--accent:#b09bff}
-.arena-menu nav .mode-combat {--accent:#ff8b69}
-.arena-menu nav .mode-bot {
+.arena-menu nav .mode-bot {--accent:#a3c3e8}
+.arena-menu nav .mode-combat {
+  min-height:clamp(65px,11vh,126px);
   --accent:#251508;
   color:#1e120d;
   background:linear-gradient(112deg,#ffa451,#ff8133 62%,#ff6523);

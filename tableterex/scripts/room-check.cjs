@@ -31,7 +31,7 @@ async function checkCombat(size) {
   const players = [host];
   for (const name of ['B','C','D'].slice(0, size - 1))
     players.push(await join('join/' + host.room.code, name));
-  assert.ok(players.every(p => p.room.combat && !p.room.rogue));
+  assert.ok(players.every(p => p.room.combat));
   for (const p of players) p.send('ready', { ready: true });
   await until(() => host.room.players.every(p => p?.ready));
   host.send('start');
@@ -68,8 +68,10 @@ async function check() {
   a.send('partner', { seat: 1 });
   await until(() => b.room.me === 2 && c.room.me === 1);
   const four = [a, b, c, d];
-  for (const p of four) p.send('ready', { ready: true });
+  for (const p of four) p.send('ready', { ready: true, classicBall: p === a ? 'Steam' : '__proto__' });
   await until(() => a.room.players.every(p => p.ready));
+  assert.equal(a.room.players[a.room.me].classicBall, 'Steam');
+  assert.ok(a.room.players.every((p, i) => i === a.room.me || p.classicBall === null));
   assert.deepEqual(a.room.players.map(p => p.avatar), ['Yuna', 'Mira', 'Rex', 'Ezra']);
   b.send('start');
   await sleep(300);
@@ -113,15 +115,6 @@ async function check() {
   await ready();
   assert.equal(left.frame.server, 1);
   for (const p of two) p.send('leave');
-  const host = await join('create/2/rogue', 'Right');
-  const guest = await join('join/' + host.room.code, 'D');
-  for (const p of [host, guest]) p.send('ready', { ready: true });
-  await until(() => host.room.players.every(p => p.ready));
-  host.send('start');
-  await until(() => guest.frame?.phase === 'preview');
-  assert.equal(guest.frame.run.hero, 'Vikram');
-  assert.equal(guest.frame.rival, 'Ezra');
-  console.log('Rogue Rally passed. Vikram and Ezra retained their selected avatars.');
   console.log('Singles passed. Finished 5–0 and restarted with the opposite server.');
 }
 check().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => {

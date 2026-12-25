@@ -1,6 +1,6 @@
 # Rally Lab private rooms
 
-Open [Multiplayer](https://tabletrex.in/play#multiplayer), choose Classic, Rogue Rally or Combat and select 1v1 or 2v2. Classic also offers a choice of 5 or 11 points. Guests use Join by code or open the invite link. All players must ready up. The host can choose a doubles partner once all four seats are filled. Changing teams resets readiness.
+Open [Multiplayer](https://tabletrex.in/play#multiplayer), choose Roguelike Combat (default) or Classic and select 1v1 or 2v2. Classic offers games to 5 or 11. Before readying up, each player can keep the standard ball, equip a base ball or fuse two. The first legal bounce on the receiving side applies the server’s chosen pace, height and lateral kick once. Returns use the standard ball. Guests use Join by code or open the invite link. All players must ready up. The host can choose a doubles partner once all four seats are filled. Changing teams resets readiness.
 
 Doubles partners alternate hits on a 14% wider court. In Combat each team shares 75 HP per round and drafts a kit before each round. Partners alternate draft duty, with an automatic pick after 18 seconds. Each kit adds elemental serves, a perk and a rubber that replaces any previous rubber on that face. Arm a charge before serving, move to block, tap or press Space to smash and use F to flip. Two knockouts win the match. The room resolves all damage and starts each new round with full health.
 

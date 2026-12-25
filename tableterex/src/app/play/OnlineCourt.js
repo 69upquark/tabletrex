@@ -8,6 +8,7 @@ import { clamp } from './simulation.mjs';
 import { renderFrame, sendPosition, smoothCourt } from './onlineMotion.mjs';
 import { pointReactions } from './motion.mjs';
 import { courtSize, pointerX } from './courtSize.mjs';
+import { classicBalls } from './classic.mjs';
 import { combatFX } from './combatFX';
 import BattleHud from './BattleHud';
 
@@ -100,6 +101,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
     let view;
     try {
       view = court(canvas.current, { ...options, mode: 'match', style: 'Kai', doubles,
+        classicBall: !room.combat && room.players.some(p => p?.classicBall),
         combatFX: room.combat ? combatFX : null }, source);
     } catch {
       onError('Court unavailable. Enable WebGL and reload.');
@@ -154,6 +156,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       }
       const next = displayFrame(renderFrame(frame, now), team, options.hand, c.x, me);
       const local = frame.turn === me || (frame.turn + 1) % frame.pads.length === me;
+      if (!room.combat && frame.hits <= 1) next.ball.classicBall = room.players[frame.server]?.classicBall;
       smoothCourt(next, state, dt, local && frame.phase === 'live');
       state = next;
       if (frame.phase !== 'live') trail.length = 0;
@@ -205,6 +208,8 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
             {k === hud.server % 2 && ' •'}</span><b>{hud.score[k]}</b>
         </div>)}
         <small>Room {room.code} · To {room.limit}</small>
+        {hud.hits <= 1 && room.players[hud.server]?.classicBall &&
+          <small>{classicBalls[room.players[hud.server].classicBall]?.name}</small>}
       </div>
       <button className="rl-pause" onClick={onLeave}>Leave</button>
       <div className="rl-cue" role="status">

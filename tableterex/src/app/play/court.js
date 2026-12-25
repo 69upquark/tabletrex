@@ -1,5 +1,6 @@
 import * as T from 'three';
-import { powerFX } from './powerFX';
+import { ballFinish } from './ballFinish';
+import { classicBalls } from './classic.mjs';
 import { reactionPose } from './motion.mjs';
 import { ballMaterial } from './materials.mjs';
 
@@ -64,8 +65,7 @@ function softShadow(scene, w, d, opacity) {
   return m;
 }
 // Fixed-size, camera-facing ribbon built from the real flight samples.
-function flightEffects(scene, camera) {
-  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function flightEffects(scene, camera, reduced) {
   const positions = new T.BufferAttribute(new Float32Array(18 * 3), 3);
   const shade = new T.BufferAttribute(new Float32Array(18 * 4), 4);
   const geom = new T.BufferGeometry();
@@ -202,7 +202,7 @@ function flightEffects(scene, camera) {
     }
     trail.visible = !state.fx?.id && !state.reduced && !side && !reduced && frames.length > 0 && ball.z < 2.1;
     if (!trail.visible) return;
-    color.set(0xeaf8ff);
+    color.set(classicBalls[ball.classicBall]?.color || 0xeaf8ff);
     a.set(ball.x, ball.y, ball.z);
     let count = 0;
     for (let j = frames.length - 1; j >= 0 && count < 9; j--) {
@@ -348,10 +348,12 @@ export function court(canvas, options, source, preview = false) {
     ball.material = ballMaterial(ball.material);
     ball.receiveShadow = false;
     const combat = options.combatFX?.(scene, club, ball);
-    const powers=options.rogue ? powerFX(scene,camera,renderer) : null;
+    const classicSkin = !combat && options.mode === 'match' && options.classicBall
+      ? ballFinish(ball.material) : null;
     const shadow = softShadow(scene, 0.095, 0.12, 0.85);
     const nearFeet = softShadow(scene, 1.5, 0.92, 0.63);
-    const effects = flightEffects(scene, camera);
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const effects = flightEffects(scene, camera, reduced);
     sleeve.traverse((m) => {
       if (m.isMesh) {
         const original = m.material;
@@ -437,7 +439,7 @@ export function court(canvas, options, source, preview = false) {
       }
       ball.position.set(b.x, b.y, b.z);
       ball.visible = (b.z < 2.34 || side) && !state.fx?.hide;
-      powers?.(state,frames);
+      classicSkin?.(b.classicBall, reduced || state.reduced ? 0 : t * 3, 0, 0.8);
       combat?.(state);
       room?.(state.combat);
       const size = options.contrast || camera.aspect < 1 ? 0.027 : 0.0215;

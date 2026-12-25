@@ -1,4 +1,5 @@
 'use client';
+import ClassicPicker from './ClassicPicker';
 import { targetGoals } from './simulation.mjs';
 import { enableSound } from './courtSound.mjs';
 import { useState, useEffect, useMemo, useRef } from 'react';
@@ -27,7 +28,6 @@ function withClub(load) {
   );
 }
 const Combat = dynamic(() => import('./Combat'), { ssr: false, loading });
-const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false, loading });
 const Multiplayer = dynamic(() => import('./Multiplayer'), { ssr: false, loading });
 const Game = dynamic(() => import('./PlayerMatch'), { ssr: false, loading });
 const PlayerPreview = dynamic(() => import('./PlayerPreview'), { ssr: false });
@@ -53,7 +53,6 @@ const icons = {
   music: 'M9 18V5l11-2v13M9 18a3 2.6 0 1 1-6 0 3 2.6 0 1 1 6 0M20 16a3 2.6 0 1 1-6 0 3 2.6 0 1 1 6 0M9 9l11-2',
   muted: 'M3 3l18 18M9 18v-5m0-8 11-2v12M9 18a3 2.6 0 1 1-6 0 3 2.6 0 1 1 6 0M18 19q-5 0-4-4',
   combat: 'M3 3l4 1 13 16m-5-2 4-4m-3-9 5-2-1 5-5 5m-5 2-6 6m1-8 6 6M3 3l1 5 6 5',
-  tower: 'M12 2 2 8l10 5 10-5-10-6ZM2 12l10 5 10-5M2 16l10 6 10-6',
   lesson: 'M2 7l10-5 10 5-10 5L2 7ZM6 10v6q6 6 12 0v-6m4-2v9',
   target: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0ZM12 10v4m-2-2h4',
   bot: 'M6 4L20 12 6 20Z',
@@ -115,9 +114,7 @@ export function Invite({ seed, score }) {
 export default function Lobby() {
   const [ready, setReady] = useState(false);
   const [screen, show] = useState('home');
-  const [onlineMode, setOnlineMode] = useState('normal');
-  const online = mode => {
-    setOnlineMode(mode);
+  const online = () => {
     history.replaceState(history.state, '', '/play#multiplayer');
     show('online');
   };
@@ -159,6 +156,9 @@ export default function Lobby() {
       music.dispose();
     };
   }, []);
+  const [classicBall, selectBall] = useState(null);
+  const matchOptions = useMemo(() => options.mode === 'match'
+    ? { ...options, classicBall } : options, [options, classicBall]);
   const [round, setRound] = useState(0);
   const [challenge, setChallenge] = useState({ seed: 42 });
   const update = (patch) => setOptions((prev) => ({ ...prev, ...patch }));
@@ -205,9 +205,10 @@ export default function Lobby() {
             volume: [0,.3,.55,1].includes(prefs.volume) ? prefs.volume : .55 });
       } catch {}
       const link = location.hash.match(/^#drill=(\d{1,9})(?:-(10|[0-9]))?$/);
-      if (location.hash === '#combat') show('combat');
-      if (location.hash === '#rogue') show('rogue');
-      else if (/^#(?:room=|multiplayer$)/i.test(location.hash)) show('online');
+      if (location.hash === '#combat' || location.hash === '#rogue') {
+        if (location.hash === '#rogue') history.replaceState(history.state, '', '/play#combat');
+        show('combat');
+      } else if (/^#(?:room=|multiplayer$)/i.test(location.hash)) show('online');
       else if (link) {
         setChallenge({ seed: +link[1] || 42, target: link[2] === undefined ? null : +link[2] });
         show('invite');
@@ -217,7 +218,7 @@ export default function Lobby() {
   }, []);
   useEffect(() => {
     function key(e) {
-      if (e.key === 'Escape' && !['game','online','rogue','combat'].includes(screen)) show('home');
+      if (e.key === 'Escape' && !['game','online','combat'].includes(screen)) show('home');
     }
     window.addEventListener('keydown', key);
     return () => window.removeEventListener('keydown', key);
@@ -234,9 +235,9 @@ export default function Lobby() {
       </select>
     </label>
   );
-  const rogue = () => {
-    history.replaceState(history.state, '', '/play#rogue');
-    show('rogue');
+  const combat = () => {
+    history.replaceState(history.state, '', '/play#combat');
+    show('combat');
   };
   const home = () => {
     history.replaceState(history.state, '', '/play');
@@ -245,14 +246,12 @@ export default function Lobby() {
   return (
     <main className={'rl rl-' + screen} onPointerDownCapture={enableSound}
       onKeyDownCapture={enableSound} onClickCapture={enableSound}>
-      {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} friends={() => online('combat')} /> : screen === 'rogue' ? (
-        <RogueCourt options={courtOptions} pick={pick} exit={home} friends={() => online('rogue')} />
-      ) : screen === 'online' ? (
-        <Multiplayer initialMode={onlineMode} pick={pick} options={courtOptions} exit={home} />
+      {screen === 'combat' ? <Combat options={options} pick={pick} exit={home} friends={online} /> : screen === 'online' ? (
+        <Multiplayer pick={pick} options={courtOptions} exit={home} />
       ) : screen === 'game' ? (
         <Game
           key={round}
-          options={options}
+          options={matchOptions}
           exit={home}
           restart={() => setRound((n) => n + 1)}
           equipment={() => show('gear')}
@@ -279,13 +278,9 @@ export default function Lobby() {
               <h1>RALLY <span>LAB</span></h1>
               <nav aria-label="Game modes">
                 {[
-                  ['bot', 'Play bot', 'Quick match', () => show('bot')],
-                  ['invite', 'Multiplayer', '1v1  /  2v2', () => online('normal')],
-                  ['tower', 'Rogue Rally', '5 floors', rogue],
-                  ['combat', 'Roguelike Combat', 'Solo + online', () => {
-                    history.replaceState(history.state, '', '/play#combat');
-                    show('combat');
-                  }],
+                  ['combat', 'Roguelike Combat', 'Road to Legend', combat],
+                  ['invite', 'Multiplayer', '1v1  /  2v2', online],
+                  ['bot', 'Classic', 'Quick match vs bot', () => show('bot')],
                 ].map(([icon, name, detail, action]) =>
                   <button key={name} className={'mode-' + icon} disabled={!ready} onClick={action} aria-label={name}>
                     <Icon name={icon} /><strong>{name}</strong><small>{detail}</small><i aria-hidden />
@@ -327,7 +322,7 @@ export default function Lobby() {
           </div>
           <section className="rl-rail">
               <div className="rl-panel rl-stack">
-                <small>TableTrex &nbsp; / &nbsp; Rally Lab</small>
+                <small>TableTrex &nbsp; / &nbsp; {screen === 'bot' ? 'Classic' : 'Rally Lab'}</small>
                 {screen === 'player' && (
                   <>
                     <h2>Choose your player</h2>
@@ -348,10 +343,10 @@ export default function Lobby() {
                     {choose('Points', 'limit', [5, 11], ['Quick game · 5', 'Full game · 11'])}
                     {choose('Format', 'best', [1, 3], ['Single game', 'Best of three'])}
                     </div>
+                    <ClassicPicker value={classicBall} onChange={selectBall} />
                     <button className="rl-primary" onClick={() => start('match')}>
                       Start match →
                     </button>
-                    <button onClick={rogue}>Rogue Rally · 5-floor run →</button>
                   </>
                 )}
                 {screen === 'run' && (

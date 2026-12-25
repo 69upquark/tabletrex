@@ -1,4 +1,5 @@
 ﻿// Metres above table centre, +z toward the human. Generic training response.
+import { classicId, classicBounce } from './classic.mjs';
 import { pointReactions } from './motion.mjs';
 export const dt = 1 / 240;
 export const targetGoals = [80, 110, 140, 180, 220];
@@ -190,6 +191,7 @@ export class Rally {
       sideSpin: 0,
       roll: 0,
     };
+    if (mode === 'match' && classicId(this.o.classicBall)) this.ball.classicBall = this.o.classicBall;
   }
   nextFloor(reward) {
     const r = this.run;
@@ -389,6 +391,7 @@ export class Rally {
     this.sound?.('hit',Math.abs(this.ball.vz),this.ball.x,dir<0);
     const b = this.ball,
       p = this.player;
+    if (b.classicBall) delete b.classicBall;
     this.side = -dir;
     this.attempt = 0;
     this.miss = null;
@@ -532,6 +535,7 @@ export class Rally {
     this.bounces++;
     if (this.bounces === 1) {
       if (this.netTouch && this.isServe) return this.point(null, 'Let · serve again');
+      if (this.isServe && b.classicBall) classicBounce(b, b.classicBall);
       this.isServe = false;
       if (this.side < 0) {
         this.stats.landings.push([x, z]);
@@ -584,7 +588,13 @@ export class Rally {
       const forecast = { ...this.ball };
       for (let i = 0; i < 250 && forecast.z > this.bot.z; i++) {
         flight(forecast);
-        if (forecast.y < radius && forecast.vy < 0 && Math.abs(forecast.z) <= end) rebound(forecast);
+        if (forecast.y < radius && forecast.vy < 0 && Math.abs(forecast.z) <= end) {
+          rebound(forecast);
+          if (this.isServe && forecast.classicBall && forecast.z < 0) {
+            classicBounce(forecast, forecast.classicBall);
+            delete forecast.classicBall;
+          }
+        }
       }
       bot.backhand = forecast.x > bot.stance + 0.08;
       // Even a centred club bot should have a finite chance of missing a long rally.

@@ -1,3 +1,4 @@
+import { classicBalls } from './classic.mjs';
 import MatchReactions from './MatchReactions';
 import { useCourtMusic } from './useCourtMusic';
 import { courtSound } from './courtSound.mjs';
@@ -94,6 +95,7 @@ function results(g) {
 function hud(g) {
   return {
     phase: g.phase,
+    classicBall: g.ball.classicBall,
     winner: g.phase === 'break' ? g.pointWinner : null,
     final: !!g.finished && !g.drill,
     notice: g.notice && g.time < g.notice.until ? g.notice : null,
@@ -377,6 +379,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
               {g.drill ? 'Ball' : (options.opponent || options.style) + (ui.serve ? ' •' : '')}
               <b>{g.drill ? Math.min(10, ui.score[0] + ui.score[1] + Number(!isBreak)) : ui.score[1]}</b>
             </div>
+            {ui.classicBall && !isBreak && <small>{classicBalls[ui.classicBall].name}</small>}
             {!g.drill && options.best === 3 && <small>Games {ui.games.join(' – ')}</small>}
           </div>}
           {ui.notice && !ui.summary && (

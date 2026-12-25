@@ -1,11 +1,13 @@
 import { clamp, flight, rebound, dt, gameWon } from '../tableterex/src/app/play/simulation.mjs';
+import { classicBounce, classicId } from '../tableterex/src/app/play/classic.mjs';
 import { courtSize } from '../tableterex/src/app/play/courtSize.mjs';
 
 // Even seats face -Z. Odd seats see the same court rotated 180 degrees.
 // The server owns the ball, contacts, turn order and score.
 const sign = seat => seat % 2 ? -1 : 1;
 export class Match {
-  constructor(size, limit, first = 0) {
+  constructor(size, limit, first = 0, balls = []) {
+    this.serveBalls = balls.map(classicId);
     this.size = size;
     this.table = courtSize(size === 4);
     this.limit = limit;
@@ -103,7 +105,10 @@ export class Match {
       this.bounces++;
       if (this.bounces === 1 && this.hits === 1 && this.net)
         return this.point(null, 'Let');
-      if (this.bounces === 1) this.landed?.(b);
+      if (this.bounces === 1) {
+        if (this.hits === 1 && this.serveBalls[this.server]) classicBounce(b, this.serveBalls[this.server]);
+        this.landed?.(b);
+      }
     }
     if (dir * b.z >= 1.375) {
       if (this.bounces !== 1) return this.point(this.turn % 2, 'Long');

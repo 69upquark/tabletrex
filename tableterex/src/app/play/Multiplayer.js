@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Roster, Portrait } from './Roster';
 import { loadClub } from './club';
-import dynamic from 'next/dynamic';
-const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false });
+import ClassicPicker from './ClassicPicker';
 import MatchReactions from './MatchReactions';
 import OnlineCourt from './OnlineCourt';
 import { receivedFrame } from './onlineMotion.mjs';
@@ -21,10 +20,11 @@ function inviteCode() {
   return location.hash.match(/^#room=([a-z0-9]{6})$/i)?.[1].toUpperCase() || '';
 }
 
-export default function Multiplayer({ options, exit, pick, initialMode }) {
+export default function Multiplayer({ options, exit, pick }) {
   const [name, rename] = useState(() => read('rl-alias'));
   const [code, edit] = useState(inviteCode);
-  const [mode, setMode] = useState(initialMode);
+  const [mode, setMode] = useState('combat');
+  const [classicBall, selectBall] = useState(null);
   const [gallery, browse] = useState(false);
   const [joining, setJoining] = useState(() => !!inviteCode());
   const [size, seats] = useState(2);
@@ -97,6 +97,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
         if (!joined) {
           joined = true;
           current = data.code;
+          if (data.players[data.me]?.classicBall) selectBall(data.players[data.me].classicBall);
           save('rl-seat-' + current, token);
           history.replaceState(history.state, '', '/play#room=' + current);
           report('');
@@ -165,10 +166,9 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
   const url = room && location.origin + '/play#room=' + room.code;
   const playersOnline = players.filter(p => p?.online).length;
   const canSwitch = !game && players.length === 4 && players.some((p, i) => !p && i % 2 !== team);
-  const Court = room?.rogue ? RogueCourt : OnlineCourt;
   if (playing) return (
     <div className="rl-game rl-live">
-      {source && <Court key={room.code} source={source} room={room} stream={stream}
+      {source && <OnlineCourt key={room.code} source={source} room={room} stream={stream}
         options={{ ...options, player }} send={send} onLeave={() => ask(true)} onError={fail} />}
       {(status || waiting.length || confirm || !source || error) ? (
         <div className="rl-cover">
@@ -211,7 +211,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
               <div className="rl-choice">
                 <small>Game mode</small>
                 <div className="rl-segments" role="group" aria-label="Game mode">
-                  {Object.entries({ normal: 'Classic', rogue: 'Rogue Rally', combat: 'Combat' }).map(([key, text]) => (
+                  {Object.entries({ combat: 'Roguelike Combat', normal: 'Classic' }).map(([key, text]) => (
                     <button key={key} aria-pressed={mode === key}
                       onClick={() => setMode(key)}>{text}</button>
                   ))}
@@ -235,8 +235,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
                 </div>}
               </div>
               <p>{mode === 'combat' ? 'Roguelike Combat · Draft upgrades and knock out your rivals twice to win.' :
-                mode === 'rogue' ? 'Rogue Rally · Build your rack and survive five floors with two hearts.' :
-                'Classic · Win by two points.'} {size === 4 && 'Partners take turns on a wider table.'}</p>
+                'Classic · Fuse a serve ball before readying up. Win by two.'} {size === 4 && 'Partners take turns on a wider table.'}</p>
               <button disabled={!!status} className="rl-primary" onClick={() => connect('')}>Create room</button>
             </> :
             <form className="rl-room-join" onSubmit={e => {
@@ -254,7 +253,7 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
         ) : (
           <>
             <small>{players.length / 2}v{players.length / 2} · {room.combat ? 'Roguelike Combat · Best of three' :
-              room.rogue ? 'Rogue Rally · 5 floors' : 'First to ' + room.limit + ' · Win by two'}</small>
+              'Classic · First to ' + room.limit + ' · Win by two'}</small>
             {game ? (
               <h2>{game.winner === null ? 'Draw' : game.winner === team ? 'You win' : 'You lose'} <em>{game.score[team]} – {game.score[1-team]}</em></h2>
             ) : (
@@ -301,10 +300,12 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
             <p role="status">{!full ? playersOnline + ' / ' + players.length + ' connected · Waiting for players' :
               ready ? (me.host ? 'Everyone is ready.' : 'Waiting for the host to start.') : 'Everyone must be ready to start.'}</p>
             {room.combat ? <p>Draft an upgrade each round. Arm a serve, move to block and tap to smash. Press F to flip. {players.length === 4 && 'Share 75 HP and alternate hits with your partner.'}</p> :
-              room.rogue ? <p>Each side scores on its serve. Aim at gold and press Power before a return. {players.length===4?'Partners alternate hits and choose the rack together.':''} The last team standing wins. Total points break ties.</p> : <p>Move sideways to block. Tap or press Space to serve or drive.
+              <p>Move sideways to block. Tap or press Space to serve or drive.
               {players.length === 4 && ' Partners take turns. Serve goes diagonally right to right.'}</p>}
+            {!room.combat && <ClassicPicker online disabled={me.ready} value={me.ready ? me.classicBall : classicBall}
+              onChange={selectBall} />}
             <div className="rl-pair">
-              <button aria-pressed={me.ready} disabled={!!status || !source} onClick={() => send({ type: 'ready', ready: !me.ready })}>
+              <button aria-pressed={me.ready} disabled={!!status || !source} onClick={() => send({ type: 'ready', ready: !me.ready, classicBall: room.combat ? null : classicBall })}>
                 {!source ? 'Loading court…' : me.ready ? 'Ready ✓' : game ? 'Ready again' : 'Ready'}
               </button>
               {me.host && <button className="rl-primary" disabled={!!status || !ready}

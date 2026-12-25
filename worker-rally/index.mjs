@@ -1,5 +1,5 @@
 import { DurableObject } from 'cloudflare:workers';
-import { Rogue } from '../tableterex/src/app/play/rogueEngine.mjs';
+import { classicId } from '../tableterex/src/app/play/classic.mjs';
 import { roster } from '../tableterex/src/app/play/players.mjs';
 import { Match } from './match.mjs';
 import { CombatRoom } from './combat.mjs';
@@ -21,7 +21,7 @@ export default {
       return new Response('WebSocket required', { status: 426 });
     if (request.headers.get('Origin') !== url.origin)
       return new Response('Wrong origin', { status: 403 });
-    const create = url.pathname.match(/^\/rally-live\/create\/(2|4)\/(5|11|rogue|combat)$/);
+    const create = url.pathname.match(/^\/rally-live\/create\/(2|4)\/(5|11|combat)$/);
     const join = url.pathname.match(/^\/rally-live\/join\/([A-HJ-NP-Z2-9]{6})$/);
     if (!create && !join) return new Response('Invalid room', { status: 404 });
     const key = request.headers.get('CF-Connecting-IP') || 'local';
@@ -77,9 +77,8 @@ export class RallyRoom extends DurableObject {
         if (size && !this.seats) {
           this.seats = Array(Number(size)).fill(null);
           this.code = code;
-          this.rogue = limit === 'rogue';
           this.combat = limit === 'combat';
-          this.limit = this.combat ? 2 : this.rogue ? 5 : Number(limit);
+          this.limit = this.combat ? 2 : Number(limit);
           this.first = 0;
           this.lastActivity = now;
           this.timer = setInterval(() => this.tick(), 1000);
@@ -112,13 +111,15 @@ export class RallyRoom extends DurableObject {
       }
       if (this.match && this.match.phase !== 'done') {
         if (this.paused()) return;
-        if (this.rogue || this.combat) return this.match.dispatch(seat, m);
+        if (this.combat) return this.match.dispatch(seat, m);
         if (m.type === 'input') this.match.input(seat, m.x, m.swing === true);
         if (m.type === 'serve') this.match.serve(seat);
         return;
       }
-      if (m.type === 'ready') player.ready = m.ready === true;
-      else if (m.type === 'switch' && !this.match && this.seats.length === 4) {
+      if (m.type === 'ready') {
+        player.ready = m.ready === true;
+        if (!this.combat) player.classicBall = classicId(m.classicBall);
+      } else if (m.type === 'switch' && !this.match && this.seats.length === 4) {
         const free = this.seats.findIndex((p, i) => !p && i % 2 !== seat % 2);
         if (free < 0) return;
         this.seats[free] = player;
@@ -133,8 +134,7 @@ export class RallyRoom extends DurableObject {
       } else if (m.type === 'start' && this.host === player && this.seats.every(p => p?.ws && p.ready)) {
         const seed = crypto.getRandomValues(new Uint32Array(1))[0];
         if (this.combat) this.match = new CombatRoom(this.seats.length, this.first, seed);
-        else if (this.rogue) this.match = new Rogue(this.seats.map(p => p.avatar), seed, true);
-        else this.match = new Match(this.seats.length, this.limit, this.first);
+        else this.match = new Match(this.seats.length, this.limit, this.first, this.seats.map(p => p.classicBall));
         this.first = (this.first + 1) % this.seats.length;
         for (const p of this.seats) p.ready = false;
         this.lastTick = now;
@@ -149,12 +149,6 @@ export class RallyRoom extends DurableObject {
             const key = [this.match.round, Math.ceil(this.match.until - this.match.clock), ...this.match.picks].join('/');
             if (this.match.sent === key) return;
             this.match.sent = key;
-          }
-          if (this.rogue && !['live','toss','serve','done'].includes(this.match.phase)
-              && this.match.sent === this.match.rev && this.match.lastSecond === Math.ceil(this.match.timeout)) return;
-          if (this.rogue) {
-            this.match.lastSecond = Math.ceil(this.match.timeout);
-            this.match.sent = this.match.rev;
           }
           const frame = JSON.stringify(this.match.frame());
           for (const p of this.seats) if (p.ws.readyState === 1) p.ws.send(frame);
@@ -173,10 +167,10 @@ export class RallyRoom extends DurableObject {
   }
   broadcast() {
     const players = this.seats.map(p => p && ({
-      name: p.name, avatar: p.avatar, ready: p.ready, online: !!p.ws, host: p === this.host,
+      name: p.name, avatar: p.avatar, classicBall: p.classicBall, ready: p.ready, online: !!p.ws, host: p === this.host,
     }));
     this.seats.forEach((p, me) => {
-      if (p?.ws) send(p.ws, { type: 'room', code: this.code, rogue: this.rogue, combat: this.combat, limit: this.limit, me, players,
+      if (p?.ws) send(p.ws, { type: 'room', code: this.code, combat: this.combat, limit: this.limit, me, players,
         game: this.match?.frame() || null });
     });
   }
