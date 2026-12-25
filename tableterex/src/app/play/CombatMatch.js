@@ -262,7 +262,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       </div>
       {menu && (
         <div className="rl-cover">
-          <div className="rc-result rc-glass">
+          <div className={"rc-result rc-glass"+(initial?.road && menu==="pause"?" ps-pause":"")}>
             <h3>
               {menu === "loading"
                 ? "Opening court…"
@@ -274,12 +274,15 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
               <>
                 {initial?.road && <>
                   <b>{districts[region(initial)].name} · {locations[current(initial).kind]}</b>
-                  <PowerList r={g.r} player={options.player} select={slot=>{
+                  <PowerList r={g.r} locked={ui.armed} player={options.player} select={slot=>{
                     if(g.armedMove) return;
                     equipMove(g.r,slot);
                     if(g.r.phase==="ready") g.save(g.r);
                     set(hud(g));
                   }}/>
+                </>}
+                <details open={!initial?.road} className="ps-guide ps-notes"><summary>Match rules & gear</summary>
+                {initial?.road && <>
                   {initial.road.foe.tactic && <p>{initial.road.foe.tactic} · {tactics[initial.road.foe.tactic]}</p>}
                   <p>{initial.road.blade} · {blades[initial.road.blade]}</p>
                   {initial.road.relics.map(k=><p key={k}>{k} · {relics[k]}</p>)}
@@ -306,6 +309,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
                     {k} · {team[0][k]} {rubbers[team[0][k]]?.[1]}
                   </p>
                 ))}
+                </details>
                 <button className="rl-primary" onClick={() => pause(false)}>
                   Resume
                 </button>

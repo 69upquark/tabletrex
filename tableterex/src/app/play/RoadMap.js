@@ -1,10 +1,10 @@
 import { useState, useRef, useEffect } from "react";
-import { PowerList } from "./PowerShots";
+import { PowerList, ShotArt } from "./PowerShots";
 import { equipMove, technique } from "./techniques.mjs";
 import { Portrait, Roster } from "./Roster";
 import { BuildGuide } from "./Fusion";
 import BallGallery from "./BallGallery";
-import { Glyph, Orb } from "./CombatHud";
+import { Glyph, Orb, Sheet } from "./CombatHud";
 import { elements, floors, trials, rubbers, perks } from "./combat.mjs";
 import {
   battle,
@@ -79,90 +79,157 @@ function Atlas({ r, area, selected, select, available }) {
   );
 }
 
-function Headquarters({ r, act, close, reset, options, pick, legacy }) {
-  const w = r.road,
-    fresh = !w.active && !complete(r);
+const bladeStats = [
+  "5 opening shield",
+  "+9 smash damage",
+  "+12 mm reach",
+  "+4 HP on block win",
+  "+12% tracking",
+  "+12 first win",
+];
+const bladeColors = ["#f9bc72", "#75c9ff", "#a4e8a0", "#ff7955", "#ede9a9", "#c2a7ff"];
+
+function RacketShelf({ r, act, fresh }) {
+  const w = r.road;
   return (
-    <div className="rl-cover">
-      <div role="dialog" aria-label="Club HQ" className="rt-hq">
-        <div>
-          <h3>Club HQ</h3>
-          <button onClick={close} aria-label="Close HQ">
-            ×
-          </button>
-        </div>
-        <Roster label="Your player" value={options.player} choose={pick} />
-        <PowerList r={r} player={options.player} select={slot=>act(equipMove,slot)}/>
-        <h4>Racket · {w.blade}</h4>
-        {fresh ? (
-          <div className="rt-blades">
-            {Object.entries(blades).map(([name, text], i) => (
-              <button
-                key={name}
-                disabled={i > (w.career.best || 0)}
-                onClick={() => act(chooseBlade, name)}
-                aria-pressed={name === w.blade}
-              >
+    <>
+      <div className="hq-blades">
+        {Object.entries(blades).map(([name, text], i) => {
+          const locked = i > (w.career.best || 0) && name !== w.blade;
+          if (!fresh && w.blade !== name) return null;
+          return (
+            <button
+              key={name}
+              type="button"
+              title={text}
+              disabled={locked || !fresh}
+              aria-pressed={name === w.blade}
+              onClick={() => act(chooseBlade, name)}
+            >
+              <span className="hq-blade" aria-hidden="true" style={{ "--wood": bladeColors[i] }} />
+              <span>
                 {name}
-                <small>
-                  {i > (w.career.best || 0) ? "Beat " + floors[districts[i - 1].boss].name : text}
-                </small>
-              </button>
-            ))}
+                <small>{locked ? "Beat " + floors[districts[i - 1].boss].name : bladeStats[i]}</small>
+              </span>
+            </button>
+          );
+        })}
+      </div>
+      {["FH", "BH"].map((k) => {
+        const name = r.team[0][k];
+        return (
+          <div className="hq-rubber" key={k}>
+            <Sheet name={name} face={k} />
+            <div>
+              <span>{k}</span> {name} {w[k] > 0 && " +" + w[k] * 4}
+              {rubbers[name] && <small>{rubbers[name][1]}</small>}
+            </div>
           </div>
-        ) : (
-          <p>{blades[w.blade]}</p>
-        )}
-        {["FH", "BH"].map((k) => (
-          <p key={k}>
-            <b>
-              {k} · {r.team[0][k]} +{w[k] * 4}
-            </b>{" "}
-            {rubbers[r.team[0][k]]?.[1]}
-          </p>
-        ))}
-        {w.spin > 0 && <p>Spin school · +{w.spin * 8} damage on loop or push winners.</p>}
+        );
+      })}
+      {w.spin > 0 && <p>Spin school · +{w.spin * 8} loop and push damage</p>}
+      <details className="ps-guide">
+        <summary>Perks & relics · {r.team[0].perks.length + w.relics.length}</summary>
         {r.team[0].perks.map((k) => (
           <p key={k}>
             <b>{k}</b> · {perks[k]}
           </p>
         ))}
-        <h4>Relics · {w.relics.length}</h4>
-        {w.relics.length === 0 ? (
-          <p>Win an Elite Arena or Street Cup to collect a relic.</p>
-        ) : (
-          w.relics.map((k) => (
-            <p key={k}>
-              <b>{k}</b> · {k === "Phoenix Feather" && w.revived ? "Used" : relics[k]}
-            </p>
-          ))
-        )}
-        <h4>Career · {w.career.best || 0} / 5 champions</h4>
-        <p>
-          {districts.map((d, i) => (i < w.career.best ? "✓ " : "") + floors[d.boss].name).join(" · ")}
-        </p>
-        <p>
-          Travel takes half a day. Each extra day adds 5 HP to Ezra in Rival Club. TT Grounds earn 16
-          rep, tougher matches earn 20 and other visits earn 6. Reach 40 for shop discounts and 65 for
-          double grants.
-        </p>
-        {fresh && (
-          <label>
-            Difficulty · higher levels add fused serves and 15 HP per level
-            <select value={r.lap || 0} onChange={(e) => act(difficulty, Number(e.target.value))}>
-              <option value="0">Standard</option>
-              {Array.from({ length: w.career.legend || 1 }, (_, i) => (
-                <option value={i + 1} key={i}>
-                  {w.career.legend ? "Legend " + (i + 1) : "Challenge"}
-                </option>
-              ))}
-            </select>
-          </label>
-        )}
-        {legacy && <button onClick={legacy}>Resume classic six-floor save</button>}
-        <button onClick={reset}>New run</button>
-        <button className="rl-primary" onClick={close}>
-          Back to map
+        {!w.relics.length && <p>Win an Elite Arena or Street Cup for a relic.</p>}
+        {w.relics.map((k) => (
+          <p key={k}>
+            <b>{k}</b> · {k === "Phoenix Feather" && w.revived ? "Used" : relics[k]}
+          </p>
+        ))}
+      </details>
+    </>
+  );
+}
+
+function Headquarters({ r, act, close, reset, options, pick, legacy, initial }) {
+  const w = r.road,
+    fresh = !w.active && !complete(r);
+  const [tab, switchTab] = useState(initial);
+  return (
+    <div className="rl-cover">
+      <div
+        role="dialog"
+        aria-label="Club HQ"
+        aria-modal="true"
+        className="rt-hq"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") close();
+        }}
+      >
+        <div className="hq-head">
+          <h3>
+            Club <em>HQ</em>
+          </h3>
+          <button onClick={close} aria-label="Close HQ">
+            ×
+          </button>
+        </div>
+        <nav className="hq-tabs" aria-label="Club HQ sections">
+          {[
+            ["hq", "Power shots", "Volt"],
+            ["racket", "Racket", "workshop"],
+            ["career", "Career", "Shatter"],
+          ].map(([id, title, icon]) => (
+            <button key={id} aria-pressed={tab === id} onClick={() => switchTab(id)}>
+              <Glyph name={icon} />
+              {title}
+            </button>
+          ))}
+        </nav>
+        <div className="hq-body" key={tab}>
+          {tab === "hq" ? (
+            <>
+              <Roster label="Your player" value={options.player} choose={pick} />
+              <PowerList r={r} player={options.player} select={(slot) => act(equipMove, slot)} />
+            </>
+          ) : tab === "racket" ? (
+            <RacketShelf {...{ r, act, fresh }} />
+          ) : (
+            <>
+              <h4>Champions · {w.career.best || 0} / 5</h4>
+              <div className="hq-titles">
+                {districts.map((d, i) => (
+                  <span key={d.name} data-won={i < w.career.best}>
+                    <Portrait name={floors[d.boss].name} />
+                    {i < w.career.best ? "✓ " : ""}
+                    {floors[d.boss].name}
+                  </span>
+                ))}
+              </div>
+              {fresh && (
+                <label>
+                  Difficulty
+                  <select value={r.lap || 0} onChange={(e) => act(difficulty, Number(e.target.value))}>
+                    <option value="0">Standard</option>
+                    {Array.from({ length: w.career.legend || 1 }, (_, i) => (
+                      <option value={i + 1} key={i}>
+                        {w.career.legend ? "Legend " + (i + 1) : "Challenge"}
+                      </option>
+                    ))}
+                  </select>
+                  <small>Higher levels add fused serves and 15 HP per level.</small>
+                </label>
+              )}
+              <details className="ps-guide">
+                <summary>Travel & reputation</summary>
+                <p>Each trip takes half a day. Extra days give Ezra 5 HP each in Rival Club.</p>
+                <p>
+                  Earn 16 rep at TT Grounds, 20 in tougher matches and 6 at other stops. Reach 40 for
+                  shop discounts and 65 for double grants.
+                </p>
+              </details>
+              {legacy && <button onClick={legacy}>Resume classic six-floor save</button>}
+              <button onClick={reset}>New run</button>
+            </>
+          )}
+        </div>
+        <button className="rl-primary hq-done" onClick={close}>
+          Back to map →
         </button>
       </div>
     </div>
@@ -225,8 +292,12 @@ function Destination({ r, node, allowed, go, refocus, area }) {
             )}
           </p>
         )}
-        {foe?.tactic && <p className="ps-tactic"><b>{foe.tactic}</b> · {tactics[foe.tactic]}
-          {foe.boss && " At half HP, every serve is powered and attacks go wider."}</p>}
+        {foe?.tactic && (
+          <p className="ps-tactic">
+            <b>{foe.tactic}</b> · {tactics[foe.tactic]}
+            {foe.boss && " At half HP, every serve is powered and attacks go wider."}
+          </p>
+        )}
         {foe && (
           <div className="rt-prize">
             +{foe.prize} coins ·{" "}
@@ -370,7 +441,7 @@ export default function RoadMap({
           />
         </div>
         <div className="rt-tools">
-          <button onClick={() => open("hq")}>
+          <button onClick={() => open("racket")}>
             {w.blade} · {r.team[0].FH} / {r.team[0].BH}
           </button>
           <button onClick={() => show([])}>
@@ -380,14 +451,16 @@ export default function RoadMap({
             Balls & fusion
           </button>
           <button onClick={() => browse(r.pocket[0] || "Fire")}>Ball gallery</button>
-          <button className="ps-map" onClick={()=>open("hq")}>
-            <Glyph name={technique(options.player).color}/> Power · {technique(options.player,w.selected).name}
+          <button className="ps-map" onClick={() => open("hq")}>
+            <ShotArt player={options.player} slot={w.selected} /> Power ·{" "}
+            {technique(options.player, w.selected).name}
           </button>
           <button onClick={friends}>Multiplayer ↗</button>
         </div>
       </div>
       {panel && (
         <Headquarters
+          initial={panel}
           {...{ r, act, options, pick, legacy }}
           close={() => open(null)}
           reset={() => {
