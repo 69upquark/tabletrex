@@ -1,4 +1,5 @@
 import { bases, elements, recipes, draft, fighter, floors, stop, trials } from "./combat.mjs";
+import { startMatch } from "./momentum.mjs";
 import { maxCharge, initShots } from "./techniques.mjs";
 import { fusionKey, possible } from "./fusion.mjs";
 
@@ -284,10 +285,34 @@ function finishStop(r, n, note) {
     }
   }
 }
-function enterMatch(r, n, wave = 0) {
+export const encounters = {
+  underground: ["Underground TT Club", "Double prize · stronger opponent with +20 HP"],
+  gold: ["Golden Table", "1 coin per return, up to 15 · rival gets Armor"],
+  survival: ["Survival Room", "Reach 15 rally returns and win the match for a bonus relic"],
+  mystery: ["Mystery Challenger", "Random opponent, gear and fusion · +8 coins"],
+};
+export function encounter(n) {
+  if (!n.step || n.kind === "boss" || n.kind === "street" || !battle(n)) return null;
+  return Object.keys(encounters)[(Number(n.id[0]) + n.step + n.lane) % 4];
+}
+function enterMatch(r, n, wave = 0, event = null) {
   const w = r.road,
     p = r.team[0],
     f = opponent(r, n, wave);
+  if (event === "underground") {
+    f.hp += 20;
+    f.level = Math.min(5, f.level + 1);
+    f.prize *= 2;
+  } else if (event === "gold") f.tactic = "Armor";
+  else if (event === "mystery") {
+    const index = (n.roll + 1) % 5;
+    Object.assign(f, {
+      index, name: floors[index].name, prize: f.prize + 8,
+      FH: ["Vampire","Cyclone","Prism","Magnet"][n.roll % 4],
+      BH: ["Cryo","Lotus","Mirror"][n.roll % 3],
+      element: fusionKey(bases[n.roll % 8], bases[(n.roll >>> 4) % 8]),
+    });
+  }
   w.active = n.id;
   w.wave = wave;
   w.foe = f;
@@ -303,6 +328,7 @@ function enterMatch(r, n, wave = 0) {
   r.team = [{ ...fighter(100, p.FH, p.BH), hp: p.hp, perks: p.perks }, fighter(f.hp, f.FH, f.BH)];
   while (r.pocket.length < (w.relics.includes("Spare Sleeve") ? 3 : 2))
     r.pocket.push(bases[(n.roll + r.pocket.length + wave) % bases.length]);
+  startMatch(r, event);
 }
 export function claim(r) {
   if (r.phase !== "ko") return;
@@ -311,6 +337,7 @@ export function claim(r) {
   if (n.kind === "street" && !w.wave) return enterMatch(r, n, 1);
   r.coins += w.foe.prize;
   const bonus = [];
+  if (w.match?.survived) bonus.push("Survival · " + award(r, n));
   if (n.kind === "rival") w.rivals++;
   if (["elite", "secret", "street"].includes(n.kind)) {
     if (n.kind === "elite") w.elites++;
@@ -472,6 +499,10 @@ export function choices(r, n) {
         const discount = Number(rich) + (w.relics.includes("Club Pass") ? 2 : 0);
         for (const offer of r.offers) offer.cost = Math.max(1, offer.cost - discount);
       });
+      add("Cursed shop", "Pay 18 HP for " + reward, () => {
+        p.hp -= 18;
+        return award(r, n);
+      }, 0, p.hp <= 18);
       break;
     case "forge":
       add(
@@ -501,7 +532,7 @@ export function choices(r, n) {
 export function travel(r, id, index = 0) {
   const n = nodes(r).find((node) => node.id === id);
   if (!["map", "intro"].includes(r.phase) || !unlocked(r, n)) return;
-  if (battle(n)) return enterMatch(r, n);
+  if (battle(n)) return enterMatch(r, n, 0, index === 1 ? encounter(n) : null);
   const option = choices(r, n)[index];
   if (!option || option.disabled) return;
   r.road.active = id;

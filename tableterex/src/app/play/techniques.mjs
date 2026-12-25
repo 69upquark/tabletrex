@@ -254,6 +254,7 @@ export function powerBounce(r, b) {
   const [p, d] = r.team;
   r.techBonus = (r.techBonus || 0) + training(r)[tech.slot] * 4;
   if (shot.drawn) w.charge = Math.min(maxCharge, w.charge + 1);
+  if (tech.alternate) return 0;
   const kit = Object.values(kits).find(k => k.color === tech.color);
   return kit.shots[tech.slot].land({ r, w, p, d, b });
 }

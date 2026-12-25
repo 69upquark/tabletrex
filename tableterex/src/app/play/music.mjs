@@ -8,7 +8,7 @@ export function savedMusic(value, sfx) {
 
 export function createSoundtrack() {
   let ctx, bus, duck, voice, pending, timer;
-  let volume = 0, hidden = false, scene = 'lobby', quiet = false;
+  let intensity = 0, volume = 0, hidden = false, scene = 'lobby', quiet = false;
   const offsets = new Map();
   const theme = () => scene === 'battle' ? 'overdrive' : 'spin-cycle';
 
@@ -55,7 +55,7 @@ export function createSoundtrack() {
   function sync() {
     clearTimeout(timer);
     if (!ctx) return;
-    const level = hidden ? 0 : volume * (quiet ? .22 : scene === 'lobby' ? .78 : 1);
+    const level = hidden ? 0 : volume * (quiet ? .22 : scene === 'lobby' ? .78 : 1 + .065 * intensity);
     bus.gain.setTargetAtTime(level, ctx.currentTime, hidden ? .008 : .08);
     if (!level || pending?.track !== theme()) {
       pending?.request.abort();
@@ -95,6 +95,11 @@ export function createSoundtrack() {
       else if (ctx?.state === 'suspended') ctx.resume().catch(() => {});
       sync();
     },
+    intensity(value) {
+      if (intensity === value) return;
+      intensity = value;
+      sync();
+    },
     soften(value) {
       quiet = value;
       sync();
@@ -116,7 +121,7 @@ export function createSoundtrack() {
       offsets.clear();
       ctx = bus = duck = voice = pending = null;
       scene = 'lobby';
-      volume = 0;
+      intensity = volume = 0;
       quiet = hidden = false;
     },
   };

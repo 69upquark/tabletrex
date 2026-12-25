@@ -45,7 +45,7 @@ const edgeLight = `
     * grazing * (.24 + .76*sky);
 `;
 
-export function dress(actor) {
+export function dress(actor, solar = false) {
   const model = actor.getObjectByName('Kai');
   model.frustumCulled = false;
   model.castShadow = model.receiveShadow = true;
@@ -57,14 +57,20 @@ export function dress(actor) {
   material.emissive.set(0);
   const impact = { value: 0 };
   shade(material, 'player-sheet', {
-    declarations: 'uniform float impact;',
-    uniforms: { impact },
+    declarations: 'uniform float impact; uniform bool solar;',
+    uniforms: { impact, solar: { value: solar } },
     finish: edgeLight + `
       vec3 base = diffuseColor.rgb;
       float face = smoothstep(1.39, 1.57, localPoint.y);
       float warm = smoothstep(.012, .095, base.r - base.g) * smoothstep(.001, .032, base.g - base.b);
       float hair = face * (1. - smoothstep(.018, .105, max(base.r,base.g)));
       float cloth = (1. - warm) * (1. - face);
+      if (solar) {
+        float kit = smoothstep(.91, .96, localPoint.y) * (1. - smoothstep(1.36, 1.43, localPoint.y));
+        float stripe = smoothstep(.028,.034,abs(localPoint.y - 1.16 + localPoint.x * .55));
+        vec3 gold = mix(vec3(.02,.04,.075),vec3(1.,.51,.045),stripe);
+        base = mix(base, gold * (.55 + dot(base,vec3(.26,.63,.11))), kit * cloth);
+      }
       float window = smoothstep(-.65, .86, dot(Nw, normalize(vec3(-.72,.66,.53))));
       float hem = smoothstep(.02,.42,localPoint.y);
       // The source palette already carries contact shadows. Keep the soft

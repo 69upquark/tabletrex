@@ -2,6 +2,8 @@ import { music } from "./music.mjs";
 
 // Short percussive impulses, rendered once. No downloads or audio work in the physics loop.
 const profiles = {
+  perfect: [.175, .12, [[1120, .42, .048], [2255, .18, .065], [3430, .16, .042]]],
+  crowd: [.88, 0, []],
   hit: [
     0.077,
     0.27,
@@ -45,12 +47,21 @@ let ctx, buffers;
 export function impulse(kind, rate) {
   const [length, noise, partials] = profiles[kind];
   const wave = new Float32Array(Math.ceil(rate * length));
+  let mid = 0, bass = 0;
   let seed = 27,
     previous = 0;
   for (let j = 0; j < wave.length; j++) {
     const t = j / rate;
     seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
     const sample = seed / 2147483648 - 1;
+    if (kind === "crowd") {
+      // Filtered applause with a soft swell and staggered claps.
+      mid += .21 * (sample - mid);
+      bass += .043 * (mid - bass);
+      const clap = Math.pow(Math.abs(Math.sin(t * 79) * Math.cos(t * 103)), 4);
+      wave[j] = (.44 * (mid - bass) + .17 * clap * sample) * Math.sin(Math.PI * t / length) ** 2;
+      continue;
+    }
     const slip = kind === "flip";
     const hiss = slip ? 0.8 * previous + 0.2 * sample : sample - 0.7 * previous;
     previous = slip ? hiss : sample;

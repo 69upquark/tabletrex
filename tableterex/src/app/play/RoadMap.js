@@ -1,13 +1,15 @@
 import { useState, useRef, useEffect } from "react";
 import { PowerList, ShotArt } from "./PowerShots";
-import { equipMove, technique } from "./techniques.mjs";
+import { Collection } from "./Momentum";
+import { selectedShot } from "./momentum.mjs";
+import { equipMove } from "./techniques.mjs";
 import { Portrait, Roster } from "./Roster";
 import { BuildGuide } from "./Fusion";
 import BallGallery from "./BallGallery";
 import { Glyph, Orb, Sheet } from "./CombatHud";
 import { elements, floors, trials, rubbers, perks } from "./combat.mjs";
 import {
-  battle,
+  encounter, encounters, battle,
   tactics,
   briefing,
   difficulty,
@@ -173,6 +175,7 @@ function Headquarters({ r, act, close, reset, options, pick, legacy, initial }) 
           {[
             ["hq", "Power shots", "Volt"],
             ["racket", "Racket", "workshop"],
+            ["mastery", "Mastery", "Bloom"],
             ["career", "Career", "Shatter"],
           ].map(([id, title, icon]) => (
             <button key={id} aria-pressed={tab === id} onClick={() => switchTab(id)}>
@@ -187,6 +190,8 @@ function Headquarters({ r, act, close, reset, options, pick, legacy, initial }) 
               <Roster label="Your player" value={options.player} choose={pick} />
               <PowerList r={r} player={options.player} select={(slot) => act(equipMove, slot)} />
             </>
+          ) : tab === "mastery" ? (
+            <Collection r={r} act={act} hero={options.player} />
           ) : tab === "racket" ? (
             <RacketShelf {...{ r, act, fresh }} />
           ) : (
@@ -242,6 +247,7 @@ function Destination({ r, node, allowed, go, refocus, area }) {
   const foe = battle(node) && (playing ? r.road.foe : opponent(r, node));
   const rule = foe && trials[foe.rule];
   const boss = node.kind === "boss";
+  const special = encounter(node);
   const title = boss ? districts[area].venue : locations[node.kind];
   const wave = node.kind === "street" && (!playing || !r.road.wave);
   return (
@@ -295,7 +301,7 @@ function Destination({ r, node, allowed, go, refocus, area }) {
         {foe?.tactic && (
           <p className="ps-tactic">
             <b>{foe.tactic}</b> · {tactics[foe.tactic]}
-            {foe.boss && " At half HP, every serve is powered and attacks go wider."}
+            {foe.boss && " Phase 2 at 60% HP · powered serves at half · final rush at 25%."}
           </p>
         )}
         {foe && (
@@ -313,9 +319,14 @@ function Destination({ r, node, allowed, go, refocus, area }) {
       </div>
       {allowed || playing ? (
         foe ? (
+          <div className="rt-options">
           <button className="rl-primary" onClick={() => go(0, true)}>
             {playing ? "Continue" : !complete(r) ? "Start run" : boss ? "Play final" : "Play match"} →
           </button>
+          {!playing && special && <button className="mx-event" onClick={() => go(1, true)}>
+            {encounters[special][0]}<small>{encounters[special][1]}</small>
+          </button>}
+          </div>
         ) : (
           <div className="rt-options">
             {choices(r, node).map((o, i) => (
@@ -453,7 +464,7 @@ export default function RoadMap({
           <button onClick={() => browse(r.pocket[0] || "Fire")}>Ball gallery</button>
           <button className="ps-map" onClick={() => open("hq")}>
             <ShotArt player={options.player} slot={w.selected} /> {w.selected === w.dealt ? "Draw +1" : "Power"} ·{" "}
-            {technique(options.player, w.selected).name}
+            {selectedShot(r, options.player, w.selected).name}
           </button>
           <button onClick={friends}>Multiplayer ↗</button>
         </div>

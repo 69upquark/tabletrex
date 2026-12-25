@@ -8,13 +8,14 @@ import {
   perks,
   rubbers,
   elements,
-  draft,
+  draft, reroll,
   stop,
   advance,
   take,
 } from "./combat.mjs";
 import { initShots } from "./techniques.mjs";
 import { PowerTraining } from "./PowerShots";
+import { MatchStats } from "./Momentum";
 import RoadMap from "./RoadMap";
 import { startRoad, afterPick, current, leave, claim, bank, complete, districts, region } from "./road.mjs";
 import { possible } from "./fusion.mjs";
@@ -31,7 +32,7 @@ const record = "tt-road-career";
 export function checkpoint(r) {
   try {
     localStorage.setItem(r.road ? campaign : key, JSON.stringify(r));
-    if (r.road?.career.best) localStorage.setItem(record, JSON.stringify(r.road.career));
+    if (r.road?.career) localStorage.setItem(record, JSON.stringify(r.road.career));
     if (r.phase === "won") localStorage.setItem("tt-combat-champion", "1");
   } catch {}
 }
@@ -86,6 +87,7 @@ function Card({ item }) {
   const { type, name } = item;
   return (
     <>
+      {item.rarity != null && <span className="mx-rarity">{["Rare","Epic · +6 HP","Legendary · +12 HP · +5 coins"][item.rarity]}</span>}
       <div className="rc-display">
         {type === "rubber" ? (
           <Sheet name={name} />
@@ -209,7 +211,9 @@ function Offers({ r, act, player }) {
       <div className="rc-grid">
         {r.offers.map((o, i) => (
           <button
-            key={i}
+            key={o.name + i}
+            className={o.rarity != null ? "mx-card" : undefined} data-grade={o.rarity}
+            style={{"--order":i}}
             disabled={full || o.sold || o.cost > r.coins}
             onClick={() => choose(i)}
           >
@@ -219,6 +223,7 @@ function Offers({ r, act, player }) {
       </div>
       {!shop && r.road && <div className="rc-tools">
         <button onClick={()=>choose(-2)}>Train a power shot</button>
+        {!r.road.rerolled && <button disabled={r.coins < 15} onClick={()=>act(reroll)}>Reroll · 15 coins</button>}
         <button onClick={()=>act(bank)}>Skip reward · +3 coins</button>
       </div>}
       {shop && (
@@ -401,6 +406,7 @@ export default function Combat({ options, exit, pick, friends }) {
             <p>
               {r.result.reason} · {r.result.loss} HP
             </p>
+            <MatchStats r={r} />
             {r.phase === "ko" ? (
               <>
                 <b>{wave?"Street Cup · 1 / 2":"+"+(r.road?.foe.prize ?? 6)+" Club Coins"}</b>

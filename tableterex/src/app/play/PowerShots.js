@@ -1,3 +1,4 @@
+import { selectedShot } from "./momentum.mjs";
 import { moves, training, technique, maxCharge, train } from "./techniques.mjs";
 import { elements } from "./combat.mjs";
 import { Glyph } from "./CombatHud";
@@ -42,7 +43,7 @@ export function PowerList({ r, player, select, reward = false, locked = false })
       </div>
       <div className="ps-grid">
         {moves.map((move, i) => {
-          const shot = technique(player, i),
+          const shot = selectedShot(r, player, i),
             rank = ranks[i];
           const label = shot.name + " · " + move.type + " · Rank " + rank +
             (!reward && i === dealt ? " · Auto draw" : "");
@@ -81,13 +82,13 @@ export function PowerList({ r, player, select, reward = false, locked = false })
         {reward ? (
           moves.map((m, i) => (
             <p key={i}>
-              {technique(player, i).name} · {technique(player, i).text}
+              {selectedShot(r, player, i).name} · {selectedShot(r, player, i).text}
             </p>
           ))
         ) : (
           <>
             <p>
-              {moves[chosen].type} · {technique(player, chosen).text}
+              {moves[chosen].type} · {selectedShot(r, player, chosen).text}
               {ranks[chosen] > 0 && " +" + 4 * ranks[chosen] + " from training."}
             </p>
             <div className="ps-keys">
@@ -129,8 +130,8 @@ export function PowerTraining({ r, player, act, close }) {
   );
 }
 
-export function ShotMeter({ player, slot, charge, armed, cycle, rank, drawn }) {
-  const move = technique(player, slot);
+export function ShotMeter({ r, player, slot, charge, armed, cycle, rank, drawn }) {
+  const move = selectedShot(r, player, slot);
   const state = armed ? "Armed" : charge === maxCharge ? "Ready" : charge + "/" + maxCharge;
   return (
     <button

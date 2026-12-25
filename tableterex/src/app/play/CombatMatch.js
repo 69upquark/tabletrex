@@ -1,4 +1,6 @@
-import { useState, useEffect, useRef } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
+import { MutationPick, RallyGuide, RallyMeter } from "./Momentum";
+import { chooseMutation, equipped, frenzy } from "./momentum.mjs";
 import { PowerList, ShotMeter } from "./PowerShots";
 import { equipMove, training } from "./techniques.mjs";
 import { music } from "./music.mjs";
@@ -17,7 +19,13 @@ import { ServeFusion } from "./Fusion";
 
 function hud(g) {
   const r = g.r;
+  const m = r.road?.match;
   return {
+    combo: r.combo, stage: g.stage, builds: m?.builds, mutation: m?.mutation,
+    sideGoal: m?.event === "survival" ? m.survived ? "Relic secured" : "Survive · " + r.returns + "/15"
+      : m?.event === "gold" ? "Gold · " + m.gold + "/15" : null,
+    timed: g.timedServe,
+    timeServe: r.road && g.phase === "toss" && g.ball.vy < 0 && g.ball.y <= .51,
     slot:r.road?.selected, drawn:r.road?.dealt === r.road?.selected, energy:r.road?.charge, armed:!!g.armedMove, rage:enraged(r),
     team: r.team,
     events: r.events,
@@ -25,7 +33,7 @@ function hud(g) {
     pot: pot(r),
     loaded: r.loaded,
     pocket: r.pocket,
-    tag: g.phase === "live" ? r.shot.tag : g.phase === "serve" ? charge(r) : null,
+    tag: g.phase === "live" ? r.shot.tag : ["serve", "toss"].includes(g.phase) ? charge(r) : null,
     result: g.event,
     face: g.face(0),
     locked: g.manual,
@@ -43,14 +51,24 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
     [menu, show] = useState("loading");
   useEffect(() => {
     music.soften(!!menu);
-  }, [menu]);
+    music.intensity(menu ? 0 : Math.min(4, frenzy(ui.combo) + Math.max(0, ui.stage - 1)));
+  }, [menu, ui.combo, ui.stage]);
+  useEffect(() => () => music.intensity(0), []);
   const canvas = useRef(),
     paused = useRef(false);
   const rival = floors[g.r.floor];
-  function pause(value) {
+  function mutate(name) {
+    chooseMutation(g.r, name);
+    g.save(g.r);
+    set(hud(g));
+    paused.current = false;
+    show("");
+  }
+  const pause = useCallback((value) => {
+    if (g.r.road?.match.choices && g.phase !== "break") return;
     paused.current = value;
     show(value ? "pause" : "");
-  }
+  }, [g]);
   useEffect(() => {
     let disposed = false,
       view,
@@ -68,7 +86,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       last = now;
       if (!paused.current) {
         view.pace(elapsed);
-        acc += elapsed * 0.85;
+        acc += elapsed * (g.phase === "toss" && g.r.road ? .62 : .85);
         while (acc >= dt && g.phase !== "done") {
           if (point !== g.r.id) {
             x = 0;
@@ -79,6 +97,14 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
           g.move(x);
           g.step();
           acc -= dt;
+          if (g.r.road?.match.choices && (g.phase === "serve" || g.phase === "ready")) {
+            paused.current = true;
+            axis = 0;
+            press = null;
+            acc = 0;
+            show("mutation");
+            break;
+          }
         }
         if (g.phase === "done") {
           finish(g.r);
@@ -97,6 +123,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       id = requestAnimationFrame(frame);
     }
     function key(e) {
+      if (g.r.road?.match.choices && g.phase !== "break") return;
       if (e.repeat || (e.key === " " && e.target.tagName === "BUTTON" && e.target.matches(":focus-visible"))) return;
       if (e.key === "Escape") {
         pause(!paused.current);
@@ -169,7 +196,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
     loadClub(rival.name, options.player)
       .then((source) => {
         if (disposed) return;
-        view = court(el, { ...g.o, combatFX }, source);
+        view = court(el, { ...g.o, combatFX, solar: equipped(g.r, options.player, "Solar") }, source);
         g.save(g.r);
         show("");
         names.forEach((n) => el.addEventListener(n, pointer));
@@ -191,7 +218,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
     };
-  }, [g, options, rival, finish]);
+  }, [g, options, rival, finish, pause]);
   const { phase, tag, team, result: e } = ui,
     own = phase === "serve";
   return (
@@ -202,6 +229,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         aria-label="Combat court"
         onContextMenu={(e) => e.preventDefault()}
       />
+      <div style={{display:"contents"}} inert={!!menu}>
       <div className="rc-top">
         {team.map((p, i) => (
           <HP
@@ -219,13 +247,19 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         <b>
           Rally damage <span>{ui.pot}</span>
         </b>
+        {initial?.road && <RallyMeter ui={ui} rival={rival.name} />}
       </div>
-      {initial?.road && <ShotMeter player={options.player} slot={ui.slot} drawn={ui.drawn}
+      {initial?.road && <ShotMeter r={g.r} player={options.player} slot={ui.slot} drawn={ui.drawn}
         charge={ui.energy} armed={ui.armed} cycle={()=>g.cycle()} rank={training(initial)[ui.slot]}/>}
       <Racket player={team[0]} face={ui.face} locked={ui.locked} flip={() => g.flip()} />
+      {initial?.road && <div className="mx-effects">
+        {ui.mutation && <span>{ui.mutation}</span>}
+        {ui.builds?.map(name => <span key={name}>{name}</span>)}
+      </div>}
       <div className="rc-bottom">
         {own && initial?.road && !initial.road.path.length && !g.r.point &&
-          <p className="ps-hint">Left-click a return for power · Right-click to flip</p>}
+          <p className="ps-hint">Tap again on the drop for shield · Left-click power · Right-click flip</p>}
+
         {phase === "break" ? (
           <b role="status">
             {e ? (
@@ -250,19 +284,23 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
         ) : ui.cue ? (
           <b>{ui.cue}</b>
         ) : phase === "live" && tag ? <b><Glyph name={tag} /> {elements[tag][1]}</b> : null}
-        {own && (
-          <div className="rc-service">
+        {(own || (phase === "toss" && initial?.road)) && (
+          <div className="rc-service" data-toss={phase === "toss"}>
             {practice ? <button onClick={exit}>← Gallery</button> :
-              <ServeFusion pocket={ui.pocket} fuse={(a,b) => g.fuse(a,b)} />}
+              own ? <ServeFusion pocket={ui.pocket} fuse={(a,b) => g.fuse(a,b)} /> : <button disabled className="rc-fuse-btn">Fuse balls</button>}
             <p>{tag ? <><Glyph name={tag} /> {elements[tag][1]}</> :
               ui.pocket.length ? "Tap a ball to arm" : "Your serve"}</p>
-            <button className="rl-primary" onClick={() => g.swing()}>Serve →</button>
+            <button className="rl-primary" onClick={() => g.swing()}>
+              {own ? "Serve →" : ui.timed ? "Locked" : ui.timeServe ? "Tap now" : "Wait…"}
+            </button>
           </div>
         )}
         {practice ? own && <p>{elements[practice][2]}</p> :
           <Charges pocket={ui.pocket} loaded={ui.loaded} arm={own ? i => g.load(i) : null} />}
       </div>
-      {menu && (
+      </div>
+      {menu === "mutation" && <MutationPick choices={g.r.road.match.choices} choose={mutate} />}
+      {menu && menu !== "mutation" && (
         <div className="rl-cover">
           <div className={"rc-result rc-glass"+(initial?.road && menu==="pause"?" ps-pause":"")}>
             <h3>
@@ -276,6 +314,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
               <>
                 {initial?.road && <>
                   <b>{districts[region(initial)].name} · {locations[current(initial).kind]}</b>
+                  <RallyGuide r={g.r} />
                   <PowerList r={g.r} locked={ui.armed} player={options.player} select={slot=>{
                     if(g.armedMove) return;
                     equipMove(g.r,slot);
@@ -299,7 +338,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice }
                 <p>
                   Right-click or F locks the opposite face for one contact. Select a charge
                   with 1–4 or fuse two balls before serving. Each side can
-                  launch one powered ball per rally. Win after four returns
+                  launch one powered ball per rally. A perfect block can reflect another. Win after four returns
                   to earn another ball if you have room.
                 </p>
                 {[...new Set(ui.pocket)].map(name =>

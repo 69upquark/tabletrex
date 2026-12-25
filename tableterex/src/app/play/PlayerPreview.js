@@ -28,9 +28,13 @@ export default function PlayerPreview({ name, showcase = false }) {
       });
       id = requestAnimationFrame(draw);
     }
+    let solar = false;
+    try {
+      solar = !!JSON.parse(localStorage.getItem('tt-road-career'))?.gear?.[name]?.Solar;
+    } catch {}
     loadClub(name).then(source => {
       if (!active) return;
-      view = court(canvas.current, { red: true, player: name, showcase }, source, 'player');
+      view = court(canvas.current, { red: true, player: name, showcase, solar }, source, 'player');
       action.current = null;
       setStatus(name);
       id = requestAnimationFrame(draw);

@@ -1,5 +1,6 @@
 import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
-import { technique, maxCharge, initShots, dealShot } from "./techniques.mjs";
+import { bossStage, equipped, linkBuilds, selectedShot, startMatch, tiers, frenzy } from "./momentum.mjs";
+import { maxCharge, initShots, dealShot } from "./techniques.mjs";
 import { fuseSlots } from "./fusion.mjs";
 import {
   begin,
@@ -50,6 +51,14 @@ export class Duel extends Rally {
     if(run.road) {
       run.road.charge ??= maxCharge;
       initShots(run);
+      if (!run.road.match) startMatch(run);
+      run.combo ??= 0;
+      run.perfectStreak ??= 0;
+      run.road.match.hero = options.player;
+      linkBuilds(run);
+      this.survival = run.road.match.event === "survival";
+      this.grip = equipped(run, options.player, "Grip");
+      this.aurora = equipped(run, options.player, "Aurora");
     }
     // The opponent's identity sets the stroke, the district sets the pace.
     // Fade out opening assistance before the later bosses and prestige laps.
@@ -83,6 +92,9 @@ export class Duel extends Rally {
     this.fx = null;
     this.event = null;
     this.cue = null;
+    this.timedServe = false;
+    this.armedAt = -1;
+    this.stage = bossStage(r);
     this.swingTime = -1;
     this.reactions = [];
     this.react(0);
@@ -110,6 +122,7 @@ export class Duel extends Rally {
     const slot = fuseSlots(this.r.pocket, first, second);
     if (slot < 0) return;
     this.r.loaded = slot;
+    linkBuilds(this.r);
     this.save(this.r);
   }
   cycle() {
@@ -121,7 +134,10 @@ export class Duel extends Rally {
   powerShot() {
     const w=this.r.road;
     if(!w || w.charge<maxCharge || this.phase!=="live" || this.side<0) return false;
-    if(!this.armedMove) this.armedMove=technique(this.o.player,w.selected);
+    if (!this.armedMove) {
+      this.armedMove = selectedShot(this.r, this.o.player, w.selected);
+      this.armedAt = this.time;
+    }
     return true;
   }
   flip() {
@@ -134,6 +150,10 @@ export class Duel extends Rally {
   }
   swing(stroke = "Drive", angle = 0) {
     if (this.phase === "serve") return this.toss();
+    if (this.phase === "toss" && this.r.road && this.ball.vy < 0 && this.ball.y <= .51) {
+      this.timedServe = true;
+      return;
+    }
     if (
       this.armedMove || this.phase !== "live" ||
       this.side < 0 ||
@@ -181,6 +201,7 @@ export class Duel extends Rally {
   serve() {
     const r = this.r;
     launch(r);
+    if (!this.serving && this.timedServe) r.shot.perfect = true;
     super.launchServe(this.serving ? -1 : 1);
     if (this.serving) {
       this.botTime = this.time;
@@ -215,8 +236,8 @@ export class Duel extends Rally {
           if (++count === 1) depth = clamp(projected.z - 0.46, -1.41, -1.07);
         }
       }
-      const error =
-        (this.intro && this.isServe ? .185 : [.285, .237, .203, .178, .16, .149][n]) +
+      const error = this.survival && r.combo < 12 ? .06 :
+        (r.shot.decoy ? .25 : 0) + (this.intro && this.isServe ? .185 : [.285, .237, .203, .178, .16, .149][n]) +
         Math.min(0.15, r.returns * (this.intro ? .025 : .012)) +
         Math.abs(projected.x) * 0.115 +
         Math.max(0, speed(b) - 5) * 0.025;
@@ -229,7 +250,7 @@ export class Duel extends Rally {
     const goal =
       this.botTarget ||
       (this.time - this.botTime > 0.17 ? { x: 0, y: 0.22, z: -1.41 } : bot);
-    const pace = [1.65, 1.94, 2.19, 2.4, 2.58, 2.72][n] * (slow ? 0.75 : 1) * (tempo ? 1.1 : r.road ? 1.035 : 1);
+    const pace = this.survival && r.combo < 12 ? 2.7 : [1.65, 1.94, 2.19, 2.4, 2.58, 2.72][n] * (slow ? 0.75 : 1) * (tempo ? 1.1 : r.road ? 1.035 : 1);
     const velocity = clamp((goal.x - bot.stance) * 11, -pace, pace);
     const accel = dt * 19 * (slow ? 0.75 : 1);
     this.botPace += clamp(velocity - this.botPace, -accel, accel);
@@ -275,7 +296,8 @@ export class Duel extends Rally {
     const timing = Math.abs(this.time - this.swingTime - 0.065);
     let stroke = timing <= 0.085 ? this.stroke : "Block";
     let aim = clamp(this.angle || 0, -1, 1) * 0.57 + offset * 3.15 - b.x * 0.29;
-    const tech = !i && this.armedMove;
+    const free = !i && r.combo === 12;
+    const tech = !i && (this.armedMove || (free && selectedShot(r, this.o.player, r.road.selected)));
     if (tech) {
       stroke=tech.type;
       // Commit to the chosen side on contact. Centre aim goes away from the rival.
@@ -303,6 +325,14 @@ export class Duel extends Rally {
       if (r.road && r.returns >= (this.intro ? 5 : 2) && this.random() < .12 + .045*level + (enraged(r) ? .14 : 0)) {
         aim = (this.player.x > 0 ? -1 : 1) * (.32 + .05*level);
         stroke = stroke==="Drive" || stroke==="Smash" ? "Loop" : "Drive";
+      }
+      if (this.stage === 3) {
+        aim = (this.player.x > 0 ? -1 : 1) * (.4 + .04 * level);
+        if (n === 5) stroke = "Smash";
+      }
+      if (this.survival && r.combo < 12) {
+        aim = Math.sign(aim) * (.16 + .012 * r.combo);
+        stroke = "Block";
       }
       // Teach small lateral adjustments before asking for full corner defence.
       if (this.intro && r.returns < 2) aim = Math.sign(aim) * (.14 + Math.abs(aim) * .39);
@@ -347,12 +377,18 @@ export class Duel extends Rally {
     limit(b, 9);
     const tag = r.shot.tag;
     const first = r.events.length;
-    contact(r, i, face, stroke, incoming, speed(b), b);
+    const centred = Math.abs(offset) <= .032;
+    const precise = tech ? Math.abs(this.time - this.armedAt - .085) <= .045
+      : stroke === "Block" ? Math.abs(offset) <= .018 && Math.abs(this.player.x - this.aimX) < .025
+      : timing <= .032;
+    const perfect = !i && !!r.road && centred && precise;
+    contact(r, i, face, stroke, incoming, speed(b), b, perfect);
+    if (!i && r.road?.match.builds.includes("Trickster")) r.shot.decoy = true;
     this.react(first);
     if(tech && r.phase==="live") {
       r.shot.tech = tech;
       r.shot.drawn = tech.slot === r.road.dealt;
-      r.road.charge = 0;
+      if (!free) r.road.charge = 0;
       dealShot(r);
     }
     this.sound?.(tech?"power":"hit",speed(b),b.x,i);
@@ -441,7 +477,7 @@ export class Duel extends Rally {
       if (b.vy < 0 && b.y <= 0.29) this.serve();
       return;
     }
-    if (this.armedMove && this.side>0 && this.bounces===1 &&
+    if ((this.armedMove || r.combo === 12) && this.side>0 && this.bounces===1 &&
       this.time-this.swingTime>.29 && this.player.z-b.z < b.vz*.072) {
       this.swingTime=this.time;
     }
@@ -487,10 +523,20 @@ export class Duel extends Rally {
           return this.breakPoint();
         }
         this.landing = q.z;
+        if (i === 0 && r.road) r.shot.batX = this.player.x;
         land(r, b);
-        const tint=r.shot.tech?.color || r.shot.tag;
+        const tint=r.shot.flare || r.shot.tech?.color || r.shot.tag;
         if (tint) this.fx = { ...q, t: this.time, tag:tint, slot:r.shot.tech?.slot, kind: "bounce" };
-        if (r.shot.tech) {
+        const milestone = !r.shot.i && !r.shot.serve && tiers.find(([at]) => r.combo === at);
+        if (milestone) {
+          this.sound?.("crowd", 6 + frenzy(r.combo));
+          this.cue = { text: milestone[1] + " · " + milestone[3], until: this.time + .75 };
+        } else if (r.shot.perfect) {
+          this.sound?.("perfect");
+          const prize = r.shot.serve ? "+6 shield" : r.shot.smash ? "+12 damage" : r.shot.reflect ? "Reflected" :
+            r.perfectStreak > 1 ? "+1 charge" : r.shot.stroke;
+          this.cue = { text: "Perfect · " + prize, until: this.time + .6 };
+        } else if (r.shot.tech) {
           this.cue = { text: r.shot.tech.stat + (r.shot.drawn ? " · +1 bar" : ""), until: this.time + .65 };
         } else if (!this.isServe && r.returns <= 9 && r.returns % 3 === 0)
           this.cue = { text: "Momentum +" + (pot(r) - pot({ ...r, returns: r.returns - 1 })), until: this.time + 0.55 };
@@ -505,7 +551,7 @@ export class Duel extends Rally {
       const dx = q.x - before.x - (p.x - before.x) * t,
         dy = q.y - before.y - (p.y - before.y) * t;
       const assist = !i && r.road && !r.lap ? (this.intro ? .021 : Math.max(0, 3 - this.tier) * .004) : 0;
-      const reach = reachFor(r, i, this.rubber(i), .102 + assist);
+      const reach = reachFor(r, i, this.rubber(i), .102 + assist + (!i && this.grip ? .008 : 0));
       if (Math.hypot(dx, dy) <= reach) {
         this.follow = null;
         return this.strike(i, dx);
@@ -518,6 +564,10 @@ export class Duel extends Rally {
     const r = this.r;
     return {
       tag: this.phase === "live" ? r.shot.tag : null,
+      flare: this.phase === "live" ? r.shot.flare : null,
+      decoy: this.phase === "live" && r.shot.decoy,
+      stage: this.stage, aurora: this.aurora,
+      heat: this.phase === "live" && !r.shot.i ? tiers[frenzy(r.combo)-1]?.[2] : null,
       tech: this.phase === "live" ? r.shot.tech : null,
       armed: ["serve","toss"].includes(this.phase) ? r.pocket[r.loaded] : null,
       winding: this.armedMove?.color,

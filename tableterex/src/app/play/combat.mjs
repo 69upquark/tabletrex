@@ -1,3 +1,4 @@
+import { onLanding, resolvePoint } from "./momentum.mjs";
 import { powerBounce, maxCharge } from "./techniques.mjs";
 import { bases, fused, powers, recipes, possible, fusionKey } from "./fusion.mjs";
 export { bases, recipes } from "./fusion.mjs";
@@ -244,6 +245,7 @@ function opening(r) {
   r.coldBlock = false;
   r.techBonus = 0;
   if (r.road) {
+    r.combo = r.perfectStreak = 0;
     r.arcStart = null;
     r.railPierce = r.emberWall = r.regrow = r.windWall = r.tailwind = false;
   }
@@ -320,6 +322,7 @@ export function land(r, b) {
   const rule = trial(r)?.[0];
   if (rule === "Rush") b.vz *= 1.12;
   if (rule === "Crosswind" && !(s.i && owns(r,"Windbreaker"))) b.vx = (b.vx || 0) + (r.returns % 2 ? .76 : -.76);
+  onLanding(r,b);
   const recovered = powerBounce(r,b);
   if(recovered) heal(r,0,recovered);
   const fx = powers[s.tag];
@@ -360,7 +363,7 @@ function poison(p, stacks = 1) {
   p.poison = 2;
 }
 // Resolve the incoming ball before creating the outgoing tag.
-export function contact(r, i, face, stroke, incoming, exit, b) {
+export function contact(r, i, face, stroke, incoming, exit, b, perfect = false) {
   const s = r.shot;
   if (r.phase !== "live" || !s.legal || s.i === i) return;
   const p = r.team[i],
@@ -390,11 +393,10 @@ export function contact(r, i, face, stroke, incoming, exit, b) {
     p.shield = Math.max(10, p.shield);
   }
   const reflect =
-    !r.used[i] &&
-    rubber === "Mirror" &&
-    block &&
-    !s.reflect &&
-    bases.includes(s.tag);
+    block && !s.reflect && (
+      (!i && r.road && perfect && !!s.tag) ||
+      (!r.used[i] && rubber === "Mirror" && bases.includes(s.tag))
+    );
   if (!reflect && fx.chip) {
     const amount = Math.min(10 - r.chip[s.i], fx.chip);
     r.chip[s.i] += amount;
@@ -420,6 +422,7 @@ export function contact(r, i, face, stroke, incoming, exit, b) {
     smash,
     stroke,
     frozen: !!r.team[1 - i].frost,
+    perfect,
   };
 }
 function roadBonus(r, winner, strike) {
@@ -455,7 +458,7 @@ export function settle(r, winner, cause, fault = false) {
     strike?.frozen &&
     a.perks.includes("Shatter") &&
     (strike.smash || powers[strike.tag]?.burn || strike.tag === "Steam");
-  const mult = shatter ? 2.5 : fire ? 2 : 1;
+  const mult = (shatter ? 2.5 : fire ? 2 : 1) * (!winner && !fault && r.combo >= 3 ? 1.1 : 1);
   const bonus = fault
     ? 0
     : roadBonus(r, winner, strike) + (a.mag === 3 ? 15 : 0) +
@@ -535,6 +538,7 @@ function finish(r, winner, event, played = true) {
         ? "won"
         : "ko";
   if (!r.road && r.phase === "ko") r.coins += 6;
+  resolvePoint(r, winner, played);
 }
 function offers(r, shop) {
   const p = r.team[0],
@@ -551,13 +555,25 @@ function offers(r, shop) {
       const pool = type === "pack" ? balls : list;
       const name = draw(r, pool);
       pool.splice(pool.indexOf(name), 1);
-      return { type, name, cost: shop ? (type === "pack" ? 2 : 4) : 0 };
+      const item = { type, name, cost: shop ? (type === "pack" ? 2 : 4) : 0 };
+      if (r.road && !shop) {
+        const roll = draw(r, [0,0,0,0,0,0,1,1,1,2]);
+        item.rarity = roll;
+      }
+      return item;
     },
   );
 }
 export function draft(r) {
   if (r.phase !== "ko") return;
   r.phase = "draft";
+  r.offers = offers(r, false);
+  if (r.road) r.road.rerolled = false;
+}
+export function reroll(r) {
+  if (!r.road || r.phase !== "draft" || r.coins < 15 || r.road.rerolled) return;
+  r.coins -= 15;
+  r.road.rerolled = true;
   r.offers = offers(r, false);
 }
 export function take(r, index, slot, discard = []) {
@@ -586,6 +602,10 @@ export function take(r, index, slot, discard = []) {
     const keep = r.pocket.filter((_, i) => !discard.includes(i));
     if (keep.length !== Math.min(2, r.pocket.length)) return;
     r.pocket = [...keep, name, name];
+  }
+  if (item.rarity && r.phase === "draft") {
+    heal(r, 0, item.rarity * 6);
+    if (item.rarity === 2) r.coins += 5;
   }
   item.sold = true;
   r.coins -= item.cost;

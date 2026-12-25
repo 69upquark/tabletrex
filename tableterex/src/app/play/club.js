@@ -76,7 +76,7 @@ export async function loadClub(opponent, player, partner) {
   ]);
   return court && { ...court, kai, local, second };
 }
-export function assemble(source, style, character = 'Kai', tableScale = 1) {
+export function assemble(source, style, character = 'Kai', tableScale = 1, solar = false) {
   if (!source) throw new Error('Court asset unavailable');
   const scene = clone(source.scene),
     tex = grainTexture(),
@@ -150,7 +150,7 @@ export function assemble(source, style, character = 'Kai', tableScale = 1) {
     farGrip.rotation.y = Math.PI;
     fitGrip(farGrip, source.kai.character);
     const actor = clone(source.kai.scene);
-    impact = dress(actor);
+    impact = dress(actor, solar);
     actor.getObjectByName('Kai_Rig').name = 'RallyRig';
     scene.add(actor);
   }
@@ -265,10 +265,11 @@ export function athlete(club, style) {
   const keyed = [head, chest, upper, fore, hand, free, elbow, ...legs.flat()]
     .filter(Boolean).map(bone => [bone, bone.quaternion.clone()]);
   const tempo = { Kai: 3.3, Mira: 3.7, Yuna: 3, Ezra: 3.5, Vikram: 2.6, Rex: 2.9 }[club.character] || 3.3;
-  return (bot, age, b, t, reaction) => {
+  return (bot, age, b, t, reaction, stage = 0) => {
     const { recoil, sag, lift: cheer, side, live } = reactionPose(reaction, t);
     if (club.impact) club.impact.value = recoil;
-    const breath = Math.sin(t * tempo);
+    const surge = Math.max(0, stage - 1);
+    const breath = Math.sin(t * tempo * (1 + .18 * surge));
     const stride = bot.stride || 0;
     const pre = age < .57 ? 0 : bot.prep || 0;
     const follow = ease(age / .16) * (1 - ease((age - .16) / .41));
@@ -287,14 +288,14 @@ export function athlete(club, style) {
     if (kai) {
       pelvis.copy(hips.position);
       hips.position.y -= 0.046 + Math.max(0, 0.24 - bot.y) * 0.35;
-      hips.position.y += .007 * breath - .019 * stride ** 2 - .082 * sag + .026 * cheer;
+      hips.position.y += (.007 + .004 * surge) * breath - .014 * surge - .019 * stride ** 2 - .082 * sag + .026 * cheer;
       hips.position.x += .012 * stride + .052 * recoil * side;
       hips.position.z -= .065 * recoil;
     }
     // Lean from the waist into a split step before setting the hitting arm.
     const parentQ = chest.parent.getWorldQuaternion(new T.Quaternion());
     const load = (kai ? .25 : .11) + .1 * Math.sin(pre * Math.PI) - .07 * follow
-      + .016 * breath - .41 * recoil + .34 * sag - .12 * cheer;
+      + .016 * breath + .043 * surge - .41 * recoil + .34 * sag - .12 * cheer;
     chest.quaternion.premultiply(
       parentQ
         .clone()

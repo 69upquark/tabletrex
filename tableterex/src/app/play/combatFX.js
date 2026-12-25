@@ -192,7 +192,7 @@ export function combatFX(scene, club, ball) {
   const skin = ballFinish(ball.material);
   return ({ t, ball: b, combat: c, player }) => {
     const { team, fx } = c;
-    const tag = c.tech?.color || c.tag;
+    const tag = c.flare || c.tech?.color || c.tag || c.heat;
     const power = tag || c.armed;
     // Keep some of the bright original finish during flight for visibility.
     skin(c.tag || power, reduced ? 0 : tag ? t * 4 : .16 * Math.sin(t * 2), 0, tag ? .56 : .96);
@@ -251,7 +251,18 @@ export function combatFX(scene, club, ball) {
     ball.material.emissive
       .set(power ? elements[power][0] : 0x423729)
       .multiplyScalar(tag ? 0.51 : power ? .22 : 1);
+    if (c.aurora && !power) {
+      ball.material.color.setHSL(reduced ? .5 : (t * .22) % 1, .87, .79);
+      ball.material.emissive.set(0x136982);
+    }
     mist.count = sparks.count = 0;
+    if (c.decoy && !reduced) {
+      color.set(0xd6b7ff);
+      for (const side of [-1, 1]) {
+        dot(mist, b, side * .16, .025 * side, 0, .081, color);
+        dot(sparks, b, side * .16, .025 * side, 0, .015, color);
+      }
+    }
     if (c.armed) {
       const orbs = recipes[c.armed] || [c.armed];
       for (let j = 0; j < orbs.length; j++) {

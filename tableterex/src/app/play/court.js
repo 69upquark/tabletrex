@@ -230,7 +230,7 @@ function flightEffects(scene, camera) {
 
 export function court(canvas, options, source, preview = false) {
   const table = courtSize(options.doubles);
-  const club = assemble(source, options.style, options.player, table.scale);
+  const club = assemble(source, options.style, options.player, table.scale, preview === "player" && options.solar);
   const { bat: g, front, back, grip, find } = club;
 
   const renderer = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
@@ -357,6 +357,10 @@ export function court(canvas, options, source, preview = false) {
         m.material = original.clone();
         // Only the palm and grip have baked occlusion colours. The sleeve
         // shares their skin tone but doesn't have the vertex attribute.
+        if (options.solar && original.name === 'Cuff') {
+          m.material.color.set(0xffbf37);
+          m.material.metalness = .35;
+        }
         m.material.vertexColors = !!m.geometry.attributes.color;
         m.material.onBeforeCompile = original.onBeforeCompile;
         m.material.customProgramCacheKey = original.customProgramCacheKey;
@@ -411,7 +415,12 @@ export function court(canvas, options, source, preview = false) {
       }
       const reactions = !state.reduced && state.reactions;
       const near = reactionPose(reactions?.[0], t);
-      player?.(bot, other, b, t || 0, reactions?.[1]);
+      const stage = state.combat?.stage || 0;
+      if (stage) {
+        edge.color.set(stage === 3 ? 0xff652c : stage === 2 ? 0x82dfff : 0xb4e3ff);
+        edge.intensity = stage === 3 ? 3.6 : stage === 2 ? 2.9 : 2.12;
+      }
+      player?.(bot, other, b, t || 0, reactions?.[1], stage);
       if (partner && state.partner) {
         partner.play(state.partner, state.partner.age, b, t, reactions?.[1]);
         partnerFeet.position.set(state.partner.stance, -0.756, state.partner.z - 0.55);
