@@ -4,6 +4,7 @@ import { Rogue } from './rogueEngine.mjs';
 import { balls, card, target, heroes, recipes } from './rogue.mjs';
 import { SelectHero, Index, Draw, Reward, Summary, Orb, EffectBadge } from './RogueMenus';
 import { displayFrame } from './OnlineCourt';
+import { renderFrame, sendPosition, smoothCourt } from './onlineMotion.mjs';
 import { loadClub } from './club';
 import { pointReactions } from './motion.mjs';
 import { court } from './court';
@@ -139,7 +140,6 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
       view,
       raf,
       prev = 0,
-      lastSend = 0,
       lastX,
       lastRev = -1,
       lastSeconds,
@@ -178,7 +178,10 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
                 ? { type: 'arm' }
                 : { type: 'input', x: c.x, swing: true, dy: 1 };
           if (game) game.dispatch(0, message);
-          else send(message);
+          else {
+            send(message);
+            if (message.type === 'input') c.sentX = message.x;
+          }
         }
       }
     };
@@ -202,7 +205,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
         frame.fx.stage !== lastStage
       ) {
         lastStage = frame.fx.stage;
-        if (frame.phase === 'serve' && frame.rev !== lastRev) lastX = undefined;
+        if (frame.phase === 'serve' && frame.rev !== lastRev) lastX = c.sentX = undefined;
         lastSeconds = frame.timeout;
         lastRev = frame.rev;
         lastPhase = frame.phase;
@@ -217,13 +220,13 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
         Number(keys.has('ArrowRight') || keys.has('KeyD')) -
         Number(keys.has('ArrowLeft') || keys.has('KeyA'));
       c.x = clamp(c.x + axis * dt * 1.8 * options.sensitivity, -reach, reach);
-      if (c.x !== lastX && (game || now - lastSend > 40)) {
-        if (game) game.dispatch(0, { type: 'input', x: c.x });
-        else send({ type: 'input', x: c.x });
-        lastSend = now;
+      if (!game) sendPosition(c, send, now);
+      else if (c.x !== lastX) {
+        game.dispatch(0, { type: 'input', x: c.x });
         lastX = c.x;
       }
-      const next = displayFrame(frame, team, hand, game ? frame.pads[me][0] : c.x, me);
+      const shown = game ? frame : renderFrame(frame, now);
+      const next = displayFrame(shown, team, hand, game ? frame.pads[me][0] : c.x, me);
       // The solver is stopped while the point receipt is open.
       if (frame.phase === 'receipt' && frame.run.receipt) {
         receiptTime = Math.min(1, receiptTime + dt);
@@ -252,14 +255,8 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
           x: s * frame.impact.x,
           z: s * frame.impact.z,
         };
-      if (!game && display && frame.phase === 'live') {
-        for (const item of ['ball', 'bot', 'partner']) {
-          if (!next[item] || !display[item]) continue;
-          for (const k of ['x', 'y', 'z'])
-            next[item][k] += (display[item][k] - next[item][k]) * Math.exp(-dt * 41);
-        }
-      }
-      sampleShot(trail, frame, next.ball);
+      if (!game && frame.phase === 'live') smoothCourt(next, display, dt, false, true);
+      sampleShot(trail, shown, next.ball);
       display = next;
       const flip = team === frame.team ? 1 : -1;
       ringPos = frame.rings.map((p, i) => ({
@@ -317,6 +314,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     const k = Math.min(rect.width * 0.85, rect.height * 1.5);
     c.x = doubles ? pointerX(rect, e.clientX, true) :
       clamp(((e.clientX - rect.left - rect.width / 2) * 1.525) / k, -reach, reach);
+    if (!game && stream.current?.phase === 'live') sendPosition(c, send, performance.now());
     if (c.pointer !== e.pointerId || !c.path) return;
     if (c.path.length && e.timeStamp - c.path.at(-1)[2] > 90) c.path = [];
     c.path.push([e.clientX, e.clientY, e.timeStamp]);
@@ -334,6 +332,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     ) {
       c.last = e.timeStamp;
       action('input', { x: c.x, swing: true, dx, dy });
+      if (!game) c.sentX = c.x;
     }
   }
   const actor = owner ? null : name(f.server);

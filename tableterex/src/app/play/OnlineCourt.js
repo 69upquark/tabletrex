@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
 import { clamp } from './simulation.mjs';
+import { renderFrame, sendPosition, smoothCourt } from './onlineMotion.mjs';
 import { pointReactions } from './motion.mjs';
 import { courtSize, pointerX } from './courtSize.mjs';
 import { combatFX } from './combatFX';
@@ -78,12 +79,17 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
     const state = stream.current;
     if (state?.turn !== me) return;
     if (state.phase === 'serve') send({ type: 'serve' });
-    if (state.phase === 'live') send({ type: 'input', x: control.current.x, swing: true });
+    if (state.phase === 'live') {
+      const c = control.current;
+      send({ type: 'input', x: c.x, swing: true });
+      c.sentX = c.x;
+    }
   };
   function move(e) {
     if (e.pointerType !== 'mouse' && !e.buttons) return;
     const rect = canvas.current.getBoundingClientRect();
     control.current.x = pointerX(rect, e.clientX, doubles);
+    if (stream.current?.phase === 'live') sendPosition(control.current, send, performance.now());
   }
   useEffect(() => {
     let view;
@@ -109,7 +115,7 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     window.addEventListener('blur', clear);
-    let id, prev = performance.now(), lastSend = 0, lastX, lastHud, state;
+    let id, prev = performance.now(), lastHud, state, lastFrame;
     const trail = [];
     const c = control.current;
     function draw(now) {
@@ -122,39 +128,30 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       const axis = Number(keys.has('ArrowRight') || keys.has('KeyD')) -
         Number(keys.has('ArrowLeft') || keys.has('KeyA'));
       c.x = clamp(c.x + axis * dt * 1.45 * options.sensitivity * table.scale, -table.reach, table.reach);
-      if (frame.phase !== 'draft' && now - lastSend > 40 && c.x !== lastX) {
-        send({ type: 'input', x: c.x });
-        lastX = c.x;
-        lastSend = now;
+      if (frame.phase !== 'draft') sendPosition(c, send, now);
+      if (frame !== lastFrame) {
+        lastFrame = frame;
+        const battle = frame.combat;
+        const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left),
+          battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.pockets[team],
+          battle?.team.map(p => [p.hp, p.frost, p.mag, p.shield, p.poison])].join('/');
+        if (tag !== lastHud) {
+          setHud(frame);
+          lastHud = tag;
+        }
       }
-      const battle = frame.combat;
-      const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left),
-        battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.pockets[team],
-        battle?.team.map(p => [p.hp, p.frost, p.mag, p.shield, p.poison])].join('/');
-      if (tag !== lastHud) {
-        setHud(frame);
-        lastHud = tag;
-      }
-      const next = displayFrame(frame, team, options.hand, c.x, me);
       if (frame.phase === 'draft') {
-        lastX = undefined;
+        c.sentX = undefined;
         state = null;
         return;
       }
-      if (state && frame.t > 0 && frame.t >= state.t) {
-        const follow = 1 - Math.exp(-dt * 32);
-        for (const key of ['ball', 'player', 'bot', 'partner']) {
-          if (!next[key]) continue;
-          const blend = key === 'bot' || key === 'partner' ? 1 - Math.exp(-dt * 13) : follow;
-          for (const k of ['x', 'y', 'z', 'stance', 'rest', 'ready', 'turn']) {
-            if (Number.isFinite(next[key][k])) next[key][k] += (state[key][k] - next[key][k]) * (1 - blend);
-          }
-        }
-      }
+      const next = displayFrame(renderFrame(frame, now), team, options.hand, c.x, me);
+      const local = frame.turn === me || (frame.turn + 1) % frame.pads.length === me;
+      smoothCourt(next, state, dt, local && frame.phase === 'live');
       state = next;
       if (frame.phase !== 'live') trail.length = 0;
-      else if (trail.at(-1)?.t !== frame.t) {
-        trail.push({ t: frame.t, ball: next.ball });
+      else if (!trail.length || next.t - trail.at(-1).t >= .012) {
+        trail.push({ t: next.t, ball: next.ball });
         if (trail.length > 9) trail.shift();
       }
       view.draw(next, false, trail);

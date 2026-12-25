@@ -6,6 +6,7 @@ import { loadClub } from './club';
 import dynamic from 'next/dynamic';
 const RogueCourt = dynamic(() => import('./RogueCourt'), { ssr: false });
 import OnlineCourt from './OnlineCourt';
+import { receivedFrame } from './onlineMotion.mjs';
 import BallGallery from './BallGallery';
 
 const valid = /^[A-HJ-NP-Z2-9]{6}$/;
@@ -102,7 +103,9 @@ export default function Multiplayer({ options, exit, pick, initialMode }) {
         if (!data.game) ask(false);
         stream.current = data.game;
         update(data);
-      } else if (data.type === 'frame') stream.current = data;
+      } else if (data.type === 'frame') {
+        stream.current = receivedFrame(stream.current, data, performance.now());
+      }
     };
     ws.onclose = () => {
       clearInterval(timer);
