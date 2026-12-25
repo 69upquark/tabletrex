@@ -1,15 +1,15 @@
 /* Online Combat */
-.battle-draft,.battle-ui {position:absolute;inset:0}
+.battle-draft {position:absolute;inset:0}
 .battle-draft {overflow:auto;touch-action:pan-y;display:flex;background:linear-gradient(115deg,#08101efc,#0e253ede),url(/rally/lobby.webp) center/cover;padding:20px}
 .battle-draft section {width:min(900px,100%);margin:auto;text-align:center;display:grid;gap:16px}
-.battle-draft header,.battle-versus,.battle-life div,.battle-top,.battle-bottom,.battle-pocket {display:flex;align-items:center;justify-content:space-between;gap:10px}
-.rl .battle-draft header small,.rl .battle-round small {color:var(--ice)}
-.battle-draft header button,.battle-top button,.battle-bottom>button,.battle-round,.battle-prompt,.battle-pocket {background:#081527ed;border:1px solid var(--hairline);border-radius:10px}
+.battle-draft header,.battle-versus {display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rl .battle-draft header small {color:var(--ice)}
+.battle-draft header button {background:#081527ed;border:1px solid var(--hairline);border-radius:10px}
 .battle-versus>div {display:grid;grid-template-columns:auto 1fr auto;gap:0 12px;align-items:center;text-align:left;padding:9px 16px;flex:1;min-width:0;background:#071221af;border:1px solid var(--hairline);border-radius:12px}
 .battle-versus img,.battle-versus b {grid-row:span 2}
 .battle-versus b {grid-column:3;grid-row:1/3;font-size:30px;color:var(--hot)}
 .battle-versus img {width:48px;height:auto}
-.battle-versus strong,.battle-life strong {text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.battle-versus strong {text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
 .battle-draft h2 {font-size:clamp(26px,3.6vw,55px);font-style:italic;overflow-wrap:anywhere}
 .rl .battle-draft p {color:#c3d6ea}
 .battle-kits {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -20,25 +20,6 @@
 .battle-kits span {font-size:14px;font-weight:500;line-height:1.5}
 .rl .battle-kits small {color:white;letter-spacing:.04em;font-size:11px}
 .battle-orb {display:block;width:52px;aspect-ratio:1;flex:none;border-radius:50%;background:radial-gradient(circle at 33% 24%,white 1%,var(--tone) 28%,#040917 104%);box-shadow:inset -2px -3px 6px var(--tone),0 0 22px color-mix(in srgb,var(--tone) 52%,transparent)}
-.battle-ui {pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) 2vw max(16px,env(safe-area-inset-bottom))}
-.battle-ui button {pointer-events:auto}
-.battle-top {align-items:flex-start}
-.battle-life {flex:1;min-width:0;background:#081527ec;padding:8px 14px;border-radius:10px;font-size:clamp(13px,1.25vw,20px)}
-.battle-life b {flex:none}
-.battle-life i {display:block;background:#ffffff25;height:10px;margin:6px 0 3px;border-radius:4px;overflow:hidden}
-.battle-life i span {display:block;height:100%;background:var(--ice);transition:width .35s}
-.battle-life:nth-child(2) {order:2}
-.battle-life:nth-child(2) i span {background:var(--hot)}
-.battle-top button {order:3}
-.battle-round,.battle-prompt,.battle-bottom>button {flex-direction:column;gap:1px;text-align:center;padding:6px 16px;font-weight:850}
-.battle-round {font-size:20px}
-.battle-round small,.battle-prompt small {display:block}
-.battle-prompt {min-width:160px;max-width:45vw;overflow-wrap:anywhere}
-.battle-prompt button {margin:0 auto 4px;min-height:38px}
-.battle-pocket {padding:7px;gap:5px;font-size:14px;font-weight:700}
-.rl .battle-pocket button {font-size:11px;padding:5px;gap:3px;flex-direction:column;background:#182c43;border:1px solid #ffffff37;color:white}
-.rl .battle-pocket button[aria-pressed=true] {border-color:var(--tone);box-shadow:0 0 0 1px var(--tone)}
-.battle-pocket i {width:23px}
 @media(max-width:700px) {
   .battle-draft {padding:14px}
   .battle-draft section {gap:10px}
@@ -50,21 +31,5 @@
   .battle-kits strong {font-size:18px}
   .battle-kits span,.rl .battle-draft p {font-size:13px;line-height:1.35}
   .battle-kits .battle-orb {grid-row:span 3;width:36px}
-  .battle-top {gap:4px}
-  .battle-life,.battle-round,.battle-top button {padding:6px;font-size:12px}
-  .battle-top button {min-height:38px}
-  .battle-life div {font-size:11px;gap:3px}
-  .battle-life i {height:6px}
-  .battle-ui small,.battle-versus small {font-size:9px;letter-spacing:.035em}
-  .battle-bottom {flex-wrap:wrap;gap:5px}
-  .battle-prompt {order:-1;min-width:100%;font-size:14px}
-  .battle-bottom>button,.battle-pocket {font-size:12px;padding:5px}
-  .battle-pocket button {min-height:40px}
-}
-@media(max-height:500px) {
-  .battle-ui {padding:5px 8px}
-  .battle-top button,.battle-prompt button,.battle-bottom>button,.battle-round,.battle-life,.battle-pocket {font-size:12px;min-height:32px;padding:4px 7px}
-  .battle-top i {height:6px}
-  .battle-ui small {font-size:9px}
-  .battle-pocket i {width:15px}
+  .battle-versus small {font-size:9px;letter-spacing:.035em}
 }

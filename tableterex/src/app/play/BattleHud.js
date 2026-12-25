@@ -1,13 +1,8 @@
 import { kits } from './combatKits.mjs';
 import { elements } from './combat.mjs';
 import { Portrait } from './Roster';
+import { Charges, Glyph, HP, Racket } from './CombatHud';
 import './battle.css';
-
-function Effects({ side }) {
-  const list = [side.frost && 'Frost', side.burn && 'Burn', side.poison && 'Poison',
-    side.shield && 'Shield', side.mag && 'Magnet ' + side.mag + '/3'].filter(Boolean);
-  return list.length > 0 && <small>{list.join(' · ')}</small>;
-}
 
 export default function BattleHud({ room, hud, send, act, onLeave }) {
   const { me, players } = room;
@@ -62,37 +57,39 @@ export default function BattleHud({ room, hud, send, act, onLeave }) {
     '  ·  ' + result.loss + ' HP' :
     own ? (phase === 'toss' ? 'Serving' : 'Your return') :
     players[turn].name + (serving || phase === 'toss' ? ' serves' : ' to return');
+  const arm = serving && own ? slot => send({ type: 'arm', slot }) : null;
+  const power = arm ? c.pockets[team][c.loaded] : c.tag;
   return (
-    <div className="battle-ui">
-      <div className="battle-top">
-        {[team, 1 - team].map(i => <div className="battle-life" key={i}>
-          <div><strong>{label(i)}</strong><b>{c.team[i].hp} HP</b></div>
-          <i><span style={{ width: 100 * c.team[i].hp / c.team[i].max + '%' }} /></i>
-          <Effects side={c.team[i]} />
-        </div>)}
-        <div className="battle-round"><small>Round {round}</small>{hud.score[team]} – {hud.score[1 - team]}</div>
-        <button onClick={onLeave}>Leave</button>
+    <div className="rc-match battle-ui">
+      <div className="rc-top">
+        {[team, 1 - team].map(i => (
+          <HP key={i} p={c.team[i]} name={label(i)} />
+        ))}
       </div>
-      <div className="battle-bottom">
-        <div className="battle-pocket">
-          {serving && own ? c.pockets[team].map((name, slot) =>
-            <button key={slot} aria-pressed={slot === c.loaded} aria-label={'Arm ' + name}
-              style={{ '--tone': elements[name][0] }}
-              onClick={e => { e.currentTarget.blur(); send({ type: 'arm', slot }); }}>
-              <i className="battle-orb" />{name}
-            </button>) : <span>{c.tag || 'Damage ' + c.pot}</span>}
-        </div>
-        <div className="battle-prompt" role="status">
-          {serving && own ? <button className="rl-primary" onClick={e => { e.currentTarget.blur(); act(); }}>
-            Serve · {Math.ceil(left)}
-          </button> : <strong>{title}</strong>}
-          <small>{phase === 'break' ? (c.team.some(p => !p.hp) ? 'Knockout' : hud.reason) :
-            serving && own && c.pockets[team].length ? 'Tap a ball to arm' :
-            phase === 'live' && own ? 'Move to block · Tap to smash' : 'Best of three'}</small>
-        </div>
-        <button onClick={e => { e.currentTarget.blur(); send({ type: 'flip' }); }}>
-          {face} · {c.team[team][face]}<small>Flip　F</small>
+      <div className="rc-center">
+        <button onClick={onLeave} aria-label="Leave match" title="Leave match">
+          Round 0{round} <span aria-hidden="true">↗</span>
         </button>
+        <b>Rally damage <span>{c.pot}</span></b>
+        <small className="rc-round-score" aria-label="Rounds won">{hud.score[team]}–{hud.score[1-team]}</small>
+      </div>
+      <Racket player={c.team[team]} face={face} flip={() => send({type: 'flip'})} />
+      <div className="rc-bottom">
+        {arm ? (
+          <div className="rc-service">
+            <p>{power ? <><Glyph name={power} /> {power}</> :
+              c.pockets[team].length ? 'Tap a ball to arm' : 'Your serve'}</p>
+            <button className="rl-primary" onClick={e => { e.currentTarget.blur(); act(); }}>
+              Serve · {Math.ceil(left)}
+            </button>
+          </div>
+        ) : (
+          <b role="status">
+            {power && <Glyph name={power} />}
+            {phase === 'break' && c.team.some(p => !p.hp) && 'K.O. · '}{title}
+          </b>
+        )}
+        <Charges pocket={c.pockets[team]} loaded={c.loaded} arm={arm} />
       </div>
     </div>
   );

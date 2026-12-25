@@ -5,45 +5,9 @@ import { elements, charge, pot, floors, rubbers } from "./combat.mjs";
 import { court } from "./court";
 import { loadClub } from "./club";
 import { combatFX } from "./combatFX";
-import { checkpoint, Glyph, Orb, Sheet } from "./Combat";
+import { checkpoint } from "./Combat";
+import { Charges, Glyph, HP, Racket } from "./CombatHud";
 
-function HP({ p, name, events }) {
-  const statuses = [
-    ["Fire", p.burn, "Burn · " + p.heat + " HP per tick"],
-    ["Ice", p.frost, "Frost · slower recovery"],
-    ["Venom", p.poison, "Poison · " + 4 * p.stacks + " HP per tick"],
-    ["Static Shield", p.shield, "Shield"],
-  ];
-  return (
-    <div className="rc-health">
-      <div>
-        {name}
-        <span>
-          <i style={{ width: (p.hp / p.max) * 100 + "%" }} />
-        </span>
-        {p.hp} / {p.max}
-      </div>
-      <aside>
-        {statuses.map(
-          ([k, n, label]) =>
-            n > 0 && (
-              <button key={k} title={label}>
-                <Glyph name={k} />
-                {n}
-                <em>{label}</em>
-              </button>
-            ),
-        )}
-        {[p.FH, p.BH].includes("Magnet") && (
-          <b>Magnet {p.mag === 3 ? "+15" : p.mag + "/3"}</b>
-        )}
-        {events.map((e) => (
-          <strong key={e.id}>{e.loss ? "−" + e.loss : "Absorbed"}</strong>
-        ))}
-      </aside>
-    </div>
-  );
-}
 function hud(g) {
   const r = g.r;
   return {
@@ -58,7 +22,6 @@ function hud(g) {
     face: g.face(0),
     locked: g.manual,
     cue: g.cue?.until > g.time ? g.cue.text : "",
-    point: r.point,
   };
 }
 export default function CombatMatch({ initial, options, exit, finish }) {
@@ -223,18 +186,21 @@ export default function CombatMatch({ initial, options, exit, finish }) {
           <HP
             key={i}
             p={p}
-            name={i ? rival.name : options.player}
+            name={i ? rival.name : "You"}
             events={ui.events.filter((e) => e.i === i)}
           />
         ))}
       </div>
       <div className="rc-center">
         <button aria-label="Pause" onClick={() => pause(true)}>
-          Floor 0{initial.floor + 1}　Ⅱ
+          Floor 0{initial.floor + 1} <span aria-hidden="true">Ⅱ</span>
         </button>
         <b>
           Rally damage <span>{ui.pot}</span>
         </b>
+      </div>
+      <Racket player={team[0]} face={ui.face} locked={ui.locked} flip={() => g.flip()} />
+      <div className="rc-bottom">
         {phase === "break" ? (
           <b role="status">
             {e ? (
@@ -255,67 +221,17 @@ export default function CombatMatch({ initial, options, exit, finish }) {
           </b>
         ) : phase === "ready" ? (
           <b>Rival serve</b>
-        ) : own && initial.floor === 0 && !ui.point ? (
-          <b>Win a rally · 15 damage</b>
         ) : ui.cue ? (
           <b>{ui.cue}</b>
         ) : null}
-      </div>
-      <div className="rc-side">
-        {["FH", "BH"].map((k) => (
-          <button
-            key={k}
-            title={rubbers[team[0][k]]?.[1]}
-            aria-pressed={ui.face === k}
-            onClick={() => {
-              if (ui.face !== k) g.flip();
-            }}
-          >
-            <Sheet name={team[0][k]} face={k} />
-            <span>
-              {k}
-              {ui.locked && ui.face === k ? " •" : ""}
-              <small>{team[0][k]}</small>
-            </span>
-          </button>
-        ))}
-      </div>
-      <button className="rc-flip" onClick={() => g.flip()}>
-        <Glyph name="flip" /> Flip
-      </button>
-      <div className="rc-bottom">
-        {tag && phase !== "break" && (
-          <b>
-            <Glyph name={tag} />
-            {elements[tag][1]}
-            {own && <small>{elements[tag][2]}</small>}
-          </b>
-        )}
         {own && (
-          <>
-            <p>
-              {!ui.point
-                ? "Move to block · Flick up to smash · F to flip"
-                : "Your serve"}{" "}
-              {ui.pocket.length ? "· Tap a ball to arm" : ""}
-            </p>
-            <div>
-              {ui.pocket.map((k, i) => (
-                <button
-                  key={i}
-                  aria-label={k + " " + (i + 1)}
-                  aria-pressed={ui.loaded === i}
-                  onClick={() => g.load(i)}
-                >
-                  <Orb name={k} />
-                </button>
-              ))}
-              <button className="rl-primary" onClick={() => g.swing()}>
-                Serve →
-              </button>
-            </div>
-          </>
+          <div className="rc-service">
+            <p>{tag ? <><Glyph name={tag} /> {elements[tag][1]}</> :
+              ui.pocket.length ? "Tap a ball to arm" : "Your serve"}</p>
+            <button className="rl-primary" onClick={() => g.swing()}>Serve →</button>
+          </div>
         )}
+        <Charges pocket={ui.pocket} loaded={ui.loaded} arm={own ? i => g.load(i) : null} />
       </div>
       {menu && (
         <div className="rl-cover">
@@ -338,6 +254,9 @@ export default function CombatMatch({ initial, options, exit, finish }) {
                   F locks the opposite face for one contact. Select a charge
                   with 1–4 before serving. Tap again to cancel.
                 </p>
+                {[...new Set(ui.pocket)].map(name =>
+                  <p key={name}>{elements[name][1]} · {elements[name][2]}</p>
+                )}
                 {["FH", "BH"].map((k) => (
                   <p key={k}>
                     {k} · {team[0][k]} {rubbers[team[0][k]]?.[1]}
