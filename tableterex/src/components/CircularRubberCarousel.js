@@ -136,38 +136,6 @@ export const CATEGORY_RUBBERS = {
       "catalogId": "tt-nit-123"
     },
     {
-      "id": "tt-tib-251-tibhar-evolution-mxp-spin",
-      "name": "Tibhar EVOLUTION MX-P",
-      "brand": "TIBHAR",
-      "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
-      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
-      "desc": "Dynamic Red Power Sponge delivering maximum catapult velocity and extreme rotation on heavy forward loop drives.",
-      "summary": "Red Power Sponge tensor for relentless offensive topspins.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.1mm RED POWER SPONGE",
-          "val": 94
-        },
-        "topsheet": {
-          "label": "TOPSHEET",
-          "sub": "HIGH-CATAPULT ELASTIC",
-          "val": 95
-        },
-        "pips": {
-          "label": "PIPS",
-          "sub": "POWER TENSOR PIPS",
-          "val": 92
-        },
-        "ittf": {
-          "label": "ITTF",
-          "sub": "REG TIB-09 APPROVED",
-          "val": 100
-        }
-      },
-      "catalogId": "tt-tib-251"
-    },
-    {
       "id": "tt-don-170-donic-baracuda-spin",
       "name": "Donic Baracuda",
       "brand": "DONIC",
@@ -264,38 +232,6 @@ export const CATEGORY_RUBBERS = {
         }
       },
       "catalogId": "tt-don-151"
-    },
-    {
-      "id": "tt-tib-251-tibhar-mxp-speed",
-      "name": "Tibhar EVOLUTION MX-P",
-      "brand": "TIBHAR",
-      "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
-      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
-      "desc": "Hard 47.5° sponge catapulting flat hits and forward drives with blistering speed.",
-      "summary": "Maximum European catapult acceleration on forward strokes.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.1mm 47.5° POWER CELL",
-          "val": 94
-        },
-        "topsheet": {
-          "label": "TOPSHEET",
-          "sub": "FORWARD CATAPULT",
-          "val": 93
-        },
-        "pips": {
-          "label": "PIPS",
-          "sub": "DIRECT IMPACT PIPS",
-          "val": 91
-        },
-        "ittf": {
-          "label": "ITTF",
-          "sub": "REG TIB-09 APPROVED",
-          "val": 100
-        }
-      },
-      "catalogId": "tt-tib-251"
     },
     {
       "id": "tt-nit-126-nittaku-fastarc-s1-speed",
@@ -554,38 +490,6 @@ export const CATEGORY_RUBBERS = {
         }
       },
       "catalogId": "tt-but-032"
-    },
-    {
-      "id": "tt-tib-245-tibhar-hybrid-k1-ctrl",
-      "name": "Tibhar HYBRID K3",
-      "brand": "TIBHAR",
-      "price": "₹4,631 · 47% OFF (MRP ₹8,750)",
-      "image": "/images/products/tt-tib-245-tibhar-hybrid-k3.webp",
-      "desc": "Official Tibhar HYBRID K3 engineered for high-level competitive play and precision table tennis performance.",
-      "summary": "Pro hybrid sticky-tensor rubber. Heavy spin & power.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "53° HARD HYBRID SPONGE",
-          "val": 77
-        },
-        "topsheet": {
-          "label": "TOPSHEET",
-          "sub": "TACKY EURO-CHINESE",
-          "val": 90
-        },
-        "pips": {
-          "label": "PIPS",
-          "sub": "RECEIVE CONTROL PIPS",
-          "val": 83
-        },
-        "ittf": {
-          "label": "ITTF",
-          "sub": "REG TIB-15 APPROVED",
-          "val": 100
-        }
-      },
-      "catalogId": "tt-tib-245"
     }
   ],
   "OFFENSIVE": [
@@ -620,38 +524,6 @@ export const CATEGORY_RUBBERS = {
         }
       },
       "catalogId": "tt-but-039"
-    },
-    {
-      "id": "tt-tib-251-tibhar-evolution-mxp-off",
-      "name": "Tibhar EVOLUTION MX-P",
-      "brand": "TIBHAR",
-      "price": "₹3,818 · 47% OFF (MRP ₹7,215)",
-      "image": "/images/products/tt-tib-251-tibhar-evolution-mx-p.webp",
-      "desc": "Maximum catapult acceleration and heavy topspin bite for aggressive power loopers.",
-      "summary": "High-performance tensor engineered for explosive loop attacks.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.1mm POWER CELL RED",
-          "val": 94
-        },
-        "topsheet": {
-          "label": "TOPSHEET",
-          "sub": "EXPLOSIVE CATAPULT",
-          "val": 94
-        },
-        "pips": {
-          "label": "PIPS",
-          "sub": "FORWARD MOMENTUM PIPS",
-          "val": 92
-        },
-        "ittf": {
-          "label": "ITTF",
-          "sub": "REG TIB-09 APPROVED",
-          "val": 100
-        }
-      },
-      "catalogId": "tt-tib-251"
     },
     {
       "id": "tt-nit-123-nittaku-fastarc-g1-off",
@@ -942,38 +814,6 @@ export const CATEGORY_RUBBERS = {
         }
       },
       "catalogId": "tt-but-032"
-    },
-    {
-      "id": "tt-tib-245-tibhar-hybrid-k1-def",
-      "name": "Tibhar HYBRID K3",
-      "brand": "TIBHAR",
-      "price": "₹4,631 · 47% OFF (MRP ₹8,750)",
-      "image": "/images/products/tt-tib-245-tibhar-hybrid-k3.webp",
-      "desc": "Official Tibhar HYBRID K3 engineered for high-level competitive play and precision table tennis performance.",
-      "summary": "Pro hybrid sticky-tensor rubber. Heavy spin & power.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "53° HARD HYBRID SPONGE",
-          "val": 66
-        },
-        "topsheet": {
-          "label": "TOPSHEET",
-          "sub": "STICKY CHOP FRICTION",
-          "val": 91
-        },
-        "pips": {
-          "label": "PIPS",
-          "sub": "VARIATION MATRIX",
-          "val": 84
-        },
-        "ittf": {
-          "label": "ITTF",
-          "sub": "REG TIB-15 APPROVED",
-          "val": 100
-        }
-      },
-      "catalogId": "tt-tib-245"
     }
   ],
   "ALL-ROUND": [
@@ -1136,38 +976,6 @@ export const CATEGORY_RUBBERS = {
         }
       },
       "catalogId": "tt-but-032"
-    },
-    {
-      "id": "tt-tib-245-tibhar-hybrid-k1-all",
-      "name": "Tibhar HYBRID K3",
-      "brand": "TIBHAR",
-      "price": "₹4,631 · 47% OFF (MRP ₹8,750)",
-      "image": "/images/products/tt-tib-245-tibhar-hybrid-k3.webp",
-      "desc": "Official Tibhar HYBRID K3 engineered for high-level competitive play and precision table tennis performance.",
-      "summary": "Pro hybrid sticky-tensor rubber. Heavy spin & power.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "53° HARD HYBRID SPONGE",
-          "val": 82
-        },
-        "topsheet": {
-          "label": "TOPSHEET",
-          "sub": "TACKY GRIP SURFACE",
-          "val": 91
-        },
-        "pips": {
-          "label": "PIPS",
-          "sub": "TRANSITION PIPS ARRAY",
-          "val": 85
-        },
-        "ittf": {
-          "label": "ITTF",
-          "sub": "REG TIB-15 APPROVED",
-          "val": 100
-        }
-      },
-      "catalogId": "tt-tib-245"
     }
   ]
 };

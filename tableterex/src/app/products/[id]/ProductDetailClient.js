@@ -54,8 +54,7 @@ function findMatchingRubbersForBlade(blade) {
   const allRubbers = ALL_PRODUCTS.filter((p) => p.category === 'Rubbers');
   const preferredIds = [
     'tt-but-039', // Butterfly TENERGY 05
-    'tt-nit-123', // Nittaku Fastarc G1
-    'tt-tib-251', // Tibhar EVOLUTION MX-P
+    'tt-nit-123', // Nittaku Fastarc G1, // Tibhar EVOLUTION MX-P
     'tt-don-170', // Donic Baracuda
   ];
 

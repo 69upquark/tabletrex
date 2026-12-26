@@ -21,7 +21,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Understanding how micro-cellular sponge pore structures and mechanical surface friction interact at 40mm+ ball speeds to generate optimal trajectory and arc.',
     tags: ['Tension Rubbers', 'Spring Sponge', 'Ball Arc', 'Topsheet Friction'],
-    relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-but-032', 'tt-nit-123', 'tt-don-152', 'tt-tib-251'],
+    relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-but-032', 'tt-nit-123', 'tt-don-152'],
     relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'nittaku-table-tennis-india'],
     takeaways: [
       'Harder sponges (48°–52°) require higher swing velocity to engage the internal catapult effect.',
@@ -85,7 +85,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Why outer carbon blades feel crisp but punish mistimed strokes, while limba-layered all-wood frames cultivate supreme ball feel and rotational mastery.',
     tags: ['Blades', 'Outer ALC', 'Innerforce', 'Pure Wood', 'Vibration Feedback'],
-    relatedProductIds: ['tt-but-049', 'tt-but-053', 'tt-but-063', 'tt-but-064', 'tt-nit-131', 'tt-tib-265'],
+    relatedProductIds: ['tt-but-049', 'tt-but-053', 'tt-but-063', 'tt-but-064', 'tt-nit-131'],
     relatedCollections: ['table-tennis-blades-india', 'butterfly-table-tennis-india', 'nittaku-table-tennis-india'],
     takeaways: [
       'Outer carbon blades place composite fibers immediately beneath the surface veneer for instant rebound speed.',
@@ -141,7 +141,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Step-by-step preservation routines using de-ionized foam cleaners and non-adhesive protective films to keep your topsheet tack fresh through monsoon seasons.',
     tags: ['Rubber Care', 'Cleaning Foam', 'Protection Film', 'Monsoon Care'],
-    relatedProductIds: ['tt-but-099', 'tt-tib-291', 'tt-don-241', 'tt-nit-140', 'tt-nit-141', 'tt-don-242'],
+    relatedProductIds: ['tt-but-099', 'tt-don-241', 'tt-nit-140', 'tt-nit-141', 'tt-don-242'],
     relatedCollections: ['table-tennis-rubbers-india', 'tibhar-table-tennis-india', 'donic-table-tennis-india'],
     takeaways: [
       'Never use tap water with high mineral deposits to wipe rubber sheets.',
@@ -186,7 +186,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Transform passive short returns into offensive kill shots. Master the elbow pivot, high wrist drop, and side-spin brush that redefined modern backhand play.',
     tags: ['Chiquita', 'Banana Flick', 'Short Game', 'Backhand Attack'],
-    relatedProductIds: ['tt-but-039', 'tt-but-119', 'tt-but-045', 'tt-tib-251', 'tt-tib-245', 'tt-don-156'],
+    relatedProductIds: ['tt-but-039', 'tt-but-119', 'tt-but-045', 'tt-don-156'],
     relatedCollections: ['table-tennis-rubbers-india', 'table-tennis-blades-india', 'tibhar-table-tennis-india'],
     takeaways: [
       'Step deeply with your dominant leg under the table to stabilize head position.',
@@ -276,7 +276,7 @@ export const BLOG_POSTS = [
     excerpt:
       'Can you master the physical full-body brush loop of DHS Hurricane 3, or does your game thrive on the instantaneous spring recoil of Butterfly Tenergy?',
     tags: ['Hurricane 3', 'Tenergy 05', 'Tacky vs Tensor', 'Forehand Loop'],
-    relatedProductIds: ['tt-but-045', 'tt-nit-120', 'tt-nit-127', 'tt-tib-245', 'tt-but-039', 'tt-nit-123'],
+    relatedProductIds: ['tt-but-045', 'tt-nit-120', 'tt-nit-127', 'tt-but-039', 'tt-nit-123'],
     relatedCollections: ['table-tennis-rubbers-india', 'nittaku-table-tennis-india', 'butterfly-table-tennis-india'],
     takeaways: [
       'Tacky rubbers require full body weight transfer and forward waist acceleration.',
@@ -327,7 +327,7 @@ export const BLOG_POSTS = [
       'Nittaku Fastarc G1',
       'TableTrex India',
     ],
-    relatedProductIds: ['tt-but-063', 'tt-nit-131', 'tt-but-039', 'tt-nit-123', 'tt-tib-251', 'tt-don-152'],
+    relatedProductIds: ['tt-but-063', 'tt-nit-131', 'tt-but-039', 'tt-nit-123', 'tt-don-152'],
     relatedCollections: ['table-tennis-blades-india', 'table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'nittaku-table-tennis-india'],
     takeaways: [
       'Wholesale-direct sourcing at TableTrex saves players ~47% below printed Indian retail MRP on genuine Butterfly, Nittaku, Donic, and Tibhar gear.',
@@ -392,7 +392,7 @@ export const BLOG_POSTS = [
       'Fastarc G1 vs Tenergy 05',
       'Best TT Rubber India',
     ],
-    relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-tib-251', 'tt-nit-123', 'tt-but-119', 'tt-don-152'],
+    relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-nit-123', 'tt-but-119', 'tt-don-152'],
     relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'tibhar-table-tennis-india'],
     takeaways: [
       'Butterfly Tenergy 05 (₹5,450) gives the easiest automatic arc over the net for compact looping swings.',
@@ -603,7 +603,7 @@ export const BLOG_POSTS = [
       'Table Tennis Glue 500ml',
       'Club Bulk Gear India',
     ],
-    relatedProductIds: ['tt-loo-340', 'tt-loo-342', 'tt-tib-280', 'tt-but-001', 'tt-don-238', 'tt-don-243'],
+    relatedProductIds: ['tt-loo-340', 'tt-loo-342', 'tt-but-001', 'tt-don-238', 'tt-don-243'],
     relatedCollections: ['table-tennis-balls-3-star-india', 'table-tennis-rackets-best-price-india', 'tibhar-table-tennis-india'],
     takeaways: [
       'Multiball baskets run cheapest per ball with Looop 1 STAR 40+ ABS (144ER) at ₹3,440 (₹23.89/ball) and Tibhar 40+ *** SL PACK OF 72 at ₹1,053.',
@@ -679,7 +679,6 @@ export const BLOG_POSTS = [
       'tt-but-003',
       'tt-don-219',
       'tt-but-009',
-      'tt-tib-283',
       'tt-but-012',
       'tt-don-217',
       'tt-but-018',
@@ -763,7 +762,6 @@ export const BLOG_POSTS = [
       'tt-don-212',
       'tt-don-208',
       'tt-but-049',
-      'tt-tib-265',
       'tt-but-032',
       'tt-nit-123',
       'tt-don-152',
@@ -847,8 +845,6 @@ export const BLOG_POSTS = [
       'tt-don-152',
       'tt-nit-131',
       'tt-nit-123',
-      'tt-tib-265',
-      'tt-tib-251',
     ],
     relatedCollections: [
       'butterfly-table-tennis-india',
@@ -927,8 +923,6 @@ export const BLOG_POSTS = [
       'tt-but-049',
       'tt-but-032',
       'tt-nit-123',
-      'tt-tib-265',
-      'tt-tib-251',
       'tt-but-063',
       'tt-but-045',
       'tt-but-119',
@@ -1075,7 +1069,7 @@ export const BLOG_POSTS = [
       'OX vs Sponge Long Pips',
       'Defensive Table Tennis Blade India',
     ],
-    relatedProductIds: ['tt-but-025', 'tt-but-026', 'tt-but-027', 'tt-tib-257'],
+    relatedProductIds: ['tt-but-025', 'tt-but-026', 'tt-but-027'],
     relatedCollections: [
       'long-pips-short-pips-anti-spin-rubbers-india',
       'all-wood-control-table-tennis-blades-india',
@@ -1214,7 +1208,7 @@ export const BLOG_POSTS = [
       'VOC Free Assembly India',
       'Best First Custom Blade',
     ],
-    relatedProductIds: ['tt-don-197', 'tt-tib-265', 'tt-nit-123', 'tt-don-170'],
+    relatedProductIds: ['tt-don-197', 'tt-nit-123', 'tt-don-170'],
     relatedCollections: [
       'custom-table-tennis-bat-india',
       'table-tennis-blades-under-5000-india',
@@ -1280,7 +1274,6 @@ export const BLOG_POSTS = [
     relatedProductIds: [
       'tt-sav-459',
       'tt-daw-467',
-      'tt-tib-257',
       'tt-vic-365',
       'tt-but-025',
       'tt-mat-440',

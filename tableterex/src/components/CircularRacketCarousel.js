@@ -40,38 +40,6 @@ export const CATEGORY_RACKETS = {
       "catalogId": "tt-don-197"
     },
     {
-      "id": "tt-tib-261-tibhar-gravity-all",
-      "name": "Tibhar GRAVITY ALL",
-      "brand": "TIBHAR",
-      "price": "₹2,037 · 47% OFF (MRP ₹3,850)",
-      "image": "/images/products/tt-tib-261-tibhar-gravity-all.webp",
-      "desc": "Balanced European all-round frame with generous sweet spot for rally consistency and touch.",
-      "summary": "Balanced frame. Smooth rally progression.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "1.8mm PROGRESSIVE",
-          "val": 52
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "TOUCH CONTROL",
-          "val": 65
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY GRAVITY CORE",
-          "val": 56
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "ANATOMIC FL",
-          "val": 68
-        }
-      },
-      "catalogId": "tt-tib-261"
-    },
-    {
       "id": "tt-but-049-butterfly-primorac",
       "name": "Butterfly PRIMORAC FL",
       "brand": "BUTTERFLY",
@@ -136,38 +104,6 @@ export const CATEGORY_RACKETS = {
       "catalogId": "tt-don-207"
     },
     {
-      "id": "tt-tib-266-tibhar-iv-l",
-      "name": "Tibhar FELIX LEBRUN ALL",
-      "brand": "TIBHAR",
-      "price": "₹3,600 · 49% OFF (MRP ₹6,995)",
-      "image": "/images/products/tt-tib-266-tibhar-felix-lebrun-all.webp",
-      "desc": "Official Tibhar FELIX LEBRUN ALL engineered for high-level competitive play and precision table tennis performance.",
-      "summary": "All-round control blade. Crisp balanced feel.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "1.5mm ABSORB FOAM",
-          "val": 44
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "DAMP CONTROL SHEET",
-          "val": 74
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY ALL-ROUND WOOD",
-          "val": 50
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "LIGHTWEIGHT FL",
-          "val": 66
-        }
-      },
-      "catalogId": "tt-tib-266"
-    },
-    {
       "id": "tt-don-196-donic-waldner-off-2016-beg",
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
@@ -201,38 +137,6 @@ export const CATEGORY_RACKETS = {
     }
   ],
   "INTERMEDIATE": [
-    {
-      "id": "tt-tib-265-tibhar-stratus-powerwood",
-      "name": "Tibhar SAMSONOV STRATUS POWERWOOD",
-      "brand": "TIBHAR",
-      "price": "₹3,625 · 47% OFF (MRP ₹6,850)",
-      "image": "/images/products/tt-tib-265-tibhar-samsonov-stratus-powerwood.webp",
-      "desc": "Hard wood plies engineered with Vladimir Samsonov for progressive offensive pace and loop power.",
-      "summary": "Top-tier 5-ply attacking wood with crisp catapult response.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.0mm POWER FOAM",
-          "val": 74
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "ATTACKING ELASTIC",
-          "val": 76
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY STRATUS WOOD",
-          "val": 73
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "SAMSONOV FLARED",
-          "val": 74
-        }
-      },
-      "catalogId": "tt-tib-265"
-    },
     {
       "id": "tt-don-196-donic-waldner-off-2016",
       "name": "Donic Waldner Off 2016",
@@ -296,38 +200,6 @@ export const CATEGORY_RACKETS = {
         }
       },
       "catalogId": "tt-but-053"
-    },
-    {
-      "id": "tt-tib-264-tibhar-gravity-offensive",
-      "name": "Tibhar GRAVITY OFFENSIVE",
-      "brand": "TIBHAR",
-      "price": "₹2,717 · 47% OFF (MRP ₹5,135)",
-      "image": "/images/products/tt-tib-264-tibhar-gravity-offensive.webp",
-      "desc": "Direct strike velocity and high-elastic wood plies for active close-to-table attacks.",
-      "summary": "Direct pace assist for aggressive looping combinations.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.0mm CATAPULT FOAM",
-          "val": 75
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "ACTIVE LOOP SHEET",
-          "val": 74
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY GRAVITY OFF",
-          "val": 72
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "OFFENSIVE STRAIGHT",
-          "val": 70
-        }
-      },
-      "catalogId": "tt-tib-264"
     },
     {
       "id": "tt-don-194-donic-waldner-ultrasenso",
@@ -458,38 +330,6 @@ export const CATEGORY_RACKETS = {
         }
       },
       "catalogId": "tt-don-193"
-    },
-    {
-      "id": "tt-tib-270-tibhar-gravity-dyneema",
-      "name": "Tibhar GRAVITY DYNEEMA CARBON",
-      "brand": "TIBHAR",
-      "price": "₹5,160 · 47% OFF (MRP ₹9,750)",
-      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.webp",
-      "desc": "Dyneema composite carbon fibers providing massive sweet spot expansion and heavy loop catapult.",
-      "summary": "High-tech Dyneema composite for modern power looping.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.1mm DYNEEMA MAX",
-          "val": 89
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "HEAVY LOOP SHEET",
-          "val": 90
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5+2 DYNEEMA CARBON",
-          "val": 93
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "PRO ATTACK FL",
-          "val": 88
-        }
-      },
-      "catalogId": "tt-tib-270"
     },
     {
       "id": "tt-nit-131-nittaku-acoustic-fl",
@@ -652,70 +492,6 @@ export const CATEGORY_RACKETS = {
         }
       },
       "catalogId": "tt-don-188"
-    },
-    {
-      "id": "tt-tib-270-tibhar-gravity-dyneema-off",
-      "name": "Tibhar GRAVITY DYNEEMA CARBON",
-      "brand": "TIBHAR",
-      "price": "₹5,160 · 47% OFF (MRP ₹9,750)",
-      "image": "/images/products/tt-tib-270-tibhar-gravity-dyneema-carbon.webp",
-      "desc": "Dyneema fiber dampening combined with high-rebound carbon for lethal topspin trajectory.",
-      "summary": "Catapult looping powerhouse with expanded hitting zone.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.1mm DYNEEMA FOAM",
-          "val": 91
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "DYNAMIC ATTACK",
-          "val": 92
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5+2 DYNEEMA COMPOSITE",
-          "val": 94
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "GRAVITY PRO FL",
-          "val": 88
-        }
-      },
-      "catalogId": "tt-tib-270"
-    },
-    {
-      "id": "tt-tib-264-tibhar-gravity-off",
-      "name": "Tibhar GRAVITY OFFENSIVE",
-      "brand": "TIBHAR",
-      "price": "₹2,717 · 47% OFF (MRP ₹5,135)",
-      "image": "/images/products/tt-tib-264-tibhar-gravity-offensive.webp",
-      "desc": "Direct offensive wood plies offering high forward kinetic energy on loop-drives.",
-      "summary": "Balanced offensive wood with sharp feedback.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.0mm OFF DWELL",
-          "val": 82
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "DRIVE ROTATION",
-          "val": 86
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY GRAVITY OFF",
-          "val": 85
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "OFFENSIVE FL",
-          "val": 84
-        }
-      },
-      "catalogId": "tt-tib-264"
     },
     {
       "id": "tt-don-193-donic-black-devil-off",
@@ -912,38 +688,6 @@ export const CATEGORY_RACKETS = {
       "catalogId": "tt-don-204"
     },
     {
-      "id": "tt-tib-266-tibhar-iv-l-def",
-      "name": "Tibhar FELIX LEBRUN ALL",
-      "brand": "TIBHAR",
-      "price": "₹3,600 · 49% OFF (MRP ₹6,995)",
-      "image": "/images/products/tt-tib-266-tibhar-felix-lebrun-all.webp",
-      "desc": "Official Tibhar FELIX LEBRUN ALL engineered for high-level competitive play and precision table tennis performance.",
-      "summary": "All-round control blade. Crisp balanced feel.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "1.5mm SOFT TOUCH",
-          "val": 44
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "CONTROL BACKSPIN",
-          "val": 78
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY ALL-ROUND WOOD",
-          "val": 50
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "ANATOMIC FL",
-          "val": 76
-        }
-      },
-      "catalogId": "tt-tib-266"
-    },
-    {
       "id": "tt-don-197-donic-waldner-allplay-def",
       "name": "Donic Waldner Allplay",
       "brand": "DONIC",
@@ -1010,38 +754,6 @@ export const CATEGORY_RACKETS = {
       "catalogId": "tt-don-197"
     },
     {
-      "id": "tt-tib-261-tibhar-gravity-all-all",
-      "name": "Tibhar GRAVITY ALL",
-      "brand": "TIBHAR",
-      "price": "₹2,037 · 47% OFF (MRP ₹3,850)",
-      "image": "/images/products/tt-tib-261-tibhar-gravity-all.webp",
-      "desc": "Balanced European all-round frame providing solid feedback and wide sweet spot on all strokes.",
-      "summary": "Confidence builder with harmonious speed and control.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "1.8mm BALANCED",
-          "val": 60
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "CONSISTENT ELASTIC",
-          "val": 74
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY GRAVITY ALL",
-          "val": 62
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "COMFORT FL",
-          "val": 72
-        }
-      },
-      "catalogId": "tt-tib-261"
-    },
-    {
       "id": "tt-don-196-donic-waldner-off-2016-all",
       "name": "Donic Waldner Off 2016",
       "brand": "DONIC",
@@ -1072,38 +784,6 @@ export const CATEGORY_RACKETS = {
         }
       },
       "catalogId": "tt-don-196"
-    },
-    {
-      "id": "tt-tib-265-tibhar-stratus-powerwood-all",
-      "name": "Tibhar SAMSONOV STRATUS POWERWOOD",
-      "brand": "TIBHAR",
-      "price": "₹3,625 · 47% OFF (MRP ₹6,850)",
-      "image": "/images/products/tt-tib-265-tibhar-samsonov-stratus-powerwood.webp",
-      "desc": "Hard Limba plies delivering crisp sensation and strong dynamic reserve on active blocks and drives.",
-      "summary": "Dynamic all-round offensive frame with clear touch.",
-      "profile": {
-        "sponge": {
-          "label": "SPONGE",
-          "sub": "2.0mm POWER WOOD",
-          "val": 72
-        },
-        "rubber": {
-          "label": "RUBBER",
-          "sub": "ALL-ROUND ATTACK",
-          "val": 75
-        },
-        "blade": {
-          "label": "BLADE",
-          "sub": "5-PLY STRATUS WOOD",
-          "val": 72
-        },
-        "handle": {
-          "label": "HANDLE",
-          "sub": "SAMSONOV FL",
-          "val": 73
-        }
-      },
-      "catalogId": "tt-tib-265"
     },
     {
       "id": "tt-but-049-butterfly-primorac-all",

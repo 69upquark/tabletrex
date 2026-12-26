@@ -20,7 +20,6 @@ export const INDIA_CITIES = [
       'tt-but-001',
       'tt-don-197',
       'tt-nit-123',
-      'tt-tib-265',
       'tt-but-065',
       'tt-but-039',
     ],
@@ -59,7 +58,6 @@ export const INDIA_CITIES = [
       'Trusted by South Mumbai and suburban paddlers competing at CCI, Khar Gymkhana, Matunga Gymkhana, Andheri Sports Complex, and Thane/Navi Mumbai school circuits. Fast overnight dispatch from Pune ensures weekend tournament replacements and academy 40+ ball cartons arrive on schedule.',
     featuredProductIds: [
       'tt-but-002',
-      'tt-tib-265',
       'tt-nit-123',
       'tt-don-151',
       'tt-but-063',
@@ -102,7 +100,6 @@ export const INDIA_CITIES = [
       'tt-but-003',
       'tt-don-213',
       'tt-nit-126',
-      'tt-tib-251',
       'tt-nit-131',
       'tt-but-039',
     ],
@@ -136,7 +133,6 @@ export const INDIA_CITIES = [
       'Powering competitive paddlers across Talkatora, Thyagaraj, Siri Fort, Dwarka, Noida, and Gurugram academies as well as CBSE, DU, and university championship circuits. From affordable school rackets under ₹2,000 to Viscaria and Dignics match kits, we ship insured by air directly from Pune.',
     featuredProductIds: [
       'tt-but-013',
-      'tt-tib-261',
       'tt-but-053',
       'tt-don-151',
       'tt-but-063',
@@ -218,9 +214,7 @@ export const INDIA_CITIES = [
       'Equipping paddlers around LB Stadium, Gachibowli, Madhapur, Secunderabad, and Jubilee Hills clubs, plus Hyderabad’s thriving corporate IT tournaments and Telangana state-ranking academies. Direct dispatch from Pune gives Hyderabad players fast turnaround on blades, rubbers, and bulk balls.',
     featuredProductIds: [
       'tt-don-213',
-      'tt-tib-264',
       'tt-but-034',
-      'tt-tib-251',
       'tt-but-053',
       'tt-but-039',
     ],
@@ -331,7 +325,6 @@ export const INDIA_CITIES = [
       'Supporting Tricity players across Sector-23 TT Hall, Mohali, Panchkula, and Panjab University / school national qualifiers. Academies and players across the Tricity get verified Japanese and German gear, complimentary VOC-free assembly, and insured air delivery from Pune.',
     featuredProductIds: [
       'tt-but-013',
-      'tt-tib-265',
       'tt-nit-120',
       'tt-nit-123',
       'tt-but-065',
@@ -367,11 +360,8 @@ export const INDIA_CITIES = [
       'Connecting Vidarbha’s district, school, and club paddlers directly to our Pune warehouse. Whether equipping school teams under ₹2,000 per bat or upgrading state-level loopers to Tibhar Powerwood and Butterfly ALC setups, Nagpur orders ship insured directly from Pune.',
     featuredProductIds: [
       'tt-but-001',
-      'tt-tib-261',
       'tt-don-197',
       'tt-nit-126',
-      'tt-tib-251',
-      'tt-tib-280',
     ],
     faqs: [
       {
@@ -440,7 +430,6 @@ export const INDIA_CITIES = [
     featuredProductIds: [
       'tt-but-003',
       'tt-don-209',
-      'tt-tib-265',
       'tt-nit-126',
       'tt-don-188',
       'tt-but-063',
@@ -475,7 +464,6 @@ export const INDIA_CITIES = [
       'Serving Assam and Northeast India’s premier table tennis circuit—including paddlers training at ABITA Table Tennis Stadium (Sarania Hills), Nagen Hazarika Table Tennis Foundation (NHTTF), NFRSA Maligaon, and clubs across Bhetapara, Beltola, and Dispur. Genuine 21-brand equipment ships insured by air straight from Pune with pre-dispatch hologram photo proof.',
     featuredProductIds: [
       'tt-don-220',
-      'tt-tib-265',
       'tt-nit-123',
       'tt-yas-354',
       'tt-dhs-513',
@@ -513,7 +501,6 @@ export const INDIA_CITIES = [
       'tt-don-197',
       'tt-nit-123',
       'tt-yas-354',
-      'tt-tib-265',
       'tt-sav-459',
       'tt-but-039',
     ],
@@ -606,7 +593,6 @@ export const INDIA_CITIES = [
       'tt-but-001',
       'tt-don-214',
       'tt-dhs-513',
-      'tt-tib-265',
       'tt-nit-123',
       'tt-but-039',
     ],
@@ -666,7 +652,6 @@ export const INDIA_CITIES = [
       'Serving Lucknow, Kanpur, Noida, Prayagraj, and Varanasi players competing across K.D. Singh Babu Stadium, UP state ranking circuits, schools, and university leagues. Every genuine 21-brand SKU ships insured from Pune at ~47% OFF MRP with GST billing.',
     featuredProductIds: [
       'tt-don-220',
-      'tt-tib-265',
       'tt-dhs-513',
       'tt-yas-354',
       'tt-but-047',

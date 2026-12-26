@@ -261,39 +261,6 @@ export const SEO_COLLECTIONS = [
       products.filter((p) => p.brand === 'Nittaku'),
   },
   {
-    slug: 'tibhar-table-tennis-india',
-    title: 'Tibhar Table Tennis India Price — 47% OFF',
-    h1: 'Tibhar Table Tennis Evolution Rubbers, Blades & Care Gear in India',
-    description:
-      'Buy authentic Tibhar Evolution MX-P, MX-D, Hybrid K3 rubbers, Samsonov & Felix Lebrun blades, 3-star balls, and VOC-free table tennis care accessories in India.',
-    keywords: [
-      'tibhar table tennis india',
-      'tibhar evolution mxp price india',
-      'tibhar hybrid k3 india',
-      'tibhar samsonov blade india',
-      'tibhar felix lebrun blade',
-    ],
-    filterBrand: 'Tibhar',
-    intro: [
-      'Tibhar has surged across Indian competitive academies thanks to its Evolution rubber series and pro-signature blades backed by European champions like Vladimir Samsonov and Felix Lebrun. At TableTrex, explore 60+ Tibhar items including Evolution MX-P, MX-P 50°, MX-D, Hybrid K3 / K3 FX, and Samsonov Stratus Powerwood.',
-      'Beyond blades and rubbers, our Tibhar catalog includes essential tournament care gear—water-based VOC-free adhesives, edge tapes, rubber cleaners, and protective racket cases—making it easy to build and maintain a complete match kit.',
-    ],
-    faqs: [
-      {
-        question: 'How does Tibhar Hybrid K3 compare to Evolution MX-P?',
-        answer:
-          'Tibhar Evolution MX-P is a classic fast European tensor ideal for explosive loops and flat hits, whereas Tibhar Hybrid K3 adds a slightly tacky topsheet over a 53° sponge for extra spin on serves, third-ball attacks, and counter-loops.',
-      },
-      {
-        question: 'Which Tibhar blade works well with Evolution rubbers?',
-        answer:
-          'The Tibhar Samsonov Stratus Powerwood (5-ply wood) is a benchmark pairing with Evolution MX-P or EL-P for players wanting crisp dwell time and strong offensive speed without carbon stiffness.',
-      },
-    ],
-    getProducts: (products = ALL_PRODUCTS) =>
-      products.filter((p) => p.brand === 'Tibhar'),
-  },
-  {
     slug: 'table-tennis-rackets-under-2000-india',
     title: 'Table Tennis Rackets Under ₹2,000 India — 47% OFF',
     h1: 'Best Table Tennis Rackets, Blades & Rubbers Under ₹2,000 in India',

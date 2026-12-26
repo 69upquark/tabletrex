@@ -63,7 +63,7 @@ export default function Hero() {
         </h1>
 
         <p className="hero-tagline">
-          Verified lower than TT Empire, TT Lover &amp; TT Bazaar on flagship Butterfly, Tibhar, Nittaku &amp; Yasaka gear. Live hologram proof, GST invoice &amp; 4–5 day Pan-India shipping.
+          Verified lower than TT Empire, TT Lover &amp; TT Bazaar on flagship Butterfly, Nittaku, Donic &amp; Yasaka gear. Live hologram proof, GST invoice &amp; 4–5 day Pan-India shipping.
         </p>
 
         <form
@@ -131,7 +131,7 @@ export default function Hero() {
         <div className="hero-proof-strip" aria-label="Verified flagship prices and guarantees">
           <span className="hero-proof-pill">Tenergy 05 ₹5,450</span>
           <span className="hero-proof-pill">Dignics 09C ₹6,800</span>
-          <span className="hero-proof-pill">Tibhar MX-P ₹3,600</span>
+          <span className="hero-proof-pill">Fastarc G1 ₹3,400</span>
           <span className="hero-proof-pill">Hologram Proof</span>
           <span className="hero-proof-pill">Free Gluing</span>
         </div>

@@ -16,7 +16,7 @@ export const metadata = {
     template: '%s | TableTrex India',
   },
   description:
-    'Buy 463 genuine table tennis blades, rubbers & bats in India: Viscaria ₹12,200, Tenergy 05 ₹5,450, Rozena ₹3,600, MX-P ₹3,600, Fastarc G1 ₹3,095. Free VOC-free assembly, hologram proof, GST invoice & 4–5 day pan-India shipping.',
+    'Buy 389 genuine table tennis blades, rubbers & bats in India: Viscaria ₹12,200, Tenergy 05 ₹5,450, Rozena ₹3,600, Rakza 7 ₹3,700, Fastarc G1 ₹3,400. Free VOC-free assembly, hologram proof, GST invoice & 4–5 day pan-India shipping.',
   keywords: [
     'table tennis equipment india',
     'buy table tennis racket india',
@@ -73,7 +73,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'TableTrex India — Pro Table Tennis Blades, Rubbers & Custom Rackets',
     description:
-      '461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola & Dr. Neubauer table tennis products at ~47% OFF MRP in India. Free VOC-free assembly & GST invoice.',
+      '389+ authentic Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola & Dr. Neubauer table tennis products in India. Free VOC-free assembly & GST invoice.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -87,7 +87,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'TableTrex India — Pro Table Tennis Equipment Store',
     description:
-      '461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola & Dr. Neubauer blades, rubbers & rackets in India with free VOC-free assembly.',
+      '389+ authentic Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola & Dr. Neubauer blades, rubbers & rackets in India with free VOC-free assembly.',
     images: [DEFAULT_OG_IMAGE],
   },
   robots: {

@@ -96,24 +96,6 @@ const COMPARISON_ROWS = [
     ttb: 3999,
   },
   {
-    id: 'tt-tib-251',
-    name: 'Tibhar Evolution MX-P',
-    category: 'Rubbers',
-    trex: 3600,
-    tte: 3999,
-    ttl: null,
-    ttb: 3999,
-  },
-  {
-    id: 'tt-tib-250',
-    name: 'Tibhar Evolution MX-P 50°',
-    category: 'Rubbers',
-    trex: 4128,
-    tte: 4299,
-    ttl: null,
-    ttb: 4299,
-  },
-  {
     id: 'tt-yas-355',
     name: 'Yasaka Rakza 7 Soft',
     category: 'Rubbers',
@@ -151,7 +133,7 @@ export const metadata = {
   title: {
     absolute: 'TT Empire vs TableTrex vs TT Lover — Save ₹300–₹800 on Butterfly',
   },
-  description: `Lowest verified TT prices in India (${CHECKED_DATE}) vs TT Empire, TT Lover & TT Bazaar: Tenergy 05 ₹5,450, Dignics 09C ₹6,800, Tibhar MX-P ₹3,600, Rozena ₹3,600, Viscaria ₹12,200.`,
+  description: `Lowest verified TT prices in India (${CHECKED_DATE}) vs TT Empire, TT Lover & TT Bazaar: Tenergy 05 ₹5,450, Dignics 09C ₹6,800, Rozena ₹3,600, Fastarc G1 ₹3,400, Viscaria ₹12,200.`,
   keywords: [
     'tt empire',
     'table tennis empire delhi',

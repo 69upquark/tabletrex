@@ -48,11 +48,11 @@ export function getSelectableRubbers() {
 
 const CURATED_ADDON_IDS = [
   'tt-nit-140', // Nittaku Stripe Guard Edge Tape
-  'tt-tib-325', // Tibhar Soft Edge Tape
+  'tt-don-197',
   'tt-don-242', // Donic Edge-Tape 12mm/5m
   'tt-don-234', // Donic Exclusive 3* 40+ Balls
   'tt-nit-139', // Nittaku 3 Star 40+ Balls
-  'tt-tib-292', // Tibhar Rubber Cleaner VOC Free 100ml
+  'tt-don-183',
   'tt-don-240', // Donic Formula Pro Glue 30ml
 ];
 
@@ -163,7 +163,7 @@ const RAW_PRO_COMBOS = [
     style: 'CLUB ALL-ROUND',
     level: 'Beginner / Club',
     name: 'Club All-Round Starter',
-    bladeId: 'tt-tib-261',
+    bladeId: 'tt-don-197',
     fhRubberId: 'tt-don-183',
     bhRubberId: 'tt-don-184',
     fhColor: 'Black',
@@ -207,7 +207,7 @@ const RAW_PRO_COMBOS = [
     style: 'SPIN LOOP',
     level: 'Club Tournament',
     name: 'Tournament Spin Looper',
-    bladeId: 'tt-tib-265',
+    bladeId: 'tt-yas-360',
     fhRubberId: 'tt-nit-120',
     bhRubberId: 'tt-nit-123',
     fhColor: 'Black',
@@ -217,7 +217,7 @@ const RAW_PRO_COMBOS = [
     grip: 'FL (Flared)',
     weight: '~180G',
     tags: ['TACKY FH LOOP', 'JAPAN #1 BH', 'STATE-LEVEL SPEC'],
-    desc: 'Heavy-arc Hurricane 8-80 Power on forehand plus Nittaku Fastarc G1 on backhand over Samsonov’s lively 5-ply Powerwood core.',
+    desc: 'Heavy-arc Hurricane 8-80 Power on forehand plus Nittaku Fastarc G1 on backhand over Yasaka Sweden Extra’s classic 5-ply wood core.',
   },
   {
     id: 's4',
@@ -230,7 +230,7 @@ const RAW_PRO_COMBOS = [
     level: 'Advanced Attacker',
     name: 'High-Speed Carbon Destroyer',
     bladeId: 'tt-don-188',
-    fhRubberId: 'tt-tib-251',
+    fhRubberId: 'tt-yas-354',
     bhRubberId: 'tt-don-151',
     fhColor: 'Black',
     fhThickness: 'Max',
@@ -238,8 +238,8 @@ const RAW_PRO_COMBOS = [
     bhThickness: '2.1mm',
     grip: 'FL (Flared)',
     weight: '~182G',
-    tags: ['CARBON SPEED', 'MX-P CATAPULT', 'DIRECT KILL SHOT'],
-    desc: 'Built for flat hits and explosive third-ball attacks: Donic Original Carbospeed loaded with Evolution MX-P and Bluestorm Z1.',
+    tags: ['CARBON SPEED', 'RAKZA 7 SPIN', 'DIRECT KILL SHOT'],
+    desc: 'Built for flat hits and explosive third-ball attacks: Donic Original Carbospeed loaded with Yasaka Rakza 7 and Bluestorm Z1.',
   },
   {
     id: 's5',
@@ -362,10 +362,10 @@ export const QUIZ_OPTIONS = {
  */
 export const QUIZ_RECOMMENDATIONS = {
   'under-5k': {
-    'spin-loop': { bladeId: 'tt-tib-264', fhRubberId: 'tt-dhs-513', bhRubberId: 'tt-don-183', reason: 'Offensive 5-ply wood with DHS Hurricane 3 NEO tacky FH spin and Donic Liga BH control under ₹5,800.' },
-    'fast-attack': { bladeId: 'tt-don-201', fhRubberId: 'tt-tib-259', bhRubberId: 'tt-don-183', reason: 'Testra Carbon punch paired with Tibhar Game and Donic Liga for fast direct drives.' },
-    'all-round': { bladeId: 'tt-tib-261', fhRubberId: 'tt-don-183', bhRubberId: 'tt-don-184', reason: 'Ideal ₹4.4k Club All-Round build for clean strokes, blocking, and high control.' },
-    'defensive-pips': { bladeId: 'tt-tib-261', fhRubberId: 'tt-don-183', bhRubberId: 'tt-sav-459', reason: 'Controlled all-wood touch with Saviga 388D OX long-pips for disruptive wobble blocks under ₹4,800.' },
+    'spin-loop': { bladeId: 'tt-don-197', fhRubberId: 'tt-dhs-513', bhRubberId: 'tt-don-183', reason: 'Classic 5-ply wood with DHS Hurricane 3 NEO tacky FH spin and Donic Liga BH control.' },
+    'fast-attack': { bladeId: 'tt-don-201', fhRubberId: 'tt-don-183', bhRubberId: 'tt-don-184', reason: 'Testra Carbon punch paired with Donic Liga and Twingo Plus for fast direct drives.' },
+    'all-round': { bladeId: 'tt-don-197', fhRubberId: 'tt-don-183', bhRubberId: 'tt-don-184', reason: 'Ideal Club All-Round build for clean strokes, blocking, and high control.' },
+    'defensive-pips': { bladeId: 'tt-don-197', fhRubberId: 'tt-don-183', bhRubberId: 'tt-sav-459', reason: 'Controlled all-wood touch with Saviga 388D OX long-pips for disruptive wobble blocks.' },
   },
   '5k-10k': {
     'spin-loop': { bladeId: 'tt-yas-360', fhRubberId: 'tt-yas-354', bhRubberId: 'tt-xio-506', reason: 'Swedish classic Yasaka Sweden Extra paired with Rakza 7 FH spin and soft XIOM Vega Europe BH arc.' },
@@ -375,7 +375,7 @@ export const QUIZ_RECOMMENDATIONS = {
   },
   '10k-18k': {
     'spin-loop': { bladeId: 'tt-but-053', fhRubberId: 'tt-but-034', bhRubberId: 'tt-nit-123', reason: 'Butterfly Korbel wood resonance with hybrid Glayzer 09C FH and Fastarc G1 BH.' },
-    'fast-attack': { bladeId: 'tt-don-188', fhRubberId: 'tt-tib-251', bhRubberId: 'tt-don-151', reason: 'High-Speed Carbon Destroyer: Carbospeed + Evolution MX-P + Bluestorm Z1.' },
+    'fast-attack': { bladeId: 'tt-don-188', fhRubberId: 'tt-yas-354', bhRubberId: 'tt-don-151', reason: 'High-Speed Carbon Destroyer: Carbospeed + Yasaka Rakza 7 + Bluestorm Z1.' },
     'all-round': { bladeId: 'tt-nit-131', fhRubberId: 'tt-nit-123', bhRubberId: 'tt-don-170', reason: 'Nittaku Acoustic luthier wood feel with Fastarc G1 and Donic Baracuda spin precision.' },
     'defensive-pips': { bladeId: 'tt-but-052', fhRubberId: 'tt-but-023', bhRubberId: 'tt-but-025', reason: 'Butterfly Diode V pro chopper frame with Tackiness Chop FH and Feint Long II BH.' },
   },
@@ -383,7 +383,7 @@ export const QUIZ_RECOMMENDATIONS = {
     'spin-loop': { bladeId: 'tt-but-065', fhRubberId: 'tt-but-045', bhRubberId: 'tt-but-039', reason: 'World-tour lethal spin: Timo Boll ALC + Dignics 09C tacky FH + Tenergy 05 BH.' },
     'fast-attack': { bladeId: 'tt-but-063', fhRubberId: 'tt-but-043', bhRubberId: 'tt-but-040', reason: 'Viscaria ALC speed machine with Dignics 05 FH and Tenergy 64 fast-arc BH.' },
     'all-round': { bladeId: 'tt-but-064', fhRubberId: 'tt-but-039', bhRubberId: 'tt-but-119', reason: 'Ovtcharov Innerforce ALC dwell control with Tenergy 05 FH and softer Tenergy 05 FX BH.' },
-    'defensive-pips': { bladeId: 'tt-but-056', fhRubberId: 'tt-but-039', bhRubberId: 'tt-tib-257', reason: 'Modern pro chopper: Butterfly Diode Pro + Tenergy 05 FH counter-loop + Grass D.TecS BH.' },
+    'defensive-pips': { bladeId: 'tt-but-056', fhRubberId: 'tt-but-039', bhRubberId: 'tt-but-025', reason: 'Modern pro chopper: Butterfly Diode Pro + Tenergy 05 FH counter-loop + Feint Long II BH.' },
   },
 };
 

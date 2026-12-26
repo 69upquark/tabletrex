@@ -10,7 +10,6 @@ const EXPLICIT_ALIASES = {
   'nittaku moristo sp ax': 'tt-nit-125',
   'donic appelgren allplay': 'tt-don-207',
   'donic baracuda': 'tt-don-170',
-  'samsonov stratus powerwood': 'tt-tib-265',
   'waldner ultrasenso carbon': 'tt-don-194',
   'waldner black devil': 'tt-don-193',
   'waldner 400': 'tt-don-222',

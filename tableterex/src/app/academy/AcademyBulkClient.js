@@ -68,7 +68,6 @@ const BULK_CATEGORIES = [
     subtitle: 'Multi-ball & robot-ready ABS 40+ boxes for daily academy drills',
     defaultQty: 2,
     options: [
-      buildOption('tt-tib-280', 'Tibhar 40+ *** SL Pack of 72 (Seamless)', 1053, 1990),
       buildOption('tt-loo-340', 'Looop 1-Star 40+ ABS (144-Ball Carton)', 3440, 6500),
       buildOption('tt-loo-342', 'Looop 3-Star H40+ ABS (144-Ball Carton)', 6774, 12800),
     ],
@@ -79,10 +78,8 @@ const BULK_CATEGORIES = [
     subtitle: 'Workshop-size 500ml VOC-free adhesive bottles & 50m edge tape spools',
     defaultQty: 1,
     options: [
-      buildOption('tt-tib-287', 'Tibhar Clean Fix 500g Water-Based Glue', 2688, 5080),
       buildOption('tt-but-103', 'Butterfly Free Chack 500ml Glue', 4001, 7560),
       buildOption('tt-don-243', 'Donic Edge Tape 10mm / 50m Roll', 1926, 3640),
-      buildOption('tt-tib-330', 'Tibhar Edge Tape 50m Roll', 3085, 5830),
     ],
   },
 ];

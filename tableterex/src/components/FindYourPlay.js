@@ -120,7 +120,7 @@ const RUBBER_CARDS = [
 
 const RACKET_PICKS = {
   BEGINNER: { name: 'Donic Waldner Allplay', brand: 'DONIC', price: '₹2,693 · 47% OFF (MRP ₹5,089)', desc: 'PERFECT FIRST BLADE. ALL-ROUND SWEDISH TOUCH.' },
-  INTERMEDIATE: { name: 'Tibhar Gravity All', brand: 'TIBHAR', price: '₹2,037 · 47% OFF (MRP ₹3,850)', desc: 'UPGRADE READY. PROGRESSIVE SWEET SPOT FOR PACE.' },
+  INTERMEDIATE: { name: 'Donic Waldner Allplay', brand: 'DONIC', price: '₹2,693 · GST INCL.', desc: 'UPGRADE READY. CLASSIC 5-PLY ALL-ROUND CONTROL.' },
   ADVANCED: { name: 'Nittaku Acoustic FL', brand: 'NITTAKU', price: '₹8,985 · 47% OFF (MRP ₹16,979)', desc: 'ACOUSTIC LUTHERIE. PURE TACTILE RESONANCE.' },
   OFFENSIVE: { catalogId: 'tt-but-065', name: 'Butterfly TIMO BOLL ALC FL', brand: 'BUTTERFLY', price: '₹12,500 · 48% OFF (MRP ₹24,200)', desc: 'ARYLATE-CARBON. WORLD-CLASS TOURNAMENT STANDARD.' },
   DEFENSIVE: { catalogId: 'tt-nit-137', name: 'Nittaku Flyatt Carbon', brand: 'NITTAKU', price: '₹3,492 · 47% OFF (MRP ₹6,599)', desc: 'CONTROLLED CARBON. CRISP TOUCH & CONSISTENCY.' },
@@ -129,7 +129,7 @@ const RACKET_PICKS = {
 
 const RUBBER_PICKS = {
   SPIN: { name: 'Nittaku Hurricane 8-80 Power', brand: 'NITTAKU', price: '₹3,243 · 47% OFF (MRP ₹6,129)', desc: 'STICKY-ELASTIC TACKY TENSOR. DEADLY TOPSPIN ARC.' },
-  SPEED: { name: 'Tibhar Evolution MX-P', brand: 'TIBHAR', price: '₹3,818 · 47% OFF (MRP ₹7,215)', desc: 'RED POWER SPONGE. MAXIMUM CATAPULT ACCELERATION.' },
+  SPEED: { name: 'Yasaka Rakza 7', brand: 'YASAKA', price: '₹3,700 · GST INCL.', desc: 'NATURAL RUBBER HYBRID. SPIN, PACE & DURABILITY.' },
   CONTROL: { name: 'Donic Liga', brand: 'DONIC', price: '₹1,204 · 47% OFF (MRP ₹2,275)', desc: 'HIGH-GRIP ELASTIC SHEET FOR PINPOINT TOUCH.' },
   OFFENSIVE: { name: 'Butterfly Tenergy 05', brand: 'BUTTERFLY', price: '₹5,450 · 48% OFF (MRP ₹10,600)', desc: 'SPRING SPONGE TENSOR. #1 ON THE WORLD PRO TOUR.' },
   DEFENSIVE: { catalogId: 'tt-don-178', name: 'Donic Spike P2', brand: 'DONIC', price: '₹1,926 · 47% OFF (MRP ₹3,639)', desc: 'LONG-PIPS WITH SOFT SPONGE FOR HEAVY BACKSPIN.' },

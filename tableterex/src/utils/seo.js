@@ -149,9 +149,9 @@ export function getSiteJsonLd() {
         logo: absoluteUrl('/icon-512.png'),
         image: absoluteUrl(DEFAULT_OG_IMAGE),
         description:
-          'Official TableTrex India store for 21 authentic table tennis brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop — blades, rubbers, rackets, 3-star balls, and free VOC-free assembly.',
+          'Official TableTrex India store for 20 authentic table tennis brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop — blades, rubbers, rackets, 3-star balls, and free VOC-free assembly.',
         disambiguatingDescription:
-          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — dedicated exclusively to competitive sporting goods.',
+          'Indian specialist table tennis equipment store selling Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop rackets, blades, rubbers, and ITTF 3-star balls in Pune, Maharashtra — dedicated exclusively to competitive sporting goods.',
         knowsAbout: [
           'Table Tennis',
           'Table Tennis Rackets',
@@ -164,7 +164,7 @@ export function getSiteJsonLd() {
           'Butterfly Viscaria',
           'Nittaku Fastarc G-1',
           'Donic Waldner',
-          'Tibhar Evolution MX-P',
+          'Yasaka Rakza 7',
           'Yasaka Rakza 7',
           'Yasaka Mark V',
           'Victas V>15 Extra',
@@ -247,7 +247,7 @@ export function getSiteJsonLd() {
         name: SITE_NAME,
         alternateName: [SITE_ALT_NAME, 'TableTrex Store'],
         description:
-          'Official TableTrex India (tabletrex.in) sporting goods store for 461+ genuine Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop table tennis products.',
+          'Official TableTrex India (tabletrex.in) sporting goods store for 389 genuine Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop table tennis products.',
         publisher: {
           '@id': `${SITE_URL}/#organization`,
         },
@@ -298,7 +298,7 @@ export function getHomePageJsonLd() {
             name: 'Is TableTrex India (tabletrex.in) a genuine table tennis store?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 461+ authentic blades, rubbers, rackets, and 3-star balls across 21 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop) with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
+              text: 'Yes. TableTrex India operates a Pune, Maharashtra table tennis assembly workshop supplying 389 authentic blades, rubbers, rackets, and 3-star balls across 20 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop) with pre-dispatch WhatsApp hologram photo proof (+91 72498 21567), GST tax invoices, and a 7-day return policy.',
             },
           },
           {
@@ -327,7 +327,6 @@ const BRAND_COLLECTION_MAP = {
   Butterfly: { name: 'Butterfly India Store', path: '/collections/butterfly-table-tennis-india' },
   Donic: { name: 'Donic India Store', path: '/collections/donic-table-tennis-india' },
   Nittaku: { name: 'Nittaku India Store', path: '/collections/nittaku-table-tennis-india' },
-  Tibhar: { name: 'Tibhar India Store', path: '/collections/tibhar-table-tennis-india' },
   Yasaka: { name: 'Yasaka India Store', path: '/collections/yasaka-table-tennis-india' },
   Victas: { name: 'Victas India Store', path: '/collections/victas-table-tennis-india' },
   Andro: { name: 'Andro India Store', path: '/collections/andro-table-tennis-india' },

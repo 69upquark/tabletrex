@@ -50,19 +50,19 @@ const BRANDS = [
     link: '/products?brand=Nittaku',
   },
   {
-    id: 'tibhar',
-    name: 'TIBHAR',
-    country: 'GERMANY',
-    tagline: 'Performance / Offensive',
+    id: 'yasaka',
+    name: 'YASAKA',
+    country: 'SWEDEN / JAPAN',
+    tagline: 'Balanced Spin / Control',
     theme: 'theme-orange',
-    desc: 'Explore Tibhar blades, rubbers and performance equipment designed for aggressive, offensive table tennis.',
+    desc: 'Explore Yasaka blades and rubbers crafted in Sweden and Germany — trusted by club and tournament players across India.',
     flagship: [
-      { name: 'Gravity Dyneema Carbon', price: '₹5,160 (47% OFF)', type: 'Dyneema Composite Blade' },
-      { name: 'Gravity Offensive', price: '₹2,717 (47% OFF)', type: 'Direct Attack Frame' },
-      { name: 'Evolution MX-P', price: '₹3,600', type: 'Red Power Sponge Tensor' },
+      { name: 'Rakza 7', price: '₹3,700', type: 'Natural Rubber Hybrid' },
+      { name: 'Rakza 7 Soft', price: '₹3,700', type: 'Soft Backhand Tensor' },
+      { name: 'Mark V', price: '₹2,100', type: 'Iconic All-Round Classic' },
     ],
     accent: '#e06830',
-    link: '/products?brand=Tibhar',
+    link: '/products?brand=Yasaka',
   },
 ];
 
@@ -110,7 +110,7 @@ export default function ShopByBrand() {
             FEATURED BRANDS
           </h2>
           <p className="brands-subtitle">
-            Browse 4 featured brands below — or jump straight to any of our 21 active pro table tennis brands in ready stock.
+            Browse 4 featured brands below — or jump straight to any of our 20 active pro table tennis brands in ready stock.
           </p>
         </div>
 
@@ -246,10 +246,10 @@ export default function ShopByBrand() {
           }}
         >
           <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', letterSpacing: '0.12em', opacity: 0.7, textTransform: 'uppercase' }}>
-            All 21 Brands:
+            All 20 Brands:
           </span>
           {[
-            'Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'XIOM', 'DHS',
+            'Butterfly', 'Nittaku', 'Donic', 'Yasaka', 'XIOM', 'DHS',
             'Stiga', 'Victas', 'Andro', 'Yinhe', 'Joola', 'Dr. Neubauer',
             'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom',
             '729', 'Double Fish', 'Looop',

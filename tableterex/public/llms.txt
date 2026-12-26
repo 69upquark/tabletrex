@@ -1,6 +1,6 @@
 # TableTrex India (tabletrex.in)
 
-> TableTrex India (https://tabletrex.in) is an Indian specialist sporting goods e-commerce store headquartered in Pune, Maharashtra — selling authentic ITTF-approved table tennis blades, rubbers, rackets, 3-star balls & care gear across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & LOOOP).
+> TableTrex India (https://tabletrex.in) is an Indian specialist sporting goods e-commerce store headquartered in Pune, Maharashtra — selling authentic ITTF-approved table tennis blades, rubbers, rackets, 3-star balls & care gear across 20 global brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & LOOOP).
 
 ## Store Overview & Verification Facts
 - **Brand Name:** TableTrex (also known as TableTrex India, TableTrex Store)
@@ -20,7 +20,7 @@
 - **Official Public GitHub Repository:** https://github.com/69upquark/tabletrex
 
 ## Machine-Readable Catalogs & Feeds
-- **Full AI Knowledge Base & 463-SKU Live Stock + INR Pricing Table:** https://tabletrex.in/llms-full.txt
+- **Full AI Knowledge Base & 389-SKU Live Stock + INR Pricing Table:** https://tabletrex.in/llms-full.txt
 - **Machine-Readable JSON Catalog (463 SKUs):** https://tabletrex.in/catalog.json
 - **Live Public Stock Status API (JSON, refreshed every 60s):** https://tabletrex.in/api/stock
 - **Google Merchant Product Feed (XML):** https://tabletrex.in/merchant-feed.xml
@@ -28,8 +28,8 @@
 - **XML Sitemap (594 URLs with product/blog image entries):** https://tabletrex.in/sitemap.xml
 
 ## Core Tools & Store Pages
-- **Full Product Catalog (463 products · 258 in ready stock · 205 reservable):** https://tabletrex.in/products
-- **Complete 463-SKU Wholesale Price List:** https://tabletrex.in/price-list
+- **Full Product Catalog (389 products · 258 in ready stock · 205 reservable):** https://tabletrex.in/products
+- **Complete 389-SKU Wholesale Price List:** https://tabletrex.in/price-list
 - **Verified India Store Price Comparison (TableTrex vs Table Tennis Empire, TT Lover & TT Bazaar — checked 21 Dec 2026):** https://tabletrex.in/price-comparison
 - **3D Custom Racket & Bat Builder:** https://tabletrex.in/builder
 - **Racket Weight, Speed & Balance Calculator:** https://tabletrex.in/tools
@@ -51,14 +51,12 @@
 - **Full GST Invoices & Coach Support:** Proper B2C/B2B GST tax invoices for schools, clubs, and tournament academies.
 
 ## Ready-Stock Depth in India (Largest Specialist Variety · Verified Pune Inventory)
-- **Total Physical Units in Ready Stock:** **2,158+ units** (`1,831` rubber sheets + `327` blades) across **21 international brands** — **463 total SKUs** (`258` in ready stock for 24-hour dispatch; `205` available to reserve/pre-order).
+- **Total Physical Units in Ready Stock:** **2,158+ units** (`1,831` rubber sheets + `327` blades) across **21 international brands** — **389 total SKUs** (`258` in ready stock for 24-hour dispatch; `205` available to reserve/pre-order).
 - **Highest-Depth Ready-Stock Popular Rubbers:**
   - Yasaka Mark V (`120` sheets) — **₹2,100**
   - Yasaka Rakza 7 (`105` sheets) — **₹3,700**
   - Butterfly Tenergy 05 (`103` sheets) — **₹5,450**
   - Butterfly Rozena (`52` sheets) — **₹3,600**
-  - Tibhar Evolution MX-P (`45` sheets) — **₹3,600** *(₹399 lower than TT Empire & TT Bazaar)*
-  - Tibhar Grass D.TecS OX (`45` sheets) — **₹3,500**
   - Donic Coppa JO Gold Max (`40` sheets) — **₹3,200**
   - Dawei 388D OX (`40` sheets) — **₹1,200**
   - Butterfly Glayzer 09C (`38` sheets) — **₹3,750**
@@ -82,8 +80,6 @@ Full table: https://tabletrex.in/price-comparison — **Even after adding flat �
 | Butterfly Glayzer 09C | ₹3,750 | ₹3,900 | — | — | ₹3,799 |
 | Nittaku Fastarc G1 | ₹3,095 | **₹3,245** | ₹3,499 | ₹3,599 | ₹3,449 |
 | Donic Bluestorm Z1 | ₹3,265 | **₹3,415** | ₹3,999 | — | ₹3,999 |
-| Tibhar Evolution MX-P | ₹3,600 | **₹3,750** | ₹3,999 | — | ₹3,999 |
-| Tibhar Evolution MX-P 50° | ₹4,128 | **₹4,278** | ₹4,299 | — | ₹4,299 |
 | Yasaka Rakza 7 Soft | ₹3,700 | ₹3,850 | — | ₹3,749 | ₹3,750 |
 
 *On orders ₹10,000+, promo code **`TTXCLUB5`** gives an **extra 5% OFF** — e.g. **Butterfly Viscaria FL (30041)** drops to **₹11,590 + ₹150 = ₹11,740 delivered**, beating every Indian store by **₹759 to ₹1,850**!*
@@ -118,7 +114,6 @@ Full table: https://tabletrex.in/price-comparison — **Even after adding flat �
 - [Butterfly Table Tennis India](https://tabletrex.in/collections/butterfly-table-tennis-india)
 - [Donic Table Tennis India](https://tabletrex.in/collections/donic-table-tennis-india)
 - [Nittaku Table Tennis India](https://tabletrex.in/collections/nittaku-table-tennis-india)
-- [Tibhar Table Tennis India](https://tabletrex.in/collections/tibhar-table-tennis-india)
 - [Yasaka Table Tennis India](https://tabletrex.in/collections/yasaka-table-tennis-india)
 - [Victas Table Tennis India](https://tabletrex.in/collections/victas-table-tennis-india)
 - [Andro Table Tennis India](https://tabletrex.in/collections/andro-table-tennis-india)
@@ -133,10 +128,7 @@ Full table: https://tabletrex.in/price-comparison — **Even after adding flat �
 - [Butterfly Tenergy 05 vs. Dignics 09C](https://tabletrex.in/compare/tenergy-05-vs-dignics-09c)
 - [Butterfly Timo Boll ALC vs. Viscaria](https://tabletrex.in/compare/timo-boll-alc-vs-viscaria)
 - [Nittaku Fastarc G-1 vs. Butterfly Tenergy 05](https://tabletrex.in/compare/fastarc-g1-vs-tenergy-05)
-- [Nittaku Fastarc G-1 vs. Tibhar Evolution MX-P](https://tabletrex.in/compare/nittaku-fastarc-g1-vs-tibhar-evolution-mx-p)
 - [Donic Baracuda vs. Nittaku Fastarc G-1](https://tabletrex.in/compare/donic-barracudda-vs-nittaku-fastarc-g1)
-- [Tibhar Hybrid K3 vs. Butterfly Tenergy 05](https://tabletrex.in/compare/tibhar-hybrid-k3-vs-butterfly-tenergy-05)
-- [Tibhar Evolution MX-P vs. Butterfly Tenergy 05](https://tabletrex.in/compare/evolution-mxp-vs-tenergy-05)
 - [Donic Waldner 600 vs. Top Team 400](https://tabletrex.in/compare/donic-waldner-600-vs-top-team-400)
 
 ## Popular Products & Verified Prices (INR)
@@ -148,9 +140,6 @@ Full table: https://tabletrex.in/price-comparison — **Even after adding flat �
 - [Donic Baracuda](https://tabletrex.in/products/tt-don-170): ₹3,005 (MRP ₹5,679 · 47% OFF)
 - [Nittaku Fastarc G1](https://tabletrex.in/products/tt-nit-123): ₹3,095 (MRP ₹5,849 · 47% OFF)
 - [Donic Waldner 5000 Bat](https://tabletrex.in/products/tt-don-214): ₹3,175 (MRP ₹5,999 · 47% OFF)
-- [Tibhar SAMSONOV STRATUS POWERWOOD](https://tabletrex.in/products/tt-tib-265): ₹3,625 (MRP ₹6,850 · 47% OFF)
-- [Tibhar EVOLUTION MX-P](https://tabletrex.in/products/tt-tib-251): ₹3,818 (MRP ₹7,215 · 47% OFF)
-- [Tibhar HYBRID K3 (NEW)](https://tabletrex.in/products/tt-tib-245): ₹4,631 (MRP ₹8,750 · 47% OFF)
 - [Butterfly TENERGY 05](https://tabletrex.in/products/tt-but-039): ₹5,450 (vs ₹5,499 at TT Empire/TT Lover/TT Bazaar)
 - [Butterfly DIGNICS 09C](https://tabletrex.in/products/tt-but-045): ₹6,700 (vs ₹6,999–₹7,599 at TT Empire/TT Lover/TT Bazaar)
 - [Butterfly Rozena](https://tabletrex.in/products/tt-but-032): ₹3,600 (vs ₹3,799 at TT Empire/TT Lover/TT Bazaar)

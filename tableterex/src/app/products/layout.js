@@ -11,10 +11,10 @@ import {
 
 const title = 'Buy Table Tennis Rubbers, Blades & Bats India — From ₹600';
 const description =
-  `Shop ${ALL_PRODUCTS.length} genuine table tennis rubbers, blades & rackets across 21 brands: Yinhe from ₹600, Fastarc G1 ₹3,095, Rozena ₹3,600, MX-P ₹3,600, Tenergy 05 ₹5,450 & Viscaria ₹12,200. GST invoice, hologram proof & free assembly.`;
+  `Shop ${ALL_PRODUCTS.length} genuine table tennis rubbers, blades & rackets across 20 brands: Yinhe from ₹600, Fastarc G1 ₹3,400, Rozena ₹3,600, Rakza 7 ₹3,700, Tenergy 05 ₹5,450 & Viscaria ₹12,200. GST invoice, hologram proof & free assembly.`;
 const ogTitle = 'Buy Table Tennis Rubbers, Blades & Bats India — From ₹600 | TableTrex';
 const ogDescription =
-  `Compare ${ALL_PRODUCTS.length} genuine blades, rubbers & 3-star balls across 21 brands in India — lowest verified prices, GST invoice & 4–5 day pan-India shipping.`;
+  `Compare ${ALL_PRODUCTS.length} genuine blades, rubbers & 3-star balls across 20 brands in India — lowest verified prices, GST invoice & 4–5 day pan-India shipping.`;
 
 export const metadata = {
   title,

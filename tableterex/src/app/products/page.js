@@ -155,7 +155,7 @@ const REVIEWS = [
     name: 'Speed & Catapult',
     initials: 'SC',
     badge: 'Power Forehand · Upgrade Setup',
-    setup: 'Tibhar Evolution MX-P + Free VOC-Free Assembly',
+    setup: 'Yasaka Rakza 7 + Free VOC-Free Assembly',
     quote: '“High-tension sponge catapult with clean flush cutting and branded protective edge tape from Pune.”',
   },
   {
@@ -207,17 +207,6 @@ const BRAND_SUBGROUPS = {
     { label: 'Original Carbon Blades', keywords: ['zhang jike', 'original', 'balsa', 'testra', 'anders lind', 'defplay', 'whiper'] },
     { label: 'Legend & Sensation Bats', keywords: ['legend', 'top team', 'sensation', 'young champ'] },
     { label: 'Balls, Cleaners & Care', keywords: ['schildkröt', 'schildkrot', '40+', '40 +', 'elite', 'clean', 'formula', 'tape'] },
-  ],
-  Tibhar: [
-    { label: 'Hybrid Series', keywords: ['hybrid'] },
-    { label: 'Evolution Series', keywords: ['evolution'] },
-    { label: 'Lebrun Series', keywords: ['lebrun'] },
-    { label: 'Samsonov Series', keywords: ['samsonov'] },
-    { label: 'Grass & Speedy Soft', keywords: ['grass', 'speedy'] },
-    { label: 'Quantum, Aurus & Classic', keywords: ['quantum', 'aurus', 'genius', 'volcano', '5q', 'sinus'] },
-    { label: 'Gravity & Carbon Blades', keywords: ['gravity', 'carbon shot', 'velociti', 'kratos', 'cca', 'krypto', 'libra', 'champ', 'game'] },
-    { label: 'Ready Match Bats', keywords: ['samsonov powergrip', 'xxx'] },
-    { label: 'Balls & Table Tennis Care', keywords: ['pack of', 'clean', 'glue', 'cleaner', 'tape', 'spin', 'blade', 'ball', 'rolling pin'] },
   ],
   Looop: [
     { label: '3-Star H40+ Balls', keywords: ['3 star', '3-star'] },
@@ -1002,7 +991,7 @@ export default function ProductsPage() {
 
           {/* Brand Filter Buttons with Name-based Sub-Groups (Click active pill to toggle OFF) */}
           <div className="nl-brand-pills-bar">
-            {['Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom', '729', 'Double Fish', 'Looop'].map((b) => {
+            {['Butterfly', 'Nittaku', 'Donic', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom', '729', 'Double Fish', 'Looop'].map((b) => {
               const isSelected = activeBrand === b;
               const isOpen = openBrandDropdown === b;
               const hasActiveBrand = activeBrand !== null;
@@ -1035,7 +1024,7 @@ export default function ProductsPage() {
 
                   {isOpen && (
                     <div
-                      className={`nl-brand-dropdown-menu ${['Tibhar', 'Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
+                      className={`nl-brand-dropdown-menu ${['Yasaka', 'Victas', 'Andro', 'Stiga', 'XIOM', 'DHS', 'Yinhe', 'Joola', 'Dr. Neubauer', 'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom', '729', 'Double Fish', 'Looop'].includes(b) ? 'align-right' : ''}`}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <div className="nl-bdd-cats">
