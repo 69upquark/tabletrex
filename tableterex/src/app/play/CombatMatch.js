@@ -8,6 +8,7 @@ import { PowerList, ShotMeter } from "./PowerShots";
 import { equipMove, training } from "./techniques.mjs";
 import { music } from "./music.mjs";
 import { courtSound } from "./courtSound.mjs";
+import { startStroke, trackStroke, strokePosition } from "./strokes.mjs";
 import { pointerX } from "./courtSize.mjs";
 import { Duel } from "./combatEngine.mjs";
 import { dt, interpolate, clamp } from "./simulation.mjs";
@@ -148,8 +149,8 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
     }
     function pointer(e) {
       if (paused.current) return;
-      const h = Math.min(innerWidth, innerHeight),
-        now = performance.now();
+      const rect = el.getBoundingClientRect();
+      const target = pointerX(rect, e.clientX, false, options.sensitivity);
       if (e.type === "pointerdown") {
         if (e.button === 2 || !e.isPrimary) {
           g.flip();
@@ -157,33 +158,17 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
         }
         if (e.button!==0) return;
         e.target.setPointerCapture(e.pointerId);
-        press = [];
+        const aligned = g.phase === "live" && g.side > 0 && g.ball.z > .5 && Math.abs(target-g.ball.x) < .15;
+        press = startStroke(e, Math.min(rect.width,rect.height), aligned ? target : null);
         if(e.pointerType==="mouse" && !e.shiftKey && g.powerShot()) press=null;
       }
       if (!e.isPrimary) return;
       if (e.type === "pointermove" || e.type === "pointerdown")
-        x = pointerX(el.getBoundingClientRect(), e.clientX, false, options.sensitivity);
-      if (!press) return;
-      press.push([now, e.clientX, e.clientY]);
-      while (press.length > 1 && press[0][0] < now - 90) press.shift();
+        x = strokePosition(press, target, e.timeStamp);
+      if (!press || press.id !== e.pointerId) return;
+      const { angle, kind, tap } = trackStroke(press, e);
       if (e.type === "pointerup") {
-        const [, a, b] = press[0],
-          dx = (e.clientX - a) / h,
-          dy = (b - e.clientY) / h;
-        if(e.pointerType!=="mouse" && Math.abs(dx)<.04 && Math.abs(dy)<.04 && g.powerShot()) {
-          press=null;
-          return;
-        }
-        g.swing(
-          dy < -0.045
-            ? "Push"
-            : dy > 0.055 && Math.abs(dx) > 0.03
-              ? "Loop"
-              : dy > 0.085
-                ? "Smash"
-                : "Drive",
-          dx * 8,
-        );
+        if (!(e.pointerType !== "mouse" && tap && g.powerShot())) g.swing(kind, angle);
         press = null;
       }
       if (e.type === "pointercancel") press = null;
@@ -343,7 +328,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
                 {practice ? <p>Test serves repeat without using charges or changing your run.</p> :
                   trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
                 <p>
-                  Move sideways to block. Press Space to drive. {initial?.road&&"Hold Shift for normal mouse strokes. E arms a charged shot."} Flick up
+                  Hold steady to block. Flick left or right to aim. Space drives. {initial?.road&&"Hold Shift for normal mouse strokes. E arms a charged shot."} Flick up
                   to smash, diagonally up to loop or down to push. Time the
                   stroke after the bounce.
                 </p>

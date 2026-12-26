@@ -1,3 +1,7 @@
+// Shared by the authoritative room clock and browser flight prediction.
+export const roomSpeed = .68;
+export const returnPlane = 1.375;
+
 // World units are metres. A wider doubles court keeps the same rally length.
 export function courtSize(doubles) {
   const scale = doubles ? 1.14 : 1;

@@ -1,3 +1,4 @@
+import { placement } from "./strokes.mjs";
 import { targetX } from "./encounters.mjs";
 import { Rally, dt, clamp, flight, rebound } from "./simulation.mjs";
 import { mutationOf, restoreMutations } from "./mutations.mjs";
@@ -99,6 +100,7 @@ export class Duel extends Rally {
     this.armedAt = -1;
     this.stage = bossStage(r);
     this.swingTime = -1;
+    this.player.sweep = this.angle = 0;
     this.reactions = [];
     this.react(0);
     // A burn or poison tick can end the fight before the toss.
@@ -172,6 +174,10 @@ export class Duel extends Rally {
   pose() {
     const pose = super.pose();
     if (this.phase === "serve") pose.aim = this.serveAim() * 1.04;
+    if (this.phase === "live") {
+      pose.yaw = 17 * this.angle * pose.drive;
+      pose.pitch = (this.stroke === "Push" ? 14 : this.stroke === "Loop" ? -16 : -7) * pose.drive;
+    }
     return pose;
   }
   move(x) {
@@ -181,7 +187,9 @@ export class Duel extends Rally {
     const dx =
       (this.aimX - p.x) * (1 - Math.exp(-dt / (frozen ? 0.074 : 0.024)));
     const pace = (this.r.road?.blade === "Balsa" ? 1.12 : 1) * (this.r.tailwind ? 1.3 : 1);
-    p.x += clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1) * pace;
+    const shift = clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1) * pace;
+    p.x += shift;
+    p.sweep += (shift / dt - p.sweep) * dt * 17;
     if (
       !this.manual &&
       this.time - this.swingTime > 0.21 &&
@@ -298,7 +306,7 @@ export class Duel extends Rally {
       face = this.face(i);
     const timing = Math.abs(this.time - this.swingTime - 0.065);
     let stroke = timing <= 0.085 ? this.stroke : "Block";
-    let aim = clamp(this.angle || 0, -1, 1) * 0.57 + offset * 3.15 - b.x * 0.29;
+    let aim, curve;
     const free = !i && r.combo === 12;
     const tech = !i && (this.armedMove || (free && selectedShot(r, this.o.player, r.road.selected)));
     if (tech) {
@@ -344,7 +352,10 @@ export class Duel extends Rally {
       }
       // Teach small lateral adjustments before asking for full corner defence.
       if (this.intro && r.returns < 2) aim = Math.sign(aim) * (.14 + Math.abs(aim) * .39);
-    } else if (stroke === "Block") aim = offset * 3.6 - b.x * 0.52;
+    } else {
+      const attacking = stroke !== "Block";
+      ({ aim, curve } = placement(b.x, offset, this.player.sweep, attacking ? this.angle : 0, 1, attacking));
+    }
     const smash = stroke === "Smash",
       push = stroke === "Push",
       loop = stroke === "Loop";
@@ -374,7 +385,7 @@ export class Duel extends Rally {
       dir *
       (push ? -89 : loop ? 183 : smash ? 135 : stroke === "Block" ? 24 : 86);
     const spinBoost = !i && (loop || push) ? 1 + (r.road?.spin || 0) * .15 : 1;
-    b.sideSpin = aim * (tech?.curve ?? 52) * spinBoost;
+    b.sideSpin = (curve ?? aim * (tech?.curve ?? 52)) * spinBoost;
     b.roll = 0;
     // Nominal ballistic launch. Off-centre contacts, spin, drag and the net
     // still determine the landing, including long balls and failed smashes.

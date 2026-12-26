@@ -1,4 +1,5 @@
 ﻿// Metres above table centre, +z toward the human. Generic training response.
+import { placement } from './strokes.mjs';
 import { classicId, classicBounce } from './classic.mjs';
 import { pointReactions } from './motion.mjs';
 export const dt = 1 / 240;
@@ -152,6 +153,7 @@ export class Rally {
     this.isServe = false;
     this.assisted = false;
     this.swingTime = -1;
+    this.flick = this.player.sweep = this.player.brush = 0;
     this.botTime = -1;
     this.side = 1;
     this.bounces = 0;
@@ -255,7 +257,7 @@ export class Rally {
     this.ball.vy = 2.35;
     this.message = 'Strike on the way down';
   }
-  swing(power) {
+  swing(power, angle = 0) {
     if (this.phase === 'serve') {
       this.toss();
       return;
@@ -271,6 +273,7 @@ export class Rally {
     this.swingTime = this.time;
     if (this.side > 0) this.attempt = this.time;
     this.power = power;
+    this.flick = clamp(angle, -1, 1);
   }
   serveAim() {
     return this.player.yaw * 0.009 + this.player.x * 0.6;
@@ -418,6 +421,17 @@ export class Rally {
         swipe * 0.32 +
         b.vx * 0.13 +
         speed * Math.sin((p.yaw * Math.PI) / 180);
+      // Preserve manual face angle and vertical brushing. Blend a timely
+      // horizontal flick into the physical return rather than double-counting
+      // its paddle offset and sweep.
+      const touch = clamp(1 - Math.abs(this.time - this.swingTime - .065) / .18, 0, 1);
+      if (touch && this.flick) {
+        const shot = placement(b.x, offset, p.sweep, this.flick, 1, true);
+        const weight = Math.min(1, touch * 1.75) * Math.min(1, Math.abs(this.flick) * 2);
+        const vx = speed * ((shot.aim - b.x) / 2.32 + Math.sin(p.yaw * Math.PI / 180));
+        b.vx += (vx - b.vx) * weight;
+        b.sideSpin += (shot.curve - b.sideSpin) * weight;
+      }
       b.vy =
         1.94 + (0.24 - b.y) * 2.4 + p.pitch * 0.052 + p.brush * 0.42 + b.spin * 0.002 - swing * 0.52;
       b.vz = -speed;

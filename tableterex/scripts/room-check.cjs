@@ -12,15 +12,19 @@ async function until(check, timeout = 9000) {
   }
 }
 async function join(path, name) {
+  const { receivedFrame } = await import('../src/app/play/onlineMotion.mjs');
   const socket = new WebSocket(origin.replace('http', 'ws') + '/rally-live/' + path, { origin });
   const send = (type, data) => socket.send(JSON.stringify({ type, ...data }));
-  const peer = { send, socket };
+  const peer = { send, socket, deltas: 0 };
   peers.push(peer);
   const avatar = { A: 'Yuna', B: 'Rex', C: 'Mira', D: 'Ezra', Left: 'Unknown', Right: 'Vikram' }[name];
-  socket.onopen = () => send('join', { name, avatar, token: crypto.randomUUID() });
+  socket.onopen = () => send('join', { name, avatar, motion: ['D', 'Right'].includes(name) ? 0 : 1, token: crypto.randomUUID() });
   socket.onmessage = ({ data }) => {
     const result = JSON.parse(data);
-    peer[result.type] = result;
+    if (Array.isArray(result) || result.type === 'frame') {
+      if (Array.isArray(result)) peer.deltas++;
+      peer.frame = receivedFrame(peer.frame, result, performance.now());
+    } else peer[result.type] = result;
   };
   socket.onerror = e => console.error(e.message);
   await until(() => peer.room || peer.error);
@@ -47,6 +51,7 @@ async function checkCombat(size) {
   host.send('serve');
   await until(() => players.every(p => p.frame.phase === 'break'));
   for (const p of players) {
+    if (p === host) assert.ok(p.deltas > 0);
     assert.equal(p.frame.winner, 0);
     assert.equal(p.frame.combat.pockets[0].length, 0);
     const bonus = { Fire: 12, Gale: 11 }[offers[0][0]] || 0;
@@ -83,6 +88,8 @@ async function check() {
   assert.equal(a.frame.phase, 'serve');
   a.send('serve');
   await until(() => four.every(p => p.frame?.score[0] === 1));
+  assert.ok(a.deltas > 0 && b.deltas > 0 && c.deltas > 0);
+  assert.equal(d.deltas, 0);
   for (const p of four) p.send('leave');
   console.log('Doubles passed. Teams, full room, host and serve permissions, synchronized scoring.');
 

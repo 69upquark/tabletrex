@@ -4,8 +4,9 @@ import { useCourtMusic } from './useCourtMusic';
 import { frameSound } from './courtSound.mjs';
 import { useEffect, useRef, useState } from 'react';
 import { court } from './court';
-import { clamp } from './simulation.mjs';
-import { renderFrame, sendPosition, smoothCourt } from './onlineMotion.mjs';
+import { clamp, strokeDepth } from './simulation.mjs';
+import { startStroke, trackStroke, strokePosition } from './strokes.mjs';
+import { commitFlick, renderFrame, sendPosition, smoothCourt } from './onlineMotion.mjs';
 import { pointReactions } from './motion.mjs';
 import { courtSize, pointerX } from './courtSize.mjs';
 import { classicBalls } from './classic.mjs';
@@ -52,7 +53,7 @@ export function displayFrame(frame, team, hand, input, me) {
   const bot = opponent(1 - team);
   const reactions = phase === 'break' && frame.winner != null
     ? pointReactions(frame.winner === team ? 0 : 1, t - (1.6 - left)) : null;
-  const state = { t, ball, player, bot, other: bot.age,
+  const state = { t, ball, player, bot, other: bot.age, predicted: !!frame.v,
     reactions,
     partner: pads.length === 4 ? opponent(3 - team) : null };
   const c = frame.combat;
@@ -81,21 +82,52 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
   const doubles = room.players.length === 4;
   const table = courtSize(doubles);
   const control = useRef({ x: 0 });
-  const act = () => {
+  function urgent(frame) {
+    return frame.phase === 'live' && frame.turn === me && (team ? -1 : 1) * frame.ball[2] > .5;
+  }
+  const act = (gesture) => {
     const state = stream.current;
     if (state?.turn !== me) return;
     if (state.phase === 'serve') send({ type: 'serve' });
     if (state.phase === 'live') {
       const c = control.current;
-      send({ type: 'input', x: c.x, swing: true });
+      const now = performance.now();
+      if (now - c.stroke?.at < 270) return;
+      const kind = !gesture || gesture.tap ? (room.combat ? 'Smash' : 'Drive') : gesture.kind;
+      const angle = gesture?.angle ?? (c.axis || 0) * .78;
+      if (!send({ type: 'input', x: c.x, swing: true, kind, angle, hit: state.hits })) return;
+      c.stroke = { at: now, angle, kind };
+      c.lastSent = now;
+      c.due = now + 20;
       c.sentX = c.x;
+      return true;
     }
   };
   function move(e) {
-    if (e.pointerType !== 'mouse' && !e.buttons) return;
-    const rect = canvas.current.getBoundingClientRect();
-    control.current.x = pointerX(rect, e.clientX, doubles);
-    if (stream.current?.phase === 'live') sendPosition(control.current, send, performance.now());
+    if (!e.isPrimary || (e.pointerType !== 'mouse' && !e.buttons && e.type !== 'pointerup')) return;
+    const frame = stream.current;
+    if (!frame || frame.phase === 'draft') return;
+    const c = control.current;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = pointerX(rect, e.clientX, doubles, options.sensitivity);
+    if (e.type === 'pointerdown') {
+      const ballX = frame.ball[0] * (team ? -1 : 1);
+      const aligned = urgent(frame) && Math.abs(x - ballX) < .15;
+      c.press = startStroke(e, Math.min(rect.width,rect.height), aligned ? x : null);
+    }
+    const held = c.press?.id === e.pointerId;
+    c.x = held ? strokePosition(c.press, x, e.timeStamp) : x;
+    if (held) {
+      const gesture = trackStroke(c.press,e);
+      if (e.type === 'pointerup') {
+        const fired = c.press.fired;
+        c.press = null;
+        if (!fired) act(gesture);
+      } else if (!c.press.fired && urgent(frame) && commitFlick(frame, gesture, performance.now())) {
+        c.press.fired = act(gesture);
+      }
+    }
+    if (frame.phase === 'live') sendPosition(c, send, performance.now(), urgent(frame));
   }
   useEffect(() => {
     let view;
@@ -118,7 +150,11 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       keys.add(e.code);
     };
     const up = e => keys.delete(e.code);
-    const clear = () => keys.clear();
+    const clear = () => {
+      keys.clear();
+      control.current.press = null;
+      control.current.axis = 0;
+    };
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     window.addEventListener('blur', clear);
@@ -136,13 +172,14 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
       view.pace(dt);
       const axis = Number(keys.has('ArrowRight') || keys.has('KeyD')) -
         Number(keys.has('ArrowLeft') || keys.has('KeyA'));
+      c.axis = axis;
       c.x = clamp(c.x + axis * dt * 1.45 * options.sensitivity * table.scale, -table.reach, table.reach);
-      if (frame.phase !== 'draft') sendPosition(c, send, now);
+      if (frame.phase !== 'draft') sendPosition(c, send, now, urgent(frame));
       if (frame !== lastFrame) {
         lastFrame = frame;
         const battle = frame.combat;
-        const tag = [frame.turn, frame.hits, frame.phase, Math.ceil(frame.left),
-          battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.pockets[team],
+        const tag = [frame.turn, frame.hits, frame.phase, frame.phase === 'live' ? 0 : Math.ceil(frame.left),
+          battle?.draft?.locked, battle?.faces, battle?.loaded, battle?.pockets[team], battle?.pot, battle?.tag,
           battle?.team.map(p => [p.hp, p.frost, p.mag, p.shield, p.poison])].join('/');
         if (tag !== lastHud) {
           setHud(frame);
@@ -154,9 +191,23 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
         state = null;
         return;
       }
-      const next = displayFrame(renderFrame(frame, now), team, options.hand, c.x, me);
+      const special = !room.combat && frame.hits <= 1 && room.players[frame.server]?.classicBall;
+      const next = displayFrame(renderFrame(frame, now, special), team, options.hand, c.x, me);
       const local = frame.turn === me || (frame.turn + 1) % frame.pads.length === me;
-      if (!room.combat && frame.hits <= 1) next.ball.classicBall = room.players[frame.server]?.classicBall;
+      if (special) next.ball.classicBall = special;
+      if (frame.phase !== 'live') c.stroke = null;
+      if (local && c.stroke) {
+        // Animate the release on the next paint. Don't replay the same
+        // gesture when its delayed server timestamp comes back.
+        const age = Math.max(0, (now - c.stroke.at) / 1000);
+        if (age < .48) {
+          const drive = strokeDepth(age + .027) / .153;
+          next.player.drive = drive;
+          next.player.z = 1.405 - .09 * drive;
+          next.player.yaw = c.stroke.angle * 19 * drive;
+          next.player.pitch = (c.stroke.kind === 'Push' ? 14 : c.stroke.kind === 'Loop' ? -16 : -7) * drive;
+        } else c.stroke = null;
+      }
       smoothCourt(next, state, dt, local && frame.phase === 'live');
       state = next;
       if (frame.phase !== 'live') trail.length = 0;
@@ -198,7 +249,9 @@ export default function OnlineCourt({ room, stream, source, options, send, onLea
           e.currentTarget.setPointerCapture(e.pointerId);
           move(e);
         }}
-        onPointerUp={e=>{if(e.button===0) act();}} />
+        onPointerUp={e=>{if(e.button===0) move(e);}}
+        onPointerCancel={() => { control.current.press = null; }}
+        onLostPointerCapture={() => { control.current.press = null; }} />
       {hud.combat ? (
         <BattleHud room={room} hud={hud} send={send} act={act} onLeave={onLeave} />
       ) : <>

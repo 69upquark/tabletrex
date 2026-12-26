@@ -1,3 +1,4 @@
+import { startStroke, trackStroke } from './strokes.mjs';
 import { classicBalls } from './classic.mjs';
 import MatchReactions from './MatchReactions';
 import { useCourtMusic } from './useCourtMusic';
@@ -299,7 +300,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
         c.pad = { id: e.pointerId, x: e.clientX, y: e.clientY };
         return;
       }
-      c.press = { id: e.pointerId, startX: e.clientX, x: e.clientX, y: e.clientY, at: performance.now() };
+      c.press = { ...startStroke(e, Math.min(innerWidth,innerHeight)), startX: e.clientX, x: e.clientX, y: e.clientY, at: performance.now() };
     } else if (c.pad?.id === e.pointerId) {
       if (e.type === 'pointermove') {
         c.pad.dx = clamp((e.clientX - c.pad.x) / 45, -1, 1);
@@ -312,6 +313,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
       const dx = t ? e.clientX - t.x : e.movementX,
         dy = t ? e.clientY - t.y : e.movementY;
       if (t) {
+        trackStroke(t,e);
         t.x = e.clientX;
         t.y = e.clientY;
       }
@@ -326,13 +328,15 @@ export default function Game({ source, options, exit, restart, equipment }) {
         }
       }
       else {
-        c.x = clamp(c.x + (dx * scale) / innerWidth, -0.94, 0.94);
+        const aligned = t && g.phase === 'live' && g.side > 0 && g.ball.z > .5 &&
+          e.timeStamp - t.start < 125 && Math.abs(g.ball.x - g.player.x) < .13;
+        c.x = clamp(c.x + (dx * scale) / innerWidth * (aligned ? .31 : 1), -0.94, 0.94);
         c.y = clamp(c.y - (dy * scale * 0.42) / innerHeight, 0.055, 0.6);
       }
     } else if (c.press?.id === e.pointerId) {
       if(e.type === 'pointerup' && e.button===2 && !c.press.aiming) g.flip();
       if (e.type === 'pointerup' && e.button === 0 && !c.press.aiming && g.phase !== 'align')
-        g.swing(clamp((performance.now() - c.press.at) / 260, 0.1, 1));
+        g.swing(clamp((performance.now() - c.press.at) / 260, 0.1, 1), trackStroke(c.press,e).angle);
       c.press = null;
     }
   }
@@ -601,7 +605,7 @@ export default function Game({ source, options, exit, restart, equipment }) {
                     <>
                       <h2>Paused</h2>
                       <p>
-                        Move or drag to block. Hold and release to drive. Drag up for topspin. Move your
+                        Move or drag to block. Release to drive. Flick sideways to aim or brush up for topspin. Move your
                         feet with WASD or your left thumb. Tilt with Q/E, flip with F and reset angles
                         with Shift.
                       </p>

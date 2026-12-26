@@ -68,7 +68,7 @@ export class CombatRoom extends Match {
       if (this.picks.every(Boolean)) this.lock();
       return;
     }
-    if (m.type === 'input') this.input(seat, m.x, m.swing === true);
+    if (m.type === 'input') this.input(seat, m.x, m.swing === true, m);
     if (m.type === 'flip' && ['serve', 'live'].includes(this.phase)) {
       const p = this.pads[seat];
       p.face = p.face === 'FH' ? 'BH' : 'FH';
@@ -87,7 +87,6 @@ export class CombatRoom extends Match {
     const r = this.r;
     this.prepareServe((this.first + this.round - 1 + Math.floor(r.point / 2)) % this.size);
     if (this.pockets[this.server % 2].length > 1) this.until = this.clock + 18;
-    this.acc = 0;
     this.reactions = [];
     this.fx = null;
     begin(r);
@@ -118,9 +117,11 @@ export class CombatRoom extends Match {
     land(this.r, b);
     if (this.r.shot.tag) this.effect(this.r.shot.tag, 'bounce');
   }
+  defaultStroke() { return 'Smash'; }
+  smashSpeed() { return 8.1; }
   strike(service) {
     const i = this.turn % 2, p = this.pads[this.turn], r = this.r;
-    const smash = this.clock - p.swing < .23;
+    const stroke = this.returnStroke(p);
     const incoming = speed(this.ball);
     super.strike(service);
     if (service) {
@@ -128,15 +129,7 @@ export class CombatRoom extends Match {
       return;
     }
     const start = r.events.length, tag = r.shot.tag;
-    // A timed smash is fast enough to activate Magma. Recalculate the arc
-    // for a deep landing instead of speeding the ball through the baseline.
-    if (smash) {
-      const b = this.ball, time = 2.5 / 8.1;
-      b.vz = Math.sign(b.vz) * 8.1;
-      b.vy = (.02 - b.y) / time + 6.75 * time;
-      b.spin = Math.sign(b.vz) * 135;
-    }
-    contact(r, i, p.face, smash ? 'Smash' : 'Block', incoming, speed(this.ball), this.ball);
+    contact(r, i, p.face, stroke, incoming, speed(this.ball), this.ball);
     this.effect(tag, 'hit');
     this.react(start);
     if (r.phase !== 'live') this.pause();
@@ -178,6 +171,11 @@ export class CombatRoom extends Match {
       return;
     }
     super.advance(seconds);
+  }
+  motionKey() {
+    const key = super.motionKey();
+    if (this.phase !== 'serve') return key;
+    return [key, this.loaded, ...this.pockets[this.server % 2]].join('/');
   }
   frame() {
     const r = this.r;

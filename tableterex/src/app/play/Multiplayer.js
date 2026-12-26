@@ -40,7 +40,11 @@ export default function Multiplayer({ options, exit, pick }) {
   const retry = useRef(null);
   const send = message => {
     const ws = socket.current;
-    if (ws?.readyState === 1) ws.send(JSON.stringify(message));
+    if (ws?.readyState !== 1) return false;
+    // Coalesce stale movement on a congested socket. Always send actions.
+    if (message.type === 'input' && !message.swing && ws.bufferedAmount > 256) return false;
+    ws.send(JSON.stringify(message));
+    return true;
   };
 
   function disconnect() {
@@ -75,19 +79,29 @@ export default function Multiplayer({ options, exit, pick }) {
     socket.current = ws;
     let current = join;
     let joined = false;
-    let seen = Date.now();
+    let seen = Date.now(), probe, latency = 0;
+    function ping() {
+      probe = performance.now();
+      send({ type: 'ping' });
+    }
     const timer = setInterval(() => {
       if (Date.now() - seen > (joined ? 23000 : 9000)) ws.close();
-      else if (joined && socket.current === ws) send({ type: 'ping' });
+      else if (joined && socket.current === ws) ping();
     }, 5000);
     ws.onopen = () => {
-      if (socket.current === ws) send({ type: 'join', name: name.trim(), avatar: options.player, token });
+      if (socket.current === ws) send({ type: 'join', name: name.trim(), avatar: options.player, token, motion: 1 });
     };
     ws.onmessage = e => {
       if (socket.current !== ws) return;
       seen = Date.now();
       const data = JSON.parse(e.data);
-      if (data.type === 'error') {
+      if (data.type === 'pong' && probe != null) {
+        const sample = (performance.now() - probe) / 2;
+        probe = null;
+        // Follow lower delays immediately. A single slow echo should never
+        // jump the ball forwards, especially after a background tab resumes.
+        if (sample < 500) latency = !latency || sample < latency ? sample : .85 * latency + .15 * sample;
+      } else if (data.type === 'error') {
         fail(data.error);
         if (current) edit(current);
         report('');
@@ -96,6 +110,7 @@ export default function Multiplayer({ options, exit, pick }) {
       } else if (data.type === 'room') {
         if (!joined) {
           joined = true;
+          ping();
           current = data.code;
           if (data.players[data.me]?.classicBall) selectBall(data.players[data.me].classicBall);
           save('rl-seat-' + current, token);
@@ -105,8 +120,8 @@ export default function Multiplayer({ options, exit, pick }) {
         if (!data.game) ask(false);
         stream.current = data.game;
         update(data);
-      } else if (data.type === 'frame') {
-        stream.current = receivedFrame(stream.current, data, performance.now());
+      } else if (data.type === 'frame' || Array.isArray(data)) {
+        stream.current = receivedFrame(stream.current, data, performance.now(), latency);
       }
     };
     ws.onclose = () => {
@@ -299,8 +314,8 @@ export default function Multiplayer({ options, exit, pick }) {
             {canSwitch && <button onClick={() => send({ type: 'switch' })}>Switch team</button>}
             <p role="status">{!full ? playersOnline + ' / ' + players.length + ' connected · Waiting for players' :
               ready ? (me.host ? 'Everyone is ready.' : 'Waiting for the host to start.') : 'Everyone must be ready to start.'}</p>
-            {room.combat ? <p>Draft an upgrade each round. Arm a serve, move to block and tap to smash. Press F to flip. {players.length === 4 && 'Share 75 HP and alternate hits with your partner.'}</p> :
-              <p>Move sideways to block. Tap or press Space to serve or drive.
+            {room.combat ? <p>Draft an upgrade each round. Hold steady to block. Tap to smash, flick sideways to aim, up diagonally to loop or down to push. F flips. {players.length === 4 && 'Share 75 HP and alternate hits with your partner.'}</p> :
+              <p>Tap or press Space to serve or drive. Flick left or right to aim, up to smash or down to push.
               {players.length === 4 && ' Partners take turns. Serve goes diagonally right to right.'}</p>}
             {!room.combat && <ClassicPicker online disabled={me.ready} value={me.ready ? me.classicBall : classicBall}
               onChange={selectBall} />}

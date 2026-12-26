@@ -95,6 +95,7 @@ export class RallyRoom extends DurableObject {
         }
         const old = player.ws;
         player.ws = ws;
+        player.compact = m.motion === 1;
         player.seen = now;
         if (old) reject(old, 'Connected in another tab');
         this.broadcast();
@@ -112,7 +113,7 @@ export class RallyRoom extends DurableObject {
       if (this.match && this.match.phase !== 'done') {
         if (this.paused()) return;
         if (this.combat) return this.match.dispatch(seat, m);
-        if (m.type === 'input') this.match.input(seat, m.x, m.swing === true);
+        if (m.type === 'input') this.match.input(seat, m.x, m.swing === true, m);
         if (m.type === 'serve') this.match.serve(seat);
         return;
       }
@@ -150,8 +151,24 @@ export class RallyRoom extends DurableObject {
             if (this.match.sent === key) return;
             this.match.sent = key;
           }
-          const frame = JSON.stringify(this.match.frame());
-          for (const p of this.seats) if (p.ws.readyState === 1) p.ws.send(frame);
+          const key = this.match.motionKey();
+          const delta = key !== null && key === this.baseline;
+          this.baseline = key;
+          // Encode each format at most once, including mixed-version rooms.
+          let full, compact;
+          for (const p of this.seats) {
+            if (p.ws.readyState !== 1) continue;
+            if (delta && p.compact) {
+              if (!compact) {
+                const { t, left, ball, pads, v } = this.match.motionFrame();
+                compact = JSON.stringify([t, left, ball, pads, v]);
+              }
+              p.ws.send(compact);
+            } else {
+              full ??= JSON.stringify(this.match.frame());
+              p.ws.send(full);
+            }
+          }
           if (this.match.phase === 'done') {
             clearInterval(this.loop);
             this.broadcast();
@@ -166,6 +183,7 @@ export class RallyRoom extends DurableObject {
     return this.seats.some(p => !p?.ws);
   }
   broadcast() {
+    this.baseline = null;
     const players = this.seats.map(p => p && ({
       name: p.name, avatar: p.avatar, classicBall: p.classicBall, ready: p.ready, online: !!p.ws, host: p === this.host,
     }));

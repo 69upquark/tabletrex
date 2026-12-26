@@ -1,9 +1,11 @@
 import { clamp, flight, rebound, dt, gameWon } from '../tableterex/src/app/play/simulation.mjs';
 import { classicBounce, classicId } from '../tableterex/src/app/play/classic.mjs';
-import { courtSize } from '../tableterex/src/app/play/courtSize.mjs';
+import { placement } from '../tableterex/src/app/play/strokes.mjs';
+import { courtSize, roomSpeed, returnPlane } from '../tableterex/src/app/play/courtSize.mjs';
 
 // Even seats face -Z. Odd seats see the same court rotated 180 degrees.
 // The server owns the ball, contacts, turn order and score.
+const round = n => Math.round(n * 1000) / 1000;
 const sign = seat => seat % 2 ? -1 : 1;
 export class Match {
   constructor(size, limit, first = 0, balls = []) {
@@ -26,6 +28,7 @@ export class Match {
     this.prepareServe((changes + this.first) % this.size);
   }
   prepareServe(seat) {
+    this.acc = 0;
     this.server = this.turn = seat;
     this.phase = 'serve';
     this.until = this.clock + 12;
@@ -34,14 +37,26 @@ export class Match {
     this.reason = '';
     this.ball = { x: sign(this.turn) * (this.size === 4 ? 0.2 : 0),
       y: 0.29, z: sign(this.turn) * 1.48, vx: 0, vy: 0, vz: 0, spin: 0, sideSpin: 0 };
-    for (const p of this.pads) p.swing = p.hit = -2;
+    for (const p of this.pads) {
+      p.swing = p.hit = -2;
+      p.angle = p.sweep = 0;
+    }
   }
-  input(seat, x, swing) {
+  input(seat, x, swing, gesture) {
     if (!Number.isFinite(x) || !this.pads[seat]) return;
     const p = this.pads[seat];
     p.target = clamp(x, -this.table.reach, this.table.reach);
     if (!swing || seat !== this.turn || this.phase !== 'live') return;
-    if (this.clock - p.swing > 0.27) p.swing = this.clock;
+    if (this.clock - p.swing <= .27 || (gesture?.hit != null && gesture.hit !== this.hits)) return;
+    p.swing = this.clock;
+    p.angle = Number.isFinite(gesture?.angle) ? clamp(gesture.angle, -1, 1) : 0;
+    const kind = gesture?.kind;
+    p.kind = kind === 'Push' || kind === 'Loop' || kind === 'Smash' || kind === 'Drive'
+      ? kind : this.defaultStroke();
+  }
+  defaultStroke() { return 'Drive'; }
+  returnStroke(p) {
+    return this.clock - p.swing < .23 ? p.kind || this.defaultStroke() : 'Block';
   }
   serve(seat) {
     if (this.phase !== 'serve' || seat !== this.server) return;
@@ -50,7 +65,6 @@ export class Match {
   }
   strike(service) {
     const b = this.ball, p = this.pads[this.turn], dir = sign(this.turn);
-    const power = !service && this.clock - p.swing < 0.23;
     if (service) {
       const aim = this.size === 4 ? -0.27 : p.x * 0.48;
       b.vx = dir * (aim - dir * b.x) * 1.92;
@@ -59,13 +73,24 @@ export class Match {
       b.vy = (0.02 - b.y) / t + 4.85 * t;
       b.spin = 0;
     } else {
-      const offset = b.x - dir * p.x;
-      b.vz = -dir * (power ? 6.05 : 4.6);
-      const angle = Math.abs(b.x) < 0.01 && Math.abs(offset) < 0.01 ? dir * 0.16 : 0;
-      b.vx = -b.x * 0.86 + offset * 5.8 + dir * p.sweep * 0.32 + angle;
-      b.vy = (power ? 1.6 : 1.96) + (0.24 - b.y) * 2;
-      b.spin = -dir * (power ? 72 : 14);
-      b.sideSpin = p.sweep * 32;
+      const kind = this.returnStroke(p);
+      const block = kind === 'Block', push = kind === 'Push', loop = kind === 'Loop';
+      const smash = kind === 'Smash';
+      const x = dir * b.x;
+      const offset = x - p.x;
+      const { aim, intent, curve } = placement(x, offset, p.sweep, block ? 0 : p.angle, this.table.scale, !block);
+      const pace = block ? 4.6 : push ? 4.1 : loop ? 5.85 : smash ? this.smashSpeed() : 6.05;
+      const spin = block ? 14 : push ? -85 : loop ? 160 : smash ? 135 : 72;
+      const depth = push ? 1.98 : smash ? 2.5 : loop ? 2.34 : 2.29;
+      const time = depth / pace;
+      // Use the same launch angle on both ends, even in a wide doubles lane.
+      const centre = Math.abs(x) < .01 && Math.abs(offset) < .01 && !intent ? .16 : 0;
+      b.vx = dir * ((aim - x) / time + centre);
+      b.vz = -dir * pace;
+      b.vy = (.02 - b.y) / time + (5.6 + .00134 * spin * pace) * time;
+      b.spin = -dir * spin;
+      b.sideSpin = curve;
+      b.roll = 0;
     }
     this.hits++;
     p.hit = this.clock;
@@ -110,7 +135,7 @@ export class Match {
         this.landed?.(b);
       }
     }
-    if (dir * b.z >= 1.375) {
+    if (dir * b.z >= returnPlane) {
       if (this.bounces !== 1) return this.point(this.turn % 2, 'Long');
       // Height is assisted so touch and keyboard players only need to aim laterally.
       if (Math.abs(dir * b.x - this.pads[this.turn].x) > this.contactRadius())
@@ -118,15 +143,17 @@ export class Match {
       this.strike(false);
     }
   }
+  smashSpeed() { return 6.85; }
   contactRadius() { return .155; }
   paddleSpeed() { return 3.9; }
   advance(seconds) {
+    if (!(seconds > 0)) return;
     this.clock += seconds;
     for (const p of this.pads) {
       const distance = seconds * this.paddleSpeed(p);
       const dx = clamp(p.target - p.x, -distance, distance);
       p.x += dx;
-      p.sweep += (dx / seconds - p.sweep) * Math.min(1, seconds * 14);
+      p.sweep += (dx / seconds - p.sweep) * (1 - Math.exp(-seconds * 17));
     }
     if (this.phase === 'break' && this.clock >= this.until) this.reset();
     if (this.phase === 'serve' && this.clock >= this.until) this.serve(this.server);
@@ -135,20 +162,32 @@ export class Match {
       this.ball.y = 0.29 + 0.94 * f * (1 - f);
       if (f >= 1) this.strike(true);
     } else if (this.phase === 'live') {
-      this.acc = (this.acc || 0) + seconds * 0.68;
+      this.acc += seconds * roomSpeed;
       while (this.acc >= dt && this.phase === 'live') {
         this.acc -= dt;
         this.step();
       }
     }
   }
-  frame() {
-    const round = n => Math.round(n * 1000) / 1000;
+  motionFrame() {
     const b = this.ball;
-    return { type: 'frame', t: round(this.clock), phase: this.phase, score: this.score,
-      turn: this.turn, server: this.server, hits: this.hits, reason: this.reason,
-      winner: this.winner, left: round(Math.max(0, this.until - this.clock)),
+    return { t: round(this.clock), left: round(Math.max(0, this.until - this.clock)),
       ball: [round(b.x), round(b.y), round(b.z)],
-      pads: this.pads.map(p => [round(p.x), round(p.hit), round(p.swing)]) };
+      pads: this.pads.map(p => [round(p.x), round(p.hit), round(p.swing)]),
+      v: this.phase === 'live' ? [round(b.vx), round(b.vy), round(b.vz),
+        Math.round(b.spin), Math.round(b.sideSpin), Math.round(b.roll || 0),
+        this.bounces, Math.round(this.acc * 10000)] : undefined };
+  }
+  // WebSockets deliver in order. Only share a baseline within the same
+  // flight segment. A bounce, hit, flip or phase change sends all state.
+  motionKey() {
+    if (this.phase === 'draft' || this.phase === 'done') return null;
+    return [this.phase, this.hits, this.turn, this.bounces, this.net,
+      ...this.pads.map(p => p.face)].join('/');
+  }
+  frame() {
+    return { type: 'frame', phase: this.phase, score: this.score,
+      turn: this.turn, server: this.server, hits: this.hits, reason: this.reason,
+      winner: this.winner, ...this.motionFrame() };
   }
 }
