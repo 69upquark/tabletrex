@@ -34,48 +34,40 @@ const CATEGORY_CARDS = [
   {
     id: 'blades',
     label: 'Blades',
-    img: '/images/pro-blade.webp',
-    alt: 'Pro table tennis blades',
+    img: '/images/products/tt-but-063-butterfly-viscaria-fl.webp',
+    alt: 'Butterfly Viscaria FL pro table tennis blade',
     href: '/products?category=Blades',
     featured: true,
   },
   {
     id: 'rubbers',
     label: 'Rubbers',
-    img: '/images/red-rubber.webp',
-    alt: 'ITTF-approved table tennis rubbers',
+    img: '/images/products/tt-but-039-butterfly-tenergy-05.webp',
+    alt: 'Butterfly Tenergy 05 ITTF-approved table tennis rubber',
     href: '/products?category=Rubbers',
-    featured: false,
-  },
-  {
-    id: 'long-pips',
-    label: 'Long Pips',
-    img: '/images/black-rubber.webp',
-    alt: 'Long pips and tacky rubbers',
-    href: '/collections/saviga-table-tennis-india',
     featured: false,
   },
   {
     id: 'custom-bats',
     label: 'Custom Bats',
-    img: '/images/custom-racket.webp',
-    alt: 'Custom VOC-free glued rackets',
+    img: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp',
+    alt: 'Butterfly Timo Boll ALC custom racket blade',
     href: '/builder',
     featured: false,
   },
   {
     id: 'balls',
     label: '3-Star Balls',
-    img: '/images/category-balls.webp',
-    alt: '3-Star 40+ ABS competition balls',
+    img: '/images/products/tt-yin-477-yinhe-40-blade.webp',
+    alt: 'Yinhe Y40+ 3-Star ABS+ competition table tennis balls',
     href: '/products?category=Plastic+Balls',
     featured: false,
   },
   {
     id: 'care-glue',
-    label: 'Care & Glue',
-    img: '/images/category-accessories.webp',
-    alt: 'Rubber cleaner, VOC-free glue & edge tape',
+    label: 'Care & Tape',
+    img: '/images/products/tt-but-089-butterfly-wb-protector-10-mm-side-tap.webp',
+    alt: 'Butterfly protector edge tape and racket care',
     href: '/products?category=Care+%26+Glue',
     featured: false,
   },
@@ -85,7 +77,6 @@ const NEW_HEAT_TABS = [
   { id: 'All', label: 'All' },
   { id: 'Rubbers', label: 'Rubbers' },
   { id: 'Blades', label: 'Blades' },
-  { id: 'Long Pips', label: 'Long Pips' },
   { id: 'Butterfly', label: 'Butterfly' },
   { id: 'Nittaku', label: 'Nittaku' },
   { id: 'Yasaka', label: 'Yasaka' },
@@ -162,10 +153,22 @@ const ALL_BRANDS = [
 ];
 
 const TRUST_ITEMS = [
-  { title: 'Hologram Proof', sub: 'Live WhatsApp photo before dispatch' },
-  { title: '₹150 Flat Shipping', sub: '4–5 days insured Pan-India courier' },
-  { title: 'Free VOC-Free Gluing', sub: 'On custom blade + rubber setups' },
-  { title: 'GST Tax Invoice', sub: '7-day mail returns & live tracking' },
+  {
+    title: 'Authentic Hologram Proof',
+    sub: 'ITTF-approved table tennis blades & rubbers with live WhatsApp verification photos before dispatch from Pune.',
+  },
+  {
+    title: '₹200 Flat Shipping India',
+    sub: '4–5 day insured Pan-India delivery from Pune to Mumbai, Bengaluru, Delhi & beyond.',
+  },
+  {
+    title: 'Assembly Available',
+    sub: 'Precision custom table tennis bat gluing & edge taping available for blades and rubbers.',
+  },
+  {
+    title: 'Free Gifts on Each Purchase',
+    sub: 'Complimentary gift with every TableTrex India order, plus 7-day returns & live tracking.',
+  },
 ];
 
 export default function HomeClient() {
@@ -206,15 +209,6 @@ export default function HomeClient() {
         ALL_PRODUCTS.find((p) => p.id === id)
       ).filter(Boolean);
     }
-    if (activeTab === 'Long Pips') {
-      return inStockProducts
-        .filter((p) =>
-          /pip|anti|feint|fient|grass|saviga|dawei|neubauer|killer|kamikaze|388d|spike|phantom|curl/i.test(
-            `${p.name} ${p.specs || ''}`
-          )
-        )
-        .slice(0, 8);
-    }
     if (activeTab === 'Rubbers' || activeTab === 'Blades') {
       return inStockProducts
         .filter((p) => p.category === activeTab)
@@ -229,7 +223,6 @@ export default function HomeClient() {
 
   const newHeatViewAllHref = useMemo(() => {
     if (activeTab === 'All') return '/products';
-    if (activeTab === 'Long Pips') return '/collections/saviga-table-tennis-india';
     if (activeTab === 'Rubbers' || activeTab === 'Blades') {
       return `/products?category=${encodeURIComponent(activeTab)}`;
     }

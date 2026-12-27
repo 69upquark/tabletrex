@@ -453,6 +453,16 @@ async function persistTelemetryAndNotify(env, payload, visitorHash, nowMs, dayIs
               ref
             )
         );
+        if (promoCode) {
+          await ensureCouponsTable(db);
+          statements.push(
+            db
+              .prepare(
+                `UPDATE coupons SET used_count = COALESCE(used_count, 0) + 1, updated_at = ?2 WHERE code = ?1`
+              )
+              .bind(normalizeCouponCode(promoCode), nowMs)
+          );
+        }
       }
 
       notifySummary = {
@@ -1142,6 +1152,115 @@ function mapAdminSaleRow(s) {
 }
 
 const VALID_COLOR_KEYS = new Set(['red', 'black', 'green', 'blue', 'violet']);
+const COUPON_CODE_REGEX = /^[A-Z0-9_-]{2,32}$/;
+const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+
+function normalizeCouponCode(raw) {
+  return String(raw || '')
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, '');
+}
+
+async function ensureCouponsTable(db) {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS coupons (
+        code TEXT PRIMARY KEY,
+        discount_type TEXT NOT NULL,
+        discount_value REAL NOT NULL,
+        min_order_inr REAL DEFAULT 0,
+        max_discount_inr REAL DEFAULT 0,
+        usage_limit INTEGER DEFAULT 0,
+        used_count INTEGER DEFAULT 0,
+        expires_at TEXT,
+        active INTEGER DEFAULT 1,
+        note TEXT,
+        created_at INTEGER NOT NULL,
+        updated_at INTEGER NOT NULL
+      )`
+    )
+    .run();
+
+  await db
+    .prepare(
+      `INSERT OR IGNORE INTO coupons (
+        code, discount_type, discount_value, min_order_inr, max_discount_inr,
+        usage_limit, used_count, expires_at, active, note, created_at, updated_at
+      ) VALUES (
+        'TTXCLUB5', 'percent', 5, 10000, 0,
+        0, 0, NULL, 1, 'Default club & combo discount (5% off orders ≥ ₹10,000)', ?1, ?1
+      )`
+    )
+    .bind(Date.now())
+    .run();
+}
+
+function mapCouponRow(c) {
+  return {
+    code: c.code,
+    discountType: c.discount_type === 'fixed' ? 'fixed' : 'percent',
+    discountValue: Number(c.discount_value) || 0,
+    minOrderInr: Number(c.min_order_inr) || 0,
+    maxDiscountInr: Number(c.max_discount_inr) || 0,
+    usageLimit: Number(c.usage_limit) || 0,
+    usedCount: Number(c.used_count) || 0,
+    expiresAt: c.expires_at || '',
+    active: Boolean(c.active),
+    note: c.note || '',
+    createdAt: Number(c.created_at) || 0,
+    updatedAt: Number(c.updated_at) || 0,
+  };
+}
+
+function evaluateCoupon(row, subtotalInr, nowMs = Date.now()) {
+  if (!row) {
+    return { valid: false, error: 'Coupon code not found.' };
+  }
+  const coupon = mapCouponRow(row);
+  if (!coupon.active) {
+    return { valid: false, error: `Coupon ${coupon.code} is currently paused.` };
+  }
+  const todayIst = getIstDay(nowMs);
+  if (coupon.expiresAt && ISO_DATE_REGEX.test(coupon.expiresAt) && coupon.expiresAt < todayIst) {
+    return { valid: false, error: `Coupon ${coupon.code} expired on ${coupon.expiresAt}.` };
+  }
+  if (coupon.usageLimit > 0 && coupon.usedCount >= coupon.usageLimit) {
+    return { valid: false, error: `Coupon ${coupon.code} has reached its usage limit.` };
+  }
+  const subtotal = Math.max(0, toFiniteNumber(subtotalInr, 0));
+  if (coupon.minOrderInr > 0 && subtotal < coupon.minOrderInr) {
+    return {
+      valid: false,
+      error: `Add ₹${Math.ceil(coupon.minOrderInr - subtotal).toLocaleString('en-IN')} more to unlock ${coupon.code} (min order ₹${coupon.minOrderInr.toLocaleString('en-IN')}).`,
+      minOrderInr: coupon.minOrderInr,
+    };
+  }
+  let discountAmount =
+    coupon.discountType === 'fixed'
+      ? Math.round(coupon.discountValue)
+      : Math.round((subtotal * coupon.discountValue) / 100);
+  if (coupon.discountType === 'percent' && coupon.maxDiscountInr > 0) {
+    discountAmount = Math.min(discountAmount, Math.round(coupon.maxDiscountInr));
+  }
+  discountAmount = Math.max(0, Math.min(discountAmount, Math.round(subtotal)));
+  const summary =
+    coupon.discountType === 'fixed'
+      ? `₹${coupon.discountValue.toLocaleString('en-IN')} OFF`
+      : `${coupon.discountValue}% OFF${coupon.maxDiscountInr > 0 ? ` (up to ₹${coupon.maxDiscountInr.toLocaleString('en-IN')})` : ''}`;
+  return {
+    valid: true,
+    coupon: {
+      code: coupon.code,
+      discountType: coupon.discountType,
+      discountValue: coupon.discountValue,
+      minOrderInr: coupon.minOrderInr,
+      maxDiscountInr: coupon.maxDiscountInr,
+      discountAmount,
+      message: `✓ ${coupon.code} applied — ${summary}!`,
+    },
+  };
+}
 
 async function handleAdminRoute(request, env, pathname, method) {
   if (!env?.DB) {
@@ -1153,18 +1272,21 @@ async function handleAdminRoute(request, env, pathname, method) {
     return jsonResponse({ ok: false, error: 'Invalid admin PIN' }, 401, request);
   }
 
-  // GET /api/admin — fetch full shared inventory + sales + incoming web orders + reviews
+  // GET /api/admin — fetch full shared inventory + sales + incoming web orders + reviews + coupons
   if (pathname === '/api/admin' && method === 'GET') {
-    const [invRes, salesRes, ordersRes, reviewsRes] = await Promise.all([
+    await ensureCouponsTable(env.DB);
+    const [invRes, salesRes, ordersRes, reviewsRes, couponsRes] = await Promise.all([
       env.DB.prepare(`SELECT * FROM admin_inventory ORDER BY sort_order ASC, brand ASC, name ASC`).all(),
       env.DB.prepare(`SELECT * FROM admin_sales ORDER BY sold_at DESC LIMIT 2000`).all(),
       env.DB.prepare(`SELECT * FROM orders ORDER BY ts DESC LIMIT 200`).all(),
       env.DB.prepare(`SELECT * FROM reviews ORDER BY created_at DESC LIMIT 200`).all(),
+      env.DB.prepare(`SELECT * FROM coupons ORDER BY active DESC, created_at DESC`).all(),
     ]);
     const invRows = Array.isArray(invRes?.results) ? invRes.results : [];
     const saleRows = Array.isArray(salesRes?.results) ? salesRes.results : [];
     const orderRows = Array.isArray(ordersRes?.results) ? ordersRes.results : [];
     const reviewRows = Array.isArray(reviewsRes?.results) ? reviewsRes.results : [];
+    const couponRows = Array.isArray(couponsRes?.results) ? couponsRes.results : [];
     return jsonResponse(
       {
         ok: true,
@@ -1213,6 +1335,7 @@ async function handleAdminRoute(request, env, pathname, method) {
           approved: Boolean(r.approved),
           createdAt: Number(r.created_at) || 0,
         })),
+        coupons: couponRows.map(mapCouponRow),
         serverTime: Date.now(),
       },
       200,
@@ -1719,6 +1842,102 @@ async function handleAdminRoute(request, env, pathname, method) {
     );
   }
 
+  // POST /api/admin/coupon — create or update a custom storefront coupon
+  if (pathname === '/api/admin/coupon' && method === 'POST') {
+    await ensureCouponsTable(env.DB);
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+    const body = parsed.data || {};
+    const code = normalizeCouponCode(body.code);
+    if (!COUPON_CODE_REGEX.test(code)) {
+      return jsonResponse(
+        { ok: false, error: 'Coupon code must be 2–32 characters (letters, numbers, - or _).' },
+        400,
+        request
+      );
+    }
+    const discountType = body.discountType === 'fixed' ? 'fixed' : 'percent';
+    const discountValue = toFiniteNumber(body.discountValue, 0);
+    if (discountType === 'percent' && (discountValue <= 0 || discountValue > 90)) {
+      return jsonResponse({ ok: false, error: 'Percentage discount must be between 1 and 90.' }, 400, request);
+    }
+    if (discountType === 'fixed' && discountValue <= 0) {
+      return jsonResponse({ ok: false, error: 'Fixed discount must be greater than ₹0.' }, 400, request);
+    }
+    const minOrderInr = Math.max(0, toFiniteNumber(body.minOrderInr, 0));
+    const maxDiscountInr = discountType === 'percent' ? Math.max(0, toFiniteNumber(body.maxDiscountInr, 0)) : 0;
+    const usageLimit = Math.max(0, Math.floor(toFiniteNumber(body.usageLimit, 0)));
+    const expiresRaw = cleanStr(body.expiresAt, 16) || '';
+    if (expiresRaw && !ISO_DATE_REGEX.test(expiresRaw)) {
+      return jsonResponse({ ok: false, error: 'Expiry date must be YYYY-MM-DD.' }, 400, request);
+    }
+    const active = body.active === false ? 0 : 1;
+    const note = cleanStr(body.note, 200) || '';
+    const nowMs = Date.now();
+
+    await env.DB.prepare(
+      `INSERT INTO coupons (
+        code, discount_type, discount_value, min_order_inr, max_discount_inr,
+        usage_limit, used_count, expires_at, active, note, created_at, updated_at
+      ) VALUES (?1, ?2, ?3, ?4, ?5, ?6, 0, ?7, ?8, ?9, ?10, ?10)
+      ON CONFLICT(code) DO UPDATE SET
+        discount_type = excluded.discount_type,
+        discount_value = excluded.discount_value,
+        min_order_inr = excluded.min_order_inr,
+        max_discount_inr = excluded.max_discount_inr,
+        usage_limit = excluded.usage_limit,
+        expires_at = excluded.expires_at,
+        active = excluded.active,
+        note = excluded.note,
+        updated_at = excluded.updated_at`
+    )
+      .bind(code, discountType, discountValue, minOrderInr, maxDiscountInr, usageLimit, expiresRaw || null, active, note, nowMs)
+      .run();
+
+    const row = await env.DB.prepare(`SELECT * FROM coupons WHERE code = ?1`).bind(code).first();
+    return jsonResponse({ ok: true, coupon: row ? mapCouponRow(row) : null }, 200, request, {
+      'Cache-Control': 'no-store',
+    });
+  }
+
+  // PATCH /api/admin/coupon — toggle active status or update a coupon field
+  if (pathname === '/api/admin/coupon' && method === 'PATCH') {
+    await ensureCouponsTable(env.DB);
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+    const code = normalizeCouponCode(parsed.data?.code);
+    if (!COUPON_CODE_REGEX.test(code)) {
+      return jsonResponse({ ok: false, error: 'Valid coupon code is required.' }, 400, request);
+    }
+    const active = parsed.data?.active ? 1 : 0;
+    const upd = await env.DB.prepare(`UPDATE coupons SET active = ?1, updated_at = ?2 WHERE code = ?3`)
+      .bind(active, Date.now(), code)
+      .run();
+    if (!upd.meta || upd.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Coupon not found.' }, 404, request);
+    }
+    const row = await env.DB.prepare(`SELECT * FROM coupons WHERE code = ?1`).bind(code).first();
+    return jsonResponse({ ok: true, coupon: row ? mapCouponRow(row) : null }, 200, request, {
+      'Cache-Control': 'no-store',
+    });
+  }
+
+  // DELETE /api/admin/coupon — delete a custom coupon permanently
+  if (pathname === '/api/admin/coupon' && method === 'DELETE') {
+    await ensureCouponsTable(env.DB);
+    const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
+    if (parsed.error) return jsonResponse({ ok: false, error: parsed.error }, parsed.status, request);
+    const code = normalizeCouponCode(parsed.data?.code);
+    if (!COUPON_CODE_REGEX.test(code)) {
+      return jsonResponse({ ok: false, error: 'Valid coupon code is required.' }, 400, request);
+    }
+    const del = await env.DB.prepare(`DELETE FROM coupons WHERE code = ?1`).bind(code).run();
+    if (!del.meta || del.meta.changes === 0) {
+      return jsonResponse({ ok: false, error: 'Coupon not found.' }, 404, request);
+    }
+    return jsonResponse({ ok: true, deletedCode: code }, 200, request, { 'Cache-Control': 'no-store' });
+  }
+
   // POST /api/admin/pin — change shared PIN across devices
   if (pathname === '/api/admin/pin' && method === 'POST') {
     const parsed = await readBoundedJson(request, MAX_BODY_CHARS);
@@ -2020,6 +2239,23 @@ export default {
         return jsonResponse({ ok: true, stock }, 200, request, {
           'Cache-Control': 'public, max-age=60',
         });
+      }
+
+      if (pathname === '/api/coupons/validate') {
+        if (method !== 'GET') {
+          return jsonResponse({ ok: false, error: 'Method not allowed' }, 405, request, { Allow: 'GET, OPTIONS' });
+        }
+        await ensureCouponsTable(env.DB);
+        const code = normalizeCouponCode(url.searchParams.get('code'));
+        const subtotal = Math.max(0, toFiniteNumber(url.searchParams.get('subtotal'), 0));
+        if (!COUPON_CODE_REGEX.test(code)) {
+          return jsonResponse({ ok: true, valid: false, error: 'Please enter a valid coupon code.' }, 200, request, {
+            'Cache-Control': 'no-store',
+          });
+        }
+        const row = await env.DB.prepare(`SELECT * FROM coupons WHERE code = ?1`).bind(code).first();
+        const evaluation = evaluateCoupon(row, subtotal, Date.now());
+        return jsonResponse({ ok: true, ...evaluation }, 200, request, { 'Cache-Control': 'no-store' });
       }
 
       if (pathname === '/api/admin' || pathname.startsWith('/api/admin/')) {

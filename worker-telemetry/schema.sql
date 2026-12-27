@@ -120,3 +120,27 @@ INSERT OR IGNORE INTO admin_settings (key, value) VALUES ('admin_pin', '2026');
 
 CREATE INDEX IF NOT EXISTS idx_admin_inventory_order ON admin_inventory (sort_order, brand);
 CREATE INDEX IF NOT EXISTS idx_admin_sales_sold_at ON admin_sales (sold_at DESC);
+
+-- Custom Storefront Coupons (managed from /admin, validated via /api/coupons/validate)
+CREATE TABLE IF NOT EXISTS coupons (
+  code TEXT PRIMARY KEY,
+  discount_type TEXT NOT NULL,
+  discount_value REAL NOT NULL,
+  min_order_inr REAL DEFAULT 0,
+  max_discount_inr REAL DEFAULT 0,
+  usage_limit INTEGER DEFAULT 0,
+  used_count INTEGER DEFAULT 0,
+  expires_at TEXT,
+  active INTEGER DEFAULT 1,
+  note TEXT,
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL
+);
+
+INSERT OR IGNORE INTO coupons (
+  code, discount_type, discount_value, min_order_inr, max_discount_inr,
+  usage_limit, used_count, expires_at, active, note, created_at, updated_at
+) VALUES (
+  'TTXCLUB5', 'percent', 5, 10000, 0,
+  0, 0, NULL, 1, 'Default club & combo discount (5% off orders ≥ ₹10,000)', 1766860000000, 1766860000000
+);

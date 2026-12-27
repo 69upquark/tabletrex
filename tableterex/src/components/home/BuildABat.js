@@ -30,9 +30,19 @@ const SLOT_CONFIG = [
   },
 ];
 
+const DEFAULT_IDS = {
+  blade: 'tt-but-065',
+  fh: 'tt-but-039',
+  bh: 'tt-but-032',
+};
+
 export default function BuildABat() {
   const [activeSlot, setActiveSlot] = useState('blade');
-  const [selected, setSelected] = useState({ blade: null, fh: null, bh: null });
+  const [selected, setSelected] = useState(() => ({
+    blade: ALL_PRODUCTS.find((p) => p.id === DEFAULT_IDS.blade) || null,
+    fh: ALL_PRODUCTS.find((p) => p.id === DEFAULT_IDS.fh) || null,
+    bh: ALL_PRODUCTS.find((p) => p.id === DEFAULT_IDS.bh) || null,
+  }));
   const [added, setAdded] = useState(false);
   const [, setCart] = usePersistentCart();
 
@@ -78,7 +88,7 @@ export default function BuildABat() {
       bhRubber: selected.bh,
       fhColor: 'Red',
       bhColor: 'Black',
-      assemblyLabel: 'Custom Bat · Free VOC-Free Assembly',
+      assemblyLabel: 'Custom Bat · Assembly Available',
     });
     setCart((prev) => items.reduce((acc, item) => addProductToCart(acc, item, 1), prev));
     trackEvent('add_to_cart', {
@@ -105,7 +115,7 @@ export default function BuildABat() {
           <div>
             <h2 className="db-section-title">Build a bat.</h2>
             <p className="db-section-sub">
-              Wholesale-direct INR prices. Free VOC-free gluing &amp; edge tape on full builds.
+              Wholesale-direct INR prices. Custom blade &amp; rubber assembly available on full builds.
             </p>
           </div>
           <Link href="/builder" className="db-view-all">
@@ -212,9 +222,9 @@ export default function BuildABat() {
                 </span>
                 <span className="db-builder-cta-sub">
                   {isComplete
-                    ? `Free VOC-free gluing · Save ${formatINR(Math.max(0, totalMrp - total))}`
+                    ? `Assembly available · Save ${formatINR(Math.max(0, totalMrp - total))}`
                     : chosenList.length > 0
-                      ? 'Pick remaining slots for free gluing'
+                      ? 'Pick remaining slots for assembly'
                       : 'Pick a piece to start'}
                 </span>
               </div>

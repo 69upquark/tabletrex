@@ -235,8 +235,8 @@ export default function FloatingConcierge() {
           .trex-concierge-anchor {
             position: fixed;
             right: 16px;
-            bottom: 16px;
-            z-index: 950;
+            bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+            z-index: 990;
             max-width: calc(100vw - 32px);
           }
           .trex-concierge-pill {
@@ -255,6 +255,7 @@ export default function FloatingConcierge() {
             white-space: nowrap;
             box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
             backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
             cursor: pointer;
           }
           .trex-pill-desktop {
@@ -264,32 +265,21 @@ export default function FloatingConcierge() {
           }
           .trex-bubble-mobile {
             display: none;
-            position: relative;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
           }
           @media (max-width: 640px) {
             .trex-concierge-anchor {
               right: 14px;
-              bottom: 14px;
+              bottom: calc(14px + env(safe-area-inset-bottom, 0px));
             }
             .trex-concierge-pill {
-              width: 44px;
-              height: 44px;
-              min-width: 44px;
-              min-height: 44px;
-              flex-shrink: 0;
-              padding: 0;
-              border-radius: 999px;
+              padding: 9px 14px 9px 11px;
+              font-size: 0.72rem;
+              gap: 7px;
               box-shadow: 0 10px 26px rgba(0, 0, 0, 0.38);
             }
             .trex-pill-desktop {
-              display: none;
-            }
-            .trex-bubble-mobile {
               display: inline-flex;
+              gap: 7px;
             }
           }
         `}</style>
@@ -345,7 +335,7 @@ export default function FloatingConcierge() {
       style={{
         position: 'fixed',
         right: '16px',
-        bottom: '16px',
+        bottom: 'calc(16px + env(safe-area-inset-bottom, 0px))',
         zIndex: 1050,
         width: 'min(340px, calc(100vw - 32px))',
         maxWidth: '340px',

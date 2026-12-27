@@ -16,34 +16,34 @@ const SETUP_DEFS = [
   {
     id: 'attack-edit',
     title: 'The Attack Edit',
-    heroImg: '/images/why-hero-racket.webp',
-    heroAlt: 'Butterfly ALC custom competition racket setup',
+    heroImg: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp',
+    heroAlt: 'Butterfly Timo Boll ALC FL pro table tennis blade',
     pieces: [
-      { id: 'tt-but-065', role: 'Blade', pin: { x: 52, y: 74 } },
-      { id: 'tt-but-039', role: 'Forehand', pin: { x: 42, y: 36 } },
-      { id: 'tt-but-032', role: 'Backhand', pin: { x: 64, y: 49 } },
+      { id: 'tt-but-065', role: 'Blade', pin: { x: 74, y: 74 } },
+      { id: 'tt-but-039', role: 'Forehand', pin: { x: 40, y: 38 } },
+      { id: 'tt-but-032', role: 'Backhand', pin: { x: 58, y: 54 } },
     ],
   },
   {
     id: 'carbon-edit',
     title: 'The Carbon Edit',
-    heroImg: '/images/custom-racket.webp',
-    heroAlt: 'High-speed carbon racket paired with spin rubbers',
+    heroImg: '/images/products/tt-don-188-donic-original-carbospeed.webp',
+    heroAlt: 'Donic Original Carbospeed offensive carbon blade',
     pieces: [
-      { id: 'tt-don-188', role: 'Blade', pin: { x: 67, y: 69 } },
-      { id: 'tt-yas-354', role: 'Forehand', pin: { x: 35, y: 38 } },
-      { id: 'tt-don-151', role: 'Backhand', pin: { x: 54, y: 46 } },
+      { id: 'tt-don-188', role: 'Blade', pin: { x: 76, y: 74 } },
+      { id: 'tt-yas-354', role: 'Forehand', pin: { x: 38, y: 38 } },
+      { id: 'tt-don-151', role: 'Backhand', pin: { x: 54, y: 52 } },
     ],
   },
   {
-    id: 'defender-edit',
-    title: 'The Defender Edit',
-    heroImg: '/images/pro-blade.webp',
-    heroAlt: 'Modern defender table tennis blade and long pips combo',
+    id: 'control-edit',
+    title: 'The Control Edit',
+    heroImg: '/images/products/tt-but-052-butterfly-diode-v.webp',
+    heroAlt: 'Butterfly Diode V control blade setup',
     pieces: [
-      { id: 'tt-but-052', role: 'Blade', pin: { x: 32, y: 72 } },
-      { id: 'tt-but-024', role: 'Forehand', pin: { x: 55, y: 36 } },
-      { id: 'tt-but-025', role: 'Backhand (Pips)', pin: { x: 70, y: 48 } },
+      { id: 'tt-but-052', role: 'Blade', pin: { x: 76, y: 74 } },
+      { id: 'tt-but-024', role: 'Forehand', pin: { x: 38, y: 38 } },
+      { id: 'tt-but-034', role: 'Backhand', pin: { x: 56, y: 52 } },
     ],
   },
 ];
@@ -118,7 +118,7 @@ export default function SetupSpotlight() {
       bhRubber,
       fhColor: 'Red',
       bhColor: 'Black',
-      assemblyLabel: `${current.title} · Free VOC-Free Assembly`,
+      assemblyLabel: `${current.title} · Assembly Available`,
     });
     setCart((prev) => items.reduce((acc, item) => addProductToCart(acc, item, 1), prev));
     trackEvent('add_to_cart', {
@@ -199,7 +199,7 @@ export default function SetupSpotlight() {
           <div className="db-spotlight-panel">
             <div>
               <h2 className="db-spotlight-heading">Setup check, done for you.</h2>
-              <p className="db-section-sub">Tap a pin, copy the whole bat — glued free.</p>
+              <p className="db-section-sub">Tap a pin, copy the whole bat — assembly available.</p>
             </div>
 
             <div className="db-spotlight-edit-row">
@@ -265,7 +265,7 @@ export default function SetupSpotlight() {
             </button>
 
             <div className="db-spotlight-savings">
-              You save {formatINR(current.savings)} on the full setup · Free VOC-free gluing
+              You save {formatINR(current.savings)} on the full setup · Assembly available
             </div>
           </div>
         </div>

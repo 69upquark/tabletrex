@@ -7,7 +7,7 @@ const WORKSHOP_FALLBACK_CARDS = [
   {
     id: 'ws-1',
     tag: 'WORKSHOP SETUP',
-    photo: '/images/why-hero-racket.webp',
+    photo: '/images/products/tt-but-065-butterfly-timoboll-alc-fl.webp',
     comment:
       'Timo Boll ALC paired with Dignics 09C and Tenergy 05 — sent with WhatsApp hologram proof and flush edge-tape gluing.',
     meta: 'Timo Boll ALC · Dignics 09C / Tenergy 05',
@@ -15,7 +15,7 @@ const WORKSHOP_FALLBACK_CARDS = [
   {
     id: 'ws-2',
     tag: 'PLAYER BUILD',
-    photo: '/images/custom-racket.webp',
+    photo: '/images/products/tt-nit-123-nittaku-fastarc-g1.webp',
     comment:
       'Fastarc G1 on Nittaku Acoustic, scale-matched and bubble-free with VOC-free latex glue before express dispatch.',
     meta: 'Nittaku Acoustic · Fastarc G1',
@@ -23,10 +23,10 @@ const WORKSHOP_FALLBACK_CARDS = [
   {
     id: 'ws-3',
     tag: 'ACADEMY ORDER',
-    photo: '/images/category-balls.webp',
+    photo: '/images/products/tt-yin-477-yinhe-40-blade.webp',
     comment:
-      'Club and academy batches shipped from Pune with GST tax invoices, fresh Japanese stock, and 4–5 day courier tracking.',
-    meta: 'Bulk Packs · GST Tax Invoice',
+      'Yinhe Y40+ 3-Star ABS+ packs shipped from Pune with GST tax invoices, fresh stock, and 4–5 day courier tracking.',
+    meta: 'Yinhe Y40+ 3-Star · Bulk Packs',
   },
 ];
 
@@ -67,7 +67,7 @@ export default function ReviewsStrip() {
 
   const FALLBACK_CHECKS = [
     { label: 'Hologram proof', pct: 100 },
-    { label: 'VOC-free gluing', pct: 100 },
+    { label: 'Assembly avail.', pct: 100 },
     { label: 'GST invoice', pct: 100 },
     { label: 'Insured shipping', pct: 100 },
   ];

@@ -13,7 +13,7 @@ const SLIDES = [
     line2: 'DIRECT GEAR',
     metaTopLeft: 'Up to 49% Off MRP',
     metaTopRight: 'Zero Codes Needed',
-    metaBottom: 'Free VOC-Free Gluing · 4–5 Day Pan-India Dispatch',
+    metaBottom: 'Assembly Available · ₹200 Flat Pan-India Dispatch',
     offerLabel: 'UP TO',
     offerNum: '49',
     offerUnitTop: '%',

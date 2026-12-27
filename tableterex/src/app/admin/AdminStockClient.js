@@ -13,9 +13,22 @@ import './admin.css';
 const STORAGE_KEYS = {
   inventory: 'tabletrex_admin_inventory_v1',
   sales: 'tabletrex_admin_sales_v1',
+  coupons: 'tabletrex_admin_coupons_v1',
   pin: 'tabletrex_admin_pin_v1',
   sessionPin: 'tabletrex_admin_session_pin_v1',
   actor: 'tabletrex_admin_actor_v1',
+};
+
+const EMPTY_COUPON_FORM = {
+  code: '',
+  discountType: 'percent',
+  discountValue: 10,
+  minOrderInr: 0,
+  maxDiscountInr: 0,
+  usageLimit: 0,
+  expiresAt: '',
+  active: true,
+  note: '',
 };
 
 const DEFAULT_PIN = '';
@@ -115,6 +128,11 @@ export default function AdminStockClient() {
   const [sales, setSales] = useState([]);
   const [orders, setOrders] = useState([]);
   const [reviews, setReviews] = useState([]);
+  const [coupons, setCoupons] = useState([]);
+  const [couponForm, setCouponForm] = useState(EMPTY_COUPON_FORM);
+  const [editingCouponCode, setEditingCouponCode] = useState('');
+  const [savingCoupon, setSavingCoupon] = useState(false);
+  const [updatingCouponCode, setUpdatingCouponCode] = useState('');
   const [orderStatusFilter, setOrderStatusFilter] = useState('All');
   const [updatingOrderId, setUpdatingOrderId] = useState(null);
   const [updatingReviewId, setUpdatingReviewId] = useState(null);
@@ -229,6 +247,7 @@ export default function AdminStockClient() {
         setSales(Array.isArray(data.sales) ? data.sales : []);
         setOrders(Array.isArray(data.orders) ? data.orders : []);
         setReviews(Array.isArray(data.reviews) ? data.reviews : []);
+        setCoupons(Array.isArray(data.coupons) ? data.coupons : []);
         setCloudSynced(true);
         return { mode: 'cloud', inventory: hydrated };
       } catch {
@@ -251,12 +270,15 @@ export default function AdminStockClient() {
         const sessionPin = window.sessionStorage.getItem(STORAGE_KEYS.sessionPin) || '';
         const rawInv = window.localStorage.getItem(STORAGE_KEYS.inventory);
         const rawSales = window.localStorage.getItem(STORAGE_KEYS.sales);
+        const rawCoupons = window.localStorage.getItem(STORAGE_KEYS.coupons);
         const localInv = rawInv ? hydrateSavedInventory(JSON.parse(rawInv)) : buildSeedInventory();
         const localSales = rawSales ? JSON.parse(rawSales) : [];
+        const localCoupons = rawCoupons ? JSON.parse(rawCoupons) : [];
 
         if (!cancelled) {
           setInventory(Array.isArray(localInv) && localInv.length ? localInv : buildSeedInventory());
           if (Array.isArray(localSales)) setSales(localSales);
+          if (Array.isArray(localCoupons)) setCoupons(localCoupons);
         }
 
         if (sessionPin) {
@@ -783,6 +805,175 @@ export default function AdminStockClient() {
     } finally {
       setUpdatingReviewId(null);
     }
+  };
+
+  const persistLocalCoupons = (nextList) => {
+    try {
+      window.localStorage.setItem(STORAGE_KEYS.coupons, JSON.stringify(nextList));
+    } catch {
+      // Ignore quota errors
+    }
+  };
+
+  const handleSaveCoupon = async (e) => {
+    e.preventDefault();
+    const code = String(couponForm.code || '')
+      .trim()
+      .toUpperCase()
+      .replace(/\s+/g, '');
+    if (!/^[A-Z0-9_-]{2,32}$/.test(code)) {
+      showToast('Code must be 2–32 chars (letters, numbers, - or _)');
+      return;
+    }
+    const discountType = couponForm.discountType === 'fixed' ? 'fixed' : 'percent';
+    const discountValue = Number(couponForm.discountValue) || 0;
+    if (discountType === 'percent' && (discountValue <= 0 || discountValue > 90)) {
+      showToast('Percent discount must be between 1 and 90');
+      return;
+    }
+    if (discountType === 'fixed' && discountValue <= 0) {
+      showToast('Flat discount must be greater than ₹0');
+      return;
+    }
+
+    const payload = {
+      code,
+      discountType,
+      discountValue,
+      minOrderInr: Math.max(0, Number(couponForm.minOrderInr) || 0),
+      maxDiscountInr:
+        discountType === 'percent' ? Math.max(0, Number(couponForm.maxDiscountInr) || 0) : 0,
+      usageLimit: Math.max(0, Math.floor(Number(couponForm.usageLimit) || 0)),
+      expiresAt: String(couponForm.expiresAt || '').trim(),
+      active: Boolean(couponForm.active),
+      note: String(couponForm.note || '').trim(),
+    };
+
+    if (!cloudSynced || !activePin) {
+      const localItem = { ...payload, usedCount: 0, createdAt: Date.now(), updatedAt: Date.now() };
+      const next = [localItem, ...coupons.filter((c) => c.code !== code)];
+      setCoupons(next);
+      persistLocalCoupons(next);
+      setCouponForm(EMPTY_COUPON_FORM);
+      setEditingCouponCode('');
+      showToast(`Saved coupon ${code} (local preview)`);
+      return;
+    }
+
+    setSavingCoupon(true);
+    try {
+      const res = await fetch('/api/admin/coupon', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok && data?.coupon) {
+        setCoupons((prev) => [data.coupon, ...prev.filter((c) => c.code !== data.coupon.code)]);
+        setCouponForm(EMPTY_COUPON_FORM);
+        setEditingCouponCode('');
+        showToast(editingCouponCode ? `Updated coupon ${data.coupon.code}` : `Created coupon ${data.coupon.code}`);
+      } else {
+        showToast(data?.error || 'Could not save coupon');
+      }
+    } catch {
+      showToast('Network error saving coupon');
+    } finally {
+      setSavingCoupon(false);
+    }
+  };
+
+  const handleToggleCoupon = async (coupon) => {
+    const nextActive = !coupon.active;
+    if (!cloudSynced || !activePin) {
+      const next = coupons.map((c) =>
+        c.code === coupon.code ? { ...c, active: nextActive, updatedAt: Date.now() } : c
+      );
+      setCoupons(next);
+      persistLocalCoupons(next);
+      showToast(`${coupon.code} ${nextActive ? 'activated' : 'paused'} (local preview)`);
+      return;
+    }
+    setUpdatingCouponCode(coupon.code);
+    try {
+      const res = await fetch('/api/admin/coupon', {
+        method: 'PATCH',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify({ code: coupon.code, active: nextActive }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.ok && data?.coupon) {
+        setCoupons((prev) => prev.map((c) => (c.code === coupon.code ? data.coupon : c)));
+        showToast(`${coupon.code} ${nextActive ? 'activated' : 'paused'}`);
+      } else {
+        showToast(data?.error || 'Could not update coupon');
+      }
+    } catch {
+      showToast('Network error updating coupon');
+    } finally {
+      setUpdatingCouponCode('');
+    }
+  };
+
+  const handleDeleteCoupon = async (code) => {
+    if (!window.confirm(`Delete coupon "${code}" permanently?`)) return;
+    if (!cloudSynced || !activePin) {
+      const next = coupons.filter((c) => c.code !== code);
+      setCoupons(next);
+      persistLocalCoupons(next);
+      if (editingCouponCode === code) {
+        setEditingCouponCode('');
+        setCouponForm(EMPTY_COUPON_FORM);
+      }
+      showToast(`Deleted coupon ${code} (local preview)`);
+      return;
+    }
+    setUpdatingCouponCode(code);
+    try {
+      const res = await fetch('/api/admin/coupon', {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Admin-Pin': activePin,
+        },
+        body: JSON.stringify({ code }),
+      });
+      if (res.ok) {
+        setCoupons((prev) => prev.filter((c) => c.code !== code));
+        if (editingCouponCode === code) {
+          setEditingCouponCode('');
+          setCouponForm(EMPTY_COUPON_FORM);
+        }
+        showToast(`Deleted coupon ${code}`);
+      } else {
+        showToast('Could not delete coupon');
+      }
+    } catch {
+      showToast('Network error deleting coupon');
+    } finally {
+      setUpdatingCouponCode('');
+    }
+  };
+
+  const handleEditCoupon = (coupon) => {
+    setEditingCouponCode(coupon.code);
+    setCouponForm({
+      code: coupon.code,
+      discountType: coupon.discountType === 'fixed' ? 'fixed' : 'percent',
+      discountValue: coupon.discountValue,
+      minOrderInr: coupon.minOrderInr || 0,
+      maxDiscountInr: coupon.maxDiscountInr || 0,
+      usageLimit: coupon.usageLimit || 0,
+      expiresAt: coupon.expiresAt || '',
+      active: Boolean(coupon.active),
+      note: coupon.note || '',
+    });
   };
 
   const handleLock = () => {
@@ -1636,6 +1827,13 @@ export default function AdminStockClient() {
               className={`tt-tab-btn ${activeTab === 'reviews' ? 'active' : ''}`}
             >
               6. Reviews ({reviews.filter((r) => !r.approved).length} pending)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTab('coupons')}
+              className={`tt-tab-btn ${activeTab === 'coupons' ? 'active' : ''}`}
+            >
+              7. Coupons ({coupons.filter((c) => c.active).length} active)
             </button>
           </div>
         </div>
@@ -2573,6 +2771,300 @@ export default function AdminStockClient() {
                 ))}
               </div>
             )}
+          </section>
+        )}
+
+        {/* ===================== TAB 7: CUSTOM COUPONS ===================== */}
+        {activeTab === 'coupons' && (
+          <section style={{ display: 'grid', gap: '18px' }}>
+            <div className="tt-kpi-card" style={{ padding: '22px' }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '14px' }}>
+                <div>
+                  <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', margin: 0 }}>
+                    {editingCouponCode ? `Edit Coupon: ${editingCouponCode}` : 'Create Custom Coupon'}
+                  </h2>
+                  <p style={{ fontSize: '0.78rem', color: '#6B6558', margin: '4px 0 0', fontWeight: 500 }}>
+                    Coupons created here work immediately inside the storefront Bag / Checkout drawer.
+                  </p>
+                </div>
+                {editingCouponCode && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEditingCouponCode('');
+                      setCouponForm(EMPTY_COUPON_FORM);
+                    }}
+                    className="tt-btn tt-btn-ghost tt-btn-sm"
+                  >
+                    Cancel Edit
+                  </button>
+                )}
+              </div>
+
+              <form onSubmit={handleSaveCoupon} style={{ display: 'grid', gap: '12px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
+                  <div>
+                    <label className="tt-field-label">Coupon Code *</label>
+                    <input
+                      type="text"
+                      required
+                      disabled={Boolean(editingCouponCode)}
+                      value={couponForm.code}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({
+                          ...p,
+                          code: e.target.value.toUpperCase().replace(/\s+/g, ''),
+                        }))
+                      }
+                      placeholder="e.g. SAVE10 or PUNE500"
+                      className="tt-input"
+                      style={{ textTransform: 'uppercase', fontWeight: 800, letterSpacing: '0.06em' }}
+                    />
+                  </div>
+                  <div>
+                    <label className="tt-field-label">Discount Type</label>
+                    <select
+                      value={couponForm.discountType}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, discountType: e.target.value }))
+                      }
+                      className="tt-select"
+                    >
+                      <option value="percent">Percentage (%)</option>
+                      <option value="fixed">Flat Amount (₹)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="tt-field-label">
+                      {couponForm.discountType === 'fixed' ? 'Discount Amount (₹) *' : 'Discount Percent (%) *'}
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max={couponForm.discountType === 'fixed' ? '50000' : '90'}
+                      step="1"
+                      required
+                      value={couponForm.discountValue}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, discountValue: e.target.value }))
+                      }
+                      className="tt-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="tt-field-label">Min Order (₹)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={couponForm.minOrderInr}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, minOrderInr: e.target.value }))
+                      }
+                      placeholder="0 = no minimum"
+                      className="tt-input"
+                    />
+                  </div>
+                </div>
+
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
+                  <div>
+                    <label className="tt-field-label">Max Discount Cap (₹, for %)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      disabled={couponForm.discountType === 'fixed'}
+                      value={couponForm.maxDiscountInr}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, maxDiscountInr: e.target.value }))
+                      }
+                      placeholder="0 = no cap"
+                      className="tt-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="tt-field-label">Usage Limit (0 = unlimited)</label>
+                    <input
+                      type="number"
+                      min="0"
+                      step="1"
+                      value={couponForm.usageLimit}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, usageLimit: e.target.value }))
+                      }
+                      className="tt-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="tt-field-label">Expiry Date (optional)</label>
+                    <input
+                      type="date"
+                      value={couponForm.expiresAt}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, expiresAt: e.target.value }))
+                      }
+                      className="tt-input"
+                    />
+                  </div>
+                  <div>
+                    <label className="tt-field-label">Internal Note (optional)</label>
+                    <input
+                      type="text"
+                      value={couponForm.note}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, note: e.target.value }))
+                      }
+                      placeholder="e.g. Insta Reel Offer"
+                      className="tt-input"
+                    />
+                  </div>
+                </div>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px', paddingTop: '4px' }}>
+                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.82rem', fontWeight: 700, cursor: 'pointer' }}>
+                    <input
+                      type="checkbox"
+                      checked={Boolean(couponForm.active)}
+                      onChange={(e) =>
+                        setCouponForm((p) => ({ ...p, active: e.target.checked }))
+                      }
+                    />
+                    Active immediately
+                  </label>
+                  <button
+                    type="submit"
+                    disabled={savingCoupon}
+                    className="tt-btn tt-btn-primary"
+                  >
+                    {savingCoupon
+                      ? 'Saving…'
+                      : editingCouponCode
+                        ? 'Save Coupon Changes'
+                        : '+ Create Coupon'}
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <div className="tt-table-card">
+              <div className="tt-report-card-head" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '8px' }}>
+                <span>Live Coupons ({coupons.length})</span>
+                <button
+                  type="button"
+                  onClick={() => fetchCloudState(activePin, { quiet: false })}
+                  className="tt-btn tt-btn-ghost tt-btn-sm"
+                  disabled={syncing || !cloudSynced}
+                >
+                  {syncing ? 'Refreshing…' : '↻ Refresh'}
+                </button>
+              </div>
+              <div className="tt-table-scroll">
+                <table className="tt-table tt-table-compact">
+                  <thead>
+                    <tr>
+                      <th>Code</th>
+                      <th>Discount</th>
+                      <th>Min Order</th>
+                      <th>Uses</th>
+                      <th>Expiry</th>
+                      <th>Status</th>
+                      <th style={{ textAlign: 'right' }}>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {coupons.map((c) => {
+                      const busy = updatingCouponCode === c.code;
+                      return (
+                        <tr key={c.code}>
+                          <td>
+                            <div style={{ fontWeight: 800, letterSpacing: '0.05em', color: '#111110' }}>
+                              {c.code}
+                            </div>
+                            {c.note && (
+                              <div style={{ fontSize: '0.7rem', color: '#6B6558', marginTop: '2px' }}>
+                                {c.note}
+                              </div>
+                            )}
+                          </td>
+                          <td style={{ fontWeight: 700, color: '#C9561E', whiteSpace: 'nowrap' }}>
+                            {c.discountType === 'fixed'
+                              ? `₹${Number(c.discountValue).toLocaleString('en-IN')} OFF`
+                              : `${c.discountValue}% OFF${c.maxDiscountInr > 0 ? ` (max ₹${Number(c.maxDiscountInr).toLocaleString('en-IN')})` : ''}`}
+                          </td>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            {c.minOrderInr > 0 ? `₹${Number(c.minOrderInr).toLocaleString('en-IN')}` : 'None'}
+                          </td>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            {c.usedCount || 0} / {c.usageLimit > 0 ? c.usageLimit : '∞'}
+                          </td>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            {c.expiresAt || 'Never'}
+                          </td>
+                          <td>
+                            <span
+                              style={{
+                                display: 'inline-block',
+                                fontSize: '0.68rem',
+                                fontWeight: 800,
+                                padding: '3px 9px',
+                                borderRadius: '999px',
+                                background: c.active ? '#ECFDF3' : '#F3F4F6',
+                                color: c.active ? '#067647' : '#4B5563',
+                                border: `1px solid ${c.active ? '#ABEFC6' : '#D1D5DB'}`,
+                              }}
+                            >
+                              {c.active ? 'ACTIVE' : 'PAUSED'}
+                            </span>
+                          </td>
+                          <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
+                            <div style={{ display: 'inline-flex', gap: '6px' }}>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleEditCoupon(c)}
+                                className="tt-btn tt-btn-ghost tt-btn-sm"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleToggleCoupon(c)}
+                                className="tt-btn tt-btn-sm"
+                                style={{
+                                  background: c.active ? '#5A554E' : '#166534',
+                                  color: '#fff',
+                                  border: 'none',
+                                }}
+                              >
+                                {c.active ? 'Pause' : 'Activate'}
+                              </button>
+                              <button
+                                type="button"
+                                disabled={busy}
+                                onClick={() => handleDeleteCoupon(c.code)}
+                                className="tt-btn tt-btn-ghost tt-btn-sm"
+                                style={{ color: '#B42318', borderColor: 'rgba(180,35,24,0.28)' }}
+                              >
+                                Delete
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                    {coupons.length === 0 && (
+                      <tr>
+                        <td colSpan={7} style={{ textAlign: 'center', padding: '24px', color: '#6B6558' }}>
+                          No coupons yet. Create your first custom coupon above (e.g. SAVE10 or PUNE500).
+                        </td>
+                      </tr>
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </section>
         )}
 

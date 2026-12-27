@@ -53,6 +53,8 @@ export default function StoreDrawer({
   const [assemblyDismissed, setAssemblyDismissed] = useState(false);
   const [promoInput, setPromoInput] = useState('');
   const [appliedPromo, setAppliedPromo] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [checkingPromo, setCheckingPromo] = useState(false);
   const [promoFeedback, setPromoFeedback] = useState('');
   const [directOrderRef, setDirectOrderRef] = useState('');
   const [directOrderError, setDirectOrderError] = useState('');
@@ -137,8 +139,20 @@ export default function StoreDrawer({
   }, 0);
   const totalSavings = Math.max(0, totalMrp - cartTotal);
 
-  const discountAmount =
-    appliedPromo === 'TTXCLUB5' && cartTotal >= 10000 ? Math.round(cartTotal * 0.05) : 0;
+  const discountAmount = (() => {
+    if (!appliedCoupon || !appliedPromo) return 0;
+    const minReq = Number(appliedCoupon.minOrderInr) || 0;
+    if (minReq > 0 && cartTotal < minReq) return 0;
+    let amt =
+      appliedCoupon.discountType === 'fixed'
+        ? Math.round(Number(appliedCoupon.discountValue) || 0)
+        : Math.round((cartTotal * (Number(appliedCoupon.discountValue) || 0)) / 100);
+    const maxCap = Number(appliedCoupon.maxDiscountInr) || 0;
+    if (appliedCoupon.discountType !== 'fixed' && maxCap > 0) {
+      amt = Math.min(amt, Math.round(maxCap));
+    }
+    return Math.max(0, Math.min(amt, Math.round(cartTotal)));
+  })();
   const finalPayable = Math.max(0, cartTotal - discountAmount);
 
   const wishlistProducts = wishlistIds
@@ -221,16 +235,51 @@ export default function StoreDrawer({
     );
   };
 
-  const handleApplyPromo = (e) => {
+  const handleApplyPromo = async (e) => {
     e.preventDefault();
-    const code = promoInput.trim().toUpperCase();
+    const code = promoInput.trim().toUpperCase().replace(/\s+/g, '');
     if (!code) {
       setAppliedPromo('');
+      setAppliedCoupon(null);
       setPromoFeedback('');
       return;
     }
+
+    setCheckingPromo(true);
+    try {
+      const res = await fetch(
+        `/api/coupons/validate?code=${encodeURIComponent(code)}&subtotal=${encodeURIComponent(cartTotal)}`,
+        { cache: 'no-store' }
+      );
+      if (res.ok) {
+        const data = await res.json().catch(() => null);
+        if (data?.ok && data?.valid && data?.coupon) {
+          setAppliedPromo(data.coupon.code);
+          setAppliedCoupon(data.coupon);
+          setPromoFeedback(data.coupon.message || `✓ ${data.coupon.code} applied!`);
+          return;
+        }
+        setAppliedPromo('');
+        setAppliedCoupon(null);
+        setPromoFeedback(data?.error || 'Invalid or expired coupon code.');
+        return;
+      }
+    } catch {
+      // Fallback below for offline / local Next.js dev server without Worker API
+    } finally {
+      setCheckingPromo(false);
+    }
+
     if (code === 'TTXCLUB5') {
+      const fallback = {
+        code: 'TTXCLUB5',
+        discountType: 'percent',
+        discountValue: 5,
+        minOrderInr: 10000,
+        maxDiscountInr: 0,
+      };
       setAppliedPromo('TTXCLUB5');
+      setAppliedCoupon(fallback);
       setPromoFeedback(
         cartTotal >= 10000
           ? '✓ TTXCLUB5 applied — 5% Club & Combo discount active!'
@@ -238,7 +287,8 @@ export default function StoreDrawer({
       );
     } else {
       setAppliedPromo('');
-      setPromoFeedback('Invalid code. Use TTXCLUB5 for academy/combo perks (5% off ≥ ₹10,000).');
+      setAppliedCoupon(null);
+      setPromoFeedback('Invalid code. Try TTXCLUB5 or check with TableTrex for active offers.');
     }
   };
 
@@ -1184,6 +1234,7 @@ export default function StoreDrawer({
                     />
                     <button
                       type="submit"
+                      disabled={checkingPromo}
                       style={{
                         padding: '8px 12px',
                         borderRadius: '8px',
@@ -1192,22 +1243,49 @@ export default function StoreDrawer({
                         color: '#ffffff',
                         fontSize: '0.72rem',
                         fontWeight: 700,
-                        cursor: 'pointer',
+                        cursor: checkingPromo ? 'wait' : 'pointer',
                         flexShrink: 0,
                       }}
                     >
-                      Apply
+                      {checkingPromo ? '…' : 'Apply'}
                     </button>
                   </form>
                   {promoFeedback && (
                     <div
                       style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '8px',
                         fontSize: '0.69rem',
                         fontWeight: 600,
                         color: appliedPromo ? '#1b8a4b' : '#b42318',
                       }}
                     >
-                      {promoFeedback}
+                      <span>{promoFeedback}</span>
+                      {appliedPromo && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setAppliedPromo('');
+                            setAppliedCoupon(null);
+                            setPromoInput('');
+                            setPromoFeedback('');
+                          }}
+                          style={{
+                            border: 'none',
+                            background: 'transparent',
+                            color: '#6B6558',
+                            fontSize: '0.72rem',
+                            fontWeight: 800,
+                            cursor: 'pointer',
+                            padding: 0,
+                          }}
+                          aria-label="Remove promo code"
+                        >
+                          Remove
+                        </button>
+                      )}
                     </div>
                   )}
                 </div>
