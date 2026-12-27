@@ -1,24 +1,34 @@
 'use client';
 import Link from 'next/link';
+import TornDivider from '@/components/TornDivider';
 import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Marquee from '@/components/Marquee';
 import SimpleHomeProducts from '@/components/SimpleHomeProducts';
+import ShopByCategory from '@/components/ShopByCategory';
+import FreshThisWeek from '@/components/FreshThisWeek';
+import ShopByBudget from '@/components/ShopByBudget';
+import BuildYourSetup from '@/components/BuildYourSetup';
+import ShopByBrand from '@/components/ShopByBrand';
+import WhyTableTrex from '@/components/WhyTableTrex';
+import Reviews from '@/components/Testimonials';
+import WhatsAppBanner from '@/components/WhatsAppBanner';
+import FinalCTA from '@/components/FinalCTA';
 import Footer from '@/components/Footer';
+import '@/components/SimpleHomeProducts.css';
 
-const ALL_BRANDS = [
-  'Butterfly', 'Nittaku', 'Donic', 'Yasaka', 'XIOM', 'DHS',
-  'Stiga', 'Victas', 'Andro', 'Yinhe', 'Joola', 'Dr. Neubauer',
-  'Materialspezialist', 'TSP', 'Saviga', 'Dawei', 'Pips Kingdom',
-  '729', 'Double Fish', 'Looop',
-];
+/* ─── Seamless In-Flow Torn Transitions ─── */
+const D2C = ({ seed = 0 }) => (
+  <div style={{ background: 'var(--cream)', marginTop: '-3px', marginBottom: '-1px', lineHeight: 0, position: 'relative', zIndex: 5, overflow: 'hidden' }}>
+    <TornDivider variant="top" fill="#111110" height={80} variantIndex={seed} />
+  </div>
+);
 
-const TRUST_ITEMS = [
-  { title: 'Hologram Proof', sub: 'Live WhatsApp photo before dispatch' },
-  { title: '₹150 Flat Shipping', sub: '4–5 days insured Pan-India courier' },
-  { title: 'Free VOC-Free Gluing', sub: 'On custom blade + rubber setups' },
-  { title: 'GST Tax Invoice', sub: '7-day mail returns & live tracking' },
-];
+const C2D = ({ seed = 0 }) => (
+  <div style={{ background: 'var(--black)', marginTop: '-3px', marginBottom: '-1px', lineHeight: 0, position: 'relative', zIndex: 5, overflow: 'hidden' }}>
+    <TornDivider variant="top" fill="#E8E0D0" height={80} variantIndex={seed} />
+  </div>
+);
 
 export default function HomeClient() {
   return (
@@ -26,202 +36,108 @@ export default function HomeClient() {
       <Navbar />
 
       <main>
-        {/* 1 ── 2-SLIDE HERO CAROUSEL (Products ⇄ Free Game) */}
+        {/* 1 ── 2-SLIDE HERO CAROUSEL (Products ⇄ Free Game) ── dark */}
         <div style={{ background: 'var(--black)' }}>
           <Hero />
         </div>
 
-        {/* 2 ── THIN MARQUEE STRIP */}
+        {/* dark → cream */}
+        <D2C seed={0} />
+
+        {/* 2 ── MARQUEE + POLISHED POPULAR GEAR GRID ── cream */}
         <div style={{ background: 'var(--cream)' }}>
           <Marquee />
+          <SimpleHomeProducts />
         </div>
 
-        {/* 3 ── STRAIGHTFORWARD PRODUCT GRID (deadbeat.in-simple) */}
-        <SimpleHomeProducts />
-
-        {/* 4 ── WIDE GAME BANNER (tabletrex.in/play) */}
+        {/* 3 ── WIDE GAME BANNER (tabletrex.in/play) ── cream */}
         <section
+          className="tt-game-banner-section"
           aria-label="TableTrex Roguelike Browser Game"
-          style={{ background: 'var(--cream)', padding: '0 20px 56px' }}
         >
-          <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
-            <Link
-              href="/play"
-              style={{
-                position: 'relative',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'flex-end',
-                minHeight: 'clamp(220px, 32vw, 340px)',
-                borderRadius: '18px',
-                overflow: 'hidden',
-                textDecoration: 'none',
-                color: '#FAF7F0',
-                padding: 'clamp(22px, 4vw, 42px)',
-                background: '#111110',
-                border: '1px solid rgba(17,17,16,0.12)',
-              }}
-            >
-              <img
-                src="/rally/hall.webp"
-                alt="TableTrex Roguelike Combat — Free 1v1 and 2v2 Browser Table Tennis Game"
-                loading="lazy"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  objectFit: 'cover',
-                  opacity: 0.62,
-                }}
-              />
-              <div
-                aria-hidden="true"
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  background:
-                    'linear-gradient(95deg, rgba(17,17,16,0.92) 0%, rgba(17,17,16,0.6) 58%, rgba(201,86,30,0.34) 100%)',
-                }}
-              />
-              <div style={{ position: 'relative', zIndex: 2, maxWidth: '560px', display: 'grid', gap: '10px' }}>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    letterSpacing: '0.14em',
-                    color: '#FF9A66',
-                  }}
-                >
-                  FREE BROWSER GAME · NO DOWNLOAD
-                </span>
-                <h2
-                  className="text-display"
-                  style={{ margin: 0, fontSize: 'clamp(2rem, 4.4vw, 3.4rem)', lineHeight: 0.95 }}
-                >
-                  TABLETREX ROGUELIKE
-                </h2>
-                <p style={{ margin: 0, fontSize: '0.94rem', lineHeight: 1.5, color: 'rgba(250,247,240,0.88)' }}>
-                  6 blades, Fire + Ice Steam Burst fusions, Power Shots &amp; free 1v1 / 2v2 private rooms on mobile or PC.
-                </p>
-                <div style={{ marginTop: '6px' }}>
-                  <span
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '6px',
-                      background: '#C9561E',
-                      color: '#FAF7F0',
-                      borderRadius: '999px',
-                      padding: '10px 20px',
-                      fontSize: '0.82rem',
-                      fontWeight: 800,
-                      letterSpacing: '0.06em',
-                    }}
-                  >
-                    PLAY FREE ↗
-                  </span>
-                </div>
+          <Link href="/play" className="tt-game-banner-link">
+            <img
+              src="/rally/hall.webp"
+              alt="TableTrex Roguelike Combat — Free 1v1 and 2v2 Browser Table Tennis Game"
+              loading="lazy"
+              className="tt-game-banner-bg"
+            />
+            <div className="tt-game-banner-overlay" aria-hidden="true" />
+            <div className="tt-game-banner-content">
+              <span className="tt-game-banner-kicker">
+                FREE BROWSER GAME · NO DOWNLOAD · NO SIGN-UP
+              </span>
+              <h2 className="tt-game-banner-title text-display">
+                TABLETREX ROGUELIKE
+              </h2>
+              <p className="tt-game-banner-desc">
+                Play solo through the club ladder with 6 blades, Fire + Ice Steam Burst fusions &amp; Power Shots — or open a free 1v1 / 2v2 private room with friends on mobile or PC.
+              </p>
+              <div className="tt-game-banner-pills">
+                <span className="tt-game-banner-pill">6 Blades</span>
+                <span className="tt-game-banner-pill">Elemental Fusion</span>
+                <span className="tt-game-banner-pill">1v1 &amp; 2v2 Rooms</span>
+                <span className="tt-game-banner-pill">Free Servers</span>
               </div>
-            </Link>
-          </div>
+              <span className="tt-game-banner-btn">PLAY FREE NOW ↗</span>
+            </div>
+          </Link>
         </section>
 
-        {/* 5 ── CLEAN CRAWLABLE 20-BRAND STRIP */}
-        <section
-          id="shop-by-brand"
-          aria-label="Shop by brand"
-          style={{
-            background: '#F4EFE4',
-            color: '#111110',
-            padding: '32px 20px',
-            borderTop: '1px solid rgba(17,17,16,0.08)',
-            borderBottom: '1px solid rgba(17,17,16,0.08)',
-          }}
-        >
-          <div
-            style={{
-              maxWidth: '1240px',
-              margin: '0 auto',
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '8px 10px',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: '0.7rem',
-                fontWeight: 700,
-                letterSpacing: '0.12em',
-                opacity: 0.7,
-                textTransform: 'uppercase',
-                marginRight: '4px',
-              }}
-            >
-              20 Pro Brands:
-            </span>
-            {ALL_BRANDS.map((brand) => (
-              <Link
-                key={brand}
-                href={`/products?brand=${encodeURIComponent(brand)}`}
-                style={{
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                  color: '#111110',
-                  background: '#FFFFFF',
-                  border: '1px solid rgba(17,17,16,0.12)',
-                  borderRadius: '999px',
-                  padding: '5px 12px',
-                  textDecoration: 'none',
-                }}
-              >
-                {brand}
-              </Link>
-            ))}
-          </div>
-        </section>
+        {/* 4 ── SHOP BY CATEGORY ── cream */}
+        <div style={{ background: 'var(--cream)' }}>
+          <ShopByCategory />
+        </div>
 
-        {/* 6 ── 4-COLUMN MINIMAL TRUST STRIP */}
-        <section
-          aria-label="TableTrex store guarantees"
-          style={{
-            background: 'var(--cream)',
-            color: '#111110',
-            padding: '34px 20px',
-          }}
-        >
-          <div
-            style={{
-              maxWidth: '1240px',
-              margin: '0 auto',
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '16px',
-            }}
-          >
-            {TRUST_ITEMS.map((item) => (
-              <div
-                key={item.title}
-                style={{
-                  padding: '12px 16px',
-                  borderLeft: '2px solid rgba(201,86,30,0.5)',
-                }}
-              >
-                <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{item.title}</div>
-                <div style={{ fontSize: '0.8rem', color: 'rgba(17,17,16,0.68)', marginTop: '3px' }}>
-                  {item.sub}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+        {/* cream → dark */}
+        <C2D seed={1} />
+
+        {/* 5 ── FRESH STOCK ── dark */}
+        <div style={{ background: 'var(--black)' }}>
+          <FreshThisWeek />
+        </div>
+
+        {/* 6 ── SHOP BY BUDGET ── dark */}
+        <div style={{ background: 'var(--black)' }}>
+          <ShopByBudget />
+        </div>
+
+        {/* 7 ── BUILD YOUR SETUP (RECOMMENDED COMBINATIONS) ── dark */}
+        <div style={{ background: 'var(--black)' }}>
+          <BuildYourSetup />
+        </div>
+
+        {/* dark → cream */}
+        <D2C seed={2} />
+
+        {/* 8 ── FEATURED BRANDS + ALL 20 BRANDS ── cream */}
+        <div style={{ background: 'var(--cream)' }}>
+          <ShopByBrand />
+        </div>
+
+        {/* 9 ── WHY TABLETREX ── cream */}
+        <div style={{ background: 'var(--cream)' }}>
+          <WhyTableTrex />
+        </div>
+
+        {/* cream → dark */}
+        <C2D seed={1} />
+
+        {/* 10 ── REVIEWS & TESTIMONIALS ── dark */}
+        <div style={{ background: 'var(--black)' }}>
+          <Reviews />
+        </div>
+
+        {/* 11 ── WHATSAPP ORDER & LEAD CAPTURE ── dark */}
+        <div style={{ background: 'var(--black)' }}>
+          <WhatsAppBanner />
+        </div>
+
+        {/* 12 ── FINAL CTA ── orange */}
+        <FinalCTA />
       </main>
 
-      {/* 7 ── FOOTER */}
+      {/* 13 ── FOOTER */}
       <div style={{ background: 'var(--black)' }}>
         <Footer />
       </div>
