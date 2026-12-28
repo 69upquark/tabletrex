@@ -1,5 +1,5 @@
 /* =====================================================================
-   DEADBEAT-INSPIRED PRODUCT DETAIL PAGE (/products/[id])
+   DEADBEAT-INSPIRED PRODUCT DETAIL PAGE (/products/[id]) — FLAGSHIP POLISH
    Matches DeadbeatHome.css palette & minimal buy-box hierarchy:
    #FAF7F0 canvas, #F0EBE1 media card, #111110 primary pill, #C9561E accent
    ===================================================================== */
@@ -10,26 +10,51 @@
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
 }
 
-/* Readable light-canvas navbar at scroll=0 */
-.pd-page .navbar:not(.scrolled) {
-  background: rgba(250, 247, 240, 0.94);
-  border-bottom: 1px solid rgba(17, 17, 16, 0.08);
-  backdrop-filter: blur(12px);
+/* Unified crisp obsidian sticky navbar (zero dark-on-dark or vanishing wordmark!) */
+.pd-page .navbar,
+.pd-page .navbar-bg,
+.pd-page .navbar-bg.scrolled {
+  background: #111110 !important;
+  border-bottom: 1px solid rgba(250, 247, 240, 0.1) !important;
+  backdrop-filter: none !important;
 }
 
-.pd-page .navbar:not(.scrolled) .nav-link,
-.pd-page .navbar:not(.scrolled) .nav-logo-text,
-.pd-page .navbar:not(.scrolled) .nav-action-btn,
-.pd-page .navbar:not(.scrolled) .nav-hamburger {
-  color: #111110;
+.pd-page .nav-logo-text,
+.pd-page .nav-link,
+.pd-page .nav-hamburger {
+  color: #faf7f0 !important;
+}
+
+.pd-page .nav-link:hover {
+  color: #ff9a66 !important;
+}
+
+.pd-page .nav-action-btn {
+  background: rgba(250, 247, 240, 0.1) !important;
+  border: 1px solid rgba(250, 247, 240, 0.22) !important;
+  color: #faf7f0 !important;
+}
+
+.pd-page .nav-action-btn:hover {
+  background: rgba(250, 247, 240, 0.18) !important;
+  color: #ffffff !important;
+}
+
+.pd-page .nav-action-btn svg {
+  stroke: #faf7f0 !important;
+}
+
+/* Remove competing duplicate floating green Ask Specialist widget */
+.pd-page .pd-floating-wa {
+  display: none !important;
 }
 
 /* Clean compact breadcrumb */
 .pd-breadcrumb {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
   font-size: 0.78rem !important;
-  font-weight: 500 !important;
-  color: rgba(17, 17, 16, 0.58) !important;
+  font-weight: 600 !important;
+  color: rgba(17, 17, 16, 0.55) !important;
 }
 
 .pd-breadcrumb a {
@@ -52,6 +77,15 @@
   box-shadow: none !important;
 }
 
+/* Prevent OFFICIAL badge from colliding over blade graphics on mobile */
+.pd-auth-badge,
+.pd-official-badge {
+  font-size: 0.66rem !important;
+  padding: 5px 10px !important;
+  border-radius: 999px !important;
+  backdrop-filter: blur(8px) !important;
+}
+
 .pd-thumb,
 .pd-thumb-btn {
   border-radius: 12px !important;
@@ -64,26 +98,40 @@
   border-color: #111110 !important;
 }
 
-/* Clean right buy-box column */
+/* Clean right buy-box typography */
 .pd-brand-tag,
 .pd-origin-tag {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
-  font-size: 0.72rem !important;
+  font-size: 0.7rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em !important;
   border-radius: 999px !important;
+  background: #f0ebe1 !important;
+  border: 1px solid rgba(17, 17, 16, 0.08) !important;
+  padding: 4px 10px !important;
 }
 
 .pd-title {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
-  font-size: clamp(1.55rem, 2.8vw, 2.2rem) !important;
+  font-size: clamp(1.55rem, 2.8vw, 2.25rem) !important;
   font-weight: 800 !important;
   letter-spacing: -0.03em !important;
-  line-height: 1.12 !important;
+  line-height: 1.1 !important;
   color: #111110 !important;
 }
 
-/* Crisp single-line price hierarchy */
+/* Unified grotesque headings (no jarring serif/sans jumps) */
+.pd-page h2,
+.pd-page h3,
+.pd-overview-text h3,
+.pd-bundle-title,
+.pd-section-title {
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+}
+
+/* Crisp flat hairline price card */
 .pd-price-box {
   background: #ffffff !important;
   border: 1px solid rgba(17, 17, 16, 0.09) !important;
@@ -97,13 +145,15 @@
   font-size: clamp(1.5rem, 2.6vw, 1.85rem) !important;
   font-weight: 800 !important;
   letter-spacing: -0.02em !important;
+  font-variant-numeric: tabular-nums;
   color: #111110 !important;
 }
 
 .pd-mrp-price {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
   font-size: 0.92rem !important;
-  color: rgba(17, 17, 16, 0.45) !important;
+  font-variant-numeric: tabular-nums;
+  color: rgba(17, 17, 16, 0.44) !important;
 }
 
 .pd-save-pill {
@@ -133,6 +183,9 @@
   font-size: 0.9rem !important;
   line-height: 1.58 !important;
   color: rgba(17, 17, 16, 0.76) !important;
+  display: block !important;
+  -webkit-line-clamp: unset !important;
+  overflow: visible !important;
 }
 
 /* Pill option selectors */
@@ -143,6 +196,7 @@
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
   border-color: rgba(17, 17, 16, 0.16) !important;
   background: #ffffff !important;
+  box-shadow: none !important;
 }
 
 .pd-color-pill.active,
@@ -152,7 +206,7 @@
   border-color: #111110 !important;
 }
 
-/* Primary solid obsidian pill CTA (deadbeat.in style) */
+/* Luxury CTA Hierarchy: Obsidian primary → Vermilion secondary → Clean outline tertiary */
 .pd-add-btn,
 .pd-add-cart-btn {
   border-radius: 999px !important;
@@ -173,44 +227,93 @@
   transform: translateY(-1px);
 }
 
+.pd-buy-now-btn {
+  border-radius: 999px !important;
+  background: #c9561e !important;
+  color: #faf7f0 !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.pd-buy-now-btn:hover {
+  background: #111110 !important;
+}
+
+.pd-3d-btn,
+a[href*="/play"],
+a[href*="/builder"] {
+  text-decoration: none !important;
+}
+
 .pd-wa-btn,
-.pd-whatsapp-btn,
+.pd-whatsapp-btn {
+  border-radius: 999px !important;
+  background: #ffffff !important;
+  color: #166534 !important;
+  border: 1.5px solid rgba(22, 101, 52, 0.35) !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+}
+
+.pd-wa-btn:hover,
+.pd-whatsapp-btn:hover {
+  background: #166534 !important;
+  color: #ffffff !important;
+  border-color: #166534 !important;
+}
+
 .pd-wishlist-btn {
   border-radius: 999px !important;
+  border: 1px solid rgba(17, 17, 16, 0.16) !important;
+  background: #ffffff !important;
+}
+
+/* Fix nested boxy shadows (flat hairline luxury cards) */
+.pd-bundle-box,
+.pd-bundle-card,
+.pd-specs-table,
+.pd-performance-box,
+.pd-assembly-card,
+.pd-reviews-empty {
+  background: #ffffff !important;
+  border: 1px solid rgba(17, 17, 16, 0.09) !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
 }
 
-/* Hairline minimal tabs */
+/* Mobile-safe full-width tab bar (never slices "Reviews" as "Revi"!) */
 .pd-tabs-header {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
   border-bottom: 1px solid rgba(17, 17, 16, 0.12) !important;
-  gap: 8px !important;
+  gap: 4px !important;
+  scrollbar-width: none !important;
+  width: 100% !important;
+}
+
+.pd-tabs-header::-webkit-scrollbar {
+  display: none;
 }
 
 .pd-tab-btn {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
-  font-size: 0.86rem !important;
+  font-size: 0.84rem !important;
   font-weight: 700 !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  padding: 12px 14px !important;
 }
 
 .pd-tab-btn.active {
   color: #111110 !important;
   border-bottom: 2px solid #111110 !important;
-}
-
-.pd-specs-table {
-  background: #ffffff !important;
-  border: 1px solid rgba(17, 17, 16, 0.09) !important;
-  border-radius: 14px !important;
-  overflow: hidden !important;
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
-}
-
-.pd-performance-box {
-  background: #ffffff !important;
-  border: 1px solid rgba(17, 17, 16, 0.09) !important;
-  border-radius: 16px !important;
 }
 
 .pd-related-card {
@@ -219,12 +322,13 @@
   border-radius: 14px !important;
   overflow: hidden !important;
   text-decoration: none !important;
+  box-shadow: none !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 .pd-related-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(17, 17, 16, 0.1) !important;
+  box-shadow: 0 12px 26px rgba(17, 17, 16, 0.08) !important;
 }
 
 @media (max-width: 768px) {
@@ -236,5 +340,9 @@
   }
   .pd-price-box {
     padding: 13px 14px !important;
+  }
+  .pd-tab-btn {
+    padding: 10px 11px !important;
+    font-size: 0.78rem !important;
   }
 }

@@ -679,7 +679,14 @@ export default function ProductsPage() {
     });
 
     if (sortBy === 'featured') {
-      return matched;
+      return [...matched].sort((a, b) => {
+        const aIn = a.inStock === false ? 1 : 0;
+        const bIn = b.inStock === false ? 1 : 0;
+        if (aIn !== bIn) return aIn - bIn;
+        const stockDiff = (Number(b.stockQty) || 0) - (Number(a.stockQty) || 0);
+        if (stockDiff !== 0) return stockDiff;
+        return (Number(b.reviews) || 0) - (Number(a.reviews) || 0);
+      });
     }
 
     const sorted = [...matched];
@@ -730,6 +737,7 @@ export default function ProductsPage() {
 
       {/* ── 2. UNIFIED STORE NAVBAR ── */}
       <Navbar
+        solid
         rightActions={
           <>
             <button
@@ -756,7 +764,7 @@ export default function ProductsPage() {
                 <line x1="3" y1="6" x2="21" y2="6" />
                 <path d="M16 10a4 4 0 0 1-8 0" />
               </svg>
-              <span className="nav-action-label">CART</span>
+              <span className="nav-action-label">BAG</span>
               {cartCount > 0 && <span className="nav-action-badge">{cartCount}</span>}
             </button>
           </>
@@ -769,9 +777,9 @@ export default function ProductsPage() {
           <div>
             <span className="db-plp-kicker">Pune Dispatch · GST Invoice · Hologram Proof</span>
             <h1 className="db-plp-title">
-              {activeBrand !== 'All'
+              {activeBrand
                 ? `${activeBrand} Table Tennis Gear`
-                : activeCategory !== 'All'
+                : activeCategory && activeCategory !== 'All'
                   ? `Shop ${activeCategory}`
                   : 'Shop all gear'}
             </h1>

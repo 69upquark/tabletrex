@@ -20,18 +20,8 @@ import './DeadbeatPdp.css';
 
 /* ─── Helpers ─── */
 
-function getOriginFlag(origin = '', brand = '') {
-  const o = origin.toLowerCase();
-  const b = brand.toLowerCase();
-  if (o.includes('germany') || o.includes('deutschland')) return '🇩🇪';
-  if (o.includes('china')) return '🇨🇳';
-  if (o.includes('sweden')) return '🇸🇪';
-  if (o.includes('japan')) return '🇯🇵';
-  if (b.includes('donic') || b.includes('tibhar')) return '🇩🇪';
-  if (b.includes('stiga')) return '🇸🇪';
-  if (b.includes('dhs') || b.includes('double fish')) return '🇨🇳';
-  if (b.includes('butterfly') || b.includes('nittaku')) return '🇯🇵';
-  return '🌐';
+function getOriginFlag() {
+  return '';
 }
 
 function isIttfApprovedProduct(product) {

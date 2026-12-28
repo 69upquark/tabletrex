@@ -123,10 +123,10 @@ export default function HomeProductCard({ product }) {
           </Link>
           <button
             type="button"
-            className={`db-card-plus${added ? ' is-added' : ''}`}
+            className={`db-card-plus${added ? ' is-added' : ''}${isOos ? ' is-oos' : ''}`}
             onClick={handleQuickAdd}
-            aria-label={`Add ${product.name} to bag`}
-            title={`Add ${product.name} to bag`}
+            aria-label={isOos ? `Reserve ${product.name}` : `Add ${product.name} to bag`}
+            title={isOos ? `Reserve ${product.name} for later` : `Add ${product.name} to bag`}
           >
             {added ? '✓' : '+'}
           </button>
