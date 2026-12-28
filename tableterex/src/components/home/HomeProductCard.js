@@ -26,10 +26,15 @@ export default function HomeProductCard({ product }) {
   if (!product) return null;
 
   const isSaved = wishlistIds.includes(product.id);
+  const isOos = product.inStock === false;
   const discount = Number(product.discountPercent) || 0;
   const hasMrp = Number(product.mrpPrice) > Number(product.numericPrice);
-  const badgeText = discount > 0 ? `${discount}% off` : 'In stock';
-  const dotIsOrange = discount >= 48;
+  const badgeText = isOos
+    ? 'Out of stock'
+    : discount > 0
+      ? `${discount}% off`
+      : 'In stock';
+  const dotIsOrange = !isOos && discount >= 48;
 
   const handleToggleWishlist = (e) => {
     e.preventDefault();
@@ -81,7 +86,7 @@ export default function HomeProductCard({ product }) {
           />
         </Link>
 
-        <span className="db-card-badge">
+        <span className={`db-card-badge${isOos ? ' is-oos' : ''}`}>
           <span
             className={`db-card-dot${dotIsOrange ? ' db-card-dot--orange' : ''}`}
             aria-hidden="true"

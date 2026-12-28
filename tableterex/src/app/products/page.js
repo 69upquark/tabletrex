@@ -9,6 +9,8 @@ import WaterCanvas from '@/components/WaterCanvas';
 import Footer from '@/components/Footer';
 import AnimatedCartButton from '@/components/AnimatedCartButton';
 import StoreDrawer from '@/components/StoreDrawer';
+import HomeProductCard from '@/components/home/HomeProductCard';
+import '@/components/home/DeadbeatHome.css';
 import { searchProducts } from '@/utils/productSearch';
 import { inferMrpFromSale, calcDiscountPercent } from '@/utils/pricing';
 import { WHATSAPP_PHONE } from '@/utils/whatsapp';
@@ -20,6 +22,7 @@ import {
   getCartItemKey,
 } from '@/utils/storeStorage';
 import './products.css';
+import './DeadbeatShop.css';
 
 /* ─── 4 Value Props for the Continuous Right-to-Left Marquee ─── */
 const VALUE_PROPS = [
@@ -760,69 +763,51 @@ export default function ProductsPage() {
         }
       />
 
-      {/* ── 3. HERO SHOWCASE SECTION ── */}
-      <section className="hero" id="hero">
-        <div className="hero-bg">
-          <img
-            src="/images/hero-action.webp"
-            alt="Table tennis pro player in action"
-            fetchPriority="high"
-          />
-          <div className="hero-bg-overlay" />
-        </div>
-
-        <div className="hero-content">
-          <h1 className="hero-headline-wrap" style={{ marginTop: 0, fontWeight: 'inherit' }}>
-            <span className="hero-line-1 text-display">PRO TABLE TENNIS</span>
-            <span className="hero-line-2 text-display hero-accent">STORE INDIA</span>
-          </h1>
-
-          <div className="hero-text-badge">
-            BEST PRICES IN INDIA · CODE: TTXCLUB5 (5% OFF ₹10K+)
+      {/* ── 3. COMPACT DEADBEAT-STYLE HEADER (Products immediately above the fold) ── */}
+      <section className="db-plp-header" id="hero">
+        <div className="db-plp-header-inner">
+          <div>
+            <span className="db-plp-kicker">Pune Dispatch · GST Invoice · Hologram Proof</span>
+            <h1 className="db-plp-title">
+              {activeBrand !== 'All'
+                ? `${activeBrand} Table Tennis Gear`
+                : activeCategory !== 'All'
+                  ? `Shop ${activeCategory}`
+                  : 'Shop all gear'}
+            </h1>
+            <p className="db-plp-sub">
+              {ALL_PRODUCTS.length} authentic table tennis blades, rubbers, rackets &amp; 3-star balls across 20 pro brands — ready to ship Pan-India.
+            </p>
           </div>
 
-          <p className="hero-tagline">
-            463 genuine blades, rubbers &amp; bats — verified lower than TT Empire, TT Lover &amp; TT Bazaar. Live hologram proof, GST invoice &amp; 4–5 day Pan-India shipping.
-          </p>
-
-          <div className="hero-cta-group">
-            <button
-              type="button"
-              className="btn-primary"
-              id="hero-btn-rubbers"
-              onClick={() => {
-                setActiveCategory('Rubbers');
-                setVisibleCount(24);
-                const el = document.getElementById('bestsellers');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-            >
-              SHOP RUBBERS
-            </button>
-            <button
-              type="button"
-              className="btn-outline"
-              id="hero-btn-blades"
-              onClick={() => {
-                setActiveCategory('Blades');
-                setVisibleCount(24);
-                const el = document.getElementById('bestsellers');
-                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-            >
-              SHOP BLADES
-            </button>
+          <div className="db-plp-quick-links" role="group" aria-label="Quick category filter">
+            {[
+              { id: 'All', label: 'All Gear' },
+              { id: 'Rubbers', label: 'Rubbers' },
+              { id: 'Blades', label: 'Blades' },
+              { id: 'Ready Bats', label: 'Ready Bats' },
+              { id: 'Plastic Balls', label: 'Balls' },
+              { id: 'Care & Glue', label: 'Care & Tape' },
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className={`db-plp-pill${activeCategory === cat.id ? ' is-active' : ''}`}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setActiveSubGroup('');
+                  setVisibleCount(24);
+                }}
+              >
+                {cat.label}
+              </button>
+            ))}
           </div>
-        </div>
-
-        <div className="hero-scroll-hint" aria-hidden="true">
-          <div className="hero-scroll-line" />
-          <span>SCROLL</span>
         </div>
       </section>
 
-      {/* ── 4. VALUE PROPS / TRUST BAR ── */}
-      <section className="nl-value-props" aria-label="Store Guarantees">
+      {/* ── 4. VALUE PROPS / TRUST BAR (hidden visually for compact deadbeat rhythm) ── */}
+      <section className="nl-value-props" aria-label="Store Guarantees" style={{ display: 'none' }}>
         <div className="nl-vp-marquee">
           <div className="nl-vp-track">
             {[0, 1, 2, 3].map((copyIndex) => (
@@ -1256,152 +1241,20 @@ export default function ProductsPage() {
           </div>
         ) : (
           <>
-            <div className="nl-products-grid">
-              {displayedProducts.map((prod) => {
-                const isFav = wishlist.includes(prod.id);
-                const inCart = cart.some((item) => item.id === prod.id);
-                const unitPrice = Number(prod.numericPrice) || 0;
-                const unitMrp = inferMrpFromSale(unitPrice, prod.mrpPrice);
-                const displayPrice =
-                  typeof prod.price === 'string'
-                    ? prod.price.replace(/\.00$/, '')
-                    : `₹${unitPrice.toLocaleString('en-IN')}`;
-                const displayMrp =
-                  typeof prod.mrp === 'string'
-                    ? prod.mrp.replace(/\.00$/, '')
-                    : unitMrp > unitPrice
-                    ? `₹${unitMrp.toLocaleString('en-IN')}`
-                    : '';
-                const discountPct = prod.discountPercent || 47;
-                const ratingVal = Number(prod.rating) || 5;
-                const reviewsCount = Number(prod.reviews) || 0;
-                const isBestseller = reviewsCount >= 120;
-
-                return (
-                  <Link
-                    key={prod.id}
-                    href={`/products/${prod.id}`}
-                    className="nl-product-card"
-                    style={{ textDecoration: 'none', color: 'inherit' }}
-                  >
-                    <img
-                      src={prod.image}
-                      alt={`${prod.name} — ${prod.brand} ${prod.category} Price India`}
-                      className="nl-product-card-bg"
-                      loading="lazy"
-                    />
-
-                    <div className="nl-product-card-overlay" />
-
-                    {/* Top-Left Fulfillment / Stock Badge */}
-                    <span
-                      className={`nl-card-top-badge ${prod.inStock === false ? 'is-oos' : isBestseller ? 'is-bestseller' : ''}`}
-                      style={
-                        prod.inStock === false
-                          ? { background: '#92400e', color: '#fef3c7', border: '1px solid rgba(251, 191, 36, 0.45)' }
-                          : undefined
-                      }
-                    >
-                      {prod.inStock === false
-                        ? 'Out of Stock'
-                        : isBestseller
-                          ? 'Bestseller'
-                          : 'Ships 24h'}
-                    </span>
-
-                    {/* Top-Right Quick View + Wishlist */}
-                    <div className="nl-card-top-actions">
-                      <button
-                        type="button"
-                        className="nl-card-quickview-btn"
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          setSelectedProduct(prod);
-                        }}
-                        aria-label={`Quick view ${prod.name}`}
-                        title="Quick View"
-                      >
-                        <svg
-                          width="17"
-                          height="17"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="#ffffff"
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                          <circle cx="12" cy="12" r="3" />
-                        </svg>
-                      </button>
-
-                      <button
-                        type="button"
-                        className={`nl-card-heart-btn${isFav ? ' active' : ''}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          e.stopPropagation();
-                          toggleWishlist(prod.id, e);
-                        }}
-                        aria-label={isFav ? 'Remove from Wishlist' : 'Save to Wishlist'}
-                      >
-                        <svg
-                          width="18"
-                          height="18"
-                          viewBox="0 0 24 24"
-                          fill={isFav ? '#ff3b30' : 'none'}
-                          stroke={isFav ? '#ff3b30' : '#ffffff'}
-                          strokeWidth="1.9"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        >
-                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-                        </svg>
-                      </button>
-                    </div>
-
-                    {/* Bottom Info & Cart Action */}
-                    <div className="nl-card-bottom">
-                      <div className="nl-card-text">
-                        <h3 className="nl-card-title">{prod.name}</h3>
-                        <div className="nl-card-subtitle">{prod.brand}</div>
-                        <div className="nl-card-price-row">
-                          <div className="nl-card-price">{displayPrice}</div>
-                          {displayMrp && <span className="nl-card-mrp">{displayMrp}</span>}
-                          <span className="nl-card-off-badge">{discountPct}% OFF</span>
-                        </div>
-                      </div>
-
-                      <AnimatedCartButton
-                        onAddToCart={(e) => addToCart(prod, e)}
-                        inCart={inCart}
-                        ariaLabel={`Add ${prod.name} to cart`}
-                        id={`nl-add-cart-${prod.id}`}
-                      />
-                    </div>
-                  </Link>
-                );
-              })}
+            <div className="nl-products-grid db-grid-4">
+              {displayedProducts.map((prod) => (
+                <HomeProductCard key={prod.id} product={prod} />
+              ))}
             </div>
 
             {visibleCount < filteredProducts.length && (
-              <div style={{ textAlign: 'center', marginTop: '48px' }}>
+              <div style={{ textAlign: 'center', marginTop: '40px' }}>
                 <button
                   type="button"
-                  className="nl-btn-secondary"
+                  className="db-plp-loadmore"
                   onClick={() => setVisibleCount((prev) => prev + 24)}
-                  style={{
-                    padding: '16px 40px',
-                    fontSize: '0.82rem',
-                    fontFamily: 'var(--font-mono)',
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    cursor: 'pointer',
-                  }}
                 >
-                  Load More ({filteredProducts.length - visibleCount}) ↓
+                  Load more ({filteredProducts.length - visibleCount} left) ↓
                 </button>
               </div>
             )}
