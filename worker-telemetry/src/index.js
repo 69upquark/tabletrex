@@ -2229,14 +2229,31 @@ export default {
            WHERE archived = 0 AND store_product_id IS NOT NULL`
         ).all();
         const stock = {};
+        const colors = {};
         for (const r of results || []) {
           const sid = r.store_product_id;
-          const total = r.category === 'Rubber'
-            ? (Number(r.red) || 0) + (Number(r.black) || 0) + (Number(r.green) || 0) + (Number(r.blue) || 0) + (Number(r.violet) || 0)
-            : (Number(r.qty) || 0);
-          stock[sid] = (stock[sid] || 0) + Math.max(0, total);
+          if (r.category === 'Rubber') {
+            const red = Math.max(0, Number(r.red) || 0);
+            const black = Math.max(0, Number(r.black) || 0);
+            const green = Math.max(0, Number(r.green) || 0);
+            const blue = Math.max(0, Number(r.blue) || 0);
+            const violet = Math.max(0, Number(r.violet) || 0);
+            const total = red + black + green + blue + violet;
+            stock[sid] = (stock[sid] || 0) + total;
+            if (!colors[sid]) {
+              colors[sid] = { red: 0, black: 0, green: 0, blue: 0, violet: 0 };
+            }
+            colors[sid].red += red;
+            colors[sid].black += black;
+            colors[sid].green += green;
+            colors[sid].blue += blue;
+            colors[sid].violet += violet;
+          } else {
+            const total = Math.max(0, Number(r.qty) || 0);
+            stock[sid] = (stock[sid] || 0) + total;
+          }
         }
-        return jsonResponse({ ok: true, stock }, 200, request, {
+        return jsonResponse({ ok: true, stock, colors }, 200, request, {
           'Cache-Control': 'public, max-age=60',
         });
       }

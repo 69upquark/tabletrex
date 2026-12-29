@@ -156,16 +156,20 @@ export default function ProductDetailClient({ productId }) {
   const [liveStock, setLiveStock] = useState(
     product?.inStock === false ? 0 : typeof product?.stockQty === 'number' ? product.stockQty : null
   );
+  const [liveColorStock, setLiveColorStock] = useState(null);
 
   useEffect(() => {
     if (typeof window === 'undefined' || !product?.id) return undefined;
-    const apply = (map) => {
-      if (map && Object.prototype.hasOwnProperty.call(map, product.id)) {
-        setLiveStock(Number(map[product.id]) || 0);
+    const apply = (stockMap, colorsMap) => {
+      if (stockMap && Object.prototype.hasOwnProperty.call(stockMap, product.id)) {
+        setLiveStock(Number(stockMap[product.id]) || 0);
+      }
+      if (colorsMap && Object.prototype.hasOwnProperty.call(colorsMap, product.id)) {
+        setLiveColorStock(colorsMap[product.id]);
       }
     };
-    if (window.__ttStockMap) {
-      apply(window.__ttStockMap);
+    if (window.__ttStockMap && window.__ttStockColorsMap) {
+      apply(window.__ttStockMap, window.__ttStockColorsMap);
       return undefined;
     }
     let cancelled = false;
@@ -174,7 +178,8 @@ export default function ProductDetailClient({ productId }) {
       .then((d) => {
         if (cancelled || !d?.ok || !d?.stock) return;
         window.__ttStockMap = d.stock;
-        apply(d.stock);
+        window.__ttStockColorsMap = d.colors || {};
+        apply(d.stock, d.colors || {});
       })
       .catch(() => {});
     return () => {
@@ -182,7 +187,16 @@ export default function ProductDetailClient({ productId }) {
     };
   }, [product?.id]);
 
-  const isOutOfStock = liveStock === 0;
+  const selectedColorKey = (selectedColor || '').trim().toLowerCase();
+  const hasPerColorData =
+    product?.category === 'Rubbers' &&
+    liveColorStock &&
+    selectedColorKey &&
+    Object.prototype.hasOwnProperty.call(liveColorStock, selectedColorKey);
+  const activeStockQty = hasPerColorData
+    ? Number(liveColorStock[selectedColorKey]) || 0
+    : liveStock;
+  const isOutOfStock = activeStockQty === 0;
 
   // Listen to global drawer open events
   useEffect(() => {
@@ -545,10 +559,16 @@ export default function ProductDetailClient({ productId }) {
                 />
                 <span>
                   {isOutOfStock
-                    ? 'Out of Stock · Reserve for Later'
-                    : liveStock !== null && liveStock <= 5
-                      ? `Only ${liveStock} left · Ships Today`
-                      : 'In Stock · Ships Today'}
+                    ? hasPerColorData
+                      ? `${selectedColor}: Out of Stock · Reserve via Enquiry`
+                      : 'Out of Stock · Reserve for Later'
+                    : activeStockQty !== null && activeStockQty <= 5
+                      ? hasPerColorData
+                        ? `${selectedColor}: Only ${activeStockQty} left · Ships Today`
+                        : `Only ${activeStockQty} left · Ships Today`
+                      : hasPerColorData
+                        ? `${selectedColor}: In Stock · Ships Today`
+                        : 'In Stock · Ships Today'}
                 </span>
               </div>
             </div>
@@ -572,15 +592,39 @@ export default function ProductDetailClient({ productId }) {
                   <div className="pd-pills-row">
                     {colorOptions.map((c) => {
                       const dotClass = c.toLowerCase().replace(/\s+/g, '-');
+                      const cKey = c.trim().toLowerCase();
+                      const cQty =
+                        liveColorStock && Object.prototype.hasOwnProperty.call(liveColorStock, cKey)
+                          ? Number(liveColorStock[cKey]) || 0
+                          : null;
+                      const cOut = cQty === 0;
                       return (
                         <button
                           key={c}
                           type="button"
                           className={`pd-color-pill${selectedColor === c ? ' active' : ''}`}
                           onClick={() => setSelectedColor(c)}
+                          style={
+                            cOut && selectedColor !== c
+                              ? { borderColor: 'rgba(180, 83, 9, 0.38)', opacity: 0.85 }
+                              : undefined
+                          }
+                          title={cOut ? `${c} is currently out of stock — reserve via enquiry` : `${c} in stock`}
                         >
                           <span className={`pd-color-dot ${dotClass}`} />
                           <span>{c}</span>
+                          {cOut && (
+                            <span
+                              style={{
+                                fontSize: '0.62rem',
+                                fontWeight: 700,
+                                color: selectedColor === c ? '#fde68a' : '#92400e',
+                                marginLeft: '2px',
+                              }}
+                            >
+                              (Out of stock)
+                            </span>
+                          )}
                         </button>
                       );
                     })}

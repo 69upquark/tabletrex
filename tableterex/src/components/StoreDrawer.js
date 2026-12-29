@@ -76,6 +76,59 @@ export default function StoreDrawer({
     [cart]
   );
 
+  // Live stock + per-color rubber availability map for cart badges & enquiry notes
+  const [stockData, setStockData] = useState({ stock: {}, colors: {} });
+  useEffect(() => {
+    if (!open || typeof window === 'undefined') return undefined;
+    if (window.__ttStockMap && window.__ttStockColorsMap) {
+      setStockData({ stock: window.__ttStockMap, colors: window.__ttStockColorsMap });
+      return undefined;
+    }
+    let cancelled = false;
+    fetch('/api/stock')
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !d?.ok || !d?.stock) return;
+        window.__ttStockMap = d.stock;
+        window.__ttStockColorsMap = d.colors || {};
+        setStockData({ stock: d.stock, colors: d.colors || {} });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
+
+  const getItemOosInfo = (item) => {
+    if (!item) return null;
+    const color = String(item.selectedOptions?.color || '').trim();
+    const colorKey = color.toLowerCase();
+    const colorMap = stockData.colors?.[item.id];
+    if (
+      item.category === 'Rubbers' &&
+      colorMap &&
+      colorKey &&
+      Object.prototype.hasOwnProperty.call(colorMap, colorKey)
+    ) {
+      const qty = Number(colorMap[colorKey]) || 0;
+      if (qty === 0) {
+        return { isOos: true, color, label: `${color} · Out of Stock (Reserve)` };
+      }
+      return { isOos: false, color, qty };
+    }
+    if (Object.prototype.hasOwnProperty.call(stockData.stock || {}, item.id)) {
+      const qty = Number(stockData.stock[item.id]) || 0;
+      if (qty === 0) {
+        return { isOos: true, color, label: color ? `${color} · Out of Stock (Reserve)` : 'Out of Stock (Reserve)' };
+      }
+      return { isOos: false, color, qty };
+    }
+    if (item.inStock === false) {
+      return { isOos: true, color, label: color ? `${color} · Out of Stock (Reserve)` : 'Out of Stock (Reserve)' };
+    }
+    return null;
+  };
+
   // Auto-enable Free VOC-Free Assembly when cart has both a Blade and a Rubber
   useEffect(() => {
     if (hasBladeAndRubber && !customer.freeAssembly && !assemblyDismissed) {
@@ -298,7 +351,17 @@ export default function StoreDrawer({
   const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrimmed);
   const showEmailHint = Boolean(emailTrimmed) && !isEmailValid;
 
-  const whatsAppUrl = getWhatsAppCartUrl(cart, cartTotal, {
+  const cartWithOosNotes = cart.map((item) => {
+    const oos = getItemOosInfo(item);
+    if (!oos?.isOos) return item;
+    const tag = oos.color ? `[OUT OF STOCK - RESERVE: ${oos.color}]` : '[OUT OF STOCK - RESERVE]';
+    return {
+      ...item,
+      name: `${item.name} ${tag}`,
+    };
+  });
+
+  const whatsAppUrl = getWhatsAppCartUrl(cartWithOosNotes, cartTotal, {
     customer,
     freeAssembly: Boolean(customer.freeAssembly),
     assemblyNote: customer.assemblyNote,
@@ -308,7 +371,7 @@ export default function StoreDrawer({
 
   const resolvedWhatsAppUrl = isDesktop ? toWhatsAppWebUrl(whatsAppUrl) : whatsAppUrl;
 
-  const orderMailtoUrl = getCartMailtoUrl(cart, cartTotal, {
+  const orderMailtoUrl = getCartMailtoUrl(cartWithOosNotes, cartTotal, {
     customer,
     freeAssembly: Boolean(customer.freeAssembly),
     assemblyNote: customer.assemblyNote,
@@ -318,15 +381,26 @@ export default function StoreDrawer({
   });
 
   const buildOrderPayload = (orderRef, modeSuffix = '') => {
-    const orderItems = cart.map((item) => ({
-      id: item.id,
-      name: item.name,
-      brand: item.brand,
-      category: item.category,
-      qty: Number(item.qty) || 1,
-      price: Number(item.numericPrice) || 0,
-      selectedOptions: item.selectedOptions || {},
-    }));
+    const orderItems = cart.map((item) => {
+      const oos = getItemOosInfo(item);
+      const tag = oos?.isOos
+        ? oos.color
+          ? ` [OUT OF STOCK - RESERVE: ${oos.color}]`
+          : ' [OUT OF STOCK - RESERVE]'
+        : '';
+      return {
+        id: item.id,
+        name: `${item.name}${tag}`,
+        brand: item.brand,
+        category: item.category,
+        qty: Number(item.qty) || 1,
+        price: Number(item.numericPrice) || 0,
+        selectedOptions: {
+          ...(item.selectedOptions || {}),
+          ...(oos?.isOos ? { stockStatus: `Out of Stock (Reserve${oos.color ? ` - ${oos.color}` : ''})` } : {}),
+        },
+      };
+    });
     const basePayment = customer.paymentMethod || 'UPI';
     const paymentLabel = modeSuffix ? `${basePayment} · ${modeSuffix}` : basePayment;
     return {
@@ -836,6 +910,29 @@ export default function StoreDrawer({
                             ))}
                           </div>
                         )}
+                        {(() => {
+                          const oos = getItemOosInfo(item);
+                          if (!oos?.isOos) return null;
+                          return (
+                            <div
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                fontSize: '0.66rem',
+                                fontWeight: 700,
+                                padding: '2px 8px',
+                                borderRadius: '999px',
+                                background: '#fef3c7',
+                                border: '1px solid rgba(180,83,9,0.35)',
+                                color: '#92400e',
+                                marginBottom: '6px',
+                              }}
+                            >
+                              {oos.label}
+                            </div>
+                          );
+                        })()}
 
                         <div
                           style={{
