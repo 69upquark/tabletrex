@@ -1,5 +1,5 @@
 /* =====================================================================
-   DEADBEAT-INSPIRED PRODUCTS LISTING (/products) — FLAGSHIP POLISH
+   DEADBEAT-INSPIRED PRODUCTS LISTING (/products) — CLEAN & BUG-FREE
    Matches DeadbeatHome.css palette & card system:
    #FAF7F0 canvas, #F0EBE1 surface, #111110 ink, #C9561E accent
    ===================================================================== */
@@ -9,9 +9,16 @@
   background: #faf7f0 !important;
   color: #111110 !important;
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  overflow-x: clip !important;
 }
 
-/* Unified crisp obsidian sticky navbar (zero white-on-cream or dark-on-dark bugs) */
+.nl-page-container *,
+.nl-page-container *::before,
+.nl-page-container *::after {
+  box-sizing: border-box;
+}
+
+/* Unified crisp obsidian sticky navbar (always readable top + scrolled) */
 .nl-page-container .navbar,
 .nl-page-container .navbar-bg,
 .nl-page-container .navbar-bg.scrolled {
@@ -48,7 +55,7 @@
 /* Compact deadbeat.in-style store header (products immediately above the fold) */
 .db-plp-header {
   background: #faf7f0;
-  padding: calc(var(--nav-h, 72px) + 28px) 28px 20px;
+  padding: calc(var(--nav-h, 72px) + 26px) 28px 18px;
   border-bottom: 1px solid rgba(17, 17, 16, 0.08);
 }
 
@@ -128,65 +135,200 @@
   border-color: #111110;
 }
 
-/* Hide redundant bulky category-cutout grid (quick pills live cleanly in header!) */
+/* Hide redundant bulky category-cutout grid */
 .nl-page-container .nl-categories-section,
 .nl-page-container .nl-category-showcase,
 .nl-page-container .nl-style-section {
   display: none !important;
 }
 
-/* Collapse the loud 20-burnt-orange brand wall into 1 sleek horizontal strip */
-.nl-brand-pills-bar {
-  display: flex !important;
-  flex-wrap: nowrap !important;
-  overflow-x: auto !important;
-  gap: 8px !important;
-  padding: 12px 0 6px !important;
-  scrollbar-width: none !important;
-  -webkit-overflow-scrolling: touch;
+/* Align catalog container cleanly with the 1320px grid (fixes right-edge search clipping!) */
+.nl-bestsellers-section {
+  background: #faf7f0 !important;
+  max-width: 1320px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  padding: 28px 28px 72px !important;
 }
 
-.nl-brand-pills-bar::-webkit-scrollbar {
-  display: none;
+.nl-section-header {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+}
+
+.nl-section-header h2,
+.nl-serif {
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.025em !important;
+  color: #111110 !important;
+  margin: 0 !important;
+}
+
+.nl-search-sort-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  width: auto !important;
+  max-width: 100% !important;
+  justify-content: flex-end !important;
+}
+
+.nl-catalog-search-wrap {
+  position: relative !important;
+  flex: 1 1 240px !important;
+  min-width: 200px !important;
+  max-width: 340px !important;
+}
+
+.nl-catalog-search-input {
+  width: 100% !important;
+  padding: 10px 34px 10px 36px !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(17, 17, 16, 0.16) !important;
+  background: #ffffff !important;
+  color: #111110 !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-size: 0.84rem !important;
+  outline: none !important;
+}
+
+.nl-catalog-search-input:focus {
+  border-color: #111110 !important;
+  box-shadow: 0 0 0 3px rgba(17, 17, 16, 0.08) !important;
+}
+
+.nl-sort-wrap {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  flex-shrink: 0 !important;
+}
+
+.nl-sort-label {
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-size: 0.7rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  color: rgba(17, 17, 16, 0.55) !important;
+}
+
+.nl-sort-select,
+.nl-sort-wrap select {
+  border-radius: 999px !important;
+  border: 1px solid rgba(17, 17, 16, 0.16) !important;
+  background: #ffffff !important;
+  color: #111110 !important;
+  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  padding: 9px 14px !important;
+  width: auto !important;
+  cursor: pointer !important;
+}
+
+/* ── Brand pills: kill orange water canvas & fix unreadable white-on-white text! ── */
+.nl-brand-pills-bar {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  overflow: visible !important;
+  gap: 8px !important;
+  padding: 6px 0 4px !important;
+  align-items: center !important;
+}
+
+.nl-brand-dropdown-wrapper {
+  position: relative !important;
+  display: inline-block !important;
 }
 
 .nl-brand-pill {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 7px 14px !important;
+  border-radius: 999px !important;
   background: #ffffff !important;
   color: #111110 !important;
-  border: 1px solid rgba(17, 17, 16, 0.14) !important;
-  border-radius: 999px !important;
+  border: 1px solid rgba(17, 17, 16, 0.16) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  overflow: visible !important;
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
   font-size: 0.78rem !important;
   font-weight: 700 !important;
-  padding: 7px 14px !important;
-  white-space: nowrap !important;
-  flex-shrink: 0 !important;
-  box-shadow: none !important;
-  transition: all 0.16s ease !important;
+  cursor: pointer !important;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease !important;
+}
+
+/* Hide legacy animated orange water canvas inside pills */
+.nl-brand-pill .nl-water-canvas {
+  display: none !important;
+}
+
+/* Force readable dark text on white pills (kills white-on-white bug!) */
+.nl-brand-pill .nl-brand-name,
+.nl-brand-pill span,
+.nl-brand-pill svg,
+.nl-brand-pill .nl-brand-chevron {
+  color: #111110 !important;
+  fill: none !important;
+  stroke: currentColor !important;
+  text-shadow: none !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.nl-brand-pill .nl-brand-subtag {
+  background: rgba(17, 17, 16, 0.06) !important;
+  color: rgba(17, 17, 16, 0.72) !important;
+  font-size: 0.68rem !important;
+  font-weight: 600 !important;
+  padding: 1px 6px !important;
+  border-radius: 999px !important;
 }
 
 .nl-brand-pill:hover {
-  border-color: #111110 !important;
   background: #f0ebe1 !important;
+  border-color: #111110 !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 .nl-brand-pill.active {
   background: #111110 !important;
-  color: #faf7f0 !important;
   border-color: #111110 !important;
+  color: #faf7f0 !important;
+  box-shadow: none !important;
+}
+
+.nl-brand-pill.active .nl-brand-name,
+.nl-brand-pill.active span,
+.nl-brand-pill.active svg,
+.nl-brand-pill.active .nl-brand-chevron {
+  color: #faf7f0 !important;
+}
+
+.nl-brand-pill.active .nl-brand-subtag {
+  background: rgba(250, 247, 240, 0.16) !important;
+  color: #faf7f0 !important;
 }
 
 .nl-brand-pill.inactive {
-  opacity: 0.58 !important;
+  opacity: 0.72 !important;
+  border-color: rgba(17, 17, 16, 0.12) !important;
 }
 
-/* Clean filter & sort bar */
-.nl-catalog-section,
-.nl-filter-section,
-.nl-products-section {
-  background: #faf7f0 !important;
+.nl-brand-pill.inactive:hover {
+  opacity: 1 !important;
+  border-color: #111110 !important;
 }
 
+/* Secondary filter chips (Price Tier & Play Style) */
 .nl-filter-chip {
   font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
   border-radius: 999px !important;
@@ -211,29 +353,7 @@
   font-size: 0.68rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.08em !important;
-  color: rgba(17, 17, 16, 0.5) !important;
-}
-
-.nl-sort-select,
-.nl-sort-wrap select {
-  border-radius: 999px !important;
-  border: 1px solid rgba(17, 17, 16, 0.16) !important;
-  background: #ffffff !important;
-  color: #111110 !important;
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
-  font-weight: 700 !important;
-  padding: 8px 16px !important;
-  width: auto !important;
-}
-
-/* Replace harsh serif listing headings with crisp unified grotesque */
-.nl-catalog-section h2,
-.nl-products-section h2,
-.nl-section-title,
-.nl-serif {
-  font-family: 'Plus Jakarta Sans', var(--font-sans), sans-serif !important;
-  font-weight: 800 !important;
-  letter-spacing: -0.025em !important;
+  color: rgba(17, 17, 16, 0.52) !important;
 }
 
 /* Exact DeadbeatHome 4-col desktop / 2-col mobile grid */
@@ -241,12 +361,11 @@
   display: grid !important;
   grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   gap: 24px 18px !important;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 8px 0 18px;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 8px 0 18px !important;
 }
 
-/* Clean rounded card geometry & breathing room */
 .nl-products-grid.db-grid-4 .db-card-media {
   border-radius: 14px !important;
   overflow: hidden !important;
@@ -280,7 +399,6 @@
   color: rgba(17, 17, 16, 0.65) !important;
 }
 
-/* Load more pill button */
 .db-plp-loadmore {
   padding: 13px 34px;
   border-radius: 999px;
@@ -316,6 +434,9 @@
   .db-plp-header {
     padding: calc(var(--nav-h, 64px) + 18px) 16px 14px;
   }
+  .nl-bestsellers-section {
+    padding: 20px 14px 56px !important;
+  }
   .db-plp-title {
     font-size: 1.55rem;
   }
@@ -331,6 +452,14 @@
   }
   .db-plp-quick-links::-webkit-scrollbar {
     display: none;
+  }
+  .nl-search-sort-bar {
+    width: 100% !important;
+    justify-content: stretch !important;
+  }
+  .nl-catalog-search-wrap {
+    max-width: 100% !important;
+    min-width: 0 !important;
   }
   .nl-products-grid.db-grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;

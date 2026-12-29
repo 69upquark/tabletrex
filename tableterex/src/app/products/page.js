@@ -790,26 +790,29 @@ export default function ProductsPage() {
 
           <div className="db-plp-quick-links" role="group" aria-label="Quick category filter">
             {[
-              { id: 'All', label: 'All Gear' },
+              { id: null, label: 'All Gear' },
               { id: 'Rubbers', label: 'Rubbers' },
               { id: 'Blades', label: 'Blades' },
               { id: 'Ready Bats', label: 'Ready Bats' },
               { id: 'Plastic Balls', label: 'Balls' },
               { id: 'Care & Glue', label: 'Care & Tape' },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                className={`db-plp-pill${activeCategory === cat.id ? ' is-active' : ''}`}
-                onClick={() => {
-                  setActiveCategory(cat.id);
-                  setActiveSubGroup('');
-                  setVisibleCount(24);
-                }}
-              >
-                {cat.label}
-              </button>
-            ))}
+            ].map((cat) => {
+              const isAct = cat.id === null ? !activeCategory : activeCategory === cat.id;
+              return (
+                <button
+                  key={cat.label}
+                  type="button"
+                  className={`db-plp-pill${isAct ? ' is-active' : ''}`}
+                  onClick={() => {
+                    setActiveCategory(cat.id);
+                    setActiveSubGroup(null);
+                    setVisibleCount(24);
+                  }}
+                >
+                  {cat.label}
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
