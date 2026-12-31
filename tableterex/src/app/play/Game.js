@@ -328,15 +328,15 @@ export default function Game({ source, options, exit, restart, equipment }) {
         }
       }
       else {
-        const aligned = t && g.phase === 'live' && g.side > 0 && g.ball.z > .5 &&
-          e.timeStamp - t.start < 125 && Math.abs(g.ball.x - g.player.x) < .13;
-        c.x = clamp(c.x + (dx * scale) / innerWidth * (aligned ? .31 : 1), -0.94, 0.94);
+        c.x = clamp(c.x + (dx * scale) / innerWidth, -0.94, 0.94);
         c.y = clamp(c.y - (dy * scale * 0.42) / innerHeight, 0.055, 0.6);
       }
     } else if (c.press?.id === e.pointerId) {
       if(e.type === 'pointerup' && e.button===2 && !c.press.aiming) g.flip();
-      if (e.type === 'pointerup' && e.button === 0 && !c.press.aiming && g.phase !== 'align')
-        g.swing(clamp((performance.now() - c.press.at) / 260, 0.1, 1), trackStroke(c.press,e).angle);
+      if (e.type === 'pointerup' && e.button === 0 && !c.press.aiming && g.phase !== 'align') {
+        const stroke = trackStroke(c.press, e);
+        g.swing(clamp((performance.now() - c.press.at) / 260, 0.1, 1), stroke.angle, stroke.kind);
+      }
       c.press = null;
     }
   }

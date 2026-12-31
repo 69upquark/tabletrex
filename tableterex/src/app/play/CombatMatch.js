@@ -81,6 +81,9 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
       acc = 0,
       encoded = "",
       x = 0,
+      brush = 0,
+      lastY = null,
+      lastMoveAt = 0,
       press = null,
       axis = 0,
       point = g.r.id;
@@ -97,7 +100,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
           }
           x = clamp(x + axis * dt * 1.65, -0.98, 0.98);
           if (acc < 2 * dt) prev = g.snapshot();
-          g.move(x);
+          g.move(x, performance.now() - lastMoveAt < 140 ? brush : null);
           g.step();
           acc -= dt;
           if (g.r.road?.match.choices && (g.phase === "serve" || g.phase === "ready")) {
@@ -163,8 +166,17 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
         if(e.pointerType==="mouse" && !e.shiftKey && g.powerShot()) press=null;
       }
       if (!e.isPrimary) return;
-      if (e.type === "pointermove" || e.type === "pointerdown")
+      if (e.type === "pointermove" || e.type === "pointerdown") {
         x = strokePosition(press, target, e.timeStamp);
+        const now = performance.now();
+        if (lastY != null && e.type === "pointermove") {
+          const dtMs = Math.max(8, now - lastMoveAt);
+          const vy = ((lastY - e.clientY) / Math.max(1, Math.min(rect.width, rect.height))) * (1000 / dtMs);
+          brush = clamp(vy * 1.4, -3, 3);
+        }
+        lastY = e.clientY;
+        lastMoveAt = now;
+      }
       if (!press || press.id !== e.pointerId) return;
       const { angle, kind, tap } = trackStroke(press, e);
       if (e.type === "pointerup") {

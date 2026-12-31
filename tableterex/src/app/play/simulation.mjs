@@ -257,7 +257,7 @@ export class Rally {
     this.ball.vy = 2.35;
     this.message = 'Strike on the way down';
   }
-  swing(power, angle = 0) {
+  swing(power, angle = 0, kind = null) {
     if (this.phase === 'serve') {
       this.toss();
       return;
@@ -274,6 +274,7 @@ export class Rally {
     if (this.side > 0) this.attempt = this.time;
     this.power = power;
     this.flick = clamp(angle, -1, 1);
+    this.strokeKind = kind || null;
   }
   serveAim() {
     return this.player.yaw * 0.009 + this.player.x * 0.6;
@@ -421,21 +422,32 @@ export class Rally {
         swipe * 0.32 +
         b.vx * 0.13 +
         speed * Math.sin((p.yaw * Math.PI) / 180);
-      // Preserve manual face angle and vertical brushing. Blend a timely
-      // horizontal flick into the physical return rather than double-counting
-      // its paddle offset and sweep.
+      // Let both timed flicks and active horizontal mouse sweeps steer the ball
+      // in the direction of paddle motion instead of letting contact offset fight it.
       const touch = clamp(1 - Math.abs(this.time - this.swingTime - .065) / .18, 0, 1);
-      if (touch && this.flick) {
-        const shot = placement(b.x, offset, p.sweep, this.flick, 1, true);
-        const weight = Math.min(1, touch * 1.75) * Math.min(1, Math.abs(this.flick) * 2);
+      const activeSweep = Math.abs(p.sweep) > 0.35;
+      if ((touch && this.flick) || activeSweep) {
+        const sweepAngle = clamp(Math.sign(p.sweep) * Math.max(0, Math.abs(p.sweep) - 0.28) / 1.45, -1, 1);
+        const flickAngle = touch && this.flick ? this.flick : sweepAngle;
+        const shot = placement(b.x, offset, p.sweep, flickAngle, 1, true);
+        const sweepWeight = activeSweep ? clamp((Math.abs(p.sweep) - 0.35) / 1.15, 0, 0.95) : 0;
+        const flickWeight = touch && this.flick ? Math.min(1, touch * 1.75) * Math.min(1, Math.abs(this.flick) * 2) : 0;
+        const weight = Math.max(flickWeight, sweepWeight);
         const vx = speed * ((shot.aim - b.x) / 2.32 + Math.sin(p.yaw * Math.PI / 180));
         b.vx += (vx - b.vx) * weight;
         b.sideSpin += (shot.curve - b.sideSpin) * weight;
       }
+      const kind = touch ? this.strokeKind : null;
+      const isPush = kind === 'Push';
+      const isLoop = kind === 'Loop';
+      const isSmash = kind === 'Smash';
+      const kindVy = isPush ? 0.34 : isLoop ? 0.28 : isSmash ? -0.35 : 0;
+      const kindSpin = isPush ? 115 : isLoop ? -110 : isSmash ? -75 : 0;
+      const kindVz = isPush ? Math.max(3.6, speed * 0.72) : isSmash ? Math.min(8.2, speed * 1.14) : speed;
       b.vy =
-        1.94 + (0.24 - b.y) * 2.4 + p.pitch * 0.052 + p.brush * 0.42 + b.spin * 0.002 - swing * 0.52;
-      b.vz = -speed;
-      b.spin = clamp(-p.brush * 72 + p.pitch * 1.4 - swing * 42 + 0.17 * b.spin, -280, 280);
+        1.94 + (0.24 - b.y) * 2.4 + p.pitch * 0.052 + p.brush * 0.48 + kindVy + b.spin * 0.002 - swing * 0.46;
+      b.vz = -kindVz;
+      b.spin = clamp(-p.brush * 95 + p.pitch * 1.4 - swing * 42 + kindSpin + 0.17 * b.spin, -280, 280);
       this.recordContact();
       this.bot.service = false;
       this.bot.prep = 0;

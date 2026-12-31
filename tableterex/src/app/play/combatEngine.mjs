@@ -180,7 +180,7 @@ export class Duel extends Rally {
     }
     return pose;
   }
-  move(x) {
+  move(x, brush = null) {
     this.aimX = clamp(x, -0.97, 0.97);
     const p = this.player,
       frozen = this.r.team[0].frost > 0;
@@ -190,6 +190,11 @@ export class Duel extends Rally {
     const shift = clamp(dx, -3.2 * dt, 3.2 * dt) * (frozen ? 0.75 : 1) * pace;
     p.x += shift;
     p.sweep += (shift / dt - p.sweep) * dt * 17;
+    if (brush != null && Number.isFinite(brush)) {
+      p.brush = (p.brush || 0) + (clamp(brush, -3, 3) - (p.brush || 0)) * dt * 17;
+    } else {
+      p.brush = (p.brush || 0) * Math.max(0, 1 - dt * 12);
+    }
     if (
       !this.manual &&
       this.time - this.swingTime > 0.21 &&
@@ -353,8 +358,18 @@ export class Duel extends Rally {
       // Teach small lateral adjustments before asking for full corner defence.
       if (this.intro && r.returns < 2) aim = Math.sign(aim) * (.14 + Math.abs(aim) * .39);
     } else {
+      // If the player swept the mouse without clicking, follow left/right & up/down motion.
+      const liveBrush = this.player.brush || 0;
+      const liveSweep = this.player.sweep || 0;
+      if (stroke === "Block") {
+        if (liveBrush < -0.45) stroke = "Push";
+        else if (liveBrush > 1.35) stroke = "Smash";
+        else if (liveBrush > 0.45) stroke = "Loop";
+        else if (Math.abs(liveSweep) > 0.48) stroke = "Drive";
+      }
       const attacking = stroke !== "Block";
-      ({ aim, curve } = placement(b.x, offset, this.player.sweep, attacking ? this.angle : 0, 1, attacking));
+      const sweepAngle = clamp(Math.sign(liveSweep) * Math.max(0, Math.abs(liveSweep) - 0.28) / 1.45, -1, 1);
+      ({ aim, curve } = placement(b.x, offset, this.player.sweep, attacking ? (timing <= 0.085 && Math.abs(this.angle) > 0.05 ? this.angle : sweepAngle) : 0, 1, attacking));
     }
     const smash = stroke === "Smash",
       push = stroke === "Push",
