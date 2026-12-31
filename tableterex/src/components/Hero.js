@@ -9,8 +9,8 @@ const SLIDES = [
     img: '/images/hero-action.webp',
     alt: 'TableTrex tournament table tennis player in action',
     scrimClass: 'db-hero-scrim',
-    line1: 'WHOLESALE',
-    line2: 'DIRECT GEAR',
+    line1: 'TABLE TENNIS',
+    line2: 'ONLINE SHOP',
     metaTopLeft: 'Direct INR Prices',
     metaTopRight: 'GST Inclusive',
     metaBottom: 'Assembly Available · ₹200 Flat Pan-India Dispatch',
@@ -166,7 +166,7 @@ export default function Hero() {
             type="button"
             role="tab"
             aria-selected={idx === activeSlide}
-            aria-label={s.id === 'store' ? 'Wholesale Gear Banner' : 'Rally Lab Game Banner'}
+            aria-label={s.id === 'store' ? 'Table Tennis Online Shop Banner' : 'Rally Lab Game Banner'}
             className={`db-hero-dot${idx === activeSlide ? ' is-active' : ''}`}
             onClick={() => setActiveSlide(idx)}
           />

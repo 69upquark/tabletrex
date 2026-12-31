@@ -1293,7 +1293,7 @@ export default function ProductDetailClient({ productId }) {
             Verify Hologram &amp; Serial Protocol →
           </Link>
           <Link href="/price-list" style={{ color: 'var(--black)', fontWeight: 700, textDecoration: 'underline' }}>
-            2026 India Wholesale Price List →
+            2026 India Price List →
           </Link>
           <Link href="/builder" style={{ color: 'var(--black)', fontWeight: 700, textDecoration: 'underline' }}>
             3D Custom Racket Builder →

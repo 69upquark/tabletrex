@@ -30,7 +30,7 @@ export function WholesalePricesIsometricIcon({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={className}
-      aria-label="Wholesale Prices Retail Quantities Icon"
+      aria-label="Direct INR Prices Icon"
       role="img"
       {...props}
     >

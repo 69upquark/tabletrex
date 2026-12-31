@@ -148,7 +148,7 @@ export async function GET() {
 
   const content = `# TableTrex India — Complete AI Knowledge Base & ${ALL_PRODUCTS.length}-SKU INR Catalog
 
-> Official wholesale-direct Indian e-commerce store for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and care accessories across ${brandStats.size} international sporting goods brands.
+> Indian online table tennis shop for authentic ITTF-approved table tennis blades, rubbers, pre-assembled rackets, 3-star balls, and care accessories across ${brandStats.size} international sporting goods brands.
 
 ## 1. Store Authority & Verified Policies
 - **Store Name:** TableTrex India (tabletrex.in)

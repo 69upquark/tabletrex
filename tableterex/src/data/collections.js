@@ -10,7 +10,7 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Rackets India Price',
     h1: 'Table Tennis Rackets & Match Bats at Best Prices in India',
     description:
-      'Shop authentic pre-assembled Butterfly, Donic, and Tibhar table tennis rackets in India at discounted wholesale-direct prices. Ready-to-play bats for school, club, and tournament players.',
+      'Shop authentic pre-assembled Butterfly, Donic, and Tibhar table tennis rackets in India at direct INR prices. Ready-to-play bats for school, club, and tournament players.',
     keywords: [
       'table tennis racket price in india',
       'best table tennis bat india',
@@ -127,7 +127,7 @@ export const SEO_COLLECTIONS = [
     title: 'ITTF 3-Star Table Tennis Balls India',
     h1: 'ITTF 3-Star Table Tennis Balls & Training Packs in India',
     description:
-      'Buy ITTF-approved 40+ ABS 3-star match balls and multi-ball academy training packs from Nittaku, Butterfly, Donic, and Tibhar in India at wholesale-friendly prices.',
+      'Buy ITTF-approved 40+ ABS 3-star match balls and multi-ball academy training packs from Nittaku, Butterfly, Donic, and Tibhar in India at direct INR prices.',
     keywords: [
       'table tennis balls 3 star india',
       'nittaku 3 star premium balls india',
@@ -321,7 +321,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Ready Bats',
     maxPrice: 1000,
     intro: [
-      'Finding a genuine, ITTF-brand table tennis bat under ₹1,000 in India does not mean settling for unbranded wooden paddles that peel after a week. TableTrex offers wholesale-direct pricing on entry-level Butterfly RDJ (S1, S2, S3) and Donic (Top Team 300/400/500, Waldner 400/500/600, Sensation, Persson) rackets starting from just ₹370.',
+      'Finding a genuine, ITTF-brand table tennis bat under ₹1,000 in India does not mean settling for unbranded wooden paddles that peel after a week. TableTrex offers direct pricing on entry-level Butterfly RDJ (S1, S2, S3) and Donic (Top Team 300/400/500, Waldner 400/500/600, Sensation, Persson) rackets starting from just ₹370.',
       'Every bat in this sub-₹1,000 collection ships from Pune in sealed manufacturer packaging via insured Pan-India express delivery—making it effortless for students, school teams, and office recreation rooms to buy real Butterfly and Donic equipment.',
     ],
     faqs: [
@@ -447,7 +447,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Care & Glue',
     intro: [
       'Proper maintenance doubles the spin lifespan of high-tension table tennis rubbers and protects expensive blade edges from table chips. TableTrex stocks 35+ authentic care essentials—including Butterfly Free Chack II, Donic Vario Clean & Formula Pro, Tibhar Clean Fix VOC-free water-based glues, rubber cleaners, sponges, protective adhesive films, grip tapes, and side edge tapes.',
-      'Whether you are a player maintaining your daily match bat or a Pune/Delhi/Mumbai academy re-gluing dozens of student rackets, every care accessory ships pan-India from Pune at wholesale-direct INR pricing with insured express courier rates confirmed at checkout.',
+      'Whether you are a player maintaining your daily match bat or a Pune/Delhi/Mumbai academy re-gluing dozens of student rackets, every care accessory ships pan-India from Pune at direct INR pricing with insured express courier rates confirmed at checkout.',
     ],
     faqs: [
       {
@@ -814,7 +814,7 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Rackets Under ₹3,000 India',
     h1: 'Table Tennis Rackets Under ₹3,000',
     description:
-      'Buy authentic Butterfly Timo Boll 1000–3000 & CF 2000, Donic Waldner 3000 & Carbotec 900 bats, and intermediate wood blades under ₹3,000 in India at wholesale-direct prices.',
+      'Buy authentic Butterfly Timo Boll 1000–3000 & CF 2000, Donic Waldner 3000 & Carbotec 900 bats, and intermediate wood blades under ₹3,000 in India at direct prices.',
     keywords: [
       'table tennis racket under 3000 india',
       'best table tennis bat under 3000',
@@ -1143,7 +1143,7 @@ export const SEO_COLLECTIONS = [
       'der materialspezialist rubber price india',
     ],
     intro: [
-      'German specialist der-materialspezialist crafts high-disruption pips favored by close-to-the-table blockers and modern combination players. Shop genuine Kamikaze long pips and Spinfire short pips at wholesale-direct Indian INR pricing with pre-dispatch hologram photo verification.',
+      'German specialist der-materialspezialist crafts high-disruption pips favored by close-to-the-table blockers and modern combination players. Shop genuine Kamikaze long pips and Spinfire short pips at direct Indian INR pricing with pre-dispatch hologram photo verification.',
     ],
     faqs: [
       {
@@ -1251,7 +1251,7 @@ export const SEO_COLLECTIONS = [
       'tsp regalis blue india',
     ],
     intro: [
-      'Japanese heritage line TSP created some of the most respected pimple rubbers in tournament history. Shop genuine TSP Curl P-3 long pips, Spectol & Spectol Red short pips, and Regalis Blue inverted rubber at wholesale-direct Indian INR pricing with GST invoice.',
+      'Japanese heritage line TSP created some of the most respected pimple rubbers in tournament history. Shop genuine TSP Curl P-3 long pips, Spectol & Spectol Red short pips, and Regalis Blue inverted rubber at direct Indian INR pricing with GST invoice.',
     ],
     faqs: [
       {

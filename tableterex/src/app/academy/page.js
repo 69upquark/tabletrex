@@ -44,7 +44,7 @@ export const metadata = {
     'table tennis academy bulk equipment india',
     'table tennis balls bulk carton india',
     'school table tennis bats gst invoice',
-    'club table tennis wholesale india',
+    'club table tennis bulk india',
     'TableTrex academy',
   ],
   alternates: {

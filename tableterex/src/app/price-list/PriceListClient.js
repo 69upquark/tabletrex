@@ -38,7 +38,7 @@ const PRICE_LIST_FAQS = [
       'TableTrex sources directly from authorized Indian and international table tennis distributors across Butterfly, Nittaku, Donic, Yasaka, and 16 more brands. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we publish straightforward direct INR prices for individual players, coaches, and clubs.',
   },
   {
-    question: 'What is the shipping cost for orders placed from this wholesale price list?',
+    question: 'What is the shipping cost for orders placed from this price list?',
     answer:
       'Every catalog order dispatches from our Pune warehouse via Insured Pan-India Express Shipping in tamper-proof, shock-protected packaging with end-to-end transit insurance across 19,000+ Indian pin codes. Courier charges are calculated transparently at checkout.',
   },
@@ -876,7 +876,7 @@ export default function PriceListClient() {
         <nav className="pl-breadcrumb pl-no-print" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span aria-hidden="true">/</span>
-          <span>Wholesale Price List</span>
+          <span>Price List</span>
         </nav>
 
         {/* Hero & Action Toolbar */}
@@ -1024,8 +1024,8 @@ export default function PriceListClient() {
           </div>
         </section>
 
-        {/* Wholesale Price Table */}
-        <section className="pl-table-shell" aria-label="Official TableTrex Wholesale Price Table">
+        {/* Price Table */}
+        <section className="pl-table-shell" aria-label="Official TableTrex Price Table">
           <div className="pl-table-meta">
             <span>
               Displaying <strong>{filteredProducts.length}</strong> of{' '}
@@ -1125,10 +1125,10 @@ export default function PriceListClient() {
           <ReferralGenerator />
         </section>
 
-        {/* Wholesale & GST Invoice FAQs */}
+        {/* Pricing & GST Invoice FAQs */}
         <section className="pl-faq-section" aria-labelledby="pl-faq-heading">
           <h2 id="pl-faq-heading" className="pl-faq-heading">
-            Wholesale Price List, GST Invoice &amp; Dispatch FAQs
+            Price List, GST Invoice &amp; Dispatch FAQs
           </h2>
           <div className="pl-faq-grid">
             {PRICE_LIST_FAQS.map((faq) => (

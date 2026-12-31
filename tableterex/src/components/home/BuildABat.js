@@ -111,7 +111,7 @@ export default function BuildABat() {
           <div>
             <h2 className="db-section-title">Build a bat.</h2>
             <p className="db-section-sub">
-              Wholesale-direct INR prices. Custom blade &amp; rubber assembly available on full builds.
+              Direct INR prices. Custom blade &amp; rubber assembly available on full builds.
             </p>
           </div>
           <Link href="/builder" className="db-view-all">

@@ -124,7 +124,7 @@ const authenticityJsonLd = {
       url: pageUrl,
       name: 'Verify Genuine Butterfly, Nittaku & Donic Gear India | TableTrex',
       description:
-        'Official TableTrex India Authenticity Guarantee: 4-point physical verification checklist, pre-dispatch WhatsApp hologram & serial proof, wholesale-direct pricing transparency, and GST invoicing.',
+        'Official TableTrex India Authenticity Guarantee: 4-point physical verification checklist, pre-dispatch WhatsApp hologram & serial proof, transparent INR pricing, and GST invoicing.',
       inLanguage: 'en-IN',
       isPartOf: {
         '@id': `${SITE_URL}/#website`,
@@ -266,7 +266,7 @@ export default function AuthenticityPage() {
                 border: '1px solid rgba(231,223,207,0.3)',
               }}
             >
-              View Wholesale Price List →
+              View Full Price List →
             </Link>
           </div>
         </section>
@@ -598,7 +598,7 @@ export default function AuthenticityPage() {
                 textDecoration: 'none',
               }}
             >
-              View Wholesale Price List →
+              View Full Price List →
             </Link>
           </div>
         </section>

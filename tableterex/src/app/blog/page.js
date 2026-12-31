@@ -222,7 +222,7 @@ export default function BlogPage() {
             <div className="nr-social-box">
               <h2 className="nr-social-title">Shop &amp; Expert Concierge</h2>
               <p className="nr-social-sub">
-                Get instant setup advice, build a custom bat with free VOC-free gluing, or browse wholesale-direct gear.
+                Get instant setup advice, build a custom bat with free VOC-free gluing, or browse our Indian online table tennis shop.
               </p>
               <div
                 style={{

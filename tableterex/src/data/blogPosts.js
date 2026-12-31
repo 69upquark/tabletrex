@@ -319,7 +319,7 @@ export const BLOG_POSTS = [
     image: '/images/products/tt-but-063-butterfly-viscaria-fl.webp',
     featured: false,
     excerpt:
-      'Compare authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades and rubbers in India across beginner, club, and tournament budgets—with wholesale-direct pricing at TableTrex.',
+      'Compare authentic Butterfly, Nittaku, Donic, and Tibhar table tennis blades and rubbers in India across beginner, club, and tournament budgets—with direct INR prices.',
     tags: [
       'Best Table Tennis Blade India',
       'Table Tennis Rubber Price India',
@@ -461,7 +461,7 @@ export const BLOG_POSTS = [
     content: [
       {
         heading: 'How Much Should You Spend on a Table Tennis Racket in India?',
-        text: 'Searching for a table tennis racket at the best price in India often surfaces inflated MRPs or unbranded recreational bats whose dead rubber cannot generate topspin. Whether you are buying your first school bat under ₹1,000 or upgrading to a club-level carbon setup, matching sponge elasticity to your stroke speed matters more than paying retail sticker prices.\n\nBecause TableTrex sources directly at wholesale margins (roughly direct INR pricing), genuine Butterfly, Donic, and Tibhar rackets drop into much more accessible budget tiers.',
+        text: 'Searching for a table tennis racket at the best price in India often surfaces inflated MRPs or unbranded recreational bats whose dead rubber cannot generate topspin. Whether you are buying your first school bat under ₹1,000 or upgrading to a club-level carbon setup, matching sponge elasticity to your stroke speed matters more than paying retail sticker prices.\n\nBecause TableTrex sources directly at direct margins (roughly direct INR pricing), genuine Butterfly, Donic, and Tibhar rackets drop into much more accessible budget tiers.',
       },
       {
         heading: 'India Budget Comparison Table: Under ₹1,000 to Pro Setups',
@@ -696,7 +696,7 @@ export const BLOG_POSTS = [
     content: [
       {
         heading: 'Why Most Sub-₹2,000 Table Tennis Bats Disappoint Indian Beginners',
-        text: 'Most rackets sold under ₹2,000 on general marketplaces rely on stiff, non-elastic rubber sheets bonded over brittle plywood. When a 40+ ABS plastic ball hits a dead sponge, it slips rather than gripping—making it nearly impossible to learn a proper topspin loop or spin serve.\n\nBecause TableTrex operates on wholesale-direct pricing (direct INR pricing), genuine ITTF-brand rackets from Butterfly, Donic, and Tibhar that normally retail between ₹1,530 and ₹3,630 fall squarely under ₹2,000—with Insured Pan-India Express Shipping from Pune.',
+        text: 'Most rackets sold under ₹2,000 on general marketplaces rely on stiff, non-elastic rubber sheets bonded over brittle plywood. When a 40+ ABS plastic ball hits a dead sponge, it slips rather than gripping—making it nearly impossible to learn a proper topspin loop or spin serve.\n\nBecause TableTrex operates on direct pricing (direct INR pricing), genuine ITTF-brand rackets from Butterfly, Donic, and Tibhar that normally retail between ₹1,530 and ₹3,630 fall squarely under ₹2,000—with Insured Pan-India Express Shipping from Pune.',
       },
       {
         heading: 'Best Table Tennis Rackets Under ₹2,000 in India (Verified 2026 Price List)',
@@ -1132,7 +1132,7 @@ export const BLOG_POSTS = [
     image: '/images/products/tt-don-214-donic-waldner-5000-bat.webp',
     featured: true,
     excerpt:
-      'Compare India’s best genuine Butterfly, Donic, and Tibhar table tennis rackets under ₹1,500, ₹3,000, and ₹5,000 in 2026—with real INR wholesale prices and upgrade advice.',
+      'Compare India’s best genuine Butterfly, Donic, and Tibhar table tennis rackets under ₹1,500, ₹3,000, and ₹5,000 in 2026—with real INR prices and upgrade advice.',
     tags: [
       'Best Table Tennis Racket India',
       'TT Bat Under 1500 India',

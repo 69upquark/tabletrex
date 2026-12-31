@@ -28,7 +28,7 @@ const PRICE_LIST_FAQS = [
       'TableTrex sources directly from authorized Indian and international table tennis distributors across 20 brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we publish straightforward direct INR prices for players, coaches, and clubs.',
   },
   {
-    question: 'What is the shipping cost for orders placed from this wholesale price list?',
+    question: 'What is the shipping cost for orders placed from this price list?',
     answer:
       'Every catalog order dispatches from our Pune warehouse via Insured Pan-India Express Shipping in tamper-proof, shock-protected packaging with end-to-end transit insurance across 19,000+ Indian pin codes. Courier charges are calculated transparently at checkout.',
   },
@@ -57,7 +57,7 @@ export const metadata = {
     'andro rasanter price india',
     'dhs hurricane long 5 price india',
     'dr neubauer killer price india',
-    'table tennis wholesale price list india',
+    'table tennis price list india 2026',
     'TableTrex price list',
   ],
   alternates: {
@@ -106,12 +106,12 @@ function getPriceListJsonLd() {
       },
       buildBreadcrumbListNode([
         { name: 'Home', url: '/' },
-        { name: 'Wholesale Price List', url: '/price-list' },
+        { name: 'Price List', url: '/price-list' },
       ]),
       {
         '@type': 'ItemList',
         '@id': `${pageUrl}#itemlist`,
-        name: `TableTrex India Wholesale Table Tennis Price List (${ALL_PRODUCTS.length} Verified SKUs)`,
+        name: `TableTrex India Table Tennis Price List (${ALL_PRODUCTS.length} Verified SKUs)`,
         url: pageUrl,
         numberOfItems: ALL_PRODUCTS.length,
         itemListElement: ALL_PRODUCTS.map((product, index) => {

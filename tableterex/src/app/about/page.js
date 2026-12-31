@@ -94,7 +94,7 @@ const ABOUT_FAQS = [
       'Yes. Every blade, rubber sheet, and pre-assembled racket is supplied in sealed factory packaging through verified distributor channels. Before your parcel leaves our Pune workshop, we send live WhatsApp photo verification of the brand security hologram and MRP sticker, backed by a GST tax invoice.',
   },
   {
-    id: 'wholesale-mrp-pricing',
+    id: 'direct-inr-pricing',
     question: 'How does TableTrex keep prices competitive and transparent?',
     answer:
       'TableTrex operates direct from its Pune workshop without multi-tier retail showroom markups. By sourcing directly at distributor volume and fulfilling online across India, we offer straightforward INR pricing with GST tax invoices directly to club players, coaches, schools, and academies.',

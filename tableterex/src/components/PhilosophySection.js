@@ -108,10 +108,10 @@ export default function PhilosophySection() {
           </div>
           <div className="phil-card-body">
             <p className="phil-card-col">
-              Genuine Butterfly, Nittaku, Donic &amp; Tibhar stock.
+              Genuine Butterfly, Nittaku, Donic &amp; Yasaka stock.
             </p>
             <p className="phil-card-col">
-              Wholesale-direct pricing with full GST invoice.
+              Direct INR pricing with full GST invoice.
             </p>
             <p className="phil-card-col">
               Free VOC-free workshop assembly &amp; edge tape.

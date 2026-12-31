@@ -17,14 +17,14 @@ export async function GET() {
 
   const flagshipItems = [
     {
-      title: 'TableTrex Pro Deals — Wholesale-Direct Table Tennis Offers in India',
+      title: 'TableTrex India — Online Table Tennis Shop & Ready-Stock Gear',
       link: `${SITE_URL}/deals`,
       guid: `${SITE_URL}/deals`,
       pubDate: buildDate,
       category: 'PRO DEALS',
       author: `${STORE_EMAIL} (TableTrex India)`,
       description:
-        'Shop wholesale-direct discounts across 461+ authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop blades, rubbers, ready bats, and 3-star balls with insured Pan-India express shipping.',
+        'Shop authentic Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop blades, rubbers, ready bats, and 3-star balls online in India with insured Pan-India express shipping.',
     },
     {
       title: 'TableTrex Gear Comparison Lab — Side-by-Side Rubber & Blade Benchmarks',
@@ -67,7 +67,7 @@ export async function GET() {
   <channel>
     <title>TableTrex India — Table Tennis Guides, Gear Comparisons &amp; Pro Deals</title>
     <link>${SITE_URL}</link>
-    <description>Technical table tennis equipment guides, side-by-side blade &amp; rubber comparisons, and wholesale-direct Indian deals from TableTrex (Pune, India).</description>
+    <description>Technical table tennis equipment guides, side-by-side blade &amp; rubber comparisons, and direct INR gear from TableTrex — Indian online table tennis shop (Pune, India).</description>
     <language>en-in</language>
     <lastBuildDate>${escapeXml(buildDate)}</lastBuildDate>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />

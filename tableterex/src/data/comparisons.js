@@ -800,7 +800,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Are Donic Waldner 600 and Top Team 400 authentic Donic Schildkröt bats?',
         answer:
-          'Yes—both are genuine factory-sealed Donic Schildkröt pre-assembled rackets stocked at wholesale-direct INR pricing on TableTrex.',
+          'Yes—both are genuine factory-sealed Donic Schildkröt pre-assembled rackets stocked at TableTrex, an Indian online table tennis shop.',
       },
       {
         question: 'Which is better for a school student starting coaching?',
