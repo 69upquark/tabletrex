@@ -322,9 +322,7 @@ function Session({ room, stream, source, send, onLeave, game, again, exit, optio
     c.x = doubles ? pointerX(rect, e.clientX, true) :
       clamp(((e.clientX - rect.left - rect.width / 2) * 1.525) / k, -reach, reach);
     if (!game && stream.current?.phase === 'live') sendPosition(c, send, performance.now());
-    const trackHover = e.pointerType === 'mouse' && f.phase === 'live';
-    if (!trackHover && (c.pointer !== e.pointerId || !c.path)) return;
-    if (!c.path) c.path = [];
+    if (c.pointer !== e.pointerId || !c.path) return;
     if (c.path.length && e.timeStamp - c.path.at(-1)[2] > 90) c.path = [];
     c.path.push([e.clientX, e.clientY, e.timeStamp]);
     while (c.path.length > 2 && e.timeStamp - c.path[1][2] > 90) c.path.shift();

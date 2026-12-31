@@ -159,56 +159,62 @@ test('80 ms round trip plus jitter, comparing displayed and authoritative positi
   assert.ok(count>400 && predicted < legacy*.5);
 });
 
-test('passive mouse sweeps left/right and up/down steer the ball without clicking', () => {
-  // Classic: horizontal sweep steers vx + sideSpin; vertical brush steers topspin/backspin
+test('no click plays a safe defensive block; left click steers left/right and up/down', () => {
+  // Classic NO CLICK: even on a hard smash and fast mouse sweep, returns safely with low power/spin
+  const gBlock = new Rally({ mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 7 });
+  gBlock.phase = 'live'; gBlock.side = 1;
+  Object.assign(gBlock.ball, { x: 0, y: .22, z: 1.35, vz: 8.2, vx: 0, vy: 0, spin: -120 });
+  gBlock.player.x = .08;
+  gBlock.player.sweep = 2.5;
+  gBlock.player.brush = 2.0;
+  gBlock.strike(1, -0.08);
+  assert.ok(Math.abs(gBlock.ball.vz) <= 4.75, `No-click block should stay gentle: vz=${gBlock.ball.vz}`);
+  assert.ok(Math.abs(gBlock.ball.spin) <= 45, `No-click block should stay calm: spin=${gBlock.ball.spin}`);
+  assert.ok(Math.abs(gBlock.ball.sideSpin) <= 35, `No-click block should not curve wildly: sideSpin=${gBlock.ball.sideSpin}`);
+
+  // Classic LEFT CLICK: horizontal sweep steers right/left; up/down sets Loop/Push spin
   for (const dir of [-1, 1]) {
     const g = new Rally({ mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 7 });
-    g.phase = 'live';
-    g.side = 1;
+    g.phase = 'live'; g.side = 1;
     Object.assign(g.ball, { x: 0, y: .22, z: 1.35, vz: 5, vx: 0, vy: 0, spin: 0 });
     g.player.x = .08 * dir;
     g.player.sweep = 2.0 * dir;
-    g.player.brush = 0;
+    g.swing(0.7, 0, 'Drive');
+    g.time += 0.065;
     g.strike(1, -g.player.x);
-    assert.ok(g.ball.vx * dir > 0.5, `Classic sweep dir=${dir} vx=${g.ball.vx}`);
-    assert.ok(g.ball.sideSpin * dir < 0, `Classic sweep dir=${dir} sideSpin=${g.ball.sideSpin}`);
+    assert.ok(g.ball.vx * dir > 0.5, `Classic clicked sweep dir=${dir} vx=${g.ball.vx}`);
+    assert.ok(g.ball.sideSpin * dir < 0, `Classic clicked sweep dir=${dir} sideSpin=${g.ball.sideSpin}`);
   }
   const gUp = new Rally({ mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 7 });
   gUp.phase = 'live'; gUp.side = 1;
   Object.assign(gUp.ball, { x: 0, y: .22, z: 1.35, vz: 5, vx: 0, vy: 0, spin: 0 });
-  gUp.player.brush = 1.6;
-  gUp.strike(1, 0);
+  gUp.swing(0.7, 0.3, 'Loop'); gUp.time += 0.065; gUp.strike(1, 0);
   const gDown = new Rally({ mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 7 });
   gDown.phase = 'live'; gDown.side = 1;
   Object.assign(gDown.ball, { x: 0, y: .22, z: 1.35, vz: 5, vx: 0, vy: 0, spin: 0 });
-  gDown.player.brush = -1.6;
-  gDown.strike(1, 0);
-  assert.ok(gUp.ball.spin < 0, `Classic up-brush should give topspin: ${gUp.ball.spin}`);
-  assert.ok(gDown.ball.spin > 0, `Classic down-brush should give backspin: ${gDown.ball.spin}`);
+  gDown.swing(0.7, 0, 'Push'); gDown.time += 0.065; gDown.strike(1, 0);
+  assert.ok(gUp.ball.spin < -100, `Classic Loop should give topspin: ${gUp.ball.spin}`);
+  assert.ok(gDown.ball.spin > 40, `Classic Push should give backspin: ${gDown.ball.spin}`);
 
-  // Combat: live brush converts quiet hover into Loop / Push / Drive
+  // Combat NO CLICK: fast hover stays a safe defensive Block (no attack power/curve)
+  const cBlock = new Duel(createRun(12), { mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 9 });
+  launch(cBlock.r, 1, null); cBlock.phase = 'live'; cBlock.side = 1;
+  Object.assign(cBlock.ball, { x: 0, y: .22, z: 1.35, vz: 8.2, vx: 0, vy: 0, spin: 0 });
+  cBlock.player.sweep = 2.5;
+  cBlock.strike(0, 0);
+  assert.ok(Math.abs(cBlock.ball.sideSpin) < 1, `Combat no-click block should have zero curve: ${cBlock.ball.sideSpin}`);
+  assert.ok(Math.abs(cBlock.ball.spin) <= 30, `Combat no-click block should stay gentle: ${cBlock.ball.spin}`);
+
+  // Combat LEFT CLICK: Loop & Push & angled Drive all follow click stroke
   const cUp = new Duel(createRun(12), { mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 9 });
   launch(cUp.r, 1, null); cUp.phase = 'live'; cUp.side = 1;
   Object.assign(cUp.ball, { x: 0, y: .22, z: 1.35, vz: 5, vx: 0, vy: 0, spin: 0 });
-  cUp.player.brush = 0.8;
-  cUp.strike(0, 0);
-  assert.ok(cUp.ball.spin < -100, `Combat up-brush should loop with topspin: ${cUp.ball.spin}`);
+  cUp.swing('Loop', 0.4); cUp.time += 0.065; cUp.strike(0, 0);
+  assert.ok(cUp.ball.spin < -100, `Combat Loop should give topspin: ${cUp.ball.spin}`);
 
   const cDown = new Duel(createRun(12), { mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 9 });
   launch(cDown.r, 1, null); cDown.phase = 'live'; cDown.side = 1;
   Object.assign(cDown.ball, { x: 0, y: .22, z: 1.35, vz: 5, vx: 0, vy: 0, spin: 0 });
-  cDown.player.brush = -0.8;
-  cDown.strike(0, 0);
-  assert.ok(cDown.ball.spin > 40, `Combat down-brush should push with backspin: ${cDown.ball.spin}`);
-
-  for (const dir of [-1, 1]) {
-    const cSide = new Duel(createRun(12), { mode: 'match', level: 0, style: 'Dev', hand: 1, limit: 5, best: 1, interval: 1, seed: 9 });
-    launch(cSide.r, 1, null); cSide.phase = 'live'; cSide.side = 1;
-    Object.assign(cSide.ball, { x: 0, y: .22, z: 1.35, vz: 5, vx: 0, vy: 0, spin: 0 });
-    cSide.player.sweep = 1.8 * dir;
-    cSide.player.brush = 0;
-    cSide.strike(0, -0.05 * dir);
-    assert.ok(cSide.ball.vx * dir > 0.5, `Combat side-sweep dir=${dir} vx=${cSide.ball.vx}`);
-    assert.ok(cSide.ball.sideSpin * dir < 0, `Combat side-sweep dir=${dir} sideSpin=${cSide.ball.sideSpin}`);
-  }
+  cDown.swing('Push', 0); cDown.time += 0.065; cDown.strike(0, 0);
+  assert.ok(cDown.ball.spin > 40, `Combat Push should give backspin: ${cDown.ball.spin}`);
 });

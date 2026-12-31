@@ -81,9 +81,6 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
       acc = 0,
       encoded = "",
       x = 0,
-      brush = 0,
-      lastY = null,
-      lastMoveAt = 0,
       press = null,
       axis = 0,
       point = g.r.id;
@@ -100,7 +97,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
           }
           x = clamp(x + axis * dt * 1.65, -0.98, 0.98);
           if (acc < 2 * dt) prev = g.snapshot();
-          g.move(x, performance.now() - lastMoveAt < 140 ? brush : null);
+          g.move(x);
           g.step();
           acc -= dt;
           if (g.r.road?.match.choices && (g.phase === "serve" || g.phase === "ready")) {
@@ -163,20 +160,10 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
         e.target.setPointerCapture(e.pointerId);
         const aligned = g.phase === "live" && g.side > 0 && g.ball.z > .5 && Math.abs(target-g.ball.x) < .15;
         press = startStroke(e, Math.min(rect.width,rect.height), aligned ? target : null);
-        if(e.pointerType==="mouse" && !e.shiftKey && g.powerShot()) press=null;
       }
       if (!e.isPrimary) return;
-      if (e.type === "pointermove" || e.type === "pointerdown") {
+      if (e.type === "pointermove" || e.type === "pointerdown")
         x = strokePosition(press, target, e.timeStamp);
-        const now = performance.now();
-        if (lastY != null && e.type === "pointermove") {
-          const dtMs = Math.max(8, now - lastMoveAt);
-          const vy = ((lastY - e.clientY) / Math.max(1, Math.min(rect.width, rect.height))) * (1000 / dtMs);
-          brush = clamp(vy * 1.4, -3, 3);
-        }
-        lastY = e.clientY;
-        lastMoveAt = now;
-      }
       if (!press || press.id !== e.pointerId) return;
       const { angle, kind, tap } = trackStroke(press, e);
       if (e.type === "pointerup") {
@@ -340,9 +327,7 @@ export default function CombatMatch({ initial, options, exit, finish, practice, 
                 {practice ? <p>Test serves repeat without using charges or changing your run.</p> :
                   trial(initial) && <p>{trial(initial).slice(0,2).join(" · ")}</p>}
                 <p>
-                  Hold steady to block. Flick left or right to aim. Space drives. {initial?.road&&"Hold Shift for normal mouse strokes. E arms a charged shot."} Flick up
-                  to smash, diagonally up to loop or down to push. Time the
-                  stroke after the bounce.
+                  Move with no click to safely block. Left-click (tap or drag) to hit — left/right aims, up smashes, diagonal up loops, down pushes. Space drives. {initial?.road&&"E arms a charged power shot."} Time the stroke after the bounce.
                 </p>
                 <p>
                   Right-click or F locks the opposite face for one contact. Select a charge

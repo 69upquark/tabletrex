@@ -1,4 +1,4 @@
-﻿// Metres above table centre, +z toward the human. Generic training response.
+// Metres above table centre, +z toward the human. Generic training response.
 import { placement } from './strokes.mjs';
 import { classicId, classicBounce } from './classic.mjs';
 import { pointReactions } from './motion.mjs';
@@ -403,51 +403,62 @@ export class Rally {
     this.netTouch = false;
     this.hits++;
     if (dir === 1) {
+      const touch = clamp(1 - Math.abs(this.time - this.swingTime - .065) / .18, 0, 1);
+      const clicked = touch > 0;
       const swing =
         clamp(1 - Math.abs(this.time - this.swingTime - 0.065) / 0.17, 0, 1) * (this.power || 0);
       this.message = '';
       const distance = Math.hypot(b.x - p.x, b.y - p.y);
-      const speed = clamp(
-        3.45 + Math.abs(b.vz) * 0.33 + swing * 2.6 - Math.max(0, distance - 0.05) * 4,
-        3.85,
-        8,
-      );
-      const tangent = p.sweep - b.vx - (b.sideSpin || 0) * radius;
-      const swipe = clamp(tangent, -2.8, 2.8);
-      b.sideSpin = clamp((b.sideSpin || 0) * 0.42 + swipe * 52, -250, 250);
       const offset = b.x - p.x;
-      b.vx =
-        -b.x * 0.54 +
-        offset * 5 +
-        swipe * 0.32 +
-        b.vx * 0.13 +
-        speed * Math.sin((p.yaw * Math.PI) / 180);
-      // Let both timed flicks and active horizontal mouse sweeps steer the ball
-      // in the direction of paddle motion instead of letting contact offset fight it.
-      const touch = clamp(1 - Math.abs(this.time - this.swingTime - .065) / .18, 0, 1);
-      const activeSweep = Math.abs(p.sweep) > 0.35;
-      if ((touch && this.flick) || activeSweep) {
-        const sweepAngle = clamp(Math.sign(p.sweep) * Math.max(0, Math.abs(p.sweep) - 0.28) / 1.45, -1, 1);
-        const flickAngle = touch && this.flick ? this.flick : sweepAngle;
-        const shot = placement(b.x, offset, p.sweep, flickAngle, 1, true);
-        const sweepWeight = activeSweep ? clamp((Math.abs(p.sweep) - 0.35) / 1.15, 0, 0.95) : 0;
-        const flickWeight = touch && this.flick ? Math.min(1, touch * 1.75) * Math.min(1, Math.abs(this.flick) * 2) : 0;
-        const weight = Math.max(flickWeight, sweepWeight);
-        const vx = speed * ((shot.aim - b.x) / 2.32 + Math.sin(p.yaw * Math.PI / 180));
-        b.vx += (vx - b.vx) * weight;
-        b.sideSpin += (shot.curve - b.sideSpin) * weight;
+      if (!clicked) {
+        // No click = safe defensive block (absorbs smashes, no wild sweep/power)
+        const blockSpeed = clamp(3.85 + Math.abs(b.vz) * 0.12 - Math.max(0, distance - 0.06) * 2.5, 3.8, 4.75);
+        const safeAim = clamp(-b.x * 0.25 + offset * 0.9, -0.36, 0.36);
+        b.vx = (safeAim - b.x) / 2.45 * blockSpeed + blockSpeed * Math.sin((p.yaw * Math.PI) / 180) * 0.4;
+        b.vy = 1.98 + (0.24 - b.y) * 2.1 + p.pitch * 0.025;
+        b.vz = -blockSpeed;
+        b.spin = clamp(0.12 * b.spin + 14, -45, 45);
+        b.sideSpin = clamp((b.sideSpin || 0) * 0.2, -35, 35);
+      } else {
+        // Left click = attacking hit steered by mouse direction (left/right & up/down)
+        const speed = clamp(
+          3.45 + Math.abs(b.vz) * 0.33 + swing * 2.6 - Math.max(0, distance - 0.05) * 4,
+          3.85,
+          8,
+        );
+        const tangent = p.sweep - b.vx - (b.sideSpin || 0) * radius;
+        const swipe = clamp(tangent, -2.8, 2.8);
+        b.sideSpin = clamp((b.sideSpin || 0) * 0.42 + swipe * 52, -250, 250);
+        b.vx =
+          -b.x * 0.54 +
+          offset * 5 +
+          swipe * 0.32 +
+          b.vx * 0.13 +
+          speed * Math.sin((p.yaw * Math.PI) / 180);
+        const activeSweep = Math.abs(p.sweep) > 0.35;
+        if (this.flick || activeSweep) {
+          const sweepAngle = clamp(Math.sign(p.sweep) * Math.max(0, Math.abs(p.sweep) - 0.28) / 1.45, -1, 1);
+          const flickAngle = this.flick ? this.flick : sweepAngle;
+          const shot = placement(b.x, offset, p.sweep, flickAngle, 1, true);
+          const sweepWeight = activeSweep ? clamp((Math.abs(p.sweep) - 0.35) / 1.15, 0, 0.95) : 0;
+          const flickWeight = this.flick ? Math.min(1, touch * 1.75) * Math.min(1, Math.abs(this.flick) * 2) : 0;
+          const weight = Math.max(flickWeight, sweepWeight);
+          const vx = speed * ((shot.aim - b.x) / 2.32 + Math.sin(p.yaw * Math.PI / 180));
+          b.vx += (vx - b.vx) * weight;
+          b.sideSpin += (shot.curve - b.sideSpin) * weight;
+        }
+        const kind = this.strokeKind;
+        const isPush = kind === 'Push';
+        const isLoop = kind === 'Loop';
+        const isSmash = kind === 'Smash';
+        const kindVy = isPush ? 0.34 : isLoop ? 0.28 : isSmash ? -0.35 : 0;
+        const kindSpin = isPush ? 115 : isLoop ? -110 : isSmash ? -75 : 0;
+        const kindVz = isPush ? Math.max(3.6, speed * 0.72) : isSmash ? Math.min(8.2, speed * 1.14) : speed;
+        b.vy =
+          1.94 + (0.24 - b.y) * 2.4 + p.pitch * 0.052 + p.brush * 0.48 + kindVy + b.spin * 0.002 - swing * 0.46;
+        b.vz = -kindVz;
+        b.spin = clamp(-p.brush * 95 + p.pitch * 1.4 - swing * 42 + kindSpin + 0.17 * b.spin, -280, 280);
       }
-      const kind = touch ? this.strokeKind : null;
-      const isPush = kind === 'Push';
-      const isLoop = kind === 'Loop';
-      const isSmash = kind === 'Smash';
-      const kindVy = isPush ? 0.34 : isLoop ? 0.28 : isSmash ? -0.35 : 0;
-      const kindSpin = isPush ? 115 : isLoop ? -110 : isSmash ? -75 : 0;
-      const kindVz = isPush ? Math.max(3.6, speed * 0.72) : isSmash ? Math.min(8.2, speed * 1.14) : speed;
-      b.vy =
-        1.94 + (0.24 - b.y) * 2.4 + p.pitch * 0.052 + p.brush * 0.48 + kindVy + b.spin * 0.002 - swing * 0.46;
-      b.vz = -kindVz;
-      b.spin = clamp(-p.brush * 95 + p.pitch * 1.4 - swing * 42 + kindSpin + 0.17 * b.spin, -280, 280);
       this.recordContact();
       this.bot.service = false;
       this.bot.prep = 0;
