@@ -110,7 +110,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Are TableTrex Butterfly ALC blades 100% genuine Japan imports?',
         answer:
-          'Yes. Every Butterfly blade sold by TableTrex is sourced via authorized Indian distribution channels with original serial verification and insured Pan-India express shipping from Pune.',
+          'Yes. Every Butterfly blade sold by TableTrex is sourced through verified distribution channels with original serial verification and insured Pan-India express shipping from Pune.',
       },
     ],
   },
@@ -596,7 +596,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Are both rubbers covered by TableTrex genuine product guarantee?',
         answer:
-          'Yes, both ship sealed from authorized Butterfly India stock with Insured Pan-India Express Shipping.',
+          'Yes, both ship sealed in factory-sealed original packaging with Insured Pan-India Express Shipping.',
       },
     ],
   },

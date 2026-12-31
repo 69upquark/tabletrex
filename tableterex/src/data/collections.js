@@ -116,7 +116,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Are all blades on TableTrex guaranteed authentic?',
         answer:
-          'Yes. Every Butterfly, Nittaku, Donic, and Tibhar blade is sourced through authorized distribution channels in original manufacturer boxes with serial/holographic verification.',
+          'Yes. Every Butterfly, Nittaku, Donic, and Tibhar blade is sourced through verified distribution channels in original manufacturer boxes with serial/holographic verification.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -486,7 +486,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Rubbers',
     intro: [
       'Defensive choppers, close-to-table disruptors, and fast flat-hitters rely on specialized pips-out and anti-spin topsheets to neutralize heavy topspin loops and force weak returns. TableTrex stocks ITTF-approved long pips (Butterfly Feint Long II, Butterfly Feint Long III, Donic Spike P2, Donic Piranja Formula Tec), high-speed short pips (Nittaku Moristo SP), and frictionless-style control anti-spin sheets (Butterfly Super Anti).',
-      'Every sheet is sourced from authorized Butterfly, Nittaku, and Donic channels and ships across India from Pune at direct INR pricing with insured express shipping. Pair your pips or anti-spin backhand rubber with a blade and inverted forehand rubber in our Custom Bat Builder for complimentary VOC-free workshop assembly.',
+      'Every sheet is sourced from verified distribution channels and ships across India from Pune at direct INR pricing with insured express shipping. Pair your pips or anti-spin backhand rubber with a blade and inverted forehand rubber in our Custom Bat Builder for complimentary VOC-free workshop assembly.',
     ],
     faqs: [
       {
@@ -843,7 +843,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Does TableTrex verify product authenticity for rackets under ₹3,000?',
         answer:
-          'Yes. Every Butterfly, Donic, and Tibhar racket and blade is sourced through authorized Indian channels with GST billing and Insured Pan-India Express Shipping.',
+          'Yes. Every Butterfly, Donic, and Tibhar racket and blade is sourced through verified distribution channels with GST billing and Insured Pan-India Express Shipping.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>

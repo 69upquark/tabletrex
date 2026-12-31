@@ -12,11 +12,11 @@ import {
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'TableTrex India — Lowest Price TT Blades, Rubbers & Bats (Pune)',
+    default: 'TableTrex India — Online Table Tennis Shop | Blades, Rubbers & Bats',
     template: '%s | TableTrex India',
   },
   description:
-    'Buy 389 genuine table tennis blades, rubbers & bats in India: Viscaria ₹12,200, Tenergy 05 ₹5,450, Rozena ₹3,600, Rakza 7 ₹3,700, Fastarc G1 ₹3,400. Free VOC-free assembly, hologram proof, GST invoice & 4–5 day pan-India shipping.',
+    'Online table tennis shop in Pune, India. Shop 389 genuine blades, rubbers, ready bats & 3-star balls across 20 brands including Butterfly, Nittaku, Donic, Yasaka & DHS. GST invoice, hologram proof, custom assembly & pan-India delivery.',
   keywords: [
     'table tennis equipment india',
     'buy table tennis racket india',
@@ -26,7 +26,6 @@ export const metadata = {
     'butterfly dignics 09c price india',
     'donic bluestorm india',
     'nittaku fastarc g1 india',
-    'tibhar evolution mxp india',
     'yasaka rakza 7 price india',
     'victas v15 extra india',
     'andro rasanter r48 india',
@@ -43,7 +42,6 @@ export const metadata = {
     'butterfly chack sheet india',
     'yinhe tt racket india',
     'xiom vega x india',
-    'tibhar genius india',
     'double fish 1615 india',
     'TableTrex',
     'TableTrex India',

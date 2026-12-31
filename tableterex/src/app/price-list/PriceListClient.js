@@ -35,7 +35,7 @@ const PRICE_LIST_FAQS = [
   {
     question: 'How are TableTrex prices structured?',
     answer:
-      'TableTrex sources directly from authorized Indian and international table tennis distributors across Butterfly, Nittaku, Donic, Yasaka, and 16 more brands. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we publish straightforward direct INR prices for individual players, coaches, and clubs.',
+      'TableTrex sources through verified table tennis distribution channels across Butterfly, Nittaku, Donic, Yasaka, and 16 more brands. Operating as an online table tennis shop from Pune, we publish straightforward direct INR prices for individual players, coaches, and clubs.',
   },
   {
     question: 'What is the shipping cost for orders placed from this price list?',

@@ -25,7 +25,7 @@ const PRICE_LIST_FAQS = [
   {
     question: 'How are TableTrex prices structured?',
     answer:
-      'TableTrex sources directly from authorized Indian and international table tennis distributors across 20 brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we publish straightforward direct INR prices for players, coaches, and clubs.',
+      'TableTrex sources through verified table tennis distribution channels across 20 brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. Operating as an online table tennis shop from Pune, we publish straightforward direct INR prices for players, coaches, and clubs.',
   },
   {
     question: 'What is the shipping cost for orders placed from this price list?',

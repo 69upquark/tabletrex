@@ -59,7 +59,6 @@ export async function generateMetadata({ params }) {
       cleanName,
       ...(mpnCode ? [`${cleanName} ${mpnCode}`, mpnCode] : []),
       `${cleanName} price in india`,
-      `${cleanName} lowest price india`,
       `${cleanName} pune`,
       `buy ${cleanName} online`,
       `${product.brand} ${product.category}`,

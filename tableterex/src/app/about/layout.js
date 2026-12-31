@@ -1,12 +1,12 @@
 import { SITE_NAME, DEFAULT_OG_IMAGE, absoluteUrl } from '@/utils/seo';
 
-const ogTitle = 'TableTrex India (Pune) — Lowest Price TT Store | Hologram Proof & GST';
+const ogTitle = 'About TableTrex India — Online Table Tennis Shop (Pune)';
 const ogDescription =
-  'Genuine Butterfly, Nittaku, Tibhar, Donic & DHS gear in India: Viscaria ₹12,200, Tenergy 05 ₹5,450, Rozena ₹3,600. Live hologram photo proof, free VOC-free assembly & GST invoice.';
+  'Independent Indian online table tennis shop based in Pune. Genuine Butterfly, Nittaku, Donic, Yasaka & DHS blades, rubbers & bats with hologram photo proof, GST tax invoices & pan-India delivery.';
 
 export const metadata = {
   title: {
-    absolute: 'TableTrex India (Pune) — Lowest Price TT Store | Hologram Proof & GST',
+    absolute: 'About TableTrex India — Online Table Tennis Shop (Pune)',
   },
   description: ogDescription,
   alternates: {

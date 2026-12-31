@@ -712,7 +712,7 @@ export default function ProductDetailClient({ productId }) {
                 <div className="pd-perk-icon">🛡️</div>
                 <div>
                   <div className="pd-perk-title">Genuine Importers</div>
-                  <div className="pd-perk-desc">Authorized Indian stock</div>
+                  <div className="pd-perk-desc">Sealed original stock</div>
                 </div>
               </div>
 
@@ -831,7 +831,7 @@ export default function ProductDetailClient({ productId }) {
                     <span>
                       {showIttfBadge
                         ? 'ITTF approved for sanctioned competition.'
-                        : `100% genuine ${product.brand} authorized batch.`}
+                        : `100% genuine ${product.brand} sealed batch.`}
                     </span>
                   </li>
                   <li className="pd-feature-item">

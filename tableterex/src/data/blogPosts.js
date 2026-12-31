@@ -461,7 +461,7 @@ export const BLOG_POSTS = [
     content: [
       {
         heading: 'How Much Should You Spend on a Table Tennis Racket in India?',
-        text: 'Searching for a table tennis racket at the best price in India often surfaces inflated MRPs or unbranded recreational bats whose dead rubber cannot generate topspin. Whether you are buying your first school bat under ₹1,000 or upgrading to a club-level carbon setup, matching sponge elasticity to your stroke speed matters more than paying retail sticker prices.\n\nBecause TableTrex sources directly at direct margins (roughly direct INR pricing), genuine Butterfly, Donic, and Tibhar rackets drop into much more accessible budget tiers.',
+        text: 'Searching for a table tennis racket at the best price in India often mixes unbranded recreational bats whose dead rubber cannot generate topspin. Whether you are buying your first school bat under ₹1,000 or upgrading to a club-level carbon setup, matching sponge elasticity to your stroke speed matters more than paying retail sticker prices.\n\nBecause TableTrex sources directly at direct margins (roughly direct INR pricing), genuine Butterfly, Donic, and Tibhar rackets drop into much more accessible budget tiers.',
       },
       {
         heading: 'India Budget Comparison Table: Under ₹1,000 to Pro Setups',
@@ -734,7 +734,7 @@ export const BLOG_POSTS = [
       },
       {
         question: 'Are Butterfly RDJ and Wakaba rackets genuine at TableTrex?',
-        answer: 'Yes, every Butterfly, Donic, and Tibhar racket at TableTrex is 100% genuine, sourced through authorized distribution channels in original factory packaging.',
+        answer: 'Yes, every Butterfly, Donic, and Tibhar racket at TableTrex is 100% genuine, sourced through verified distribution channels in original factory packaging.',
       },
     ],
   },

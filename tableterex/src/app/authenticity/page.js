@@ -99,7 +99,7 @@ const AUTHENTICITY_FAQS = [
   {
     question: 'Are TableTrex products original factory-imported stock?',
     answer:
-      'Yes, 100%. TableTrex sources through authorized direct import channels and ships straight from our Pune distribution workshop—eliminating multi-tier distributor markups and high-street retail showroom overheads.',
+      'Yes, 100%. TableTrex is an independent Indian online table tennis shop sourcing sealed original stock through verified distribution channels and shipping directly from Pune with GST tax invoices.',
   },
   {
     question: 'Do orders include GST Tax Invoices?',
@@ -428,13 +428,12 @@ export default function AuthenticityPage() {
               margin: '0 0 12px',
             }}
           >
-            3. Direct Pune Workshop Pricing — Zero Middlemen
+            3. Independent Online Table Tennis Shop (Pune)
           </h2>
           <p style={{ margin: '0 0 16px', fontSize: '0.96rem', lineHeight: 1.7 }}>
-            Traditional retail table tennis prices often include 3–4 layers of sub-distributors,
-            franchise margins, and physical showroom rents. TableTrex operates as a Pune-based
-            direct equipment workshop—cutting out showroom middlemen while sourcing authentic
-            inventory through authorized direct import channels.
+            TableTrex operates as an online table tennis shop based in Pune, shipping sealed
+            original equipment across India with GST tax invoices and pre-dispatch hologram
+            photo verification.
           </p>
 
           <div
@@ -453,7 +452,7 @@ export default function AuthenticityPage() {
               }}
             >
               <h3 style={{ fontSize: '0.98rem', margin: '0 0 6px' }}>
-                Authorized Direct Import Channels
+                Verified Distribution Channels
               </h3>
               <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.85 }}>
                 Fresh weekly factory-imported batches of Butterfly, Nittaku, Donic, Tibhar, Stiga &amp;
