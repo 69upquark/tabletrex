@@ -419,22 +419,6 @@ export default function BlogPostClient({ postId }) {
                               >
                                 {prod.brand} · {prod.category}
                               </span>
-                              {discountPct > 0 && (
-                                <span
-                                  style={{
-                                    background: 'rgba(201, 86, 30, 0.12)',
-                                    color: 'var(--orange, #c9561e)',
-                                    border: '1px solid rgba(201, 86, 30, 0.3)',
-                                    fontFamily: 'var(--font-mono, monospace)',
-                                    fontSize: '0.68rem',
-                                    fontWeight: 800,
-                                    padding: '2px 6px',
-                                    whiteSpace: 'nowrap',
-                                  }}
-                                >
-                                  {discountPct}% OFF
-                                </span>
-                              )}
                             </div>
 
                             <Link
@@ -469,17 +453,6 @@ export default function BlogPostClient({ postId }) {
                               >
                                 {saleLabel}
                               </span>
-                              {mrpLabel && mrpPrice > salePrice && (
-                                <span
-                                  style={{
-                                    fontSize: '0.78rem',
-                                    color: '#7A7466',
-                                    textDecoration: 'line-through',
-                                  }}
-                                >
-                                  {mrpLabel}
-                                </span>
-                              )}
                             </div>
                           </div>
                         </div>

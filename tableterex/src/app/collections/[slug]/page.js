@@ -548,9 +548,6 @@ export default async function CollectionPage({ params }) {
             <div className="col-grid">
               {products.map((product) => {
                 const cleanName = normalizeText(product.name);
-                const hasDiscount =
-                  Number(product.discountPercent) > 0 &&
-                  Number(product.mrpPrice) > Number(product.numericPrice);
 
                 return (
                   <Link
@@ -583,11 +580,6 @@ export default async function CollectionPage({ params }) {
                           Out of Stock
                         </span>
                       )}
-                      {hasDiscount && (
-                        <span className="col-discount">
-                          {product.discountPercent}% OFF
-                        </span>
-                      )}
                     </div>
 
                     <div className="col-card-body">
@@ -598,9 +590,6 @@ export default async function CollectionPage({ params }) {
 
                       <div className="col-price-row">
                         <span className="col-price">{product.price}</span>
-                        {hasDiscount && product.mrp && (
-                          <span className="col-mrp">{product.mrp}</span>
-                        )}
                       </div>
 
                       <span className="col-cta">

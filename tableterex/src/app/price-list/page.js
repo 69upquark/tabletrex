@@ -23,9 +23,9 @@ const PRICE_LIST_FAQS = [
       'Yes. Every price listed on TableTrex (tabletrex.in) is inclusive of applicable Indian GST. Academies, schools, corporate clubs, and players can enter their GSTIN at checkout or via WhatsApp concierge to receive a formal GST tax invoice with every dispatch.',
   },
   {
-    question: 'How does the 47% OFF MRP wholesale pricing structure work?',
+    question: 'How are TableTrex prices structured?',
     answer:
-      'TableTrex sources directly from authorized Indian and international table tennis distributors across 21 brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we pass a flat ~47% OFF MRP wholesale structure directly to individual players, coaches, and clubs.',
+      'TableTrex sources directly from authorized Indian and international table tennis distributors across 20 brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we publish straightforward direct INR prices for players, coaches, and clubs.',
   },
   {
     question: 'What is the shipping cost for orders placed from this wholesale price list?',
@@ -41,10 +41,10 @@ const PRICE_LIST_FAQS = [
 
 export const metadata = {
   title: {
-    absolute: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
+    absolute: 'Table Tennis Blades & Rubbers Price List India | TableTrex',
   },
   description:
-    `Live 2026 wholesale price list for all ${ALL_PRODUCTS.length} genuine table tennis blades, rubbers, ready bats, and 3-star balls in India across 21 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop) at 47% OFF MRP with GST invoice and free VOC-free gluing.`,
+    `Live 2026 price list for all ${ALL_PRODUCTS.length} genuine table tennis blades, rubbers, ready bats, and 3-star balls in India across 20 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish & Looop) with GST invoice and free VOC-free gluing.`,
   keywords: [
     'table tennis price list india',
     'table tennis blades rubbers price list',
@@ -68,21 +68,21 @@ export const metadata = {
     locale: 'en_IN',
     siteName: SITE_NAME,
     url: absoluteUrl('/price-list'),
-    title: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
+    title: 'Table Tennis Blades & Rubbers Price List India | TableTrex',
     description:
-      `Printable & searchable wholesale price sheet for ${ALL_PRODUCTS.length} genuine SKUs across 21 brands at 47% OFF MRP with GST invoice and Insured Pan-India shipping.`,
+      `Printable & searchable INR price sheet for ${ALL_PRODUCTS.length} genuine SKUs across 20 brands with GST invoice and Insured Pan-India shipping.`,
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        alt: 'TableTrex India Wholesale Table Tennis Price List',
+        alt: 'TableTrex India Table Tennis Price List',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
+    title: 'Table Tennis Blades & Rubbers Price List India | TableTrex',
     description:
-      `${ALL_PRODUCTS.length} genuine SKUs across 21 table tennis brands at 47% OFF MRP with GST invoice, Free VOC-free gluing & Insured Pan-India shipping.`,
+      `${ALL_PRODUCTS.length} genuine SKUs across 20 table tennis brands with GST invoice, Free VOC-free gluing & Insured Pan-India shipping.`,
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -97,7 +97,7 @@ function getPriceListJsonLd() {
         '@type': 'WebPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
-        name: 'Table Tennis Blades & Rubbers Price List India (47% OFF) | TableTrex',
+        name: 'Table Tennis Blades & Rubbers Price List India | TableTrex',
         description: metadata.description,
         inLanguage: 'en-IN',
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -116,12 +116,11 @@ function getPriceListJsonLd() {
         numberOfItems: ALL_PRODUCTS.length,
         itemListElement: ALL_PRODUCTS.map((product, index) => {
           const sale = Number(product.numericPrice) || 0;
-          const mrp = inferMrpFromSale(sale, product.mrpPrice);
           return {
             '@type': 'ListItem',
             position: index + 1,
             url: absoluteUrl(`/products/${product.id}`),
-            name: `${normalizeText(product.name)} — ${formatINR(sale)} (MRP ${formatINR(mrp)})`,
+            name: `${normalizeText(product.name)} — ${formatINR(sale)}`,
           };
         }),
       },
@@ -228,13 +227,7 @@ export default function PriceListPage() {
               margin: '0 0 22px',
             }}
           >
-            TableTrex tracks live wholesale-direct INR pricing across {brandRows.length} international table tennis brands in India — GST tax invoice, WhatsApp hologram photo proof, and free VOC-free assembly on custom blade+rubber setups.{' '}
-            <a
-              href="/price-comparison"
-              style={{ color: '#ff8a50', fontWeight: 700, textDecoration: 'underline' }}
-            >
-              Compare vs TT Empire, TT Lover &amp; TT Bazaar (21 Dec 2026) →
-            </a>
+            TableTrex publishes live direct INR pricing across {brandRows.length} international table tennis brands in India — GST tax invoice, WhatsApp hologram photo proof, and free VOC-free assembly on custom blade+rubber setups.
           </p>
           <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)' }}>
             <table
@@ -252,7 +245,6 @@ export default function PriceListPage() {
                   <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>SKUs</th>
                   <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Price Range (INR)</th>
                   <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Median Price</th>
-                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Avg Off MRP</th>
                   <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Categories</th>
                 </tr>
               </thead>
@@ -265,7 +257,6 @@ export default function PriceListPage() {
                       {formatINR(row.min)} – {formatINR(row.max)}
                     </td>
                     <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>{formatINR(row.median)}</td>
-                    <td style={{ padding: '10px 14px', color: '#ff8a50', fontWeight: 700 }}>{row.avgDisc}% OFF</td>
                     <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.72)' }}>{row.categories}</td>
                   </tr>
                 ))}

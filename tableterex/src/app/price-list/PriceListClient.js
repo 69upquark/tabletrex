@@ -9,7 +9,7 @@ import { calcDiscountPercent, formatINR, inferMrpFromSale } from '@/utils/pricin
 import AddToBagMiniButton from '@/components/AddToBagMiniButton';
 import ReferralGenerator from '@/components/ReferralGenerator';
 
-const BRAND_TABS = ['ALL', 'Butterfly', 'Nittaku', 'Donic', 'Tibhar', 'Looop'];
+const BRAND_TABS = ['ALL', 'Butterfly', 'Nittaku', 'Donic', 'Yasaka', 'Looop'];
 
 const CATEGORY_TABS = [
   'ALL',
@@ -24,7 +24,6 @@ const SORT_OPTIONS = [
   { value: 'featured', label: 'Featured' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'savings-desc', label: 'Biggest Savings ₹' },
 ];
 
 const PRICE_LIST_FAQS = [
@@ -34,9 +33,9 @@ const PRICE_LIST_FAQS = [
       'Yes. Every price listed on TableTrex (tabletrex.in) is inclusive of applicable Indian GST. Academies, schools, corporate clubs, and players can enter their GSTIN at checkout or via WhatsApp concierge to receive a formal GST tax invoice with every dispatch.',
   },
   {
-    question: 'How does the 47% OFF MRP wholesale pricing structure work?',
+    question: 'How are TableTrex prices structured?',
     answer:
-      'TableTrex sources directly from authorized Indian and international table tennis distributors across Butterfly, Nittaku, Donic, Tibhar, and Looop. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we pass a flat ~47% OFF MRP wholesale structure directly to individual players, coaches, and clubs.',
+      'TableTrex sources directly from authorized Indian and international table tennis distributors across Butterfly, Nittaku, Donic, Yasaka, and 16 more brands. By operating online-first from our Pune fulfillment center without multi-tier retail markups, we publish straightforward direct INR prices for individual players, coaches, and clubs.',
   },
   {
     question: 'What is the shipping cost for orders placed from this wholesale price list?',
@@ -127,9 +126,6 @@ export default function PriceListClient() {
     if (sortBy === 'price-desc') {
       return [...list].sort((a, b) => b.saleNum - a.saleNum);
     }
-    if (sortBy === 'savings-desc') {
-      return [...list].sort((a, b) => b.savingsNum - a.savingsNum);
-    }
     return list;
   }, [searchedPool, selectedBrand, selectedCategory, sortBy]);
 
@@ -174,13 +170,12 @@ export default function PriceListClient() {
         : `Complete Official Catalog — ${ALL_PRODUCTS.length} Verified SKUs`;
 
     const lines = [
-      '🏓 *TableTrex India — Official Table Tennis Price List (47% OFF MRP)*',
+      '🏓 *TableTrex India — Official Table Tennis Price List*',
       '',
       `📋 ${scopeLine}`,
       summaryStats.lowestPrice > 0
-        ? `💰 Starting from ${formatINR(summaryStats.lowestPrice)} · Max Savings ${formatINR(summaryStats.highestSavings)}`
+        ? `💰 Starting from ${formatINR(summaryStats.lowestPrice)}`
         : null,
-      '✅ Flat ~47% OFF MRP Wholesale Pricing',
       '🧾 GST Tax Invoice Ready · Free VOC-Free Assembly',
       '🚚 Insured Pan-India Express Shipping',
       '',
@@ -866,7 +861,7 @@ export default function PriceListClient() {
         {/* Print-Only Official Letterhead */}
         <div className="pl-print-header">
           <p className="pl-print-title">
-            TABLETREX INDIA — OFFICIAL WHOLESALE TABLE TENNIS PRICE LIST (47% OFF MRP)
+            TABLETREX INDIA — OFFICIAL TABLE TENNIS PRICE LIST
           </p>
           <p className="pl-print-sub">
             tabletrex.in · hello@tabletrex.in · +91 72498 21567 · Pune, Maharashtra ·
@@ -887,13 +882,13 @@ export default function PriceListClient() {
         {/* Hero & Action Toolbar */}
         <section className="pl-hero pl-no-print" aria-labelledby="pl-heading">
           <span className="pl-eyebrow">
-            2026 Verified Catalog · 461 Official SKUs · 21 Brands · GST Invoice Ready
+            2026 Verified Catalog · {ALL_PRODUCTS.length} Official SKUs · 20 Brands · GST Invoice Ready
           </span>
           <h1 id="pl-heading" className="pl-h1">
-            Table Tennis Blades &amp; Rubbers Price List India (47% OFF MRP)
+            Table Tennis Blades &amp; Rubbers Price List India
           </h1>
           <p className="pl-hero-copy">
-            Transparent dealer &amp; player wholesale sheet across 21 global brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola &amp; more. Every SKU includes GST tax invoicing, complimentary VOC-free
+            Direct INR price sheet across 20 global brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola &amp; more. Every SKU includes GST tax invoicing, complimentary VOC-free
             rubber gluing on blade+rubber combos, and Insured Pan-India Express Shipping
             from Pune, Maharashtra.
           </p>
@@ -927,20 +922,18 @@ export default function PriceListClient() {
             <div className="pl-stat-value">{summaryStats.totalSkus}</div>
           </div>
           <div className="pl-stat-card">
-            <div className="pl-stat-label">Average Savings Off MRP</div>
-            <div className="pl-stat-value accent">{summaryStats.avgSavingsPct}% OFF</div>
+            <div className="pl-stat-label">Active Brands</div>
+            <div className="pl-stat-value accent">20</div>
           </div>
           <div className="pl-stat-card">
-            <div className="pl-stat-label">Lowest Price In View</div>
+            <div className="pl-stat-label">Starting Price In View</div>
             <div className="pl-stat-value">
               {summaryStats.lowestPrice > 0 ? formatINR(summaryStats.lowestPrice) : '—'}
             </div>
           </div>
           <div className="pl-stat-card">
-            <div className="pl-stat-label">Highest Rupee Savings</div>
-            <div className="pl-stat-value accent">
-              {summaryStats.highestSavings > 0 ? formatINR(summaryStats.highestSavings) : '—'}
-            </div>
+            <div className="pl-stat-label">Pricing Basis</div>
+            <div className="pl-stat-value accent" style={{ fontSize: 'clamp(1.2rem, 2vw, 1.6rem)' }}>GST Incl.</div>
           </div>
         </section>
 
@@ -1064,9 +1057,7 @@ export default function PriceListClient() {
                   <th scope="col">Photo</th>
                   <th scope="col">Brand &amp; Category</th>
                   <th scope="col">Product Name &amp; Specs</th>
-                  <th scope="col">Sale Price</th>
-                  <th scope="col">MRP</th>
-                  <th scope="col">You Save</th>
+                  <th scope="col">Price (INR)</th>
                   <th scope="col" className="pl-col-action">
                     Bag
                   </th>
@@ -1112,18 +1103,8 @@ export default function PriceListClient() {
                       )}
                     </td>
 
-                    <td data-label="Sale Price" className="pl-num">
+                    <td data-label="Price (INR)" className="pl-num">
                       <span className="pl-sale-price">{formatINR(product.saleNum)}</span>
-                    </td>
-
-                    <td data-label="MRP" className="pl-num">
-                      <span className="pl-mrp-price">{formatINR(product.mrpNum)}</span>
-                    </td>
-
-                    <td data-label="Savings" className="pl-num">
-                      <span className="pl-save-badge">
-                        Save {formatINR(product.savingsNum)} ({product.discountPct}%)
-                      </span>
                     </td>
 
                     <td className="pl-col-action">

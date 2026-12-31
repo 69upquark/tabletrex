@@ -15,7 +15,7 @@ export const metadata = {
     absolute: 'Verify Genuine Butterfly, Nittaku & Donic Gear India | TableTrex',
   },
   description:
-    'Verify 100% genuine Butterfly, Nittaku, Donic, Tibhar & DHS table tennis equipment at TableTrex India. 4-point physical checklist, pre-dispatch WhatsApp hologram photos, GST tax invoices, and ~47% wholesale-direct savings.',
+    'Verify 100% genuine Butterfly, Nittaku, Donic, Yasaka & DHS table tennis equipment at TableTrex India. 4-point physical checklist, pre-dispatch WhatsApp hologram photos & GST tax invoices.',
   alternates: { canonical: '/authenticity' },
   openGraph: {
     type: 'website',
@@ -24,7 +24,7 @@ export const metadata = {
     url: absoluteUrl('/authenticity'),
     title: 'Verify Genuine Butterfly, Nittaku & Donic Gear India | TableTrex',
     description:
-      '4-point physical verification checklist, unedited pre-dispatch WhatsApp serial & hologram photos, GST invoices, and why wholesale-direct pricing is ~47% below MRP.',
+      '4-point physical verification checklist, unedited pre-dispatch WhatsApp serial & hologram photos, and GST tax invoices.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -97,9 +97,9 @@ const AUTHENTICITY_FAQS = [
       'Yes. Under the TableTrex Pre-Dispatch Proof Protocol, before we ship sealed gear or cut and glue rubbers in our Pune workshop, we send unedited WhatsApp photos of your sealed rubber/blade serials, manufacturer barcode, and hologram stickers to +91 72498 21567.',
   },
   {
-    question: 'Are TableTrex discounted prices original factory-imported stock?',
+    question: 'Are TableTrex products original factory-imported stock?',
     answer:
-      'Yes, 100%. Our prices average ~47% below inflated showroom MRP because TableTrex sources through authorized direct import channels and ships straight from our Pune distribution workshop—eliminating multi-tier distributor markups and high-street retail showroom overheads.',
+      'Yes, 100%. TableTrex sources through authorized direct import channels and ships straight from our Pune distribution workshop—eliminating multi-tier distributor markups and high-street retail showroom overheads.',
   },
   {
     question: 'Do orders include GST Tax Invoices?',
@@ -411,7 +411,7 @@ export default function AuthenticityPage() {
           </div>
         </section>
 
-        {/* Section 3: Why Wholesale-Direct Is ~47% Below MRP Without Being Fake */}
+        {/* Section 3: Direct Pune Workshop Pricing */}
         <section
           style={{
             background: '#ffffff',
@@ -428,13 +428,13 @@ export default function AuthenticityPage() {
               margin: '0 0 12px',
             }}
           >
-            3. Why Wholesale-Direct Is ~47% Below MRP Without Being Fake
+            3. Direct Pune Workshop Pricing — Zero Middlemen
           </h2>
           <p style={{ margin: '0 0 16px', fontSize: '0.96rem', lineHeight: 1.7 }}>
-            Indian retail table tennis prices carry high printed MRPs designed to support 3–4 layers
-            of sub-distributors, franchise margins, and physical showroom rents. TableTrex operates
-            as a Pune-based direct equipment workshop—cutting out showroom middlemen while sourcing
-            authentic inventory through authorized direct import channels.
+            Traditional retail table tennis prices often include 3–4 layers of sub-distributors,
+            franchise margins, and physical showroom rents. TableTrex operates as a Pune-based
+            direct equipment workshop—cutting out showroom middlemen while sourcing authentic
+            inventory through authorized direct import channels.
           </p>
 
           <div

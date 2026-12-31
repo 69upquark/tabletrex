@@ -946,25 +946,6 @@ export default function StoreDrawer({
                           <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#111110' }}>
                             ₹{(unitPrice * itemQty).toLocaleString('en-IN')}
                           </span>
-                          {unitMrp > unitPrice && (
-                            <span style={{ fontSize: '0.74rem', textDecoration: 'line-through', opacity: 0.48 }}>
-                              ₹{(unitMrp * itemQty).toLocaleString('en-IN')}
-                            </span>
-                          )}
-                          {discPct > 0 && (
-                            <span
-                              style={{
-                                fontSize: '0.64rem',
-                                fontWeight: 700,
-                                padding: '2px 6px',
-                                borderRadius: '999px',
-                                background: 'rgba(200, 90, 50, 0.14)',
-                                color: '#b8471f',
-                              }}
-                            >
-                              {discPct}% OFF
-                            </span>
-                          )}
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
@@ -1498,25 +1479,6 @@ export default function StoreDrawer({
                     <span style={{ fontSize: '0.95rem', fontWeight: 800, color: '#111110' }}>
                       {String(prod.price || '').replace(/\.00$/, '')}
                     </span>
-                    {prod.mrp && (
-                      <span style={{ fontSize: '0.75rem', textDecoration: 'line-through', opacity: 0.48 }}>
-                        {String(prod.mrp).replace(/\.00$/, '')}
-                      </span>
-                    )}
-                    {prod.discountPercent && (
-                      <span
-                        style={{
-                          fontSize: '0.65rem',
-                          fontWeight: 700,
-                          padding: '2px 6px',
-                          borderRadius: '999px',
-                          background: 'rgba(200, 90, 50, 0.14)',
-                          color: '#b8471f',
-                        }}
-                      >
-                        {prod.discountPercent}% OFF
-                      </span>
-                    )}
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -1576,22 +1538,6 @@ export default function StoreDrawer({
               flexShrink: 0,
             }}
           >
-            {totalSavings > 0 && (
-              <div
-                style={{
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  fontSize: '0.75rem',
-                  color: '#1b8a4b',
-                  fontWeight: 700,
-                  marginBottom: '4px',
-                }}
-              >
-                <span>Savings vs MRP</span>
-                <span>− ₹{totalSavings.toLocaleString('en-IN')}</span>
-              </div>
-            )}
-
             {discountAmount > 0 && (
               <div
                 style={{

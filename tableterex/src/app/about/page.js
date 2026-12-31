@@ -89,15 +89,15 @@ const ABOUT_FAQS = [
   },
   {
     id: 'genuine-products',
-    question: 'Are TableTrex Butterfly, Nittaku, Donic & Tibhar products 100% genuine?',
+    question: 'Are TableTrex Butterfly, Nittaku, Donic & Yasaka products 100% genuine?',
     answer:
       'Yes. Every blade, rubber sheet, and pre-assembled racket is supplied in sealed factory packaging through verified distributor channels. Before your parcel leaves our Pune workshop, we send live WhatsApp photo verification of the brand security hologram and MRP sticker, backed by a GST tax invoice.',
   },
   {
     id: 'wholesale-mrp-pricing',
-    question: 'How does TableTrex offer ~47% OFF Indian MRP prices?',
+    question: 'How does TableTrex keep prices competitive and transparent?',
     answer:
-      'TableTrex operates wholesale-direct from its Pune workshop without multi-tier retail showroom markups. By sourcing directly at distributor volume and fulfilling online across India, we pass ~47% OFF Indian MRP savings directly to club players, coaches, schools, and academies.',
+      'TableTrex operates direct from its Pune workshop without multi-tier retail showroom markups. By sourcing directly at distributor volume and fulfilling online across India, we offer straightforward INR pricing with GST tax invoices directly to club players, coaches, schools, and academies.',
   },
   {
     id: 'custom-racket-assembly',
@@ -293,7 +293,7 @@ export default function AboutPage() {
               QUICK FACTS
             </h2>
             <p className="about-workshop-sub">
-              Essential answers on TableTrex (tabletrex.in) authenticity, wholesale-direct Indian MRP pricing, and Pune VOC-free racket assembly.
+              Essential answers on TableTrex (tabletrex.in) authenticity, direct INR pricing, and Pune VOC-free racket assembly.
             </p>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

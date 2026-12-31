@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import AddToBagMiniButton from '@/components/AddToBagMiniButton';
+import { ALL_PRODUCTS } from '@/data/allProducts';
 import {
   COMPARISON_MATCHUPS,
   getAllResolvedComparisons,
@@ -735,10 +736,10 @@ export default async function ComparisonDetailPage({ params }) {
             <div className="cmpd-price-summary">
               <div>
                 <strong>[ PRICE DIFFERENCE ]</strong>
-                {comparison.savingsLabel} · {comparison.priceNote}
+                {comparison.savingsLabel}
               </div>
               <Link href="/compare" className="cmpd-summary-link">
-                Compare Any 461 SKUs →
+                Compare Any {ALL_PRODUCTS.length} SKUs →
               </Link>
             </div>
           </header>
@@ -764,17 +765,13 @@ export default async function ComparisonDetailPage({ params }) {
                 discount: rightDiscount,
                 specs: specsRight,
               },
-            ].map(({ label, product, cleanName, sale, mrp, discount, specs }) => {
-              const saved = Math.max(0, mrp - sale);
+            ].map(({ label, product, cleanName, sale, specs }) => {
               return (
                 <article key={product.id} className="cmpd-card">
                   <div className="cmpd-card-head">
                     <span className="cmpd-side-tag">
                       {label} · {product.brand} · {product.category}
                     </span>
-                    {discount > 0 && (
-                      <span className="cmpd-off-pill">{discount}% OFF</span>
-                    )}
                   </div>
 
                   <Link href={`/products/${product.id}`} className="cmpd-img-box">
@@ -793,10 +790,6 @@ export default async function ComparisonDetailPage({ params }) {
 
                   <div className="cmpd-price-row">
                     <span className="cmpd-price">{formatINR(sale)}</span>
-                    {mrp > sale && <span className="cmpd-mrp">{formatINR(mrp)}</span>}
-                    {saved > 0 && (
-                      <span className="cmpd-save-tag">Save {formatINR(saved)}</span>
-                    )}
                   </div>
 
                   <div className="cmpd-meta-grid">
@@ -886,10 +879,10 @@ export default async function ComparisonDetailPage({ params }) {
                   <tr>
                     <td>TableTrex Price</td>
                     <td>
-                      <strong>{formatINR(leftSale)}</strong> (MRP {formatINR(leftMrp)})
+                      <strong>{formatINR(leftSale)}</strong>
                     </td>
                     <td>
-                      <strong>{formatINR(rightSale)}</strong> (MRP {formatINR(rightMrp)})
+                      <strong>{formatINR(rightSale)}</strong>
                     </td>
                   </tr>
                   <tr>

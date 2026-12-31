@@ -730,8 +730,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                             <span className="tt-option-brand">{blade.brand}</span>
                             <span className="tt-option-name">{blade.name}</span>
                             <span className="tt-option-price">
-                              {formatINR(p.sale)}{' '}
-                              <span className="tt-option-mrp">{formatINR(p.mrp)}</span>
+                              {formatINR(p.sale)}
                             </span>
                           </div>
                         </button>
@@ -797,8 +796,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                             <span className="tt-option-brand">{rubber.brand}</span>
                             <span className="tt-option-name">{rubber.name}</span>
                             <span className="tt-option-price">
-                              {formatINR(p.sale)}{' '}
-                              <span className="tt-option-mrp">{formatINR(p.mrp)}</span>
+                              {formatINR(p.sale)}
                             </span>
                           </div>
                         </button>
@@ -882,8 +880,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                             <span className="tt-option-brand">{rubber.brand}</span>
                             <span className="tt-option-name">{rubber.name}</span>
                             <span className="tt-option-price">
-                              {formatINR(p.sale)}{' '}
-                              <span className="tt-option-mrp">{formatINR(p.mrp)}</span>
+                              {formatINR(p.sale)}
                             </span>
                           </div>
                         </button>
@@ -970,7 +967,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                 <span className="tt-panel-kicker">
                   {mode === 'quiz' ? 'QUIZ-MATCHED 3-PIECE SETUP' : 'CUSTOM 3-PIECE CONFIGURATION'}
                 </span>
-                <span className="tt-discount-pill">{activeSetup.discountPct}% OFF MRP</span>
               </div>
 
               {/* 3-Piece Itemized Breakdown */}
@@ -995,7 +991,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   </div>
                   <div className="tt-sum-prices">
                     <span className="tt-sum-sale">{formatINR(activeSetup.bladePricing.sale)}</span>
-                    <span className="tt-sum-mrp">{formatINR(activeSetup.bladePricing.mrp)}</span>
                   </div>
                 </div>
 
@@ -1021,7 +1016,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   </div>
                   <div className="tt-sum-prices">
                     <span className="tt-sum-sale">{formatINR(activeSetup.fhPricing.sale)}</span>
-                    <span className="tt-sum-mrp">{formatINR(activeSetup.fhPricing.mrp)}</span>
                   </div>
                 </div>
 
@@ -1047,7 +1041,6 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                   </div>
                   <div className="tt-sum-prices">
                     <span className="tt-sum-sale">{formatINR(activeSetup.bhPricing.sale)}</span>
-                    <span className="tt-sum-mrp">{formatINR(activeSetup.bhPricing.mrp)}</span>
                   </div>
                 </div>
 
@@ -1111,16 +1104,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                 </span>
               </div>
 
-              {/* Combined Price vs MRP & Total Savings */}
+              {/* Setup Total */}
               <div className="tt-totals-box">
-                <div className="tt-total-row">
-                  <span>Combined MRP</span>
-                  <span className="tt-mrp-strike">{formatINR(activeSetup.totalMrp)}</span>
-                </div>
-                <div className="tt-total-row tt-total-row--savings">
-                  <span>Total Builder Savings</span>
-                  <span>− {formatINR(activeSetup.savings)}</span>
-                </div>
                 <div className="tt-total-row">
                   <span>VOC-Free Workshop Assembly &amp; Edge Tape</span>
                   <span className="tt-free-tag">FREE (₹0)</span>

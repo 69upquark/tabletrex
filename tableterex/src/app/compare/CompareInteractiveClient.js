@@ -771,8 +771,8 @@ export default function CompareInteractiveClient() {
           </span>
           <h1 className="cmp-h1">Compare Any Two Blades, Rubbers or Ready Bats</h1>
           <p className="cmp-lead">
-            Put any two products from our 461-SKU catalog across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more)
-            side-by-side. Compare live Indian TableTrex sale prices, 47% OFF MRP savings, speed,
+            Put any two products from our {ALL_PRODUCTS.length}-SKU catalog across 20 global brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS &amp; more)
+            side-by-side. Compare live TableTrex INR prices, speed,
             spin, control, and origin—then add directly to bag or pair them in our Custom Bat Builder
             with free VOC-free workshop gluing and insured pan-India shipping.
           </p>
@@ -916,18 +916,14 @@ export default function CompareInteractiveClient() {
                 mrp: rightMrp,
                 discount: rightDiscount,
               },
-            ].map(({ side, product, metrics, sale, mrp, discount }) => {
+            ].map(({ side, product, metrics, sale }) => {
               const cleanTitle = normalizeName(product.name);
-              const savedAmount = Math.max(0, mrp - sale);
               return (
                 <article key={`${side}-${product.id}`} className="cmp-sku-card">
                   <div className="cmp-sku-top">
                     <span className="cmp-sku-badge">
                       {side} · {product.brand} · {product.category}
                     </span>
-                    {discount > 0 && (
-                      <span className="cmp-off-badge">{discount}% OFF</span>
-                    )}
                   </div>
 
                   <Link href={`/products/${product.id}`} className="cmp-img-stage">
@@ -946,10 +942,6 @@ export default function CompareInteractiveClient() {
 
                   <div className="cmp-price-row">
                     <span className="cmp-price">{formatINR(sale)}</span>
-                    {mrp > sale && <span className="cmp-mrp">{formatINR(mrp)}</span>}
-                    {savedAmount > 0 && (
-                      <span className="cmp-save-chip">Save {formatINR(savedAmount)}</span>
-                    )}
                   </div>
 
                   <div className="cmp-meta-list">

@@ -15,7 +15,7 @@ import CompareInteractiveClient from './CompareInteractiveClient';
 export const metadata = {
   title: 'Compare Table Tennis Blades, Rubbers & Rackets Side-by-Side India',
   description:
-    'Compare any two table tennis blades, rubbers, or ready bats across 21 brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more) side-by-side at TableTrex India. Check live prices, 47% OFF MRP savings, speed, spin, control & expert verdicts.',
+    'Compare any two table tennis blades, rubbers, or ready bats across 20 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more) side-by-side at TableTrex India. Check live INR prices, speed, spin, control & expert verdicts.',
   keywords: [
     'compare table tennis rubbers india',
     'tenergy 05 vs dignics 09c',

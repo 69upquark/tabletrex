@@ -125,12 +125,6 @@ export default function sitemap() {
       priority: 0.75,
     },
     {
-      url: `${SITE_URL}/price-comparison`,
-      lastModified,
-      changeFrequency: 'weekly',
-      priority: 0.9,
-    },
-    {
       url: `${SITE_URL}/contact`,
       lastModified,
       changeFrequency: 'monthly',

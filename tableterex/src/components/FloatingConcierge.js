@@ -208,7 +208,7 @@ export default function FloatingConcierge() {
 
     const pickLines = topPicks.map(
       (p, idx) =>
-        `${idx + 1}. ${p.name} (${formatINR(p.numericPrice)} · ${p.discountPercent || 47}% OFF)`
+        `${idx + 1}. ${p.name} (${formatINR(p.numericPrice)})`
     );
 
     const lines = [
@@ -583,18 +583,6 @@ export default function FloatingConcierge() {
                     }}
                   >
                     <span style={{ color: '#111110' }}>{formatINR(product.numericPrice)}</span>
-                    <span
-                      style={{
-                        background: 'rgba(201, 86, 30, 0.12)',
-                        color: '#C9561E',
-                        padding: '1px 5px',
-                        borderRadius: '4px',
-                        fontSize: '0.6rem',
-                        fontWeight: 800,
-                      }}
-                    >
-                      {discount}% OFF
-                    </span>
                   </div>
                 </div>
 

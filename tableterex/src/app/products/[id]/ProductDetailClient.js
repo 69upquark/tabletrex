@@ -536,10 +536,6 @@ export default function ProductDetailClient({ productId }) {
             <div className="pd-price-box">
               <div className="pd-price-row">
                 <span className="pd-current-price">{String(product.price || '').replace(/\.00$/, '')}</span>
-                <span className="pd-mrp-price">₹{mrpPrice.toLocaleString('en-IN')} MRP</span>
-                <span className="pd-save-pill">
-                  Save ₹{savings.toLocaleString('en-IN')} ({discountPct}% OFF)
-                </span>
               </div>
               <span className="pd-tax-note">
                 Inclusive of GST

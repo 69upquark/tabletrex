@@ -1,5 +1,7 @@
 /store /products 301
 /store/* /products 301
+/price-comparison /price-list 301
+/price-comparison/* /price-list 301
 
 # Tibhar removal — 301 redirects to preserve SEO equity
 /collections/tibhar-table-tennis-india /products 301

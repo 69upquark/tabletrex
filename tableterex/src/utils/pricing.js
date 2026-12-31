@@ -39,6 +39,5 @@ export function formatINR(amount, withDecimals = false) {
 
 export function formatMrpSaleTag(mrp) {
   const sale = calcSalePrice(mrp);
-  const pct = calcDiscountPercent(mrp, sale);
-  return `${formatINR(sale)} (${pct}% OFF MRP ${formatINR(mrp)})`;
+  return formatINR(sale);
 }

@@ -47,9 +47,7 @@ export async function generateMetadata({ params }) {
     withPriceIndiaTitle.length <= 68 ? withPriceIndiaTitle : fallbackTitle;
 
   const stockLabel = product.inStock === false ? 'Reserve / Pre-Order' : 'In Stock';
-  const savingsNote =
-    pct > 0 && mrpShort ? ` (MRP ${mrpShort})` : '';
-  const description = `${nameWithCode} — ${inrShort}${savingsNote} · ${stockLabel}. Buy online at Pune table tennis shop ${SITE_NAME} with GST invoice, hologram proof & ₹150 India shipping.`;
+  const description = `${nameWithCode} — ${inrShort} · ${stockLabel}. Buy online at Pune table tennis shop ${SITE_NAME} with GST invoice, hologram proof & ₹150 India shipping.`;
   const imagePath = product.image || DEFAULT_OG_IMAGE;
 
   return {
@@ -182,9 +180,6 @@ export default async function Page({ params }) {
                     <th style={{ textAlign: 'left', padding: '10px 14px', background: '#FAF7F2', fontWeight: 700 }}>Price (GST Incl.)</th>
                     <td style={{ padding: '10px 14px', fontWeight: 700 }}>
                       ₹{Math.round(saleNum).toLocaleString('en-IN')}
-                      {Number(product.mrpPrice) > saleNum
-                        ? ` (MRP ₹${Math.round(Number(product.mrpPrice)).toLocaleString('en-IN')})`
-                        : ''}
                     </td>
                   </tr>
                   <tr style={{ borderBottom: '1px solid rgba(17,17,16,0.08)' }}>
@@ -269,8 +264,8 @@ export default async function Page({ params }) {
               <Link href={`/products?category=${encodeURIComponent(product.category)}`} style={{ color: '#111110', background: '#fff', border: '1px solid rgba(17,17,16,0.16)', borderRadius: '999px', padding: '6px 12px', textDecoration: 'none', fontWeight: 700 }}>
                 More {product.category}
               </Link>
-              <Link href="/price-comparison" style={{ color: '#C9561E', background: '#fff', border: '1px solid rgba(201,86,30,0.28)', borderRadius: '999px', padding: '6px 12px', textDecoration: 'none', fontWeight: 700 }}>
-                Compare India Prices
+              <Link href="/price-list" style={{ color: '#C9561E', background: '#fff', border: '1px solid rgba(201,86,30,0.28)', borderRadius: '999px', padding: '6px 12px', textDecoration: 'none', fontWeight: 700 }}>
+                Full Price List
               </Link>
               <Link href="/builder" style={{ color: '#111110', background: '#fff', border: '1px solid rgba(17,17,16,0.16)', borderRadius: '999px', padding: '6px 12px', textDecoration: 'none', fontWeight: 700 }}>
                 Build Custom Racket (Free Gluing)

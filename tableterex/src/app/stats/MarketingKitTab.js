@@ -55,7 +55,7 @@ const ACQUISITION_TEMPLATES = [
     body: `SCRIPT 1 (Hook: Fake vs Real Butterfly Gear - 25s)
 [0-3s] "90% of Butterfly rubbers sold below ₹3,000 in India are fake — here is how to check."
 [3-15s] Show sponge pores, laser batch code & ITTF mark on Butterfly Tenergy 05.
-[15-25s] "Get 100% authentic Japan-imported Butterfly & Nittaku gear at 47% OFF MRP + Insured Pan-India shipping + FREE pro VOC gluing."
+[15-25s] "Get 100% authentic Japan-imported Butterfly & Nittaku gear at direct INR prices + Insured Pan-India shipping + FREE pro VOC gluing."
 Link in bio / pinned comment:
 https://tabletrex.in/authenticity?utm_source=instagram&utm_medium=reels&utm_campaign=3script_pack
 
@@ -79,7 +79,7 @@ https://tabletrex.in/deals?utm_source=instagram&utm_medium=reels&utm_campaign=pr
     body: `Hello Coach! Quick update from TableTrex India (Pune) — we supply 100% authentic Butterfly, Nittaku, Tibhar & Donic blades, rubbers, and 3-star balls directly to TT academies across India.
 
 What coaches love working with us for:
-• Up to 47% OFF official MRP on authentic stock (Tenergy 05, Fastarc G1, Evolution MX-P, Waldner series)
+• Direct GST-inclusive INR prices on authentic stock (Tenergy 05, Fastarc G1, Waldner series)
 • Extra Academy / Bulk team pricing for 5+ setups or ball boxes
 • FREE pro VOC-free blade assembly, rubber cutting & edge tape
 • Insured express shipping pan-India on every order
@@ -95,10 +95,10 @@ https://tabletrex.in/academy?utm_source=whatsapp&utm_medium=coach_outreach&utm_c
     body: `NEW STOCK DROP AT TABLETREX.IN
 Upgrade before your next club ladder or ranking match:
 
-• Butterfly Tenergy 05 — ₹5,450 (MRP ₹10,600 · 48% OFF)
-• Nittaku Fastarc G1 — ₹3,095 (MRP ₹5,849 · 47% OFF)
-• Tibhar Evolution MX-P — ₹3,818 (MRP ₹7,215 · 47% OFF)
-• Butterfly Timo Boll ALC FL — ₹12,500 (MRP ₹24,200 · 48% OFF)
+• Butterfly Tenergy 05 — ₹5,450
+• Nittaku Fastarc G1 — ₹3,095
+• Tibhar Evolution MX-P — ₹3,818
+• Butterfly Timo Boll ALC FL — ₹12,500
 
 100% Authentic · Insured Pan-India Shipping · Free Pro VOC Assembly
 Order directly on WhatsApp or explore live deals:
@@ -119,7 +119,7 @@ Quick rule of thumb from players in India:
 1. Tenergy 05 — highest catapult + kick off the bounce, needs active stroke.
 2. Fastarc G1 — most linear, super durable in humid Indian halls, crisp block.
 3. Evolution MX-P — explosive mid-distance loop, slightly heavier sponge.
-Side-by-side specs & current India pricing (47% OFF MRP):
+Side-by-side specs & current India pricing:
 https://tabletrex.in/compare?utm_source=quora&utm_medium=buyer_advice&utm_campaign=gear_compare`,
   },
 ];
@@ -252,8 +252,7 @@ export default function MarketingKitTab({ storedKey, statsData, onRefresh }) {
     }
     const sale = Number(selectedProduct.numericPrice) || 0;
     const mrp = inferMrpFromSale(sale, selectedProduct.mrpPrice);
-    const discountPct =
-      Number(selectedProduct.discountPercent) || calcDiscountPercent(mrp, sale) || 47;
+    const discountPct = 0;
     const savings = Math.max(0, mrp - sale);
     return { sale, mrp, discountPct, savings };
   }, [selectedProduct]);
@@ -299,7 +298,7 @@ export default function MarketingKitTab({ storedKey, statsData, onRefresh }) {
       ctx.fillText('INDIA PRO TABLE TENNIS STORE', 82, 134);
 
       // Discount badge pill top-right
-      const badgeText = `${productMetrics.discountPct}% OFF`;
+      const badgeText = 'IN STOCK';
       drawRoundedRect(ctx, size - 270, 72, 190, 64, 32);
       ctx.fillStyle = '#C9561E';
       ctx.fill();
@@ -420,7 +419,7 @@ export default function MarketingKitTab({ storedKey, statsData, onRefresh }) {
 
         ctx.fillStyle = '#1B8A4B';
         ctx.font = '800 22px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        ctx.fillText(`YOU SAVE ${formatINR(productMetrics.savings)}`, mrpX, priceCardY + 102);
+        // direct price only
       }
 
       // 5. Bottom Trust Bar
@@ -557,8 +556,8 @@ export default function MarketingKitTab({ storedKey, statsData, onRefresh }) {
     if (!selectedProduct) return '';
     const productUrl = `https://tabletrex.in/products/${selectedProduct.id}?utm_source=instagram&utm_medium=poster&utm_campaign=deal_poster`;
     return [
-      `${selectedProduct.name} — ${productMetrics.discountPct}% OFF INDIA DEAL`,
-      `Sale Price: ${formatINR(productMetrics.sale)} (MRP ${formatINR(productMetrics.mrp)} · Save ${formatINR(productMetrics.savings)})`,
+      `${selectedProduct.name} — TABLETREX INDIA`,
+      `Sale Price: ${formatINR(productMetrics.sale)} (GST inclusive)`,
       selectedProduct.specs ? `Specs: ${selectedProduct.specs}` : null,
       '',
       '100% Authentic · Insured Pan-India Shipping · Free Pro VOC Assembly',

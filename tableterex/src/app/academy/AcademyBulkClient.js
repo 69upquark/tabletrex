@@ -729,13 +729,7 @@ export default function AcademyBulkClient() {
           <strong>{summary.totalItems} items</strong>
         </div>
         <div className="acad-line-stat">
-          <span>Combined MRP Value</span>
-          <span style={{ textDecoration: 'line-through', opacity: 0.7 }}>
-            {formatINR(summary.totalMrp)}
-          </span>
-        </div>
-        <div className="acad-line-stat">
-          <span>TableTrex Discounted Subtotal</span>
+          <span>Direct Store Subtotal</span>
           <span>{formatINR(summary.baseSubtotal)}</span>
         </div>
         <div className="acad-line-stat" style={{ color: '#ffb18b' }}>
@@ -758,8 +752,7 @@ export default function AcademyBulkClient() {
             marginTop: 4,
           }}
         >
-          Total Savings vs MRP: {formatINR(summary.totalSavingsVsMrp)} · Includes Free
-          VOC-Free Assembly on Custom Combos
+          Includes Free VOC-Free Assembly on Custom Combos
         </div>
 
         <div className="acad-form-grid">

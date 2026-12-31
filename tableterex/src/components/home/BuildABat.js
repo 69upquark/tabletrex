@@ -60,10 +60,6 @@ export default function BuildABat() {
   const chosenList = [selected.blade, selected.fh, selected.bh].filter(Boolean);
   const isComplete = Boolean(selected.blade && selected.fh && selected.bh);
   const total = chosenList.reduce((sum, p) => sum + (Number(p.numericPrice) || 0), 0);
-  const totalMrp = chosenList.reduce(
-    (sum, p) => sum + (Number(p.mrpPrice) || Number(p.numericPrice) || 0),
-    0
-  );
 
   const handlePickOption = (product) => {
     const next = { ...selected, [activeSlot]: product };
@@ -222,7 +218,7 @@ export default function BuildABat() {
                 </span>
                 <span className="db-builder-cta-sub">
                   {isComplete
-                    ? `Assembly available · Save ${formatINR(Math.max(0, totalMrp - total))}`
+                    ? 'Assembly available · GST inclusive'
                     : chosenList.length > 0
                       ? 'Pick remaining slots for assembly'
                       : 'Pick a piece to start'}
@@ -230,9 +226,6 @@ export default function BuildABat() {
               </div>
               {chosenList.length > 0 && (
                 <span className="db-full-pill-prices">
-                  {totalMrp > total && (
-                    <span className="db-full-pill-mrp">{formatINR(totalMrp)}</span>
-                  )}
                   <span>{formatINR(total)}</span>
                 </span>
               )}

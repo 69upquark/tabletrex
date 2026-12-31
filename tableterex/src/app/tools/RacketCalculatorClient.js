@@ -369,7 +369,7 @@ export default function RacketCalculatorClient() {
 🎯 *Balance:* ${telemetry.balanceProfile.label}
 📊 *Stats:* Speed ${telemetry.stats.speed} · Spin ${telemetry.stats.spin} · Control ${telemetry.stats.control} · Dwell ${telemetry.stats.dwell}
 
-💰 *Combined Price:* ${formatINR(telemetry.totalPrice)} (MRP ${formatINR(telemetry.totalMrp)} · Save ${formatINR(telemetry.savings)})
+💰 *Combined Price:* ${formatINR(telemetry.totalPrice)} (GST incl.)
 🚚 *Shipping:* Insured Pan-India Express Shipping
 🔗 *Open in Builder:* ${setupUrl}`;
 
@@ -1103,7 +1103,7 @@ export default function RacketCalculatorClient() {
           </div>
         ))}
 
-        {/* Live Price vs MRP */}
+        {/* Combined Setup Price */}
         <div className="calc-price-box">
           <div
             style={{
@@ -1116,34 +1116,12 @@ export default function RacketCalculatorClient() {
           >
             <div>
               <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', letterSpacing: '0.08em', color: 'rgba(245,240,230,0.7)' }}>
-                Combined Setup Price
+                Combined Setup Price (GST Incl.)
               </div>
               <div style={{ fontSize: '1.55rem', fontWeight: 800, color: '#ffffff' }}>
-                {formatINR(telemetry.totalPrice)}{' '}
-                <span
-                  style={{
-                    fontSize: '0.9rem',
-                    fontWeight: 500,
-                    textDecoration: 'line-through',
-                    color: 'rgba(245,240,230,0.52)',
-                  }}
-                >
-                  {formatINR(telemetry.totalMrp)}
-                </span>
+                {formatINR(telemetry.totalPrice)}
               </div>
             </div>
-            <span
-              style={{
-                background: '#1b8a4b',
-                color: '#ffffff',
-                padding: '5px 10px',
-                borderRadius: 6,
-                fontSize: '0.74rem',
-                fontWeight: 800,
-              }}
-            >
-              Save {formatINR(telemetry.savings)} ({telemetry.discountPct}% OFF)
-            </span>
           </div>
           <div style={{ marginTop: 8, fontSize: '0.76rem', color: '#ffb18b', fontWeight: 700 }}>
             ✓ Free VOC-Free Assembly + Edge Tape (₹0) · ✓ Insured Pan-India Express Shipping

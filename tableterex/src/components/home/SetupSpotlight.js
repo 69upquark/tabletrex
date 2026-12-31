@@ -63,16 +63,10 @@ export default function SetupSpotlight() {
         }))
         .filter((item) => Boolean(item.product));
       const total = resolved.reduce((sum, i) => sum + (Number(i.product.numericPrice) || 0), 0);
-      const mrp = resolved.reduce(
-        (sum, i) => sum + (Number(i.product.mrpPrice) || Number(i.product.numericPrice) || 0),
-        0
-      );
       return {
         ...def,
         pieces: resolved,
         total,
-        mrp,
-        savings: Math.max(0, mrp - total),
       };
     });
   }, []);
@@ -257,15 +251,12 @@ export default function SetupSpotlight() {
                 {addedKey === `full-${current.id}` ? '✓ Added full setup' : 'Add full setup'}
               </span>
               <span className="db-full-pill-prices">
-                {current.mrp > current.total && (
-                  <span className="db-full-pill-mrp">{formatINR(current.mrp)}</span>
-                )}
                 <span>{formatINR(current.total)}</span>
               </span>
             </button>
 
             <div className="db-spotlight-savings">
-              You save {formatINR(current.savings)} on the full setup · Assembly available
+              Direct TableTrex total · Assembly available
             </div>
           </div>
         </div>

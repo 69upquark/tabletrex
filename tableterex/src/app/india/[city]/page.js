@@ -666,9 +666,6 @@ export default async function IndiaCityHubPage({ params }) {
             <div className="city-grid">
               {featuredProducts.map((product) => {
                 const cleanName = normalizeText(product.name);
-                const hasDiscount =
-                  Number(product.discountPercent) > 0 &&
-                  Number(product.mrpPrice) > Number(product.numericPrice);
 
                 return (
                   <article key={product.id} className="city-card">
@@ -687,11 +684,6 @@ export default async function IndiaCityHubPage({ params }) {
                           objectFit: 'contain',
                         }}
                       />
-                      {hasDiscount && (
-                        <span className="city-discount">
-                          {product.discountPercent}% OFF
-                        </span>
-                      )}
                     </Link>
 
                     <div className="city-card-body">
@@ -706,9 +698,6 @@ export default async function IndiaCityHubPage({ params }) {
                       </Link>
                       <div className="city-price-row">
                         <span className="city-price">{product.price}</span>
-                        {hasDiscount && product.mrp && (
-                          <span className="city-mrp">{product.mrp}</span>
-                        )}
                       </div>
                       <div className="city-card-actions">
                         <AddToBagMiniButton
@@ -759,17 +748,7 @@ export default async function IndiaCityHubPage({ params }) {
                   <div className="city-combo-foot">
                     <div>
                       <div style={{ fontSize: '1.1rem', fontWeight: 800 }}>
-                        {formatINR(combo.totalNumeric)}{' '}
-                        <span
-                          style={{
-                            fontSize: '0.78rem',
-                            fontWeight: 500,
-                            textDecoration: 'line-through',
-                            color: 'rgba(245, 240, 230, 0.55)',
-                          }}
-                        >
-                          {formatINR(combo.totalMrp)}
-                        </span>
+                        {formatINR(combo.totalNumeric)}
                       </div>
                       <div
                         style={{
@@ -778,7 +757,7 @@ export default async function IndiaCityHubPage({ params }) {
                           fontWeight: 700,
                         }}
                       >
-                        Save {formatINR(combo.savings)} · Free Assembly &amp; Edge Tape
+                        Free Assembly &amp; Edge Tape
                       </div>
                     </div>
                     <Link

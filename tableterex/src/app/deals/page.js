@@ -46,15 +46,15 @@ const readyBatsUnder2k = [...ALL_PRODUCTS]
 const dealsItemList = [...topSavingsProGear, ...readyBatsUnder2k];
 
 export const metadata = {
-  title: 'Ready-Stock Table Tennis Deals India — Code TTXCLUB5 (5% Off ₹10K+)',
+  title: 'Ready-Stock Table Tennis Highlights & Custom Kits India | TableTrex',
   description:
-    'Ready-to-ship table tennis deals in India from Pune: Butterfly Tenergy 05 ₹5,450, Dignics 09C ₹6,800, TSP Curl P-3 ₹1,800, Dawei 388D OX ₹1,200, Yinhe Qing OX ₹900. Extra 5% off ₹10,000+ with TTXCLUB5.',
+    'Ready-to-ship table tennis blades, rubbers, rackets under ₹2,000, and custom bat kits in India from Pune: Butterfly Tenergy 05 ₹5,450, Dignics 09C ₹6,800, TSP Curl P-3 ₹1,800, Dawei 388D OX ₹1,200, Yinhe Qing OX ₹900.',
   keywords: [
-    'table tennis deals india',
-    'butterfly racket discount india',
+    'table tennis ready stock india',
+    'butterfly racket price india',
     'table tennis bat under 2000 india',
-    'pro table tennis combo offer',
-    'TableTrex deals',
+    'pro table tennis custom kits',
+    'TableTrex India',
   ],
   alternates: {
     canonical: '/deals',
@@ -64,21 +64,21 @@ export const metadata = {
     locale: 'en_IN',
     siteName: SITE_NAME,
     url: absoluteUrl('/deals'),
-    title: 'TableTrex Pro Deals & Biggest Rupee Savings India',
+    title: 'TableTrex Ready-Stock Blades, Rubbers & Custom Kits India',
     description:
-      'Top MRP-discounted blades, rubbers, sub-₹2,000 rackets, and custom bat kits across 21 global brands with Free VOC-Free Assembly.',
+      'Direct INR prices on blades, rubbers, sub-₹2,000 rackets, and custom bat kits across 20 global brands with Free VOC-Free Assembly.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
-        alt: 'TableTrex Pro Deals & Biggest Savings Hub',
+        alt: 'TableTrex Ready-Stock Gear & Custom Kits',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TableTrex Pro Deals & Biggest Rupee Savings India',
+    title: 'TableTrex Ready-Stock Blades, Rubbers & Custom Kits India',
     description:
-      'Save big off MRP on pro blades, rubbers, Ready Bats under ₹2,000, and 6 custom bat combos.',
+      'Direct TableTrex INR prices on pro blades, rubbers, Ready Bats under ₹2,000, and 6 custom bat kits.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -93,7 +93,7 @@ function getDealsJsonLd() {
         '@type': 'CollectionPage',
         '@id': `${pageUrl}#webpage`,
         url: pageUrl,
-        name: 'TableTrex Pro Deals & Biggest Savings Hub',
+        name: 'TableTrex Ready-Stock Gear & Custom Kits',
         description: metadata.description,
         inLanguage: 'en-IN',
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -107,14 +107,14 @@ function getDealsJsonLd() {
       {
         '@type': 'ItemList',
         '@id': `${pageUrl}#itemlist`,
-        name: 'TableTrex Biggest Rupee Savings & Ready Bats Under ₹2,000',
+        name: 'TableTrex Ready-Stock Blades, Rubbers & Ready Bats Under ₹2,000',
         url: pageUrl,
         numberOfItems: dealsItemList.length,
         itemListElement: dealsItemList.map((product, index) => ({
           '@type': 'ListItem',
           position: index + 1,
           url: absoluteUrl(`/products/${product.id}`),
-          name: `${normalizeText(product.name)} (${product.price} · Save ${formatINR(getRupeeSavings(product))})`,
+          name: `${normalizeText(product.name)} (${product.price})`,
         })),
       },
     ],
@@ -483,19 +483,18 @@ export default function DealsPage() {
 
           <header className="deals-hero">
             <span className="deals-eyebrow">
-              [ BEST READY-STOCK PRICES IN INDIA · CODE: TTXCLUB5 · 5% OFF ₹10K+ ]
+              [ READY-STOCK CATALOG · DIRECT INR PRICES · PUNE, INDIA ]
             </span>
             <h1 className="deals-h1">
-              Best-Price Ready Stock &amp; Biggest Rupee Savings
+              Ready-Stock Blades, Rubbers &amp; Custom Bat Kits
             </h1>
             <p className="deals-hero-copy">
-              Verified lower than TT Empire, TT Lover &amp; TT Bazaar on flagship
-              Butterfly, Tibhar, Nittaku &amp; Yasaka gear — with live hologram proof,
-              GST tax invoice, Free VOC-Free Assembly &amp; 4–5 day Pan-India shipping.
+              Direct TableTrex India INR prices on genuine Butterfly, Nittaku, Donic &amp; Yasaka
+              equipment — with live hologram proof, GST tax invoice, Free VOC-Free Assembly &amp; 4–5 day Pan-India shipping.
             </p>
             <div className="deals-hero-actions">
               <a href="#pro-savings" className="deals-btn deals-btn-orange">
-                Top 8 Pro Savings
+                Featured Pro Gear
               </a>
               <a href="#under-2000" className="deals-btn deals-btn-ghost">
                 Ready Bats Under ₹2,000
@@ -516,17 +515,16 @@ export default function DealsPage() {
           <section id="pro-savings" className="deals-section" aria-labelledby="pro-savings-heading">
             <div className="deals-section-head">
               <h2 id="pro-savings-heading" className="deals-h2">
-                Top 8 Biggest Rupee Savings — Pro Blades &amp; Rubbers
+                Featured Pro Blades &amp; Rubbers
               </h2>
               <span className="deals-subnote">
-                Ranked by INR saved off official MRP
+                In ready stock · GST inclusive
               </span>
             </div>
 
             <div className="deals-grid-4">
               {topSavingsProGear.map((product) => {
                 const cleanName = normalizeText(product.name);
-                const savings = getRupeeSavings(product);
                 return (
                   <article key={product.id} className="deals-card">
                     <Link href={`/products/${product.id}`} className="deals-img-link">
@@ -541,14 +539,6 @@ export default function DealsPage() {
                           objectFit: 'contain',
                         }}
                       />
-                      <span className="deals-save-pill">
-                        Save {formatINR(savings)}
-                      </span>
-                      {Number(product.discountPercent) > 0 && (
-                        <span className="deals-pct-pill">
-                          {product.discountPercent}% OFF
-                        </span>
-                      )}
                     </Link>
 
                     <div className="deals-card-body">
@@ -563,9 +553,6 @@ export default function DealsPage() {
                       </Link>
                       <div className="deals-price-row">
                         <span className="deals-price">{product.price}</span>
-                        {product.mrp && (
-                          <span className="deals-mrp">{product.mrp}</span>
-                        )}
                       </div>
                       <div className="deals-card-actions">
                         <AddToBagMiniButton
@@ -605,7 +592,6 @@ export default function DealsPage() {
             <div className="deals-grid-3">
               {readyBatsUnder2k.map((product) => {
                 const cleanName = normalizeText(product.name);
-                const savings = getRupeeSavings(product);
                 return (
                   <article key={product.id} className="deals-card">
                     <Link href={`/products/${product.id}`} className="deals-img-link">
@@ -620,14 +606,6 @@ export default function DealsPage() {
                           objectFit: 'contain',
                         }}
                       />
-                      <span className="deals-save-pill">
-                        Save {formatINR(savings)}
-                      </span>
-                      {Number(product.discountPercent) > 0 && (
-                        <span className="deals-pct-pill">
-                          {product.discountPercent}% OFF
-                        </span>
-                      )}
                     </Link>
 
                     <div className="deals-card-body">
@@ -642,9 +620,6 @@ export default function DealsPage() {
                       </Link>
                       <div className="deals-price-row">
                         <span className="deals-price">{product.price}</span>
-                        {product.mrp && (
-                          <span className="deals-mrp">{product.mrp}</span>
-                        )}
                       </div>
                       <div className="deals-card-actions">
                         <AddToBagMiniButton
@@ -701,17 +676,7 @@ export default function DealsPage() {
                   <div className="deals-combo-foot">
                     <div>
                       <div style={{ fontSize: '1.12rem', fontWeight: 800 }}>
-                        {formatINR(combo.totalNumeric)}{' '}
-                        <span
-                          style={{
-                            fontSize: '0.8rem',
-                            fontWeight: 500,
-                            textDecoration: 'line-through',
-                            color: 'rgba(245, 240, 230, 0.55)',
-                          }}
-                        >
-                          {formatINR(combo.totalMrp)}
-                        </span>
+                        {formatINR(combo.totalNumeric)}
                       </div>
                       <div
                         style={{
@@ -720,7 +685,6 @@ export default function DealsPage() {
                           fontWeight: 700,
                         }}
                       >
-                        Save {formatINR(combo.savings)} ({combo.discountPct}% OFF) ·{' '}
                         {combo.assemblyPerks}
                       </div>
                     </div>

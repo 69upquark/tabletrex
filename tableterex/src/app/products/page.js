@@ -125,7 +125,6 @@ const SORT_OPTIONS = [
   { value: 'bestsellers', label: 'Bestsellers (Most Reviewed)' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'savings', label: 'Biggest Savings (₹)' },
 ];
 
 /* ─── Play-Style Filter Options ─── */
@@ -415,7 +414,7 @@ const STYLE_ALIASES = {
   allwood: 'all-wood',
 };
 
-const VALID_SORTS = new Set(['featured', 'newest', 'bestsellers', 'price-asc', 'price-desc', 'savings']);
+const VALID_SORTS = new Set(['featured', 'newest', 'bestsellers', 'price-asc', 'price-desc']);
 
 function normalizeCategoryParam(raw) {
   if (!raw) return null;
@@ -1416,23 +1415,6 @@ export default function ProductsPage() {
                 <div className="nl-modal-price" style={{ fontSize: '1.35rem', fontWeight: 800 }}>
                   {String(selectedProduct.price || '').replace(/\.00$/, '')}
                 </div>
-                {(() => {
-                  const unitPrice = Number(selectedProduct.numericPrice) || 0;
-                  const mrpPrice = inferMrpFromSale(unitPrice, selectedProduct.mrpPrice);
-                  const discPct = selectedProduct.discountPercent || calcDiscountPercent(mrpPrice, unitPrice);
-                  return mrpPrice > unitPrice ? (
-                    <>
-                      <span style={{ fontSize: '0.85rem', textDecoration: 'line-through', opacity: 0.5 }}>
-                        ₹{mrpPrice.toLocaleString('en-IN')}
-                      </span>
-                      {discPct > 0 && (
-                        <span className="nl-card-off-badge">
-                          {discPct}% OFF
-                        </span>
-                      )}
-                    </>
-                  ) : null;
-                })()}
               </div>
 
               <p className="nl-modal-desc" style={{ fontSize: '0.85rem', lineHeight: 1.55, opacity: 0.8 }}>

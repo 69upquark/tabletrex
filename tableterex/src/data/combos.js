@@ -319,14 +319,14 @@ export const PRO_COMBOS = RAW_PRO_COMBOS.map((raw) => {
     blade: bladeObj?.name || raw.bladeId,
     fhRubber: fhObj?.name || raw.fhRubberId,
     bhRubber: bhObj?.name || raw.bhRubberId,
-    bladePrice: `${formatINR(bPricing.numericPrice)} (MRP ${formatINR(bPricing.mrpPrice)})`,
-    rubberPrice: `${formatINR(fhPricing.numericPrice)} (MRP ${formatINR(fhPricing.mrpPrice)})`,
-    bhRubberPrice: `${formatINR(bhPricing.numericPrice)} (MRP ${formatINR(bhPricing.mrpPrice)})`,
+    bladePrice: `${formatINR(bPricing.numericPrice)}`,
+    rubberPrice: `${formatINR(fhPricing.numericPrice)}`,
+    bhRubberPrice: `${formatINR(bhPricing.numericPrice)}`,
     totalNumeric,
     totalMrp,
     savings,
     discountPct,
-    totalPrice: `${formatINR(totalNumeric)} (${discountPct}% OFF)`,
+    totalPrice: `${formatINR(totalNumeric)}`,
     assemblyPerks: 'Free VOC-Free Assembly + Free Edge Tape',
     stats: estimateSetupStats({ blade: bladeObj, fhRubber: fhObj, bhRubber: bhObj }),
   };
@@ -563,7 +563,7 @@ I built a custom 3-piece racket setup on TableTrex Builder and would like to ord
    • Color: ${bhColor}${addonLines}
 
 -----------------------------------
-💰 *Combined Price:* ${formatINR(totalPrice)} (MRP ${formatINR(totalMrp)} · Save ${formatINR(savings)})
+💰 *Combined Price:* ${formatINR(totalPrice)} (GST incl.)
 🛠️ *Workshop Service:* Free VOC-Free Assembly + Flush Cut + Branded Edge Tape
 🚚 *Shipping:* Insured Pan-India Express Shipping
 ${shareUrl ? `🔗 *Setup Link:* ${shareUrl}\n` : ''}

@@ -8,17 +8,12 @@ import {
   STORE_PHONE,
   absoluteUrl,
 } from '@/utils/seo';
-import { inferMrpFromSale, calcDiscountPercent } from '@/utils/pricing';
 
 export const dynamic = 'force-static';
 
 export async function GET() {
   const products = ALL_PRODUCTS.map((p) => {
     const priceInr = Number(p.numericPrice) || 0;
-    const mrpInr = inferMrpFromSale(priceInr, p.mrpPrice);
-    const savingsInr = Math.max(0, mrpInr - priceInr);
-    const discountPercent =
-      Number(p.discountPercent) || calcDiscountPercent(mrpInr, priceInr);
 
     return {
       id: p.id,
@@ -26,11 +21,8 @@ export async function GET() {
       brand: p.brand,
       category: p.category,
       priceInr,
-      mrpInr,
-      savingsInr,
-      discountPercent,
       currency: 'INR',
-      inStock: true,
+      inStock: p.inStock !== false,
       specs: p.specs || '',
       material: p.material || '',
       origin: p.origin || '',

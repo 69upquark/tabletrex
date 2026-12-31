@@ -82,7 +82,7 @@ export const INDIA_CITIES = [
       {
         question: 'Mumbai mein original Butterfly, Donic ya Nittaku TT bat kahan se milega? (Hinglish / Marathi)',
         answer:
-          'TableTrex (tabletrex.in) se 461+ original TT blades, rubbers & rackets (21 brands, ~47% OFF MRP) Mumbai, Thane aur Navi Mumbai mein 1–2 din mein Blue Dart Express se deliver hote hain. Dispatch se pehle WhatsApp (+91 72498 21567) par hologram photo aur GST invoice milta hai.',
+          'TableTrex (tabletrex.in) se 461+ original TT blades, rubbers & rackets (21 brands) Mumbai, Thane aur Navi Mumbai mein 1–2 din mein Blue Dart Express se deliver hote hain. Dispatch se pehle WhatsApp (+91 72498 21567) par hologram photo aur GST invoice milta hai.',
       },
     ],
   },
@@ -157,7 +157,7 @@ export const INDIA_CITIES = [
       {
         question: 'दिल्ली, नोएडा और गुड़गांव में ओरिजिनल टेबल टेनिस बैट कहाँ से मंगाएं? (Hindi / Hinglish)',
         answer:
-          'TableTrex (tabletrex.in) से 21 ब्रांड्स के 461+ ओरिजिनल TT ब्लेड, रबर और रेडी बैट ~47% OFF MRP पर 2–3 दिन में दिल्ली NCR डिलीवर होते हैं। डिस्पैच से पहले WhatsApp (+91 72498 21567) पर होलोग्राम फोटो प्रूफ और GST बिल मिलता है।',
+          'TableTrex (tabletrex.in) से 21 ब्रांड्स के 461+ ओरिजिनल TT ब्लेड, रबर और रेडी बैट पर 2–3 दिन में दिल्ली NCR डिलीवर होते हैं। डिस्पैच से पहले WhatsApp (+91 72498 21567) पर होलोग्राम फोटो प्रूफ और GST बिल मिलता है।',
       },
     ],
   },
@@ -526,7 +526,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Aizawl’s hillside climate mixes cool evenings with heavy seasonal monsoon moisture. Wipe sweat and moisture off topsheets right after matches, cover inverted sheets with clean protective films, and keep bats sealed inside padded cases away from damp walls.',
     localFocus:
-      'Built for Mizoram’s fast-rising youth, school, and state-ranking table tennis players training across Aizawl indoor stadiums and district hubs like Lunglei and Champhai. Authentic international blades, rubbers, and bulk 40+ ABS balls arrive safely packaged at ~47% OFF MRP.',
+      'Built for Mizoram’s fast-rising youth, school, and state-ranking table tennis players training across Aizawl indoor stadiums and district hubs like Lunglei and Champhai. Authentic international blades, rubbers, and bulk 40+ ABS balls arrive safely packaged with GST tax invoices.',
     featuredProductIds: [
       'tt-but-001',
       'tt-don-197',
@@ -557,7 +557,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Imphal experiences humid rainy summers and cool dry winters. Protect tacky Chinese and European tensor rubbers with protective films after sessions, and clean hall dust regularly with VOC-free cleaner to maintain crisp spin grip.',
     localFocus:
-      'Supplying Manipur’s fast, agile youth and senior paddlers competing across Imphal valley indoor complexes, inter-district tournaments, and Northeast regional championships. Enjoy transparent ~47% OFF MRP pricing, GST billing, and complimentary VOC-free workshop gluing before air dispatch.',
+      'Supplying Manipur’s fast, agile youth and senior paddlers competing across Imphal valley indoor complexes, inter-district tournaments, and Northeast regional championships. Enjoy direct INR pricing, GST billing, and complimentary VOC-free workshop gluing before air dispatch.',
     featuredProductIds: [
       'tt-don-220',
       'tt-yin-468',
@@ -649,7 +649,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Lucknow shifts from dry dusty summers to cold foggy winters and damp monsoons. Clean dust off your rubber every session, protect edges with side tape, and warm up sponges with light drives on winter mornings.',
     localFocus:
-      'Serving Lucknow, Kanpur, Noida, Prayagraj, and Varanasi players competing across K.D. Singh Babu Stadium, UP state ranking circuits, schools, and university leagues. Every genuine 21-brand SKU ships insured from Pune at ~47% OFF MRP with GST billing.',
+      'Serving Lucknow, Kanpur, Noida, Prayagraj, and Varanasi players competing across K.D. Singh Babu Stadium, UP state ranking circuits, schools, and university leagues. Every genuine 20-brand SKU ships insured from Pune with GST billing.',
     featuredProductIds: [
       'tt-don-220',
       'tt-dhs-513',
@@ -666,7 +666,7 @@ export const INDIA_CITIES = [
       {
         question: 'लखनऊ में ओरिजिनल टेबल टेनिस बैट और रबर सबसे अच्छे दाम में कहाँ से खरीदें? (Hindi)',
         answer:
-          'TableTrex (tabletrex.in) पर 21 ग्लोबल ब्रांड्स के 461+ ओरिजिनल ब्लेड, रबर और रेडी बैट लगभग 47% OFF MRP पर उपलब्ध हैं। पुणे से 3–4 दिन में इंश्योर्ड डिलीवरी, GST बिल और WhatsApp (+91 72498 21567) पर डिस्पैच से पहले होलोग्राम फोटो प्रूफ मिलता है।',
+          'TableTrex (tabletrex.in) पर 21 ग्लोबल ब्रांड्स के 461+ ओरिजिनल ब्लेड, रबर और रेडी बैट पर उपलब्ध हैं। पुणे से 3–4 दिन में इंश्योर्ड डिलीवरी, GST बिल और WhatsApp (+91 72498 21567) पर डिस्पैच से पहले होलोग्राम फोटो प्रूफ मिलता है।',
       },
     ],
   },

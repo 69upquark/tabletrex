@@ -950,7 +950,7 @@ export const COMPARISON_MATCHUPS = [
     slug: 'dhs-hurricane-3-neo-vs-provincial-orange',
     shortTitle: 'H3 NEO vs Provincial Orange',
     seoDescription:
-      'Compare DHS Hurricane 3 NEO Commercial (₹1,852) vs DHS Hurricane 3 Provincial Orange Sponge (₹3,704). Exact differences in India at 47% OFF MRP.',
+      'Compare DHS Hurricane 3 NEO Commercial (₹1,852) vs DHS Hurricane 3 Provincial Orange Sponge (₹3,704). Exact differences in India.',
     category: 'Rubbers',
     leftId: 'tt-dhs-513',
     rightId: 'tt-dhs-496',
