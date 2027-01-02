@@ -307,10 +307,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-1000-india',
-    title: 'Table Tennis Rackets Under ₹1,000 India — Butterfly & Donic | TableTrex',
+    title: 'Best TT Rackets Under ₹1,000 India (2026) | TableTrex',
     h1: 'Table Tennis Rackets Under ₹1,000 in India',
     description:
-      'Shop genuine Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ready for beginners, schools, and club play with GST invoice & insured shipping from Pune.',
+      'Compare & buy genuine Donic and Butterfly table tennis bats under ₹1,000 in India (starting ₹370). GST invoice, Pune dispatch & ₹150 flat insured shipping.',
     keywords: [
       'table tennis racket under 1000 india',
       'best table tennis bat under 1000',
@@ -855,10 +855,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-5000-india',
-    title: 'Table Tennis Rackets Under ₹5,000 India — Ready Bats & Blades | TableTrex',
+    title: 'Best TT Rackets Under ₹5,000 India (2026) | TableTrex',
     h1: 'Table Tennis Rackets Under ₹5,000 in India',
     description:
-      'Explore genuine Butterfly Primorac FL & Mizutani Jun Major, Donic Carbotec 7000 & Waldner 5000 bats, and Yasaka blades under ₹5,000 in India with GST invoice & insured shipping from Pune.',
+      'Genuine Butterfly Primorac FL (₹3,800), Donic Carbotec 7000 & Waldner 5000 bats, and custom wood/carbon setups under ₹5,000 in India. Free VOC-free gluing & ₹150 shipping.',
     keywords: [
       'table tennis racket under 5000 india',
       'best table tennis bat under 5000',
@@ -871,7 +871,7 @@ export const SEO_COLLECTIONS = [
     allowedCategories: ['Ready Bats', 'Blades'],
     intro: [
       'At under ₹5,000, TableTrex brings together flagship pre-assembled rackets alongside elite 5-ply wood and carbon custom blades at direct INR pricing. Top ready-made rackets in this bracket include Donic Waldner 5000 Bat (₹3,175), Donic Carbotec 3000 Bat (₹3,333), and the full-carbon Donic Carbotec 7000 Bat (₹3,699).',
-      'For serious academy and district-level players, this range also houses legendary tournament blades like Butterfly PRIMORAC FL (₹3,879) SAMSONOV STRATUS POWERWOOD (₹3,625), Donic Waldner Legend Carbon (₹4,281), and Nittaku Flyatt Carbon (₹3,492)—all eligible for Free VOC-Free Workshop Assembly when ordered with rubbers and Insured Pan-India Express Shipping.',
+      'For serious academy and district-level players, this range also houses legendary tournament blades like Butterfly PRIMORAC FL (₹3,800), Yasaka Sweden Extra (₹3,704), Donic Waldner Legend Carbon (₹4,281), and Butterfly Diode V (₹4,950)—all eligible for Free VOC-Free Workshop Assembly when ordered with rubbers and ₹150 flat insured shipping.',
     ],
     faqs: [
       {
@@ -1337,10 +1337,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rubbers-under-1000-india',
-    title: 'Best Table Tennis Rubbers Under ₹1,000 in India — Budget Custom Build',
+    title: 'TT Rubbers Under ₹1,000 India (From ₹600) | TableTrex',
     h1: 'Top Table Tennis Rubbers Under ₹1,000 in India',
     description:
-      'Shop genuine ITTF-approved table tennis rubbers under ₹1,000 in India including Yinhe 9000 Training (₹793), Yinhe Pluto (₹952), and Yinhe Qing 0.7mm (₹952). Great for entry-level custom bat builds.',
+      'ITTF-approved table tennis rubbers under ₹1,000 in India: Yinhe 9000 Training, Pluto & Qing OX long pips. Direct INR prices, GST invoice & ₹150 flat shipping.',
     keywords: [
       'table tennis rubber under 1000 india',
       'best tt rubber under 1000',
@@ -1352,7 +1352,7 @@ export const SEO_COLLECTIONS = [
     maxPrice: 1000,
     intro: [
       'You can start building a genuine custom table tennis bat in India for well under ₹3,000 total. This page lists every genuine ITTF-approved rubber sheet priced at or under ₹1,000—ideal for school players, beginners, club learners, and long/medium-pips experimenters.',
-      'Recommended starter custom build under ₹3,000: pair a Yasaka Champ blade (₹1,217) with two Yinhe 9000 Training rubbers (₹793 × 2) for ₹2,803 complete—assembled free at our Pune workshop with VOC-free water-based glue and edge tape.',
+      'Start building a genuine custom table tennis bat in India for under ₹3,500 total using ITTF-approved Yinhe training and pips sheets—assembled free at our Pune workshop with VOC-free water-based glue and edge tape.',
     ],
     faqs: [
       {

@@ -11,7 +11,7 @@ export const BLOG_CATEGORIES = [
 export const BLOG_POSTS = [
   {
     id: 'definitive-guide-tension-rubbers',
-    title: 'The Definitive Guide to Modern Tension Rubbers: Sponge Density vs. Topsheet Grip',
+    title: 'What Is a Tension Sponge? Modern Table Tennis Rubber Guide',
     category: 'RUBBER LAB',
     readTime: '6 MIN READ',
     publishDate: 'December 17, 2026',
@@ -981,7 +981,7 @@ export const BLOG_POSTS = [
   },
   {
     id: 'how-to-verify-original-butterfly-tenergy-blade-india',
-    title: 'Original vs Fake Butterfly Tenergy & Viscaria (5-Point Check)',
+    title: 'How to Verify Original Butterfly Blade & Tenergy (Serial Check)',
     category: 'BUYING GUIDES',
     readTime: '7 MIN READ',
     publishDate: '2026-12-18',
@@ -1052,7 +1052,7 @@ export const BLOG_POSTS = [
   },
   {
     id: 'best-long-pips-anti-spin-rubbers-india',
-    title: 'Best Long Pips & Anti-Spin Rubbers India (From ₹900 · 2026)',
+    title: 'Best Anti-Spin & Long Pips Rubbers India (From ₹900 · 2026)',
     category: 'BUYING GUIDES',
     readTime: '7 MIN READ',
     publishDate: '2026-12-18',
@@ -1061,11 +1061,11 @@ export const BLOG_POSTS = [
     image: '/images/products/tt-but-025-butterfly-fient-long-ii.webp',
     featured: false,
     excerpt:
-      'Best long pips & anti-spin rubbers in India (2026) with live prices: Yinhe Qing OX ₹900, Dawei 388D-2 ₹1,200, Saviga V OX ₹1,500, TSP Curl P-3 ₹1,800 & Butterfly Feint Long.',
+      'Compare anti-spin & long pips in India (2026): Yinhe Qing OX ₹900, Dawei 388D OX ₹1,200, Saviga V OX ₹1,500, Butterfly Super Anti ₹2,100, Feint Long II/III ₹2,100, Nittaku Best Anti ₹2,400 & Victas Curl P1V ₹3,000.',
     tags: [
+      'Best Anti Spin Rubber Table Tennis',
       'Best Long Pips Rubber India',
-      'Anti Spin Table Tennis Rubber India',
-      'Butterfly Feint Long vs Tibhar Grass D.Tecs',
+      'Nittaku Best Anti vs Butterfly Super Anti',
       'OX vs Sponge Long Pips',
       'Defensive Table Tennis Blade India',
     ],

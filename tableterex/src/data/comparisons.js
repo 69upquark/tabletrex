@@ -2906,6 +2906,61 @@ export const COMPARISON_MATCHUPS = [
       }
     ]
   },
+  {
+    "slug": "nittaku-best-anti-vs-butterfly-super-anti",
+    "title": "Nittaku Best Anti vs Butterfly Super Anti: Best Anti-Spin (India)",
+    "shortTitle": "Best Anti vs Super Anti",
+    "seoDescription": "Compare Nittaku Best Anti (₹2,400) vs Butterfly Super Anti (₹2,100) in India. Sponge feel, dead-ball control, spin negation & classic anti-spin verdict.",
+    "category": "Rubbers",
+    "leftId": "tt-nit-424",
+    "rightId": "tt-but-027",
+    "specsLeft": {
+      "speed": 46,
+      "spin": 52,
+      "control": 96,
+      "hardness": "Very Slow Absorbing Semi-Friction Anti (Low Bounce & Precision)"
+    },
+    "specsRight": {
+      "speed": 48,
+      "spin": 55,
+      "control": 95,
+      "hardness": "Soft Absorbent Semi-Friction Anti (All-Round Control & Push)"
+    },
+    "verdictLeft": "Best for players wanting the slowest, calmest classic anti-spin block to drop fast loops short and frustrate hitters with dead balls.",
+    "verdictRight": "Best for transitioning players and twiddlers seeking slightly crisper pushing, easy adjustment from inverted rubbers, and ₹2,100 value.",
+    "quickSummary": "Nittaku Best Anti (₹2,400) and Butterfly Super Anti (₹2,100) are the two benchmark classic semi-friction anti-spin rubbers in India. Both neutralize incoming spin into calm dead balls with high control; Nittaku Best Anti plays slightly slower and deader on blocks, while Butterfly Super Anti feels slightly livelier for pushes and costs ₹300 less.",
+    "communityNotes": [
+      "Both are classic ITTF-approved anti-spin rubbers built for pace absorption and placement — not slick frictionless spin reversal.",
+      "Nittaku Best Anti is prized by blockers who want maximum damping so hard smashes drop short and low over the net.",
+      "Butterfly Super Anti is often the easiest first anti-spin rubber because its soft sponge handles pushes, chops, and occasional flat hits predictably."
+    ],
+    "pairingTip": "Pair either classic anti-spin rubber with a decisive inverted forehand rubber so you can finish popped-up third balls.",
+    "chooseLeftBullets": [
+      "You want maximum damping and the slowest, shortest dead-ball blocks.",
+      "You rely on breaking rhythm and forcing unforced errors against heavy loopers.",
+      "You prefer Made-in-Japan Nittaku anti-spin craftsmanship at ₹2,400."
+    ],
+    "chooseRightBullets": [
+      "You are switching to anti-spin for the first time and want an easy learning curve.",
+      "You mix passive blocking with controlled pushes and twiddling.",
+      "You want genuine Butterfly classic anti-spin at ₹2,100."
+    ],
+    "priceNote": "Super Anti ₹2,100 · Nittaku Best Anti ₹2,400 (₹300 apart)",
+    "faqs": [
+      {
+        "question": "Which is better: Nittaku Best Anti or Butterfly Super Anti?",
+        "answer": "Both are top classic anti-spin rubbers in India. Choose Nittaku Best Anti (₹2,400) for slightly slower, more damped dead-ball blocking, or Butterfly Super Anti (₹2,100) for slightly easier pushing and ₹300 lower cost."
+      },
+      {
+        "question": "Are Nittaku Best Anti and Butterfly Super Anti good for beginners learning anti-spin?",
+        "answer": "Yes — both offer far higher control and forgiveness than slick frictionless anti rubbers like Dr. Neubauer Gorilla (₹4,000), making either ideal for learning anti-spin placement and twiddling."
+      },
+      {
+        "question": "What are the live prices of Nittaku Best Anti and Butterfly Super Anti in India?",
+        "answer": "At TableTrex India (Pune), Butterfly Super Anti is ₹2,100 and Nittaku Best Anti is ₹2,400 per sheet (GST inclusive), both in ready stock with ₹150 flat insured Pan-India shipping and hologram photo proof."
+      }
+    ]
+  },
 ];
 
 function getProductMap() {

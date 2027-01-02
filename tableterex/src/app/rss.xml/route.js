@@ -34,7 +34,7 @@ export async function GET() {
       category: 'COMPARISON LAB',
       author: `${STORE_EMAIL} (TableTrex Lab)`,
       description:
-        'Compare Butterfly Tenergy 05 vs Tenergy 80, Viscaria vs Hurricane Long 5, Korbel vs Clipper Wood, Fastarc G1 vs Vega Pro, Rakza 7 vs Rakza Z, Curl P1V vs Feint Long III, and 46 equipment matchups with TableTrex INR prices.',
+        'Compare Butterfly Tenergy 05 vs Tenergy 80, Viscaria vs Hurricane Long 5, Fastarc G1 vs Rakza 7, Nittaku Best Anti vs Butterfly Super Anti, Curl P1V vs Feint Long III, and 47 equipment matchups with TableTrex INR prices.',
     },
   ];
 

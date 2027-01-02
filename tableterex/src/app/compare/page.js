@@ -13,9 +13,9 @@ import {
 import CompareInteractiveClient from './CompareInteractiveClient';
 
 export const metadata = {
-  title: 'Compare Table Tennis Blades, Rubbers & Rackets Side-by-Side India',
+  title: 'Compare TT Rubbers & Blades India — Fastarc G1, Rakza 7, Tenergy',
   description:
-    'Compare any two table tennis blades, rubbers, or ready bats across 19 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more) side-by-side at TableTrex India. Check live INR prices, speed, spin, control & player verdicts.',
+    'Compare 47 head-to-head table tennis matchups & 389 SKUs in India: Fastarc G1 vs Rakza 7, Tenergy 05 vs Dignics 09C, Glayzer 09C vs Rozena, Harimoto ALC vs Viscaria & live INR prices.',
   keywords: [
     'compare table tennis rubbers india',
     'tenergy 05 vs dignics 09c',
