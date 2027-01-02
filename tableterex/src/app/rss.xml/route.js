@@ -34,7 +34,7 @@ export async function GET() {
       category: 'COMPARISON LAB',
       author: `${STORE_EMAIL} (TableTrex Lab)`,
       description:
-        'Compare Butterfly Tenergy 05 vs Dignics 09C, Dignics 05 vs Tenergy 05, Rozena vs Mark V, Korbel vs Sweden Extra, Victas V>15 Extra vs Fastarc G1, Viscaria vs Super ALC, and 33 equipment matchups with TableTrex INR prices.',
+        'Compare Butterfly Tenergy 05 vs Dignics 09C, Glayzer vs Glayzer 09C, Glayzer 09C vs Rozena, Donic Baracuda vs Rakza 7, Feint Long II vs III, Super Anti vs Dr. Neubauer Gorilla, and 38 equipment matchups with TableTrex INR prices.',
     },
   ];
 

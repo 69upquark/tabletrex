@@ -41,6 +41,11 @@ const COMPARISON_SLUGS = [
   'butterfly-tenergy-05-vs-yasaka-rakza-7',
   'butterfly-dignics-05-vs-tenergy-05',
   'butterfly-viscaria-vs-viscaria-super-alc',
+  'butterfly-glayzer-vs-glayzer-09c',
+  'butterfly-glayzer-09c-vs-rozena',
+  'donic-baracuda-vs-yasaka-rakza-7',
+  'butterfly-feint-long-ii-vs-feint-long-iii',
+  'butterfly-super-anti-vs-dr-neubauer-gorilla',
 ];
 
 const CITY_HUBS = [

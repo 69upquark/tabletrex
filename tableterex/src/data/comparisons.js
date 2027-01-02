@@ -1664,6 +1664,321 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
   },
+  {
+    slug: 'butterfly-glayzer-vs-glayzer-09c',
+    title: 'Butterfly Glayzer vs Glayzer 09C: Player Review & Comparison (India)',
+    shortTitle: 'Glayzer vs Glayzer 09C',
+    seoDescription:
+      'Compare Butterfly Glayzer (₹3,750) vs Glayzer 09C (₹3,750) in India. Same price — real player consensus on tacky hybrid spin, short game, sponge feel & FH/BH fit.',
+    category: 'Rubbers',
+    leftId: 'tt-but-033',
+    rightId: 'tt-but-034',
+    specsLeft: {
+      speed: 85,
+      spin: 88,
+      control: 87,
+      hardness: 'Spring Sponge X 38° · Non-Tacky Grippy (Linear Control)',
+    },
+    specsRight: {
+      speed: 83,
+      spin: 93,
+      control: 88,
+      hardness: 'Spring Sponge X 42° · Slightly Tacky Hybrid (Spin & Touch)',
+    },
+    verdictLeft:
+      'Best for players who prefer a clean, non-tacky, slightly softer bounce for steady flat hits, drives, and forgiving backhand blocks.',
+    verdictRight:
+      'Best for spin-focused players wanting heavier serves, tighter short pushes, and a firmer hybrid forehand feel inspired by Dignics 09C.',
+    quickSummary:
+      'Both Butterfly Glayzer and Glayzer 09C cost ₹3,750 at TableTrex India. Among experienced club players, Glayzer 09C is the clear favorite for its tacky hybrid grip, heavier serve spin, and crisp short game, while standard Glayzer offers a calmer, non-tacky linear rebound suited to flatter drives and steady blocking.',
+    communityNotes: [
+      'Recurring player feedback strongly favors Glayzer 09C over standard Glayzer when players want spin, control over short pushes, and a lower-risk step toward Dignics 09C.',
+      'Standard Glayzer plays more subdued and less bouncy than Rozena; players who want lively catapult speed on the backhand often choose Rozena or Fastarc G1 instead.',
+      'Glayzer 09C needs an active forward-and-upward stroke to shine on loops — passive taps stay low and slow rather than popping up.',
+      'At the same ₹3,750 price, most Indian club attackers pick Glayzer 09C for forehand and reserve standard Glayzer for flatter backhand control.',
+    ],
+    pairingTip: 'Popular pairing: Glayzer 09C (Forehand) + Rozena (Backhand) on an all-wood 5-ply or inner-carbon blade.',
+    chooseLeftBullets: [
+      'You dislike tacky topsheets and prefer traditional inverted bounce.',
+      'You drive and block more than you brush heavy topspin loops.',
+      'You want a calmer, medium-hard Spring Sponge X feel at ₹3,750.',
+    ],
+    chooseRightBullets: [
+      'You prioritize heavy serve spin, tight short pushes, and spin-heavy opening loops.',
+      'You want hybrid topsheet control without jumping straight to Dignics 09C (₹6,800).',
+      'You swing actively through the ball on forehand and enjoy a firmer 42° sponge.',
+    ],
+    priceNote: 'Both ₹3,750 — player consensus favors Glayzer 09C for spin & short game',
+    faqs: [
+      {
+        question: 'Which is better: Butterfly Glayzer or Glayzer 09C?',
+        answer:
+          'For most club and intermediate-to-advanced players, Butterfly Glayzer 09C (₹3,750) is the stronger pick. It adds a slightly tacky hybrid topsheet for noticeably heavier serves, tighter pushes, and more loaded topspin loops than standard Glayzer (₹3,750), which feels more subdued and linear.',
+      },
+      {
+        question: 'Is Glayzer 09C a good stepping stone to Dignics 09C?',
+        answer:
+          'Yes. Club players widely describe Glayzer 09C as a softer, more forgiving cousin of Dignics 09C (₹6,800). It teaches hybrid brushing mechanics and short-game touch at ₹3,750 before upgrading to the firmer, faster Dignics sponge.',
+      },
+      {
+        question: 'What is the price of Butterfly Glayzer and Glayzer 09C in India?',
+        answer:
+          'At TableTrex India (Pune), both Butterfly Glayzer and Butterfly Glayzer 09C are priced at ₹3,750 per sheet (GST inclusive), with ₹150 flat insured Pan-India shipping and pre-dispatch hologram photo verification.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-glayzer-09c-vs-rozena',
+    title: 'Butterfly Glayzer 09C vs Rozena: Player Verdict & Setup Guide (India)',
+    shortTitle: 'Glayzer 09C vs Rozena',
+    seoDescription:
+      'Compare Butterfly Glayzer 09C (₹3,750) vs Rozena (₹3,600) in India. Real player feedback on tacky control vs bouncy Spring Sponge for FH and BH setups.',
+    category: 'Rubbers',
+    leftId: 'tt-but-034',
+    rightId: 'tt-but-032',
+    specsLeft: {
+      speed: 83,
+      spin: 93,
+      control: 88,
+      hardness: 'Spring Sponge X 42° · Slightly Tacky Hybrid (FH Precision)',
+    },
+    specsRight: {
+      speed: 88,
+      spin: 90,
+      control: 86,
+      hardness: 'Spring Sponge 35° · High-Tolerance Tensor (BH Forgiveness)',
+    },
+    verdictLeft:
+      'Best for the forehand wing and spin-first players who want deadlier serves, low short pushes, and firmer counter-topspin control.',
+    verdictRight:
+      'Best for the backhand wing and developing attackers wanting lively, forgiving catapult speed on drives, flicks, and blocks.',
+    quickSummary:
+      'Butterfly Glayzer 09C (₹3,750) and Rozena (₹3,600) are only ₹150 apart but feel completely different. Player consensus puts firmer, tacky Glayzer 09C on the forehand for spin, serves, and short-game touch, and livelier, softer Rozena on the backhand for effortless pace and high-tolerance blocking.',
+    communityNotes: [
+      'A classic club recommendation is pairing both on the same racket: Glayzer 09C on forehand for controlled spin openings, Rozena on backhand for easy depth and forgiving blocks.',
+      'Players moving up from beginner rubbers find Rozena faster and easier to generate pace with on compact backhand swings.',
+      'Against heavy backspin serves and pushes, Glayzer 09C rewards clean brushing with noticeably sharper spin and keeps short returns lower over the net.',
+      'If your backhand feels too bouncy with Rozena during touch play, switching that side to Glayzer 09C calms down passive blocks immediately.',
+    ],
+    pairingTip: 'One of the most popular intermediate Butterfly setups: Glayzer 09C (FH) + Rozena (BH) — ₹7,350 for both sheets.',
+    chooseLeftBullets: [
+      'You want maximum serve spin and crisp, low short-game returns.',
+      'You swing hard on forehand and dislike overly bouncy catapult rubbers.',
+      'You want a firmer hybrid feel inspired by Dignics 09C at ₹3,750.',
+    ],
+    chooseRightBullets: [
+      'You want lively speed and easy trajectory from a softer, forgiving Spring Sponge.',
+      'You are building an aggressive backhand flick, drive, and block game.',
+      'You prefer non-tacky inverted rubber feel at ₹3,600.',
+    ],
+    priceNote: 'Rozena ₹3,600 · Glayzer 09C ₹3,750 (₹150 apart)',
+    faqs: [
+      {
+        question: 'Should I put Glayzer 09C on forehand and Rozena on backhand?',
+        answer:
+          'Yes — that is widely praised by club players as a balanced pairing. Glayzer 09C (₹3,750) anchors forehand serves, pushes, and heavy topspin loops, while Rozena (₹3,600) gives easy, forgiving pace on compact backhand drives and blocks.',
+      },
+      {
+        question: 'Which rubber is faster: Butterfly Rozena or Glayzer 09C?',
+        answer:
+          'Rozena (₹3,600) feels noticeably bouncier and faster on medium swings thanks to its softer 35° Spring Sponge. Glayzer 09C (₹3,750) is slower on light touches for better control, though it generates heavier spin when brushed hard.',
+      },
+      {
+        question: 'Which is better for an intermediate player upgrading from Mark V?',
+        answer:
+          'Choose Rozena (₹3,600) if you want an effortless, forgiving step into faster European-style inverted speed. Choose Glayzer 09C (₹3,750) if you already brush the ball well and prefer spin control and tight short pushes.',
+      },
+    ],
+  },
+  {
+    slug: 'donic-baracuda-vs-yasaka-rakza-7',
+    title: 'Donic Baracuda vs Yasaka Rakza 7: Spin Arc & Player Review (India)',
+    shortTitle: 'Donic Baracuda vs Rakza 7',
+    seoDescription:
+      'Compare Donic Baracuda (₹3,400) vs Yasaka Rakza 7 (₹3,700) in India. Player consensus on throw angle, spin, short game, speed & durability for club players.',
+    category: 'Rubbers',
+    leftId: 'tt-don-170',
+    rightId: 'tt-yas-354',
+    specsLeft: {
+      speed: 82,
+      spin: 93,
+      control: 88,
+      hardness: 'Medium German ESN Tensor (High Arc · Heavy Spin Loop)',
+    },
+    specsRight: {
+      speed: 86,
+      spin: 92,
+      control: 87,
+      hardness: 'Medium-Hard Natural-Rubber Tensor (Crisp All-Attack)',
+    },
+    verdictLeft:
+      'Best for spin-loopers and backhand players who want a calmer short game, extra arc clearance, and effortless lift against backspin.',
+    verdictRight:
+      'Best for all-round attackers wanting crisper flat hits, slightly higher gear speed, natural-rubber grip, and benchmark durability.',
+    quickSummary:
+      'Donic Baracuda (₹3,400) and Yasaka Rakza 7 (₹3,700) are two of the most recommended intermediate-to-club ESN rubbers. Player consensus says Baracuda plays slightly slower with a higher, safer looping arc and calm short game, while Rakza 7 delivers crisper bounce, stronger counter-drives, and slightly higher top-end pace.',
+    communityNotes: [
+      'Players who struggle to lift heavy backspin consistently love Baracuda’s steep, grippy throw angle that arcs cleanly over the net.',
+      'Rakza 7 wins praise for all-round versatility — it feels slightly firmer and more direct than Baracuda when punching blocks, smashing high balls, or driving flat.',
+      'Baracuda’s slower passive response makes short pushes and serve receives remarkably predictable for players stepping up from beginner rubbers.',
+      'Both rubbers are famous for holding topsheet grip much longer than ultra-soft bouncy tensors, making either a smart long-term investment in India.',
+    ],
+    pairingTip: 'Great club setup: Yasaka Rakza 7 (Forehand) + Donic Baracuda (Backhand) — high-spin consistency on both wings.',
+    chooseLeftBullets: [
+      'You want maximum net clearance and heavy arc when opening against backspin.',
+      'You prefer a slightly softer, calmer touch during short pushes and serve receives.',
+      'You want proven German spin quality at ₹3,400 per sheet.',
+    ],
+    chooseRightBullets: [
+      'You mix topspin loops with crisp flat hits, smashes, and active punch blocks.',
+      'You prefer a slightly firmer, livelier rebound with natural-rubber grip.',
+      'You want a benchmark everyday training rubber that lasts months at ₹3,700.',
+    ],
+    priceNote: 'Donic Baracuda ₹3,400 · Yasaka Rakza 7 ₹3,700 (₹300 apart)',
+    faqs: [
+      {
+        question: 'Which has more spin and higher arc: Donic Baracuda or Yasaka Rakza 7?',
+        answer:
+          'Donic Baracuda (₹3,400) is widely noted by players for a slightly higher throw angle and slower, super-grippy topspin arc that makes opening against backspin effortless. Yasaka Rakza 7 (₹3,700) also produces heavy spin but with a crisper, slightly more direct trajectory.',
+      },
+      {
+        question: 'Which is better for backhand: Donic Baracuda or Yasaka Rakza 7?',
+        answer:
+          'Players who loop and spin-block on the backhand often prefer Donic Baracuda (₹3,400) for its lower bounce in the short game and safe arc. Players who punch, drive, and counter-block flatter usually favor Yasaka Rakza 7 (₹3,700).',
+      },
+      {
+        question: 'Do both Baracuda and Rakza 7 last well in Indian club conditions?',
+        answer:
+          'Yes — both German-made ESN sheets are valued for steady topsheet grip retention over months of regular club practice when kept clean with water and protective film.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-feint-long-ii-vs-feint-long-iii',
+    title: 'Butterfly Feint Long II vs Feint Long III: Long Pips Guide (India)',
+    shortTitle: 'Feint Long II vs Feint Long III',
+    seoDescription:
+      'Compare Butterfly Feint Long II (₹2,100) vs Feint Long III (₹2,100) in India. Stiffer disruptive pips vs soft chopping pips — player review & selection guide.',
+    category: 'Rubbers',
+    leftId: 'tt-but-025',
+    rightId: 'tt-but-026',
+    specsLeft: {
+      speed: 58,
+      spin: 74,
+      control: 88,
+      hardness: 'Stiffer Long Pips · Crisp Feel & Stronger Disruption',
+    },
+    specsRight: {
+      speed: 52,
+      spin: 82,
+      control: 94,
+      hardness: 'Softer Flexible Long Pips · Max Chop Consistency',
+    },
+    verdictLeft:
+      'Best for close-to-table blockers and modern defenders who want stiffer feedback, punchier attacks, and extra knuckle/spin disruption.',
+    verdictRight:
+      'Best for classic choppers away from the table who want soft, predictable control and maximum backspin from active brushing strokes.',
+    quickSummary:
+      'Both Butterfly Feint Long II and Feint Long III cost ₹2,100 at TableTrex India. Player consensus splits them clearly by style: Feint Long II has stiffer pips for stronger automatic disruption, crisp punch blocks, and close-to-table versatility, while Feint Long III has softer, flexible pips tuned for calm chopping control and active backspin generation.',
+    communityNotes: [
+      'Choppers repeatedly choose Feint Long III when they want predictable ball depth and the freedom to vary heavy backspin and float chops away from the table.',
+      'Close-to-table players find Feint Long III feels too tame or forgiving when passive blocking — Feint Long II gives noticeably more wobble, reversal, and crisp hitting feedback.',
+      'Feint Long II also handles aggressive drives and pushes against backspin more directly, making it easier for attackers transitioning into modern defense.',
+      'Both are Made-in-Japan ITTF-approved long pips priced identically at ₹2,100, so the choice comes down purely to close-table disruption vs away-from-table chopping feel.',
+    ],
+    pairingTip: 'Classic Indian defender build: pair FL2 or FL3 on the backhand with a slow 5-ply DEF/ALL blade and a grippy inverted forehand rubber.',
+    chooseLeftBullets: [
+      'You play close to the table using blocks, pushes, and surprise flat hits.',
+      'You want stiffer pip feedback and stronger knuckle/spin disruption.',
+      'You play modern defense mixing table blocks with mid-distance chops.',
+    ],
+    chooseRightBullets: [
+      'You defend primarily away from the table with full, brushing chopping strokes.',
+      'You prioritize maximum control and predictable trajectory against heavy loops.',
+      'You want to generate your own varied backspin rather than relying on passive reversal.',
+    ],
+    priceNote: 'Both ₹2,100 — FL2 (disruptive/all-round) vs FL3 (classic chopper)',
+    faqs: [
+      {
+        question: 'Which gives more spin reversal: Feint Long II or Feint Long III?',
+        answer:
+          'On passive blocks close to the table, Feint Long II (₹2,100) generally creates stronger automatic spin reversal and wobble thanks to its stiffer pips. Away from the table, Feint Long III (₹2,100) rewards active chopping strokes with very heavy, consistent backspin.',
+      },
+      {
+        question: 'Which is better for a beginner learning long pips: FL2 or FL3?',
+        answer:
+          'Feint Long III (₹2,100) is easier to keep balls on the table when chopping and defending, while Feint Long II (₹2,100) feels more intuitive for players who push, block, and punch closer to the table.',
+      },
+      {
+        question: 'Are Butterfly Feint Long II and III ITTF approved?',
+        answer:
+          'Yes — both are genuine Made-in-Japan ITTF-approved long-pips rubbers stocked at TableTrex India (Pune) for ₹2,100 each (GST inclusive) with hologram photo verification before dispatch.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-super-anti-vs-dr-neubauer-gorilla',
+    title: 'Butterfly Super Anti vs Dr. Neubauer Gorilla: Best Anti-Spin Guide',
+    shortTitle: 'Super Anti vs Gorilla Anti',
+    seoDescription:
+      'Compare Butterfly Super Anti (₹2,100) vs Dr. Neubauer Gorilla (₹4,000) in India. Classic dead-ball anti vs frictionless spin-reversal anti — real player guide.',
+    category: 'Rubbers',
+    leftId: 'tt-but-027',
+    rightId: 'tt-drn-393',
+    specsLeft: {
+      speed: 48,
+      spin: 55,
+      control: 95,
+      hardness: 'Soft Absorbent Semi-Friction Anti (Dead Ball & Easy Control)',
+    },
+    specsRight: {
+      speed: 42,
+      spin: 86,
+      control: 66,
+      hardness: 'Ultra-Slick Frictionless Anti (High Reversal · Hard Learning Curve)',
+    },
+    verdictLeft:
+      'Best for players seeking maximum forgiveness, effortless pace absorption, and predictable dead-ball placement with a gentle learning curve.',
+    verdictRight:
+      'Best for experienced anti-spin specialists who want maximum close-to-table spin reversal that turns heavy topspin into sinking backspin.',
+    quickSummary:
+      'Butterfly Super Anti (₹2,100) and Dr. Neubauer Gorilla (₹4,000) represent two distinct anti-spin styles. Super Anti is a soft, semi-friction rubber that kills incoming pace into safe dead balls and transitions easily from inverted rubbers. Dr. Neubauer Gorilla is an ultra-slick frictionless anti offering dramatic spin reversal — powerful close to the table, but demanding soft hands and patient practice.',
+    communityNotes: [
+      'Players looking for their first anti-spin rubber consistently pick Butterfly Super Anti because its absorbent sponge keeps blocks low and forgives minor racket-angle errors.',
+      'Dr. Neubauer Gorilla is famous for extreme spin reversal against heavy topspin loops and serves — turning opponent spin straight back into awkward sinking balls.',
+      'Experienced anti players caution that Gorilla has a steep learning curve: a stiff wrist or late contact pops the ball long, so it excels with relaxed hands and early timing.',
+      'Super Anti suits twiddlers and defensive all-rounders relying on pace variation, while Gorilla is built specifically for disruptive close-to-table blocking.',
+    ],
+    pairingTip: 'Anti-spin works best paired with a decisive forehand inverted rubber so you can step around and finish popped-up third balls.',
+    chooseLeftBullets: [
+      'You are switching to anti-spin for the first time and want forgiving control.',
+      'You want to absorb fast smashes into low, dead balls and mix in twiddling.',
+      'You prefer reliable Made-in-Japan quality at ₹2,100.',
+    ],
+    chooseRightBullets: [
+      'You already play disruptive anti-spin or long pips and want sharper spin reversal.',
+      'You block close to the table with soft hands and early contact timing.',
+      'You want Dr. Neubauer’s specialized ultra-slick topsheet at ₹4,000.',
+    ],
+    priceNote: 'Super Anti ₹2,100 (control) · Dr. Neubauer Gorilla ₹4,000 (max reversal)',
+    faqs: [
+      {
+        question: 'Which is the best anti-spin rubber for beginners in India?',
+        answer:
+          'Butterfly Super Anti (₹2,100) is widely regarded as the safest entry point. Its soft, absorbent sponge absorbs incoming power, kills spin predictably, and feels much easier to adjust to than slick frictionless antis like Dr. Neubauer Gorilla (₹4,000).',
+      },
+      {
+        question: 'What makes Dr. Neubauer Gorilla different from Butterfly Super Anti?',
+        answer:
+          'Butterfly Super Anti is a classic semi-friction rubber focused on killing pace into dead balls with very high control. Dr. Neubauer Gorilla is an ultra-slick frictionless anti designed to reverse incoming topspin into heavy, sinking backspin on close-to-table blocks.',
+      },
+      {
+        question: 'Are anti-spin rubbers allowed in Indian tournaments?',
+        answer:
+          'Yes — ITTF-approved anti-spin rubbers such as Butterfly Super Anti (₹2,100) and Dr. Neubauer Gorilla (₹4,000) are legal for official competition as long as they remain unmodified and retain clear ITTF stamps.',
+      },
+    ],
+  },
 ];
 
 function getProductMap() {

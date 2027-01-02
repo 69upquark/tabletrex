@@ -34,7 +34,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Interactive 461-SKU comparison tool plus 30 expert head-to-head guides covering Butterfly Tenergy 05, Dignics 09C, Viscaria, Fastarc G1, Rakza 7, Victas V>15, Andro Rasanter, Stiga DNA Pro, DHS Hurricane 3 NEO, XIOM Vega & Long Pips.',
+      'Interactive 389-SKU comparison tool plus 38 head-to-head guides covering Butterfly Tenergy 05, Dignics 09C, Glayzer 09C, Rozena, Viscaria, Fastarc G1, Rakza 7, Donic Baracuda, Feint Long II/III, Super Anti, Dr. Neubauer Gorilla & more.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -48,7 +48,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Compare 461+ blades, rubbers, and ready bats across 21 pro brands with live INR pricing & insured pan-India shipping.',
+      'Compare 389 blades, rubbers, and ready bats across 20 brands with live INR pricing & insured pan-India shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };

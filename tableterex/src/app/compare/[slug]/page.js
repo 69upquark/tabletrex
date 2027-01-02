@@ -300,6 +300,64 @@ export default async function ComparisonDetailPage({ params }) {
           .cmpd-summary-link:hover {
             color: #e06830;
           }
+          .cmpd-quick-answer {
+            margin-top: 14px;
+            background: #f5f0e6;
+            border: 1.5px solid rgba(17, 17, 16, 0.16);
+            border-left: 4px solid #c85a32;
+            border-radius: 10px;
+            padding: 16px 20px;
+          }
+          .cmpd-quick-kicker {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #c85a32;
+            margin-bottom: 6px;
+          }
+          .cmpd-quick-text {
+            margin: 0;
+            font-size: 0.94rem;
+            font-weight: 500;
+            line-height: 1.62;
+            color: #1c1b18;
+          }
+          .cmpd-consensus-box {
+            margin-top: 20px;
+            background: #ede6d8;
+            border: 1px solid rgba(17, 17, 16, 0.12);
+            border-radius: 12px;
+            padding: 18px 20px;
+          }
+          .cmpd-consensus-title {
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #111110;
+            margin: 0 0 10px;
+          }
+          .cmpd-consensus-list {
+            margin: 0;
+            padding-left: 18px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px 22px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            line-height: 1.52;
+            color: #2b2924;
+          }
+          .cmpd-pairing-tip {
+            margin: 12px 0 0;
+            padding-top: 10px;
+            border-top: 1px solid rgba(17, 17, 16, 0.12);
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: #111110;
+          }
           .cmpd-dual {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -688,7 +746,8 @@ export default async function ComparisonDetailPage({ params }) {
           @media (max-width: 860px) {
             .cmpd-dual,
             .cmpd-metric-pair,
-            .cmpd-verdicts {
+            .cmpd-verdicts,
+            .cmpd-consensus-list {
               grid-template-columns: minmax(0, 1fr);
             }
             .cmpd-siblings-grid {
@@ -741,6 +800,16 @@ export default async function ComparisonDetailPage({ params }) {
               <Link href="/compare" className="cmpd-summary-link">
                 Compare Any {ALL_PRODUCTS.length} SKUs →
               </Link>
+            </div>
+
+            <div className="cmpd-quick-answer" data-aeo="quick-answer">
+              <span className="cmpd-quick-kicker">
+                Quick Answer · {leftName} vs {rightName}
+              </span>
+              <p className="cmpd-quick-text">
+                {comparison.quickSummary ||
+                  `${leftName} (${formatINR(leftSale)}) — ${comparison.verdictLeft} ${rightName} (${formatINR(rightSale)}) — ${comparison.verdictRight}`}
+              </p>
             </div>
           </header>
 
@@ -908,6 +977,22 @@ export default async function ComparisonDetailPage({ params }) {
                 </tbody>
               </table>
             </div>
+
+            {Array.isArray(comparison.communityNotes) && comparison.communityNotes.length > 0 && (
+              <div className="cmpd-consensus-box" data-aeo="player-consensus">
+                <h3 className="cmpd-consensus-title">Real Player Feedback Summary</h3>
+                <ul className="cmpd-consensus-list">
+                  {comparison.communityNotes.map((note, idx) => (
+                    <li key={idx}>{note}</li>
+                  ))}
+                </ul>
+                {comparison.pairingTip && (
+                  <p className="cmpd-pairing-tip">
+                    <strong>Setup tip:</strong> {comparison.pairingTip}
+                  </p>
+                )}
+              </div>
+            )}
           </section>
 
           {/* Choose X vs Choose Y Verdicts */}
