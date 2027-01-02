@@ -128,6 +128,19 @@ export const COMPARISON_MATCHUPS = [
           'Yes. Every Butterfly blade sold by TableTrex is sourced through verified distribution channels with original serial verification and insured Pan-India express shipping from Pune.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "iO1qQwqiN3o",
+                "url": "https://www.youtube.com/watch?v=iO1qQwqiN3o",
+                "title": "Same Blade, 3 Names? Viscaria vs Timo Boll ALC vs Zhang Jike ALC | Gear Files #03",
+                "channel": "TTwithSuraj",
+                "summary": "Side-by-side structural breakdown comparing Butterfly Viscaria and Timo Boll ALC (plus Zhang Jike ALC), highlighting identical ply recipes alongside handle and shoulder geometry.",
+                "takeaways": [
+                      "Both blades share the Koto outer / Arylate-Carbon / Limba / Kiri core composition.",
+                      "The practical difference comes down to handle contour, shoulder width, and subtle vibration feel."
+                ]
+          }
+    ],
   },
   {
     slug: 'fastarc-g1-vs-tenergy-05',
@@ -182,6 +195,30 @@ export const COMPARISON_MATCHUPS = [
           'Choose 2.0mm for all-round looping precision or Max if you play a fast offensive blade and want maximum depth on counter-drives.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "BrMD0HDWlpU",
+                "url": "https://www.youtube.com/watch?v=BrMD0HDWlpU",
+                "title": "Nittaku Fastarc G1 Review",
+                "channel": "TT With ROY",
+                "summary": "Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.",
+                "takeaways": [
+                      "Excels at aggressive topspin loops with an active forward-and-upward swing.",
+                      "Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game."
+                ]
+          },
+          {
+                "id": "H4cYDC2KtoQ",
+                "url": "https://www.youtube.com/watch?v=H4cYDC2KtoQ",
+                "title": "Dignics 05 vs Tenergy 05 | With Timo Boll",
+                "channel": "TableTennisDaily",
+                "summary": "Side-by-side comparison with Timo Boll breaking down how Spring Sponge X on Dignics 05 compares to classic Tenergy 05 in hardness, spin ceiling, arc, and durability.",
+                "takeaways": [
+                      "Tenergy 05 feels softer and springier with easier catapult activation straight away.",
+                      "Dignics 05 plays firmer and rewards faster strokes with heavier spin and longer topsheet durability."
+                ]
+          }
+    ],
   },
   {
     slug: 'viscaria-vs-harimoto-innerforce-alc',
@@ -235,6 +272,30 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Yes! Pairing Viscaria with medium or soft-medium rubbers balances out its crisp outer carbon kick and creates huge dwell for club players.',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "tVBz0MiMCWA",
+                "url": "https://www.youtube.com/watch?v=tVBz0MiMCWA",
+                "title": "Butterfly Tomokazu Harimoto Innerforce ALC Blade Review",
+                "channel": "TableTennisDaily",
+                "summary": "On-table review demonstrating the Harimoto Innerforce ALC’s inner-carbon dwell time, slightly larger head shape, and wood-like control compared to outer ALC blades like Viscaria.",
+                "takeaways": [
+                      "Inner ALC placement with Limba outer ply gives softer touch and extra spin dwell.",
+                      "Maintains strong attacking gear when swung actively, with higher margin in the short game."
+                ]
+          },
+          {
+                "id": "mRB4cRjtRVM",
+                "url": "https://www.youtube.com/watch?v=mRB4cRjtRVM",
+                "title": "Butterfly Harimoto Innerforce ALC Review",
+                "channel": "TT With ROY",
+                "summary": "Detailed player perspective highlighting why players moving from all-wood blades to carbon appreciate Harimoto Innerforce ALC’s smooth transition and linear loop feel.",
+                "takeaways": [
+                      "Noticeably higher dwell time and calmer passive blocks than crisp outer-carbon Koto blades.",
+                      "Rewards brushing loops with reliable arc over the net."
+                ]
+          }
     ],
   },
   {
@@ -343,6 +404,19 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Yes! Select Butterfly Korbel or Donic Waldner Allplay in our Custom Bat Builder, choose two rubbers, and get free VOC-free gluing plus insured Pan-India express shipping.',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "CwOuhVOFLd0",
+                "url": "https://www.youtube.com/watch?v=CwOuhVOFLd0",
+                "title": "Butterfly Petr Korbel Review: Is This Classic Blade A Tier?",
+                "channel": "here to help",
+                "summary": "Modern review of the classic 5-ply Limba Butterfly Petr Korbel evaluating why it remains a benchmark blade for developing loopers and intermediate attackers.",
+                "takeaways": [
+                      "Balanced 5-ply all-wood flex offers classic dwell time and crisp feedback.",
+                      "Plenty of linear speed to finish points without jumping prematurely into stiff carbon blades."
+                ]
+          }
     ],
   },
   {
@@ -560,6 +634,19 @@ export const COMPARISON_MATCHUPS = [
           'Most players choose 2.1mm for maximum spin and dwell on backhand, or 1.9mm if pairing with a very fast Super-ALC/ZLC blade.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "AI1CXa8BQc8",
+                "url": "https://www.youtube.com/watch?v=AI1CXa8BQc8",
+                "title": "Tenergy 05 FX Rubber Review | With Kalinikos Kreanga",
+                "channel": "TableTennisDaily",
+                "summary": "Backhand legend Kalinikos Kreanga tests Tenergy 05 FX, showing how its softer 32° Spring Sponge boosts dwell time, forgiveness, and spin opening ease compared to standard Tenergy 05.",
+                "takeaways": [
+                      "Shares the grippy Tenergy 05 topsheet paired with a noticeably softer sponge.",
+                      "Ideal for backhand looping, easy blocking, and players who find standard Tenergy 05 too stiff."
+                ]
+          }
+    ],
   },
   {
     slug: 'dignics-05-vs-dignics-09c',
@@ -614,6 +701,30 @@ export const COMPARISON_MATCHUPS = [
           'Yes, both ship sealed in factory-sealed original packaging with Insured Pan-India Express Shipping.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "H4cYDC2KtoQ",
+                "url": "https://www.youtube.com/watch?v=H4cYDC2KtoQ",
+                "title": "Dignics 05 vs Tenergy 05 | With Timo Boll",
+                "channel": "TableTennisDaily",
+                "summary": "Side-by-side comparison with Timo Boll breaking down how Spring Sponge X on Dignics 05 compares to classic Tenergy 05 in hardness, spin ceiling, arc, and durability.",
+                "takeaways": [
+                      "Tenergy 05 feels softer and springier with easier catapult activation straight away.",
+                      "Dignics 05 plays firmer and rewards faster strokes with heavier spin and longer topsheet durability."
+                ]
+          },
+          {
+                "id": "RnoNipHJQXo",
+                "url": "https://www.youtube.com/watch?v=RnoNipHJQXo",
+                "title": "Dignics 09C vs Tenergy 05 | With Dimitrij Ovtcharov",
+                "channel": "TableTennisDaily",
+                "summary": "TableTennisDaily and Dimitrij Ovtcharov contrast Tenergy 05’s lively bounce against Dignics 09C’s tacky topsheet, firmer sponge, and tighter short-game control.",
+                "takeaways": [
+                      "Tenergy 05 delivers easier speed and catapult arc on medium swings.",
+                      "Dignics 09C excels in tight pushes, spinny serves, and counter-looping heavy topspin."
+                ]
+          }
+    ],
   },
   {
     slug: 'butterfly-glayzer-vs-rozena',
@@ -667,6 +778,30 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Yes! That combination creates a balanced, confidence-inspiring custom bat under ₹10,000 when paired with a 5-ply wood blade.',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "4MFsNEHIzzs",
+                "url": "https://www.youtube.com/watch?v=4MFsNEHIzzs",
+                "title": "Dignics on a Budget?! | Glayzer vs Glayzer 09C Review",
+                "channel": "TableTennisDaily",
+                "summary": "Direct head-to-head review testing standard Glayzer and Glayzer 09C across looping, blocking, serves, and short-game touch.",
+                "takeaways": [
+                      "Standard Glayzer plays livelier and more elastic on active drives, though less forgiving than Rozena.",
+                      "Offers accessible Spring Sponge X performance below Dignics pricing."
+                ]
+          },
+          {
+                "id": "yi31tPcpYWU",
+                "url": "https://www.youtube.com/watch?v=yi31tPcpYWU",
+                "title": "Butterfly Rozena Rubber Review",
+                "channel": "TableTennisDaily",
+                "summary": "Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.",
+                "takeaways": [
+                      "Easy catapult pace and strong tolerance on off-center blocks and drives.",
+                      "Well suited to developing players moving into fast high-tension rubbers."
+                ]
+          }
     ],
   },
   {
@@ -775,6 +910,30 @@ export const COMPARISON_MATCHUPS = [
           'Yes—ordering any blade with two rubbers includes free VOC-free assembly and edge tape before insured Pan-India express dispatch.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "K2FoH0mRrec",
+                "url": "https://www.youtube.com/watch?v=K2FoH0mRrec",
+                "title": "Donic Baracuda Review",
+                "channel": "TT With ROY",
+                "summary": "Playtest explaining why Donic Baracuda remains a spin-loop favorite with a steep throw angle, generous net clearance, and controlled pace.",
+                "takeaways": [
+                      "Produces a notably high arc that makes lifting heavy backspin forgiving.",
+                      "Prioritizes spin, placement, and touch control over flat-hitting speed."
+                ]
+          },
+          {
+                "id": "BrMD0HDWlpU",
+                "url": "https://www.youtube.com/watch?v=BrMD0HDWlpU",
+                "title": "Nittaku Fastarc G1 Review",
+                "channel": "TT With ROY",
+                "summary": "Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.",
+                "takeaways": [
+                      "Excels at aggressive topspin loops with an active forward-and-upward swing.",
+                      "Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game."
+                ]
+          }
+    ],
   },
   {
     slug: 'donic-waldner-600-vs-top-team-400',
@@ -875,6 +1034,30 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Yes—that is a very popular intermediate-to-advanced combination on 5-ply wood or inner-carbon blades.',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "YGMwwIOHe2k",
+                "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
+                "title": "Most Requested Table Tennis Review Ever | Rakza 7",
+                "channel": "TableTennisDaily",
+                "summary": "Full club-level review of Yasaka Rakza 7 showing why its natural-rubber grip, steady dwell time, and predictable arc remain a go-to benchmark for both wings.",
+                "takeaways": [
+                      "Very consistent on close-to-table loops, blocks, and serve receives.",
+                      "Forgiving feel makes it easy to place balls reliably inside the table under match pressure."
+                ]
+          },
+          {
+                "id": "yi31tPcpYWU",
+                "url": "https://www.youtube.com/watch?v=yi31tPcpYWU",
+                "title": "Butterfly Rozena Rubber Review",
+                "channel": "TableTennisDaily",
+                "summary": "Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.",
+                "takeaways": [
+                      "Easy catapult pace and strong tolerance on off-center blocks and drives.",
+                      "Well suited to developing players moving into fast high-tension rubbers."
+                ]
+          }
     ],
   },
   {
@@ -1001,6 +1184,19 @@ export const COMPARISON_MATCHUPS = [
           'For beginners and casual club players, Commercial NEO (₹1,852) gives tremendous spin value. Advanced loopers immediately feel the tighter sponge consistency and higher top gear of Provincial Orange (₹3,704).',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "Vwekz8NGOJE",
+                "url": "https://www.youtube.com/watch?v=Vwekz8NGOJE",
+                "title": "Hurricane 3 Neo | Commercial vs Provincial 39 vs Provincial 39 blue sponge vs National 39",
+                "channel": "TableTennis11",
+                "summary": "Side-by-side comparison across Commercial, Provincial Orange, Provincial Blue, and National Hurricane 3 Neo grades covering quality consistency, spin, and dynamic speed.",
+                "takeaways": [
+                      "Provincial versions offer tighter factory consistency and slightly livelier sponge response than Commercial sheets.",
+                      "Commercial H3 Neo remains an affordable starting point for testing tacky Chinese forehand mechanics."
+                ]
+          }
+    ],
   },
   {
     slug: 'xiom-vega-europe-vs-butterfly-rozena',
@@ -1041,6 +1237,30 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'XIOM Vega Europe (42.5° ESN) feels noticeably softer and more forgiving on backhand flicks and blocks than Rozena (~45° ESN feel).',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "GfM5zatNlNs",
+                "url": "https://www.youtube.com/watch?v=GfM5zatNlNs",
+                "title": "Siawash Golshahi reviews the Xiom Vega Europe (03-03-15)",
+                "channel": "spinfactory Info",
+                "summary": "On-table review detailing XIOM Vega Europe’s soft, forgiving sponge, loud contact feel, and reliable blocking stability for all-round attacking and backhand play.",
+                "takeaways": [
+                      "Soft tensor sponge makes backhand opening loops and passive blocks very forgiving.",
+                      "Great stepping-stone rubber for intermediate players transitioning to faster inverted sheets."
+                ]
+          },
+          {
+                "id": "yi31tPcpYWU",
+                "url": "https://www.youtube.com/watch?v=yi31tPcpYWU",
+                "title": "Butterfly Rozena Rubber Review",
+                "channel": "TableTennisDaily",
+                "summary": "Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.",
+                "takeaways": [
+                      "Easy catapult pace and strong tolerance on off-center blocks and drives.",
+                      "Well suited to developing players moving into fast high-tension rubbers."
+                ]
+          }
     ],
   },
   {
@@ -1361,6 +1581,30 @@ export const COMPARISON_MATCHUPS = [
           'At TableTrex India (Pune), Yasaka Mark V is ₹2,100 and Butterfly Rozena is ₹3,600 per sheet (GST inclusive), with ₹150 flat insured Pan-India delivery and hologram photo verification before dispatch.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "yi31tPcpYWU",
+                "url": "https://www.youtube.com/watch?v=yi31tPcpYWU",
+                "title": "Butterfly Rozena Rubber Review",
+                "channel": "TableTennisDaily",
+                "summary": "Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.",
+                "takeaways": [
+                      "Easy catapult pace and strong tolerance on off-center blocks and drives.",
+                      "Well suited to developing players moving into fast high-tension rubbers."
+                ]
+          },
+          {
+                "id": "DDIcSkaBOAY",
+                "url": "https://www.youtube.com/watch?v=DDIcSkaBOAY",
+                "title": "Yasaka Mark V Review by William Henzell - Aussie Table Tennis",
+                "channel": "Aussie Table Tennis Sydney",
+                "summary": "Classic review by Olympian William Henzell explaining why Yasaka Mark V’s linear bounce, predictability, and clean grip make it a timeless choice for developing proper technique.",
+                "takeaways": [
+                      "Non-catapult linear response rewards clean strokes and prevents wild pop-ups.",
+                      "Ideal first custom-racket rubber for coaching academies and beginners."
+                ]
+          }
+    ],
   },
   {
     slug: 'xiom-vega-pro-vs-yasaka-rakza-7',
@@ -1409,6 +1653,30 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Choose XIOM Vega Pro (₹2,600) for a punchy, high-value forehand rubber on a budget. Choose Yasaka Rakza 7 (₹3,700) if you want steadier short-game touch, slightly better control on blocks, and extra serve spin.',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "oR0Os5-Bk-4",
+                "url": "https://www.youtube.com/watch?v=oR0Os5-Bk-4",
+                "title": "Lennart Wehking reviews the Xiom Vega Pro Rubber (17-11-15)",
+                "channel": "spinfactory Info",
+                "summary": "Playtest highlighting XIOM Vega Pro’s medium-hard Carbo Sponge, predictable linearity, solid blocking, and strong value for club-level attackers.",
+                "takeaways": [
+                      "Direct, medium-hard feel excels at spinny loops and controlled counter-drives.",
+                      "Durable topsheet and accessible pricing make it a reliable everyday training rubber."
+                ]
+          },
+          {
+                "id": "YGMwwIOHe2k",
+                "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
+                "title": "Most Requested Table Tennis Review Ever | Rakza 7",
+                "channel": "TableTennisDaily",
+                "summary": "Full club-level review of Yasaka Rakza 7 showing why its natural-rubber grip, steady dwell time, and predictable arc remain a go-to benchmark for both wings.",
+                "takeaways": [
+                      "Very consistent on close-to-table loops, blocks, and serve receives.",
+                      "Forgiving feel makes it easy to place balls reliably inside the table under match pressure."
+                ]
+          }
     ],
   },
   {
@@ -1459,6 +1727,30 @@ export const COMPARISON_MATCHUPS = [
           'Both blades pair cleanly with medium rubbers such as Yasaka Mark V (₹2,100), XIOM Vega Europe (₹2,800), Nittaku Fastarc G1 (₹3,400), Butterfly Rozena (₹3,600), and Yasaka Rakza 7 (₹3,700).',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "CwOuhVOFLd0",
+                "url": "https://www.youtube.com/watch?v=CwOuhVOFLd0",
+                "title": "Butterfly Petr Korbel Review: Is This Classic Blade A Tier?",
+                "channel": "here to help",
+                "summary": "Modern review of the classic 5-ply Limba Butterfly Petr Korbel evaluating why it remains a benchmark blade for developing loopers and intermediate attackers.",
+                "takeaways": [
+                      "Balanced 5-ply all-wood flex offers classic dwell time and crisp feedback.",
+                      "Plenty of linear speed to finish points without jumping prematurely into stiff carbon blades."
+                ]
+          },
+          {
+                "id": "7ujdrYsGFxc",
+                "url": "https://www.youtube.com/watch?v=7ujdrYsGFxc",
+                "title": "Yasaka Sweden Extra Blade Review",
+                "channel": "TT With ROY",
+                "summary": "Hands-on review covering Yasaka Sweden Extra’s classic Swedish 5-ply wood feel, high ball feedback, and linear ALL+ control for developing offensive strokes.",
+                "takeaways": [
+                      "Forgiving flex helps players feel the ball clearly on loops, serves, and short pushes.",
+                      "One of the strongest value all-wood step-up blades for club players."
+                ]
+          }
+    ],
   },
   {
     slug: 'butterfly-primorac-vs-yasaka-sweden-extra',
@@ -1507,6 +1799,19 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Yes. When you order a blade together with two rubbers at TableTrex India, our Pune workshop performs complimentary VOC-free gluing, flush trimming, and edge taping before dispatch.',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "7ujdrYsGFxc",
+                "url": "https://www.youtube.com/watch?v=7ujdrYsGFxc",
+                "title": "Yasaka Sweden Extra Blade Review",
+                "channel": "TT With ROY",
+                "summary": "Hands-on review covering Yasaka Sweden Extra’s classic Swedish 5-ply wood feel, high ball feedback, and linear ALL+ control for developing offensive strokes.",
+                "takeaways": [
+                      "Forgiving flex helps players feel the ball clearly on loops, serves, and short pushes.",
+                      "One of the strongest value all-wood step-up blades for club players."
+                ]
+          }
     ],
   },
   {
@@ -1557,6 +1862,30 @@ export const COMPARISON_MATCHUPS = [
           'Advanced attackers use Victas V>15 Extra (₹3,400) on either wing, though players who like explosive drives and quick blocks especially favor it on forehand or with a fast outer-carbon blade.',
       },
     ],
+    youtubeVideos: [
+          {
+                "id": "7-MPcTLGaq0",
+                "url": "https://www.youtube.com/watch?v=7-MPcTLGaq0",
+                "title": "Victas V 15 Extra Rubber Review | EquipmentJunkie.com",
+                "channel": "EquipmentJunkie.com",
+                "summary": "Analytical review breaking down Victas V>15 Extra’s firm 47.5° sponge, explosive attacking speed, and crisp stability for counter-looping and active blocks.",
+                "takeaways": [
+                      "Built for aggressive attackers who favor fast, direct trajectories and hard counter-drives.",
+                      "Firm 47.5° sponge stays composed against incoming heavy topspin without bottoming out."
+                ]
+          },
+          {
+                "id": "BrMD0HDWlpU",
+                "url": "https://www.youtube.com/watch?v=BrMD0HDWlpU",
+                "title": "Nittaku Fastarc G1 Review",
+                "channel": "TT With ROY",
+                "summary": "Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.",
+                "takeaways": [
+                      "Excels at aggressive topspin loops with an active forward-and-upward swing.",
+                      "Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game."
+                ]
+          }
+    ],
   },
   {
     slug: 'butterfly-tenergy-05-vs-yasaka-rakza-7',
@@ -1605,6 +1934,30 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Only once your strokes and blocks stay consistent under fast pace. Many Indian club players start with Rakza 7 (₹3,700) or Butterfly Rozena (₹3,600) before stepping up to Tenergy 05 (₹5,450).',
       },
+    ],
+    youtubeVideos: [
+          {
+                "id": "H4cYDC2KtoQ",
+                "url": "https://www.youtube.com/watch?v=H4cYDC2KtoQ",
+                "title": "Dignics 05 vs Tenergy 05 | With Timo Boll",
+                "channel": "TableTennisDaily",
+                "summary": "Side-by-side comparison with Timo Boll breaking down how Spring Sponge X on Dignics 05 compares to classic Tenergy 05 in hardness, spin ceiling, arc, and durability.",
+                "takeaways": [
+                      "Tenergy 05 feels softer and springier with easier catapult activation straight away.",
+                      "Dignics 05 plays firmer and rewards faster strokes with heavier spin and longer topsheet durability."
+                ]
+          },
+          {
+                "id": "YGMwwIOHe2k",
+                "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
+                "title": "Most Requested Table Tennis Review Ever | Rakza 7",
+                "channel": "TableTennisDaily",
+                "summary": "Full club-level review of Yasaka Rakza 7 showing why its natural-rubber grip, steady dwell time, and predictable arc remain a go-to benchmark for both wings.",
+                "takeaways": [
+                      "Very consistent on close-to-table loops, blocks, and serve receives.",
+                      "Forgiving feel makes it easy to place balls reliably inside the table under match pressure."
+                ]
+          }
     ],
   },
   {
