@@ -100,7 +100,7 @@ export default function BlogPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar solid />
 
       {/* Minimal Cream Editorial Header (matches / and /products) */}
       <section

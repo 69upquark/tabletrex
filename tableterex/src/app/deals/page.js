@@ -478,15 +478,19 @@ export default function DealsPage() {
               padding: 10px;
             }
             .deals-card-actions {
+              display: flex;
               flex-direction: column;
               gap: 6px;
+              width: 100%;
             }
             .deals-card-actions > * {
               width: 100%;
+              box-sizing: border-box;
               justify-content: center;
               white-space: nowrap;
               font-size: 0.72rem;
               padding: 9px 10px;
+              text-align: center;
             }
             .deals-hero-actions {
               flex-wrap: wrap;

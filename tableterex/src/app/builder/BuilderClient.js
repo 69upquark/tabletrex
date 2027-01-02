@@ -2258,6 +2258,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           color: #C9561E !important;
         }
         .tt-builder-perks-card,
+        .tt-panel,
         .tt-mode-panel,
         .tt-picker-card,
         .tt-quiz-option,
@@ -2268,11 +2269,59 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-brand-pill,
         .tt-addon-card,
         .tt-mode-tab,
-        .tt-faq-item {
+        .tt-faq-item,
+        .tt-quiz-step-pill {
           background: #FFFFFF !important;
           color: #111110 !important;
           border: 1px solid rgba(17, 17, 16, 0.12) !important;
           border-radius: 14px;
+        }
+        .tt-presets-label,
+        .tt-step-counter,
+        .tt-panel-kicker,
+        .tt-quiz-card p,
+        .tt-quiz-card span,
+        .tt-quiz-card small,
+        .tt-picker-card span,
+        .tt-summary-card span,
+        .tt-summary-card p,
+        .tt-faq-trigger,
+        .tt-faq-trigger span {
+          color: #3f3b33 !important;
+        }
+        .tt-panel-kicker {
+          color: #C9561E !important;
+        }
+        .tt-quiz-card strong,
+        .tt-quiz-card h3,
+        .tt-quiz-card h4,
+        .tt-quiz-card .tt-quiz-card-title,
+        .tt-picker-card strong,
+        .tt-summary-card strong,
+        .tt-summary-card h3,
+        .tt-faq-trigger {
+          color: #111110 !important;
+        }
+        .tt-quiz-card.active,
+        .tt-quiz-step-pill.active,
+        .tt-quiz-step-pill.done {
+          background: #F0EBE1 !important;
+          border-color: #C9561E !important;
+          color: #111110 !important;
+        }
+        .tt-quiz-card.active strong,
+        .tt-quiz-card.active span,
+        .tt-quiz-card.active p {
+          color: #111110 !important;
+        }
+        .tt-quiz-nav button {
+          color: #111110 !important;
+          border-color: rgba(17, 17, 16, 0.2) !important;
+          background: #FFFFFF !important;
+          border-radius: 999px;
+        }
+        .tt-quiz-nav button:disabled {
+          opacity: 0.45 !important;
         }
         .tt-preset-chip,
         .tt-brand-pill,

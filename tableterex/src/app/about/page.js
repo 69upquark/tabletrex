@@ -212,7 +212,7 @@ export default function AboutPage() {
             <div className="about-pillars-header">
               <span className="about-section-tag">[ OUR FOUNDATION ]</span>
               <h2 className="about-pillars-title">FOUR PILLARS OF TABLETREX</h2>
-              <p style={{ color: 'rgba(232, 224, 208, 0.65)', fontSize: '0.95rem' }}>
+              <p style={{ color: '#3f3b33', fontSize: '0.95rem' }}>
                 Every racket we build and every rubber sheet we dispatch from Pune adheres to strict performance standards.
               </p>
             </div>

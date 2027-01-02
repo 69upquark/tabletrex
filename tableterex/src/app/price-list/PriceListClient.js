@@ -964,7 +964,7 @@ export default function PriceListClient() {
             Table Tennis Blades &amp; Rubbers Price List India
           </h1>
           <p className="pl-hero-copy">
-            Direct INR price sheet across 20 global brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola &amp; more. Every SKU includes GST tax invoicing, complimentary VOC-free
+            Direct INR price sheet across 19 global brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola &amp; more. Every SKU includes GST tax invoicing, complimentary VOC-free
             rubber gluing on blade+rubber combos, and Insured Pan-India Express Shipping
             from Pune, Maharashtra.
           </p>

@@ -520,8 +520,15 @@
 .about-story-para,
 .about-workshop-sub,
 .about-pillar-desc,
-.about-step-desc {
-  color: #3f3b33;
+.about-step-desc,
+.about-pillars-header p {
+  color: #3f3b33 !important;
+}
+.about-pillar-title,
+.about-step-title,
+.about-faq-trigger,
+.about-faq-q {
+  color: #111110 !important;
 }
 .about-hero-stat-label {
   color: #6B6558;
