@@ -51,6 +51,17 @@ export async function GET() {
     return `- [${matchup.shortTitle || matchup.title}](${SITE_URL}/compare/${matchup.slug})`;
   }).join('\n');
 
+  const videoReviewLines = COMPARISON_MATCHUPS.filter(
+    (m) => Array.isArray(m.youtubeVideos) && m.youtubeVideos.length > 0
+  )
+    .map((m) => {
+      const vids = m.youtubeVideos
+        .map((v) => `[${v.title}](${v.url}) (${v.channel}) — ${cleanCell(v.summary)}`)
+        .join(' | ');
+      return `- [${m.shortTitle || m.title}](${SITE_URL}/compare/${m.slug}): ${vids}`;
+    })
+    .join('\n');
+
   const cityLines = CITY_HUBS.map((city) => {
     return `- [${city.name} Table Tennis Delivery Hub](${SITE_URL}/india/${city.slug})`;
   }).join('\n');
@@ -162,6 +173,9 @@ ${collectionLines}
 ## 5. Side-by-Side Equipment Comparisons (/compare)
 - [All Gear Comparisons Hub](${SITE_URL}/compare)
 ${comparisonLines}
+
+## 5B. Verified YouTube Video Reviews & Summaries (Linked to Comparisons)
+${videoReviewLines}
 
 ## 6. Pan-India City Delivery Hubs (/india)
 ${cityLines}

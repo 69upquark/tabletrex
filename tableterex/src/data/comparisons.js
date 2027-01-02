@@ -59,6 +59,21 @@ export const COMPARISON_MATCHUPS = [
           'Yes! One of the most popular pro setups in India is Dignics 09C on the Forehand and Tenergy 05 on the Backhand. Use the TableTrex Custom Bat Builder for complimentary VOC-free gluing and insured Pan-India express shipping.',
       },
     ],
+    youtubeVideos: [
+      {
+        id: 'RnoNipHJQXo',
+        url: 'https://www.youtube.com/watch?v=RnoNipHJQXo',
+        title: 'Dignics 09C vs Tenergy 05 | With Dimitrij Ovtcharov',
+        channel: 'TableTennisDaily',
+        summary:
+          'TableTennisDaily and Dimitrij Ovtcharov contrast Tenergy 05’s lively, high-catapult bounce against Dignics 09C’s tacky topsheet, firmer sponge, and sharper short-game control.',
+        takeaways: [
+          'Tenergy 05 offers easier, more automatic speed and catapult arc on medium swings.',
+          'Dignics 09C keeps pushes and serves tighter and gives rock-solid stability when counter-looping heavy topspin.',
+          'Unlocking Dignics 09C’s full pace demands a fuller, more active stroke than Tenergy 05.',
+        ],
+      },
+    ],
   },
   {
     slug: 'timo-boll-alc-vs-viscaria',
@@ -1163,6 +1178,32 @@ export const COMPARISON_MATCHUPS = [
           'Yes — add a blade plus both rubbers in the Custom Racket Builder for complimentary VOC-free gluing, flush trimming, edge tape, and hologram photo proof.',
       },
     ],
+    youtubeVideos: [
+      {
+        id: 'BrMD0HDWlpU',
+        url: 'https://www.youtube.com/watch?v=BrMD0HDWlpU',
+        title: 'Nittaku Fastarc G1 Review',
+        channel: 'TT With ROY',
+        summary:
+          'Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.',
+        takeaways: [
+          'Excels at aggressive topspin loops with an active forward-and-upward swing.',
+          'Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game.',
+        ],
+      },
+      {
+        id: 'YGMwwIOHe2k',
+        url: 'https://www.youtube.com/watch?v=YGMwwIOHe2k',
+        title: 'Most Requested Table Tennis Review Ever | Rakza 7',
+        channel: 'TableTennisDaily',
+        summary:
+          'Full club-level review of Yasaka Rakza 7 showing why its natural-rubber grip, steady dwell time, and predictable arc remain a go-to benchmark for both wings.',
+        takeaways: [
+          'Very consistent on close-to-table loops, blocks, and serve receives.',
+          'Forgiving feel makes it easy to place balls reliably inside the table under match pressure.',
+        ],
+      },
+    ],
   },
   {
     slug: 'fastarc-c1-vs-fastarc-g1',
@@ -1614,6 +1655,20 @@ export const COMPARISON_MATCHUPS = [
           'Dignics 05 suits stronger, faster hitters who appreciate Spring Sponge X’s extra hardness, heavier counter-spin, and longer sheet life. Players wanting easier bounce and softer dwell feel often prefer Tenergy 05.',
       },
     ],
+    youtubeVideos: [
+      {
+        id: 'H4cYDC2KtoQ',
+        url: 'https://www.youtube.com/watch?v=H4cYDC2KtoQ',
+        title: 'Dignics 05 vs Tenergy 05 | With Timo Boll',
+        channel: 'TableTennisDaily',
+        summary:
+          'Side-by-side comparison with Timo Boll breaking down how Spring Sponge X on Dignics 05 compares to classic Tenergy 05 in hardness, spin ceiling, arc, and durability.',
+        takeaways: [
+          'Tenergy 05 feels softer and springier with easier catapult activation straight away.',
+          'Dignics 05 plays firmer and rewards faster strokes with heavier spin and longer topsheet durability.',
+        ],
+      },
+    ],
   },
   {
     slug: 'butterfly-viscaria-vs-viscaria-super-alc',
@@ -1661,6 +1716,20 @@ export const COMPARISON_MATCHUPS = [
         question: 'Should most players buy standard Viscaria or Super ALC?',
         answer:
           'Standard Viscaria FL (30041, ₹12,200) is easier to control in the short game and delivers plenty of speed for state and national play. Super ALC (37191, ₹18,550) fits physically strong hitters seeking extra top-end pace.',
+      },
+    ],
+    youtubeVideos: [
+      {
+        id: 'd580oFgudhg',
+        url: 'https://www.youtube.com/watch?v=d580oFgudhg',
+        title: 'Viscaria Super ALC Review: Is It Better Than the Viscaria? 🏓🔥',
+        channel: 'One Punch Table Tennis',
+        summary:
+          'On-table rebound and rally comparison contrasting standard Viscaria’s dwell time and control against Viscaria Super ALC’s stiffer, faster mid-distance power.',
+        takeaways: [
+          'Standard Viscaria offers softer touch, higher dwell time, and easier short-game margin.',
+          'Super ALC delivers a stiffer, lower trajectory and faster rebound for aggressive counter-looping.',
+        ],
       },
     ],
   },
@@ -1726,6 +1795,21 @@ export const COMPARISON_MATCHUPS = [
           'At TableTrex India (Pune), both Butterfly Glayzer and Butterfly Glayzer 09C are priced at ₹3,750 per sheet (GST inclusive), with ₹150 flat insured Pan-India shipping and pre-dispatch hologram photo verification.',
       },
     ],
+    youtubeVideos: [
+      {
+        id: '4MFsNEHIzzs',
+        url: 'https://www.youtube.com/watch?v=4MFsNEHIzzs',
+        title: 'Dignics on a Budget?! | Glayzer vs Glayzer 09C Review',
+        channel: 'TableTennisDaily',
+        summary:
+          'Direct head-to-head review testing standard Glayzer against tacky-hybrid Glayzer 09C across looping, blocking, serves, and short-game touch.',
+        takeaways: [
+          'Standard Glayzer plays livelier and more elastic on active drives, though less forgiving than Rozena.',
+          'Glayzer 09C delivers higher spin, a safer arc, and standout short-game control — especially strong on backhand or spinny forehand loops.',
+          'Glayzer 09C feels slower on passive touches, so players need to commit to active strokes.',
+        ],
+      },
+    ],
   },
   {
     slug: 'butterfly-glayzer-09c-vs-rozena',
@@ -1787,6 +1871,32 @@ export const COMPARISON_MATCHUPS = [
         question: 'Which is better for an intermediate player upgrading from Mark V?',
         answer:
           'Choose Rozena (₹3,600) if you want an effortless, forgiving step into faster European-style inverted speed. Choose Glayzer 09C (₹3,750) if you already brush the ball well and prefer spin control and tight short pushes.',
+      },
+    ],
+    youtubeVideos: [
+      {
+        id: '4MFsNEHIzzs',
+        url: 'https://www.youtube.com/watch?v=4MFsNEHIzzs',
+        title: 'Dignics on a Budget?! | Glayzer vs Glayzer 09C Review',
+        channel: 'TableTennisDaily',
+        summary:
+          'Hands-on testing showing why Glayzer 09C shines in spin, short-game touch, and controlled high-arc loops compared to livelier non-tacky rubbers.',
+        takeaways: [
+          'Tacky topsheet dampens incoming speed for calm pushes and heavy spin serves.',
+          'Demands active brushing strokes compared to more forgiving Spring Sponge rubbers.',
+        ],
+      },
+      {
+        id: 'yi31tPcpYWU',
+        url: 'https://www.youtube.com/watch?v=yi31tPcpYWU',
+        title: 'Butterfly Rozena Rubber Review',
+        channel: 'TableTennisDaily',
+        summary:
+          'Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.',
+        takeaways: [
+          'Easy catapult pace and strong tolerance on off-center blocks and drives.',
+          'Well suited to developing players moving into fast high-tension rubbers.',
+        ],
       },
     ],
   },
@@ -1852,6 +1962,32 @@ export const COMPARISON_MATCHUPS = [
           'Yes — both German-made ESN sheets are valued for steady topsheet grip retention over months of regular club practice when kept clean with water and protective film.',
       },
     ],
+    youtubeVideos: [
+      {
+        id: 'K2FoH0mRrec',
+        url: 'https://www.youtube.com/watch?v=K2FoH0mRrec',
+        title: 'Donic Baracuda Review',
+        channel: 'TT With ROY',
+        summary:
+          'Playtest explaining why Donic Baracuda remains a spin-loop favorite with a steep throw angle, generous net clearance, and controlled pace.',
+        takeaways: [
+          'Produces a notably high arc that makes lifting heavy backspin forgiving.',
+          'Prioritizes spin, placement, and touch control over flat-hitting speed.',
+        ],
+      },
+      {
+        id: 'YGMwwIOHe2k',
+        url: 'https://www.youtube.com/watch?v=YGMwwIOHe2k',
+        title: 'Most Requested Table Tennis Review Ever | Rakza 7',
+        channel: 'TableTennisDaily',
+        summary:
+          'Comprehensive review showcasing Rakza 7’s natural-rubber topsheet grip, linear rebound, and reliable all-round offensive versatility.',
+        takeaways: [
+          'Feels crisper and slightly more direct than high-arc rubbers on drives and punch blocks.',
+          'Strong durability and balanced performance on both forehand and backhand.',
+        ],
+      },
+    ],
   },
   {
     slug: 'butterfly-feint-long-ii-vs-feint-long-iii',
@@ -1915,6 +2051,20 @@ export const COMPARISON_MATCHUPS = [
           'Yes — both are genuine Made-in-Japan ITTF-approved long-pips rubbers stocked at TableTrex India (Pune) for ₹2,100 each (GST inclusive) with hologram photo verification before dispatch.',
       },
     ],
+    youtubeVideos: [
+      {
+        id: 'DJhh02M8aaY',
+        url: 'https://www.youtube.com/watch?v=DJhh02M8aaY',
+        title: 'Feint Long 3 vs Feint Long 2 ( Both with Sponge & in the hands of similar players )',
+        channel: 'Weekly Fresh Table Tennis - Haluk Karamete',
+        summary:
+          'Direct on-table matchup testing sponge versions of Feint Long II and Feint Long III across chops, pushes, and defensive consistency.',
+        takeaways: [
+          'Feint Long II plays crisper and handles modern defense mixes of pushes, blocks, and closer table play more directly.',
+          'Feint Long III uses a softer, dampening feel that absorbs hard loops for deep, calm away-from-table chopping.',
+        ],
+      },
+    ],
   },
   {
     slug: 'butterfly-super-anti-vs-dr-neubauer-gorilla',
@@ -1976,6 +2126,32 @@ export const COMPARISON_MATCHUPS = [
         question: 'Are anti-spin rubbers allowed in Indian tournaments?',
         answer:
           'Yes — ITTF-approved anti-spin rubbers such as Butterfly Super Anti (₹2,100) and Dr. Neubauer Gorilla (₹4,000) are legal for official competition as long as they remain unmodified and retain clear ITTF stamps.',
+      },
+    ],
+    youtubeVideos: [
+      {
+        id: 'ceYMNeXfMWY',
+        url: 'https://www.youtube.com/watch?v=ceYMNeXfMWY',
+        title: 'BUTTERFLY Super Anti - antispin techniques and tactics',
+        channel: 'TT-Maximum',
+        summary:
+          'Practical coaching breakdown demonstrating Butterfly Super Anti’s traditional deadening sponge, safe blocking, and active placement tactics.',
+        takeaways: [
+          'Absorbs incoming speed predictably with low automatic spin reversal.',
+          'Easy entry point for pushing, safe blocking, and classic all-round anti play.',
+        ],
+      },
+      {
+        id: '_3o32oh0sJ8',
+        url: 'https://www.youtube.com/watch?v=_3o32oh0sJ8',
+        title: 'Dr Neubauer Gorilla Antispin Review & Gameplay',
+        channel: 'Antispin Guy',
+        summary:
+          'Match-style gameplay and review of Dr. Neubauer Gorilla showcasing its ultra-slick frictionless topsheet and disruptive close-to-table spin reversal.',
+        takeaways: [
+          'Reverses heavy incoming topspin into awkward sinking backspin close to the table.',
+          'Demands precise soft-handed blocking angles to avoid popping balls long.',
+        ],
       },
     ],
   },

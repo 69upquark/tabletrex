@@ -33,6 +33,7 @@ function getComparisonJsonLd(comparison) {
   const leftName = normalizeName(comparison.leftProduct.name);
   const rightName = normalizeName(comparison.rightProduct.name);
 
+  const hasVideos = Array.isArray(comparison.youtubeVideos) && comparison.youtubeVideos.length > 0;
   const graph = [
     {
       '@type': 'WebPage',
@@ -56,6 +57,21 @@ function getComparisonJsonLd(comparison) {
           url: absoluteUrl(`/products/${comparison.rightProduct.id}`),
         },
       ],
+      ...(hasVideos
+        ? {
+            mentions: comparison.youtubeVideos.map((video) => ({
+              '@type': 'VideoObject',
+              name: video.title,
+              url: video.url,
+              description: video.summary,
+              thumbnailUrl: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`,
+              author: {
+                '@type': 'Organization',
+                name: video.channel,
+              },
+            })),
+          }
+        : {}),
     },
     buildBreadcrumbListNode([
       { name: 'Home', url: '/' },
@@ -704,6 +720,115 @@ export default async function ComparisonDetailPage({ params }) {
             margin: 0;
             color: #2b2924;
           }
+          .cmpd-videos-section {
+            margin-bottom: 38px;
+          }
+          .cmpd-videos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 18px;
+          }
+          .cmpd-video-card {
+            background: #f5f0e6;
+            border: 1.5px solid rgba(17, 17, 16, 0.14);
+            border-radius: 14px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+          }
+          .cmpd-video-thumb {
+            position: relative;
+            display: block;
+            aspect-ratio: 16 / 9;
+            background: #111110;
+            overflow: hidden;
+          }
+          .cmpd-video-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.25s ease;
+          }
+          .cmpd-video-thumb:hover img {
+            transform: scale(1.03);
+          }
+          .cmpd-video-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 54px;
+            height: 38px;
+            border-radius: 10px;
+            background: rgba(17, 17, 16, 0.84);
+            color: #f5f0e6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            border: 1.5px solid rgba(255, 255, 255, 0.22);
+          }
+          .cmpd-video-thumb:hover .cmpd-video-play {
+            background: #c85a32;
+          }
+          .cmpd-video-body {
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+          }
+          .cmpd-video-channel {
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.09em;
+            text-transform: uppercase;
+            color: #c85a32;
+          }
+          .cmpd-video-title {
+            font-size: 0.98rem;
+            font-weight: 700;
+            line-height: 1.38;
+            color: #111110;
+            text-decoration: none;
+          }
+          .cmpd-video-title:hover {
+            color: #c85a32;
+          }
+          .cmpd-video-summary {
+            margin: 0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            line-height: 1.56;
+            color: #2b2924;
+          }
+          .cmpd-video-list {
+            margin: 0;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.82rem;
+            line-height: 1.48;
+            color: #2b2924;
+          }
+          .cmpd-video-cta {
+            margin-top: auto;
+            padding-top: 6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #111110;
+            text-decoration: none;
+            border-bottom: 1.5px solid #c85a32;
+            width: fit-content;
+          }
+          .cmpd-video-cta:hover {
+            color: #c85a32;
+          }
           .cmpd-siblings-grid {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1041,6 +1166,70 @@ export default async function ComparisonDetailPage({ params }) {
               </Link>
             </div>
           </section>
+
+          {/* Verified YouTube Video Reviews & Summaries */}
+          {Array.isArray(comparison.youtubeVideos) && comparison.youtubeVideos.length > 0 && (
+            <section
+              className="cmpd-videos-section"
+              aria-labelledby="cmpd-videos-heading"
+              data-aeo="video-reviews"
+            >
+              <h2 id="cmpd-videos-heading" className="cmpd-h2">
+                Video Reviews &amp; Key Takeaways
+              </h2>
+              <div className="cmpd-videos-grid">
+                {comparison.youtubeVideos.map((video) => (
+                  <article key={video.id} className="cmpd-video-card">
+                    <a
+                      href={video.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="cmpd-video-thumb"
+                      aria-label={`Watch ${video.title} on YouTube`}
+                    >
+                      <img
+                        src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                        alt={`${video.title} — ${video.channel}`}
+                        loading="lazy"
+                        width={480}
+                        height={270}
+                      />
+                      <span className="cmpd-video-play" aria-hidden="true">
+                        ▶
+                      </span>
+                    </a>
+                    <div className="cmpd-video-body">
+                      <span className="cmpd-video-channel">YouTube · {video.channel}</span>
+                      <a
+                        href={video.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cmpd-video-title"
+                      >
+                        {video.title}
+                      </a>
+                      <p className="cmpd-video-summary">{video.summary}</p>
+                      {Array.isArray(video.takeaways) && video.takeaways.length > 0 && (
+                        <ul className="cmpd-video-list">
+                          {video.takeaways.map((point, idx) => (
+                            <li key={idx}>{point}</li>
+                          ))}
+                        </ul>
+                      )}
+                      <a
+                        href={video.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="cmpd-video-cta"
+                      >
+                        Watch on YouTube ↗
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* FAQs matching FAQPage JSON-LD */}
           <section aria-labelledby="cmpd-faq-heading">
