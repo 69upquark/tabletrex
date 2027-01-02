@@ -33,6 +33,14 @@ const COMPARISON_SLUGS = [
   'fastarc-g1-vs-rakza-7',
   'fastarc-c1-vs-fastarc-g1',
   'rakza-7-vs-rakza-7-soft',
+  'butterfly-rozena-vs-mark-v',
+  'xiom-vega-pro-vs-yasaka-rakza-7',
+  'butterfly-korbel-vs-yasaka-sweden-extra',
+  'butterfly-primorac-vs-yasaka-sweden-extra',
+  'victas-v15-extra-vs-nittaku-fastarc-g1',
+  'butterfly-tenergy-05-vs-yasaka-rakza-7',
+  'butterfly-dignics-05-vs-tenergy-05',
+  'butterfly-viscaria-vs-viscaria-super-alc',
 ];
 
 const CITY_HUBS = [

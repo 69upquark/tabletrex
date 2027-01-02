@@ -1267,6 +1267,403 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
   },
+  {
+    slug: 'butterfly-rozena-vs-mark-v',
+    title: 'Butterfly Rozena vs Yasaka Mark V: First Upgrade Guide (India)',
+    shortTitle: 'Rozena vs Mark V',
+    seoDescription:
+      'Compare Butterfly Rozena (₹3,600) vs Yasaka Mark V (₹2,100) in India. Learn which rubber fits beginners, academy stroke building, and intermediate topspin upgrades.',
+    category: 'Rubbers',
+    leftId: 'tt-but-032',
+    rightId: 'tt-yas-350',
+    specsLeft: {
+      speed: 88,
+      spin: 90,
+      control: 85,
+      hardness: 'High-Tension Spring Sponge (Intermediate Offensive)',
+    },
+    specsRight: {
+      speed: 74,
+      spin: 82,
+      control: 94,
+      hardness: 'Classic Non-Tensor Sponge (Beginner & Stroke Control)',
+    },
+    verdictLeft:
+      'Best for intermediate players ready for lively Spring Sponge catapult, faster loops, and aggressive counter-drives.',
+    verdictRight:
+      'Best for beginners and academy students learning clean topspin, serves, pushes, and predictable ball placement.',
+    chooseLeftBullets: [
+      'You already land steady rallies and want more speed and spring off the bat.',
+      'You want a forgiving Butterfly Spring Sponge sheet before stepping up to Tenergy 05.',
+      'You play attacking forehand or backhand loops at club level.',
+    ],
+    chooseRightBullets: [
+      'You are building core strokes with a coach or moving off your first ready-made bat.',
+      'You want predictable linear bounce where speed matches your own swing.',
+      'You want a long-lasting classic rubber at ₹2,100 per sheet.',
+    ],
+    priceNote: 'Mark V ₹2,100 (control) · Rozena ₹3,600 (offensive tensor)',
+    faqs: [
+      {
+        question: 'Should a beginner buy Yasaka Mark V or Butterfly Rozena first?',
+        answer:
+          'Beginners should start with Yasaka Mark V (₹2,100) because its low-catapult sponge makes learning clean contact, serves, and pushes easier. Once you rally consistently and want extra speed and topspin arc, Butterfly Rozena (₹3,600) is the natural forgiving upgrade.',
+      },
+      {
+        question: 'Can you pair Butterfly Rozena on forehand with Yasaka Mark V on backhand?',
+        answer:
+          'Yes — that is a popular Indian club transition setup. Rozena (₹3,600) gives easy attacking pace on the forehand while Mark V (₹2,100) keeps backhand blocks and short pushes calm and controlled.',
+      },
+      {
+        question: 'What is the price of Butterfly Rozena and Yasaka Mark V in India?',
+        answer:
+          'At TableTrex India (Pune), Yasaka Mark V is ₹2,100 and Butterfly Rozena is ₹3,600 per sheet (GST inclusive), with ₹150 flat insured Pan-India delivery and hologram photo verification before dispatch.',
+      },
+    ],
+  },
+  {
+    slug: 'xiom-vega-pro-vs-yasaka-rakza-7',
+    title: 'XIOM Vega Pro vs Yasaka Rakza 7: Spin, Grip & Durability (India)',
+    shortTitle: 'Vega Pro vs Rakza 7',
+    seoDescription:
+      'Compare XIOM Vega Pro (₹2,600) vs Yasaka Rakza 7 (₹3,700) in India. Side-by-side sponge hardness, spin arc, blocking control, and value for club players.',
+    category: 'Rubbers',
+    leftId: 'tt-xio-506',
+    rightId: 'tt-yas-354',
+    specsLeft: {
+      speed: 87,
+      spin: 89,
+      control: 84,
+      hardness: 'Medium-Hard Tensor (Value Forehand Attacker)',
+    },
+    specsRight: {
+      speed: 86,
+      spin: 92,
+      control: 87,
+      hardness: 'Natural-Rubber Grippy Tensor (All-Round Offensive)',
+    },
+    verdictLeft:
+      'Best for aggressive club players wanting a medium-hard tensor forehand rubber with strong arc at ₹2,600.',
+    verdictRight:
+      'Best for players prioritizing extra topsheet grip, linear short-game touch, and longer-lasting spin consistency.',
+    chooseLeftBullets: [
+      'You want punchy tensor speed and spin on a tighter budget (₹2,600 per sheet).',
+      'You play energetic forehand loops and like a slightly higher throw over the net.',
+      'You are building an affordable two-rubber custom setup under ₹9,000.',
+    ],
+    chooseRightBullets: [
+      'You value natural-rubber grip for heavy serve spin and tight short pushes.',
+      'You want crisp, linear blocking with very few unexpected catapult bounces.',
+      'You play 3–5 sessions per week and want long topsheet durability.',
+    ],
+    priceNote: 'XIOM Vega Pro ₹2,600 · Yasaka Rakza 7 ₹3,700',
+    faqs: [
+      {
+        question: 'Which lasts longer: Yasaka Rakza 7 or XIOM Vega Pro?',
+        answer:
+          'Yasaka Rakza 7 (₹3,700) is widely known for slightly longer topsheet grip retention thanks to its natural-rubber blend, while XIOM Vega Pro (₹2,600) delivers strong tensor spin at a lower sheet price.',
+      },
+      {
+        question: 'Which is better for an intermediate Indian club player: Vega Pro or Rakza 7?',
+        answer:
+          'Choose XIOM Vega Pro (₹2,600) for a punchy, high-value forehand rubber on a budget. Choose Yasaka Rakza 7 (₹3,700) if you want steadier short-game touch, slightly better control on blocks, and extra serve spin.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-korbel-vs-yasaka-sweden-extra',
+    title: 'Butterfly Petr Korbel vs Yasaka Sweden Extra: All-Wood Blade Guide',
+    shortTitle: 'Korbel vs Sweden Extra',
+    seoDescription:
+      'Compare Butterfly Korbel (₹5,700) vs Yasaka Sweden Extra (₹3,704) in India. Compare 5-ply wood speed, flex, dwell time, and which blade suits your level.',
+    category: 'Blades',
+    leftId: 'tt-but-053',
+    rightId: 'tt-yas-360',
+    specsLeft: {
+      speed: 83,
+      spin: 88,
+      control: 88,
+      hardness: '5-Ply Limba All-Wood (OFF- Offensive Benchmark)',
+    },
+    specsRight: {
+      speed: 75,
+      spin: 86,
+      control: 94,
+      hardness: '5-Ply Swedish All-Wood (ALL+ Control & Feedback)',
+    },
+    verdictLeft:
+      'Best for developing offensive loopers stepping into faster 5-ply wood pace without losing classic feel.',
+    verdictRight:
+      'Best for beginners, coaching academies, and all-round players prioritizing crisp vibration feedback and maximum control.',
+    chooseLeftBullets: [
+      'You already loop actively on both wings and want extra mid-distance carry.',
+      'You want Butterfly’s classic Japanese OFF- all-wood feel.',
+      'You plan to keep one blade for years while upgrading rubbers over time.',
+    ],
+    chooseRightBullets: [
+      'You are building your first custom racket and want maximum stroke forgiveness.',
+      'You value precise touch in serves, pushes, and placement blocks.',
+      'You want a proven Swedish 5-ply wood blade at ₹3,704.',
+    ],
+    priceNote: 'Yasaka Sweden Extra ₹3,704 · Butterfly Korbel ₹5,700',
+    faqs: [
+      {
+        question: 'Is Butterfly Korbel faster than Yasaka Sweden Extra?',
+        answer:
+          'Yes. Butterfly Korbel (₹5,700) is an OFF- 5-ply blade with extra gear for mid-distance topspin rallies, while Yasaka Sweden Extra (₹3,704) plays in the ALL+ range with noticeably higher control and flex.',
+      },
+      {
+        question: 'Which rubbers pair best with Korbel and Sweden Extra?',
+        answer:
+          'Both blades pair cleanly with medium rubbers such as Yasaka Mark V (₹2,100), XIOM Vega Europe (₹2,800), Nittaku Fastarc G1 (₹3,400), Butterfly Rozena (₹3,600), and Yasaka Rakza 7 (₹3,700).',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-primorac-vs-yasaka-sweden-extra',
+    title: 'Butterfly Primorac FL vs Yasaka Sweden Extra: First Custom Blade',
+    shortTitle: 'Primorac vs Sweden Extra',
+    seoDescription:
+      'Compare Butterfly Primorac FL (₹3,800) vs Yasaka Sweden Extra (₹3,704) in India. Nearly identical price — compare speed, grip, flex & beginner suitability.',
+    category: 'Blades',
+    leftId: 'tt-but-049',
+    rightId: 'tt-yas-360',
+    specsLeft: {
+      speed: 78,
+      spin: 87,
+      control: 91,
+      hardness: '5-Ply Limba Wood (OFF- Balanced All-Round Attack)',
+    },
+    specsRight: {
+      speed: 75,
+      spin: 86,
+      control: 94,
+      hardness: '5-Ply Swedish Wood (ALL+ High-Feedback Control)',
+    },
+    verdictLeft:
+      'Best for beginners and club players wanting a touch more offensive speed from a classic Butterfly FL handle.',
+    verdictRight:
+      'Best for players wanting maximum vibration feedback, slightly slower dwell, and effortless placement accuracy.',
+    chooseLeftBullets: [
+      'You want a slightly faster OFF- response for driving and opening loops.',
+      'You prefer the classic flared Butterfly handle ergonomics.',
+      'You want a versatile ₹3,800 blade that grows from beginner to club tournaments.',
+    ],
+    chooseRightBullets: [
+      'You prioritize maximum ball feeling on serves, chops, and short pushes.',
+      'You are coaching or learning clean fundamentals during multi-ball drills.',
+      'You want a durable Swedish all-wood classic at ₹3,704.',
+    ],
+    priceNote: 'Sweden Extra ₹3,704 · Primorac FL ₹3,800 (₹96 difference)',
+    faqs: [
+      {
+        question: 'Which is better for a first custom bat: Butterfly Primorac FL or Yasaka Sweden Extra?',
+        answer:
+          'Both are top first-custom 5-ply wood blades priced around ₹3,700–₹3,800. Choose Yasaka Sweden Extra (₹3,704) for slightly softer control and feedback, or Butterfly Primorac FL (₹3,800) for a touch more offensive punch.',
+      },
+      {
+        question: 'Does TableTrex glue rubbers onto these blades for free?',
+        answer:
+          'Yes. When you order a blade together with two rubbers at TableTrex India, our Pune workshop performs complimentary VOC-free gluing, flush trimming, and edge taping before dispatch.',
+      },
+    ],
+  },
+  {
+    slug: 'victas-v15-extra-vs-nittaku-fastarc-g1',
+    title: 'Victas V>15 Extra vs Nittaku Fastarc G1: Speed, Spin & Durability',
+    shortTitle: 'V>15 Extra vs Fastarc G1',
+    seoDescription:
+      'Compare Victas V>15 Extra (₹3,400) vs Nittaku Fastarc G1 (₹3,400) in India. Same ₹3,400 price — see hardness, arc height, power looping & sponge life.',
+    category: 'Rubbers',
+    leftId: 'tt-vic-373',
+    rightId: 'tt-nit-123',
+    specsLeft: {
+      speed: 92,
+      spin: 91,
+      control: 82,
+      hardness: '47.5° Firm ESN Tensor (Direct Power & Counter-Loop)',
+    },
+    specsRight: {
+      speed: 88,
+      spin: 93,
+      control: 85,
+      hardness: '47.5° Japanese Tensor (Arc, Grip & Long Life)',
+    },
+    verdictLeft:
+      'Best for fast, flat-driving and aggressive counter-looping players who love a lower, sharper trajectory.',
+    verdictRight:
+      'Best for topspin loopers wanting a slightly higher, safer arc, strong humidity resistance, and long topsheet life.',
+    chooseLeftBullets: [
+      'You hit hard, play slightly flatter drives, and counter-loop fast balls.',
+      'You prefer a crisp, explosive German-made 47.5° tensor kick.',
+      'You like using a high-pace forehand or active backhand weapon at ₹3,400.',
+    ],
+    chooseRightBullets: [
+      'You rely on heavy brushed topspin loops and consistent spin serves.',
+      'You play in humid Indian halls and want a topsheet that lasts months.',
+      'You want linear, predictable power with a safer net clearance at ₹3,400.',
+    ],
+    priceNote: 'Both ₹3,400 — V>15 Extra (lower direct arc) vs G1 (higher spin arc)',
+    faqs: [
+      {
+        question: 'What is the main difference between Victas V>15 Extra and Nittaku Fastarc G1?',
+        answer:
+          'Both cost ₹3,400 and use firm 47.5° sponges, but Victas V>15 Extra plays faster with a lower, more direct trajectory for aggressive counter-looping, while Nittaku Fastarc G1 offers a higher, grippier topspin arc and longer topsheet durability.',
+      },
+      {
+        question: 'Is Victas V>15 Extra good for forehand or backhand?',
+        answer:
+          'Advanced attackers use Victas V>15 Extra (₹3,400) on either wing, though players who like explosive drives and quick blocks especially favor it on forehand or with a fast outer-carbon blade.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-tenergy-05-vs-yasaka-rakza-7',
+    title: 'Butterfly Tenergy 05 vs Yasaka Rakza 7: Spin, Speed & Value (India)',
+    shortTitle: 'Tenergy 05 vs Rakza 7',
+    seoDescription:
+      'Compare Butterfly Tenergy 05 (₹5,450) vs Yasaka Rakza 7 (₹3,700) in India. See which rubber suits tournament speed vs controlled all-round topspin.',
+    category: 'Rubbers',
+    leftId: 'tt-but-039',
+    rightId: 'tt-yas-354',
+    specsLeft: {
+      speed: 94,
+      spin: 96,
+      control: 80,
+      hardness: 'High-Tension Spring Sponge (Made in Japan · Pro Tier)',
+    },
+    specsRight: {
+      speed: 86,
+      spin: 92,
+      control: 87,
+      hardness: 'Natural-Rubber Grippy Tensor (Club to State Benchmark)',
+    },
+    verdictLeft:
+      'Best for advanced and state/national competitors with fast swing speed seeking peak Spring Sponge spin and power.',
+    verdictRight:
+      'Best for intermediate-to-advanced players wanting predictable control, easier short-game touch, and strong durability at ₹3,700.',
+    chooseLeftBullets: [
+      'You swing forcefully and want maximum topspin arc and catapult power.',
+      'You compete at state or national level and know how to tame Spring Sponge.',
+      'You already play carbon blades like Viscaria or Timo Boll ALC.',
+    ],
+    chooseRightBullets: [
+      'You want steadier control on serve receive, pushes, and passive blocks.',
+      'You prefer linear speed where power builds smoothly with stroke effort.',
+      'You want a long-lasting everyday training rubber at ₹3,700.',
+    ],
+    priceNote: 'Rakza 7 ₹3,700 · Tenergy 05 ₹5,450',
+    faqs: [
+      {
+        question: 'Is Yasaka Rakza 7 easier to control than Butterfly Tenergy 05?',
+        answer:
+          'Yes. Yasaka Rakza 7 (₹3,700) is less bouncy on passive touches and short pushes, making it more forgiving for developing and club-level players. Butterfly Tenergy 05 (₹5,450) delivers higher top-end spin and catapult speed for advanced attackers.',
+      },
+      {
+        question: 'Should intermediate players upgrade straight to Tenergy 05?',
+        answer:
+          'Only once your strokes and blocks stay consistent under fast pace. Many Indian club players start with Rakza 7 (₹3,700) or Butterfly Rozena (₹3,600) before stepping up to Tenergy 05 (₹5,450).',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-dignics-05-vs-tenergy-05',
+    title: 'Butterfly Dignics 05 vs Tenergy 05: Price, Arc & Spin in India',
+    shortTitle: 'Dignics 05 vs Tenergy 05',
+    seoDescription:
+      'Compare Butterfly Dignics 05 (₹6,800) vs Tenergy 05 (₹5,450) in India. Spring Sponge X vs Spring Sponge — throw angle, durability, hardness & player fit.',
+    category: 'Rubbers',
+    leftId: 'tt-but-043',
+    rightId: 'tt-but-039',
+    specsLeft: {
+      speed: 95,
+      spin: 97,
+      control: 81,
+      hardness: 'Spring Sponge X 40° (Harder, Longer Life, Higher Ceiling)',
+    },
+    specsRight: {
+      speed: 93,
+      spin: 95,
+      control: 82,
+      hardness: 'Spring Sponge 36° (Bouncier Feel, Easier Activation)',
+    },
+    verdictLeft:
+      'Best for high-level attackers who brush hard, counter-loop close to the table, and want longer topsheet durability.',
+    verdictRight:
+      'Best for players wanting easier catapult activation, softer dwell sensation, and classic Tenergy arc at ₹5,450.',
+    chooseLeftBullets: [
+      'You swing fast enough to compress harder Spring Sponge X consistently.',
+      'You want a slightly flatter, heavier ball and longer sheet lifespan.',
+      'You play aggressive close-to-table counter-topspins.',
+    ],
+    chooseRightBullets: [
+      'You prefer slightly softer contact feedback and easier ball lift against backspin.',
+      'You want proven tour-level spin at ₹5,450 instead of ₹6,800.',
+      'You play slightly more forgiving mid-distance looping rallies.',
+    ],
+    priceNote: 'Tenergy 05 ₹5,450 · Dignics 05 ₹6,800',
+    faqs: [
+      {
+        question: 'What is the price of Butterfly Dignics 05 in India?',
+        answer:
+          'At TableTrex India (Pune), genuine Made-in-Japan Butterfly Dignics 05 is priced at ₹6,800 per sheet (GST inclusive), compared to ₹5,450 for Butterfly Tenergy 05. Orders ship insured across India for a flat ₹150 courier rate with hologram photo verification.',
+      },
+      {
+        question: 'Is Butterfly Dignics 05 worth choosing over Tenergy 05?',
+        answer:
+          'Dignics 05 suits stronger, faster hitters who appreciate Spring Sponge X’s extra hardness, heavier counter-spin, and longer sheet life. Players wanting easier bounce and softer dwell feel often prefer Tenergy 05.',
+      },
+    ],
+  },
+  {
+    slug: 'butterfly-viscaria-vs-viscaria-super-alc',
+    title: 'Butterfly Viscaria FL vs Viscaria Super ALC (30041 vs 37191) Guide',
+    shortTitle: 'Viscaria vs Super ALC',
+    seoDescription:
+      'Compare Butterfly Viscaria FL 30041 (₹12,200) vs Viscaria Super ALC 37191 (₹18,550) in India. Outer ALC vs Super ALC speed, flex, dwell & upgrade verdict.',
+    category: 'Blades',
+    leftId: 'tt-but-063',
+    rightId: 'tt-but-080',
+    specsLeft: {
+      speed: 90,
+      spin: 92,
+      control: 86,
+      hardness: '5+2 Outer ALC · Model 30041 (Balanced Tour Benchmark)',
+    },
+    specsRight: {
+      speed: 95,
+      spin: 93,
+      control: 81,
+      hardness: '5+2 Outer Super ALC · Model 37191 (Extra Speed & Power)',
+    },
+    verdictLeft:
+      'Best for almost all advanced players wanting balanced ALC flex, dwell time, and match-proven versatility.',
+    verdictRight:
+      'Best for powerful, high-speed attackers who want noticeably higher top-end pace while keeping the Viscaria handle shape.',
+    chooseLeftBullets: [
+      'You want the timeless benchmark ALC balance of spin, block control, and speed.',
+      'You rely on close-to-table touch alongside explosive looping.',
+      'You want flagship Butterfly quality at ₹12,200.',
+    ],
+    chooseRightBullets: [
+      'You regularly step back mid-distance and crave extra ball penetration.',
+      'You already control a standard Viscaria easily and want more gear.',
+      'You want Butterfly’s dense Super Arylate-Carbon weave (model 37191).',
+    ],
+    priceNote: 'Viscaria FL (30041) ₹12,200 · Super ALC (37191) ₹18,550',
+    faqs: [
+      {
+        question: 'What is the difference between Butterfly Viscaria (30041) and Viscaria Super ALC (37191)?',
+        answer:
+          'Both share the Koto outer ply and classic Viscaria handle shape, but Super ALC (37191, ₹18,550) uses a denser weave of Arylate-Carbon fibers for noticeably higher speed and rebound than standard Viscaria FL (30041, ₹12,200).',
+      },
+      {
+        question: 'Should most players buy standard Viscaria or Super ALC?',
+        answer:
+          'Standard Viscaria FL (30041, ₹12,200) is easier to control in the short game and delivers plenty of speed for state and national play. Super ALC (37191, ₹18,550) fits physically strong hitters seeking extra top-end pace.',
+      },
+    ],
+  },
 ];
 
 function getProductMap() {

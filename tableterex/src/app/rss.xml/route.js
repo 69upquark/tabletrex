@@ -34,7 +34,7 @@ export async function GET() {
       category: 'COMPARISON LAB',
       author: `${STORE_EMAIL} (TableTrex Lab)`,
       description:
-        'Compare Butterfly Tenergy 05 vs Dignics 09C, Viscaria vs Timo Boll ALC, Fastarc G1 vs Rakza 7, Rakza 7 vs Rozena, DHS Hurricane 3 NEO vs Provincial, and 25 equipment matchups with TableTrex INR prices.',
+        'Compare Butterfly Tenergy 05 vs Dignics 09C, Dignics 05 vs Tenergy 05, Rozena vs Mark V, Korbel vs Sweden Extra, Victas V>15 Extra vs Fastarc G1, Viscaria vs Super ALC, and 33 equipment matchups with TableTrex INR prices.',
     },
   ];
 
