@@ -891,6 +891,14 @@ export default async function ComparisonDetailPage({ params }) {
             }
             .cmpd-img-box {
               height: 170px;
+              overflow: hidden;
+            }
+            .cmpd-img-box img {
+              max-height: 100% !important;
+              max-width: 100% !important;
+              width: auto !important;
+              height: auto !important;
+              object-fit: contain !important;
             }
             .cmpd-table {
               min-width: 460px;

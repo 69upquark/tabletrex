@@ -875,8 +875,18 @@ export default function PriceListClient() {
           color: #111110;
         }
         .pl-hero p,
-        .pl-hero-sub {
-          color: #3f3b33;
+        .pl-hero-sub,
+        .pl-hero-copy {
+          color: #3f3b33 !important;
+        }
+        .pl-btn-dark {
+          background: #111110 !important;
+          color: #FAF7F0 !important;
+          border: 1px solid #111110 !important;
+          border-radius: 999px;
+        }
+        .pl-btn {
+          border-radius: 999px;
         }
         .pl-eyebrow {
           color: #C9561E;
@@ -948,7 +958,7 @@ export default function PriceListClient() {
         {/* Hero & Action Toolbar */}
         <section className="pl-hero pl-no-print" aria-labelledby="pl-heading">
           <span className="pl-eyebrow">
-            2026 Verified Catalog · {ALL_PRODUCTS.length} Official SKUs · 20 Brands · GST Invoice Ready
+            2026 Verified Catalog · {ALL_PRODUCTS.length} Official SKUs · 19 Brands · GST Invoice Ready
           </span>
           <h1 id="pl-heading" className="pl-h1">
             Table Tennis Blades &amp; Rubbers Price List India

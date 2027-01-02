@@ -19,7 +19,7 @@ import {
 } from '@/utils/storeStorage';
 import { trackEvent } from '@/utils/analytics';
 
-const BRAND_FILTERS = ['ALL', 'Butterfly', 'Nittaku', 'Donic', 'Tibhar'];
+const BRAND_FILTERS = ['ALL', 'Butterfly', 'Nittaku', 'Donic', 'Yasaka', 'XIOM', 'DHS', 'Stiga'];
 
 const CUT_FIT_OPTIONS = [
   {

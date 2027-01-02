@@ -102,11 +102,26 @@ export default function BlogPage() {
     <>
       <Navbar />
 
-      {/* ── 1. Full Cover Hero Banner ── */}
-      <BlogHero
-        featuredPostId={featuredPost?.id}
-        onSelectCategory={(cat) => setActiveCategory(cat || 'ALL ARTICLES')}
-      />
+      {/* Minimal Cream Editorial Header (matches / and /products) */}
+      <section
+        style={{
+          background: '#FAF7F0',
+          padding: 'calc(var(--nav-h, 72px) + 28px) 16px 18px',
+          borderBottom: '1px solid rgba(17, 17, 16, 0.08)',
+        }}
+      >
+        <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
+          <span style={{ display: 'inline-block', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#C9561E', marginBottom: '6px' }}>
+            TableTrex Guides · 22 Articles
+          </span>
+          <h1 style={{ fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)", fontWeight: 800, fontSize: 'clamp(1.75rem, 3.6vw, 2.65rem)', letterSpacing: '-0.025em', lineHeight: 1.1, color: '#111110', margin: '0 0 8px' }}>
+            Table Tennis Guides, Reviews &amp; Setups
+          </h1>
+          <p style={{ fontSize: '0.94rem', lineHeight: 1.55, color: '#5c564a', maxWidth: '640px', margin: 0 }}>
+            Direct rubber, blade, and custom racket buying guides for Indian players.
+          </p>
+        </div>
+      </section>
 
       {/* ── 2. Clean Cream #FAF7F0 Editorial Grid ── */}
       <main className="nr-page">

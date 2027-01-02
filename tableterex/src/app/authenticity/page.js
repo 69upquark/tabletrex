@@ -240,14 +240,14 @@ export default function AuthenticityPage() {
             <Link
               href="/products"
               style={{
-                background: 'rgba(255,255,255,0.1)',
-                color: '#ffffff',
+                background: '#FFFFFF',
+                color: '#111110',
                 padding: '12px 20px',
                 borderRadius: '999px',
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: '0.88rem',
                 textDecoration: 'none',
-                border: '1px solid rgba(255,255,255,0.18)',
+                border: '1px solid rgba(17,17,16,0.18)',
               }}
             >
               Browse 389 Verified SKUs →
@@ -256,13 +256,13 @@ export default function AuthenticityPage() {
               href="/price-list"
               style={{
                 background: 'transparent',
-                color: '#e7dfcf',
+                color: '#111110',
                 padding: '12px 20px',
                 borderRadius: '999px',
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: '0.88rem',
                 textDecoration: 'none',
-                border: '1px solid rgba(231,223,207,0.3)',
+                border: '1px solid rgba(17,17,16,0.22)',
               }}
             >
               View Full Price List →
@@ -275,8 +275,9 @@ export default function AuthenticityPage() {
           <div style={{ marginBottom: '16px' }}>
             <h2
               style={{
-                fontFamily: 'Playfair Display, serif',
-                fontSize: 'clamp(1.45rem, 2.8vw, 2rem)',
+                fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)",
+                fontWeight: 800,
+                fontSize: 'clamp(1.35rem, 2.8vw, 1.85rem)',
                 margin: '0 0 6px',
               }}
             >
@@ -589,13 +590,14 @@ export default function AuthenticityPage() {
             <Link
               href="/price-list"
               style={{
-                background: 'rgba(255,255,255,0.1)',
-                color: '#ffffff',
+                background: '#FFFFFF',
+                color: '#111110',
                 padding: '10px 18px',
                 borderRadius: '999px',
-                fontWeight: 600,
+                fontWeight: 700,
                 fontSize: '0.86rem',
                 textDecoration: 'none',
+                border: '1px solid rgba(17,17,16,0.18)',
               }}
             >
               View Full Price List →

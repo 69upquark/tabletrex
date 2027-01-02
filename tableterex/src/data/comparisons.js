@@ -303,14 +303,14 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You love an instant, springy speed-glue sensation on drives and smashes.',
       'You want fast rebound on compact backhand counters and blocks.',
-      'You save ₹16 and can pick extra Donic topsheet color options where stocked.',
+      'You spend ₹321 less and can pick extra Donic topsheet color options where stocked.',
     ],
     chooseRightBullets: [
       'You prioritize heavier spin rotation and precise placement over pure bounce.',
       'You want superior serve-receive predictability and resistance to incoming spin.',
       'You want Japanese-spec quality control and top-tier rubber longevity.',
     ],
-    priceNote: 'Save ₹16 with Donic Acuda S1 (Virtually Identical Price)',
+    priceNote: 'Donic Acuda S1 ₹3,079 · Fastarc G1 ₹3,400',
     faqs: [
       {
         question: 'At ~₹3,090, should I buy Donic Acuda S1 or Nittaku Fastarc G1?',
@@ -362,9 +362,9 @@ export const COMPARISON_MATCHUPS = [
     chooseRightBullets: [
       'You are building clean stroke mechanics, serves, and spin touch.',
       'You want unmatched feedback and high safety margin on blocks and pushes.',
-      'You save ₹3,144—more than enough to fund a premium rubber sheet.',
+      'You save ₹3,007—more than enough to fund a quality rubber sheet.',
     ],
-    priceNote: 'Save ₹3,144 with Donic Waldner Allplay',
+    priceNote: 'Waldner Allplay ₹2,693 · Korbel ₹5,700',
     faqs: [
       {
         question: 'Is Butterfly Korbel too fast for an improving beginner?',

@@ -637,10 +637,10 @@ export default async function CollectionPage({ params }) {
                         <span className="col-price">{product.price}</span>
                       </div>
 
-                      <span className="col-cta">
+                      <span className="col-cta" style={{ whiteSpace: 'nowrap' }}>
                         {product.inStock === false
-                          ? 'Out of Stock · Reserve →'
-                          : 'Order / View Specs →'}
+                          ? 'Out of Stock'
+                          : 'View Specs →'}
                       </span>
                     </div>
                   </Link>

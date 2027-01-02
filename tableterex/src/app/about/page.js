@@ -130,7 +130,7 @@ export default function AboutPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(aboutFaqJsonLd) }}
       />
-      <Navbar />
+      <Navbar solid />
 
       <main className="about-page">
         <div className="about-container">

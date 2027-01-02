@@ -479,23 +479,23 @@ export default function DealsPage() {
             }
             .deals-card-actions {
               flex-direction: column;
+              gap: 6px;
             }
             .deals-card-actions > * {
               width: 100%;
               justify-content: center;
+              white-space: nowrap;
+              font-size: 0.72rem;
+              padding: 9px 10px;
             }
             .deals-hero-actions {
-              flex-wrap: nowrap;
-              overflow-x: auto;
-              scrollbar-width: none;
-              padding-bottom: 4px;
-            }
-            .deals-hero-actions::-webkit-scrollbar {
-              display: none;
+              flex-wrap: wrap;
+              gap: 8px;
             }
             .deals-hero-actions > * {
-              flex: 0 0 auto;
               white-space: nowrap;
+              padding: 9px 14px;
+              font-size: 0.72rem;
             }
           }
           /* Minimal cream editorial alignment */

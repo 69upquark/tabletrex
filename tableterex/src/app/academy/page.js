@@ -357,11 +357,11 @@ export default function AcademyPage() {
               <Link
                 href="/builder"
                 style={{
-                  background: 'rgba(255,255,255,0.08)',
-                  border: '1px solid rgba(255,255,255,0.24)',
-                  color: '#f5f0e6',
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17,17,16,0.18)',
+                  color: '#111110',
                   padding: '10px 16px',
-                  borderRadius: 6,
+                  borderRadius: 999,
                   fontSize: '0.75rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',

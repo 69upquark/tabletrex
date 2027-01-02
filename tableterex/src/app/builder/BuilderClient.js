@@ -2219,59 +2219,87 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         /* Cream editorial alignment (matches / and /products) */
-        .tt-builder-page {
-          background: #FAF7F0;
-          color: #111110;
+        .tt-builder-shell,
+        .tt-builder-page,
+        .tt-builder-main,
+        .tt-builder-faq {
+          background: #FAF7F0 !important;
+          color: #111110 !important;
           overflow-x: clip;
         }
         .tt-builder-hero {
-          border-bottom: 1px solid rgba(17, 17, 16, 0.1);
+          background: #F0EBE1 !important;
+          border-bottom: 1px solid rgba(17, 17, 16, 0.1) !important;
         }
         .tt-builder-title,
         .tt-panel-title,
-        .tt-summary-title {
-          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+        .tt-summary-title,
+        .tt-faq-heading,
+        .tt-quiz-heading,
+        .tt-quiz-question,
+        .tt-step-title {
+          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif) !important;
           font-weight: 800;
           letter-spacing: -0.025em;
-          color: #111110;
+          color: #111110 !important;
         }
+        .tt-builder-subtitle,
         .tt-builder-sub,
-        .tt-builder-eyebrow {
-          color: #5c564a;
+        .tt-perk-line,
+        .tt-perk-line span {
+          color: #2b2924 !important;
         }
-        .tt-builder-eyebrow {
-          color: #C9561E;
+        .tt-perk-badge {
+          background: #C9561E !important;
+          color: #FFFFFF !important;
+        }
+        .tt-builder-eyebrow,
+        .tt-tab-kicker {
+          color: #C9561E !important;
         }
         .tt-builder-perks-card,
         .tt-mode-panel,
         .tt-picker-card,
         .tt-quiz-option,
+        .tt-quiz-card,
+        .tt-quiz-shell,
         .tt-summary-card,
         .tt-preset-chip,
         .tt-brand-pill,
-        .tt-addon-card {
-          background: #FFFFFF;
-          color: #111110;
-          border: 1px solid rgba(17, 17, 16, 0.1);
+        .tt-addon-card,
+        .tt-mode-tab,
+        .tt-faq-item {
+          background: #FFFFFF !important;
+          color: #111110 !important;
+          border: 1px solid rgba(17, 17, 16, 0.12) !important;
           border-radius: 14px;
         }
         .tt-preset-chip,
         .tt-brand-pill,
-        .tt-variant-pill {
+        .tt-variant-pill,
+        .tt-mode-tab {
           border-radius: 999px;
         }
+        .tt-mode-tab.active,
         .tt-mode-tab.is-active,
+        .tt-brand-pill.active,
         .tt-brand-pill.is-active,
+        .tt-preset-chip.active,
+        .tt-quiz-option.active,
         .tt-quiz-option.is-active {
-          background: #111110;
-          color: #FAF7F0;
-          border-color: #111110;
+          background: #111110 !important;
+          color: #FAF7F0 !important;
+          border-color: #111110 !important;
+        }
+        .tt-mode-tab.active span,
+        .tt-mode-tab.active .tt-tab-kicker {
+          color: #FAF7F0 !important;
         }
         .tt-cta-primary,
         .tt-add-btn {
-          background: #C9561E;
+          background: #C9561E !important;
           border-radius: 999px;
-          color: #FFFFFF;
+          color: #FFFFFF !important;
         }
       `}</style>
     </div>
