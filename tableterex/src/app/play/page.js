@@ -1,4 +1,4 @@
-﻿import Lobby from './Lobby';
+import Lobby from './Lobby';
 import { SITE_URL, SITE_NAME, serializeJsonLd } from '@/utils/seo';
 import './rally.css';
 import './arena.css';

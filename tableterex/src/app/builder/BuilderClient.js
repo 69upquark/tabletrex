@@ -26,7 +26,7 @@ import {
 } from '@/utils/storeStorage';
 import { captureAttribution, getAttribution, trackEvent } from '@/utils/analytics';
 
-const BRANDS = ['ALL', 'Butterfly', 'Nittaku', 'Donic', 'Tibhar'];
+const BRANDS = ['ALL', 'Butterfly', 'Nittaku', 'Donic', 'Yasaka'];
 
 const QUIZ_BUDGETS = [
   { id: 'under-5k', label: 'Under ₹5,000', sub: 'Club starter & high-value 5-ply builds' },
@@ -688,7 +688,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                       type="search"
                       value={bladeSearch}
                       onChange={(e) => setBladeSearch(e.target.value)}
-                      placeholder="Search Butterfly, Nittaku, Donic, Tibhar blades..."
+                      placeholder="Search Butterfly, Nittaku, Donic, Yasaka blades..."
                       className="tt-search-input"
                       aria-label="Search blades"
                     />
@@ -754,7 +754,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
                       type="search"
                       value={fhSearch}
                       onChange={(e) => setFhSearch(e.target.value)}
-                      placeholder="Search Tenergy 05, Dignics 09C, Fastarc G-1, MX-P..."
+                      placeholder="Search Tenergy 05, Dignics 09C, Fastarc G-1, Rakza 7..."
                       className="tt-search-input"
                       aria-label="Search forehand rubbers"
                     />

@@ -28,6 +28,9 @@ const COMPARISON_SLUGS = [
   'xiom-vega-europe-vs-butterfly-rozena',
   'yinhe-big-dipper-v-vs-dhs-hurricane-3-neo',
   'saviga-388d-ox-vs-dawei-388d-1-ox',
+  'fastarc-g1-vs-rakza-7',
+  'fastarc-c1-vs-fastarc-g1',
+  'rakza-7-vs-rakza-7-soft',
 ];
 
 const CITY_SLUGS = [
@@ -123,6 +126,18 @@ export default function sitemap() {
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.75,
+    },
+    {
+      url: `${SITE_URL}/review`,
+      lastModified,
+      changeFrequency: 'weekly',
+      priority: 0.75,
+    },
+    {
+      url: `${SITE_URL}/track`,
+      lastModified,
+      changeFrequency: 'monthly',
+      priority: 0.65,
     },
     {
       url: `${SITE_URL}/contact`,

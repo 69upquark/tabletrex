@@ -54,7 +54,7 @@ const VERIFICATION_POINTS = [
     step: '02',
     title: 'Original Manufacturer Barcode & Serial',
     detail:
-      'Japanese and European blades (Butterfly, Nittaku, Donic, Tibhar) include laser-etched blade serial codes, factory batch stickers, and matching box barcodes. You can verify serial formatting directly against brand packaging records.',
+      'Japanese and European blades (Butterfly, Nittaku, Donic, Yasaka) include laser-etched blade serial codes, factory batch stickers, and matching box barcodes. You can verify serial formatting directly against brand packaging records.',
   },
   {
     step: '03',
@@ -216,7 +216,7 @@ export default function AuthenticityPage() {
               color: 'rgba(245, 239, 227, 0.85)',
             }}
           >
-            Every Butterfly, Nittaku, Donic, Tibhar, Stiga, and DHS blade or rubber sheet shipped from
+            Every Butterfly, Nittaku, Donic, Yasaka, Stiga, and DHS blade or rubber sheet shipped from
             our Pune workshop is 100% genuine factory-imported inventory—verified with unedited
             pre-dispatch WhatsApp photos, GST tax invoices, and Insured Pan-India Express
             Shipping.
@@ -455,7 +455,7 @@ export default function AuthenticityPage() {
                 Verified Distribution Channels
               </h3>
               <p style={{ margin: 0, fontSize: '0.88rem', lineHeight: 1.6, opacity: 0.85 }}>
-                Fresh weekly factory-imported batches of Butterfly, Nittaku, Donic, Tibhar, Stiga &amp;
+                Fresh weekly factory-imported batches of Butterfly, Nittaku, Donic, Yasaka, Stiga &amp;
                 DHS with zero stale warehouse stock.
               </p>
             </div>

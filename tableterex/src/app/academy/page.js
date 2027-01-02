@@ -278,7 +278,7 @@ export default function AcademyPage() {
             </h1>
             <p className="acad-hero-copy">
               Equip your coaching hall, school sports department, or corporate club with
-              100% genuine Butterfly, Nittaku, Donic, and Tibhar gear. Calculate instant
+              100% genuine Butterfly, Nittaku, Donic, and Yasaka gear. Calculate instant
               volume rebates below and dispatch with Insured Pan-India Express
               Shipping.
             </p>

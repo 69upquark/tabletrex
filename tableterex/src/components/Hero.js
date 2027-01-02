@@ -13,7 +13,7 @@ const SLIDES = [
     line2: 'ONLINE SHOP',
     metaTopLeft: 'Direct INR Prices',
     metaTopRight: 'GST Inclusive',
-    metaBottom: 'Assembly Available · ₹200 Flat Pan-India Dispatch',
+    metaBottom: 'Assembly Available · ₹150 Flat Pan-India Dispatch',
     offerLabel: 'READY',
     offerNum: '20',
     offerUnitTop: 'PRO',

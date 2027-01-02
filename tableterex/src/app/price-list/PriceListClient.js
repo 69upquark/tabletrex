@@ -949,7 +949,7 @@ export default function PriceListClient() {
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search any SKU (e.g. Viscaria, Tenergy 05, Rakza 7, MX-P, 3-Star)..."
+                placeholder="Search any SKU (e.g. Viscaria, Tenergy 05, Rakza 7, Fastarc G1, 3-Star)..."
                 className="pl-search-input"
               />
             </div>

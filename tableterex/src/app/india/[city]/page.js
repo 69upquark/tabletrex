@@ -46,7 +46,7 @@ function getCityJsonLd(city, products) {
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
       name: `Table Tennis Equipment in ${city.name}, ${city.state} | ${SITE_NAME}`,
-      description: `Buy genuine table tennis blades, rubbers & rackets across 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe & more) in ${city.name} with ${city.deliveryEta} delivery and insured express shipping from Pune.`,
+      description: `Buy genuine table tennis blades, rubbers & rackets across 20 global brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe & more) in ${city.name} with ${city.deliveryEta} delivery and insured express shipping from Pune.`,
       inLanguage: 'en-IN',
       dateModified: '2026-12-20T12:00:00.000Z',
       isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -134,7 +134,7 @@ export async function generateMetadata({ params }) {
 
   const canonicalPath = `/india/${city.slug}`;
   const title = `Table Tennis Rackets, Blades & Rubbers in ${city.name} — ${city.deliveryEta}`;
-  const description = `Shop 100% genuine Butterfly, Nittaku, Donic & Tibhar table tennis gear in ${city.name}, ${city.state}. ${city.deliveryEta} dispatch from Pune with Insured Pan-India Express Shipping & free VOC-free bat assembly.`;
+  const description = `Shop 100% genuine Butterfly, Nittaku, Donic & Yasaka table tennis gear in ${city.name}, ${city.state}. ${city.deliveryEta} dispatch from Pune with Insured Pan-India Express Shipping & free VOC-free bat assembly.`;
 
   return {
     title,

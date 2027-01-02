@@ -51,7 +51,7 @@ export const metadata = {
     'butterfly price list india',
     'donic rubber price list india',
     'nittaku blade price india',
-    'tibhar table tennis price india',
+    'yasaka table tennis price india',
     'yasaka rakza 7 price list india',
     'victas v15 extra price india',
     'andro rasanter price india',

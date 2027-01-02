@@ -864,7 +864,7 @@ export default function CompareInteractiveClient() {
                 id="compare-right-search"
                 type="search"
                 className="cmp-input"
-                placeholder="Search Dignics, Fastarc, MX-P, Donic..."
+                placeholder="Search Dignics, Fastarc, Rakza, Donic..."
                 value={rightSearch}
                 onChange={(e) => setRightSearch(e.target.value)}
               />

@@ -85,7 +85,7 @@ const ABOUT_FAQS = [
     id: 'what-is-tabletrex',
     question: 'What is TableTrex (tabletrex.in)?',
     answer:
-      'TableTrex (tabletrex.in) is an Indian specialist table tennis equipment store and assembly workshop headquartered in Pune, Maharashtra. Dedicated exclusively to competitive table tennis sporting goods, TableTrex supplies Butterfly, Nittaku, Donic, Tibhar, and Looop rackets, blades, rubbers, and ITTF 40+ 3-star balls across India.',
+      'TableTrex (tabletrex.in) is an Indian specialist table tennis equipment store and assembly workshop headquartered in Pune, Maharashtra. Dedicated exclusively to competitive table tennis sporting goods, TableTrex supplies Butterfly, Nittaku, Donic, Yasaka, and 16 more brands of rackets, blades, rubbers, and ITTF 40+ 3-star balls across India.',
   },
   {
     id: 'genuine-products',
@@ -183,7 +183,7 @@ export default function AboutPage() {
               </p>
               <p className="about-story-para">
                 From our workshop in Pune, Maharashtra, TableTrex brings together 461+ pro SKUs across 21
-                global brands—Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. Every order includes
+                global brands—Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. Every order includes
                 pre-dispatch hologram photo verification, free VOC-free gluing &amp; edge taping, GST tax
                 invoices, and insured pan-India express delivery.
               </p>
@@ -254,7 +254,7 @@ export default function AboutPage() {
             <h2 className="about-workshop-title">ACADEMIES, SCHOOLS &amp; CLUB BULK INQUIRY</h2>
             <p className="about-workshop-sub">
               Running a coaching center, school sports program, or district club? Unlock institutional MOQ slabs,
-              GSTIN tax invoicing, and complimentary workshop assembly across Butterfly, Nittaku, Donic, Tibhar, and Looop.
+              GSTIN tax invoicing, and complimentary workshop assembly across Butterfly, Nittaku, Donic, Yasaka, and Looop.
             </p>
 
             <div className="about-workshop-steps" style={{ marginBottom: '32px' }}>
@@ -381,7 +381,7 @@ export default function AboutPage() {
               READY TO UPGRADE YOUR <span>GAME?</span>
             </h2>
             <p className="about-cta-sub">
-              Browse our 461+ pro SKUs across 21 global brands including Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM & DHS, or message our Pune
+              Browse our 389 genuine SKUs across 20 global brands including Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM &amp; DHS, or message our Pune
               workshop directly for setup advice.
             </p>
             <div className="about-cta-btns">

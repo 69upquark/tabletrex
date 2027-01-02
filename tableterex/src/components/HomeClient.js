@@ -158,7 +158,7 @@ const TRUST_ITEMS = [
     sub: 'ITTF-approved table tennis blades & rubbers with live WhatsApp verification photos before dispatch from Pune.',
   },
   {
-    title: '₹200 Flat Shipping India',
+    title: '₹150 Flat Shipping India',
     sub: '4–5 day insured Pan-India delivery from Pune to Mumbai, Bengaluru, Delhi & beyond.',
   },
   {
