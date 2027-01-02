@@ -10,7 +10,7 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Rackets India Price',
     h1: 'Table Tennis Rackets & Match Bats at Best Prices in India',
     description:
-      'Shop authentic pre-assembled Butterfly, Donic, and Tibhar table tennis rackets in India at direct INR prices. Ready-to-play bats for school, club, and tournament players.',
+      'Shop authentic pre-assembled Butterfly, Donic, and Yasaka table tennis rackets in India at direct INR prices. Ready-to-play bats for school, club, and tournament players.',
     keywords: [
       'table tennis racket price in india',
       'best table tennis bat india',
@@ -49,18 +49,18 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Rubbers India Price',
     h1: 'Pro Table Tennis Rubbers Online in India — Spin, Speed & Control Sheets',
     description:
-      'Buy 100% genuine Butterfly Tenergy & Dignics, Nittaku Fastarc G-1, Donic Bluestorm, and Tibhar Evolution MX-P & Hybrid K3 table tennis rubbers in India with fast Pan-India dispatch.',
+      'Buy 100% genuine Butterfly Tenergy & Dignics, Nittaku Fastarc G-1, Donic Bluestorm, and Yasaka Rakza 7 & Hybrid K3 table tennis rubbers in India with fast Pan-India dispatch.',
     keywords: [
       'table tennis rubbers india',
       'butterfly tenergy 05 price india',
       'butterfly dignics 09c india',
       'nittaku fastarc g1 price india',
-      'tibhar evolution mxp india',
+      'Yasaka evolution mxp india',
       'donic bluestorm india',
     ],
     filterCategory: 'Rubbers',
     intro: [
-      'Selecting the right table tennis rubber transforms your topspin arc, counter-loop stability, and short-game touch. TableTrex stocks 90+ ITTF-approved inverted, tacky-hybrid, short-pips, long-pips, and anti-spin sheets from Butterfly (Tenergy 05, Tenergy 64, Dignics 05, Dignics 09C, Flextra, Feint Long), Nittaku (Fastarc G-1, Fastarc C-1, Hammond Z2), Donic (Bluestorm Z1/Z2/Z3/Pro), and Tibhar (Evolution MX-P, MX-D, Hybrid K3).',
+      'Selecting the right table tennis rubber transforms your topspin arc, counter-loop stability, and short-game touch. TableTrex stocks 90+ ITTF-approved inverted, tacky-hybrid, short-pips, long-pips, and anti-spin sheets from Butterfly (Tenergy 05, Tenergy 64, Dignics 05, Dignics 09C, Flextra, Feint Long), Nittaku (Fastarc G-1, Fastarc C-1, Hammond Z2), Donic (Bluestorm Z1/Z2/Z3/Pro), and Yasaka (Evolution MX-P, MX-D, Hybrid K3).',
       'All rubber sheets are stored in climate-controlled inventory to preserve factory sponge elasticity and booster tension, and every order includes complimentary precision VOC-free water-based blade assembly if paired with a blade in the same order.',
     ],
     faqs: [
@@ -72,7 +72,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Which table tennis rubbers are best for intermediate players upgrading in India?',
         answer:
-          'Nittaku Fastarc G-1, Donic Bluestorm Z2/Z3, and Tibhar Evolution FX-S or EL-S provide pro-grade German/Japanese spin with higher forgiveness and longer topsheet durability at a noticeably lower price than flagship Dignics sheets.',
+          'Nittaku Fastarc G-1, Donic Bluestorm Z2/Z3, and Yasaka Evolution FX-S or EL-S provide pro-grade German/Japanese spin with higher forgiveness and longer topsheet durability at a noticeably lower price than flagship Dignics sheets.',
       },
       {
         question: 'Does TableTrex offer free rubber pasting on blades?',
@@ -88,7 +88,7 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Blades India Price',
     h1: 'Table Tennis Blades Online in India — All-Wood & Carbon Frames',
     description:
-      'Explore 100+ genuine Butterfly, Nittaku, Donic, and Tibhar table tennis blades in India. Shop Viscaria, Timo Boll ALC, Primorac, Nittaku Acoustic, and Tibhar Samsonov blades.',
+      'Explore 100+ genuine Butterfly, Nittaku, Donic, and Yasaka table tennis blades in India. Shop Viscaria, Timo Boll ALC, Primorac, Nittaku Acoustic, and Yasaka Samsonov blades.',
     keywords: [
       'table tennis blades india',
       'butterfly viscaria price india',
@@ -99,14 +99,14 @@ export const SEO_COLLECTIONS = [
     ],
     filterCategory: 'Blades',
     intro: [
-      'Your blade defines the dwell time, vibration feedback, and sweet-spot size of your entire racket. Our curated Blades collection spans classic 5-ply and 7-ply all-wood frames like Butterfly Primorac, Nittaku Acoustic, Nittaku Violin, and Tibhar Samsonov Stratus Powerwood through tournament-standard Arylate-Carbon and ZLC blades including Butterfly Viscaria, Timo Boll series, and Donic Original True Carbon.',
+      'Your blade defines the dwell time, vibration feedback, and sweet-spot size of your entire racket. Our curated Blades collection spans classic 5-ply and 7-ply all-wood frames like Butterfly Primorac, Nittaku Acoustic, Nittaku Violin, and Yasaka Samsonov Stratus Powerwood through tournament-standard Arylate-Carbon and ZLC blades including Butterfly Viscaria, Timo Boll series, and Donic Original True Carbon.',
       'Indian academies and competitive players rely on verified weight consistency and authentic Japanese/German ply craftsmanship. Each blade listing specifies grip styles (FL Flared, ST Straight, AN Anatomic) and exact rupee pricing with direct Pan-India insured shipping.',
     ],
     faqs: [
       {
         question: 'Should an intermediate Indian club player choose an all-wood blade or a carbon blade?',
         answer:
-          'If you are still refining loop mechanics and touch control, a 5-ply or 7-ply all-wood blade such as Butterfly Primorac, Nittaku Acoustic, or Tibhar Stratus Powerwood builds superior ball feel. Inner-carbon or ALC blades like Viscaria suit players with established strokes seeking faster mid-distance pace.',
+          'If you are still refining loop mechanics and touch control, a 5-ply or 7-ply all-wood blade such as Butterfly Primorac, Nittaku Acoustic, or Butterfly Petr Korbel builds superior ball feel. Inner-carbon or ALC blades like Viscaria suit players with established strokes seeking faster mid-distance pace.',
       },
       {
         question: 'What handle grip should I select — FL (Flared) or ST (Straight)?',
@@ -116,7 +116,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Are all blades on TableTrex guaranteed authentic?',
         answer:
-          'Yes. Every Butterfly, Nittaku, Donic, and Tibhar blade is sourced through verified distribution channels in original manufacturer boxes with serial/holographic verification.',
+          'Yes. Every Butterfly, Nittaku, Donic, and Yasaka blade is sourced through verified distribution channels in original manufacturer boxes with serial/holographic verification.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -127,7 +127,7 @@ export const SEO_COLLECTIONS = [
     title: 'ITTF 3-Star Table Tennis Balls India',
     h1: 'ITTF 3-Star Table Tennis Balls & Training Packs in India',
     description:
-      'Buy ITTF-approved 40+ ABS 3-star match balls and multi-ball academy training packs from Nittaku, Butterfly, Donic, and Tibhar in India at direct INR prices.',
+      'Buy ITTF-approved 40+ ABS 3-star match balls and multi-ball academy training packs from Nittaku, Butterfly, Donic, and Yasaka in India at direct INR prices.',
     keywords: [
       'table tennis balls 3 star india',
       'nittaku 3 star premium balls india',
@@ -137,7 +137,7 @@ export const SEO_COLLECTIONS = [
     ],
     filterCategory: 'Plastic Balls',
     intro: [
-      'Modern ABS 40+ plastic balls require uniform roundness, seam consistency, and crisp bounce to match official tournament conditions. TableTrex carries ITTF-approved 3-star match balls including Nittaku 3-Star Premium 40+ (Made in Japan), Butterfly 3-Star R40+, Donic Schildkröt 3* 40+, and Tibhar competition balls.',
+      'Modern ABS 40+ plastic balls require uniform roundness, seam consistency, and crisp bounce to match official tournament conditions. TableTrex carries ITTF-approved 3-star match balls including Nittaku 3-Star Premium 40+ (Made in Japan), Butterfly 3-Star R40+, Donic Schildkröt 3* 40+, and Yasaka competition balls.',
       'For coaching academies, schools, and robot multi-ball drills across India, we also stock cost-effective 1-star and training coach packs from Donic and Butterfly that maintain predictable spin response session after session without cracking prematurely.',
     ],
     faqs: [
@@ -160,7 +160,7 @@ export const SEO_COLLECTIONS = [
     title: 'Butterfly Table Tennis India Price',
     h1: 'Butterfly Table Tennis Equipment India — Blades, Rubbers & Bats',
     description:
-      'Shop 100+ genuine Butterfly Japan table tennis products in India: Tenergy 05, Dignics 09C, Viscaria, Timo Boll blades, RDJ series rackets & Flextra rubbers at discounted prices.',
+      'Shop 100+ genuine Butterfly Japan table tennis products in India: Tenergy 05, Dignics 09C, Viscaria, Timo Boll blades, RDJ series rackets & Flextra rubbers at direct GST-inclusive INR prices.',
     keywords: [
       'butterfly table tennis india',
       'butterfly table tennis racket price india',
@@ -265,7 +265,7 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Rackets Under ₹2,000 India',
     h1: 'Best Table Tennis Rackets, Blades & Rubbers Under ₹2,000 in India',
     description:
-      'Discover the best genuine Butterfly, Donic, Tibhar, and Nittaku table tennis bats, blades, and rubbers under ₹2,000 in India. Ideal for beginners, schools, and club upgrades.',
+      'Discover the best genuine Butterfly, Donic, and Nittaku table tennis bats, blades, and rubbers under ₹2,000 in India. Ideal for beginners, schools, and club upgrades.',
     keywords: [
       'best table tennis racket under 2000 india',
       'table tennis bat under 1000 india',
@@ -276,8 +276,8 @@ export const SEO_COLLECTIONS = [
     maxPrice: 2000,
     allowedCategories: ['Ready Bats', 'Blades', 'Rubbers'],
     intro: [
-      'You do not need to spend ₹10,000+ to play with authentic ITTF-brand equipment in India. This value-focused collection gathers every genuine pre-assembled racket, wood blade, and rubber sheet priced at or under ₹2,000 across Butterfly, Donic, Tibhar, Nittaku, and Looop.',
-      'Highlights include Butterfly RDJ S1/S2/S3 bats starting under ₹950, Donic Persson & Waldner Exclusive blades under ₹1,700, Tibhar Champ blades, Butterfly Flextra and Tackiness Chop rubbers, and Nittaku Flyatt Soft—giving students, recreational players, and budget-conscious academies authentic gear with direct INR pricing.',
+      'You do not need to spend ₹10,000+ to play with authentic ITTF-brand equipment in India. This value-focused collection gathers every genuine pre-assembled racket, wood blade, and rubber sheet priced at or under ₹2,000 across Butterfly, Donic, Nittaku, and Looop.',
+      'Highlights include Butterfly RDJ S1/S2/S3 bats starting under ₹950, Donic Persson & Waldner Exclusive blades under ₹1,700 Champ blades, Butterfly Flextra and Tackiness Chop rubbers, and Nittaku Flyatt Soft—giving students, recreational players, and budget-conscious academies authentic gear with direct INR pricing.',
     ],
     faqs: [
       {
@@ -288,7 +288,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Can I build a custom blade + rubber setup on a tight budget?',
         answer:
-          'Yes. Pairing a sub-₹1,700 wood blade such as Donic Persson Exclusive or Tibhar Champ with control rubbers like Butterfly Flextra (₹1,233) or Nittaku Flyatt Soft (₹1,799) keeps your total custom bat affordable while allowing future rubber upgrades.',
+          'Yes. Pairing a sub-₹1,700 wood blade such as Donic Persson Exclusive or Yasaka Champ with control rubbers like Butterfly Flextra (₹1,233) or Nittaku Flyatt Soft (₹1,799) keeps your total custom bat affordable while allowing future rubber upgrades.',
       },
       {
         question: 'How does TableTrex ship orders in this collection across India?',
@@ -362,7 +362,7 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Rubbers',
     maxPrice: 2500,
     intro: [
-      'Upgrading to a custom blade + rubber racket does not require ₹6,000+ flagship sheets on both wings. This collection curates every genuine Butterfly, Nittaku, Donic, and Tibhar rubber sheet priced at or under ₹2,500—covering classic Butterfly Sriver/EL/FX, Flextra, Tackiness Chop, Feint Long II/III, Nittaku Fastarc S1, Flyatt Soft, Hurricane 3, and Donic Liga/Vario/Spike pips.',
+      'Upgrading to a custom blade + rubber racket does not require ₹6,000+ flagship sheets on both wings. This collection curates every genuine Butterfly, Nittaku, Donic, and Yasaka rubber sheet priced at or under ₹2,500—covering classic Butterfly Sriver/EL/FX, Flextra, Tackiness Chop, Feint Long II/III, Nittaku Fastarc S1, Flyatt Soft, Hurricane 3, and Donic Liga/Vario/Spike pips.',
       'Pair any two rubbers from this tier with an all-wood blade and our Pune workshop will assemble, seal, pressure-roll, and flush-trim your racket for free with VOC-free water-based glue and protective edge tape.',
     ],
     faqs: [
@@ -392,7 +392,7 @@ export const SEO_COLLECTIONS = [
     title: 'Carbon Table Tennis Blades India',
     h1: 'Carbon Table Tennis Blades in India — ALC, ZLC & Composite Frames',
     description:
-      'Shop 60+ genuine carbon table tennis blades in India: Butterfly Viscaria, Timo Boll ALC/ZLC, Fan Zhendong ALC, Harimoto Innerforce, Nittaku Acoustic Carbon & Tibhar Krypto Carbon.',
+      'Shop 60+ genuine carbon table tennis blades in India: Butterfly Viscaria, Timo Boll ALC/ZLC, Fan Zhendong ALC, Harimoto Innerforce, Nittaku Acoustic Carbon & Yasaka Krypto Carbon.',
     keywords: [
       'carbon table tennis blade india',
       'butterfly viscaria alc price india',
@@ -402,8 +402,8 @@ export const SEO_COLLECTIONS = [
     ],
     filterCategory: 'Blades',
     intro: [
-      'Composite carbon blades expand the sweet spot, sharpen counter-loop trajectory, and deliver crisp energy transfer away from the table. Our Carbon Blades collection brings together over 60 authentic Arylate-Carbon (ALC), Zylon-Carbon (ZLC), Super ALC/ZLC, CNF, and Inner-Carbon frames from Butterfly, Nittaku, Donic, and Tibhar.',
-      'Whether you want outer-carbon precision like Butterfly Viscaria and Timo Boll ALC, inner-carbon dwell time like Harimoto Innerforce ALC and Nittaku Acoustic Carbon Inner, or high-value frames like Donic Testra Carbon and Tibhar Carbon Shot, every blade ships with pre-dispatch hologram photo verification and free VOC-free assembly when ordered with rubbers.',
+      'Composite carbon blades expand the sweet spot, sharpen counter-loop trajectory, and deliver crisp energy transfer away from the table. Our Carbon Blades collection brings together over 60 authentic Arylate-Carbon (ALC), Zylon-Carbon (ZLC), Super ALC/ZLC, CNF, and Inner-Carbon frames from Butterfly, Nittaku, Donic, and Yasaka.',
+      'Whether you want outer-carbon precision like Butterfly Viscaria and Timo Boll ALC, inner-carbon dwell time like Harimoto Innerforce ALC and Nittaku Acoustic Carbon Inner, or high-value frames like Donic Testra Carbon and Butterfly Korbel, every blade ships with pre-dispatch hologram photo verification and free VOC-free assembly when ordered with rubbers.',
     ],
     faqs: [
       {
@@ -414,7 +414,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'What is the most affordable genuine carbon blade on TableTrex?',
         answer:
-          'Donic Testra Carbon (₹2,116) and Tibhar Carbon Shot (₹2,408) offer lightweight carbon stability at entry-friendly pricing, while Nittaku Flyatt Carbon (₹3,492) and Donic Persson Carbotec (₹3,850) step up mid-range pace.',
+          'Donic Testra Carbon (₹2,116) and Butterfly Korbel (₹2,408) offer lightweight carbon stability at entry-friendly pricing, while Nittaku Flyatt Carbon (₹3,492) and Donic Persson Carbotec (₹3,850) step up mid-range pace.',
       },
       {
         question: 'Does TableTrex verify Butterfly and Nittaku carbon blades before shipping?',
@@ -436,7 +436,7 @@ export const SEO_COLLECTIONS = [
     title: 'Table Tennis Glue & Cleaners India',
     h1: 'Table Tennis Glue, Rubber Cleaners, Edge Tapes & Care Accessories',
     description:
-      'Shop ITTF-compliant VOC-free table tennis glues, rubber cleaners, protective films, edge tapes, grip tapes, and rolling pins from Butterfly, Donic, Nittaku, and Tibhar in India.',
+      'Shop ITTF-compliant VOC-free table tennis glues, rubber cleaners, protective films, edge tapes, grip tapes, and rolling pins from Butterfly, Donic, Nittaku, and Yasaka in India.',
     keywords: [
       'table tennis glue voc free india',
       'butterfly free chack ii india',
@@ -446,24 +446,24 @@ export const SEO_COLLECTIONS = [
     ],
     filterCategory: 'Care & Glue',
     intro: [
-      'Proper maintenance doubles the spin lifespan of high-tension table tennis rubbers and protects expensive blade edges from table chips. TableTrex stocks 35+ authentic care essentials—including Butterfly Free Chack II, Donic Vario Clean & Formula Pro, Tibhar Clean Fix VOC-free water-based glues, rubber cleaners, sponges, protective adhesive films, grip tapes, and side edge tapes.',
+      'Proper maintenance doubles the spin lifespan of high-tension table tennis rubbers and protects expensive blade edges from table chips. TableTrex stocks 35+ authentic care essentials—including Butterfly Free Chack II, Donic Vario Clean & Formula Pro Clean Fix VOC-free water-based glues, rubber cleaners, sponges, protective adhesive films, grip tapes, and side edge tapes.',
       'Whether you are a player maintaining your daily match bat or a Pune/Delhi/Mumbai academy re-gluing dozens of student rackets, every care accessory ships pan-India from Pune at direct INR pricing with insured express courier rates confirmed at checkout.',
     ],
     faqs: [
       {
         question: 'Are all glues stocked on TableTrex VOC-free and ITTF-legal?',
         answer:
-          'Yes. Butterfly Free Chack II, Donic Vario Clean, Donic Formula Pro, and Tibhar Clean Fix / Power Glue are modern water-based VOC-free latex adhesives safe for tension sponges and legal for ITTF tournaments.',
+          'Yes. Butterfly Free Chack II, Donic Vario Clean, Donic Formula Pro, and Yasaka Clean Fix / Power Glue are modern water-based VOC-free latex adhesives safe for tension sponges and legal for ITTF tournaments.',
       },
       {
         question: 'How should I clean my table tennis rubbers after practice?',
         answer:
-          'Spray 1–2 pumps of a VOC-free cleaner like Butterfly Rubber Cleaner Set, Donic Bio Clean, or Tibhar Rubber Cleaner VOC Free onto the sheet, wipe gently with a clean sponge, let air-dry, and apply a protective film.',
+          'Spray 1–2 pumps of a VOC-free cleaner like Butterfly Rubber Cleaner Set, Donic Bio Clean, or Yasaka Rubber Cleaner VOC Free onto the sheet, wipe gently with a clean sponge, let air-dry, and apply a protective film.',
       },
       {
         question: 'Do you stock 50m academy rolls of edge tape and 500ml bulk glue?',
         answer:
-          'Yes. Academies can order 500ml bulk bottles of Butterfly Free Chack, Donic Vario Clean, and Tibhar Clean Fix alongside 50-meter Donic and Tibhar edge tape rolls directly online or via our Academy Bulk desk.',
+          'Yes. Academies can order 500ml bulk bottles of Butterfly Free Chack, Donic Vario Clean, and Yasaka Clean Fix alongside 50-meter Donic and Yasaka edge tape rolls directly online or via our Academy Bulk desk.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -643,7 +643,7 @@ export const SEO_COLLECTIONS = [
     title: 'Donic Waldner Bats & Blades India | TableTrex',
     h1: 'Donic Waldner Series Bats & Blades in India — Entry to World Champion',
     description:
-      'Shop genuine Donic Waldner 400 to 5000 pre-assembled rackets plus Donic Waldner Allplay, Exclusive, Off 2016, Legend Carbon & World Champion Off blades in India at .',
+      'Shop genuine Donic Waldner 400 to 5000 pre-assembled rackets plus Donic Waldner Allplay, Exclusive, Off 2016, Legend Carbon & World Champion Off blades in India.',
     keywords: [
       'donic waldner racket price india',
       'donic waldner 1000 vs 3000 vs 5000',
@@ -682,25 +682,25 @@ export const SEO_COLLECTIONS = [
     title: 'Best All-Wood Control TT Blades India Price | TableTrex',
     h1: 'Best All-Wood & Control Table Tennis Blades in India',
     description:
-      'Shop 35+ authentic 5-ply & 7-ply all-wood table tennis blades in India: Butterfly Primorac, Korbel, Nittaku Acoustic, Violin, Donic Waldner Allplay & Tibhar Stratus Powerwood.',
+      'Shop 35+ authentic 5-ply & 7-ply all-wood table tennis blades in India: Butterfly Primorac, Korbel, Nittaku Acoustic, Violin, Donic Waldner Allplay & Butterfly Petr Korbel.',
     keywords: [
       'all wood table tennis blade india',
       'butterfly primorac fl price india',
       'butterfly petr korbel india',
       'nittaku acoustic blade price india',
-      'tibhar stratus powerwood india',
+      'Butterfly Petr Korbel india',
       'best control table tennis blade',
     ],
     filterCategory: 'Blades',
     intro: [
       'Coaches across Pune, Mumbai, Bengaluru, and Delhi overwhelmingly recommend all-wood blades for developing clean stroke mechanics, crisp spin generation, and predictable short-game touch. Unlike stiff outer-carbon frames, 5-ply and 7-ply all-wood blades flex slightly upon impact, giving players longer dwell time to brush the ball and feel subtle spin variations.',
-      'Our curated All-Wood & Control collection brings together iconic tournament benchmarks—Butterfly Primorac FL (₹3,879), Butterfly Korbel (₹5,837), Nittaku Acoustic FL (₹8,985), Nittaku Violin FL (₹7,488), Donic Waldner Allplay (₹2,693), and Tibhar Samsonov Stratus Powerwood (₹3,625)—alongside budget club favorites like Donic Appelgren Exclusive (₹1,682).',
+      'Our curated All-Wood & Control collection brings together iconic tournament benchmarks—Butterfly Primorac FL (₹3,879), Butterfly Korbel (₹5,837), Nittaku Acoustic FL (₹8,985), Nittaku Violin FL (₹7,488), Donic Waldner Allplay (₹2,693), and Yasaka Samsonov Stratus Powerwood (₹3,625)—alongside budget club favorites like Donic Appelgren Exclusive (₹1,682).',
     ],
     faqs: [
       {
         question: 'Which all-wood blade is best for intermediate topspin players in India?',
         answer:
-          'Butterfly Primorac FL (₹3,879), Tibhar Samsonov Stratus Powerwood (₹3,625), and Butterfly Korbel (₹5,837) are timeless 5-ply offensive-allround benchmarks that provide generous spin arc and enough speed to win rallies without sacrificing control.',
+          'Butterfly Primorac FL (₹3,879) Samsonov Stratus Powerwood (₹3,625), and Butterfly Korbel (₹5,837) are timeless 5-ply offensive-allround benchmarks that provide generous spin arc and enough speed to win rallies without sacrificing control.',
       },
       {
         question: 'Why are Nittaku Acoustic and Nittaku Violin so prized by players?',
@@ -737,24 +737,24 @@ export const SEO_COLLECTIONS = [
       'table tennis blades under 4000 india',
       'budget carbon table tennis blade india',
       'butterfly blade under 5000',
-      'tibhar blade under 5000 india',
+      'Yasaka blade under 5000 india',
       'donic blade price india',
     ],
     filterCategory: 'Blades',
     intro: [
-      'You do not need to spend ₹12,000+ to play with a tournament-capable custom table tennis blade. With direct TableTrex INR pricing, over 30 genuine Butterfly, Nittaku, Donic, and Tibhar blades fall under ₹5,000—spanning entry all-wood frames, intermediate 5-ply loopers, and genuine carbon composite blades.',
-      'Standout picks under ₹5,000 include Butterfly Primorac FL (₹3,879), Butterfly Mizutani Jun Major FL (₹4,834), Tibhar Samsonov Stratus Powerwood (₹3,625), Donic Waldner Legend Carbon (₹4,281), Nittaku Flyatt Carbon (₹3,492), and Donic Testra Carbon (₹2,116). Every blade ships across India from Pune via insured express courier with complimentary VOC-free assembly when paired with rubbers.',
+      'You do not need to spend ₹12,000+ to play with a tournament-capable custom table tennis blade. With direct TableTrex INR pricing, over 30 genuine Butterfly, Nittaku, Donic, and Yasaka blades fall under ₹5,000—spanning entry all-wood frames, intermediate 5-ply loopers, and genuine carbon composite blades.',
+      'Standout picks under ₹5,000 include Butterfly Primorac FL (₹3,879), Butterfly Mizutani Jun Major FL (₹4,834) Samsonov Stratus Powerwood (₹3,625), Donic Waldner Legend Carbon (₹4,281), Nittaku Flyatt Carbon (₹3,492), and Donic Testra Carbon (₹2,116). Every blade ships across India from Pune via insured express courier with complimentary VOC-free assembly when paired with rubbers.',
     ],
     faqs: [
       {
         question: 'Which are the top all-round and offensive blades under ₹5,000 in India?',
         answer:
-          'Butterfly Primorac FL (₹3,879), Tibhar Samsonov Stratus Powerwood (₹3,625), and Donic Waldner Allplay (₹2,693) lead for spin and control, while Butterfly Mizutani Jun Major FL (₹4,834) and Donic Waldner Off 2016 (₹3,609) add extra offensive punch.',
+          'Butterfly Primorac FL (₹3,879) Samsonov Stratus Powerwood (₹3,625), and Donic Waldner Allplay (₹2,693) lead for spin and control, while Butterfly Mizutani Jun Major FL (₹4,834) and Donic Waldner Off 2016 (₹3,609) add extra offensive punch.',
       },
       {
         question: 'Can I buy a genuine carbon blade under ₹5,000 on TableTrex?',
         answer:
-          'Yes—Donic Testra Carbon (₹2,116), Tibhar Carbon Shot (₹2,408), Nittaku Flyatt Carbon (₹3,492), Donic Waldner Legend Carbon (₹4,281), Donic Whiper Inner/Outer Carbon (₹4,328), and Tibhar Samsonov Carbon (₹4,850) are all under ₹5,000.',
+          'Yes—Donic Testra Carbon (₹2,116) Carbon Shot (₹2,408), Nittaku Flyatt Carbon (₹3,492), Donic Waldner Legend Carbon (₹4,281), Donic Whiper Inner/Outer Carbon (₹4,328), and Yasaka Samsonov Carbon (₹4,850) are all under ₹5,000.',
       },
       {
         question: 'How are blades under ₹5,000 shipped across India?',
@@ -776,25 +776,25 @@ export const SEO_COLLECTIONS = [
       'best table tennis bat under 1500',
       'butterfly addoy 1000 price india',
       'donic waldner 800 bat india',
-      'tibhar samsonov powergrip india',
-      'tibhar champ blade price',
+      'Yasaka samsonov powergrip india',
+      'Yasaka champ blade price',
     ],
     maxPrice: 1500,
     allowedCategories: ['Ready Bats', 'Blades'],
     intro: [
-      'For Indian school athletes, hostel tables, and weekend club players seeking authentic ITTF-approved equipment under ₹1,500, TableTrex curates every genuine Butterfly, Donic, and Tibhar ready bat and entry wood blade in this budget tier. Popular picks include Butterfly RDJ S1 (₹810), Butterfly ADDOY 3000 (₹1,334), Donic Waldner 800 Bat (₹1,322), and Tibhar SAMSONOV POWERGRIP (₹1,469).',
-      'Players who prefer building an affordable starter custom setup can also pick up entry-level blades like Tibhar CHAMP (₹1,217) or Donic Testra Off (₹1,444) and pair them with control rubbers for Free VOC-Free Workshop Assembly. Every order ships from Pune via Insured Pan-India Express Shipping with transparent courier rates confirmed at checkout.',
+      'For Indian school athletes, hostel tables, and weekend club players seeking authentic ITTF-approved equipment under ₹1,500, TableTrex curates every genuine Butterfly, Donic, and Yasaka ready bat and entry wood blade in this budget tier. Popular picks include Butterfly RDJ S1 (₹810), Butterfly ADDOY 3000 (₹1,334), Donic Waldner 800 Bat (₹1,322), and Yasaka SAMSONOV POWERGRIP (₹1,469).',
+      'Players who prefer building an affordable starter custom setup can also pick up entry-level blades like Yasaka CHAMP (₹1,217) or Donic Testra Off (₹1,444) and pair them with control rubbers for Free VOC-Free Workshop Assembly. Every order ships from Pune via Insured Pan-India Express Shipping with transparent courier rates confirmed at checkout.',
     ],
     faqs: [
       {
         question: 'Which is the best table tennis racket under ₹1,500 in India?',
         answer:
-          'For beginners and students, Butterfly ADDOY 3000 (₹1,334) and Donic Waldner 800 Bat (₹1,322) provide high control and durable topsheets, while Tibhar SAMSONOV POWERGRIP (₹1,469) offers extra spin grip near the top of the ₹1,500 bracket.',
+          'For beginners and students, Butterfly ADDOY 3000 (₹1,334) and Donic Waldner 800 Bat (₹1,322) provide high control and durable topsheets, while Yasaka SAMSONOV POWERGRIP (₹1,469) offers extra spin grip near the top of the ₹1,500 bracket.',
       },
       {
         question: 'Are blades under ₹1,500 also available for custom builds?',
         answer:
-          'Yes. Blades like Tibhar CHAMP (₹1,217) and Donic Testra Off (₹1,444) let academy beginners start with a replaceable-rubber custom frame and receive Free VOC-Free Workshop Assembly when paired with two rubbers.',
+          'Yes. Blades like Yasaka CHAMP (₹1,217) and Donic Testra Off (₹1,444) let academy beginners start with a replaceable-rubber custom frame and receive Free VOC-Free Workshop Assembly when paired with two rubbers.',
       },
       {
         question: 'How does TableTrex ship sub-₹1,500 rackets across India?',
@@ -827,7 +827,7 @@ export const SEO_COLLECTIONS = [
     allowedCategories: ['Ready Bats', 'Blades'],
     intro: [
       'Between ₹1,500 and ₹3,000, Indian club and college players unlock noticeably thicker sponges, faster carbon-reinforced ready rackets, and tournament-grade 5-ply all-wood blades. Standout ready-to-play bats include Butterfly TIMO BOLL 3000 (₹1,921), Butterfly TIMO BOLL CF 2000 (₹2,614), Donic Waldner 3000 Bat (₹2,857), and Donic Carbotec 900 Bat (₹2,588).',
-      'If you are stepping into custom setups, this tier also features acclaimed standalone blades such as Donic Waldner Allplay (₹2,693), Donic Persson Exclusive (₹1,682), and Tibhar GRAVITY OFFENSIVE (₹2,717). Pair any blade with rubbers for Free VOC-Free Workshop Assembly and Insured Pan-India Express Shipping from Pune.',
+      'If you are stepping into custom setups, this tier also features acclaimed standalone blades such as Donic Waldner Allplay (₹2,693), Donic Persson Exclusive (₹1,682), and Yasaka GRAVITY OFFENSIVE (₹2,717). Pair any blade with rubbers for Free VOC-Free Workshop Assembly and Insured Pan-India Express Shipping from Pune.',
     ],
     faqs: [
       {
@@ -843,7 +843,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Does TableTrex verify product authenticity for rackets under ₹3,000?',
         answer:
-          'Yes. Every Butterfly, Donic, and Tibhar racket and blade is sourced through verified distribution channels with GST billing and Insured Pan-India Express Shipping.',
+          'Yes. Every Butterfly, Donic, and Yasaka racket and blade is sourced through verified distribution channels with GST billing and Insured Pan-India Express Shipping.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -865,13 +865,13 @@ export const SEO_COLLECTIONS = [
       'donic waldner 5000 bat price india',
       'donic carbotec 7000 india',
       'butterfly primorac fl price india',
-      'tibhar stratus powerwood price',
+      'Butterfly Petr Korbel price',
     ],
     maxPrice: 5000,
     allowedCategories: ['Ready Bats', 'Blades'],
     intro: [
       'At under ₹5,000, TableTrex brings together flagship pre-assembled rackets alongside elite 5-ply wood and carbon custom blades at direct INR pricing. Top ready-made rackets in this bracket include Donic Waldner 5000 Bat (₹3,175), Donic Carbotec 3000 Bat (₹3,333), and the full-carbon Donic Carbotec 7000 Bat (₹3,699).',
-      'For serious academy and district-level players, this range also houses legendary tournament blades like Butterfly PRIMORAC FL (₹3,879), Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625), Donic Waldner Legend Carbon (₹4,281), and Nittaku Flyatt Carbon (₹3,492)—all eligible for Free VOC-Free Workshop Assembly when ordered with rubbers and Insured Pan-India Express Shipping.',
+      'For serious academy and district-level players, this range also houses legendary tournament blades like Butterfly PRIMORAC FL (₹3,879) SAMSONOV STRATUS POWERWOOD (₹3,625), Donic Waldner Legend Carbon (₹4,281), and Nittaku Flyatt Carbon (₹3,492)—all eligible for Free VOC-Free Workshop Assembly when ordered with rubbers and Insured Pan-India Express Shipping.',
     ],
     faqs: [
       {
@@ -882,7 +882,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Which custom blades under ₹5,000 are recommended by Indian coaches?',
         answer:
-          'Butterfly PRIMORAC FL (₹3,879) and Tibhar SAMSONOV STRATUS POWERWOOD (₹3,625) are two of India’s most trusted 5-ply offensive wood blades, while Nittaku Flyatt Carbon (₹3,492) and Donic Waldner Legend Carbon (₹4,281) offer crisp carbon pace.',
+          'Butterfly PRIMORAC FL (₹3,879) and Yasaka SAMSONOV STRATUS POWERWOOD (₹3,625) are two of India’s most trusted 5-ply offensive wood blades, while Nittaku Flyatt Carbon (₹3,492) and Donic Waldner Legend Carbon (₹4,281) offer crisp carbon pace.',
       },
       {
         question: 'Do custom blades under ₹5,000 include assembly if I add rubbers?',
@@ -902,7 +902,7 @@ export const SEO_COLLECTIONS = [
     title: 'Custom Table Tennis Bat Components India',
     h1: 'Custom Table Tennis Bat Components',
     description:
-      'Build a custom table tennis bat in India with genuine beginner-to-pro blades & rubbers from Butterfly, Nittaku, Donic & Tibhar. Includes Free VOC-Free Workshop Assembly.',
+      'Build a custom table tennis bat in India with genuine beginner-to-pro blades & rubbers from Butterfly, Nittaku, Donic & Yasaka. Includes Free VOC-Free Workshop Assembly.',
     keywords: [
       'custom table tennis bat india',
       'build custom table tennis racket india',
@@ -918,7 +918,7 @@ export const SEO_COLLECTIONS = [
     ],
     faqs: [
       {
-        question: 'What is the cheapest genuine custom table tennis bat I can build on TableTrex?',
+        question: 'What is the most affordable genuine custom table tennis bat I can build on TableTrex?',
         answer:
           'Pairing a Donic Testra Off (₹1,444) or Donic Persson Exclusive (₹1,682) blade with two sheets of Donic Liga (₹1,204) or Butterfly FLEXTRA (₹1,233) builds a complete custom ITTF-approved bat starting around ₹3,850–₹4,150 with Free VOC-Free Workshop Assembly.',
       },
@@ -930,7 +930,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Can I choose different rubbers for forehand and backhand?',
         answer:
-          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,400) or Tibhar EVOLUTION MX-P (₹3,600) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,600) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
+          'Yes—most custom players pair a firmer spin-heavy sheet like Nittaku Fastarc G1 (₹3,400) or Yasaka Rakza 7 (₹3,600) on the forehand with a slightly more forgiving rubber like Butterfly ROZENA (₹3,600) or Donic BLUESTORM Z3 (₹3,265) on the backhand.',
       },
     ],
     getProducts: (products = ALL_PRODUCTS) =>
@@ -1352,7 +1352,7 @@ export const SEO_COLLECTIONS = [
     maxPrice: 1000,
     intro: [
       'You can start building a genuine custom table tennis bat in India for well under ₹3,000 total. This page lists every genuine ITTF-approved rubber sheet priced at or under ₹1,000—ideal for school players, beginners, club learners, and long/medium-pips experimenters.',
-      'Recommended starter custom build under ₹3,000: pair a Tibhar Champ blade (₹1,217) with two Yinhe 9000 Training rubbers (₹793 × 2) for ₹2,803 complete—assembled free at our Pune workshop with VOC-free water-based glue and edge tape.',
+      'Recommended starter custom build under ₹3,000: pair a Yasaka Champ blade (₹1,217) with two Yinhe 9000 Training rubbers (₹793 × 2) for ₹2,803 complete—assembled free at our Pune workshop with VOC-free water-based glue and edge tape.',
     ],
     faqs: [
       {
@@ -1363,7 +1363,7 @@ export const SEO_COLLECTIONS = [
       {
         question: 'Can I build a complete custom racket under ₹3,000 using rubbers under ₹1,000?',
         answer:
-          'Yes. Tibhar Champ (₹1,217) + 2× Yinhe 9000 Training (₹793) equals ₹2,803 total with free workshop gluing, pressure-rolling, flush trimming, and edge tape.',
+          'Yes. Yasaka Champ (₹1,217) + 2× Yinhe 9000 Training (₹793) equals ₹2,803 total with free workshop gluing, pressure-rolling, flush trimming, and edge tape.',
       },
       {
         question: 'Are sub-₹1,000 rubbers genuine and ITTF approved?',
@@ -1422,7 +1422,7 @@ export const SEO_COLLECTIONS = [
     title: 'Top Table Tennis Rubbers Under ₹3,000 in India (88+ Options)',
     h1: 'Top Table Tennis Rubbers Under ₹3,000 in India',
     description:
-      'Compare genuine tournament table tennis rubbers under ₹3,000 in India: XIOM Vega Europe (₹2,800), XIOM Vega Pro (₹2,804), Tibhar Aurus, Victas Ventus & TSP.',
+      'Compare genuine tournament table tennis rubbers under ₹3,000 in India: XIOM Vega Europe (₹2,800), XIOM Vega Pro (₹2,804) Aurus, Victas Ventus & TSP.',
     keywords: [
       'table tennis rubber under 3000 india',
       'best tt rubber under 3000',
@@ -1433,14 +1433,14 @@ export const SEO_COLLECTIONS = [
     filterCategory: 'Rubbers',
     maxPrice: 3000,
     intro: [
-      'Under ₹3,000 per sheet unlocks true German and Japanese tensor rubbers trusted by state and national-level players in India. Browse 88+ verified options across Nittaku, XIOM, Tibhar, Victas, Donic, Butterfly, and TSP.',
+      'Under ₹3,000 per sheet unlocks true German and Japanese tensor rubbers trusted by state and national-level players in India. Browse 88+ verified options across Nittaku, XIOM, Victas, Donic, Butterfly, and TSP.',
       'High-value tournament custom build around ₹7,400: Donic Waldner Exclusive (₹1,682) + XIOM Vega Pro forehand (₹2,804) + XIOM Vega Europe backhand (₹2,910) = ₹7,396 complete—with free VOC-free gluing and edge tape from Pune.',
     ],
     faqs: [
       {
         question: 'Which tournament rubbers under ₹3,000 offer the best spin and speed in India?',
         answer:
-          'XIOM Vega Pro (₹2,804), XIOM Vega Europe (₹2,800), Tibhar Aurus & Aurus Select, and Victas Ventus Limber are among the strongest value-for-money tensor sheets under ₹3,000.',
+          'XIOM Vega Pro (₹2,804), XIOM Vega Europe (₹2,800) Aurus & Aurus Select, and Victas Ventus Limber are among the strongest value-for-money tensor sheets under ₹3,000.',
       },
       {
         question: 'Are competitive short pips and long pips available under ₹3,000?',
@@ -1475,13 +1475,13 @@ export const SEO_COLLECTIONS = [
     maxPrice: 2500,
     intro: [
       'Every player in India should be able to build a true custom racket at their budget. Here are three real component builds using live TableTrex prices (all assembled free with VOC-free water-based glue and edge tape):',
-      '• Under ₹3,000 Starter Build: Tibhar Champ (₹1,217) + 2× Yinhe 9000 Training (₹793) = ₹2,803. • Under ₹4,500 Club Control Build: Donic Waldner Exclusive (₹1,682) + 2× Butterfly Flextra (₹1,200) = ₹4,082. • Under ₹7,500 Intermediate Spin Build: Donic Waldner Exclusive (₹1,682) + XIOM Vega Pro (₹2,804) + XIOM Vega Europe (₹2,910) = ₹7,396.',
+      '• Under ₹3,000 Starter Build: Yasaka Champ (₹1,217) + 2× Yinhe 9000 Training (₹793) = ₹2,803. • Under ₹4,500 Club Control Build: Donic Waldner Exclusive (₹1,682) + 2× Butterfly Flextra (₹1,200) = ₹4,082. • Under ₹7,500 Intermediate Spin Build: Donic Waldner Exclusive (₹1,682) + XIOM Vega Pro (₹2,804) + XIOM Vega Europe (₹2,910) = ₹7,396.',
     ],
     faqs: [
       {
-        question: 'What is the cheapest genuine custom table tennis bat I can build on TableTrex?',
+        question: 'What is the most affordable genuine custom table tennis bat I can build on TableTrex?',
         answer:
-          'A complete beginner custom racket using Tibhar Champ (₹1,217) and two Yinhe 9000 Training rubbers (₹793 each) totals ₹2,803 with free assembly and edge tape.',
+          'A complete beginner custom racket using Yasaka Champ (₹1,217) and two Yinhe 9000 Training rubbers (₹793 each) totals ₹2,803 with free assembly and edge tape.',
       },
       {
         question: 'What is the best custom table tennis bat under ₹5,000 in India?',

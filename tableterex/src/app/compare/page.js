@@ -34,7 +34,7 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Interactive 389-SKU comparison tool plus 38 head-to-head guides covering Butterfly Tenergy 05, Dignics 09C, Glayzer 09C, Rozena, Viscaria, Fastarc G1, Rakza 7, Donic Baracuda, Feint Long II/III, Super Anti, Dr. Neubauer Gorilla & more.',
+      'Interactive 389-SKU comparison tool plus 46 head-to-head guides covering Butterfly Tenergy, Dignics, Glayzer, Rozena, Viscaria, DHS Hurricane Long 5, Fastarc G1, Rakza 7/Z, Donic Baracuda, Victas Curl P1V, Feint Long & anti-spin.',
     images: [
       {
         url: DEFAULT_OG_IMAGE,

@@ -2388,6 +2388,524 @@ export const COMPARISON_MATCHUPS = [
           }
     ],
   },
+  {
+    "slug": "butterfly-tenergy-05-vs-tenergy-80",
+    "title": "Butterfly Tenergy 05 vs Tenergy 80: Spin vs All-Round Speed (India)",
+    "shortTitle": "Tenergy 05 vs Tenergy 80",
+    "seoDescription": "Compare Butterfly Tenergy 05 (₹5,450) vs Tenergy 80 (₹5,450) in India. Same price — pip geometry, arc height, blocking control & FH/BH fit.",
+    "category": "Rubbers",
+    "leftId": "tt-but-039",
+    "rightId": "tt-but-041",
+    "specsLeft": {
+      "speed": 93,
+      "spin": 96,
+      "control": 80,
+      "hardness": "Spring Sponge 36° · Code 05 High-Arc Spin"
+    },
+    "specsRight": {
+      "speed": 94,
+      "spin": 93,
+      "control": 84,
+      "hardness": "Spring Sponge 36° · Code 80 Balanced Speed/Spin"
+    },
+    "verdictLeft": "Best for aggressive topspin loopers wanting maximum arc, spin bite, and sharp dip against backspin.",
+    "verdictRight": "Best for two-wing attackers and backhand players wanting slightly flatter speed, easier blocks, and lower spin sensitivity.",
+    "quickSummary": "Both Butterfly Tenergy 05 and Tenergy 80 share the same 36° Spring Sponge and cost ₹5,450 at TableTrex India. Tenergy 05 creates a higher, heavier topspin arc for loop-focused play, while Tenergy 80 sits between 05 and 64 with a flatter, more linear trajectory that feels calmer on blocks and serves.",
+    "communityNotes": [
+      "Both rubbers use identical Spring Sponge hardness — the feel shift comes purely from the topsheet pimple spacing.",
+      "Tenergy 05 excels on heavy forehand openings and deep-table topspin-vs-topspin rallies.",
+      "Tenergy 80 is a frequent backhand pick because it reads incoming serve spin more calmly and blocks flatter balls predictably.",
+      "At the exact same ₹5,450 price, pairing Tenergy 05 (FH) + Tenergy 80 (BH) gives maximum spin with smoother backhand control."
+    ],
+    "pairingTip": "Popular pro pairing: Tenergy 05 (FH) + Tenergy 80 (BH) on Viscaria FL or Timo Boll ALC.",
+    "chooseLeftBullets": [
+      "You build points around heavy brushed topspin loops and high net clearance.",
+      "You want peak Spring Sponge spin on forehand openings.",
+      "You adjust racket angles comfortably against heavy incoming spin."
+    ],
+    "chooseRightBullets": [
+      "You mix drives, active blocks, and compact flicks alongside topspin loops.",
+      "You want slightly lower spin sensitivity on serves and passive blocks.",
+      "You are choosing a versatile Tenergy sheet for your backhand wing."
+    ],
+    "priceNote": "Both ₹5,450 — 05 (max spin arc) vs 80 (balanced speed & blocks)",
+    "faqs": [
+      {
+        "question": "What is the main difference between Butterfly Tenergy 05 and Tenergy 80?",
+        "answer": "Both use Butterfly’s 36° Spring Sponge and cost ₹5,450. Tenergy 05 has denser pimples for maximum spin and a higher looping arc, whereas Tenergy 80 spaces the pimples slightly further apart for flatter speed, steadier blocks, and lower spin sensitivity."
+      },
+      {
+        "question": "Which is better for backhand: Tenergy 05 or Tenergy 80?",
+        "answer": "Many club and tournament players pick Tenergy 80 (₹5,450) for the backhand because it blocks and redirects incoming spin more predictably than Tenergy 05, while keeping strong loop power."
+      },
+      {
+        "question": "Are Tenergy 05 and Tenergy 80 the same price in India?",
+        "answer": "Yes — at TableTrex India (Pune), both Butterfly Tenergy 05 and Tenergy 80 are ₹5,450 per sheet (GST inclusive) with ₹150 flat insured Pan-India delivery and hologram photo proof."
+      }
+    ],
+    "youtubeVideos": [
+      {
+        "id": "bnZuvBMbPQE",
+        "url": "https://www.youtube.com/watch?v=bnZuvBMbPQE",
+        "title": "Butterfly Tenergy 05 Rubber Review | Featuring Michael Maze",
+        "channel": "TableTennisDaily",
+        "summary": "Classic TableTennisDaily review with Michael Maze demonstrating Tenergy 05’s explosive Spring Sponge catapult, steep looping arc, and high spin generation.",
+        "takeaways": [
+          "Built for aggressive, high-rotation topspin rallies close to and away from the table.",
+          "High elasticity demands attentive angle control on short pushes and passive blocks."
+        ]
+      },
+      {
+        "id": "vXUCc2uBEBk",
+        "url": "https://www.youtube.com/watch?v=vXUCc2uBEBk",
+        "title": "Butterfly Tenergy 80 Rubber Review",
+        "channel": "TableTennisDaily",
+        "summary": "On-table playtest showing why Tenergy 80 balances speed and spin cleanly between Tenergy 05 and 64 with calmer blocking and straighter trajectory.",
+        "takeaways": [
+          "Feels more linear and forgiving on blocks and quick counter-drives than Tenergy 05.",
+          "Strong all-round tournament option for either forehand or backhand."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "butterfly-viscaria-vs-dhs-hurricane-long-5",
+    "title": "Butterfly Viscaria vs DHS Hurricane Long 5: Outer vs Inner ALC",
+    "shortTitle": "Viscaria vs Hurricane Long 5",
+    "seoDescription": "Compare Butterfly Viscaria FL (₹12,200) vs DHS Hurricane Long 5 (₹13,229) in India. Outer Koto ALC vs Inner Limba ALC speed, dwell, handle & style fit.",
+    "category": "Blades",
+    "leftId": "tt-but-063",
+    "rightId": "tt-dhs-420",
+    "specsLeft": {
+      "speed": 91,
+      "spin": 91,
+      "control": 85,
+      "hardness": "5+2 Outer ALC · Koto Outer (Crisp & Direct)"
+    },
+    "specsRight": {
+      "speed": 89,
+      "spin": 95,
+      "control": 86,
+      "hardness": "5+2 Inner ALC · Limba Outer (Dwell & Gear Shift)"
+    },
+    "verdictLeft": "Best for fast two-wing attackers wanting crisp Koto rebound, immediate speed on blocks, and compact close-to-table counters.",
+    "verdictRight": "Best for full-swing forehand loopers who love soft wood-like short-game touch followed by a massive inner-carbon gear shift.",
+    "quickSummary": "Butterfly Viscaria FL (₹12,200) and DHS Hurricane Long 5 (₹13,229) define the two flagship ALC architectures. Viscaria places ALC directly beneath a crisp Koto outer ply for immediate speed and punchy backhand counters. Hurricane Long 5 tucks ALC deeper beneath Limba for calm short play and huge flex power on full forehand loops.",
+    "communityNotes": [
+      "Viscaria feels livelier immediately on light blocks, flicks, and quick backhand exchanges.",
+      "Hurricane Long 5 feels noticeably woodier in slow touch play, then explodes with arc and spin when swung hard.",
+      "The Long 5 flared handle tends to feel slightly slimmer than Viscaria’s fuller FL handle.",
+      "Both excel with modern tensors or tacky hybrids — Long 5 is especially beloved with Hurricane 3 forehand setups."
+    ],
+    "pairingTip": "Viscaria pairs effortlessly with Dignics/Tenergy/Fastarc; Hurricane Long 5 shines with Hurricane 3 Provincial on FH.",
+    "chooseLeftBullets": [
+      "You play high-tempo close-to-table counters and punchy backhand drives.",
+      "You prefer crisp Koto vibration and a slightly fuller flared handle.",
+      "You want proven Made-in-Japan flagship quality at ₹12,200."
+    ],
+    "chooseRightBullets": [
+      "You rely on full-body forehand topspin loops and love deep wood-like dwell time.",
+      "You want calmer touch on short pushes and serves before engaging top gear.",
+      "You pair your forehand with tacky Chinese rubbers like Hurricane 3."
+    ],
+    "priceNote": "Viscaria FL ₹12,200 · Hurricane Long 5 ₹13,229",
+    "faqs": [
+      {
+        "question": "What is the difference between Viscaria (outer ALC) and Hurricane Long 5 (inner ALC)?",
+        "answer": "Viscaria (₹12,200) places Arylate-Carbon directly under a crisp Koto outer ply for instant speed and blocking stability. Hurricane Long 5 (₹13,229) places carbon deeper under Limba wood, creating softer low-speed touch and a bigger catapult flex on full-power loops."
+      },
+      {
+        "question": "Which blade is easier for intermediate-to-advanced players stepping into carbon?",
+        "answer": "Hurricane Long 5 feels calmer on passive pushes and slow rallies, while Viscaria feels more predictable on compact blocks and quick backhand drives. Choose based on whether your game leans wood-dwell looping or crisp tempo counter-attacking."
+      },
+      {
+        "question": "Do both blades include hologram verification at TableTrex India?",
+        "answer": "Yes — every Butterfly and DHS flagship blade dispatched from Pune includes pre-dispatch WhatsApp hologram photo verification, GST invoice, and ₹150 flat insured shipping."
+      }
+    ]
+  },
+  {
+    "slug": "butterfly-korbel-vs-stiga-clipper-wood",
+    "title": "Butterfly Petr Korbel vs Stiga Clipper Wood: 5-Ply vs 7-Ply Guide",
+    "shortTitle": "Korbel vs Clipper Wood",
+    "seoDescription": "Compare Butterfly Korbel (₹5,700) vs Stiga Clipper Wood (₹6,085) in India. 5-ply Limba flex vs 7-ply offensive power for players skipping carbon.",
+    "category": "Blades",
+    "leftId": "tt-but-053",
+    "rightId": "tt-sti-504",
+    "specsLeft": {
+      "speed": 83,
+      "spin": 89,
+      "control": 89,
+      "hardness": "5-Ply Limba All-Wood (Flex & Looping Control)"
+    },
+    "specsRight": {
+      "speed": 89,
+      "spin": 86,
+      "control": 83,
+      "hardness": "7-Ply Classic Wood (Stiff Punch & Flat Power)"
+    },
+    "verdictLeft": "Best for developing and intermediate loopers seeking maximum dwell time, forgiveness, and spin-first arc without carbon stiffness.",
+    "verdictRight": "Best for strong all-wood attackers who smash, drive flat, and block aggressively with carbon-like crispness.",
+    "quickSummary": "Butterfly Korbel (₹5,700) and Stiga Clipper Wood (₹6,085) are the two benchmarks of all-wood attack. The 5-ply Korbel flexes smoothly for looping control and stroke development; the 7-ply Clipper plays stiffer, faster, and punchier for flat hits, blocks, and powerful mid-distance rallies.",
+    "communityNotes": [
+      "Coaches routinely start rising offensive players on 5-ply Korbel before considering stiffer 7-ply or carbon blades.",
+      "Stiga Clipper Wood delivers crisp crack feedback on hard hits and blocks fast incoming loops without excessive flex.",
+      "Clipper tends to run slightly heavier (often 88–95g), so pairing it with mid-weight rubbers keeps balance nimble."
+    ],
+    "pairingTip": "Both pair smoothly with Yasaka Rakza 7, Nittaku Fastarc G1, or Butterfly Rozena.",
+    "chooseLeftBullets": [
+      "You prioritize topspin arc, dwell feel, and forgiving stroke consistency.",
+      "You are upgrading from an all-round beginner bat to your first OFF- blade.",
+      "You want lighter swing balance at ₹5,700."
+    ],
+    "chooseRightBullets": [
+      "You hit hard, block crisply, and mix flat smashes with power loops.",
+      "You want near-carbon speed while keeping pure organic wood feedback.",
+      "You enjoy the classic slightly heavier 7-ply Swedish feel at ₹6,085."
+    ],
+    "priceNote": "Korbel ₹5,700 (5-ply flex) · Clipper Wood ₹6,085 (7-ply punch)",
+    "faqs": [
+      {
+        "question": "Is Stiga Clipper Wood faster than Butterfly Korbel?",
+        "answer": "Yes. Because Clipper Wood uses a thicker 7-ply construction, it plays noticeably stiffer and faster than 5-ply Butterfly Korbel — especially on flat drives, smashes, and active blocks."
+      },
+      {
+        "question": "Which blade is better for learning modern topspin loops?",
+        "answer": "Butterfly Korbel (₹5,700) is generally more forgiving for learning clean topspin mechanics thanks to its extra flex and dwell time. Stiga Clipper Wood (₹6,085) suits players who already have confident strokes and want extra pace."
+      },
+      {
+        "question": "Can I get rubbers glued onto Korbel or Clipper for free?",
+        "answer": "Yes — add either blade with two rubbers in the TableTrex Custom Bat Builder for complimentary VOC-free gluing, flush trimming, and edge tape."
+      }
+    ],
+    "youtubeVideos": [
+      {
+        "id": "CwOuhVOFLd0",
+        "url": "https://www.youtube.com/watch?v=CwOuhVOFLd0",
+        "title": "Butterfly Petr Korbel Review: Is This Classic Blade A Tier?",
+        "channel": "here to help",
+        "summary": "Modern breakdown of Butterfly Petr Korbel showing why its 5-ply Limba feel remains a benchmark for controlled offensive looping.",
+        "takeaways": [
+          "Generous dwell time and crisp feedback for developing and club-level loopers.",
+          "Enough linear speed to win points without jumping early into carbon."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "butterfly-primorac-vs-butterfly-korbel",
+    "title": "Butterfly Primorac FL vs Petr Korbel: Best Wood Upgrade (India)",
+    "shortTitle": "Primorac vs Korbel",
+    "seoDescription": "Compare Butterfly Primorac FL (₹3,800) vs Petr Korbel (₹5,700) in India. Speed, flex, head size & which Butterfly 5-ply blade fits your level.",
+    "category": "Blades",
+    "leftId": "tt-but-049",
+    "rightId": "tt-but-053",
+    "specsLeft": {
+      "speed": 78,
+      "spin": 87,
+      "control": 92,
+      "hardness": "5-Ply Limba Wood (Softer ALL+/OFF- Control)"
+    },
+    "specsRight": {
+      "speed": 83,
+      "spin": 89,
+      "control": 88,
+      "hardness": "5-Ply Limba Wood (Faster OFF- Looping Benchmark)"
+    },
+    "verdictLeft": "Best for beginners and academy players seeking maximum control, softer flex, and forgiving placement at ₹3,800.",
+    "verdictRight": "Best for improving club attackers ready for a slightly larger head, extra speed gear, and heavier mid-distance loops.",
+    "quickSummary": "Both Butterfly Primorac FL (₹3,800) and Petr Korbel (₹5,700) are iconic 5-ply Limba all-wood blades. Primorac plays softer and calmer — ideal for your first custom racket — while Korbel adds extra speed, head size, and mid-distance punch for players already rallying offensively.",
+    "communityNotes": [
+      "Both share Butterfly’s smooth organic wood feel, making them easy to pair with almost any rubber.",
+      "Primorac FL is widely recommended for players stepping off their first pre-assembled racket.",
+      "Korbel gives noticeably more momentum when stepping half a meter back to counter-loop."
+    ],
+    "pairingTip": "Primorac FL + Mark V / Vega Europe for beginners; Korbel + Rozena / Fastarc G1 for developing attackers.",
+    "chooseLeftBullets": [
+      "You are building your first custom racket and want maximum stroke control.",
+      "You train multi-ball fundamentals, serves, and pushes with a coach.",
+      "You want a classic Butterfly wood blade at ₹3,800."
+    ],
+    "chooseRightBullets": [
+      "You already loop comfortably on both wings and crave extra OFF- pace.",
+      "You want one durable 5-ply blade you can keep for several seasons of rubber upgrades.",
+      "You prefer slightly firmer mid-distance drive power at ₹5,700."
+    ],
+    "priceNote": "Primorac FL ₹3,800 · Korbel ₹5,700 (₹1,900 step-up)",
+    "faqs": [
+      {
+        "question": "Is Butterfly Korbel worth ₹1,900 more than Butterfly Primorac FL?",
+        "answer": "If you are a beginner or early intermediate focusing on control and clean stroke technique, Primorac FL (₹3,800) offers better value and forgiveness. If you already attack consistently and want extra OFF- looping power, Korbel (₹5,700) is a worthwhile upgrade."
+      },
+      {
+        "question": "Which blade is faster: Butterfly Primorac FL or Korbel?",
+        "answer": "Butterfly Korbel (₹5,700) is faster and slightly stiffer than Primorac FL (₹3,800), giving extra carry on mid-distance topspin loops and faster blocks."
+      },
+      {
+        "question": "Are both Primorac FL and Korbel good with medium-hard rubbers?",
+        "answer": "Yes — both 5-ply Limba blades pair smoothly with Yasaka Mark V, XIOM Vega Europe, Butterfly Rozena, Nittaku Fastarc G1, and Yasaka Rakza 7."
+      }
+    ],
+    "youtubeVideos": [
+      {
+        "id": "CwOuhVOFLd0",
+        "url": "https://www.youtube.com/watch?v=CwOuhVOFLd0",
+        "title": "Butterfly Petr Korbel Review: Is This Classic Blade A Tier?",
+        "channel": "here to help",
+        "summary": "Hands-on breakdown highlighting why Petr Korbel remains a timeless OFF- all-wood benchmark for developing attackers.",
+        "takeaways": [
+          "Smooth Limba dwell makes opening topspin loops easy to land.",
+          "Ideal progression blade before moving to stiffer carbon constructions."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "nittaku-fastarc-g1-vs-xiom-vega-pro",
+    "title": "Nittaku Fastarc G1 vs XIOM Vega Pro: Best Value FH Rubber (India)",
+    "shortTitle": "Fastarc G1 vs Vega Pro",
+    "seoDescription": "Compare Nittaku Fastarc G1 (₹3,400) vs XIOM Vega Pro (₹2,600) in India. Two 47.5° forehand favorites — arc, spin, durability & ₹800 price gap.",
+    "category": "Rubbers",
+    "leftId": "tt-nit-123",
+    "rightId": "tt-xio-506",
+    "specsLeft": {
+      "speed": 88,
+      "spin": 93,
+      "control": 85,
+      "hardness": "47.5° Japanese Tensor (High Arc & Long Life)"
+    },
+    "specsRight": {
+      "speed": 87,
+      "spin": 89,
+      "control": 84,
+      "hardness": "47.5° Carbo Sponge (Value Forehand Attacker)"
+    },
+    "verdictLeft": "Best for loopers wanting stronger spin grip, a slightly higher looping arc, and benchmark topsheet durability in humid halls.",
+    "verdictRight": "Best for budget-conscious club attackers wanting punchy medium-hard forehand speed and crisp blocks at ₹2,600.",
+    "quickSummary": "Both Nittaku Fastarc G1 (₹3,400) and XIOM Vega Pro (₹2,600) use firm 47.5° sponges built for active forehand play. Fastarc G1 earns its ₹800 premium with a higher, grippier topspin arc and longer topsheet lifespan; Vega Pro wins on upfront value for steady driving and blocking.",
+    "communityNotes": [
+      "Both rubbers reward full strokes rather than soft passive taps.",
+      "Fastarc G1 grips humid air slightly better and holds peak spin noticeably longer during heavy weekly training.",
+      "XIOM Vega Pro gives one of the sharpest price-to-performance ratios under ₹3,000 in India."
+    ],
+    "pairingTip": "Budget two-wing setup: Fastarc G1 (FH) + Vega Pro or Vega Europe (BH) — or dual Vega Pro to stay at ₹5,200 total for rubbers.",
+    "chooseLeftBullets": [
+      "You play heavy brushed loops and want extra spin bite and net clearance.",
+      "You practice 4+ sessions weekly and value long topsheet lifespan.",
+      "You want Nittaku’s flagship Japanese tensor at ₹3,400."
+    ],
+    "chooseRightBullets": [
+      "You want firm 47.5° attacking stability for ₹800 less per sheet (₹2,600).",
+      "You prefer a slightly more direct, linear trajectory for drives and blocks.",
+      "You are building a complete competitive custom setup under ₹9,000."
+    ],
+    "priceNote": "Vega Pro ₹2,600 · Fastarc G1 ₹3,400 (₹800 apart)",
+    "faqs": [
+      {
+        "question": "Is Nittaku Fastarc G1 worth ₹800 more than XIOM Vega Pro?",
+        "answer": "If you loop heavily and train multiple days a week, Fastarc G1 (₹3,400) delivers stronger spin bite, a safer arc, and longer topsheet life. If you prioritize upfront budget and direct blocking/driving, XIOM Vega Pro (₹2,600) gives excellent value."
+      },
+      {
+        "question": "Are both rubbers similar in sponge hardness?",
+        "answer": "Yes — both sit around 47.5° on the German scale, giving solid support against fast incoming loops without feeling mushy."
+      },
+      {
+        "question": "Which rubber handles Indian humidity better?",
+        "answer": "Nittaku Fastarc G1 (₹3,400) is particularly well regarded for consistent grip across humid indoor halls when wiped clean with water and covered after play."
+      }
+    ],
+    "youtubeVideos": [
+      {
+        "id": "oR0Os5-Bk-4",
+        "url": "https://www.youtube.com/watch?v=oR0Os5-Bk-4",
+        "title": "Lennart Wehking reviews the Xiom Vega Pro Rubber (17-11-15)",
+        "channel": "spinfactory Info",
+        "summary": "On-table test highlighting XIOM Vega Pro’s medium-hard Carbo Sponge, predictable linearity, blocking control, and everyday training value.",
+        "takeaways": [
+          "Direct, stable trajectory suited to offensive forehand loops and counter-drives.",
+          "Strong durability and value compared to higher-priced tensor flagships."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "yasaka-rakza-7-vs-yasaka-rakza-z",
+    "title": "Yasaka Rakza 7 vs Rakza Z: Classic Tensor vs Tacky Hybrid (India)",
+    "shortTitle": "Rakza 7 vs Rakza Z",
+    "seoDescription": "Compare Yasaka Rakza 7 (₹3,700) vs Rakza Z (₹3,800) in India. Only ₹100 apart — non-tacky versatility vs tacky hybrid spin & short-game control.",
+    "category": "Rubbers",
+    "leftId": "tt-yas-354",
+    "rightId": "tt-yas-356",
+    "specsLeft": {
+      "speed": 86,
+      "spin": 92,
+      "control": 87,
+      "hardness": "Natural-Rubber Tensor (Lively & All-Round)"
+    },
+    "specsRight": {
+      "speed": 82,
+      "spin": 95,
+      "control": 88,
+      "hardness": "Tacky Hybrid Power Sponge (Heavy Spin & Short Game)"
+    },
+    "verdictLeft": "Best for all-round offensive players wanting crisp bounce, lighter sheet weight, and effortless blocking on either wing.",
+    "verdictRight": "Best for spin-first forehand loopers who want tacky serve bite, calm short pushes, and Dignics-09C-style hybrid control at ₹3,800.",
+    "quickSummary": "Yasaka Rakza 7 (₹3,700) and Rakza Z (₹3,800) are only ₹100 apart but serve different styles. Rakza 7 is a lively, non-tacky all-round tensor ideal for either wing; Rakza Z introduces a sticky hybrid topsheet and harder sponge for massive spin, lower short pushes, and heavy looping arc.",
+    "communityNotes": [
+      "Rakza Z runs slightly heavier than Rakza 7, making it most popular on the forehand.",
+      "Against heavy backspin serves and pushes, Rakza Z rewards brushing strokes with sharper spin and tighter drop shots.",
+      "Players who smash flat or want effortless passive pace on compact backhand blocks almost always prefer Rakza 7."
+    ],
+    "pairingTip": "Popular Yasaka duo: Rakza Z (FH) + Rakza 7 or Rakza 7 Soft (BH) on Sweden Extra or Korbel.",
+    "chooseLeftBullets": [
+      "You prefer non-tacky inverted bounce for easy drives, blocks, and flat hits.",
+      "You want a lighter cut sheet suitable for either forehand or backhand.",
+      "You want proven long-lasting versatility at ₹3,700."
+    ],
+    "chooseRightBullets": [
+      "You want sticky hybrid spin on serves, pushes, and opening topspin loops.",
+      "You swing actively on forehand and love a calm, low short game.",
+      "You want a hybrid alternative to Dignics 09C (₹6,800) at ₹3,800."
+    ],
+    "priceNote": "Rakza 7 ₹3,700 · Rakza Z ₹3,800 (₹100 apart)",
+    "faqs": [
+      {
+        "question": "What is the main difference between Yasaka Rakza 7 and Rakza Z?",
+        "answer": "Rakza 7 (₹3,700) is a non-tacky, lively natural-rubber tensor great on both wings. Rakza Z (₹3,800) uses a tacky hybrid topsheet paired with a firmer power sponge for heavier spin, calmer short pushes, and higher looping arc — though it is slightly slower on passive taps and heavier."
+      },
+      {
+        "question": "Should I put Rakza Z on forehand and Rakza 7 on backhand?",
+        "answer": "Yes — pairing tacky Rakza Z (₹3,800) on forehand with livelier Rakza 7 (₹3,700) on backhand gives heavy serve/loop spin on the forehand while keeping backhand blocks and flicks fast and crisp."
+      },
+      {
+        "question": "Is Rakza Z similar to Butterfly Dignics 09C?",
+        "answer": "Both follow the tacky-hybrid design with a firmer sponge for high spin and tight short-game control. Rakza Z (₹3,800) is a more approachable, budget-friendly entry into hybrid rubbers than Dignics 09C (₹6,800)."
+      }
+    ],
+    "youtubeVideos": [
+      {
+        "id": "YGMwwIOHe2k",
+        "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
+        "title": "Most Requested Table Tennis Review Ever | Rakza 7",
+        "channel": "TableTennisDaily",
+        "summary": "Comprehensive review showcasing why Yasaka Rakza 7’s natural-rubber grip, steady dwell time, and predictable arc make it a benchmark rubber for club and tournament play.",
+        "takeaways": [
+          "Easy transition for intermediate attackers on forehand or backhand.",
+          "Crisp linear blocking and reliable close-to-table looping consistency."
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "dhs-hurricane-3-provincial-orange-vs-national-blue",
+    "title": "DHS Hurricane 3 Provincial Orange vs National Blue (India)",
+    "shortTitle": "H3 Prov Orange vs Nat Blue",
+    "seoDescription": "Compare DHS Hurricane 3 Provincial Orange (₹3,500) vs National Blue Sponge (₹5,500) in India. Elasticity, consistency, boosting & player level.",
+    "category": "Rubbers",
+    "leftId": "tt-dhs-496",
+    "rightId": "tt-dhs-498",
+    "specsLeft": {
+      "speed": 82,
+      "spin": 95,
+      "control": 88,
+      "hardness": "Provincial Orange Sponge (Linear & Durable)"
+    },
+    "specsRight": {
+      "speed": 88,
+      "spin": 98,
+      "control": 84,
+      "hardness": "National Blue Sponge (Elastic & Heavy Arc)"
+    },
+    "verdictLeft": "Best for club and state players wanting authentic Chinese tacky spin, tight short play, and longer sponge life at ₹3,500.",
+    "verdictRight": "Best for advanced, high-swing-speed forehand loopers chasing peak Blue Sponge elasticity, tighter QC, and heavy match-level penetration.",
+    "quickSummary": "DHS Hurricane 3 Provincial Orange (₹3,500) and National Blue Sponge (₹5,500) share the iconic ultra-tacky topsheet. Provincial Orange plays slightly more linear and lasts longer for everyday club training; National Blue adds tighter factory sorting and a livelier, deeper-feeling sponge for explosive forehand loops.",
+    "communityNotes": [
+      "Blue Sponge sheets feel slightly more elastic and faster on hard forward brushing compared to Orange Sponge.",
+      "Orange Sponge retains steady feel longer across heavy weekly sessions and is easier to control when unboosted.",
+      "Both sheets require active footwork and full-body brushing — passive hits stay low and slow."
+    ],
+    "pairingTip": "Classic Chinese FH pairing: mount either on an inner-ALC blade like DHS Hurricane Long 5 with a forgiving European backhand rubber.",
+    "chooseLeftBullets": [
+      "You want genuine DHS Provincial consistency without jumping to ₹5,500.",
+      "You prefer linear, durable Orange Sponge feedback during club training.",
+      "You rely on heavy serve spin, low short pushes, and steady opening loops."
+    ],
+    "chooseRightBullets": [
+      "You already generate fast forehand swing speed and compress hard sponges easily.",
+      "You want maximum Blue Sponge rebound and elite factory quality selection.",
+      "You compete at high state or national level and prefer the iconic Blue Sponge feel."
+    ],
+    "priceNote": "Provincial Orange ₹3,500 · National Blue ₹5,500",
+    "faqs": [
+      {
+        "question": "What is the difference between Orange Sponge and Blue Sponge on Hurricane 3?",
+        "answer": "Orange Sponge (Provincial, ₹3,500) feels slightly firmer and more linear, offering durable, predictable control. Blue Sponge (National, ₹5,500) is selected for tighter uniformity and produces slightly livelier elasticity and heavier speed on hard loops."
+      },
+      {
+        "question": "Is DHS Hurricane 3 National Blue Sponge worth ₹2,000 more for club players?",
+        "answer": "Most intermediate and club players get tremendous spin and longer durability from Provincial Orange (₹3,500). National Blue Sponge (₹5,500) rewards advanced attackers who swing hard enough to unlock the extra sponge elasticity."
+      },
+      {
+        "question": "Which blades pair best with Hurricane 3?",
+        "answer": "Inner-carbon blades such as DHS Hurricane Long 5 (₹13,229) or Butterfly Harimoto Innerforce ALC complement Hurricane 3’s dwell and arc especially well, though outer-ALC blades like Viscaria also work for flat-hitting counter-loopers."
+      }
+    ]
+  },
+  {
+    "slug": "victas-curl-p1v-vs-butterfly-feint-long-iii",
+    "title": "Victas Curl P1V vs Butterfly Feint Long III: Defender Pips Guide",
+    "shortTitle": "Curl P1V vs Feint Long III",
+    "seoDescription": "Compare Victas Curl P1V (₹3,000) vs Butterfly Feint Long III (₹2,100) in India. Chopping reversal, control, durability & defender fit.",
+    "category": "Rubbers",
+    "leftId": "tt-vic-365",
+    "rightId": "tt-but-026",
+    "specsLeft": {
+      "speed": 55,
+      "spin": 84,
+      "control": 89,
+      "hardness": "Flexible High-Aspect Long Pips (Heavy Chop & Variation)"
+    },
+    "specsRight": {
+      "speed": 52,
+      "spin": 82,
+      "control": 94,
+      "hardness": "Soft Dampening Long Pips (Max Chopping Safety)"
+    },
+    "verdictLeft": "Best for modern defenders chasing peak away-from-table chopping backspin, spin variation, and slightly sharper reversal (successor to Curl P1-R).",
+    "verdictRight": "Best for pure classic choppers prioritizing maximum absorption, calm ball depth, and forgiving control at ₹2,100.",
+    "quickSummary": "Victas Curl P1V (₹3,000) and Butterfly Feint Long III (₹2,100) are the two gold-standard chopping long pips. Curl P1V (successor to TSP Curl P1-R) generates slightly heavier spin reversal and sharper bite away from the table; Feint Long III softens incoming pace for ultra-consistent, calm defensive returns.",
+    "communityNotes": [
+      "Victas Curl P1V directly replaces the classic TSP Curl P1-R with slightly more consistent quality control across sheets.",
+      "Feint Long III excels at soaking up blistering topspin loops safely so defenders can place balls deep consistently.",
+      "Both rubbers reward active downward brushing strokes away from the table rather than purely passive close-table blocking."
+    ],
+    "pairingTip": "Match either long pips rubber with a slow 5-ply DEF/ALL blade and a grippy inverted forehand rubber for winning third-ball attacks.",
+    "chooseLeftBullets": [
+      "You want maximum heavy backspin variation away from the table.",
+      "You previously played TSP Curl P1-R and want its direct modern successor.",
+      "You mix deep chops with deceptive side-swipes and quick placement pushes."
+    ],
+    "chooseRightBullets": [
+      "You prioritize maximum control and calm energy absorption against hard loops.",
+      "You are developing classic chopping strokes and want forgiving consistency.",
+      "You want genuine Made-in-Japan ITTF long pips at ₹2,100."
+    ],
+    "priceNote": "Feint Long III ₹2,100 · Curl P1V ₹3,000",
+    "faqs": [
+      {
+        "question": "Is Victas Curl P1V the same rubber as the old TSP Curl P1-R?",
+        "answer": "Yes — after Victas absorbed the TSP brand, Curl P1-R was officially succeeded by Victas Curl P1V (₹3,000). Most defenders report very similar heavy chopping capability with slightly more uniform control."
+      },
+      {
+        "question": "Which is easier to control: Curl P1V or Feint Long III?",
+        "answer": "Butterfly Feint Long III (₹2,100) is generally easier to control thanks to its soft, dampening feel that keeps hard loops calm and low. Victas Curl P1V (₹3,000) offers slightly sharper variation and biting reversal once your chopping stroke is consistent."
+      },
+      {
+        "question": "Are both long pips ITTF approved for tournaments in India?",
+        "answer": "Yes — both Victas Curl P1V (₹3,000) and Butterfly Feint Long III (₹2,100) are ITTF approved and stocked ready at TableTrex India (Pune) with ₹150 flat insured shipping."
+      }
+    ]
+  },
 ];
 
 function getProductMap() {

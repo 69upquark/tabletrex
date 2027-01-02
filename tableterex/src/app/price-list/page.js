@@ -199,21 +199,22 @@ export default function PriceListPage() {
         id="brand-price-benchmark"
         aria-labelledby="benchmark-heading"
         style={{
-          background: '#111110',
-          color: '#f5f0e6',
-          padding: '48px 20px 60px',
-          borderTop: '1px solid rgba(255,255,255,0.08)',
+          background: '#EFE9DC',
+          color: '#111110',
+          padding: '44px 16px 56px',
+          borderTop: '1px solid rgba(17,17,16,0.08)',
         }}
       >
         <div style={{ maxWidth: '1240px', margin: '0 auto' }}>
           <h2
             id="benchmark-heading"
             style={{
-              fontFamily: "var(--font-display, 'Bebas Neue', sans-serif)",
-              fontSize: 'clamp(1.75rem, 3.6vw, 2.5rem)',
+              fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)",
+              fontWeight: 800,
+              fontSize: 'clamp(1.45rem, 3vw, 2.1rem)',
               margin: '0 0 10px',
-              letterSpacing: '0.02em',
-              color: '#ffffff',
+              letterSpacing: '-0.025em',
+              color: '#111110',
             }}
           >
             2026 India Table Tennis Brand &amp; Price Benchmark ({ALL_PRODUCTS.length} SKUs · {brandRows.length} Brands)
@@ -222,46 +223,39 @@ export default function PriceListPage() {
             style={{
               fontSize: '0.92rem',
               lineHeight: 1.6,
-              color: 'rgba(245, 240, 230, 0.8)',
+              color: '#3f3b33',
               maxWidth: '820px',
-              margin: '0 0 22px',
+              margin: '0 0 20px',
             }}
           >
             TableTrex publishes live direct INR pricing across {brandRows.length} international table tennis brands in India — GST tax invoice, WhatsApp hologram photo proof, and free VOC-free assembly on custom blade+rubber setups.
           </p>
-          <div style={{ overflowX: 'auto', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.12)' }}>
-            <table
-              style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                fontSize: '0.86rem',
-                textAlign: 'left',
-                minWidth: '680px',
-              }}
-            >
-              <thead>
-                <tr style={{ background: 'rgba(224,104,48,0.16)', color: '#fff' }}>
-                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Brand</th>
-                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>SKUs</th>
-                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Price Range (INR)</th>
-                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Median Price</th>
-                  <th style={{ padding: '12px 14px', borderBottom: '1px solid rgba(255,255,255,0.12)' }}>Categories</th>
-                </tr>
-              </thead>
-              <tbody>
-                {brandRows.map((row) => (
-                  <tr key={row.brand} style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-                    <td style={{ padding: '10px 14px', fontWeight: 700, color: '#fff' }}>{row.brand}</td>
-                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>{row.count}</td>
-                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>
-                      {formatINR(row.min)} – {formatINR(row.max)}
-                    </td>
-                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.88)' }}>{formatINR(row.median)}</td>
-                    <td style={{ padding: '10px 14px', color: 'rgba(245,240,230,0.72)' }}>{row.categories}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 240px), 1fr))', gap: '12px' }}>
+            {brandRows.map((row) => (
+              <article
+                key={row.brand}
+                style={{
+                  background: '#FFFFFF',
+                  border: '1px solid rgba(17,17,16,0.08)',
+                  borderRadius: '14px',
+                  padding: '14px 16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '6px',
+                }}
+              >
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '8px' }}>
+                  <strong style={{ fontSize: '0.96rem', color: '#111110' }}>{row.brand}</strong>
+                  <span style={{ fontSize: '0.72rem', fontWeight: 700, color: '#C9561E' }}>{row.count} SKUs</span>
+                </div>
+                <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#111110' }}>
+                  {formatINR(row.min)} – {formatINR(row.max)}
+                </div>
+                <div style={{ fontSize: '0.76rem', color: '#6B6558' }}>
+                  Median {formatINR(row.median)} · {row.categories}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>

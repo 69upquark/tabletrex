@@ -12,7 +12,7 @@ const QUICK_PICKS = [
   'Timo Boll ALC',
   'Dignics 09C',
   'Fastarc G-1',
-  'Evolution MX-P',
+  'Rakza 7',
   '3-Star Balls',
 ];
 

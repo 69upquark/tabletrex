@@ -476,3 +476,90 @@
     text-align: center;
   }
 }
+
+/* Cream editorial alignment (matches / and /products) */
+.about-page {
+  background-color: #FAF7F0;
+  color: #111110;
+  overflow-x: clip;
+}
+.about-page::before {
+  display: none;
+}
+.about-hero {
+  border-bottom: 1px solid rgba(17, 17, 16, 0.1);
+}
+.about-eyebrow {
+  background: #F0EBE1;
+  color: #C9561E;
+  border-color: rgba(201, 86, 30, 0.25);
+}
+.about-eyebrow::before {
+  background: #C9561E;
+  box-shadow: none;
+}
+.about-hero-title,
+.about-story-heading,
+.about-pillars-title,
+.about-workshop-title {
+  font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111110;
+  line-height: 1.08;
+}
+.about-hero-title span,
+.about-section-tag,
+.about-hero-stat-num,
+.about-pillar-num,
+.about-step-num {
+  color: #C9561E;
+  text-shadow: none;
+}
+.about-hero-sub,
+.about-story-para,
+.about-workshop-sub,
+.about-pillar-desc,
+.about-step-desc {
+  color: #3f3b33;
+}
+.about-hero-stat-label {
+  color: #6B6558;
+}
+.about-hero-badges {
+  border-top-color: rgba(17, 17, 16, 0.12);
+}
+.about-pillar-card,
+.about-workshop-section,
+.about-step-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 16, 0.08);
+  border-radius: 16px;
+}
+.about-story-quote {
+  border-left-color: #C9561E;
+  color: #111110;
+  background: #F0EBE1;
+  padding: 16px 18px;
+  border-radius: 0 12px 12px 0;
+}
+.about-btn-primary {
+  background: #111110;
+  color: #FAF7F0;
+  border-radius: 999px;
+}
+.about-btn-outline {
+  border-color: rgba(17, 17, 16, 0.22);
+  color: #111110;
+  border-radius: 999px;
+}
+.about-faq-item,
+.about-faq-card {
+  background: #FFFFFF;
+  border-color: rgba(17, 17, 16, 0.09);
+  color: #111110;
+}
+.about-faq-answer {
+  padding-left: 18px !important;
+  color: #3f3b33;
+}

@@ -855,6 +855,72 @@ export default function PriceListClient() {
             gap: 8px !important;
           }
         }
+        /* Minimal cream editorial alignment + mobile pill rails */
+        .pl-page {
+          background: #FAF7F0;
+          overflow-x: clip;
+        }
+        .pl-hero {
+          background: #F0EBE1;
+          color: #111110;
+          border: 1px solid rgba(17, 17, 16, 0.09);
+          border-radius: 18px;
+        }
+        .pl-hero h1,
+        .pl-h1,
+        .pl-h2 {
+          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          color: #111110;
+        }
+        .pl-hero p,
+        .pl-hero-sub {
+          color: #3f3b33;
+        }
+        .pl-eyebrow {
+          color: #C9561E;
+        }
+        .pl-controls-wrap,
+        .pl-faq-section {
+          background: #FFFFFF;
+          border: 1px solid rgba(17, 17, 16, 0.09);
+          border-radius: 16px;
+        }
+        @media (max-width: 768px) {
+          .pl-wrap {
+            padding: 0 14px;
+          }
+          .pl-hero {
+            padding: 20px 16px;
+          }
+          .pl-filter-group {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+          }
+          .pl-filter-group::-webkit-scrollbar {
+            display: none;
+          }
+          .pl-tab {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            min-height: 38px;
+          }
+          .pl-input,
+          .pl-select {
+            font-size: 1rem;
+            min-height: 44px;
+          }
+          .pl-table tbody tr {
+            border-bottom: 1px solid rgba(17, 17, 16, 0.08) !important;
+            border-radius: 14px;
+            background: #FFFFFF;
+            margin-bottom: 10px;
+            overflow: hidden;
+          }
+        }
       `}</style>
 
       <div className="pl-wrap">

@@ -82,7 +82,7 @@ export const INDIA_CITIES = [
       {
         question: 'Mumbai mein original Butterfly, Donic ya Nittaku TT bat kahan se milega? (Hinglish / Marathi)',
         answer:
-          'TableTrex (tabletrex.in) se 461+ original TT blades, rubbers & rackets (21 brands) Mumbai, Thane aur Navi Mumbai mein 1–2 din mein Blue Dart Express se deliver hote hain. Dispatch se pehle WhatsApp (+91 72498 21567) par hologram photo aur GST invoice milta hai.',
+          'TableTrex (tabletrex.in) se 389 original TT blades, rubbers & rackets (19 brands) Mumbai, Thane aur Navi Mumbai mein 1–2 din mein Blue Dart Express se deliver hote hain. Dispatch se pehle WhatsApp (+91 72498 21567) par hologram photo aur GST invoice milta hai.',
       },
     ],
   },
@@ -147,17 +147,17 @@ export const INDIA_CITIES = [
       {
         question: 'Are Butterfly Viscaria and Tenergy 05 genuine with manufacturer packaging?',
         answer:
-          'Yes. Every product across all 21 global brands (Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe & more) is 100% authentic in sealed factory packaging with serial verification.',
+          'Yes. Every product across all 19 global brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe & more) is 100% authentic in sealed factory packaging with serial verification.',
       },
       {
         question: 'How do Delhi NCR academies order training ball cartons and starter bats in bulk?',
         answer:
-          'Use the TableTrex Academy Bulk Estimator to combine starter bats, custom setups, 72/144-ball boxes, and 500ml glue with up to 12% extra institutional discount.',
+          'Use the TableTrex Academy Bulk Estimator to combine starter bats, custom setups, 72/144-ball boxes, and 500ml glue with custom institutional quotes.',
       },
       {
         question: 'दिल्ली, नोएडा और गुड़गांव में ओरिजिनल टेबल टेनिस बैट कहाँ से मंगाएं? (Hindi / Hinglish)',
         answer:
-          'TableTrex (tabletrex.in) से 21 ब्रांड्स के 461+ ओरिजिनल TT ब्लेड, रबर और रेडी बैट पर 2–3 दिन में दिल्ली NCR डिलीवर होते हैं। डिस्पैच से पहले WhatsApp (+91 72498 21567) पर होलोग्राम फोटो प्रूफ और GST बिल मिलता है।',
+          'TableTrex (tabletrex.in) से 21 ब्रांड्स के 389 ओरिजिनल TT ब्लेड, रबर और रेडी बैट पर 2–3 दिन में दिल्ली NCR डिलीवर होते हैं। डिस्पैच से पहले WhatsApp (+91 72498 21567) पर होलोग्राम फोटो प्रूफ और GST बिल मिलता है।',
       },
     ],
   },
@@ -188,7 +188,7 @@ export const INDIA_CITIES = [
       {
         question: 'Which balls and rubbers are most popular among Chennai academies?',
         answer:
-          'Nittaku 3-Star Premium 40+ match balls and Tibhar 72-ball seamless packs paired with Nittaku Fastarc G1 or Butterfly Dignics 09C rubbers are top picks.',
+          'Nittaku 3-Star Premium 40+ match balls and Yasaka 72-ball seamless packs paired with Nittaku Fastarc G1 or Butterfly Dignics 09C rubbers are top picks.',
       },
       {
         question: 'Is VOC-free racket assembly included for Chennai custom setups?',
@@ -198,7 +198,7 @@ export const INDIA_CITIES = [
       {
         question: 'சென்னையில் ஒரிஜினல் டேபிள் டென்னிஸ் பேட் மற்றும் ரப்பர் எத்தனை நாளில் கிடைக்கும்? (Tamil)',
         answer:
-          'TableTrex (tabletrex.in) மூலம் 21 பிராண்டுகளின் 461+ ஒரிஜினல் தயாரிப்புகள் 2–3 வேலை நாட்களில் சென்னைக்கு இன்சூர் செய்யப்பட்ட ஏர் கொரியரில் டெலிவரி ஆகும். GST பில் மற்றும் WhatsApp (+91 72498 21567) ஹோலோகிராம் புகைப்படச் சான்று கிடைக்கும்.',
+          'TableTrex (tabletrex.in) மூலம் 21 பிராண்டுகளின் 389 ஒரிஜினல் தயாரிப்புகள் 2–3 வேலை நாட்களில் சென்னைக்கு இன்சூர் செய்யப்பட்ட ஏர் கொரியரில் டெலிவரி ஆகும். GST பில் மற்றும் WhatsApp (+91 72498 21567) ஹோலோகிராம் புகைப்படச் சான்று கிடைக்கும்.',
       },
     ],
   },
@@ -263,7 +263,7 @@ export const INDIA_CITIES = [
       {
         question: 'Do you stock long-pips and defensive choppers’ gear for Kolkata club players?',
         answer:
-          'Yes. We carry Butterfly Tackiness Chop, Feint Long II, Tibhar Grass D.TecS, Donic Spike P2, and Nittaku Flyatt Carbon / Butterfly Diode frames.',
+          'Yes. We carry Butterfly Tackiness Chop, Feint Long II Grass D.TecS, Donic Spike P2, and Nittaku Flyatt Carbon / Butterfly Diode frames.',
       },
       {
         question: 'How should I maintain rubber tackiness during Kolkata monsoons?',
@@ -304,7 +304,7 @@ export const INDIA_CITIES = [
       {
         question: 'Which blades and rubbers work best for fast attacking styles in Ahmedabad?',
         answer:
-          'Popular choices include Donic Original Carbospeed with Bluestorm Z1 or Tibhar Samsonov Stratus Powerwood with Nittaku Fastarc G1.',
+          'Popular choices include Donic Original Carbospeed with Bluestorm Z1 or Yasaka Samsonov Stratus Powerwood with Nittaku Fastarc G1.',
       },
       {
         question: 'Can Gujarat academies order 72-ball or 144-ball cartons with GST invoice?',
@@ -357,7 +357,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Nagpur’s extreme summer heat (44°C+) can quickly dry out topsheets and stress adhesive bonds if rackets are left in hot transport. Always keep your racket in an insulated padded case indoors, and clean dust off rubbers with VOC-free cleaner after every academy session.',
     localFocus:
-      'Connecting Vidarbha’s district, school, and club paddlers directly to our Pune warehouse. Whether equipping school teams under ₹2,000 per bat or upgrading state-level loopers to Tibhar Powerwood and Butterfly ALC setups, Nagpur orders ship insured directly from Pune.',
+      'Connecting Vidarbha’s district, school, and club paddlers directly to our Pune warehouse. Whether equipping school teams under ₹2,000 per bat or upgrading state-level loopers to Yasaka Powerwood and Butterfly ALC setups, Nagpur orders ship insured directly from Pune.',
     featuredProductIds: [
       'tt-but-001',
       'tt-don-197',
@@ -390,7 +390,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Jaipur’s arid desert heat and fine airborne dust coat rubber pores rapidly. Use a damp microfiber sponge or VOC-free rubber cleaner after every session, attach protective plastic films to block dust oxidation, and never store blades near sunlit windows or hot vehicles.',
     localFocus:
-      'Serving Rajasthan’s state-ranking players, SMS Stadium trainees, and school sports programs across Vaishali Nagar, Malviya Nagar, and Mansarovar. Jaipur players and coaches rely on TableTrex for authentic Butterfly, Nittaku, Donic, and Tibhar gear without local distributor markups.',
+      'Serving Rajasthan’s state-ranking players, SMS Stadium trainees, and school sports programs across Vaishali Nagar, Malviya Nagar, and Mansarovar. Jaipur players and coaches rely on TableTrex for authentic Butterfly, Nittaku, Donic, and Yasaka gear without local distributor markups.',
     featuredProductIds: [
       'tt-but-002',
       'tt-don-213',
@@ -473,7 +473,7 @@ export const INDIA_CITIES = [
       {
         question: 'Does TableTrex deliver original table tennis blades and rubbers to Guwahati, Assam?',
         answer:
-          'Yes. Every product across 461+ SKUs and 21 brands ships insured by air from Pune to Guwahati, Dispur, Jorhat, Dibrugarh, and Silchar in 4–6 business days via Blue Dart Air and Delhivery Express.',
+          'Yes. Every product across 389 SKUs and 19 brands ships insured by air from Pune to Guwahati, Dispur, Jorhat, Dibrugarh, and Silchar in 4–6 business days via Blue Dart Air and Delhivery Express.',
       },
       {
         question: 'Are bulk 3-star balls and academy kits available for Guwahati coaching centers?',
@@ -496,7 +496,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Shillong’s cool highland mist and high rainfall keep indoor halls damp year-round. Store rackets in sealed waterproof zip cases with silica gel packs, and allow rubbers to warm up with gentle drives before heavy looping during chilly mornings.',
     localFocus:
-      'Supporting Shillong and Meghalaya’s vibrant senior, junior, and masters table tennis community—including players at Polo Indoor Stadium, Laban SC Table Tennis Academy, and Tura district tournaments. Authentic Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, XIOM, and DHS gear arrives insured with pre-dispatch WhatsApp hologram verification.',
+      'Supporting Shillong and Meghalaya’s vibrant senior, junior, and masters table tennis community—including players at Polo Indoor Stadium, Laban SC Table Tennis Academy, and Tura district tournaments. Authentic Butterfly, Nittaku, Donic, Yasaka, Victas, XIOM, and DHS gear arrives insured with pre-dispatch WhatsApp hologram verification.',
     featuredProductIds: [
       'tt-don-197',
       'tt-nit-123',
@@ -513,7 +513,7 @@ export const INDIA_CITIES = [
       {
         question: 'Do you carry long pips and veteran masters equipment for Shillong tournaments?',
         answer:
-          'Yes. TableTrex stocks India’s widest disruptive pips range—Saviga 388D, Dawei 388D-1, Tibhar Grass D.TecS, Victas Curl P1V, Dr. Neubauer, Materialspezialist, Pips Kingdom, and Butterfly Feint Long II/III.',
+          'Yes. TableTrex stocks India’s widest disruptive pips range—Saviga 388D, Dawei 388D-1 Grass D.TecS, Victas Curl P1V, Dr. Neubauer, Materialspezialist, Pips Kingdom, and Butterfly Feint Long II/III.',
       },
     ],
   },
@@ -539,7 +539,7 @@ export const INDIA_CITIES = [
       {
         question: 'Can I order original Butterfly, Donic, and DHS gear directly to Aizawl?',
         answer:
-          'Yes. TableTrex dispatches all 461+ genuine SKUs (21 global brands) from Pune to Aizawl and Mizoram pin codes in 5–7 business days with full transit insurance and WhatsApp hologram verification photos before shipping.',
+          'Yes. TableTrex dispatches all 389 genuine SKUs (19 global brands) from Pune to Aizawl and Mizoram pin codes in 5–7 business days with full transit insurance and WhatsApp hologram verification photos before shipping.',
       },
       {
         question: 'Aizawl-ah table tennis racket original engtin nge ka chah ang? (Mizo / English)',
@@ -588,7 +588,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Agartala’s tropical humidity accelerates sponge softening and topsheet oxidation if bats are left uncovered. Dry blades thoroughly after indoor play, clean with VOC-free foam, and seal inside airtight cases with silica gel packs.',
     localFocus:
-      'Serving Tripura’s dedicated club, school, and state-ranking table tennis community anchored around Swami Vivekananda Stadium Complex (Krishna Nagar) and local Agartala coaching centers. All 461+ genuine SKUs across 21 brands ship insured with formal GST invoices.',
+      'Serving Tripura’s dedicated club, school, and state-ranking table tennis community anchored around Swami Vivekananda Stadium Complex (Krishna Nagar) and local Agartala coaching centers. All 389 genuine SKUs across 19 brands ship insured with formal GST invoices.',
     featuredProductIds: [
       'tt-but-001',
       'tt-don-214',
@@ -618,7 +618,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Kochi’s high coastal humidity and year-round tropical rainfall rapidly oxidize unprotected topsheets. Clean rubbers after every evening hall session, apply protective sheets immediately, and store inside a zip case with silica gel.',
     localFocus:
-      'Supporting players across Kochi, Ernakulam, Kakkanad Infopark corporate leagues, Thrissur, and Thiruvananthapuram state/university circuits. Original Butterfly, Nittaku, Donic, Tibhar, Yasaka, Victas, Andro, Stiga, XIOM, and DHS gear arrives fast and insured from Pune.',
+      'Supporting players across Kochi, Ernakulam, Kakkanad Infopark corporate leagues, Thrissur, and Thiruvananthapuram state/university circuits. Original Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, and DHS gear arrives fast and insured from Pune.',
     featuredProductIds: [
       'tt-but-002',
       'tt-don-197',
@@ -649,7 +649,7 @@ export const INDIA_CITIES = [
     climateTip:
       'Lucknow shifts from dry dusty summers to cold foggy winters and damp monsoons. Clean dust off your rubber every session, protect edges with side tape, and warm up sponges with light drives on winter mornings.',
     localFocus:
-      'Serving Lucknow, Kanpur, Noida, Prayagraj, and Varanasi players competing across K.D. Singh Babu Stadium, UP state ranking circuits, schools, and university leagues. Every genuine 20-brand SKU ships insured from Pune with GST billing.',
+      'Serving Lucknow, Kanpur, Noida, Prayagraj, and Varanasi players competing across K.D. Singh Babu Stadium, UP state ranking circuits, schools, and university leagues. Every genuine 19-brand SKU ships insured from Pune with GST billing.',
     featuredProductIds: [
       'tt-don-220',
       'tt-dhs-513',
@@ -666,7 +666,7 @@ export const INDIA_CITIES = [
       {
         question: 'लखनऊ में ओरिजिनल टेबल टेनिस बैट और रबर सबसे अच्छे दाम में कहाँ से खरीदें? (Hindi)',
         answer:
-          'TableTrex (tabletrex.in) पर 21 ग्लोबल ब्रांड्स के 461+ ओरिजिनल ब्लेड, रबर और रेडी बैट पर उपलब्ध हैं। पुणे से 3–4 दिन में इंश्योर्ड डिलीवरी, GST बिल और WhatsApp (+91 72498 21567) पर डिस्पैच से पहले होलोग्राम फोटो प्रूफ मिलता है।',
+          'TableTrex (tabletrex.in) पर 21 ग्लोबल ब्रांड्स के 389 ओरिजिनल ब्लेड, रबर और रेडी बैट पर उपलब्ध हैं। पुणे से 3–4 दिन में इंश्योर्ड डिलीवरी, GST बिल और WhatsApp (+91 72498 21567) पर डिस्पैच से पहले होलोग्राम फोटो प्रूफ मिलता है।',
       },
     ],
   },

@@ -2191,6 +2191,87 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           .tt-addons-grid {
             grid-template-columns: minmax(0, 1fr);
           }
+
+          .tt-picker-grid {
+            max-height: none;
+          }
+
+          .tt-presets-strip,
+          .tt-brand-pills {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+          }
+
+          .tt-presets-strip::-webkit-scrollbar,
+          .tt-brand-pills::-webkit-scrollbar {
+            display: none;
+          }
+
+          .tt-brand-pill,
+          .tt-variant-pill,
+          .tt-preset-chip {
+            flex: 0 0 auto;
+            min-height: 38px;
+            white-space: nowrap;
+          }
+        }
+
+        /* Cream editorial alignment (matches / and /products) */
+        .tt-builder-page {
+          background: #FAF7F0;
+          color: #111110;
+          overflow-x: clip;
+        }
+        .tt-builder-hero {
+          border-bottom: 1px solid rgba(17, 17, 16, 0.1);
+        }
+        .tt-builder-title,
+        .tt-panel-title,
+        .tt-summary-title {
+          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          color: #111110;
+        }
+        .tt-builder-sub,
+        .tt-builder-eyebrow {
+          color: #5c564a;
+        }
+        .tt-builder-eyebrow {
+          color: #C9561E;
+        }
+        .tt-builder-perks-card,
+        .tt-mode-panel,
+        .tt-picker-card,
+        .tt-quiz-option,
+        .tt-summary-card,
+        .tt-preset-chip,
+        .tt-brand-pill,
+        .tt-addon-card {
+          background: #FFFFFF;
+          color: #111110;
+          border: 1px solid rgba(17, 17, 16, 0.1);
+          border-radius: 14px;
+        }
+        .tt-preset-chip,
+        .tt-brand-pill,
+        .tt-variant-pill {
+          border-radius: 999px;
+        }
+        .tt-mode-tab.is-active,
+        .tt-brand-pill.is-active,
+        .tt-quiz-option.is-active {
+          background: #111110;
+          color: #FAF7F0;
+          border-color: #111110;
+        }
+        .tt-cta-primary,
+        .tt-add-btn {
+          background: #C9561E;
+          border-radius: 999px;
+          color: #FFFFFF;
         }
       `}</style>
     </div>

@@ -143,7 +143,7 @@ export const BLOG_POSTS = [
       'Step-by-step preservation routines using de-ionized foam cleaners and non-adhesive protective films to keep your topsheet tack fresh through monsoon seasons.',
     tags: ['Rubber Care', 'Cleaning Foam', 'Protection Film', 'Monsoon Care'],
     relatedProductIds: ['tt-but-099', 'tt-don-241', 'tt-nit-140', 'tt-nit-141', 'tt-don-242'],
-    relatedCollections: ['table-tennis-rubbers-india', 'tibhar-table-tennis-india', 'donic-table-tennis-india'],
+    relatedCollections: ['table-tennis-rubbers-india', 'donic-table-tennis-india'],
     takeaways: [
       'Never use tap water with high mineral deposits to wipe rubber sheets.',
       'Apply non-adhesive electrostatic film sheets immediately after drying.',
@@ -188,7 +188,7 @@ export const BLOG_POSTS = [
       'Transform passive short returns into offensive kill shots. Master the elbow pivot, high wrist drop, and side-spin brush that redefined modern backhand play.',
     tags: ['Chiquita', 'Banana Flick', 'Short Game', 'Backhand Attack'],
     relatedProductIds: ['tt-but-039', 'tt-but-119', 'tt-but-045', 'tt-don-156'],
-    relatedCollections: ['table-tennis-rubbers-india', 'table-tennis-blades-india', 'tibhar-table-tennis-india'],
+    relatedCollections: ['table-tennis-rubbers-india', 'table-tennis-blades-india', ],
     takeaways: [
       'Step deeply with your dominant leg under the table to stabilize head position.',
       'Cock the racket tip toward your own chest before accelerating outward.',
@@ -394,7 +394,7 @@ export const BLOG_POSTS = [
       'Best TT Rubber India',
     ],
     relatedProductIds: ['tt-but-039', 'tt-but-045', 'tt-nit-123', 'tt-but-119', 'tt-don-152'],
-    relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', 'tibhar-table-tennis-india'],
+    relatedCollections: ['table-tennis-rubbers-india', 'butterfly-table-tennis-india', ],
     takeaways: [
       'Butterfly Tenergy 05 (₹5,450) gives the easiest automatic arc over the net for compact looping swings.',
       'Butterfly Dignics 09C (₹6,700) leads in short-game spin and tacky grip against heavy backspin serves.',
@@ -605,9 +605,9 @@ export const BLOG_POSTS = [
       'Club Bulk Gear India',
     ],
     relatedProductIds: ['tt-loo-340', 'tt-loo-342', 'tt-but-001', 'tt-don-238', 'tt-don-243'],
-    relatedCollections: ['table-tennis-balls-3-star-india', 'table-tennis-rackets-best-price-india', 'tibhar-table-tennis-india'],
+    relatedCollections: ['table-tennis-balls-3-star-india', 'table-tennis-rackets-best-price-india', ],
     takeaways: [
-      'Multiball baskets run cheapest per ball with Looop 1 STAR 40+ ABS (144ER) at ₹3,440 (₹23.89/ball) and Tibhar 40+ *** SL PACK OF 72 at ₹1,053.',
+      'Multiball baskets run lowest cost per ball with Looop 1 STAR 40+ ABS (144ER) at ₹3,440 (₹23.89/ball) and Tibhar 40+ *** SL PACK OF 72 at ₹1,053.',
       'For match simulation, Looop 3 STAR H40+ ABS (144ER) at ₹6,774 and Butterfly 3 STAR BALL R40+ (12 Pcs Pack) at ₹2,752 give true tournament bounce.',
       'Academies save significantly on maintenance using 500ml glues like Donic Vario Clean (500 ML) at ₹3,561 and 50m edge-tape reels like Donic Edge tape 10mm/50m Blue at ₹1,926.',
     ],
@@ -851,8 +851,7 @@ export const BLOG_POSTS = [
       'butterfly-table-tennis-india',
       'donic-table-tennis-india',
       'nittaku-table-tennis-india',
-      'tibhar-table-tennis-india',
-    ],
+      ],
     takeaways: [
       'Butterfly leads tournament adoption with Viscaria FL (₹12,200), Tenergy 05 (₹5,450), and Dignics 09C (₹6,700)—plus top entry bats like RDJ S1 (₹810).',
       'Nittaku offers supreme Japanese wood resonance (Acoustic FL at ₹8,985) and the best humidity-resistant rubber value in India (Fastarc G1 at ₹3,095).',
@@ -1155,11 +1154,11 @@ export const BLOG_POSTS = [
     content: [
       {
         heading: 'Best Table Tennis Rackets Under ₹1,500 (Beginners & School Play)',
-        text: 'At the entry tier, avoid unbranded foam paddles that deaden ball feel. Genuine Butterfly and Donic Schildkröt bats under ₹1,500 use consistent plywood and ITTF-style inverted topsheets so beginners build real rallying timing:\n\n• Donic Waldner 600 Bat (₹767 vs ₹1,449 MRP): Balanced attack-control bat ideal for students and hostel players.\n• Butterfly RDJ S1 (₹810 vs ₹1,530 MRP): Forgiving touch for learning forehand drives and basic serves.\n• Donic Top Team 400 Bat (₹836 vs ₹1,579 MRP): High-control sponge built for steady blocking and beginners.',
+        text: 'At the entry tier, avoid unbranded foam paddles that deaden ball feel. Genuine Butterfly and Donic Schildkröt bats under ₹1,500 use consistent plywood and ITTF-style inverted topsheets so beginners build real rallying timing:\n\n• Donic Waldner 600 Bat (₹767): Balanced attack-control bat ideal for students and hostel players.\n• Butterfly RDJ S1 (₹810): Forgiving touch for learning forehand drives and basic serves.\n• Donic Top Team 400 Bat (₹836): High-control sponge built for steady blocking and beginners.',
       },
       {
         heading: 'Best Table Tennis Rackets Under ₹3,000 (Club & Intermediate)',
-        text: 'Between ₹1,500 and ₹3,000, sponge thickness increases so players can brush real topspin loops instead of flat-hitting every ball:\n\n• Butterfly TIMO BOLL 2000 (₹1,857 vs ₹3,510 MRP): Crisp rebound and comfortable handle geometry.\n• Donic Waldner 3000 Bat (₹2,857 vs ₹5,399 MRP): Stronger offensive sponge catapult for active club games.\n• Smart Blade Alternative — Donic Waldner Allplay (₹2,693 vs ₹5,089 MRP): A classic 5-ply wood custom blade if you want replaceable rubbers.',
+        text: 'Between ₹1,500 and ₹3,000, sponge thickness increases so players can brush real topspin loops instead of flat-hitting every ball:\n\n• Butterfly TIMO BOLL 2000 (₹1,857): Crisp rebound and comfortable handle geometry.\n• Donic Waldner 3000 Bat (₹2,857): Stronger offensive sponge catapult for active club games.\n• Smart Blade Alternative — Donic Waldner Allplay (₹2,693): A classic 5-ply wood custom blade if you want replaceable rubbers.',
       },
       {
         heading: '2026 Direct TableTrex Price Table',

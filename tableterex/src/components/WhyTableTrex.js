@@ -42,15 +42,15 @@ export default function WhyTableTrex() {
             <span className="why-card-line" />
           </div>
           <h3 className="why-hero-heading">
-            Wholesale prices.<br />
-            Retail quantities.
+            Direct INR prices.<br />
+            Single-unit orders.
           </h3>
           <p className="why-hero-desc">
-            Manufacturer-level pricing on single blades, rubbers, and full custom setups.
+            Transparent GST-inclusive pricing on single blades, rubbers, and full custom setups.
           </p>
           <div className="why-hero-cta">
             <Link href="/products" className="why-pill-btn" id="why-hero-cta">
-              Explore Wholesale <span>→</span>
+              Browse Catalog <span>→</span>
             </Link>
           </div>
         </div>

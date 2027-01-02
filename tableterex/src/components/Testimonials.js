@@ -14,8 +14,8 @@ const REVIEWS = [
   },
   {
     id: 'r3',
-    text: 'Our academy orders Waldner Senso Carbon and Tibhar MX-P batches with GST invoices, fresh stock, and free VOC-free assembly.',
-    setup: 'Donic Waldner Senso Carbon + Tibhar MX-P',
+    text: 'Our academy orders Waldner Senso Carbon and Yasaka Rakza 7 batches with GST invoices, fresh stock, and free VOC-free assembly.',
+    setup: 'Donic Waldner Senso Carbon + Yasaka Rakza 7',
   },
 ];
 
