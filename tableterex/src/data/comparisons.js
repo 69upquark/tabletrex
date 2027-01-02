@@ -60,19 +60,18 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'RnoNipHJQXo',
-        url: 'https://www.youtube.com/watch?v=RnoNipHJQXo',
-        title: 'Dignics 09C vs Tenergy 05 | With Dimitrij Ovtcharov',
-        channel: 'TableTennisDaily',
-        summary:
-          'TableTennisDaily and Dimitrij Ovtcharov contrast Tenergy 05’s lively, high-catapult bounce against Dignics 09C’s tacky topsheet, firmer sponge, and sharper short-game control.',
-        takeaways: [
-          'Tenergy 05 offers easier, more automatic speed and catapult arc on medium swings.',
-          'Dignics 09C keeps pushes and serves tighter and gives rock-solid stability when counter-looping heavy topspin.',
-          'Unlocking Dignics 09C’s full pace demands a fuller, more active stroke than Tenergy 05.',
-        ],
-      },
+          {
+                "id": "RnoNipHJQXo",
+                "url": "https://www.youtube.com/watch?v=RnoNipHJQXo",
+                "title": "Dignics 09C vs Tenergy 05 | With Dimitrij Ovtcharov",
+                "channel": "TableTennisDaily",
+                "summary": "TableTennisDaily and Dimitrij Ovtcharov contrast Tenergy 05’s lively, high-catapult bounce against Dignics 09C’s tacky topsheet, firmer sponge, and sharper short-game control.",
+                "takeaways": [
+                      "Tenergy 05 offers easier, more automatic speed and catapult arc on medium swings.",
+                      "Dignics 09C keeps pushes and serves tighter and gives rock-solid stability when counter-looping heavy topspin.",
+                      "Unlocking Dignics 09C’s full pace demands a fuller, more active stroke than Tenergy 05."
+                ]
+          }
     ],
   },
   {
@@ -130,14 +129,14 @@ export const COMPARISON_MATCHUPS = [
     ],
     youtubeVideos: [
           {
-                "id": "iO1qQwqiN3o",
-                "url": "https://www.youtube.com/watch?v=iO1qQwqiN3o",
-                "title": "Same Blade, 3 Names? Viscaria vs Timo Boll ALC vs Zhang Jike ALC | Gear Files #03",
-                "channel": "TTwithSuraj",
-                "summary": "Side-by-side structural breakdown comparing Butterfly Viscaria and Timo Boll ALC (plus Zhang Jike ALC), highlighting identical ply recipes alongside handle and shoulder geometry.",
+                "id": "MAiMy8vtylE",
+                "url": "https://www.youtube.com/watch?v=MAiMy8vtylE",
+                "title": "Butterfly Timo Boll ALC Blade Review | Featuring Timo Boll",
+                "channel": "TableTennisDaily",
+                "summary": "TableTennisDaily and Timo Boll review the Timo Boll ALC’s crisp 5+2 outer Arylate-Carbon weave, ergonomic handle profile, and fast offensive stability alongside classic Koto ALC blades like Viscaria.",
                 "takeaways": [
-                      "Both blades share the Koto outer / Arylate-Carbon / Limba / Kiri core composition.",
-                      "The practical difference comes down to handle contour, shoulder width, and subtle vibration feel."
+                      "Shares the classic 5+2 Koto outer / Arylate-Carbon construction used in Viscaria.",
+                      "Balances direct offensive speed, sharp blocking control, and strong mid-distance topspin."
                 ]
           }
     ],
@@ -197,14 +196,15 @@ export const COMPARISON_MATCHUPS = [
     ],
     youtubeVideos: [
           {
-                "id": "BrMD0HDWlpU",
-                "url": "https://www.youtube.com/watch?v=BrMD0HDWlpU",
-                "title": "Nittaku Fastarc G1 Review",
-                "channel": "TT With ROY",
-                "summary": "Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.",
+                "id": "A1_7OhgpeNg",
+                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
+                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
+                "channel": "TableTennis11",
+                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
                 "takeaways": [
-                      "Excels at aggressive topspin loops with an active forward-and-upward swing.",
-                      "Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game."
+                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
+                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
+                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
                 ]
           },
           {
@@ -283,17 +283,6 @@ export const COMPARISON_MATCHUPS = [
                 "takeaways": [
                       "Inner ALC placement with Limba outer ply gives softer touch and extra spin dwell.",
                       "Maintains strong attacking gear when swung actively, with higher margin in the short game."
-                ]
-          },
-          {
-                "id": "mRB4cRjtRVM",
-                "url": "https://www.youtube.com/watch?v=mRB4cRjtRVM",
-                "title": "Butterfly Harimoto Innerforce ALC Review",
-                "channel": "TT With ROY",
-                "summary": "Detailed player perspective highlighting why players moving from all-wood blades to carbon appreciate Harimoto Innerforce ALC’s smooth transition and linear loop feel.",
-                "takeaways": [
-                      "Noticeably higher dwell time and calmer passive blocks than crisp outer-carbon Koto blades.",
-                      "Rewards brushing loops with reliable arc over the net."
                 ]
           }
     ],
@@ -912,25 +901,15 @@ export const COMPARISON_MATCHUPS = [
     ],
     youtubeVideos: [
           {
-                "id": "K2FoH0mRrec",
-                "url": "https://www.youtube.com/watch?v=K2FoH0mRrec",
-                "title": "Donic Baracuda Review",
-                "channel": "TT With ROY",
-                "summary": "Playtest explaining why Donic Baracuda remains a spin-loop favorite with a steep throw angle, generous net clearance, and controlled pace.",
+                "id": "A1_7OhgpeNg",
+                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
+                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
+                "channel": "TableTennis11",
+                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
                 "takeaways": [
-                      "Produces a notably high arc that makes lifting heavy backspin forgiving.",
-                      "Prioritizes spin, placement, and touch control over flat-hitting speed."
-                ]
-          },
-          {
-                "id": "BrMD0HDWlpU",
-                "url": "https://www.youtube.com/watch?v=BrMD0HDWlpU",
-                "title": "Nittaku Fastarc G1 Review",
-                "channel": "TT With ROY",
-                "summary": "Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.",
-                "takeaways": [
-                      "Excels at aggressive topspin loops with an active forward-and-upward swing.",
-                      "Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game."
+                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
+                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
+                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
                 ]
           }
     ],
@@ -1399,30 +1378,29 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'BrMD0HDWlpU',
-        url: 'https://www.youtube.com/watch?v=BrMD0HDWlpU',
-        title: 'Nittaku Fastarc G1 Review',
-        channel: 'TT With ROY',
-        summary:
-          'Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.',
-        takeaways: [
-          'Excels at aggressive topspin loops with an active forward-and-upward swing.',
-          'Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game.',
-        ],
-      },
-      {
-        id: 'YGMwwIOHe2k',
-        url: 'https://www.youtube.com/watch?v=YGMwwIOHe2k',
-        title: 'Most Requested Table Tennis Review Ever | Rakza 7',
-        channel: 'TableTennisDaily',
-        summary:
-          'Full club-level review of Yasaka Rakza 7 showing why its natural-rubber grip, steady dwell time, and predictable arc remain a go-to benchmark for both wings.',
-        takeaways: [
-          'Very consistent on close-to-table loops, blocks, and serve receives.',
-          'Forgiving feel makes it easy to place balls reliably inside the table under match pressure.',
-        ],
-      },
+          {
+                "id": "A1_7OhgpeNg",
+                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
+                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
+                "channel": "TableTennis11",
+                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
+                "takeaways": [
+                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
+                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
+                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
+                ]
+          },
+          {
+                "id": "YGMwwIOHe2k",
+                "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
+                "title": "Most Requested Table Tennis Review Ever | Rakza 7",
+                "channel": "TableTennisDaily",
+                "summary": "Full club-level review of Yasaka Rakza 7 showing why its natural-rubber grip, steady dwell time, and predictable arc remain a go-to benchmark for both wings.",
+                "takeaways": [
+                      "Very consistent on close-to-table loops, blocks, and serve receives.",
+                      "Forgiving feel makes it easy to place balls reliably inside the table under match pressure."
+                ]
+          }
     ],
   },
   {
@@ -1738,17 +1716,6 @@ export const COMPARISON_MATCHUPS = [
                       "Balanced 5-ply all-wood flex offers classic dwell time and crisp feedback.",
                       "Plenty of linear speed to finish points without jumping prematurely into stiff carbon blades."
                 ]
-          },
-          {
-                "id": "7ujdrYsGFxc",
-                "url": "https://www.youtube.com/watch?v=7ujdrYsGFxc",
-                "title": "Yasaka Sweden Extra Blade Review",
-                "channel": "TT With ROY",
-                "summary": "Hands-on review covering Yasaka Sweden Extra’s classic Swedish 5-ply wood feel, high ball feedback, and linear ALL+ control for developing offensive strokes.",
-                "takeaways": [
-                      "Forgiving flex helps players feel the ball clearly on loops, serves, and short pushes.",
-                      "One of the strongest value all-wood step-up blades for club players."
-                ]
           }
     ],
   },
@@ -1799,19 +1766,6 @@ export const COMPARISON_MATCHUPS = [
         answer:
           'Yes. When you order a blade together with two rubbers at TableTrex India, our Pune workshop performs complimentary VOC-free gluing, flush trimming, and edge taping before dispatch.',
       },
-    ],
-    youtubeVideos: [
-          {
-                "id": "7ujdrYsGFxc",
-                "url": "https://www.youtube.com/watch?v=7ujdrYsGFxc",
-                "title": "Yasaka Sweden Extra Blade Review",
-                "channel": "TT With ROY",
-                "summary": "Hands-on review covering Yasaka Sweden Extra’s classic Swedish 5-ply wood feel, high ball feedback, and linear ALL+ control for developing offensive strokes.",
-                "takeaways": [
-                      "Forgiving flex helps players feel the ball clearly on loops, serves, and short pushes.",
-                      "One of the strongest value all-wood step-up blades for club players."
-                ]
-          }
     ],
   },
   {
@@ -1875,14 +1829,15 @@ export const COMPARISON_MATCHUPS = [
                 ]
           },
           {
-                "id": "BrMD0HDWlpU",
-                "url": "https://www.youtube.com/watch?v=BrMD0HDWlpU",
-                "title": "Nittaku Fastarc G1 Review",
-                "channel": "TT With ROY",
-                "summary": "Detailed playtest highlighting Fastarc G1’s firm 47.5° Japanese sponge, dynamic looping arc, and strong mid-distance power when swung actively.",
+                "id": "A1_7OhgpeNg",
+                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
+                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
+                "channel": "TableTennis11",
+                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
                 "takeaways": [
-                      "Excels at aggressive topspin loops with an active forward-and-upward swing.",
-                      "Feels crisper and punchier than softer all-round rubbers, rewarding clean touch in the short game."
+                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
+                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
+                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
                 ]
           }
     ],
@@ -2009,18 +1964,17 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'H4cYDC2KtoQ',
-        url: 'https://www.youtube.com/watch?v=H4cYDC2KtoQ',
-        title: 'Dignics 05 vs Tenergy 05 | With Timo Boll',
-        channel: 'TableTennisDaily',
-        summary:
-          'Side-by-side comparison with Timo Boll breaking down how Spring Sponge X on Dignics 05 compares to classic Tenergy 05 in hardness, spin ceiling, arc, and durability.',
-        takeaways: [
-          'Tenergy 05 feels softer and springier with easier catapult activation straight away.',
-          'Dignics 05 plays firmer and rewards faster strokes with heavier spin and longer topsheet durability.',
-        ],
-      },
+          {
+                "id": "H4cYDC2KtoQ",
+                "url": "https://www.youtube.com/watch?v=H4cYDC2KtoQ",
+                "title": "Dignics 05 vs Tenergy 05 | With Timo Boll",
+                "channel": "TableTennisDaily",
+                "summary": "Side-by-side comparison with Timo Boll breaking down how Spring Sponge X on Dignics 05 compares to classic Tenergy 05 in hardness, spin ceiling, arc, and durability.",
+                "takeaways": [
+                      "Tenergy 05 feels softer and springier with easier catapult activation straight away.",
+                      "Dignics 05 plays firmer and rewards faster strokes with heavier spin and longer topsheet durability."
+                ]
+          }
     ],
   },
   {
@@ -2072,18 +2026,17 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'd580oFgudhg',
-        url: 'https://www.youtube.com/watch?v=d580oFgudhg',
-        title: 'Viscaria Super ALC Review: Is It Better Than the Viscaria? 🏓🔥',
-        channel: 'One Punch Table Tennis',
-        summary:
-          'On-table rebound and rally comparison contrasting standard Viscaria’s dwell time and control against Viscaria Super ALC’s stiffer, faster mid-distance power.',
-        takeaways: [
-          'Standard Viscaria offers softer touch, higher dwell time, and easier short-game margin.',
-          'Super ALC delivers a stiffer, lower trajectory and faster rebound for aggressive counter-looping.',
-        ],
-      },
+          {
+                "id": "d580oFgudhg",
+                "url": "https://www.youtube.com/watch?v=d580oFgudhg",
+                "title": "Viscaria Super ALC Review: Is It Better Than the Viscaria? 🏓🔥",
+                "channel": "One Punch Table Tennis",
+                "summary": "On-table rebound and rally comparison contrasting standard Viscaria’s dwell time and control against Viscaria Super ALC’s stiffer, faster mid-distance power.",
+                "takeaways": [
+                      "Standard Viscaria offers softer touch, higher dwell time, and easier short-game margin.",
+                      "Super ALC delivers a stiffer, lower trajectory and faster rebound for aggressive counter-looping."
+                ]
+          }
     ],
   },
   {
@@ -2149,19 +2102,18 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: '4MFsNEHIzzs',
-        url: 'https://www.youtube.com/watch?v=4MFsNEHIzzs',
-        title: 'Dignics on a Budget?! | Glayzer vs Glayzer 09C Review',
-        channel: 'TableTennisDaily',
-        summary:
-          'Direct head-to-head review testing standard Glayzer against tacky-hybrid Glayzer 09C across looping, blocking, serves, and short-game touch.',
-        takeaways: [
-          'Standard Glayzer plays livelier and more elastic on active drives, though less forgiving than Rozena.',
-          'Glayzer 09C delivers higher spin, a safer arc, and standout short-game control — especially strong on backhand or spinny forehand loops.',
-          'Glayzer 09C feels slower on passive touches, so players need to commit to active strokes.',
-        ],
-      },
+          {
+                "id": "4MFsNEHIzzs",
+                "url": "https://www.youtube.com/watch?v=4MFsNEHIzzs",
+                "title": "Dignics on a Budget?! | Glayzer vs Glayzer 09C Review",
+                "channel": "TableTennisDaily",
+                "summary": "Direct head-to-head review testing standard Glayzer against tacky-hybrid Glayzer 09C across looping, blocking, serves, and short-game touch.",
+                "takeaways": [
+                      "Standard Glayzer plays livelier and more elastic on active drives, though less forgiving than Rozena.",
+                      "Glayzer 09C delivers higher spin, a safer arc, and standout short-game control — especially strong on backhand or spinny forehand loops.",
+                      "Glayzer 09C feels slower on passive touches, so players need to commit to active strokes."
+                ]
+          }
     ],
   },
   {
@@ -2227,30 +2179,28 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: '4MFsNEHIzzs',
-        url: 'https://www.youtube.com/watch?v=4MFsNEHIzzs',
-        title: 'Dignics on a Budget?! | Glayzer vs Glayzer 09C Review',
-        channel: 'TableTennisDaily',
-        summary:
-          'Hands-on testing showing why Glayzer 09C shines in spin, short-game touch, and controlled high-arc loops compared to livelier non-tacky rubbers.',
-        takeaways: [
-          'Tacky topsheet dampens incoming speed for calm pushes and heavy spin serves.',
-          'Demands active brushing strokes compared to more forgiving Spring Sponge rubbers.',
-        ],
-      },
-      {
-        id: 'yi31tPcpYWU',
-        url: 'https://www.youtube.com/watch?v=yi31tPcpYWU',
-        title: 'Butterfly Rozena Rubber Review',
-        channel: 'TableTennisDaily',
-        summary:
-          'Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.',
-        takeaways: [
-          'Easy catapult pace and strong tolerance on off-center blocks and drives.',
-          'Well suited to developing players moving into fast high-tension rubbers.',
-        ],
-      },
+          {
+                "id": "4MFsNEHIzzs",
+                "url": "https://www.youtube.com/watch?v=4MFsNEHIzzs",
+                "title": "Dignics on a Budget?! | Glayzer vs Glayzer 09C Review",
+                "channel": "TableTennisDaily",
+                "summary": "Hands-on testing showing why Glayzer 09C shines in spin, short-game touch, and controlled high-arc loops compared to livelier non-tacky rubbers.",
+                "takeaways": [
+                      "Tacky topsheet dampens incoming speed for calm pushes and heavy spin serves.",
+                      "Demands active brushing strokes compared to more forgiving Spring Sponge rubbers."
+                ]
+          },
+          {
+                "id": "yi31tPcpYWU",
+                "url": "https://www.youtube.com/watch?v=yi31tPcpYWU",
+                "title": "Butterfly Rozena Rubber Review",
+                "channel": "TableTennisDaily",
+                "summary": "Club-level review of Butterfly Rozena highlighting its rose-colored Spring Sponge, high forgiveness, and balanced speed-to-control ratio.",
+                "takeaways": [
+                      "Easy catapult pace and strong tolerance on off-center blocks and drives.",
+                      "Well suited to developing players moving into fast high-tension rubbers."
+                ]
+          }
     ],
   },
   {
@@ -2316,30 +2266,29 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'K2FoH0mRrec',
-        url: 'https://www.youtube.com/watch?v=K2FoH0mRrec',
-        title: 'Donic Baracuda Review',
-        channel: 'TT With ROY',
-        summary:
-          'Playtest explaining why Donic Baracuda remains a spin-loop favorite with a steep throw angle, generous net clearance, and controlled pace.',
-        takeaways: [
-          'Produces a notably high arc that makes lifting heavy backspin forgiving.',
-          'Prioritizes spin, placement, and touch control over flat-hitting speed.',
-        ],
-      },
-      {
-        id: 'YGMwwIOHe2k',
-        url: 'https://www.youtube.com/watch?v=YGMwwIOHe2k',
-        title: 'Most Requested Table Tennis Review Ever | Rakza 7',
-        channel: 'TableTennisDaily',
-        summary:
-          'Comprehensive review showcasing Rakza 7’s natural-rubber topsheet grip, linear rebound, and reliable all-round offensive versatility.',
-        takeaways: [
-          'Feels crisper and slightly more direct than high-arc rubbers on drives and punch blocks.',
-          'Strong durability and balanced performance on both forehand and backhand.',
-        ],
-      },
+          {
+                "id": "A1_7OhgpeNg",
+                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
+                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
+                "channel": "TableTennis11",
+                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
+                "takeaways": [
+                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
+                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
+                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
+                ]
+          },
+          {
+                "id": "YGMwwIOHe2k",
+                "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
+                "title": "Most Requested Table Tennis Review Ever | Rakza 7",
+                "channel": "TableTennisDaily",
+                "summary": "Comprehensive review showcasing Rakza 7’s natural-rubber topsheet grip, linear rebound, and reliable all-round offensive versatility.",
+                "takeaways": [
+                      "Feels crisper and slightly more direct than high-arc rubbers on drives and punch blocks.",
+                      "Strong durability and balanced performance on both forehand and backhand."
+                ]
+          }
     ],
   },
   {
@@ -2405,18 +2354,17 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'DJhh02M8aaY',
-        url: 'https://www.youtube.com/watch?v=DJhh02M8aaY',
-        title: 'Feint Long 3 vs Feint Long 2 ( Both with Sponge & in the hands of similar players )',
-        channel: 'Weekly Fresh Table Tennis - Haluk Karamete',
-        summary:
-          'Direct on-table matchup testing sponge versions of Feint Long II and Feint Long III across chops, pushes, and defensive consistency.',
-        takeaways: [
-          'Feint Long II plays crisper and handles modern defense mixes of pushes, blocks, and closer table play more directly.',
-          'Feint Long III uses a softer, dampening feel that absorbs hard loops for deep, calm away-from-table chopping.',
-        ],
-      },
+          {
+                "id": "DJhh02M8aaY",
+                "url": "https://www.youtube.com/watch?v=DJhh02M8aaY",
+                "title": "Feint Long 3 vs Feint Long 2 ( Both with Sponge & in the hands of similar players )",
+                "channel": "Weekly Fresh Table Tennis - Haluk Karamete",
+                "summary": "Direct on-table matchup testing sponge versions of Feint Long II and Feint Long III across chops, pushes, and defensive consistency.",
+                "takeaways": [
+                      "Feint Long II plays crisper and handles modern defense mixes of pushes, blocks, and closer table play more directly.",
+                      "Feint Long III uses a softer, dampening feel that absorbs hard loops for deep, calm away-from-table chopping."
+                ]
+          }
     ],
   },
   {
@@ -2482,30 +2430,28 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-      {
-        id: 'ceYMNeXfMWY',
-        url: 'https://www.youtube.com/watch?v=ceYMNeXfMWY',
-        title: 'BUTTERFLY Super Anti - antispin techniques and tactics',
-        channel: 'TT-Maximum',
-        summary:
-          'Practical coaching breakdown demonstrating Butterfly Super Anti’s traditional deadening sponge, safe blocking, and active placement tactics.',
-        takeaways: [
-          'Absorbs incoming speed predictably with low automatic spin reversal.',
-          'Easy entry point for pushing, safe blocking, and classic all-round anti play.',
-        ],
-      },
-      {
-        id: '_3o32oh0sJ8',
-        url: 'https://www.youtube.com/watch?v=_3o32oh0sJ8',
-        title: 'Dr Neubauer Gorilla Antispin Review & Gameplay',
-        channel: 'Antispin Guy',
-        summary:
-          'Match-style gameplay and review of Dr. Neubauer Gorilla showcasing its ultra-slick frictionless topsheet and disruptive close-to-table spin reversal.',
-        takeaways: [
-          'Reverses heavy incoming topspin into awkward sinking backspin close to the table.',
-          'Demands precise soft-handed blocking angles to avoid popping balls long.',
-        ],
-      },
+          {
+                "id": "ceYMNeXfMWY",
+                "url": "https://www.youtube.com/watch?v=ceYMNeXfMWY",
+                "title": "BUTTERFLY Super Anti - antispin techniques and tactics",
+                "channel": "TT-Maximum",
+                "summary": "Practical coaching breakdown demonstrating Butterfly Super Anti’s traditional deadening sponge, safe blocking, and active placement tactics.",
+                "takeaways": [
+                      "Absorbs incoming speed predictably with low automatic spin reversal.",
+                      "Easy entry point for pushing, safe blocking, and classic all-round anti play."
+                ]
+          },
+          {
+                "id": "_3o32oh0sJ8",
+                "url": "https://www.youtube.com/watch?v=_3o32oh0sJ8",
+                "title": "Dr Neubauer Gorilla Antispin Review & Gameplay",
+                "channel": "Antispin Guy",
+                "summary": "Match-style gameplay and review of Dr. Neubauer Gorilla showcasing its ultra-slick frictionless topsheet and disruptive close-to-table spin reversal.",
+                "takeaways": [
+                      "Reverses heavy incoming topspin into awkward sinking backspin close to the table.",
+                      "Demands precise soft-handed blocking angles to avoid popping balls long."
+                ]
+          }
     ],
   },
 ];
