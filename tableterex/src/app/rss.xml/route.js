@@ -13,7 +13,7 @@ function escapeXml(value) {
 }
 
 export async function GET() {
-  const buildDate = new Date('2026-12-20T12:00:00.000Z').toUTCString();
+  const buildDate = new Date('2027-01-02T10:00:00.000Z').toUTCString();
 
   const flagshipItems = [
     {

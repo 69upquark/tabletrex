@@ -1,50 +1,10 @@
 import { ALL_PRODUCTS } from '@/data/allProducts';
 import { BLOG_POSTS } from '@/data/blogPosts';
 import { SEO_COLLECTIONS } from '@/data/collections';
+import { COMPARISON_MATCHUPS } from '@/data/comparisons';
 import { SITE_URL, absoluteUrl, parseDateAtUtcNoon } from '@/utils/seo';
 
 export const dynamic = 'force-static';
-
-const COMPARISON_SLUGS = [
-  'tenergy-05-vs-dignics-09c',
-  'timo-boll-alc-vs-viscaria',
-  'fastarc-g1-vs-tenergy-05',
-  'viscaria-vs-harimoto-innerforce-alc',
-  'donic-acuda-s1-vs-nittaku-fastarc-g1',
-  'petr-korbel-vs-donic-waldner-allplay',
-  'donic-waldner-3000-vs-waldner-5000',
-  'butterfly-rdj-s1-vs-donic-waldner-1000',
-  'nittaku-acoustic-vs-butterfly-viscaria',
-  'tenergy-05-vs-tenergy-05-fx',
-  'dignics-05-vs-dignics-09c',
-  'butterfly-glayzer-vs-rozena',
-  'butterfly-glayzer-09c-vs-dignics-09c',
-  'donic-barracudda-vs-nittaku-fastarc-g1',
-  'donic-waldner-600-vs-top-team-400',
-  'yasaka-rakza-7-vs-butterfly-rozena',
-  'andro-rasanter-r48-vs-donic-bluestorm-z1',
-  'stiga-dna-pro-m-vs-nittaku-fastarc-g1',
-  'dhs-hurricane-3-neo-vs-provincial-orange',
-  'xiom-vega-europe-vs-butterfly-rozena',
-  'yinhe-big-dipper-v-vs-dhs-hurricane-3-neo',
-  'saviga-388d-ox-vs-dawei-388d-1-ox',
-  'fastarc-g1-vs-rakza-7',
-  'fastarc-c1-vs-fastarc-g1',
-  'rakza-7-vs-rakza-7-soft',
-  'butterfly-rozena-vs-mark-v',
-  'xiom-vega-pro-vs-yasaka-rakza-7',
-  'butterfly-korbel-vs-yasaka-sweden-extra',
-  'butterfly-primorac-vs-yasaka-sweden-extra',
-  'victas-v15-extra-vs-nittaku-fastarc-g1',
-  'butterfly-tenergy-05-vs-yasaka-rakza-7',
-  'butterfly-dignics-05-vs-tenergy-05',
-  'butterfly-viscaria-vs-viscaria-super-alc',
-  'butterfly-glayzer-vs-glayzer-09c',
-  'butterfly-glayzer-09c-vs-rozena',
-  'donic-baracuda-vs-yasaka-rakza-7',
-  'butterfly-feint-long-ii-vs-feint-long-iii',
-  'butterfly-super-anti-vs-dr-neubauer-gorilla',
-];
 
 const CITY_SLUGS = [
   'pune',
@@ -70,7 +30,7 @@ const CITY_SLUGS = [
 ];
 
 export default function sitemap() {
-  const lastModified = new Date('2026-12-20T12:00:00.000Z');
+  const lastModified = new Date('2027-01-02T10:00:00.000Z');
 
   const staticRoutes = [
     { url: SITE_URL + "/play", lastModified, changeFrequency: "weekly", priority: 0.8 },
@@ -191,8 +151,8 @@ export default function sitemap() {
     priority: 0.9,
   }));
 
-  const comparisonRoutes = COMPARISON_SLUGS.map((slug) => ({
-    url: `${SITE_URL}/compare/${slug}`,
+  const comparisonRoutes = COMPARISON_MATCHUPS.map((matchup) => ({
+    url: `${SITE_URL}/compare/${matchup.slug}`,
     lastModified,
     changeFrequency: 'weekly',
     priority: 0.85,
