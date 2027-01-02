@@ -254,11 +254,46 @@ export default function AcademyPage() {
           }
           @media (max-width: 600px) {
             .acad-wrap {
-              padding: 0 16px;
+              padding: 0 14px;
             }
             .acad-hero {
-              padding: 24px 18px;
+              padding: 20px 16px;
             }
+          }
+          /* Minimal cream editorial alignment */
+          .acad-page {
+            background: #FAF7F0;
+            overflow-x: clip;
+          }
+          .acad-hero {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.09);
+            border-radius: 18px;
+          }
+          .acad-h1,
+          .acad-h2 {
+            font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #111110;
+            line-height: 1.12;
+          }
+          .acad-eyebrow,
+          .acad-tier-num {
+            color: #C9561E;
+          }
+          .acad-hero-copy {
+            color: #3f3b33;
+          }
+          .acad-tier-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.1);
+            color: #111110;
+            border-radius: 12px;
+          }
+          .acad-tier-label {
+            color: #3f3b33;
           }
         `}</style>
 

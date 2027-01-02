@@ -503,12 +503,37 @@ export default function DealsPage() {
             background: #FAF7F0;
             overflow-x: clip;
           }
+          .deals-hero {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.09);
+            border-radius: 18px;
+          }
+          .deals-eyebrow {
+            color: #C9561E;
+          }
           .deals-h1,
           .deals-h2 {
             font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
             font-weight: 800;
             letter-spacing: -0.025em;
             line-height: 1.12;
+            color: #111110;
+          }
+          .deals-hero-copy {
+            color: #3f3b33;
+          }
+          .deals-btn {
+            border-radius: 999px;
+          }
+          .deals-btn-ghost {
+            background: #FFFFFF;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.15);
+          }
+          .deals-btn-orange {
+            background: #111110;
+            color: #FAF7F0;
           }
           .deals-card {
             background: #FFFFFF;

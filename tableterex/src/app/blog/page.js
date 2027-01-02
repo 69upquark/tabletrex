@@ -108,29 +108,7 @@ export default function BlogPage() {
         onSelectCategory={(cat) => setActiveCategory(cat || 'ALL ARTICLES')}
       />
 
-      {/* ── Seamless Organic Hand-Torn Paper Transition: Dark Banner → Cream #e7dfcf Page ── */}
-      <div
-        style={{
-          background: '#e7dfcf',
-          marginTop: '-4px',
-          marginBottom: '-1px',
-          lineHeight: 0,
-          position: 'relative',
-          zIndex: 5,
-          overflow: 'hidden',
-        }}
-        aria-hidden="true"
-      >
-        <TornDivider
-          variant="top"
-          fill="#111110"
-          height={75}
-          variantIndex={0}
-          fiberColor="transparent"
-        />
-      </div>
-
-      {/* ── 2. Whole Blog Page in Cream #e7dfcf Theme ── */}
+      {/* ── 2. Clean Cream #FAF7F0 Editorial Grid ── */}
       <main className="nr-page">
         <div className="nr-ambient-glow" aria-hidden="true" />
 
@@ -397,22 +375,6 @@ export default function BlogPage() {
           </section>
         </div>
       </main>
-
-      {/* ── Seamless Organic Hand-Torn Transition: Cream #e7dfcf → Dark Footer ── */}
-      <div
-        style={{
-          background: 'var(--black, #111110)',
-          marginTop: '-3px',
-          marginBottom: '-1px',
-          lineHeight: 0,
-          position: 'relative',
-          zIndex: 5,
-          overflow: 'hidden',
-        }}
-        aria-hidden="true"
-      >
-        <TornDivider variant="top" fill="#e7dfcf" height={70} variantIndex={1} />
-      </div>
 
       <Footer />
     </>

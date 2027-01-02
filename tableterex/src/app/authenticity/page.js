@@ -161,7 +161,7 @@ export default function AuthenticityPage() {
       />
       <Navbar solid />
 
-      <main style={{ maxWidth: '1040px', margin: '0 auto', padding: '120px 24px 80px' }}>
+      <main style={{ maxWidth: '1040px', margin: '0 auto', padding: 'calc(var(--nav-h, 72px) + 28px) 16px 72px' }}>
         <nav
           aria-label="Breadcrumb"
           style={{ fontSize: '0.8rem', marginBottom: '16px', opacity: 0.78 }}
@@ -172,14 +172,14 @@ export default function AuthenticityPage() {
           <span> / Authenticity Guarantee</span>
         </nav>
 
-        {/* Dark Hero Card */}
+        {/* Minimal Cream Hero Card */}
         <section
           style={{
-            background: '#111110',
-            color: '#f5efe3',
-            padding: '36px 32px',
-            borderRadius: '20px',
-            border: '1px solid rgba(255,255,255,0.08)',
+            background: '#F0EBE1',
+            color: '#111110',
+            padding: '28px 24px',
+            borderRadius: '18px',
+            border: '1px solid rgba(17,17,16,0.09)',
             marginBottom: '28px',
           }}
         >
@@ -190,36 +190,35 @@ export default function AuthenticityPage() {
               fontWeight: 700,
               letterSpacing: '0.14em',
               textTransform: 'uppercase',
-              color: '#ff5210',
-              marginBottom: '12px',
+              color: '#C9561E',
+              marginBottom: '10px',
             }}
           >
             100% Original · Factory-Imported Stock
           </span>
           <h1
             style={{
-              fontFamily: 'Playfair Display, serif',
-              fontSize: 'clamp(2rem, 4.4vw, 3.1rem)',
-              margin: '0 0 14px',
+              fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)",
+              fontWeight: 800,
+              letterSpacing: '-0.025em',
+              fontSize: 'clamp(1.8rem, 4vw, 2.75rem)',
+              margin: '0 0 12px',
               lineHeight: 1.12,
-              color: '#ffffff',
+              color: '#111110',
             }}
           >
             Authenticity Guarantee &amp; Verification Protocol
           </h1>
           <p
             style={{
-              margin: '0 0 22px',
-              maxWidth: '760px',
-              fontSize: '1rem',
-              lineHeight: 1.65,
-              color: 'rgba(245, 239, 227, 0.85)',
+              margin: '0 0 20px',
+              maxWidth: '720px',
+              fontSize: '0.96rem',
+              lineHeight: 1.6,
+              color: '#3f3b33',
             }}
           >
-            Every Butterfly, Nittaku, Donic, Yasaka, Stiga, and DHS blade or rubber sheet shipped from
-            our Pune workshop is 100% genuine factory-imported inventory—verified with unedited
-            pre-dispatch WhatsApp photos, GST tax invoices, and Insured Pan-India Express
-            Shipping.
+            Every blade and rubber shipped from Pune is factory-imported genuine stock — verified with unedited pre-dispatch WhatsApp hologram photos and GST invoice.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
             <a
@@ -528,10 +527,11 @@ export default function AuthenticityPage() {
         {/* Bottom CTA Strip */}
         <section
           style={{
-            background: '#111110',
-            color: '#f5efe3',
-            padding: '26px 28px',
+            background: '#EFE9DC',
+            color: '#111110',
+            padding: '24px 20px',
             borderRadius: '16px',
+            border: '1px solid rgba(17,17,16,0.09)',
             display: 'flex',
             flexWrap: 'wrap',
             alignItems: 'center',
@@ -542,16 +542,17 @@ export default function AuthenticityPage() {
           <div>
             <h2
               style={{
-                fontFamily: 'Playfair Display, serif',
-                fontSize: '1.35rem',
+                fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)",
+                fontWeight: 800,
+                fontSize: '1.25rem',
                 margin: '0 0 6px',
-                color: '#ffffff',
+                color: '#111110',
               }}
             >
               Ready to verify your next blade or rubber sheet?
             </h2>
-            <p style={{ margin: 0, fontSize: '0.9rem', color: 'rgba(245, 239, 227, 0.82)' }}>
-              Pune Workshop · +91 72498 21567 · hello@tabletrex.in · Insured Pan-India Shipping
+            <p style={{ margin: 0, fontSize: '0.88rem', color: '#3f3b33' }}>
+              Pune Workshop · +91 72498 21567 · hello@tabletrex.in · ₹150 flat insured shipping
             </p>
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>

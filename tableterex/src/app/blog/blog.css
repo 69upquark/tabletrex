@@ -710,3 +710,41 @@
     width: 100%;
   }
 }
+
+/* Cream minimal alignment & shorter mobile hero */
+.nr-page {
+  background: #FAF7F0;
+}
+.nr-card-media {
+  border-radius: 14px;
+  overflow: hidden;
+}
+.nr-social-box,
+.nr-newsletter-box {
+  border-radius: 16px;
+}
+@media (max-width: 860px) {
+  .blog-hero {
+    min-height: auto;
+    padding-top: 84px;
+  }
+  .blog-hero-content {
+    padding: 28px 16px 28px;
+    gap: 20px;
+  }
+  #blog-filters {
+    flex-wrap: nowrap !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 6px;
+  }
+  #blog-filters::-webkit-scrollbar {
+    display: none;
+  }
+  #blog-filters button {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    border-radius: 999px !important;
+    min-height: 38px;
+  }
+}

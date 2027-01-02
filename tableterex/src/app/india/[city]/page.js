@@ -625,12 +625,34 @@ export default async function IndiaCityHubPage({ params }) {
             background: #FAF7F0;
             overflow-x: clip;
           }
+          .city-hero {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.09);
+            border-radius: 18px;
+          }
+          .city-eyebrow {
+            color: #C9561E;
+          }
+          .city-hero-copy,
+          .city-hero p {
+            color: #3f3b33;
+          }
+          .city-btn {
+            border-radius: 999px;
+          }
+          .city-btn-ghost {
+            background: #FFFFFF;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.15);
+          }
           .city-h1,
           .city-h2 {
             font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
             font-weight: 800;
             letter-spacing: -0.025em;
             line-height: 1.12;
+            color: #111110;
           }
           .city-card,
           .city-faq-item {

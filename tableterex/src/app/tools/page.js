@@ -44,7 +44,7 @@ export const metadata = {
     absolute: 'Table Tennis Racket Weight, Speed & Balance Calculator | TableTrex',
   },
   description:
-    'Calculate estimated assembled table tennis racket weight, head balance, Speed/Spin/Control/Dwell telemetry, and live INR savings across Butterfly, Nittaku, Donic & Tibhar blades and rubbers. Includes cut rubber sizing, +5g glue/edge tape, and Insured Pan-India Express Shipping.',
+    'Calculate estimated assembled table tennis racket weight, head balance, Speed/Spin/Control/Dwell ratings, and live INR prices across Butterfly, Nittaku, Donic, Yasaka & more. Includes cut rubber sizing, +5g glue/edge tape, and flat ₹150 insured shipping.',
   keywords: [
     'table tennis racket weight calculator',
     'ping pong bat weight speed balance calculator',
@@ -255,11 +255,46 @@ export default function ToolsPage() {
           }
           @media (max-width: 600px) {
             .tools-wrap {
-              padding: 0 16px;
+              padding: 0 14px;
             }
             .tools-hero {
-              padding: 24px 18px;
+              padding: 20px 16px;
             }
+          }
+          /* Minimal cream editorial alignment */
+          .tools-page {
+            background: #FAF7F0;
+            overflow-x: clip;
+          }
+          .tools-hero {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.09);
+            border-radius: 18px;
+          }
+          .tools-h1,
+          .tools-h2 {
+            font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #111110;
+            line-height: 1.12;
+          }
+          .tools-eyebrow {
+            color: #C9561E;
+          }
+          .tools-hero-copy {
+            color: #3f3b33;
+          }
+          .tools-hero-pill {
+            background: #FFFFFF;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.12);
+          }
+          .tools-faq-item {
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.09);
+            border-radius: 14px;
           }
         `}</style>
 
@@ -278,10 +313,9 @@ export default function ToolsPage() {
               Table Tennis Racket Weight, Speed &amp; Balance Calculator
             </h1>
             <p className="tools-hero-copy">
-              Pair any official Butterfly, Nittaku, Donic, or Tibhar blade with forehand and
-              backhand rubbers to estimate assembled bat weight, cut rubber trim reduction,
-              +5g VOC-free glue &amp; edge tape impact, balance profile, and live combo
-              savings before ordering.
+              Pair any Butterfly, Nittaku, Donic, Yasaka, XIOM, or Stiga blade with forehand and
+              backhand rubbers to check cut weight, +5g VOC-free glue &amp; edge tape, balance,
+              and live INR total.
             </p>
             <div className="tools-hero-pills">
               <span className="tools-hero-pill">95+ Blades &amp; 90+ Rubbers</span>

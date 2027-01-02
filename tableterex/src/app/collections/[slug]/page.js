@@ -560,14 +560,9 @@ export default async function CollectionPage({ params }) {
 
           <header className="col-hero">
             <span className="col-eyebrow">
-              [ CURATED INDIA COLLECTION · {products.length} GENUINE PRODUCTS ]
+              {products.length} Genuine Products · Direct INR · Ships from Pune
             </span>
             <h1 className="col-h1">{collection.h1}</h1>
-            <div className="col-intro">
-              {collection.intro.map((paragraph, idx) => (
-                <p key={idx}>{paragraph}</p>
-              ))}
-            </div>
           </header>
 
           <nav className="col-strip" aria-label="Browse Table Tennis Collections">
@@ -653,6 +648,16 @@ export default async function CollectionPage({ params }) {
               })}
             </div>
           </section>
+
+          {Array.isArray(collection.intro) && collection.intro.length > 0 && (
+            <section className="col-faqs" style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid rgba(17,17,16,0.1)' }}>
+              <div className="col-intro" style={{ maxWidth: 880 }}>
+                {collection.intro.map((paragraph, idx) => (
+                  <p key={idx}>{paragraph}</p>
+                ))}
+              </div>
+            </section>
+          )}
 
           {Array.isArray(collection.faqs) && collection.faqs.length > 0 && (
             <section className="col-faqs" aria-labelledby="collection-faqs-heading">

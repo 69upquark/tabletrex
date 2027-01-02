@@ -758,12 +758,38 @@ export default function RacketCalculatorClient() {
           }
         }
         @media (max-width: 620px) {
-          .calc-panel,
+          .calc-panel {
+            padding: 0;
+            background: transparent;
+            border: 0;
+          }
           .calc-panel-dark {
             padding: 18px 16px;
           }
           .calc-fit-grid {
             grid-template-columns: minmax(0, 1fr);
+          }
+          .calc-preset-row,
+          .calc-brand-bar {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+          }
+          .calc-preset-row::-webkit-scrollbar,
+          .calc-brand-bar::-webkit-scrollbar {
+            display: none;
+          }
+          .calc-pill,
+          .calc-preset-btn,
+          .calc-color-chip {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            min-height: 38px;
+          }
+          .calc-select {
+            font-size: 1rem;
+            min-height: 44px;
           }
         }
       `}</style>
