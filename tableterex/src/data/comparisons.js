@@ -2,7 +2,7 @@ import { ALL_PRODUCTS } from '@/data/allProducts';
 import { formatINR } from '@/utils/pricing';
 
 /**
- * 18 high-intent head-to-head table tennis equipment comparisons.
+ * 38 high-intent head-to-head table tennis equipment comparisons.
  * Every leftId / rightId maps to a verified SKU in ALL_PRODUCTS.
  */
 export const COMPARISON_MATCHUPS = [
@@ -34,19 +34,19 @@ export const COMPARISON_MATCHUPS = [
     chooseLeftBullets: [
       'You want an easier, higher-throwing arc on mid-distance topspin rallies.',
       'You prefer a livelier catapult on compact backhand flicks and blocks.',
-      'You want Butterfly tour-grade spin while saving ₹1,270 per sheet.',
+      'You want Butterfly tour-grade spin while saving ₹1,350 per sheet.',
     ],
     chooseRightBullets: [
       'You love tacky-hybrid topsheet grip for heavy, low-bounce serves and pushes.',
       'You swing hard with full body acceleration and want maximum spin ceiling.',
       'You need extra control in short touch play over the table without sacrificing power.',
     ],
-    priceNote: 'Save ₹1,270 with Butterfly TENERGY 05',
+    priceNote: 'Save ₹1,350 with Butterfly TENERGY 05',
     faqs: [
       {
-        question: 'Is Dignics 09C worth ₹1,270 more than Tenergy 05 for Indian club players?',
+        question: 'Is Dignics 09C worth ₹1,350 more than Tenergy 05 for Indian club players?',
         answer:
-          'If you have an active forehand swing and prioritize razor-sharp serves, short pushes, and heavy counter-loops, Dignics 09C justifies the ₹1,270 premium with its 44° Spring Sponge X and tacky topsheet. If you rely on natural sponge bounce and play both wings smoothly, Tenergy 05 remains easier to activate.',
+          'If you have an active forehand swing and prioritize razor-sharp serves, short pushes, and heavy counter-loops, Dignics 09C justifies the ₹1,350 premium with its 44° Spring Sponge X and tacky topsheet. If you rely on natural sponge bounce and play both wings smoothly, Tenergy 05 remains easier to activate.',
       },
       {
         question: 'Which rubber is faster between Butterfly Tenergy 05 and Dignics 09C?',
@@ -195,18 +195,6 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-          {
-                "id": "A1_7OhgpeNg",
-                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
-                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
-                "channel": "TableTennis11",
-                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
-                "takeaways": [
-                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
-                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
-                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
-                ]
-          },
           {
                 "id": "H4cYDC2KtoQ",
                 "url": "https://www.youtube.com/watch?v=H4cYDC2KtoQ",
@@ -556,7 +544,7 @@ export const COMPARISON_MATCHUPS = [
       {
         question: 'Can Nittaku Acoustic keep up with carbon blades in modern 40+ plastic ball play?',
         answer:
-          'Yes! While thinner at 5.7mm, Nittaku Acoustic has remarkable elasticity and pairs brilliantly with fast modern rubbers like Fastarc G1, Tenergy 05, or Evolution MX-P.',
+          'Yes! While thinner at 5.7mm, Nittaku Acoustic has remarkable elasticity and pairs brilliantly with fast modern rubbers like Fastarc G1, Tenergy 05, or Yasaka Rakza 7.',
       },
       {
         question: 'Which blade has the bigger sweet spot and faster block?',
@@ -849,6 +837,7 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'donic-barracudda-vs-nittaku-fastarc-g1',
+    title: 'Donic Baracuda vs Nittaku Fastarc G1: Spin & Speed Guide (India)',
     shortTitle: 'Baracuda vs Fastarc G1',
     seoDescription:
       'Compare Donic Baracuda (₹3,005) vs Nittaku Fastarc G1 (₹3,400). Spin dwell vs linear tournament power in India.',
@@ -899,23 +888,10 @@ export const COMPARISON_MATCHUPS = [
           'Yes—ordering any blade with two rubbers includes free VOC-free assembly and edge tape before insured Pan-India express dispatch.',
       },
     ],
-    youtubeVideos: [
-          {
-                "id": "A1_7OhgpeNg",
-                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
-                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
-                "channel": "TableTennis11",
-                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
-                "takeaways": [
-                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
-                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
-                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
-                ]
-          }
-    ],
   },
   {
     slug: 'donic-waldner-600-vs-top-team-400',
+    title: 'Donic Waldner 600 vs Top Team 400: Beginner Bat Guide (India)',
     shortTitle: 'Waldner 600 vs Top Team 400',
     seoDescription:
       'Compare Donic Waldner 600 Bat (₹767) vs Donic Top Team 400 Bat (₹836). Best genuine entry-level Donic rackets under ₹1,000 in India.',
@@ -969,6 +945,7 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'yasaka-rakza-7-vs-butterfly-rozena',
+    title: 'Yasaka Rakza 7 vs Butterfly Rozena: Spin & Control Guide (India)',
     shortTitle: 'Rakza 7 vs Rozena',
     seoDescription:
       'Compare Yasaka Rakza 7 (₹3,704) vs Butterfly Rozena (₹3,600). Best ~₹3,700 upgrade rubbers in India—natural spin grip vs Spring Sponge tolerance.',
@@ -1041,6 +1018,7 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'andro-rasanter-r48-vs-donic-bluestorm-z1',
+    title: 'Andro Rasanter R48 vs Donic Bluestorm Z1: Tensor Comparison (India)',
     shortTitle: 'Rasanter R48 vs Bluestorm Z1',
     seoDescription:
       'Compare Andro Rasanter R48 (₹3,704) vs Donic Bluestorm Z1 (₹3,265). Modern German speed-spin rubbers in India—balance vs explosive Z1 pace.',
@@ -1084,6 +1062,7 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'stiga-dna-pro-m-vs-nittaku-fastarc-g1',
+    title: 'Stiga DNA Pro M vs Nittaku Fastarc G1: FH Rubber Guide (India)',
     shortTitle: 'DNA Pro M vs Fastarc G1',
     seoDescription:
       'Compare Stiga DNA Pro M (₹3,863) vs Nittaku Fastarc G1 (₹3,400). German ESC power vs Japan #1 linear tensor in India.',
@@ -1125,6 +1104,7 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'dhs-hurricane-3-neo-vs-provincial-orange',
+    title: 'DHS Hurricane 3 NEO National vs Provincial Orange (India)',
     shortTitle: 'H3 NEO vs Provincial Orange',
     seoDescription:
       'Compare DHS Hurricane 3 NEO Commercial (₹1,852) vs DHS Hurricane 3 Provincial Orange Sponge (₹3,704). Exact differences in India.',
@@ -1163,27 +1143,15 @@ export const COMPARISON_MATCHUPS = [
           'For beginners and casual club players, Commercial NEO (₹1,852) gives tremendous spin value. Advanced loopers immediately feel the tighter sponge consistency and higher top gear of Provincial Orange (₹3,704).',
       },
     ],
-    youtubeVideos: [
-          {
-                "id": "Vwekz8NGOJE",
-                "url": "https://www.youtube.com/watch?v=Vwekz8NGOJE",
-                "title": "Hurricane 3 Neo | Commercial vs Provincial 39 vs Provincial 39 blue sponge vs National 39",
-                "channel": "TableTennis11",
-                "summary": "Side-by-side comparison across Commercial, Provincial Orange, Provincial Blue, and National Hurricane 3 Neo grades covering quality consistency, spin, and dynamic speed.",
-                "takeaways": [
-                      "Provincial versions offer tighter factory consistency and slightly livelier sponge response than Commercial sheets.",
-                      "Commercial H3 Neo remains an affordable starting point for testing tacky Chinese forehand mechanics."
-                ]
-          }
-    ],
   },
   {
     slug: 'xiom-vega-europe-vs-butterfly-rozena',
+    title: 'XIOM Vega Europe vs Butterfly Rozena: Backhand Rubber Guide (India)',
     shortTitle: 'Vega Europe vs Rozena',
     seoDescription:
       'Compare XIOM Vega Europe (₹2,804) vs Butterfly Rozena (₹3,600). Best intermediate backhand rubbers in India—soft arc value vs Spring Sponge.',
     category: 'Rubbers',
-    leftId: 'tt-xio-506',
+    leftId: 'tt-xio-456',
     rightId: 'tt-but-032',
     specsLeft: {
       speed: 84,
@@ -1244,6 +1212,7 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'yinhe-big-dipper-v-vs-dhs-hurricane-3-neo',
+    title: 'Yinhe Big Dipper V vs DHS Hurricane 3 NEO: Tacky FH Guide (India)',
     shortTitle: 'Big Dipper V vs H3 NEO',
     seoDescription:
       'Compare Yinhe Big Dipper V (₹1,958) vs DHS Hurricane 3 NEO (₹1,852). Best budget tacky Chinese forehand rubbers under ₹2,000 in India.',
@@ -1285,11 +1254,12 @@ export const COMPARISON_MATCHUPS = [
   },
   {
     slug: 'saviga-388d-ox-vs-dawei-388d-1-ox',
+    title: 'Saviga V OX vs Dawei 388D-1 OX: Long Pips Comparison (India)',
     shortTitle: 'Saviga 388D OX vs Dawei 388D-1 OX',
     seoDescription:
       'Compare Saviga 388D OX (₹1,534) vs Dawei 388D-1 OX (₹1,428). Best budget OX long pips rubbers in India for spin reversal and blocking.',
     category: 'Rubbers',
-    leftId: 'tt-sav-459',
+    leftId: 'tt-sav-462',
     rightId: 'tt-daw-467',
     specsLeft: {
       speed: 52,
@@ -1378,18 +1348,6 @@ export const COMPARISON_MATCHUPS = [
       },
     ],
     youtubeVideos: [
-          {
-                "id": "A1_7OhgpeNg",
-                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
-                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
-                "channel": "TableTennis11",
-                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
-                "takeaways": [
-                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
-                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
-                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
-                ]
-          },
           {
                 "id": "YGMwwIOHe2k",
                 "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
@@ -1827,18 +1785,6 @@ export const COMPARISON_MATCHUPS = [
                       "Built for aggressive attackers who favor fast, direct trajectories and hard counter-drives.",
                       "Firm 47.5° sponge stays composed against incoming heavy topspin without bottoming out."
                 ]
-          },
-          {
-                "id": "A1_7OhgpeNg",
-                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
-                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
-                "channel": "TableTennis11",
-                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
-                "takeaways": [
-                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
-                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
-                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
-                ]
           }
     ],
   },
@@ -2267,18 +2213,6 @@ export const COMPARISON_MATCHUPS = [
     ],
     youtubeVideos: [
           {
-                "id": "A1_7OhgpeNg",
-                "url": "https://www.youtube.com/watch?v=A1_7OhgpeNg",
-                "title": "Tenergy 05, X5 M, Fastarc G-1, Baracuda | Review and Comparison",
-                "channel": "TableTennis11",
-                "summary": "Side-by-side comparison by TableTennis11 testing Nittaku Fastarc G-1, Donic Baracuda, and Butterfly Tenergy 05 across looping arc, spin potential, blocking control, and overall value.",
-                "takeaways": [
-                      "Fastarc G-1 stands out for its crisp 47.5° sponge, durable topsheet, and balanced attacking power.",
-                      "Donic Baracuda shines with a high, forgiving throw angle and strong spin generation at a lower pace.",
-                      "Tenergy 05 delivers the liveliest catapult speed among the three for advanced offensive players."
-                ]
-          },
-          {
                 "id": "YGMwwIOHe2k",
                 "url": "https://www.youtube.com/watch?v=YGMwwIOHe2k",
                 "title": "Most Requested Table Tennis Review Ever | Rakza 7",
@@ -2536,7 +2470,7 @@ export function getComparisonBySlug(slug) {
 }
 
 /**
- * Resolve all 18 comparison matchups with live product references for the /compare index.
+ * Resolve all comparison matchups with live product references for the /compare index.
  */
 export function getAllResolvedComparisons() {
   return COMPARISON_MATCHUPS.map((m) => getComparisonBySlug(m.slug)).filter(Boolean);
@@ -2545,7 +2479,7 @@ export function getAllResolvedComparisons() {
 /**
  * Deterministic performance profile estimator for ANY product in ALL_PRODUCTS
  * so the interactive /compare picker displays meaningful Speed / Spin / Control bars
- * for all 461 SKUs (while curated matchups use their exact specsLeft / specsRight).
+ * for all 389 SKUs (while curated matchups use their exact specsLeft / specsRight).
  */
 export function estimateProductMetrics(product) {
   if (!product) {

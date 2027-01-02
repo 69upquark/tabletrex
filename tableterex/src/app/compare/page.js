@@ -15,7 +15,7 @@ import CompareInteractiveClient from './CompareInteractiveClient';
 export const metadata = {
   title: 'Compare Table Tennis Blades, Rubbers & Rackets Side-by-Side India',
   description:
-    'Compare any two table tennis blades, rubbers, or ready bats across 20 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more) side-by-side at TableTrex India. Check live INR prices, speed, spin, control & expert verdicts.',
+    'Compare any two table tennis blades, rubbers, or ready bats across 19 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS & more) side-by-side at TableTrex India. Check live INR prices, speed, spin, control & player verdicts.',
   keywords: [
     'compare table tennis rubbers india',
     'tenergy 05 vs dignics 09c',
@@ -48,7 +48,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Compare Table Tennis Gear Side-by-Side | TableTrex India',
     description:
-      'Compare 389 blades, rubbers, and ready bats across 20 brands with live INR pricing & insured pan-India shipping.',
+      'Compare 389 blades, rubbers, and ready bats across 19 brands with live INR pricing & insured pan-India shipping.',
     images: [DEFAULT_OG_IMAGE],
   },
 };
@@ -113,12 +113,12 @@ export default function ComparePage() {
       <Navbar solid />
       <Suspense
         fallback={
-          <main style={{ minHeight: '100vh', background: '#e7dfcf', color: '#111110', padding: '120px 24px 64px', textAlign: 'center' }}>
-            <h1 style={{ fontFamily: "var(--font-display, 'Bebas Neue', sans-serif)", fontSize: 'clamp(2rem, 5vw, 3.2rem)', margin: '0 0 12px' }}>
+          <main style={{ minHeight: '100vh', background: '#FAF7F0', color: '#111110', padding: '110px 16px 64px', textAlign: 'center' }}>
+            <h1 style={{ fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)", fontWeight: 800, letterSpacing: '-0.03em', fontSize: 'clamp(1.8rem, 4.5vw, 2.8rem)', margin: '0 0 12px' }}>
               Compare Any Two Table Tennis Blades, Rubbers or Ready Bats
             </h1>
             <p style={{ maxWidth: '640px', margin: '0 auto', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Loading TableTrex India’s 461-SKU side-by-side comparison lab across 21 global brands...
+              Loading TableTrex India’s 389-SKU side-by-side comparison lab across 19 global brands...
             </p>
           </main>
         }

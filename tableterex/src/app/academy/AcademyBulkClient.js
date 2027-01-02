@@ -54,7 +54,7 @@ const BULK_CATEGORIES = [
   {
     key: 'proCombos',
     title: 'Pro Carbon Combos',
-    subtitle: 'Tournament ALC / Carbon frames with Dignics, Tenergy, MX-P or Bluestorm + Free Assembly',
+    subtitle: 'Tournament ALC / Carbon frames with Dignics, Tenergy, Fastarc or Bluestorm + Free Assembly',
     defaultQty: 0,
     options: [
       buildComboOption('s4', 'High-Speed Carbon Destroyer'),
@@ -516,6 +516,21 @@ export default function AcademyBulkClient() {
           .acad-row-controls,
           .acad-form-grid {
             grid-template-columns: 1fr;
+          }
+          .acad-panel,
+          .acad-row,
+          .acad-select,
+          .acad-field {
+            min-width: 0;
+            max-width: 100%;
+          }
+          .acad-field,
+          .acad-select {
+            font-size: 1rem;
+          }
+          .acad-step-btn {
+            min-width: 40px;
+            min-height: 40px;
           }
         }
       `}</style>

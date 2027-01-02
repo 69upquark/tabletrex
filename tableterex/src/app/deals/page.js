@@ -462,15 +462,75 @@ export default function DealsPage() {
           }
           @media (max-width: 540px) {
             .deals-wrap {
-              padding: 0 16px;
+              padding: 0 14px;
             }
             .deals-hero {
-              padding: 24px 18px;
+              padding: 22px 16px;
             }
-            .deals-grid-4,
+            .deals-grid-4 {
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 10px;
+            }
             .deals-grid-3 {
-              grid-template-columns: 1fr;
+              grid-template-columns: minmax(0, 1fr);
             }
+            .deals-card-body {
+              padding: 10px;
+            }
+            .deals-card-actions {
+              flex-direction: column;
+            }
+            .deals-card-actions > * {
+              width: 100%;
+              justify-content: center;
+            }
+            .deals-hero-actions {
+              flex-wrap: nowrap;
+              overflow-x: auto;
+              scrollbar-width: none;
+              padding-bottom: 4px;
+            }
+            .deals-hero-actions::-webkit-scrollbar {
+              display: none;
+            }
+            .deals-hero-actions > * {
+              flex: 0 0 auto;
+              white-space: nowrap;
+            }
+          }
+          /* Minimal cream editorial alignment */
+          .deals-page {
+            background: #FAF7F0;
+            overflow-x: clip;
+          }
+          .deals-h1,
+          .deals-h2 {
+            font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+          }
+          .deals-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.08);
+            border-radius: 14px;
+          }
+          .deals-img-link {
+            aspect-ratio: 4 / 5;
+            background: #F0EBE1;
+          }
+          .deals-combo-card {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.1);
+            border-radius: 16px;
+          }
+          .deals-combo-parts,
+          .deals-combo-card p {
+            color: #2b2924;
+          }
+          .deals-combo-foot {
+            border-top-color: rgba(17, 17, 16, 0.12);
           }
         `}</style>
 
@@ -506,7 +566,7 @@ export default function DealsPage() {
                 Custom Bat Builder →
               </Link>
               <Link href="/academy" className="deals-btn deals-btn-ghost">
-                Academy Bulk (Up to +12% Off) →
+                Academy &amp; Club Orders →
               </Link>
             </div>
           </header>

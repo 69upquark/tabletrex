@@ -154,7 +154,7 @@ const authenticityJsonLd = {
 
 export default function AuthenticityPage() {
   return (
-    <div style={{ background: '#e7dfcf', color: '#111110', minHeight: '100vh' }}>
+    <div style={{ background: '#FAF7F0', color: '#111110', minHeight: '100vh' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(authenticityJsonLd) }}
@@ -251,7 +251,7 @@ export default function AuthenticityPage() {
                 border: '1px solid rgba(255,255,255,0.18)',
               }}
             >
-              Browse 461+ Verified SKUs →
+              Browse 389 Verified SKUs →
             </Link>
             <Link
               href="/price-list"
@@ -574,7 +574,7 @@ export default function AuthenticityPage() {
             <Link
               href="/products"
               style={{
-                background: '#ff5210',
+                background: '#C9561E',
                 color: '#ffffff',
                 padding: '10px 18px',
                 borderRadius: '999px',
@@ -583,7 +583,7 @@ export default function AuthenticityPage() {
                 textDecoration: 'none',
               }}
             >
-              Browse 461+ Verified SKUs →
+              Browse 389 Verified SKUs →
             </Link>
             <Link
               href="/price-list"

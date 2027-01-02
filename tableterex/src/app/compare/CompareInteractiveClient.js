@@ -747,14 +747,96 @@ export default function CompareInteractiveClient() {
         }
         @media (max-width: 640px) {
           .cmp-wrap {
-            padding: 0 16px;
+            padding: 0 14px;
           }
           .cmp-picker-shell {
-            padding: 16px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+          }
+          .cmp-sku-card {
+            padding: 14px;
+          }
+          .cmp-input,
+          .cmp-select {
+            font-size: 1rem;
+            min-height: 44px;
+          }
+          .cmp-pills,
+          .cmp-presets {
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 4px;
+          }
+          .cmp-pills::-webkit-scrollbar,
+          .cmp-presets::-webkit-scrollbar {
+            display: none;
+          }
+          .cmp-pill,
+          .cmp-preset-btn {
+            flex: 0 0 auto;
+            min-height: 38px;
+            white-space: nowrap;
+          }
+          .cmp-card-actions {
+            flex-direction: column;
+          }
+          .cmp-card-actions > * {
+            width: 100%;
+            justify-content: center;
           }
           .cmp-guides-grid {
             grid-template-columns: minmax(0, 1fr);
           }
+        }
+        /* Minimal cream editorial alignment */
+        .cmp-page {
+          background: #FAF7F0;
+        }
+        .cmp-hero {
+          border-bottom: 1px solid rgba(17, 17, 16, 0.1);
+        }
+        .cmp-eyebrow,
+        .cmp-guide-cat {
+          color: #C9561E;
+        }
+        .cmp-h1,
+        .cmp-h2,
+        .cmp-guide-title {
+          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          line-height: 1.1;
+        }
+        .cmp-picker-shell,
+        .cmp-sku-card,
+        .cmp-guide-card {
+          background: #FFFFFF;
+          border: 1px solid rgba(17, 17, 16, 0.09);
+          border-radius: 16px;
+          box-shadow: none;
+        }
+        .cmp-savings-banner {
+          background: #F0EBE1;
+          color: #111110;
+          border-left: 3px solid #C9561E;
+          border-radius: 10px;
+        }
+        .cmp-savings-banner strong {
+          color: #C9561E;
+        }
+        .cmp-builder-btn,
+        .cmp-pill-active {
+          background: #111110;
+          color: #FAF7F0;
+          border-color: #111110;
+        }
+        .cmp-pill,
+        .cmp-preset-btn {
+          border-radius: 999px;
+          border-style: solid;
+          border-color: rgba(17, 17, 16, 0.14);
         }
       `}</style>
 
@@ -767,14 +849,12 @@ export default function CompareInteractiveClient() {
 
         <header className="cmp-hero">
           <span className="cmp-eyebrow">
-            [ TABLETREX EQUIPMENT LAB · {ALL_PRODUCTS.length} VERIFIED SKUS · 30 PRO GUIDES ]
+            TableTrex Equipment Lab · {ALL_PRODUCTS.length} SKUs · {resolvedMatchups.length} Guides
           </span>
           <h1 className="cmp-h1">Compare Any Two Blades, Rubbers or Ready Bats</h1>
           <p className="cmp-lead">
-            Put any two products from our {ALL_PRODUCTS.length}-SKU catalog across 20 global brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS &amp; more)
-            side-by-side. Compare live TableTrex INR prices, speed,
-            spin, control, and origin—then add directly to bag or pair them in our Custom Bat Builder
-            with free VOC-free workshop gluing and insured pan-India shipping.
+            Put any two products from our {ALL_PRODUCTS.length}-SKU catalog across 19 brands (Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS &amp; more)
+            side-by-side. Compare live TableTrex INR prices, speed, spin, control, and origin—with free VOC-free workshop gluing and insured pan-India shipping.
           </p>
         </header>
 
@@ -947,7 +1027,9 @@ export default function CompareInteractiveClient() {
                   <div className="cmp-meta-list">
                     <div>
                       <span className="cmp-meta-k">Availability</span>
-                      <span className="cmp-meta-v">In Stock · Pune</span>
+                      <span className="cmp-meta-v">
+                        {product.inStock === false ? 'Out of Stock · Check Similar' : 'In Stock · Pune'}
+                      </span>
                     </div>
                     <div>
                       <span className="cmp-meta-k">Origin</span>
@@ -1009,13 +1091,13 @@ export default function CompareInteractiveClient() {
           </div>
         </section>
 
-        {/* 18 Flagship Head-to-Head Guides */}
+        {/* Flagship Head-to-Head Guides */}
         <section aria-labelledby="flagship-matchups-heading">
           <div className="cmp-section-head">
             <div>
-              <span className="cmp-eyebrow">[ 18 FLAGSHIP HEAD-TO-HEAD GUIDES ]</span>
+              <span className="cmp-eyebrow">{resolvedMatchups.length} Head-to-Head Guides</span>
               <h2 id="flagship-matchups-heading" className="cmp-h2">
-                Pro Matchup Deep Dives &amp; Buyer Verdicts
+                Gear Matchups &amp; Player Verdicts
               </h2>
             </div>
             <div className="cmp-pills" role="tablist" aria-label="Filter matchup guides">

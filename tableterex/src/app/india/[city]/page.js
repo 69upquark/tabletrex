@@ -586,14 +586,71 @@ export default async function IndiaCityHubPage({ params }) {
           }
           @media (max-width: 600px) {
             .city-wrap {
-              padding: 0 16px;
+              padding: 0 14px;
             }
             .city-hero {
-              padding: 24px 18px;
+              padding: 22px 16px;
             }
             .city-grid {
-              grid-template-columns: 1fr;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 10px;
             }
+            .city-card-body {
+              padding: 10px;
+            }
+            .city-card-actions {
+              flex-direction: column;
+            }
+            .city-card-actions > * {
+              width: 100%;
+              justify-content: center;
+            }
+            .city-hub-pills {
+              flex-wrap: nowrap;
+              overflow-x: auto;
+              scrollbar-width: none;
+              padding-bottom: 6px;
+            }
+            .city-hub-pills::-webkit-scrollbar {
+              display: none;
+            }
+            .city-hub-pill {
+              flex: 0 0 auto;
+              white-space: nowrap;
+              min-height: 38px;
+            }
+          }
+          /* Minimal cream editorial alignment */
+          .city-page {
+            background: #FAF7F0;
+            overflow-x: clip;
+          }
+          .city-h1,
+          .city-h2 {
+            font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+          }
+          .city-card,
+          .city-faq-item {
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.08);
+            border-radius: 14px;
+          }
+          .city-img-link {
+            aspect-ratio: 4 / 5;
+            background: #F0EBE1;
+          }
+          .city-combo-card {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.1);
+            border-radius: 16px;
+          }
+          .city-combo-list,
+          .city-combo-title {
+            color: #111110;
           }
         `}</style>
 
@@ -659,7 +716,7 @@ export default async function IndiaCityHubPage({ params }) {
                 Top Curated Gear for {city.name} Players (Starter to Pro)
               </h2>
               <Link href="/products" className="city-sublink">
-                Browse All 461+ Products →
+                Browse All 389 Products →
               </Link>
             </div>
 
@@ -790,7 +847,7 @@ export default async function IndiaCityHubPage({ params }) {
           </section>
 
           <section className="city-hubs-wrap" aria-label="All 20 Indian City Delivery Hubs">
-            <h2 className="city-h2">All 12 Pan-India City Delivery Hubs</h2>
+            <h2 className="city-h2">All 20 Pan-India City Delivery Hubs</h2>
             <div className="city-hub-pills">
               {INDIA_CITIES.map((hub) => {
                 const isActive = hub.slug === city.slug;

@@ -5,6 +5,7 @@ export const BLOG_CATEGORIES = [
   'PRO TACTICS',
   'MAINTENANCE',
   'BUYING GUIDES',
+  'EQUIPMENT GUIDES',
 ];
 
 export const BLOG_POSTS = [

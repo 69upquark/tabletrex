@@ -151,8 +151,8 @@ export default function AboutPage() {
 
             <div className="about-hero-badges">
               <div className="about-hero-stat">
-                <span className="about-hero-stat-num">461+</span>
-                <span className="about-hero-stat-label">Pro SKUs Across 21 Global Brands</span>
+                <span className="about-hero-stat-num">389</span>
+                <span className="about-hero-stat-label">Pro SKUs Across 19 Global Brands</span>
               </div>
               <div className="about-hero-stat">
                 <span className="about-hero-stat-num">₹0</span>
@@ -182,10 +182,10 @@ export default function AboutPage() {
                 weeks of import delay when ordering tournament blades and rubbers.
               </p>
               <p className="about-story-para">
-                From our workshop in Pune, Maharashtra, TableTrex brings together 461+ pro SKUs across 21
+                From our workshop in Pune, Maharashtra, TableTrex brings together 389 pro SKUs across 19
                 global brands—Butterfly, Nittaku, Donic, Yasaka, Victas, Andro, Stiga, XIOM, DHS, Yinhe, Joola, Dr. Neubauer, Materialspezialist, TSP, Saviga, Dawei, Pips Kingdom, 729, Double Fish, and Looop. Every order includes
                 pre-dispatch hologram photo verification, free VOC-free gluing &amp; edge taping, GST tax
-                invoices, and insured pan-India express delivery.
+                invoices, and ₹150 flat insured pan-India express delivery.
               </p>
               <blockquote className="about-story-quote">
                 &ldquo;A player’s racket is an extension of their nervous system. When the equipment is genuine and balanced to the millimeter, confidence transforms into champions.&rdquo;

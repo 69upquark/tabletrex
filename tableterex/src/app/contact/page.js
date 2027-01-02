@@ -79,7 +79,7 @@ export default function ContactPage() {
           <span> / Contact</span>
         </nav>
 
-        <h1 style={{ fontFamily: 'Playfair Display, serif', fontSize: 'clamp(2rem, 4vw, 3rem)', margin: '0 0 12px', lineHeight: 1.15 }}>
+        <h1 style={{ fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)", fontWeight: 800, letterSpacing: '-0.03em', fontSize: 'clamp(1.85rem, 4vw, 2.85rem)', margin: '0 0 12px', lineHeight: 1.12 }}>
           Contact TableTrex India
         </h1>
         <p style={{ fontSize: '0.96rem', opacity: 0.82, maxWidth: '720px', lineHeight: 1.65, marginBottom: '32px' }}>
@@ -139,24 +139,24 @@ export default function ContactPage() {
             <h2 style={{ fontSize: '1.08rem', margin: '0 0 10px' }}>Buyer Protections &amp; GST</h2>
             <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.9rem', lineHeight: 1.7 }}>
               <li>GST Tax Invoices (Retail &amp; B2B GSTIN)</li>
-              <li>Unedited pre-dispatch hologram &amp; MRP sticker photos</li>
+              <li>Unedited pre-dispatch hologram &amp; sealed packaging photos</li>
               <li>7-Day Return &amp; Exchange Policy</li>
               <li>Verified UPI, Cards &amp; NetBanking</li>
             </ul>
           </section>
         </div>
 
-        <section style={{ background: '#111110', color: '#f5efe3', padding: '24px 28px', borderRadius: '16px' }}>
-          <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1.35rem', margin: '0 0 12px', color: '#ffffff' }}>
+        <section style={{ background: '#EFE9DC', color: '#111110', padding: '22px 20px', borderRadius: '16px', border: '1px solid rgba(17,17,16,0.08)' }}>
+          <h2 style={{ fontFamily: "'Plus Jakarta Sans', var(--font-sans, sans-serif)", fontWeight: 800, fontSize: '1.2rem', margin: '0 0 12px', color: '#111110' }}>
             Store Verification &amp; Policy Directory
           </h2>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-            <Link href="/authenticity" style={{ color: '#ff5210', fontWeight: 700, textDecoration: 'none', fontSize: '0.9rem' }}>Authenticity Guarantee →</Link>
-            <Link href="/about" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>About &amp; Workshop →</Link>
-            <Link href="/shipping-policy" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>Shipping Policy →</Link>
-            <Link href="/return-policy" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>7-Day Return Policy →</Link>
-            <Link href="/privacy-policy" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>Privacy Policy →</Link>
-            <Link href="/terms" style={{ color: '#f5efe3', textDecoration: 'none', fontSize: '0.9rem' }}>Terms of Service →</Link>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+            <Link href="/authenticity" style={{ background: '#FFFFFF', color: '#C9561E', fontWeight: 700, textDecoration: 'none', fontSize: '0.84rem', padding: '8px 14px', borderRadius: '999px', border: '1px solid rgba(17,17,16,0.12)' }}>Authenticity Guarantee →</Link>
+            <Link href="/about" style={{ background: '#FFFFFF', color: '#111110', textDecoration: 'none', fontSize: '0.84rem', padding: '8px 14px', borderRadius: '999px', border: '1px solid rgba(17,17,16,0.12)' }}>About &amp; Workshop →</Link>
+            <Link href="/shipping-policy" style={{ background: '#FFFFFF', color: '#111110', textDecoration: 'none', fontSize: '0.84rem', padding: '8px 14px', borderRadius: '999px', border: '1px solid rgba(17,17,16,0.12)' }}>Shipping Policy →</Link>
+            <Link href="/return-policy" style={{ background: '#FFFFFF', color: '#111110', textDecoration: 'none', fontSize: '0.84rem', padding: '8px 14px', borderRadius: '999px', border: '1px solid rgba(17,17,16,0.12)' }}>7-Day Return Policy →</Link>
+            <Link href="/privacy-policy" style={{ background: '#FFFFFF', color: '#111110', textDecoration: 'none', fontSize: '0.84rem', padding: '8px 14px', borderRadius: '999px', border: '1px solid rgba(17,17,16,0.12)' }}>Privacy Policy →</Link>
+            <Link href="/terms" style={{ background: '#FFFFFF', color: '#111110', textDecoration: 'none', fontSize: '0.84rem', padding: '8px 14px', borderRadius: '999px', border: '1px solid rgba(17,17,16,0.12)' }}>Terms of Service →</Link>
           </div>
         </section>
       </main>

@@ -160,7 +160,13 @@ const COLLECTION_PILL_LABELS = {
   'butterfly-table-tennis-india': 'Butterfly',
   'donic-table-tennis-india': 'Donic',
   'nittaku-table-tennis-india': 'Nittaku',
-  'tibhar-table-tennis-india': 'Tibhar',
+  'yasaka-table-tennis-india': 'Yasaka',
+  'victas-table-tennis-india': 'Victas',
+  'xiom-table-tennis-india': 'XIOM',
+  'dhs-table-tennis-india': 'DHS',
+  'yinhe-table-tennis-india': 'Yinhe',
+  'stiga-table-tennis-india': 'Stiga',
+  'andro-table-tennis-india': 'Andro',
   'table-tennis-rackets-under-2000-india': 'Under ₹2,000',
   'table-tennis-rackets-under-1000-india': 'Bats Under ₹1,000',
   'table-tennis-rubbers-under-2500-india': 'Rubbers Under ₹2,500',
@@ -490,14 +496,56 @@ export default async function CollectionPage({ params }) {
           }
           @media (max-width: 460px) {
             .col-grid {
-              grid-template-columns: minmax(0, 1fr);
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+              gap: 10px;
             }
             .col-card {
               min-width: 0;
             }
             .col-card-body {
-              padding: 12px 14px 14px;
+              padding: 10px 10px 12px;
             }
+            .col-name {
+              font-size: 0.88rem;
+            }
+            .col-price {
+              font-size: 0.96rem;
+            }
+          }
+          /* Minimal cream editorial alignment */
+          .col-page {
+            background: #FAF7F0;
+            overflow-x: clip;
+          }
+          .col-h1,
+          .col-faqs-title {
+            font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+          }
+          .col-eyebrow {
+            color: #C9561E;
+          }
+          .col-card,
+          .col-faq-item {
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.08);
+            border-radius: 14px;
+          }
+          .col-img-box {
+            aspect-ratio: 4 / 5;
+            background: #F0EBE1;
+            border-bottom: 0;
+          }
+          .col-cta {
+            border-top-style: solid;
+            border-top-color: rgba(17, 17, 16, 0.08);
+          }
+          .col-pill {
+            min-height: 38px;
+            border-radius: 999px;
+            padding: 8px 14px;
           }
         `}</style>
 
@@ -546,7 +594,9 @@ export default async function CollectionPage({ params }) {
 
           <section aria-label={`${collection.h1} Product Grid`}>
             <div className="col-grid">
-              {products.map((product) => {
+              {[...products]
+                .sort((a, b) => (a.inStock === false ? 1 : 0) - (b.inStock === false ? 1 : 0))
+                .map((product) => {
                 const cleanName = normalizeText(product.name);
 
                 return (

@@ -35,7 +35,7 @@ const COLLECTION_PILL_LABELS = {
   'butterfly-table-tennis-india': 'Butterfly Equipment India',
   'donic-table-tennis-india': 'Donic Equipment India',
   'nittaku-table-tennis-india': 'Nittaku Equipment India',
-  'tibhar-table-tennis-india': 'Tibhar Equipment India',
+  'yasaka-table-tennis-india': 'Yasaka Equipment India',
   'table-tennis-rackets-under-2000-india': 'Rackets Under ₹2,000',
 };
 

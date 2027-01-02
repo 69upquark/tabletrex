@@ -881,7 +881,7 @@ export default async function ComparisonDetailPage({ params }) {
           }
           @media (max-width: 600px) {
             .cmpd-wrap {
-              padding: 0 16px;
+              padding: 0 14px;
             }
             .cmpd-panel,
             .cmpd-card,
@@ -889,15 +889,112 @@ export default async function ComparisonDetailPage({ params }) {
             .cmpd-builder-cta {
               padding: 16px 14px;
             }
+            .cmpd-img-box {
+              height: 170px;
+            }
+            .cmpd-table {
+              min-width: 460px;
+            }
             .cmpd-table th,
             .cmpd-table td {
-              padding: 9px 8px;
-              font-size: 0.74rem;
-              word-break: break-word;
+              padding: 10px 10px;
+              font-size: 0.78rem;
+            }
+            .cmpd-card-actions,
+            .cmpd-builder-actions {
+              flex-direction: column;
+            }
+            .cmpd-card-actions > *,
+            .cmpd-builder-actions > * {
+              width: 100%;
+              justify-content: center;
             }
             .cmpd-siblings-grid {
               grid-template-columns: minmax(0, 1fr);
             }
+          }
+          /* Minimal cream editorial alignment */
+          .cmpd-page {
+            background: #FAF7F0;
+            overflow-x: clip;
+          }
+          .cmpd-hero {
+            border-bottom: 1px solid rgba(17, 17, 16, 0.1);
+          }
+          .cmpd-eyebrow,
+          .cmpd-verdict-kicker,
+          .cmpd-quick-kicker,
+          .cmpd-video-channel,
+          .cmpd-sibling-cat,
+          .cmpd-metric-title {
+            color: #C9561E;
+          }
+          .cmpd-h1,
+          .cmpd-h2,
+          .cmpd-product-name,
+          .cmpd-verdict-h3,
+          .cmpd-builder-title,
+          .cmpd-sibling-title {
+            font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.12;
+          }
+          .cmpd-card,
+          .cmpd-panel,
+          .cmpd-verdict-card,
+          .cmpd-faq-card,
+          .cmpd-video-card,
+          .cmpd-sibling-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.09);
+            border-radius: 16px;
+          }
+          .cmpd-price-summary,
+          .cmpd-quick-answer,
+          .cmpd-consensus-box {
+            background: #F0EBE1;
+            color: #111110;
+            border: 1px solid rgba(17, 17, 16, 0.08);
+          }
+          .cmpd-quick-answer {
+            border-left: 3px solid #C9561E;
+          }
+          .cmpd-price-summary strong {
+            color: #C9561E;
+          }
+          .cmpd-summary-link {
+            color: #111110;
+            border-bottom-color: #C9561E;
+          }
+          .cmpd-videos-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+          }
+          .cmpd-faq-grid {
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+          }
+          .cmpd-related-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 36px;
+          }
+          .cmpd-related-pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 38px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 1px solid rgba(17, 17, 16, 0.14);
+            color: #111110;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+          }
+          .cmpd-related-pill:hover {
+            border-color: #C9561E;
+            color: #C9561E;
           }
         `}</style>
 
@@ -997,7 +1094,9 @@ export default async function ComparisonDetailPage({ params }) {
                     </div>
                     <div>
                       <span className="cmpd-meta-k">Availability</span>
-                      <span className="cmpd-meta-v">In Stock · Ships from Pune</span>
+                      <span className="cmpd-meta-v">
+                        {product.inStock === false ? 'Out of Stock · Reserve via WA' : 'In Stock · Ships from Pune'}
+                      </span>
                     </div>
                     <div>
                       <span className="cmpd-meta-k">India Dispatch</span>
@@ -1145,27 +1244,61 @@ export default async function ComparisonDetailPage({ params }) {
             </article>
           </section>
 
-          {/* Combine Both in Custom Builder CTA */}
+          {/* Category-aware Builder CTA */}
           <section className="cmpd-builder-cta" aria-label="Custom Bat Builder CTA">
             <div>
               <h2 className="cmpd-builder-title">
-                Want Both on One Custom Racket? Build It at ₹0 Assembly
+                {leftProduct.category === 'Rubbers' && rightProduct.category === 'Rubbers'
+                  ? 'Pair Both Rubbers on One Custom Racket (₹0 Assembly)'
+                  : leftProduct.category === 'Blades' && rightProduct.category === 'Blades'
+                    ? 'Build a Custom Bat Around Your Chosen Blade (₹0 Assembly)'
+                    : 'Explore Custom Bat Builds at ₹0 Assembly'}
               </h2>
               <p className="cmpd-builder-sub">
-                Pair your chosen blade and rubbers inside the TableTrex Custom Bat Builder. Our
+                Pick your blade and rubbers inside the TableTrex Custom Bat Builder. Our
                 Pune workshop includes complimentary VOC-free gluing, flush trimming, edge tape,
-                and insured pan-India express shipping.
+                and ₹150 flat insured pan-India express shipping.
               </p>
             </div>
             <div className="cmpd-builder-actions">
               <Link href={comparison.builderHref} className="cmpd-btn-orange">
-                Combine Both in Custom Builder →
+                Open Custom Bat Builder →
               </Link>
               <Link href="/compare" className="cmpd-btn-outline">
                 Compare Other Gear
               </Link>
             </div>
           </section>
+
+          {/* Related Collections & Guides for internal crawl equity */}
+          <nav className="cmpd-related-strip" aria-label="Related collections and buying guides">
+            <Link
+              href={
+                comparison.category === 'Blades'
+                  ? '/collections/table-tennis-blades-india'
+                  : comparison.category === 'Ready Bats'
+                    ? '/collections/table-tennis-rackets-best-price-india'
+                    : '/collections/table-tennis-rubbers-india'
+              }
+              className="cmpd-related-pill"
+            >
+              Browse All {comparison.category} →
+            </Link>
+            {leftProduct.brand && (
+              <Link
+                href={`/collections/${leftProduct.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-table-tennis-india`}
+                className="cmpd-related-pill"
+              >
+                {leftProduct.brand} India →
+              </Link>
+            )}
+            <Link href="/blog" className="cmpd-related-pill">
+              Buying Guides →
+            </Link>
+            <Link href="/price-list" className="cmpd-related-pill">
+              Full INR Price List →
+            </Link>
+          </nav>
 
           {/* Verified YouTube Video Reviews & Summaries */}
           {Array.isArray(comparison.youtubeVideos) && comparison.youtubeVideos.length > 0 && (

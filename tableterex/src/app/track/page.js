@@ -31,13 +31,13 @@ export const metadata = {
 export default function TrackOrderPage() {
   return (
     <>
-      <Navbar />
+      <Navbar solid />
       <main
         style={{
           minHeight: '78vh',
           background: '#FAF7F0',
           color: '#111110',
-          padding: '120px 18px 80px',
+          padding: 'calc(var(--nav-h, 72px) + 28px) 16px 72px',
         }}
       >
         <TrackOrderClient />
