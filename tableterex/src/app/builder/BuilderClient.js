@@ -1190,8 +1190,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
       <style jsx>{`
         .tt-builder-shell {
-          background: #111110;
-          color: #e8e0d0;
+          background: #FAF7F0;
+          color: #111110;
           min-height: 100vh;
           padding-top: var(--nav-h, 72px);
         }
@@ -1204,7 +1204,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-builder-hero {
           padding: 44px 0 28px;
-          border-bottom: 1px solid rgba(232, 224, 208, 0.12);
+          border-bottom: 1px solid rgba(17, 17, 16, 0.09);
           background: radial-gradient(
             circle at 12% 15%,
             rgba(201, 86, 30, 0.14),
@@ -1225,7 +1225,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-family: var(--font-mono);
           font-size: 0.68rem;
           letter-spacing: 0.18em;
-          color: #ff5a27;
+          color: #C9561E;
           margin-bottom: 10px;
           text-transform: uppercase;
         }
@@ -1233,7 +1233,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-builder-title {
           font-size: clamp(2.3rem, 4.6vw, 4.2rem);
           line-height: 0.94;
-          color: #f5f0e8;
+          color: #111110;
           margin: 0 0 12px;
         }
 
@@ -1242,13 +1242,13 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-family: var(--font-sans);
           font-size: 0.92rem;
           line-height: 1.6;
-          color: rgba(232, 224, 208, 0.78);
+          color: #2b2924;
           font-weight: 400;
         }
 
         .tt-builder-perks-card {
-          background: rgba(232, 224, 208, 0.04);
-          border: 1px solid rgba(255, 90, 39, 0.32);
+          background: #F0EBE1;
+          border: 1px solid rgba(201, 86, 30, 0.32);
           padding: 16px 20px;
           display: flex;
           flex-direction: column;
@@ -1262,11 +1262,11 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           gap: 10px;
           font-family: var(--font-mono);
           font-size: 0.72rem;
-          color: #f5f0e8;
+          color: #111110;
         }
 
         .tt-perk-badge {
-          background: #ff5a27;
+          background: #C9561E;
           color: #111110;
           font-weight: 800;
           font-size: 0.65rem;
@@ -1289,9 +1289,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-mode-tab {
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(232, 224, 208, 0.16);
-          color: rgba(232, 224, 208, 0.78);
+          background: #F5F0E6;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #2b2924;
           padding: 12px 20px;
           cursor: pointer;
           display: flex;
@@ -1304,8 +1304,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-mode-tab.active {
-          background: #ff5a27;
-          border-color: #ff5a27;
+          background: #C9561E;
+          border-color: #C9561E;
           color: #111110;
         }
 
@@ -1328,14 +1328,14 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-family: var(--font-mono);
           font-size: 0.64rem;
           letter-spacing: 0.14em;
-          color: rgba(232, 224, 208, 0.55);
+          color: #5c564a;
           margin-right: 4px;
         }
 
         .tt-preset-chip {
-          background: rgba(232, 224, 208, 0.05);
-          border: 1px solid rgba(232, 224, 208, 0.14);
-          color: #e8e0d0;
+          background: #F0EBE1;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #111110;
           padding: 6px 12px;
           font-size: 0.68rem;
           letter-spacing: 0.05em;
@@ -1345,9 +1345,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-preset-chip:hover,
         .tt-preset-chip.active {
-          border-color: #ff5a27;
-          color: #ff5a27;
-          background: rgba(255, 90, 39, 0.1);
+          border-color: #C9561E;
+          color: #C9561E;
+          background: rgba(201, 86, 30, 0.1);
         }
 
         .tt-builder-main {
@@ -1369,8 +1369,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-panel {
-          background: #171715;
-          border: 1px solid rgba(232, 224, 208, 0.12);
+          background: #FFFFFF;
+          border: 1px solid rgba(17, 17, 16, 0.09);
           padding: 24px;
         }
 
@@ -1380,7 +1380,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           align-items: flex-end;
           gap: 12px;
           margin-bottom: 18px;
-          border-bottom: 1px solid rgba(232, 224, 208, 0.08);
+          border-bottom: 1px solid rgba(17, 17, 16, 0.09);
           padding-bottom: 12px;
           flex-wrap: wrap;
         }
@@ -1389,7 +1389,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           display: block;
           font-size: 0.62rem;
           letter-spacing: 0.16em;
-          color: #ff5a27;
+          color: #C9561E;
           margin-bottom: 4px;
           text-transform: uppercase;
         }
@@ -1398,7 +1398,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-family: var(--font-display);
           font-size: 1.8rem;
           letter-spacing: 0.04em;
-          color: #f5f0e8;
+          color: #111110;
           line-height: 1;
           margin: 0;
         }
@@ -1407,8 +1407,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-count-pill {
           font-size: 0.65rem;
           letter-spacing: 0.14em;
-          color: rgba(232, 224, 208, 0.72);
-          border: 1px solid rgba(232, 224, 208, 0.18);
+          color: #2b2924;
+          border: 1px solid rgba(17, 17, 16, 0.14);
           padding: 4px 10px;
         }
 
@@ -1420,9 +1420,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-quiz-step-pill {
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(232, 224, 208, 0.12);
-          color: rgba(232, 224, 208, 0.65);
+          background: #F5F0E6;
+          border: 1px solid rgba(17, 17, 16, 0.09);
+          color: #5c564a;
           padding: 10px 8px;
           font-size: 0.66rem;
           letter-spacing: 0.08em;
@@ -1431,21 +1431,21 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-quiz-step-pill.done {
-          border-color: rgba(255, 90, 39, 0.45);
-          color: #e8e0d0;
+          border-color: rgba(201, 86, 30, 0.45);
+          color: #111110;
         }
 
         .tt-quiz-step-pill.active {
-          background: rgba(255, 90, 39, 0.15);
-          border-color: #ff5a27;
-          color: #ff5a27;
+          background: rgba(201, 86, 30, 0.1);
+          border-color: #C9561E;
+          color: #C9561E;
         }
 
         .tt-quiz-question {
           font-family: var(--font-sans);
           font-size: 1.05rem;
           font-weight: 600;
-          color: #f5f0e8;
+          color: #111110;
           margin: 0 0 16px;
         }
 
@@ -1461,8 +1461,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-quiz-card {
           text-align: left;
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(232, 224, 208, 0.14);
+          background: #F5F0E6;
+          border: 1px solid rgba(17, 17, 16, 0.14);
           padding: 16px;
           cursor: pointer;
           display: flex;
@@ -1472,31 +1472,31 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-quiz-card:hover {
-          border-color: rgba(232, 224, 208, 0.4);
+          border-color: rgba(17, 17, 16, 0.24);
         }
 
         .tt-quiz-card.active {
-          background: rgba(255, 90, 39, 0.14);
-          border-color: #ff5a27;
-          box-shadow: 0 0 0 1px #ff5a27;
+          background: rgba(201, 86, 30, 0.1);
+          border-color: #C9561E;
+          box-shadow: 0 0 0 1px #C9561E;
         }
 
         .tt-quiz-card-title {
           font-family: var(--font-display);
           font-size: 1.35rem;
           letter-spacing: 0.04em;
-          color: #f5f0e8;
+          color: #111110;
         }
 
         .tt-quiz-card.active .tt-quiz-card-title {
-          color: #ff5a27;
+          color: #C9561E;
         }
 
         .tt-quiz-card-sub {
           font-family: var(--font-sans);
           font-size: 0.78rem;
           font-weight: 400;
-          color: rgba(232, 224, 208, 0.68);
+          color: #5c564a;
           line-height: 1.4;
         }
 
@@ -1508,14 +1508,14 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           display: block;
           font-size: 0.65rem;
           letter-spacing: 0.14em;
-          color: rgba(232, 224, 208, 0.6);
+          color: #5c564a;
           margin-bottom: 8px;
         }
 
         .tt-quiz-footer {
           margin-top: 20px;
           padding-top: 16px;
-          border-top: 1px solid rgba(232, 224, 208, 0.08);
+          border-top: 1px solid rgba(17, 17, 16, 0.09);
         }
 
         .tt-quiz-nav-btns {
@@ -1536,8 +1536,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-btn-ghost {
           background: transparent;
-          border: 1px solid rgba(232, 224, 208, 0.18);
-          color: #e8e0d0;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #111110;
         }
 
         .tt-btn-ghost:disabled {
@@ -1546,15 +1546,15 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-btn-outline {
-          background: rgba(255, 90, 39, 0.14);
-          border: 1px solid #ff5a27;
-          color: #ff5a27;
+          background: rgba(201, 86, 30, 0.1);
+          border: 1px solid #C9561E;
+          color: #C9561E;
         }
 
         .tt-quiz-verdict {
           margin-top: 18px;
-          background: rgba(232, 224, 208, 0.04);
-          border-left: 3px solid #ff5a27;
+          background: #F0EBE1;
+          border-left: 3px solid #C9561E;
           padding: 14px 16px;
         }
 
@@ -1570,13 +1570,13 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-verdict-tag {
           font-size: 0.62rem;
           letter-spacing: 0.14em;
-          color: #ff5a27;
+          color: #C9561E;
         }
 
         .tt-link-action {
           background: none;
           border: none;
-          color: #e8e0d0;
+          color: #111110;
           font-size: 0.66rem;
           letter-spacing: 0.12em;
           cursor: pointer;
@@ -1588,7 +1588,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-size: 0.86rem;
           font-weight: 400;
           line-height: 1.55;
-          color: rgba(232, 224, 208, 0.85);
+          color: #2b2924;
           margin: 0;
         }
 
@@ -1601,9 +1601,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-search-input {
           width: 100%;
-          background: #111110;
-          border: 1px solid rgba(232, 224, 208, 0.2);
-          color: #f5f0e8;
+          background: #FAF7F0;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #111110;
           padding: 10px 14px;
           font-size: 0.84rem;
           font-weight: 400;
@@ -1611,7 +1611,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-search-input:focus {
-          border-color: #ff5a27;
+          border-color: #C9561E;
         }
 
         .tt-brand-pills {
@@ -1621,9 +1621,9 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-brand-pill {
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(232, 224, 208, 0.15);
-          color: rgba(232, 224, 208, 0.78);
+          background: #F5F0E6;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #2b2924;
           padding: 5px 12px;
           font-size: 0.66rem;
           letter-spacing: 0.1em;
@@ -1634,7 +1634,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-brand-pill.active {
           background: #e8e0d0;
           color: #111110;
-          border-color: #e8e0d0;
+          border-color: #111110;
         }
 
         .tt-picker-grid {
@@ -1651,27 +1651,27 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           align-items: center;
           gap: 10px;
           text-align: left;
-          background: #111110;
-          border: 1px solid rgba(232, 224, 208, 0.12);
+          background: #FAF7F0;
+          border: 1px solid rgba(17, 17, 16, 0.09);
           padding: 10px;
           cursor: pointer;
           transition: border-color 0.2s ease, background 0.2s ease;
         }
 
         .tt-product-option:hover {
-          border-color: rgba(232, 224, 208, 0.35);
+          border-color: rgba(17, 17, 16, 0.24);
         }
 
         .tt-product-option.active {
-          border-color: #ff5a27;
-          background: rgba(255, 90, 39, 0.12);
+          border-color: #C9561E;
+          background: rgba(201, 86, 30, 0.1);
         }
 
         .tt-option-thumb {
           width: 48px;
           height: 48px;
           object-fit: cover;
-          background: #1f1f1c;
+          background: #F0EBE1;
           flex-shrink: 0;
         }
 
@@ -1685,7 +1685,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-option-brand {
           font-size: 0.58rem;
           letter-spacing: 0.14em;
-          color: #ff5a27;
+          color: #C9561E;
           text-transform: uppercase;
         }
 
@@ -1693,18 +1693,18 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-family: var(--font-sans);
           font-size: 0.78rem;
           font-weight: 600;
-          color: #f5f0e8;
+          color: #111110;
           line-height: 1.25;
         }
 
         .tt-option-price {
           font-size: 0.74rem;
-          color: #e8e0d0;
+          color: #111110;
         }
 
         .tt-option-mrp {
           font-size: 0.66rem;
-          color: rgba(232, 224, 208, 0.45);
+          color: #6B6558;
           text-decoration: line-through;
           margin-left: 4px;
         }
@@ -1712,7 +1712,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-variant-bar {
           margin-top: 16px;
           padding-top: 14px;
-          border-top: 1px solid rgba(232, 224, 208, 0.08);
+          border-top: 1px solid rgba(17, 17, 16, 0.09);
           display: flex;
           flex-wrap: wrap;
           gap: 16px;
@@ -1728,7 +1728,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-variant-label {
           font-size: 0.64rem;
           letter-spacing: 0.12em;
-          color: rgba(232, 224, 208, 0.65);
+          color: #5c564a;
         }
 
         .tt-variant-pills {
@@ -1738,17 +1738,17 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-variant-pill {
-          background: rgba(255, 255, 255, 0.04);
-          border: 1px solid rgba(232, 224, 208, 0.2);
-          color: #e8e0d0;
+          background: #F5F0E6;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #111110;
           padding: 5px 11px;
           font-size: 0.68rem;
           cursor: pointer;
         }
 
         .tt-variant-pill.active {
-          background: #ff5a27;
-          border-color: #ff5a27;
+          background: #C9561E;
+          border-color: #C9561E;
           color: #111110;
         }
 
@@ -1774,15 +1774,15 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           align-items: center;
           gap: 10px;
           text-align: left;
-          background: #111110;
-          border: 1px solid rgba(232, 224, 208, 0.12);
+          background: #FAF7F0;
+          border: 1px solid rgba(17, 17, 16, 0.09);
           padding: 10px 12px;
           cursor: pointer;
         }
 
         .tt-addon-card.active {
-          border-color: #ff5a27;
-          background: rgba(255, 90, 39, 0.1);
+          border-color: #C9561E;
+          background: rgba(201, 86, 30, 0.1);
         }
 
         .tt-addon-thumb {
@@ -1803,21 +1803,21 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-addon-name {
           font-family: var(--font-sans);
           font-size: 0.75rem;
-          color: #f5f0e8;
+          color: #111110;
         }
 
         .tt-addon-badge {
           font-size: 0.62rem;
           letter-spacing: 0.1em;
           padding: 4px 8px;
-          border: 1px solid rgba(232, 224, 208, 0.22);
-          color: #e8e0d0;
+          border: 1px solid rgba(17, 17, 16, 0.14);
+          color: #111110;
           flex-shrink: 0;
         }
 
         .tt-addon-card.active .tt-addon-badge {
-          background: #ff5a27;
-          border-color: #ff5a27;
+          background: #C9561E;
+          border-color: #C9561E;
           color: #111110;
         }
 
@@ -1828,8 +1828,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-summary-card {
-          background: #171715;
-          border: 1px solid rgba(255, 90, 39, 0.38);
+          background: #FFFFFF;
+          border: 1px solid rgba(201, 86, 30, 0.38);
           padding: 22px;
           display: flex;
           flex-direction: column;
@@ -1842,12 +1842,12 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           align-items: center;
           flex-wrap: wrap;
           gap: 8px;
-          border-bottom: 1px solid rgba(232, 224, 208, 0.1);
+          border-bottom: 1px solid rgba(17, 17, 16, 0.09);
           padding-bottom: 12px;
         }
 
         .tt-discount-pill {
-          background: #ff5a27;
+          background: #C9561E;
           color: #111110;
           font-size: 0.64rem;
           font-weight: 800;
@@ -1867,8 +1867,8 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           display: flex;
           align-items: center;
           gap: 10px;
-          background: #111110;
-          border: 1px solid rgba(232, 224, 208, 0.08);
+          background: #FAF7F0;
+          border: 1px solid rgba(17, 17, 16, 0.09);
           padding: 10px;
         }
 
@@ -1890,7 +1890,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         .tt-sum-role {
           font-size: 0.58rem;
           letter-spacing: 0.12em;
-          color: #ff5a27;
+          color: #C9561E;
         }
 
         :global(a.tt-sum-name),
@@ -1899,20 +1899,20 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-family: var(--font-sans);
           font-size: 0.8rem;
           font-weight: 500;
-          color: #f5f0e8;
+          color: #111110;
           text-decoration: none;
           line-height: 1.25;
         }
 
         :global(a.tt-sum-name:hover),
         .tt-sum-name:hover {
-          color: #ff5a27;
+          color: #C9561E;
           text-decoration: underline;
         }
 
         .tt-sum-sub {
           font-size: 0.62rem;
-          color: rgba(232, 224, 208, 0.52);
+          color: #6B6558;
         }
 
         .tt-sum-prices {
@@ -1925,19 +1925,19 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-sum-sale {
           font-size: 0.78rem;
-          color: #f5f0e8;
+          color: #111110;
         }
 
         .tt-sum-mrp {
           font-size: 0.64rem;
-          color: rgba(232, 224, 208, 0.45);
+          color: #6B6558;
           text-decoration: line-through;
         }
 
         .tt-sum-remove {
           background: none;
           border: none;
-          color: rgba(232, 224, 208, 0.55);
+          color: #5c564a;
           font-size: 0.58rem;
           letter-spacing: 0.08em;
           cursor: pointer;
@@ -1949,14 +1949,14 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           flex-direction: column;
           gap: 8px;
           padding: 12px 14px;
-          background: #111110;
-          border: 1px solid rgba(232, 224, 208, 0.08);
+          background: #FAF7F0;
+          border: 1px solid rgba(17, 17, 16, 0.09);
         }
 
         .tt-stats-title {
           font-size: 0.62rem;
           letter-spacing: 0.14em;
-          color: rgba(232, 224, 208, 0.65);
+          color: #5c564a;
           margin-bottom: 2px;
         }
 
@@ -1970,44 +1970,44 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           display: flex;
           justify-content: space-between;
           font-size: 0.64rem;
-          color: #e8e0d0;
+          color: #111110;
         }
 
         .tt-stat-track {
           height: 6px;
-          background: rgba(232, 224, 208, 0.12);
+          background: rgba(17, 17, 16, 0.1);
           overflow: hidden;
         }
 
         .tt-stat-fill {
           height: 100%;
-          background: linear-gradient(90deg, #c9561e, #ff5a27);
+          background: linear-gradient(90deg, #c9561e, #C9561E);
           transition: width 0.35s ease;
         }
 
         .tt-assembly-callout {
-          background: rgba(255, 90, 39, 0.1);
-          border: 1px solid rgba(255, 90, 39, 0.35);
+          background: rgba(201, 86, 30, 0.1);
+          border: 1px solid rgba(201, 86, 30, 0.35);
           padding: 11px 13px;
           display: flex;
           flex-direction: column;
           gap: 4px;
           font-family: var(--font-sans);
           font-size: 0.76rem;
-          color: #f5f0e8;
+          color: #111110;
         }
 
         .tt-assembly-callout span {
           font-weight: 400;
           font-size: 0.72rem;
-          color: rgba(232, 224, 208, 0.78);
+          color: #2b2924;
         }
 
         .tt-totals-box {
           display: flex;
           flex-direction: column;
           gap: 6px;
-          border-top: 1px solid rgba(232, 224, 208, 0.1);
+          border-top: 1px solid rgba(17, 17, 16, 0.09);
           padding-top: 12px;
         }
 
@@ -2017,12 +2017,12 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           flex-wrap: wrap;
           gap: 8px;
           font-size: 0.74rem;
-          color: rgba(232, 224, 208, 0.75);
+          color: #2b2924;
         }
 
         .tt-mrp-strike {
           text-decoration: line-through;
-          color: rgba(232, 224, 208, 0.45);
+          color: #6B6558;
         }
 
         .tt-total-row--savings {
@@ -2030,7 +2030,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-free-tag {
-          color: #ff5a27;
+          color: #C9561E;
           white-space: nowrap;
           flex-shrink: 0;
         }
@@ -2041,11 +2041,11 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           align-items: baseline;
           margin-top: 6px;
           padding-top: 10px;
-          border-top: 1px dashed rgba(232, 224, 208, 0.2);
+          border-top: 1px dashed rgba(17, 17, 16, 0.14);
           font-family: var(--font-display);
           font-size: 1.75rem;
           letter-spacing: 0.04em;
-          color: #f5f0e8;
+          color: #111110;
         }
 
         .tt-cta-stack {
@@ -2070,7 +2070,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-cta-primary {
-          background: #ff5a27;
+          background: #C9561E;
           color: #111110;
           font-weight: 800;
         }
@@ -2090,24 +2090,25 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
 
         .tt-cta-share {
           background: transparent;
-          border-color: rgba(232, 224, 208, 0.25);
-          color: #e8e0d0;
+          border-color: rgba(17, 17, 16, 0.24);
+          color: #111110;
         }
 
         .tt-cta-share:hover {
-          border-color: #f5f0e8;
-          color: #ffffff;
+          background: #111110;
+          border-color: #111110;
+          color: #FAF7F0;
         }
 
         /* FAQ section */
         .tt-builder-faq {
           padding: 48px 0 72px;
-          border-top: 1px solid rgba(232, 224, 208, 0.1);
+          border-top: 1px solid rgba(17, 17, 16, 0.09);
         }
 
         .tt-faq-heading {
           font-size: clamp(1.9rem, 3.2vw, 2.8rem);
-          color: #f5f0e8;
+          color: #111110;
           margin: 0 0 22px;
         }
 
@@ -2119,15 +2120,15 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-faq-item {
-          background: #171715;
-          border: 1px solid rgba(232, 224, 208, 0.12);
+          background: #FFFFFF;
+          border: 1px solid rgba(17, 17, 16, 0.09);
         }
 
         .tt-faq-trigger {
           width: 100%;
           background: none;
           border: none;
-          color: #f5f0e8;
+          color: #111110;
           padding: 16px 20px;
           text-align: left;
           font-family: var(--font-sans);
@@ -2141,7 +2142,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
         }
 
         .tt-faq-icon {
-          color: #ff5a27;
+          color: #C9561E;
           font-size: 1.2rem;
           flex-shrink: 0;
         }
@@ -2153,7 +2154,7 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           font-weight: 400;
           font-size: 0.86rem;
           line-height: 1.65;
-          color: rgba(232, 224, 208, 0.78);
+          color: #2b2924;
         }
 
         @media (max-width: 980px) {
@@ -2218,139 +2219,112 @@ function BuilderWorkbench({ initialConfig, urlRef, faqs }) {
           }
         }
 
-        /* Cream editorial alignment (matches / and /products) */
-        .tt-builder-shell,
-        .tt-builder-page,
-        .tt-builder-main,
-        .tt-builder-faq {
-          background: #FAF7F0 !important;
-          color: #111110 !important;
-          overflow-x: clip;
-        }
+        
+        /* Explicit high-contrast rules for solid/active controls & headings */
         .tt-builder-hero {
-          background: #F0EBE1 !important;
-          border-bottom: 1px solid rgba(17, 17, 16, 0.1) !important;
+          background: #F0EBE1;
         }
         .tt-builder-title,
         .tt-panel-title,
         .tt-summary-title,
-        .tt-faq-heading,
-        .tt-quiz-heading,
-        .tt-quiz-question,
-        .tt-step-title {
-          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif) !important;
+        .tt-faq-heading {
+          font-family: 'Plus Jakarta Sans', var(--font-sans, sans-serif);
           font-weight: 800;
           letter-spacing: -0.025em;
-          color: #111110 !important;
-        }
-        .tt-builder-subtitle,
-        .tt-builder-sub,
-        .tt-perk-line,
-        .tt-perk-line span {
-          color: #2b2924 !important;
-        }
-        .tt-perk-badge {
-          background: #C9561E !important;
-          color: #FFFFFF !important;
-        }
-        .tt-builder-eyebrow,
-        .tt-tab-kicker {
-          color: #C9561E !important;
+          color: #111110;
         }
         .tt-builder-perks-card,
         .tt-panel,
-        .tt-mode-panel,
-        .tt-picker-card,
-        .tt-quiz-option,
-        .tt-quiz-card,
-        .tt-quiz-shell,
         .tt-summary-card,
-        .tt-preset-chip,
-        .tt-brand-pill,
-        .tt-addon-card,
-        .tt-mode-tab,
         .tt-faq-item,
-        .tt-quiz-step-pill {
-          background: #FFFFFF !important;
-          color: #111110 !important;
-          border: 1px solid rgba(17, 17, 16, 0.12) !important;
-          border-radius: 14px;
+        .tt-product-option {
+          background: #FFFFFF;
+          border-radius: 16px;
         }
-        .tt-presets-label,
-        .tt-step-counter,
-        .tt-panel-kicker,
-        .tt-quiz-card p,
-        .tt-quiz-card span,
-        .tt-quiz-card small,
-        .tt-picker-card span,
-        .tt-summary-card span,
-        .tt-summary-card p,
-        .tt-faq-trigger,
-        .tt-faq-trigger span {
-          color: #3f3b33 !important;
-        }
-        .tt-panel-kicker {
-          color: #C9561E !important;
-        }
-        .tt-quiz-card strong,
-        .tt-quiz-card h3,
-        .tt-quiz-card h4,
-        .tt-quiz-card .tt-quiz-card-title,
-        .tt-picker-card strong,
-        .tt-summary-card strong,
-        .tt-summary-card h3,
-        .tt-faq-trigger {
-          color: #111110 !important;
-        }
-        .tt-quiz-card.active,
-        .tt-quiz-step-pill.active,
-        .tt-quiz-step-pill.done {
-          background: #F0EBE1 !important;
-          border-color: #C9561E !important;
-          color: #111110 !important;
-        }
-        .tt-quiz-card.active strong,
-        .tt-quiz-card.active span,
-        .tt-quiz-card.active p {
-          color: #111110 !important;
-        }
-        .tt-quiz-nav button {
-          color: #111110 !important;
-          border-color: rgba(17, 17, 16, 0.2) !important;
-          background: #FFFFFF !important;
-          border-radius: 999px;
-        }
-        .tt-quiz-nav button:disabled {
-          opacity: 0.45 !important;
-        }
-        .tt-preset-chip,
-        .tt-brand-pill,
-        .tt-variant-pill,
-        .tt-mode-tab {
-          border-radius: 999px;
+        .tt-perk-badge {
+          background: #C9561E;
+          color: #FFFFFF;
         }
         .tt-mode-tab.active,
-        .tt-mode-tab.is-active,
-        .tt-brand-pill.active,
-        .tt-brand-pill.is-active,
         .tt-preset-chip.active,
-        .tt-quiz-option.active,
-        .tt-quiz-option.is-active {
-          background: #111110 !important;
-          color: #FAF7F0 !important;
-          border-color: #111110 !important;
+        .tt-brand-pill.active,
+        .tt-variant-pill.active {
+          background: #111110;
+          color: #FAF7F0;
+          border-color: #111110;
         }
         .tt-mode-tab.active span,
         .tt-mode-tab.active .tt-tab-kicker {
-          color: #FAF7F0 !important;
+          color: #FAF7F0;
         }
-        .tt-cta-primary,
-        .tt-add-btn {
-          background: #C9561E !important;
+        .tt-quiz-step-pill.active {
+          background: #111110;
+          color: #FAF7F0;
+          border-color: #111110;
+        }
+        .tt-quiz-step-pill.done {
+          background: #F0EBE1;
+          color: #111110;
+          border-color: rgba(201, 86, 30, 0.45);
+        }
+        .tt-quiz-card.active {
+          background: #F0EBE1;
+          border-color: #C9561E;
+          color: #111110;
+        }
+        .tt-quiz-card:hover {
+          background: #F5F0E6;
+        }
+        .tt-btn-primary,
+        .tt-cta-primary {
+          background: #C9561E;
+          color: #FFFFFF;
           border-radius: 999px;
-          color: #FFFFFF !important;
         }
-      `}</style>
+        .tt-cta-primary:hover {
+          background: #b04816;
+          color: #FFFFFF;
+        }
+        .tt-cta-whatsapp {
+          background: #25D366;
+          color: #111110;
+          border-radius: 999px;
+        }
+        .tt-cta-share {
+          background: #FFFFFF;
+          color: #111110;
+          border: 1px solid rgba(17, 17, 16, 0.22);
+          border-radius: 999px;
+        }
+        .tt-btn-ghost:disabled {
+          color: #6B6558;
+          background: #F0EBE1;
+          border-color: rgba(17, 17, 16, 0.14);
+          opacity: 0.72;
+        }
+        .tt-mode-tab,
+        .tt-preset-chip,
+        .tt-brand-pill,
+        .tt-variant-pill,
+        .tt-quiz-step-pill,
+        .tt-btn-ghost,
+        .tt-btn-outline {
+          border-radius: 999px;
+        }
+        .tt-search-input {
+          background: #FFFFFF;
+          color: #111110;
+          border: 1px solid rgba(17, 17, 16, 0.18);
+          border-radius: 10px;
+          font-size: 1rem;
+        }
+        .tt-search-input::placeholder {
+          color: #6B6558;
+        }
+        .tt-builder-shell {
+          overflow-x: clip;
+        }
+`}</style>
     </div>
   );
 }
