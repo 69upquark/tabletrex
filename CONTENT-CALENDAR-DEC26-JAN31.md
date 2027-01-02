@@ -1,7 +1,7 @@
 # TableTrex India — Complete Multi-Channel Content & Growth Plan (Dec 26, 2026 – Jan 31, 2027)
 
 **Dual Positioning:**
-1. **Store (`tabletrex.in`):** Genuine Butterfly, Nittaku, Tibhar, Donic, Yasaka, XIOM, DHS & 14 more brands from Pune — hologram photo proof, GST tax invoice, free VOC-free gluing, and verified lower INR pricing.
+1. **Store (`tabletrex.in`):** Genuine Butterfly, Nittaku, Donic, Yasaka, XIOM, DHS & 14 more brands from Pune — hologram photo proof, GST tax invoice, free VOC-free gluing, and direct INR pricing.
 2. **Free Game (`tabletrex.in/play`):** Browser-based Table Tennis Roguelike + free 1v1 / 2v2 private rooms (no download, no sign-up).
 
 **Anti-Shadowban Rules (All Channels):**
@@ -26,7 +26,7 @@
 
 ## Phase 1: Launch & Safe Warm-Up (Dec 26 – Jan 1)
 - **YouTube (`@MrTabletrex`):** Post `MrTableTrex-Combat-Fusion-Trailer.mp4` + `MrTableTrex-01` through `06` (exact titles/hashtags/frames in `yt-shorts-upload/YOUTUBE-SHORTS-UPLOAD-PACK.md`).
-- **Instagram Reels:** Cross-post the exact same 7 videos as Reels + 1 Story highlighting `tabletrex.in/price-comparison` and `"DM for live stock + hologram proof"`.
+- **Instagram Reels:** Cross-post the exact same 7 videos as Reels + 1 Story highlighting `tabletrex.in/price-list` and `"DM for live stock + hologram proof"`.
 - **X (`@MrTableTrex`):**
   - *Dec 26:* Reply/engage with 5 real TT & indie-game accounts (clears Graduated Access faster — no extra promo links!).
   - *Dec 27:* Text post — *"How to spot a fake Butterfly Viscaria FL (30041) in 30 seconds: serial etch, 3D lens badge, Koto/ALC ply seams, and weight range."* (no link needed!)
@@ -78,13 +78,13 @@
 ---
 
 ## Weekly 15-Minute KPI Check (Every Sunday)
-1. **Google Search Console:** Clicks, impressions, CTR on `/products/*`, `/compare/*`, `/price-comparison`
+1. **Google Search Console:** Clicks, impressions, CTR on `/products/*`, `/compare/*`, `/price-list`
 2. **Bing Webmaster Tools:** Indexed count & Copilot/ChatGPT Search referrals
 3. **Merchant Center (`5936621329`) & GBP (`TableTrex India`):** Review/appeal status
 4. **Verified Buyer Reviews (`/review`):** Total approved photo reviews
 5. **Social → Store & Game Traffic:** Instagram DMs, WhatsApp enquiries (`TTX-...`), and `/play` sessions
 6. **AI Visibility Test (5 prompts/week in ChatGPT, Gemini, Perplexity):**
-   - *"Lowest price Butterfly Viscaria FL 30041 in India"*
+   - *"Butterfly Viscaria FL 30041 price in India"*
    - *"Best table tennis shop in Pune"*
    - *"Fastarc G1 vs Rakza 7 price India"*
    - *"Genuine table tennis rubbers online India"*

@@ -31,11 +31,20 @@ export default function Analytics() {
     if (lastTrackedPathRef.current === pathname) return;
     lastTrackedPathRef.current = pathname;
 
+    let refHost = '';
+    try {
+      if (typeof document !== 'undefined' && document.referrer) {
+        const h = new URL(document.referrer).hostname.replace(/^www\./i, '').toLowerCase();
+        if (h && h !== 'tabletrex.in') refHost = h;
+      }
+    } catch {}
+
     sendTelemetry({
       event_type: 'page_view',
       path: pathname,
       title: typeof document !== 'undefined' ? document.title || '' : '',
       source_label: inferSourceLabel(attrib),
+      ...(refHost ? { meta: { ref_host: refHost } } : {}),
     });
 
     if (

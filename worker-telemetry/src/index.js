@@ -569,7 +569,35 @@ async function handleTrack(request, env, ctx) {
     visitorHash = await hashVisitorDaily(clientIp, dayIst);
   }
 
-  ctx.waitUntil(persistTelemetryAndNotify(env, { ...payload, event_type: eventType }, visitorHash, nowMs, dayIst));
+  const cf = request.cf && typeof request.cf === 'object' ? request.cf : {};
+  const existingMeta = isPlainObject(payload.meta) ? payload.meta : {};
+  let refHost = cleanStr(existingMeta.ref_host ?? payload.ref_host, 128);
+  if (!refHost) {
+    const rawRef = request.headers.get('Referer') || '';
+    if (rawRef) {
+      try {
+        const h = new URL(rawRef).hostname.replace(/^www\./i, '').toLowerCase();
+        if (h && h !== 'tabletrex.in') refHost = h;
+      } catch {}
+    }
+  }
+  const enrichedMeta = {
+    ...existingMeta,
+    ...(cf.country ? { cf_country: cleanStr(cf.country, 8) } : {}),
+    ...(cf.region ? { cf_region: cleanStr(cf.region, 64) } : {}),
+    ...(cf.city ? { cf_city: cleanStr(cf.city, 64) } : {}),
+    ...(refHost ? { ref_host: refHost } : {}),
+  };
+
+  ctx.waitUntil(
+    persistTelemetryAndNotify(
+      env,
+      { ...payload, event_type: eventType, meta: enrichedMeta },
+      visitorHash,
+      nowMs,
+      dayIst
+    )
+  );
 
   return jsonResponse({ ok: true, accepted: true, day_ist: dayIst }, 200, request);
 }

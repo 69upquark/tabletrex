@@ -307,10 +307,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-1000-india',
-    title: 'Table Tennis Rackets Under ₹1,000 India',
-    h1: 'Best Table Tennis Rackets Under ₹1,000 in India',
+    title: 'Table Tennis Rackets Under ₹1,000 India — Butterfly & Donic | TableTrex',
+    h1: 'Table Tennis Rackets Under ₹1,000 in India',
     description:
-      'Shop authentic Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ideal for beginners, schools, and casual club play with insured Pan-India shipping from Pune.',
+      'Shop genuine Butterfly RDJ S1/S2/S3 and Donic Waldner & Top Team table tennis bats under ₹1,000 in India. Ready for beginners, schools, and club play with GST invoice & insured shipping from Pune.',
     keywords: [
       'table tennis racket under 1000 india',
       'best table tennis bat under 1000',
@@ -728,10 +728,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-blades-under-5000-india',
-    title: 'Best TT Blades Under ₹5,000 India | TableTrex',
-    h1: 'Best Table Tennis Blades Under ₹5,000 in India — All-Wood & Carbon',
+    title: 'Table Tennis Blades Under ₹5,000 India — All-Wood & Carbon | TableTrex',
+    h1: 'Table Tennis Blades Under ₹5,000 in India — All-Wood & Carbon',
     description:
-      'Shop 30+ genuine Butterfly, Nittaku, Donic & Tibhar table tennis blades under ₹5,000 in India. Includes Primorac, Timo Boll J, Waldner Legend Carbon, Flyatt Carbon & Stratus Powerwood.',
+      'Shop genuine Butterfly, Nittaku, Donic & Yasaka table tennis blades under ₹5,000 in India, including Primorac, Timo Boll J, Waldner Legend Carbon & Flyatt Carbon with GST invoice.',
     keywords: [
       'best table tennis blade under 5000 india',
       'table tennis blades under 4000 india',
@@ -855,10 +855,10 @@ export const SEO_COLLECTIONS = [
   },
   {
     slug: 'table-tennis-rackets-under-5000-india',
-    title: 'Table Tennis Rackets Under ₹5,000 India',
-    h1: 'Table Tennis Rackets Under ₹5,000',
+    title: 'Table Tennis Rackets Under ₹5,000 India — Ready Bats & Blades | TableTrex',
+    h1: 'Table Tennis Rackets Under ₹5,000 in India',
     description:
-      'Explore genuine Butterfly Primorac FL & Mizutani Jun Major, Donic Carbotec 7000 & Waldner 5000 bats, and Tibhar Stratus Powerwood blades under ₹5,000 in India.',
+      'Explore genuine Butterfly Primorac FL & Mizutani Jun Major, Donic Carbotec 7000 & Waldner 5000 bats, and Yasaka blades under ₹5,000 in India with GST invoice & insured shipping from Pune.',
     keywords: [
       'table tennis racket under 5000 india',
       'best table tennis bat under 5000',

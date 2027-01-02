@@ -1,5 +1,6 @@
 /store /products 301
 /store/* /products 301
+/100 /products 301
 /price-comparison /price-list 301
 /price-comparison/* /price-list 301
 

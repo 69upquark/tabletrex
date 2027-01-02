@@ -1,4 +1,5 @@
 'use client';
+import { sendTelemetry } from '@/utils/analytics';
 import ClassicPicker from './ClassicPicker';
 import { targetGoals } from './simulation.mjs';
 import { enableSound } from './courtSound.mjs';
@@ -176,6 +177,7 @@ export default function Lobby() {
     } catch {}
   }
   function start(mode, setup = gear, guided = false) {
+    sendTelemetry({ event_type: 'game_start', path: '/play', meta: { mode } });
     update({
       ...(mode === 'challenge' ? challenge : { seed: 1 + Math.floor(Math.random() * 999999) }),
       mode,
@@ -236,6 +238,7 @@ export default function Lobby() {
     </label>
   );
   const combat = () => {
+    sendTelemetry({ event_type: 'game_start', path: '/play', meta: { mode: 'combat' } });
     history.replaceState(history.state, '', '/play#combat');
     show('combat');
   };
@@ -279,7 +282,10 @@ export default function Lobby() {
               <nav aria-label="Game modes">
                 {[
                   ['combat', 'Roguelike Combat', 'Road to Legend', combat],
-                  ['invite', 'Multiplayer', '1v1  /  2v2', online],
+                  ['invite', 'Multiplayer', '1v1  /  2v2', () => {
+                    sendTelemetry({ event_type: 'game_start', path: '/play', meta: { mode: 'online' } });
+                    online();
+                  }],
                   ['bot', 'Classic', 'Quick match vs bot', () => show('bot')],
                 ].map(([icon, name, detail, action]) =>
                   <button key={name} className={'mode-' + icon} disabled={!ready} onClick={action} aria-label={name}>
